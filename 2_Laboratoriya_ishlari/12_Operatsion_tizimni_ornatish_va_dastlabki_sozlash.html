@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-laboratoriya ishi. Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida) — Kompyuterlarga texnik xizmat ko‘rsatish</title>
+<meta name="description" content="Operatsion tizimni o‘rnatish — servis muhandisining eng ko‘p takrorlanadigan ishi va eng xavflisi ham: noto‘g‘ri diskni tanlash bir soniyada mijozning butun arxivini o‘chiradi. Bugun Windows 11 ni tizim talablarini tekshirishdan tortib, o‘rnatish fleshkasi, disklarni bo‘lish, OOBE va dastlabki sozla">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html">
+<meta name="theme-color" content="#07140E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Servis ustaxonasi — bosma plata ustidagi ta’mir stoli» mavzusi */
+:root{--accent:#4ADE80;--accent-2:#FACC15;--accent-rgb:74,222,128;--bg:#07140E;--bg-2:#0C1E15;--text:#E8F6EE;--text-2:#A7C7B5;--muted:#6C8C7A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Exo 2","Segoe UI",system-ui,sans-serif;--f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"Fira Code",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#15803D;--accent-2:#B45309;--accent-rgb:21,128,61;--bg:#F3F8F4;--bg-2:#E4EFE7;--text:#0E1F15;--text-2:#3A5546;--muted:#698276;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(90deg,rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(900px 440px at 90% -10%,rgba(250,204,21,.08),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"⌁"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+</style>
+</head>
+<body data-prog="ktx">
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "laboratoriya", "num": 12, "prog": "ktx", "title": "Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)", "lead": "Operatsion tizimni o‘rnatish — servis muhandisining eng ko‘p takrorlanadigan ishi va eng xavflisi ham: noto‘g‘ri diskni tanlash bir soniyada mijozning butun arxivini o‘chiradi. Bugun <b>Windows 11</b> ni tizim talablarini tekshirishdan tortib, o‘rnatish fleshkasi, disklarni bo‘lish, OOBE va dastlabki sozlashgacha qadamma-qadam o‘rganasiz va o‘rnatish ustasi simulyatorida xavfsiz mashq qilasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["Windows 11 tizim talablarini sanab, ularni kompyuterda tekshira olasiz (TPM 2.0, Secure Boot, UEFI)", "Media Creation Tool yoki ISO va Rufus yordamida o‘rnatish fleshkasini tayyorlay olasiz", "toza o‘rnatishda disklarni xavfsiz bo‘lib, Windows yaratadigan bo‘limlarni (EFI, MSR, asosiy, Recovery) tushuntira olasiz", "OOBE bosqichlarini (hudud, klaviatura, tarmoq, qurilma nomi, hisob, maxfiylik) to‘g‘ri sozlay olasiz", "o‘rnatishdan keyingi dastlabki sozlash ro‘yxatini (yangilanish, drayverlar, faollashtirish, tiklash nuqtasi) bajara olasiz", "kompyuterlar parkini Windows 11 ga moslik bo‘yicha tasniflay olasiz"], "plan": ["Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)"], "file": "12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Kompyuterlarga texnik xizmat ko‘rsatish</span></a>
+  <span class="crumb">/ Laboratoriya ishi / 12-laboratoriya ishi</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Laboratoriya ishi · Texnik xizmat · servis</span>
+  <h1>Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)</h1>
+  <p class="lead">Operatsion tizimni o‘rnatish — servis muhandisining eng ko‘p takrorlanadigan ishi va eng xavflisi ham: noto‘g‘ri diskni tanlash bir soniyada mijozning butun arxivini o‘chiradi. Bugun <b>Windows 11</b> ni tizim talablarini tekshirishdan tortib, o‘rnatish fleshkasi, disklarni bo‘lish, OOBE va dastlabki sozlashgacha qadamma-qadam o‘rganasiz va o‘rnatish ustasi simulyatorida xavfsiz mashq qilasiz.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>12-laboratoriya ishi</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">:ik-asbob: <b>Diagnostika simulyatorlari</b> · ta’mir stoli</span>
+    <span class="chip">⚡ Disk tanlash — ikki marta o‘ylab</span>
+  </div>
+  <div class="num">12</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Windows 11 tizim talablarini sanab, ularni kompyuterda tekshira olasiz (TPM 2.0, Secure Boot, UEFI)</li><li>Media Creation Tool yoki ISO va Rufus yordamida o‘rnatish fleshkasini tayyorlay olasiz</li><li>toza o‘rnatishda disklarni xavfsiz bo‘lib, Windows yaratadigan bo‘limlarni (EFI, MSR, asosiy, Recovery) tushuntira olasiz</li><li>OOBE bosqichlarini (hudud, klaviatura, tarmoq, qurilma nomi, hisob, maxfiylik) to‘g‘ri sozlay olasiz</li><li>o‘rnatishdan keyingi dastlabki sozlash ro‘yxatini (yangilanish, drayverlar, faollashtirish, tiklash nuqtasi) bajara olasiz</li><li>kompyuterlar parkini Windows 11 ga moslik bo‘yicha tasniflay olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)</li></ol></div></div><div class="pyto"><p>O‘rnatishdan oldin <b>«ikki qoida»</b>: 1) mijoz ma’lumotlarining zaxirasi bormi? 2) boshqa disklar uzib qo‘yilganmi? Ma’lumotlar diski fizik uzilgan bo‘lsa, uni xato bilan o‘chirib bo‘lmaydi.</p></div></section>
+<div class="hook"><b class="q">«This PC can’t run Windows 11» — kompyuter haqiqatan eskimi?</b><p>Kafedraga keltirilgan yangi kompyuterlarda Windows 11 o‘rnatuvchisi qizil xabar chiqardi: <i>«This PC doesn’t currently meet Windows 11 system requirements»</i>. Kimdir darhol «kompyuterlar mos emas, almashtirish kerak» dedi. Aslida protsessor ham, xotira ham talabdan ancha yuqori edi — UEFI’da shunchaki <b>fTPM o‘chiq</b> turgan edi. 11-laboratoriyada o‘rgangan bitta sozlama o‘nlab kompyuterni «qutqardi». Bugun shu bilimni to‘liq o‘rnatish jarayoniga ulaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Toza o‘rnatish (clean install)","d":"Diskdagi eski tizimni o‘chirib, Windows’ni noldan o‘rnatish. Eng «toza» natija, lekin ma’lumotlar zaxirasi oldindan olinishi shart."},
+   {"t":"Joyida yangilash (in-place upgrade)","d":"Ishlab turgan Windows ichidan o‘rnatuvchini ishga tushirib, fayllar va dasturlarni saqlagan holda yangilash."},
+   {"t":"Media Creation Tool","d":"Microsoft’ning rasmiy vositasi: o‘rnatish fleshkasini yaratadi yoki ISO faylni yuklab beradi."},
+   {"t":"ISO va Rufus","d":"ISO — o‘rnatish diskining yagona fayldagi tasviri. Rufus — ISO’dan yuklovchi fleshka yaratuvchi bepul dastur (GPT/UEFI sxemasini tanlash mumkin)."},
+   {"t":"MSR bo‘limi","d":"Microsoft Reserved — GPT diskda Windows uchun xizmat maqsadidagi kichik (16 MB) bo‘lim; Disk Management’da ko‘rinmaydi."},
+   {"t":"Recovery bo‘limi","d":"Windows tiklash muhiti (WinRE) joylashgan kichik bo‘lim: tizim yuklanmasa avtomatik tiklash shu yerdan ishga tushadi."},
+   {"t":"OOBE (Out-Of-Box Experience)","d":"O‘rnatishdan keyingi birinchi sozlash ustasi: hudud, klaviatura, tarmoq, qurilma nomi, hisob, maxfiylik."},
+   {"t":"Raqamli litsenziya (digital license)","d":"Qurilma apparatiga bog‘langan faollashtirish. Qayta o‘rnatilganda kalit kiritmasdan, Internetga ulanganda avtomatik faollashadi."},
+   {"t":"PC Health Check","d":"Microsoft’ning kompyuterni Windows 11 talablariga moslikka tekshiruvchi rasmiy ilovasi."},
+   {"t":"Tiklash nuqtasi (restore point)","d":"Tizim fayllari va reestr holatining surati. Drayver yoki dastur muammo tug‘dirsa, shu holatga qaytish mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Windows 11 operatsion tizimini o‘rnatishga tayyorlash (talablarni tekshirish, o‘rnatish muhitini yaratish), toza o‘rnatishni disklarni xavfsiz bo‘lgan holda bajarish, OOBE va o‘rnatishdan keyingi dastlabki sozlashni amalga oshirish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">O‘quv kompyuteri yoki virtual mashina (Hyper-V 2-avlod VM yoki TPM 2.0 ni qo‘llab-quvvatlaydigan boshqa gipervizor); kamida 8 GB hajmli USB fleshka; Microsoft rasmiy saytidan Media Creation Tool yoki Windows 11 ISO; Rufus (ixtiyoriy); PC Health Check; litsenziya (kafedra yoki o‘quv litsenziyasi).</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> Toza o‘rnatish tanlangan diskdagi <b>hamma narsani o‘chiradi</b> — avval zaxira nusxa. <b>2.</b> O‘rnatishdan oldin boshqa disklarni (ma’lumotlar diski, tashqi disklar) fizik uzib qo‘ying. <b>3.</b> Faqat Microsoft’ning rasmiy ISO yoki Media Creation Tool’idan foydalaning: Internetdagi «tayyor yig‘ma» (sborka) tasvirlar ko‘pincha zararli kod va o‘chirilgan himoya bilan keladi. <b>4.</b> Noutbukni zaryadlovchiga ulang; o‘rnatish vaqtida tokni uzmang. <b>5.</b> Litsenziyasiz faollashtirish vositalarini (aktivatorlarni) ishlatmang — ular qonunga zid va xavfli.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Talablar jadvalini o‘rganing va kompyuteringizni PC Health Check, msinfo32, tpm.msc bilan tekshiring (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: o‘rnatish fleshkasini tayyorlang.</li>
+    <li>Namunaviy topshiriq 2: o‘rnatish va OOBE’ni virtual mashinada yoki o‘quv kompyuterida bajaring; bir vaqtda simulyatorda ham mashq qiling.</li>
+    <li>Namunaviy topshiriq 3: o‘rnatishdan keyingi dastlabki sozlash ro‘yxatini bajaring.</li>
+    <li>Mustaqil topshiriqlar (7 ta) va Boss level.</li>
+    <li>Hisobotni tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; kompyuter yoki VM konfiguratsiyasi va talablarga moslik jadvali (har bir talab — qanday tekshirildi)</li>
+    <li data-pts="1">O‘rnatish muhitini yaratish usuli (Media Creation Tool yoki Rufus) va sozlamalari</li>
+    <li data-pts="1">Bo‘limlash: o‘rnatishdan oldingi va keyingi disk holati (Disk Management ekran rasmi)</li>
+    <li data-pts="1">OOBE va dastlabki sozlash: qurilma nomi, hisob turi, maxfiylik tanlovlari, yangilanishlar, faollashtirish holati</li>
+    <li data-pts="1">Simulyator natijasi (6 / 6) va xulosa: o‘rnatishdagi eng xavfli qadam va undan qanday himoyalandingiz</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">12.1-jadval. Windows 11 minimal tizim talablari va ularni tekshirish</div>
+  <table><thead><tr><th>Talab</th><th>Minimal qiymat</th><th>Qanday tekshiriladi</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>1 GHz va undan yuqori, kamida 2 yadro, mos 64 bitli protsessor (Microsoft ro‘yxatida)</td><td>PC Health Check; Task Manager → CPU</td></tr>
+    <tr><td>Operativ xotira</td><td>4 GB</td><td>Sozlamalar → Tizim → Haqida</td></tr>
+    <tr><td>Disk</td><td>64 GB va undan katta</td><td>Disk Management</td></tr>
+    <tr><td>Tizim mikrodasturi</td><td>UEFI, Secure Boot imkoniyati</td><td>msinfo32: BIOS Mode, Secure Boot State</td></tr>
+    <tr><td>TPM</td><td>TPM 2.0</td><td>tpm.msc yoki <code>Get-Tpm</code></td></tr>
+    <tr><td>Grafika</td><td>DirectX 12, WDDM 2.0 drayveri</td><td>dxdiag → Display</td></tr>
+    <tr><td>Displey</td><td>9 dyuymdan katta, HD (720p)</td><td>Sozlamalar → Displey</td></tr>
+    <tr><td>Internet va hisob</td><td>Home (va shaxsiy foydalanishdagi Pro) nashrlarida dastlabki sozlash uchun Internet va Microsoft hisobi talab qilinadi</td><td>—</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 660 120" role="img" aria-label="GPT diskdagi Windows bo‘limlari">
+      <rect x="10" y="30" width="60" height="50" fill="rgba(250,204,21,.18)" stroke="#FACC15"/><text x="40" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">EFI</text><text x="40" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">100 MB</text>
+      <rect x="70" y="30" width="44" height="50" fill="rgba(167,199,181,.15)" stroke="#A7C7B5"/><text x="92" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">MSR</text><text x="92" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">16 MB</text>
+      <rect x="114" y="30" width="460" height="50" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="344" y="52" text-anchor="middle" fill="#E8F6EE" font-size="12">Windows (C:) — asosiy bo‘lim, NTFS</text><text x="344" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">qolgan joyning deyarli hammasi</text>
+      <rect x="574" y="30" width="76" height="50" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="612" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">Recovery</text><text x="612" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">WinRE</text>
+      <text x="330" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">Bo‘sh (Unallocated) diskka «Keyingi» bosilsa, o‘rnatuvchi bu bo‘limlarni o‘zi yaratadi</text>
+    </svg>
+    <figcaption>12.1-rasm. UEFI/GPT rejimida toza o‘rnatilgan Windows diskining odatiy tuzilishi (o‘lchamlar taxminiy).</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Windows 11 talabi bo‘yicha Secure Boot’ni qo‘llab-quvvatlash imkoniyati bo‘lishi kerak.","a":true,"e":"Talab — «Secure Boot capable». Xavfsizlik uchun uni yoqib qo‘yish tavsiya etiladi."},
+   {"s":"Toza o‘rnatishda bo‘sh diskka EFI va MSR bo‘limlarini qo‘lda yaratish shart.","a":false,"e":"Bo‘sh joyni tanlab «Keyingi» bosilsa, o‘rnatuvchi kerakli bo‘limlarni o‘zi yaratadi."},
+   {"s":"Raqamli litsenziyasi bor kompyuterda qayta o‘rnatishda kalit kiritmasdan davom etish mumkin.","a":true,"e":"«Mahsulot kalitim yo‘q» tanlanadi; Internetga ulanganda faollashtirish avtomatik tiklanadi (nashr bir xil bo‘lsa)."},
+   {"s":"Joyida yangilashni o‘rnatish fleshkasidan yuklanib bajarish mumkin.","a":false,"e":"Joyida yangilash ishlab turgan Windows ichidan setup.exe ni ishga tushirib bajariladi; fleshkadan yuklanganda faqat toza o‘rnatish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Windows 11 o‘rnatish" data-sub="12.1-mavzu">
+  <h2>Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)</h2>
+  <p class="lead-p">Uch bosqich: tayyorgarlik (fleshka), o‘rnatish (bo‘limlash va OOBE), dastlabki sozlash. O‘rnatuvchi interfeysi Windows versiyalariga qarab biroz farq qilishi mumkin, lekin bosqichlar mantig‘i bir xil.</p>
+
+  <h3>Namunaviy topshiriq 1. O‘rnatish fleshkasini tayyorlash</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Media Creation Tool">
+      <ol class="num-list">
+        <li>Microsoft’ning rasmiy «Windows 11 yuklab olish» sahifasidan Media Creation Tool’ni yuklab, ishga tushiring (administrator huquqi so‘raladi).</li>
+        <li>Litsenziya shartlarini qabul qiling; til va nashrni tanlang (odatda joriy kompyuterniki taklif qilinadi).</li>
+        <li>«USB flash drive» ni tanlang. Diqqat: fleshkadagi barcha ma’lumotlar o‘chiriladi.</li>
+        <li>Ro‘yxatdan to‘g‘ri fleshkani tanlang (hajmiga qarab aniqlang) va jarayon tugashini kuting — fayllar Internetdan yuklanadi.</li>
+        <li>Tayyor: fleshka UEFI rejimida yuklanadi.</li>
+      </ol>
+    </div>
+    <div class="tab" data-label="ISO + Rufus">
+      <ol class="num-list">
+        <li>Rasmiy sahifadan Windows 11 disk tasvirini (ISO) yuklab oling.</li>
+        <li>Rufus’ni ishga tushiring. <b>Device</b>: fleshka; <b>Boot selection</b>: yuklangan ISO.</li>
+        <li><b>Partition scheme</b>: GPT; <b>Target system</b>: UEFI (non CSM). File system — Rufus o‘zi tanlaydi.</li>
+        <li>START. Rufus Windows o‘rnatish uchun qo‘shimcha variantlar (masalan, talablarni chetlab o‘tish) taklif qilishi mumkin — bunday yo‘llar Microsoft tomonidan qo‘llab-quvvatlanmaydi, bu laboratoriyada ishlatilmaydi.</li>
+        <li>Tugagach, fleshkani xavfsiz chiqaring.</li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Virtual mashina">
+      <p>Hyper-V’da: <b>2-avlod</b> (Generation 2) VM yarating, xotira — kamida 4 GB, disk — kamida 64 GB. VM sozlamalari → Security: <b>Enable Secure Boot</b> va <b>Enable Trusted Platform Module</b>. DVD drayvga ISO faylni ulang. Boshqa gipervizorlarda ham EFI, Secure Boot va virtual TPM 2.0 ni yoqish kerak — aks holda o‘rnatuvchi talablar xatosini beradi.</p>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 2. O‘rnatish va OOBE</h3>
+  <ol class="steps">
+    <li><div class="st-title">Fleshkadan yuklash</div><p>Bir martalik Boot Menu → «UEFI: (fleshka)». «Press any key to boot from CD or DVD» chiqsa — istalgan tugma.</p></li>
+    <li><div class="st-title">Til, vaqt formati, klaviatura</div><p>O‘rnatiladigan til, vaqt va valyuta formati (masalan, o‘zbek), klaviatura sxemasi. Keyin «Install now» / «O‘rnatish».</p></li>
+    <li><div class="st-title">Mahsulot kaliti va nashr</div><p>Kalit bo‘lsa — kiriting; qayta o‘rnatishda raqamli litsenziya bo‘lsa — <b>«I don’t have a product key»</b>. Nashrni litsenziyangizga mos tanlang (Home yoki Pro) — aks holda faollashmaydi.</p></li>
+    <li><div class="st-title">O‘rnatish turi</div><p><b>Custom: Install Windows only (advanced)</b> — toza o‘rnatish. «Upgrade» fleshkadan yuklanganda ishlamaydi.</p></li>
+    <li><div class="st-title">Diskni tanlash — eng xavfli qadam</div><p>Disklar «Drive 0», «Drive 1» deb ko‘rsatiladi. Hajmi va bo‘limlariga qarab <b>tizim diskini</b> aniq aniqlang. Faqat shu diskning bo‘limlarini o‘chiring (Delete), hosil bo‘lgan <b>Unallocated Space</b> ni tanlab «Next». Ma’lumotlar diskiga tegmang!</p></li>
+    <li><div class="st-title">Fayllarni nusxalash va qayta yuklanishlar</div><p>O‘rnatuvchi bir necha marta qayta yuklaydi. Birinchi qayta yuklanishda fleshkadan yana yuklanib qolmasligi uchun Boot Menu ishlatilgan bo‘lsa, muammo yo‘q; aks holda fleshkani chiqarib oling.</p></li>
+    <li><div class="st-title">OOBE</div><p>Mamlakat yoki hudud (Uzbekistan), klaviatura sxemasi (ikkinchisini qo‘shish mumkin), tarmoq, <b>qurilma nomi</b> (15 belgigacha, lotin harflari, raqamlar va chiziqcha), hisob (Microsoft hisobi yoki tashkilot hisobi), Windows Hello PIN, maxfiylik sozlamalari.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: Windows 11 o‘rnatish ustasi simulyatori</h3>
+  <p>Simulyator o‘rnatuvchining asosiy ekranlarini takrorlaydi. Unda kompyuterda <b>ikki disk</b> bor: Drive 0 — tizim diski (eski Windows), Drive 1 — mijozning <b>ma’lumotlar diski</b>. Oltita topshiriqni bajaring; xato qadamlar ham «qayd etiladi» — xuddi real hayotdagidek.</p>
+  <div class="card" id="a12-ins">
+    <style>
+      #a12-ins .a12-scr{background:#0B1F3A;border:1px solid #2C4A7A;border-radius:10px;min-height:330px;color:#E6EEF9;font:14px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+      #a12-ins .a12-bar{background:#13294B;padding:7px 12px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      #a12-ins .a12-in{padding:14px 16px;flex:1}
+      #a12-ins .a12-in h5{margin:0 0 10px;font-size:1.05rem;font-weight:600}
+      #a12-ins .a12-f{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 10px;align-items:center;margin:8px 0}
+      @media (max-width:600px){#a12-ins .a12-f{grid-template-columns:minmax(0,1fr)}}
+      #a12-ins select,#a12-ins input[type=text],#a12-ins input[type=password]{font:inherit;font-size:13.5px;padding:5px 8px;border-radius:5px;border:1px solid #2C4A7A;background:#06152B;color:#E6EEF9;width:100%;box-sizing:border-box}
+      #a12-ins .a12-nav{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #2C4A7A;flex-wrap:wrap}
+      #a12-ins .a12-nav button,#a12-ins .a12-b{background:#3B82F6;color:#fff;border:0;border-radius:5px;padding:6px 14px;font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+      #a12-ins .a12-b.g{background:#334155}
+      #a12-ins .a12-b:disabled{opacity:.4;cursor:default}
+      #a12-ins .a12-req div{padding:5px 8px;border-radius:6px;margin:3px 0;background:rgba(255,255,255,.04)}
+      #a12-ins .y{color:#4ADE80}
+      #a12-ins .n{color:#FB7185}
+      #a12-ins .wr{color:#FBBF24}
+      #a12-ins .a12-dt{width:100%;border-collapse:collapse;font-size:13px}
+      #a12-ins .a12-dt td,#a12-ins .a12-dt th{padding:5px 7px;border-bottom:1px solid #2C4A7A;text-align:left}
+      #a12-ins .a12-dt tr.sel td{background:#1D4ED8}
+      #a12-ins .a12-dt tbody tr{cursor:pointer}
+      #a12-ins .a12-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a12-ins .a12-note{margin-top:8px;font-size:13px;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.06)}
+      #a12-ins .a12-pb{height:10px;background:#06152B;border-radius:5px;overflow:hidden;margin:10px 0}
+      #a12-ins .a12-pb i{display:block;height:100%;width:0;background:#3B82F6;transition:width .25s}
+      #a12-ins .a12-ed label,#a12-ins .a12-pv label{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer}
+      #a12-ins .a12-ed label:hover,#a12-ins .a12-pv label:hover{background:rgba(255,255,255,.06)}
+      #a12-ins .a12-task{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #a12-ins .a12-task ul{margin:6px 0 0;padding:0}
+      #a12-ins .a12-task li{list-style:none;margin:3px 0}
+      #a12-ins .a12-task li:before{content:"○ "}
+      #a12-ins .a12-task li.ok{color:var(--ok)}
+      #a12-ins .a12-task li.ok:before{content:"✓ "}
+      #a12-ins .a12-task li.bad{color:var(--bad)}
+      #a12-ins .a12-task li.bad:before{content:"✗ "}
+    </style>
+    <div class="a12-scr"><div class="a12-bar"><span class="a12-ttl">Windows 11 o‘rnatish (o‘quv simulyatori)</span><span class="a12-stp"></span></div><div class="a12-in"></div><div class="a12-nav"></div></div>
+    <div class="a12-task"><b>Topshiriqlar</b> <span class="a12-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span>
+      <ul>
+        <li data-t="req">Talablar xatosini UEFI sozlamalari orqali tuzatib, tekshiruvdan o‘ting (fTPM va Secure Boot)</li>
+        <li data-t="custom">Toza o‘rnatish turini tanlang</li>
+        <li data-t="disk">Faqat Drive 0 ni bo‘lib, Windows’ni bo‘sh joyga o‘rnating (Drive 1 ga tegmang!)</li>
+        <li data-t="pro">Kafedra litsenziyasiga mos «Windows 11 Pro» nashrini tanlang</li>
+        <li data-t="name">Qurilma nomi: kafedra standarti TX-LAB-NN (masalan, TX-LAB-07)</li>
+        <li data-t="priv">Maxfiylik: ixtiyoriy diagnostika, moslashtirilgan tajriba va reklama identifikatorini o‘chiring</li>
+      </ul>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a12-rst" type="button">:ik-takror: Simulyatorni qaytadan boshlash</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-ins'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var S, IN=$('.a12-in'), NAV=$('.a12-nav');
+    function init(){
+      S={s:0,tpm:false,sb:false,bios:false,fail:false,lang:'English (United States)',fmt:'English (United States)',kb:'US',key:null,ed:null,lic:false,type:null,
+        d0:[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3: Windows',sz:'237.4 GB',t:'Primary'},{n:'Partition 4: Recovery',sz:'0.9 GB',t:'Recovery'}],
+        d1:[{n:'Partition 1: Ma’lumotlar (arxiv)',sz:'931.5 GB',t:'Primary'}],sel:null,newd0:false,loss:false,wrong:false,pct:0,cty:'Uzbekistan',okb:'US',name:'',acc:'ms',pin:'',
+        pv:{loc:true,find:true,diag:true,ink:true,tail:true,ad:true},done:{},bad:{},note:''};
+      ['req','custom','disk','pro','name','priv'].forEach(function(t){ var li=w.querySelector('li[data-t="'+t+'"]'); li.className=''; });
+      $('.a12-sc').textContent='0 / 6';
+      draw();
+    }
+    function mark(t,ok){ if(ok){ S.done[t]=true; delete S.bad[t]; } else { S.bad[t]=true; delete S.done[t]; }
+      var li=w.querySelector('li[data-t="'+t+'"]'); li.className=ok?'ok':'bad'; var n=Object.keys(S.done).length; $('.a12-sc').textContent=n+' / 6'+(n===6?' ✓':''); }
+    function nav(btns){ NAV.innerHTML=''; btns.forEach(function(b){ var e=document.createElement('button'); e.type='button'; e.textContent=b[0]; if(b[2]) e.className='a12-b g'; e.addEventListener('click',b[1]); NAV.appendChild(e); }); }
+    function go(s){ S.s=s; S.note=''; draw(); }
+    function opts(a,v){ return a.map(function(o){ return '<option'+(o===v?' selected':'')+'>'+o+'</option>'; }).join(''); }
+    function draw(){
+      var s=S.s, h=''; $('.a12-stp').textContent=['Talablar','Til','Faollashtirish','Nashr','Litsenziya','O‘rnatish turi','Disk','O‘rnatilmoqda','OOBE: hudud','OOBE: nom','OOBE: hisob','OOBE: maxfiylik','Tayyor'][s];
+      if(s===0){
+        var cpuOk=true;
+        h='<h5>PC Health Check — Windows 11 talablari</h5><div class="a12-req">'+
+          '<div class="y">✓ Protsessor: 6 yadro, 64-bit, ro‘yxatdagi model</div><div class="y">✓ Xotira: 16 GB</div><div class="y">✓ Disk: 256 GB (Drive 0)</div><div class="y">✓ Tizim: UEFI</div>'+
+          '<div class="'+(S.tpm?'y':'n')+'">'+(S.tpm?'✓ TPM 2.0 yoqilgan':'✗ TPM 2.0 topilmadi (fTPM/PTT UEFI’da o‘chiq)')+'</div>'+
+          '<div class="'+(S.sb?'y':'wr')+'">'+(S.sb?'✓ Secure Boot yoqilgan':'! Secure Boot imkoniyati bor, lekin o‘chiq — yoqish tavsiya etiladi')+'</div></div>'+
+          (S.bios?'<div class="a12-note"><b>UEFI sozlamalari (soddalashtirilgan):</b><br><label><input type="checkbox" class="a12-tpm"'+(S.tpm?' checked':'')+'> fTPM / PTT — Enabled</label><br><label><input type="checkbox" class="a12-sb"'+(S.sb?' checked':'')+'> CSM — Disabled, Secure Boot — Enabled</label></div>':'')+
+          (S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        IN.innerHTML=h;
+        if(S.bios){ $('.a12-tpm').addEventListener('change',function(){ S.tpm=this.checked; draw(); }); $('.a12-sb').addEventListener('change',function(){ S.sb=this.checked; draw(); }); }
+        nav([[S.bios?'UEFI’dan chiqish (F10)':'UEFI sozlamalariga kirish',function(){ S.bios=!S.bios; draw(); },1],['Fleshkadan o‘rnatishni boshlash',function(){
+          if(!S.tpm){ S.note='<span class="n"><b>This PC can’t run Windows 11.</b> This PC doesn’t currently meet Windows 11 system requirements.</span><br>Sabab: TPM 2.0. Kompyuter eski emas — UEFI’da fTPM/PTT ni yoqing.'; draw(); return; }
+          mark('req',S.tpm&&S.sb); if(!S.sb){ S.note=''; } go(1); }]]);
+      }
+      if(s===1){
+        IN.innerHTML='<h5>Windows Setup</h5><div class="a12-f"><span>Language to install</span><select class="a12-l">'+opts(['English (United States)','Русский'],S.lang)+'</select><span>Time and currency format</span><select class="a12-fm">'+opts(['English (United States)','Uzbek (Latin, Uzbekistan)','Russian (Russia)'],S.fmt)+'</select><span>Keyboard or input method</span><select class="a12-k">'+opts(['US','Russian','Uzbek Latin'],S.kb)+'</select></div><div class="a12-note">Maslahat: vaqt va valyuta formati — o‘zbekcha; klaviatura — US (ikkinchi sxemani OOBE’da qo‘shish mumkin).</div>';
+        $('.a12-l').addEventListener('change',function(){ S.lang=this.value; }); $('.a12-fm').addEventListener('change',function(){ S.fmt=this.value; }); $('.a12-k').addEventListener('change',function(){ S.kb=this.value; });
+        nav([['Next → Install now',function(){ go(2); }]]);
+      }
+      if(s===2){
+        IN.innerHTML='<h5>Activate Windows</h5><p>If this is the first time you’re installing Windows on this PC, enter a valid product key.</p><div class="a12-f"><span>Product key</span><input type="text" class="a12-key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'')+'<div class="a12-note">Kafedra kompyuterlarida raqamli litsenziya bor — kalit kiritish shart emas.</div>';
+        nav([['I don’t have a product key',function(){ S.key=false; go(3); },1],['Next',function(){ var v=$('.a12-key').value.trim(); if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(v)){ S.note='<span class="n">This product key didn’t work. Kalit formati: 5 ta guruh, har biri 5 belgi.</span>'; draw(); return; } S.note='<span class="n">Bu o‘quv kaliti emas. «I don’t have a product key» ni tanlang — litsenziya qurilmaga bog‘langan.</span>'; draw(); }]]);
+      }
+      if(s===3){
+        var E=['Windows 11 Home','Windows 11 Education','Windows 11 Pro','Windows 11 Pro N'];
+        IN.innerHTML='<h5>Select the operating system you want to install</h5><div class="a12-ed">'+E.map(function(e){ return '<label><input type="radio" name="a12-ed" value="'+e+'"'+(S.ed===e?' checked':'')+'> '+e+'</label>'; }).join('')+'</div><div class="a12-note">«N» nashrlarida ba’zi multimedia komponentlari oldindan o‘rnatilmagan.</div>';
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ed]:checked'); if(!r) return; S.ed=r.value; mark('pro',S.ed==='Windows 11 Pro'); go(4); }]]);
+      }
+      if(s===4){
+        IN.innerHTML='<h5>Applicable notices and license terms</h5><p style="font-size:13px;opacity:.85">Litsenziya shartlari matni (qisqartirilgan)… Windows’dan foydalanish litsenziya shartlariga rioya qilishni anglatadi.</p><label><input type="checkbox" class="a12-ac"'+(S.lic?' checked':'')+'> I accept the Microsoft Software License Terms</label>';
+        $('.a12-ac').addEventListener('change',function(){ S.lic=this.checked; draw(); });
+        nav([['Next',function(){ if(S.lic) go(5); }]]); if(!S.lic) NAV.querySelector('button').disabled=true;
+      }
+      if(s===5){
+        IN.innerHTML='<h5>Which type of installation do you want?</h5><div class="a12-ed"><label><input type="radio" name="a12-ty" value="up"> <span><b>Upgrade:</b> Install Windows and keep files, settings, and applications</span></label><label><input type="radio" name="a12-ty" value="cu"> <span><b>Custom:</b> Install Windows only (advanced)</span></label></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ty]:checked'); if(!r) return; if(r.value==='up'){ S.note='<span class="n">The upgrade option isn’t available if you start your computer using Windows installation media.</span> Joyida yangilash Windows ichidan ishga tushiriladi.'; S.type='up'; draw(); return; } S.type='cu'; mark('custom',true); go(6); }]]);
+      }
+      if(s===6){
+        var rows=[], i;
+        if(S.d0.length===0) rows.push({d:0,i:-1,n:'Drive 0 Unallocated Space',sz:'238.5 GB',t:''}); else for(i=0;i<S.d0.length;i++) rows.push({d:0,i:i,n:'Drive 0 '+S.d0[i].n,sz:S.d0[i].sz,t:S.d0[i].t});
+        if(S.d1.length===0) rows.push({d:1,i:-1,n:'Drive 1 Unallocated Space',sz:'931.5 GB',t:''}); else for(i=0;i<S.d1.length;i++) rows.push({d:1,i:i,n:'Drive 1 '+S.d1[i].n,sz:S.d1[i].sz,t:S.d1[i].t});
+        var key=function(r){ return r.d+':'+r.i; };
+        IN.innerHTML='<h5>Where do you want to install Windows?</h5><div style="overflow-x:auto"><table class="a12-dt"><thead><tr><th>Name</th><th>Total size</th><th>Type</th></tr></thead><tbody>'+rows.map(function(r){ return '<tr data-k="'+key(r)+'" class="'+(S.sel===key(r)?'sel':'')+'"><td>'+r.n+'</td><td>'+r.sz+'</td><td>'+r.t+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+          '<div class="a12-tools"><button type="button" class="a12-b g" data-x="del">Delete</button><button type="button" class="a12-b g" data-x="new">New</button><button type="button" class="a12-b g" data-x="fmt">Format</button></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        IN.querySelectorAll('tbody tr').forEach(function(tr){ tr.addEventListener('click',function(){ S.sel=tr.getAttribute('data-k'); S.note=''; draw(); }); });
+        IN.querySelectorAll('.a12-tools button').forEach(function(b){ b.addEventListener('click',function(){
+          if(!S.sel){ S.note='Avval qatorni tanlang.'; draw(); return; }
+          var p=S.sel.split(':'), d=+p[0], ix=+p[1], arr=d===0?S.d0:S.d1, x=b.getAttribute('data-x');
+          if(x==='del'){ if(ix<0){ S.note='Bo‘sh joyni o‘chirib bo‘lmaydi.'; draw(); return; }
+            var nm=arr[ix].n; arr.splice(ix,1); S.sel=null;
+            if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n"><b>Diqqat!</b> «'+nm+'» o‘chirildi — mijozning arxivi yo‘qoldi. Real hayotda buni qaytarib bo‘lmasligi mumkin. Shuning uchun ma’lumotlar diskini o‘rnatishdan oldin uzib qo‘yish kerak.</span>'; }
+            else S.note='Bo‘lim o‘chirildi. (Windows ogohlantiradi: bu bo‘limda tiklash fayllari bo‘lishi mumkin.)';
+            draw(); return; }
+          if(x==='new'){ if(ix>=0){ S.note='«New» faqat bo‘sh joyda ishlaydi.'; draw(); return; }
+            if(d===0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary',fresh:true},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; S.newd0=true; S.sel='0:2'; S.note='To ensure that all Windows features work correctly, Windows might create additional partitions for system files. — EFI, MSR va Recovery avtomatik yaratildi.'; }
+            else { S.d1=[{n:'Partition 1',sz:'931.5 GB',t:'Primary'}]; S.note='Drive 1 da yangi bo‘sh bo‘lim yaratildi (eski ma’lumotlar qaytmadi).'; }
+            draw(); return; }
+          if(x==='fmt'){ if(ix<0){ S.note='Formatlash uchun bo‘limni tanlang.'; draw(); return; } if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n">Ma’lumotlar diski formatlandi — arxiv yo‘qoldi!</span>'; } else S.note='Bo‘lim formatlandi.'; draw(); }
+        }); });
+        nav([['Next',function(){
+          if(!S.sel){ S.note='O‘rnatish joyini tanlang.'; draw(); return; }
+          var p=S.sel.split(':'), d=+p[0], ix=+p[1];
+          if(d===1){ S.wrong=true; S.note='<span class="n">Bu — Drive 1, mijozning ma’lumotlar diski! O‘rnatish bu yerga qilinsa, tizim noto‘g‘ri diskda bo‘ladi va arxiv o‘chadi. Drive 0 ni tanlang.</span>'; draw(); return; }
+          var target=ix<0?null:S.d0[ix];
+          if(ix>=0&&!(target.fresh)){ S.note='<span class="wr">Bu bo‘limda eski Windows bor. Toza o‘rnatish uchun Drive 0 bo‘limlarini o‘chirib, bo‘sh joyni tanlang.</span>'; draw(); return; }
+          if(ix<0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary'},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; }
+          mark('disk',!S.loss&&!S.wrong); go(7); run(); }]]);
+      }
+      if(s===7){
+        var ph=['Copying Windows files','Getting files ready for installation','Installing features','Installing updates','Finishing up'], k=Math.min(4,Math.floor(S.pct/20));
+        IN.innerHTML='<h5>Installing Windows</h5><div class="a12-pb"><i style="width:'+S.pct+'%"></i></div>'+ph.map(function(p,i){ return '<div class="'+(i<k?'y':'')+'">'+(i<k?'✓ ':(i===k?'▸ ':'  '))+p+(i===k?' ('+S.pct+'%)':'')+'</div>'; }).join('')+'<div class="a12-note">Kompyuter bir necha marta qayta yuklanadi.</div>';
+        NAV.innerHTML='';
+      }
+      if(s===8){
+        IN.innerHTML='<h5>Is this the right country or region?</h5><div class="a12-f"><span>Mamlakat</span><select class="a12-c">'+opts(['Uzbekistan','Kazakhstan','Russia','United States'],S.cty)+'</select><span>Klaviatura sxemasi</span><select class="a12-ok">'+opts(['US','Uzbek Latin','Russian'],S.okb)+'</select></div><div class="a12-note">Ikkinchi sxemani (masalan, Russian) keyin qo‘shish mumkin. Tarmoq: «Lab-WiFi» ga ulanildi.</div>';
+        $('.a12-c').addEventListener('change',function(){ S.cty=this.value; }); $('.a12-ok').addEventListener('change',function(){ S.okb=this.value; });
+        nav([['Yes / Next',function(){ go(9); }]]);
+      }
+      if(s===9){
+        IN.innerHTML='<h5>Let’s name your device</h5><div class="a12-f"><span>Qurilma nomi</span><input type="text" class="a12-nm" value="'+S.name+'" maxlength="20" autocomplete="off" placeholder="TX-LAB-07"></div><div class="a12-note">Qoida: 15 belgigacha, faqat lotin harflari, raqamlar va chiziqcha; faqat raqamlardan iborat bo‘lmasin. Probel va maxsus belgilar mumkin emas.'+(S.note?'<br>'+S.note:'')+'</div>';
+        nav([['Skip for now',function(){ S.name=''; mark('name',false); go(10); },1],['Next',function(){ var v=$('.a12-nm').value.trim(); S.name=v;
+          if(!v||v.length>15||!/^[A-Za-z0-9-]+$/.test(v)||/^[0-9]+$/.test(v)){ S.note='<span class="n">Nom qoidalarga mos emas.</span>'; draw(); return; }
+          mark('name',/^TX-LAB-\d{2}$/.test(v)); if(!/^TX-LAB-\d{2}$/.test(v)){ S.note='<span class="wr">Nom to‘g‘ri, lekin kafedra standarti TX-LAB-NN emas.</span>'; } go(10); }]]);
+      }
+      if(s===10){
+        IN.innerHTML='<h5>Hisob va PIN</h5><div class="a12-ed"><label><input type="radio" name="a12-ac" value="ms" '+(S.acc==='ms'?'checked':'')+'> Microsoft hisobi bilan kirish (o‘quv hisobi)</label><label><input type="radio" name="a12-ac" value="org" '+(S.acc==='org'?'checked':'')+'> Ish yoki o‘qish hisobi (tashkilot)</label></div><div class="a12-f"><span>Windows Hello PIN</span><input type="password" class="a12-pin" inputmode="numeric" autocomplete="off" placeholder="kamida 4 raqam"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ac]:checked'); S.acc=r?r.value:'ms'; var p=$('.a12-pin').value; if(!/^\d{4,}$/.test(p)){ S.note='<span class="n">PIN kamida 4 ta raqamdan iborat bo‘lsin.</span>'; draw(); return; } go(11); }]]);
+      }
+      if(s===11){
+        var P=[['loc','Joylashuv (Location)'],['find','Qurilmani topish (Find my device)'],['diag','Ixtiyoriy diagnostika ma’lumotlarini yuborish'],['ink','Qo‘lda yozish va matn kiritishni yaxshilash'],['tail','Moslashtirilgan tajriba (tailored experiences)'],['ad','Reklama identifikatori (advertising ID)']];
+        IN.innerHTML='<h5>Choose privacy settings for your device</h5><div class="a12-pv">'+P.map(function(p){ return '<label><input type="checkbox" data-p="'+p[0]+'"'+(S.pv[p[0]]?' checked':'')+'> '+p[1]+'</label>'; }).join('')+'</div><div class="a12-note">Kafedra siyosati: ma’lumot yig‘ishni minimal qilish. «Qurilmani topish» va «Joylashuv» — o‘zingiz qaror qiling.</div>';
+        IN.querySelectorAll('input[data-p]').forEach(function(c){ c.addEventListener('change',function(){ S.pv[c.getAttribute('data-p')]=c.checked; }); });
+        nav([['Accept',function(){ mark('priv',!S.pv.diag&&!S.pv.tail&&!S.pv.ad); go(12); }]]);
+      }
+      if(s===12){
+        var n=Object.keys(S.done).length;
+        IN.innerHTML='<h5>'+(n===6?'Hammasi tayyor! Ish stoli yuklandi.':'O‘rnatish tugadi, lekin ba’zi topshiriqlar bajarilmadi.')+'</h5>'+
+          '<div class="a12-req"><div>Nashr: <b>'+(S.ed||'—')+'</b></div><div>Qurilma nomi: <b>'+(S.name||'(avtomatik nom)')+'</b></div><div>Drive 0: EFI 100 MB · MSR 16 MB · C: 237.4 GB · Recovery</div><div class="'+(S.loss?'n':'y')+'">Drive 1 (ma’lumotlar): '+(S.loss?'o‘chirilgan — arxiv yo‘qoldi!':'saqlangan, tegilmagan')+'</div><div>TPM: '+(S.tpm?'2.0 ready':'—')+' · Secure Boot: '+(S.sb?'On':'Off')+'</div></div>'+
+          '<div class="a12-note"><b>Keyingi qadamlar:</b> Windows Update → drayverlar (Device Manager) → faollashtirish holati → tiklash nuqtasi. Bu — namunaviy topshiriq 3.</div>';
+        nav([['Qaytadan',init,1]]);
+      }
+    }
+    function run(){ S.pct=0; var t=setInterval(function(){ S.pct+=5; if(S.s!==7){ clearInterval(t); return; } if(S.pct>=100){ clearInterval(t); go(8); return; } draw(); },120); }
+    $('.a12-rst').addEventListener('click',init);
+    init(); $('.a12-sc').textContent='0 / 6';
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. O‘rnatishdan keyingi dastlabki sozlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Yangilanishlar</div><p>Sozlamalar → Windows Update → «Yangilanishlarni tekshirish». Bir necha marta qayta yuklash kerak bo‘lishi mumkin — «yangilanish yo‘q» bo‘lguncha takrorlang. «Ixtiyoriy yangilanishlar» bo‘limida drayverlar ham bo‘ladi.</p></li>
+    <li><div class="st-title">Drayverlar</div><p>Device Manager’da sariq belgili qurilmalar qolmasin (13-laboratoriyada batafsil). Chipset, videokarta va tarmoq drayverlarini ishlab chiqaruvchi saytidan o‘rnatish afzal.</p></li>
+    <li><div class="st-title">Faollashtirish va versiya</div><p>Sozlamalar → Tizim → Faollashtirish: «Windows is activated with a digital license». Buyruqlar: <code>winver</code> — versiya va build; <code>slmgr /xpr</code> — faollashtirish holati.</p></li>
+    <li><div class="st-title">Mintaqa va vaqt</div><p>Vaqt mintaqasi: (UTC+05:00) Tashkent; vaqtni avtomatik sinxronlash yoqilgan; mintaqaviy formatlar; klaviatura sxemalari (US + Russian yoki Uzbek).</p></li>
+    <li><div class="st-title">Himoya va tiklash</div><p>Windows Security: himoya yoqilgan; qurilma shifrlash yoki BitLocker holati (tiklash kalitini saqlang!); <b>tiklash nuqtasi</b>: <kbd>Win</kbd>+<kbd>R</kbd> → <code>sysdm.cpl</code> → System Protection → C: uchun Configure → Turn on → Create.</p></li>
+    <li><div class="st-title">Hujjatlashtirish</div><p>Qurilma nomi, nashr, build, o‘rnatilgan sana, foydalanuvchi va maxsus sozlamalarni servis jurnaliga yozing.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt — tez tekshiruv</span></div><pre>C:\&gt; winver
+C:\&gt; slmgr /xpr
+C:\&gt; powershell -command "Get-ComputerInfo -Property OsName,OsDisplayVersion,CsName,BiosFirmwareType"
+C:\&gt; powershell -command "Get-Tpm | Select TpmPresent,TpmReady"
+C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"fTPM o‘chiq","task":"<p>Simulyatorda UEFI’ga kirmasdan «Fleshkadan o‘rnatishni boshlash» ni bosing.</p>","predict":{"q":"Nima bo‘ladi?","o":["O‘rnatish boshlanadi","This PC can’t run Windows 11","Kompyuter qayta yuklanadi","Faqat Home nashri taklif qilinadi"],"a":1},"result":"Talablar xatosi.","why":"TPM 2.0 talabi bajarilmagan — modul bor, lekin o‘chiq.","more":"fTPM/PTT yoqilgach, xuddi shu kompyuter tekshiruvdan o‘tadi."},
+   {"t":"Upgrade fleshkadan","task":"<p>Fleshkadan yuklanib, «Upgrade» turini tanlang.</p>","predict":{"q":"Natija?","o":["Fayllar saqlanib yangilanadi","Upgrade bu holda mavjud emasligi haqida xabar","Toza o‘rnatish boshlanadi","Xato bilan qayta yuklanadi"],"a":1},"result":"«The upgrade option isn’t available…»","why":"Joyida yangilash faqat ishlab turgan Windows ichidan.","more":"Fayllar va dasturlarni saqlash kerak bo‘lsa — Windows ichida ISO’ni ochib setup.exe."},
+   {"t":"Bo‘sh joyga Next","task":"<p>Drive 0 ning barcha bo‘limlarini o‘chirib, «Unallocated Space» ni tanlab Next bosing.</p>","predict":{"q":"Diskda nechta bo‘lim hosil bo‘ladi?","o":["1 ta","2 ta","4 ta: EFI, MSR, asosiy, Recovery","Bo‘lim yaratilmaydi"],"a":2},"result":"EFI, MSR, Primary, Recovery.","why":"UEFI/GPT o‘rnatishda o‘rnatuvchi tizim bo‘limlarini avtomatik yaratadi.","more":"Disk Management’da MSR ko‘rinmaydi — bu normal."},
+   {"t":"Qurilma nomida probel","task":"<p>Nomga «TX LAB 07» yozing.</p>","predict":{"q":"Qabul qilinadimi?","o":["Ha","Yo‘q — probel ruxsat etilmaydi","Ha, probellar avtomatik olib tashlanadi","Faqat 8 belgi saqlanadi"],"a":1},"result":"Nom rad etiladi.","why":"Kompyuter nomi tarmoqda ishlatiladi: lotin harflari, raqamlar va chiziqcha, 15 belgigacha.","more":"Standart nom kafedrada kompyuterlarni masofadan boshqarishni osonlashtiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Simulyator va kod topshiriqlari avtomatik tekshiriladi.</p>
+
+  <div class="card"><h4 style="margin-top:0">1. O‘rnatish ustasi: 6 / 6</h4><p style="margin:0">Simulyatorda barcha 6 ta topshiriqni bitta urinishda bajaring. Xato bo‘lsa — «qaytadan boshlash» va sababini hisobotda yozing (ayniqsa disk bo‘yicha).</p></div>
+
+  <div class="w-match" data-title="2. Talab ↔ tekshirish vositasi" data-desc="Har bir Windows 11 talabini uni tekshiradigan vosita bilan moslang."><script type="application/json">
+  [["TPM 2.0","tpm.msc yoki Get-Tpm"],["UEFI va Secure Boot","msinfo32 (BIOS Mode, Secure Boot State)"],["Protsessor mosligi","PC Health Check"],["DirectX 12 va WDDM drayver","dxdiag"],["Disk hajmi va bo‘limlari","Disk Management"],["Faollashtirish holati","slmgr /xpr yoki Sozlamalar → Faollashtirish"]]
+  </script></div>
+
+  <div class="w-order" data-title="3. Toza o‘rnatish tartibi" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Mijoz ma’lumotlarining zaxira nusxasini olish va ma’lumotlar diskini uzish","UEFI’da TPM va Secure Boot holatini tekshirish","Rasmiy vosita bilan o‘rnatish fleshkasini yaratish","Boot Menu orqali «UEFI: fleshka» dan yuklash","Til, nashr va Custom o‘rnatish turini tanlash","Tizim diskidagi bo‘limlarni o‘chirib, bo‘sh joyga o‘rnatish","OOBE: hudud, nom, hisob, maxfiylik","Yangilanishlar, drayverlar, faollashtirish va tiklash nuqtasi"]
+  </script></div>
+
+  <div class="w-quiz" data-title="4. O‘rnatish bo‘yicha savollar"><script type="application/json">
+  [{"q":"Rufus’da Windows 11 uchun qaysi sxema tanlanadi?","o":["GPT va UEFI (non CSM)","MBR va BIOS (or UEFI-CSM)","GPT va BIOS","FAT16 va CSM"],"a":0,"e":"Windows 11 UEFI rejimini talab qiladi; UEFI esa GPT disk bilan ishlaydi."},
+   {"q":"Qayta o‘rnatilgan kompyuterda raqamli litsenziya bor. Kalit oynasida nima tanlanadi?","o":["I don’t have a product key","Istalgan kalit","Internetdan topilgan kalit","Home nashri kaliti"],"a":0,"e":"Faollashtirish Internetga ulanganda avtomatik tiklanadi — faqat nashr bir xil bo‘lsin."},
+   {"q":"«Windows is activated» ekanini buyruq satrida qanday tekshirasiz?","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr faollashtirish holati va muddatini ko‘rsatadi."},
+   {"q":"Toza o‘rnatishdan keyin birinchi qilinadigan ishlardan biri?","o":["Windows Update orqali barcha yangilanishlarni o‘rnatish","Antivirusni o‘chirish","Tiklash bo‘limini o‘chirish","Secure Boot’ni o‘chirish"],"a":0,"e":"Xavfsizlik tuzatishlari va drayverlar birinchi navbatda."}]
+  </script></div>
+
+  <div class="w-py" id="py-1" data-title="5. Windows 11 talablari tekshiruvchisi" data-desc="7 qator: yadrolar soni, chastota (GHz, kasr), RAM (GB), disk (GB), TPM (2.0 / 1.2 / yoq), Secure Boot imkoniyati (bor / yoq), firmware rejimi (UEFI / Legacy). Mos kelmagan har bir talab uchun tartib bilan qator chiqaring: «- protsessor» (yadro &lt; 2 yoki chastota &lt; 1.0), «- RAM», «- disk», «- TPM», «- Secure Boot», «- UEFI». Oxirgi qator: «Natija: Windows 11 ga mos» yoki «Natija: mos emas (K ta)»." data-stdin="4\n2.5\n8\n256\n1.2\nbor\nLegacy">
+  <script type="text/plain" class="kod">
+yadro = int(input())
+ghz = float(input())
+ram = int(input())
+disk = int(input())
+tpm = input().strip()
+sb = input().strip()
+rejim = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\n2.5\n8\n256\n1.2\nbor\nLegacy","out":"- TPM\n- UEFI\nNatija: mos emas (2 ta)"},{"in":"6\n3.6\n16\n512\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos"},{"in":"1\n3.0\n2\n32\nyoq\nyoq\nLegacy","out":"- protsessor\n- RAM\n- disk\n- TPM\n- Secure Boot\n- UEFI\nNatija: mos emas (6 ta)"},{"in":"2\n1.0\n4\n64\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos","nom":"aynan minimal"},{"in":"4\n0.9\n4\n128\n2.0\nbor\nUEFI","out":"- protsessor\nNatija: mos emas (1 ta)"}]</script>
+  <script type="text/plain" class="yechim">
+yadro = int(input())
+ghz = float(input())
+ram = int(input())
+disk = int(input())
+tpm = input().strip()
+sb = input().strip()
+rejim = input().strip()
+xato = []
+if yadro < 2 or ghz < 1.0:
+    xato.append("protsessor")
+if ram < 4:
+    xato.append("RAM")
+if disk < 64:
+    xato.append("disk")
+if tpm != "2.0":
+    xato.append("TPM")
+if sb != "bor":
+    xato.append("Secure Boot")
+if rejim != "UEFI":
+    xato.append("UEFI")
+for x in xato:
+    print("- " + x)
+if xato:
+    print(f"Natija: mos emas ({len(xato)} ta)")
+else:
+    print("Natija: Windows 11 ga mos")
+  </script></div>
+
+  <div class="w-py" id="py-2" data-title="6. Qurilma nomi validatori" data-desc="Bitta qator — taklif qilingan nom. Tekshiruv tartibi: bo‘sh yoki 15 belgidan uzun → «Xato: uzunlik»; lotin harfi, raqam va chiziqchadan boshqa belgi bor → «Xato: ruxsat etilmagan belgi»; faqat raqamlardan iborat → «Xato: faqat raqam»; chiziqcha bilan boshlanadi yoki tugaydi → «Xato: chiziqcha chetda». Aks holda «To‘g‘ri: NOM» (katta harflarda)." data-stdin="tx-lab-07">
+  <script type="text/plain" class="kod">
+nom = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"tx-lab-07","out":"To‘g‘ri: TX-LAB-07"},{"in":"TX LAB 07","out":"Xato: ruxsat etilmagan belgi"},{"in":"KOMPYUTER-SINFI-214","out":"Xato: uzunlik"},{"in":"2026","out":"Xato: faqat raqam"},{"in":"-PC07","out":"Xato: chiziqcha chetda"},{"in":"Dars_xona","out":"Xato: ruxsat etilmagan belgi"},{"in":"PC-O‘QUV","out":"Xato: ruxsat etilmagan belgi","nom":"o‘ harfi"}]</script>
+  <script type="text/plain" class="yechim">
+nom = input().strip()
+ruxsat = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-"
+if len(nom) == 0 or len(nom) > 15:
+    print("Xato: uzunlik")
+elif any(ch not in ruxsat for ch in nom):
+    print("Xato: ruxsat etilmagan belgi")
+elif nom.isdigit():
+    print("Xato: faqat raqam")
+elif nom.startswith("-") or nom.endswith("-"):
+    print("Xato: chiziqcha chetda")
+else:
+    print("To‘g‘ri: " + nom.upper())
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. Dastlabki sozlash (VM yoki o‘quv kompyuteri)</h4>
+  <ul class="checklist">
+    <li data-pts="1">Windows Update: barcha yangilanishlar o‘rnatildi, qayta yuklandi</li>
+    <li data-pts="1">Device Manager’da noma’lum yoki xatoli qurilma qolmadi</li>
+    <li data-pts="1">Faollashtirish holati va versiya (winver, slmgr /xpr) yozib olindi</li>
+    <li data-pts="1">Vaqt mintaqasi Tashkent, klaviatura sxemalari va mintaqaviy formatlar sozlandi</li>
+    <li data-pts="1">Tizim himoyasi yoqildi va birinchi tiklash nuqtasi yaratildi</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Ma’lumotlar diski ulangan holda o‘rnatish</td><td>noto‘g‘ri diskni o‘chirish xavfi; yuklovchi boshqa diskka yozilishi</td><td>o‘rnatishdan oldin boshqa disklarni uzish</td></tr>
+    <tr><td>Disklarni faqat «Drive 0/1» raqami bo‘yicha tanlash</td><td>raqamlar kompyuterdan kompyuterga farq qiladi</td><td>hajm va mavjud bo‘limlarga qarab aniqlash</td></tr>
+    <tr><td>Litsenziyaga mos bo‘lmagan nashrni tanlash</td><td>Windows faollashmaydi</td><td>avval qaysi nashr litsenziyalanganini aniqlash</td></tr>
+    <tr><td>Internetdagi «yig‘ma» ISO’dan foydalanish</td><td>zararli dastur, o‘chirilgan yangilanishlar</td><td>faqat rasmiy ISO yoki Media Creation Tool</td></tr>
+    <tr><td>Yangilanish va drayverlarsiz mijozga topshirish</td><td>xavfsizlik teshiklari, nosoz qurilmalar</td><td>dastlabki sozlash ro‘yxatini to‘liq bajarish</td></tr>
+    <tr><td>BitLocker tiklash kalitini saqlamaslik</td><td>keyinchalik diskka kirish imkonsiz bo‘lishi</td><td>kalitni hisobda yoki xavfsiz joyda saqlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kompyuterlar parkini Windows 11 ga tayyorlash rejasi</h3>
+    <p>Kafedra kompyuterlari ro‘yxati berilgan. Birinchi qatorda <code>N</code>, keyin <code>N</code> qator: «<code>nom yadro ghz ram disk tpm sb rejim</code>», bu yerda <code>tpm</code> ∈ {<code>2.0</code>, <code>2.0-ochiq</code> (bor, lekin UEFI’da o‘chirilgan), <code>1.2</code>, <code>yoq</code>}, <code>sb</code> ∈ {<code>bor</code>, <code>yoq</code>}, <code>rejim</code> ∈ {<code>UEFI</code>, <code>Legacy</code>}. Har bir kompyuter uchun bitta qator:</p>
+    <ul>
+      <li>apparat cheklovi bo‘lsa (protsessor: yadro &lt; 2 yoki ghz &lt; 1.0; RAM &lt; 4; disk &lt; 64; TPM 1.2 yoki yoq; Secure Boot yoq) — «<code>nom: yangilash kerak (protsessor, RAM, …)</code>» (sabablar shu tartibda);</li>
+      <li>aks holda, sozlash kerak bo‘lsa — «<code>nom: sozlash kerak (fTPM yoqish, UEFI rejimi)</code>» (faqat kerakli bandlar, shu tartibda);</li>
+      <li>aks holda — «<code>nom: tayyor</code>».</li>
+    </ul>
+    <p>Oxirida: «<code>Tayyor: a, sozlash: b, yangilash: c</code>». <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-3" data-title="Park rejasi" data-stdin="4\nPC-01 6 3.6 16 256 2.0 bor UEFI\nPC-02 6 3.6 16 256 2.0-ochiq bor Legacy\nPC-03 2 3.0 4 500 1.2 bor Legacy\nPC-04 4 2.8 8 240 2.0-ochiq bor UEFI" data-rows="18">
+    <script type="text/plain" class="kod">
+n = int(input())
+# har bir kompyuterni tasniflang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nPC-01 6 3.6 16 256 2.0 bor UEFI\nPC-02 6 3.6 16 256 2.0-ochiq bor Legacy\nPC-03 2 3.0 4 500 1.2 bor Legacy\nPC-04 4 2.8 8 240 2.0-ochiq bor UEFI","out":"PC-01: tayyor\nPC-02: sozlash kerak (fTPM yoqish, UEFI rejimi)\nPC-03: yangilash kerak (TPM)\nPC-04: sozlash kerak (fTPM yoqish)\nTayyor: 1, sozlash: 2, yangilash: 1"},{"in":"2\nA 1 2.0 2 32 yoq yoq Legacy\nB 8 4.0 32 1000 2.0 bor Legacy","out":"A: yangilash kerak (protsessor, RAM, disk, TPM, Secure Boot)\nB: sozlash kerak (UEFI rejimi)\nTayyor: 0, sozlash: 1, yangilash: 1"},{"in":"1\nX 2 1.0 4 64 2.0 bor UEFI","out":"X: tayyor\nTayyor: 1, sozlash: 0, yangilash: 0","nom":"minimal"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+a = b = c = 0
+for _ in range(n):
+    nom, yadro, ghz, ram, disk, tpm, sb, rejim = input().split()
+    yadro, ghz, ram, disk = int(yadro), float(ghz), int(ram), int(disk)
+    apparat = []
+    if yadro < 2 or ghz < 1.0:
+        apparat.append("protsessor")
+    if ram < 4:
+        apparat.append("RAM")
+    if disk < 64:
+        apparat.append("disk")
+    if tpm in ("1.2", "yoq"):
+        apparat.append("TPM")
+    if sb == "yoq":
+        apparat.append("Secure Boot")
+    if apparat:
+        c += 1
+        print(f"{nom}: yangilash kerak ({', '.join(apparat)})")
+        continue
+    sozlash = []
+    if tpm == "2.0-ochiq":
+        sozlash.append("fTPM yoqish")
+    if rejim == "Legacy":
+        sozlash.append("UEFI rejimi")
+    if sozlash:
+        b += 1
+        print(f"{nom}: sozlash kerak ({', '.join(sozlash)})")
+    else:
+        a += 1
+        print(f"{nom}: tayyor")
+print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Windows 11 uchun minimal operativ xotira qancha?","o":["4 GB","2 GB","8 GB","16 GB"],"a":0,"e":"Minimal talab — 4 GB; qulay ishlash uchun ko‘proq tavsiya etiladi."},
+   {"q":"Toza o‘rnatishda eng xavfli qadam qaysi?","o":["O‘rnatiladigan diskni tanlash va bo‘limlarni o‘chirish","Tilni tanlash","Litsenziyani qabul qilish","Qurilma nomini kiritish"],"a":0,"e":"Noto‘g‘ri disk tanlansa — ma’lumotlar qaytarib bo‘lmas darajada yo‘qolishi mumkin."},
+   {"q":"UEFI/GPT o‘rnatishda Windows avtomatik yaratadigan bo‘limlar qaysilar?","o":["EFI, MSR, asosiy (C:), Recovery","Faqat C:","C: va D:","Swap va boot"],"a":0,"e":"EFI (yuklovchi), MSR (xizmat), asosiy va WinRE uchun Recovery."},
+   {"q":"«This PC can’t run Windows 11» chiqdi, lekin protsessor va RAM yetarli. Birinchi nimani tekshirasiz?","o":["UEFI’da fTPM/PTT va Secure Boot holatini","Disk hajmini","Monitor ruxsatini","Klaviaturani"],"a":0,"e":"Ko‘pincha TPM o‘chirilgan yoki CSM/Legacy rejim yoqilgan bo‘ladi."},
+   {"q":"Qaysi qurilma nomi to‘g‘ri?","o":["TX-LAB-07","TX LAB 07","Kompyuter_sinf_214","12345"],"a":0,"e":"Lotin harflari, raqamlar va chiziqcha; probel, pastki chiziq va faqat raqam — mumkin emas."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Windows 11 ning asosiy tizim talablarini sanang.</summary><p>Mos 64 bitli protsessor (1 GHz+, 2+ yadro), 4 GB RAM, 64 GB disk, UEFI va Secure Boot imkoniyati, TPM 2.0, DirectX 12/WDDM 2.0 grafika, HD displey; Home nashrida dastlabki sozlash uchun Internet va Microsoft hisobi.</p></details>
+    <details class="qa"><summary>O‘rnatish fleshkasini yaratishning qanday usullari bor?</summary><p>Media Creation Tool (fayllarni o‘zi yuklaydi) yoki rasmiy ISO + Rufus (GPT, UEFI non CSM).</p></details>
+    <details class="qa"><summary>Toza o‘rnatish va joyida yangilash farqi nimada?</summary><p>Toza o‘rnatish diskni tozalab noldan o‘rnatadi (fleshkadan); joyida yangilash Windows ichidan ishga tushiriladi va fayllar, dasturlarni saqlaydi.</p></details>
+    <details class="qa"><summary>Disk tanlash bosqichida qanday xavfsizlik choralari ko‘riladi?</summary><p>Zaxira nusxa, boshqa disklarni uzish, diskni hajm va bo‘limlariga qarab aniqlash, faqat tizim diskidagi bo‘limlarni o‘chirish.</p></details>
+    <details class="qa"><summary>OOBE bosqichlarini sanang.</summary><p>Mamlakat/hudud, klaviatura sxemasi, tarmoq, qurilma nomi, hisob (Microsoft yoki tashkilot), Windows Hello PIN, maxfiylik sozlamalari.</p></details>
+    <details class="qa"><summary>Raqamli litsenziya qanday ishlaydi?</summary><p>Faollashtirish qurilma apparatiga bog‘lanadi; xuddi shu nashr qayta o‘rnatilsa, Internetga ulanganda kalitsiz faollashadi.</p></details>
+    <details class="qa"><summary>O‘rnatishdan keyingi dastlabki sozlash ro‘yxatini ayting.</summary><p>Yangilanishlar, drayverlar, faollashtirish holati, vaqt mintaqasi va klaviatura, himoya va BitLocker kaliti, tiklash nuqtasi, hujjatlashtirish.</p></details>
+    <details class="qa"><summary>Talablarga javob bermaydigan kompyuterni qanday tasniflaysiz?</summary><p>Sozlash bilan hal bo‘ladigan (fTPM o‘chiq, Legacy rejim — mbr2gpt bilan GPT/UEFI) va apparat yangilashni talab qiladigan (eski protsessor, TPM 1.2 yoki yo‘q, kam RAM yoki disk) holatlar.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuterga kompleks texnik xizmat ko‘rsatish: apparat diagnostikasi, tozalash, BIOS/UEFI, drayverlar, disklar va operatsion tizimga xizmat ko‘rsatish»</b> (4 soat). Variantingizdagi vaziyat uchun «OT ni qayta o‘rnatish bilan kompleks xizmat» texnologik kartasini tuzing: tayyorgarlik, zaxira, UEFI tekshiruvi, o‘rnatish, drayverlar, dastlabki sozlash, topshirish va hujjatlashtirish — har bir qadam uchun vosita va nazorat mezoni bilan.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis kompyuteri: Windows 10 dan Windows 11 ga toza o‘tkazish, foydalanuvchi hujjatlarini saqlash.",
+   "Talaba noutbuki: virusdan keyin qayta o‘rnatish, BitLocker yoqilgan.",
+   "Kafedra kompyuter sinfi: 20 ta bir xil kompyuterga bir xil sozlamali o‘rnatish rejasi.",
+   "Eski kompyuter: TPM 1.2 — Windows 11 o‘rnatib bo‘lmaydi; muqobil yechimlar tahlili.",
+   "Legacy/MBR rejimdagi Windows 10: mbr2gpt bilan UEFI’ga o‘tkazib, keyin yangilash.",
+   "Montaj stansiyasi: ikki diskli tizim (NVMe — tizim, HDD — loyihalar), xavfsiz qayta o‘rnatish.",
+   "Virtual mashinada o‘quv stendi: Hyper-V 2-avlod, virtual TPM va Secure Boot.",
+   "Mijozning «Windows sekin ishlaydi» shikoyati: qayta o‘rnatish kerakmi yoki tiklash yetadimi — qaror qabul qilish algoritmi.",
+   "Ikki operatsion tizimli kompyuter (Windows + Linux): bo‘limlash va yuklovchi tartibi.",
+   "Qayta o‘rnatishdan keyin faollashmagan Windows: sabablar va hal qilish (nashr, raqamli litsenziya).",
+   "Kichik ofis: Pro nashr, lokal tarmoq, umumiy printer — o‘rnatishdan keyingi sozlash ro‘yxati.",
+   "Windows tiklash imkoniyatlari: «Reset this PC», tiklash nuqtasi va tizim tasviri — qaysi holatda qaysi biri."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Texnologik karta to‘liq: tayyorgarlikdan topshirishgacha, har qadamda vosita va mezon</td><td>2</td></tr>
+    <tr><td>Ma’lumotlar xavfsizligi (zaxira, disklar, BitLocker) to‘g‘ri hisobga olingan</td><td>1</td></tr>
+    <tr><td>Windows 11 talablari va UEFI sozlamalari to‘g‘ri tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, sxema yoki jadval, aniq atamalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Talablar</b>TPM 2.0, UEFI, Secure Boot imkoniyati, 4 GB RAM, 64 GB disk, mos protsessor.</div>
+    <div><b>Ko‘pincha sozlama</b>«Mos emas» xabarining sababi ko‘p hollarda o‘chiq fTPM/PTT yoki Legacy rejim.</div>
+    <div><b>Rasmiy manba</b>Media Creation Tool yoki rasmiy ISO; Rufus’da GPT + UEFI.</div>
+    <div><b>Disk xavfsizligi</b>Zaxira, boshqa disklarni uzish, hajm bo‘yicha aniqlash.</div>
+    <div><b>Avtomatik bo‘limlar</b>Bo‘sh joyga o‘rnatilsa — EFI, MSR, C:, Recovery.</div>
+    <div><b>OOBE</b>Hudud, klaviatura, standart qurilma nomi, hisob, minimal maxfiylik.</div>
+    <div><b>Keyin</b>Yangilanishlar, drayverlar, faollashtirish, tiklash nuqtasi, hujjatlashtirish.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><small>← Oldingi dars</small><b>11-laboratoriya ishi. BIOS/UEFI sozlamalarini tekshirish va yuklanish muammolarini aniqlash</b></a><a class="next" href="13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><small>Keyingi dars →</small><b>13-laboratoriya ishi. Qurilma drayverlarini o‘rnatish, yangilash va muammolarini bartaraf etish. (Device Manager va universal paketlar misolida)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «Kompyuterlarga texnik xizmat ko‘rsatish» fan dasturi (KTXK2606) asosida · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tx26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tx26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tx26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tx26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=7e68ae99"></script>
+</body>
+</html>

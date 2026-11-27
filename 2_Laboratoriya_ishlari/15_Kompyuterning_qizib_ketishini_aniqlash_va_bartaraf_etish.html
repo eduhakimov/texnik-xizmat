@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15-laboratoriya ishi. Kompyuterning qizib ketishini aniqlash va bartaraf etish — Kompyuterlarga texnik xizmat ko‘rsatish</title>
+<meta name="description" content="Yoz, Andijon, xonada +38 °C. Kompyuter o‘yin o‘rtasida «muzlab» qoladi, noutbuk esa tizzada qaynoq choynakdek qiziydi. Bugun siz issiqlik detektivi bo‘lasiz: haroratni o‘lchaysiz, grafikni o‘qiysiz, sababni (chang, termopasta, ventilyator, havo oqimi, fon jarayoni) aniqlaysiz va ta’mirdan keyin nati">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/15_Kompyuterning_qizib_ketishini_aniqlash_va_bartaraf_etish.html">
+<meta name="theme-color" content="#07140E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+
+/* «Servis ustaxonasi — bosma plata ustidagi ta’mir stoli» mavzusi */
+:root{--accent:#4ADE80;--accent-2:#FACC15;--accent-rgb:74,222,128;--bg:#07140E;--bg-2:#0C1E15;--text:#E8F6EE;--text-2:#A7C7B5;--muted:#6C8C7A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Exo 2","Segoe UI",system-ui,sans-serif;--f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"Fira Code",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#15803D;--accent-2:#B45309;--accent-rgb:21,128,61;--bg:#F3F8F4;--bg-2:#E4EFE7;--text:#0E1F15;--text-2:#3A5546;--muted:#698276;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(90deg,rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(900px 440px at 90% -10%,rgba(250,204,21,.08),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"⌁"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+</style>
+</head>
+<body data-prog="ktx">
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "laboratoriya", "num": 15, "prog": "ktx", "title": "Kompyuterning qizib ketishini aniqlash va bartaraf etish", "lead": "Yoz, Andijon, xonada +38 °C. Kompyuter o‘yin o‘rtasida «muzlab» qoladi, noutbuk esa tizzada qaynoq choynakdek qiziydi. Bugun siz <b>issiqlik detektivi</b> bo‘lasiz: haroratni o‘lchaysiz, grafikni o‘qiysiz, sababni (chang, termopasta, ventilyator, havo oqimi, fon jarayoni) aniqlaysiz va ta’mirdan keyin natijani isbotlaysiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["protsessor, videokarta va disk haroratini HWiNFO, Core Temp va BIOS orqali o‘lchab, bo‘sh turish va yuklama rejimlarini solishtira olasiz", "harorat grafigi va sensor ko‘rsatkichlari (ventilyator aylanishi, chastota, yuklama, throttling) bo‘yicha qizib ketish sababini aniqlay olasiz", "kompyuter va noutbukni changdan xavfsiz tozalash hamda termopastani almashtirish tartibini bajara olasiz", "korpus ichidagi havo oqimini (kirish/chiqish ventilyatorlari) to‘g‘ri tashkil eta olasiz", "ta’mirdan oldingi va keyingi o‘lchovlarni jadvalga kiritib, natijani hisobotda asoslay olasiz"], "plan": ["Kompyuterning qizib ketishini aniqlash va bartaraf etish"], "file": "15_Kompyuterning_qizib_ketishini_aniqlash_va_bartaraf_etish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Kompyuterlarga texnik xizmat ko‘rsatish</span></a>
+  <span class="crumb">/ Laboratoriya ishi / 15-laboratoriya ishi</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Laboratoriya ishi · Texnik xizmat · servis</span>
+  <h1>Kompyuterning qizib ketishini aniqlash va bartaraf etish</h1>
+  <p class="lead">Yoz, Andijon, xonada +38 °C. Kompyuter o‘yin o‘rtasida «muzlab» qoladi, noutbuk esa tizzada qaynoq choynakdek qiziydi. Bugun siz <b>issiqlik detektivi</b> bo‘lasiz: haroratni o‘lchaysiz, grafikni o‘qiysiz, sababni (chang, termopasta, ventilyator, havo oqimi, fon jarayoni) aniqlaysiz va ta’mirdan keyin natijani isbotlaysiz.</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>15-laboratoriya ishi</b></span>
+    <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
+    <span class="chip">:ik-asbob: <b>Diagnostika simulyatorlari</b> · ta’mir stoli</span>
+    <span class="chip">⚡ O‘lcha — top — tuzat — isbotla</span>
+  </div>
+  <div class="num">15</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>protsessor, videokarta va disk haroratini HWiNFO, Core Temp va BIOS orqali o‘lchab, bo‘sh turish va yuklama rejimlarini solishtira olasiz</li><li>harorat grafigi va sensor ko‘rsatkichlari (ventilyator aylanishi, chastota, yuklama, throttling) bo‘yicha qizib ketish sababini aniqlay olasiz</li><li>kompyuter va noutbukni changdan xavfsiz tozalash hamda termopastani almashtirish tartibini bajara olasiz</li><li>korpus ichidagi havo oqimini (kirish/chiqish ventilyatorlari) to‘g‘ri tashkil eta olasiz</li><li>ta’mirdan oldingi va keyingi o‘lchovlarni jadvalga kiritib, natijani hisobotda asoslay olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Kompyuterning qizib ketishini aniqlash va bartaraf etish</li></ol></div></div><div class="pyto"><p>Qoidani yodda tuting: <b>bitta raqam emas, grafik gapiradi</b>. Harorat qanchalik tez ko‘tarilgani, qayerda «to‘xtagani» va o‘sha paytda ventilyator, chastota, yuklama nima qilgani — sababni ana shular ko‘rsatadi. Ta’mirdan keyin albatta qayta o‘lchang: o‘lchovsiz «tuzatdim» — bu faqat taxmin.</p></div></section>
+<div class="hook"><b class="q">Nega kompyuter faqat o‘yinda o‘chib qoladi, Word’da esa yo‘q?</b><p>Matn terishda protsessor deyarli «dam oladi» — issiqlik kam ajraladi. O‘yin yoki video montajda esa u to‘liq quvvat bilan ishlaydi va issiqlik bir necha barobar ko‘payadi. Agar sovutish tizimi bu issiqlikni chiqarib ulgurmasa, protsessor avval o‘zini sekinlashtiradi (<b>throttling</b>), keyin esa himoya uchun kompyuterni butunlay o‘chiradi. Demak, nosozlik <b>faqat yuklama ostida</b> ko‘rinadi — va uni topish uchun yuklama berib o‘lchash kerak. Bugungi laboratoriya aynan shu haqda.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuter komponentlarining ortiqcha qizib ketishini o‘lchov asosida aniqlash, sababini sensorlar ko‘rsatkichi va harorat grafigi orqali topish, profilaktik tozalash va termopastani almashtirish ko‘nikmasini hosil qilish hamda natijani qayta o‘lchov bilan tasdiqlash.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Laboratoriya kompyuteri yoki noutbuk; HWiNFO (Sensors-only rejimi), Core Temp, OCCT yoki boshqa stress-test vositasi; BIOS/UEFI apparat monitori; siqilgan havo balloni yoki havo puflagich, yumshoq cho‘tka, izopropil spirt (90% va undan yuqori) va lint qoldirmaydigan salfetka, termopasta, krestsimon otvertka, antistatik bilaguzuk; xona termometri. Shu sahifadagi simulyatorlar.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Korpusni ochishdan oldin kompyuterni o‘chiring va <b>vilkani rozetkadan chiqaring</b>, quvvat tugmasini 5 soniya bosib qolgan zaryadni yo‘qoting. Noutbukda batareyani uzing (ichki batareya bo‘lsa — ulagichini). Antistatik bilaguzuk taqing yoki korpusning bo‘yalmagan metall qismiga tegib turing. Siqilgan havo bilan tozalashda ventilyator parragini barmoq yoki plastik tayoqcha bilan <b>ushlab turing</b> — aks holda u generator kabi aylanib, kuchlanish hosil qilishi va podshipnik shikastlanishi mumkin. Balloni teskari ag‘darmang (suyuq sovuq gaz chiqadi). Izopropil spirt yonuvchan — ochiq olov va ishlayotgan qurilma yonida ishlatmang. Quvvat manbaini (PSU) <b>ochmang</b>: ichidagi kondensatorlar o‘chirilgandan keyin ham xavfli zaryad saqlaydi. Stress-testni 10–15 daqiqadan oshirmang va harorat xavfli darajaga yetsa darhol to‘xtating.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma, harorat me’yorlari jadvali va tayanch iboralar bilan tanishing (10 daqiqa).</li>
+    <li>Real kompyuterda «oldin» o‘lchovlarini bajaring: xona harorati, bo‘sh turish (idle) va 10 daqiqalik yuklama (namunaviy topshiriq 1).</li>
+    <li>«Issiqlik detektivi» simulyatorida 7 ta holatning sababini va ta’mir usulini aniqlang.</li>
+    <li>Havo oqimi trenajyorida korpus ventilyatorlarini to‘g‘ri yo‘naltiring.</li>
+    <li>O‘qituvchi ruxsati bilan tozalash va (kerak bo‘lsa) termopastani almashtirishni bajaring (namunaviy topshiriq 2), so‘ng «keyin» o‘lchovlarini takrorlang.</li>
+    <li>Mustaqil topshiriqlar, Boss level va Mustahkamlash savollarini bajaring; hisobotni tayyorlab Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, laboratoriya ishi nomi, sana, tekshirilgan kompyuter (CPU, kuler turi, korpus/noutbuk modeli)</li>
+    <li data-pts="2">«Oldin/keyin» jadvali: xona harorati, idle va yuklamadagi CPU/GPU harorati (Current/Max), ventilyator aylanishi, chastota, throttling bor-yo‘qligi</li>
+    <li data-pts="1">HWiNFO Sensors oynasining yuklama paytidagi ekran rasmi (ta’mirdan oldin va keyin)</li>
+    <li data-pts="1">Aniqlangan sabab va uning dalillari (qaysi ko‘rsatkich nimani ko‘rsatdi)</li>
+    <li data-pts="1">Bajarilgan ishlar ro‘yxati (tozalash, termopasta, ventilyator, havo oqimi) va rasmlar</li>
+    <li data-pts="1">Simulyator natijalari (7/7 holat va havo oqimi trenajyori) ekran rasmi</li>
+    <li data-pts="1">Xulosa: harorat necha gradusga pasaydi, foydalanuvchiga qanday profilaktika tavsiyasi berasiz (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Throttling (termik cheklash)","d":"Protsessor yoki videokarta harorati chegaraga yetganda o‘z chastotasi va quvvatini avtomatik pasaytirishi. Kompyuter «buzilmaydi», lekin sekinlashadi."},
+   {"t":"TjMax","d":"Kristall (junction) uchun ishlab chiqaruvchi belgilagan eng yuqori ruxsat etilgan harorat. Unga yetganda throttling boshlanadi; undan ham oshsa — favqulodda o‘chish."},
+   {"t":"Idle (bo‘sh turish)","d":"Kompyuter yoqilgan, lekin og‘ir ish bajarmayotgan holat. Idle harorati sovutishning «bazaviy» holatini ko‘rsatadi."},
+   {"t":"Stress-test","d":"Komponentni maksimal yuklab, barqarorlik va haroratni sinash (OCCT, Prime95, AIDA64 System Stability Test va h.k.)."},
+   {"t":"Termopasta (termointerfeys)","d":"Protsessor qopqog‘i va radiator orasidagi mikroskopik bo‘shliqlarni to‘ldirib, issiqlik uzatilishini yaxshilaydigan pasta. Vaqt o‘tishi bilan quriydi."},
+   {"t":"Radiator va issiqlik trubkalari","d":"Issiqlikni protsessordan olib, katta yuzaga tarqatadigan metall qovurg‘alar va ichida suyuqlik bug‘lanib-kondensatsiyalanadigan mis trubkalar (heat pipe)."},
+   {"t":"RPM","d":"Ventilyator (yoki pompa) aylanish tezligi — daqiqasiga aylanishlar soni. 0 RPM yuklama ostida — ventilyator ishlamayapti degani."},
+   {"t":"ΔT (harorat farqi)","d":"Komponent harorati minus xona harorati. Turli kunlarda o‘lchangan natijalarni adolatli solishtirish uchun ΔT ishlatiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>5-ma’ruzada protsessor, sovutish tizimlari va issiqlik muammolarini nazariy jihatdan o‘rgandingiz, 5-laboratoriyada esa Core Temp va HWiNFO bilan haroratni o‘qidingiz. Bugun shu bilimni <b>nosozlikni topish va bartaraf etish</b>ga qo‘llaymiz. Issiqlik yo‘li zanjir kabi: <b>kristall → qopqoq → termopasta → radiator asosi → issiqlik trubkalari → qovurg‘alar → havo → korpusdan tashqariga</b>. Zanjirning qaysi bo‘g‘ini uzilsa, harorat o‘sha joydan «tiqiladi».</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Issiqlik yo‘li zanjiri" style="width:100%;height:auto">
+      <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FACC15"/></marker></defs>
+      <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
+        <rect x="8" y="50" width="100" height="60" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="58" y="76" fill="currentColor">Kristall</text><text x="58" y="94" fill="#FB7185">issiqlik manbai</text>
+        <rect x="132" y="50" width="100" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="182" y="76" fill="currentColor">Termopasta</text><text x="182" y="94" fill="#FACC15">quriydi</text>
+        <rect x="256" y="50" width="110" height="60" rx="10" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="311" y="76" fill="currentColor">Radiator +</text><text x="311" y="94" fill="currentColor">heat pipe</text>
+        <rect x="390" y="50" width="110" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="445" y="76" fill="currentColor">Qovurg‘alar</text><text x="445" y="94" fill="#FACC15">chang to‘sadi</text>
+        <rect x="524" y="50" width="100" height="60" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text x="574" y="76" fill="currentColor">Ventilyator</text><text x="574" y="94" fill="#60A5FA">RPM</text>
+        <rect x="648" y="50" width="104" height="60" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text x="700" y="76" fill="currentColor">Korpus havosi</text><text x="700" y="94" fill="#60A5FA">kirish/chiqish</text>
+        <line x1="108" y1="80" x2="130" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="232" y1="80" x2="254" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="366" y1="80" x2="388" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="500" y1="80" x2="522" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="624" y1="80" x2="646" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <text x="380" y="140" fill="currentColor" opacity=".75">Har bir bo‘g‘in — mumkin bo‘lgan «tiqilish» nuqtasi. Muhit harorati esa butun zanjirning boshlang‘ich nuqtasi.</text>
+      </g>
+    </svg>
+    <figcaption>15.1-rasm. Protsessordan tashqariga issiqlik yo‘li</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Haroratni baholash uchun taxminiy mo‘ljallar (aniq chegarani ishlab chiqaruvchi hujjatidan oling)</div>
+  <table><thead><tr><th>Komponent</th><th>Idle (bo‘sh)</th><th>Uzoq yuklama</th><th>Xavfli zona</th></tr></thead><tbody>
+    <tr><td>Ish stoli CPU</td><td>xona haroratidan 10–25 °C yuqori</td><td>odatda 85 °C dan past bo‘lsa yaxshi</td><td>TjMax ga yaqinlashish (ko‘p modellarda 95–105 °C), throttling</td></tr>
+    <tr><td>Noutbuk CPU</td><td>40–60 °C atrofida</td><td>90 °C atrofi ham uchraydi (ixcham sovutish)</td><td>doimiy TjMax va «Thermal throttling: Yes»</td></tr>
+    <tr><td>Videokarta (GPU)</td><td>30–50 °C (ventilyatorlar to‘xtab turishi mumkin)</td><td>odatda 85 °C gacha</td><td>ishlab chiqaruvchi chegarasi, chastota keskin tushishi</td></tr>
+    <tr><td>HDD</td><td>30–40 °C</td><td>45 °C gacha</td><td>50 °C dan yuqori — umrini qisqartiradi</td></tr>
+    <tr><td>NVMe SSD</td><td>30–50 °C</td><td>70 °C gacha</td><td>70–80 °C dan yuqorida o‘z tezligini pasaytiradi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Muhim:</b> ventilyator «0 RPM» ko‘rsatishi har doim nosozlik emas. Ko‘plab videokartalar va ba’zi blok ventilyatorlari past haroratda ataylab to‘xtaydi (passiv rejim). Nosozlik belgisi — <b>yuklama ostida, harorat ko‘tarilganda ham</b> 0 RPM.</div>
+  <div class="hayot">
+    <div><span class="e">:ik-quyosh:</span><b>Yozgi saraton</b>Xona +38 °C bo‘lsa, protsessor ham avtomatik ravishda ~15 °C issiqroq bo‘ladi. Sovutish tizimi havoni faqat xona haroratigacha sovita oladi, undan past emas.</div>
+    <div><span class="e">:ik-oyin:</span><b>Internet-kafe</b>Kun bo‘yi o‘yin — kun bo‘yi to‘liq yuklama. Chang bir necha oyda radiator qovurg‘alarini «kigiz»dek qoplab oladi.</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Yotoqxonada noutbuk</b>Adyol yoki yostiq ustida pastki havo kirish teshiklari yopiladi — sovutish tizimi «nafas ololmaydi».</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"Sovutish tizimi protsessorni xona haroratidan ham pastroq sovita oladi.","a":false,"e":"Havo bilan sovutish (va oddiy suyuqlik bilan sovutish) issiqlikni havoga beradi, shuning uchun komponent harorati xona haroratidan past bo‘la olmaydi."},
+   {"s":"Throttling — protsessor o‘zini himoya qilib chastotasini pasaytirishi.","a":true,"e":"Bu himoya mexanizmi: unumdorlik tushadi, lekin kristall shikastlanmaydi."},
+   {"s":"Idle haroratining o‘zi bilan qizib ketish sababini doim aniqlash mumkin.","a":false,"e":"Ko‘p nosozliklar faqat yuklama ostida ko‘rinadi. Shuning uchun idle va stress-test natijalari solishtiriladi."},
+   {"s":"Termopastani qancha qalin surtsak, issiqlik shuncha yaxshi o‘tadi.","a":false,"e":"Termopasta metalldan yomonroq o‘tkazadi; u faqat mikro-bo‘shliqlarni to‘ldirishi kerak. Ortiqcha qatlam aksincha haroratni oshiradi."},
+   {"s":"Turli kunlardagi o‘lchovlarni solishtirishda ΔT (komponent − xona) qulayroq.","a":true,"e":"Xona harorati o‘zgaradi; ΔT esa sovutish tizimining o‘z samaradorligini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qizib ketishni aniqlash" data-sub="15.1-mavzu">
+  <h2>Kompyuterning qizib ketishini aniqlash va bartaraf etish</h2>
+  <p class="lead-p">Ish uch bosqichdan iborat: <b>o‘lchash</b> (oldin), <b>tashxis va ta’mir</b>, <b>qayta o‘lchash</b> (keyin). Avval real kompyuterda qadamlarni bajaramiz, so‘ng simulyatorda yetti xil «bemor» bilan tashxis qo‘yishni mashq qilamiz.</p>
+
+  <h3>Namunaviy topshiriq 1. «Oldin» o‘lchovlari: idle va yuklama</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muhitni yozib oling</div><p>Xona haroratini termometr bilan o‘lchang (masalan, 26 °C). Kompyuter kamida 10 daqiqa yoqilgan va barcha og‘ir dasturlar yopilgan bo‘lsin. Ctrl+Shift+Esc → Task Manager’da CPU yuklamasi bir necha foizdan oshmasligini tekshiring.</p></li>
+    <li><div class="st-title">HWiNFO’ni Sensors-only rejimida oching</div><p>Ishga tushirishda <b>Sensors-only</b> belgisini qo‘yib Start bosing. Oynada <b>Current, Minimum, Maximum, Average</b> ustunlari bor. Pastdagi soat belgili tugma bilan (Reset) Min/Max qiymatlarni nolga qaytaring.</p></li>
+    <li><div class="st-title">Kerakli qatorlarni toping</div><p><b>CPU Package</b> (yoki <b>CPU (Tctl/Tdie)</b> — AMD’da), yadrolar harorati, <b>Core Thermal Throttling</b> yoki shunga o‘xshash «Yes/No» qatori, <b>CPU fan</b> RPM, yadrolar chastotasi (Core Clocks), <b>Total CPU Usage</b>, GPU Temperature, disk haroratlari. Ularni sichqonchaning o‘ng tugmasi bilan ajratib qo‘yish mumkin.</p></li>
+    <li><div class="st-title">Idle qiymatlarini yozing</div><p>2–3 daqiqa kuting va Current hamda Average qiymatlarini jadvalga yozing. Masalan: CPU 42 °C, fan 900 RPM, yuklama 3%.</p></li>
+    <li><div class="st-title">Yuklama bering</div><p>OCCT’da CPU testini (yoki boshqa stress-test vositasini) 10 daqiqaga ishga tushiring. HWiNFO yonida ochiq tursin. Harorat TjMax ga yaqinlashsa yoki kompyuter g‘alati ishlay boshlasa — testni <b>darhol to‘xtating</b>: bu allaqachon tashxis!</p></li>
+    <li><div class="st-title">Yuklama natijalarini yozing</div><p>Maximum va oxirgi daqiqalardagi Current qiymatlari, throttling ko‘rsatkichi, chastota pasaydimi, ventilyator necha RPM gacha chiqdi. Harorat qanchalik <b>tez</b> ko‘tarilganini ham belgilang (masalan, «20 soniyada 90 °C»).</p></li>
+    <li><div class="st-title">ΔT ni hisoblang</div><p>ΔT = CPU harorati − xona harorati. Masalan, yuklamada 88 °C va xona 26 °C bo‘lsa, ΔT = 62 °C. Ta’mirdan keyin aynan shu ko‘rsatkichni solishtirasiz.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>HWiNFO — Sensors (namuna, yuklama 10-daqiqasi)</span></div><pre>Sensor                          Current     Minimum     Maximum     Average
+CPU Package                       97 °C       41 °C      100 °C       84 °C
+Core Thermal Throttling            Yes          No         Yes
+Core Clocks (avg)               2 390 MHz   800 MHz    4 300 MHz   3 120 MHz
+Total CPU Usage                   100 %        1 %        100 %        78 %
+CPU                              2 180 RPM    840 RPM   2 210 RPM   1 760 RPM
+GPU Temperature                    51 °C       38 °C       53 °C       47 °C</pre></div>
+  <p>Bu namunani o‘qing: harorat 100 °C gacha chiqqan, throttling «Yes», chastota 4300 dan 2390 MHz ga tushgan, ventilyator esa <b>maksimumda</b> aylanyapti. Demak, ventilyator ishlaydi, lekin issiqlik radiatordan chiqmayapti — shubha <b>chang</b> yoki <b>termopasta</b>ga. Qaysi biri ekanini harorat ko‘tarilish tezligi ajratadi (simulyatorda ko‘rasiz).</p>
+
+  <h3>Laboratoriya: «Issiqlik detektivi»</h3>
+  <p>Har bir holat — servis markaziga kelgan haqiqiy shikoyatga o‘xshash. Holatni tanlang, <b>Idle</b> va <b>Stress-test</b> tugmalari bilan grafik oling, sensorlar jadvalini o‘qing. So‘ng <b>sabab</b> va <b>ta’mir usuli</b>ni tanlab, «Tashxisni tekshirish»ni bosing. To‘g‘ri bo‘lsa, ta’mirdan keyingi grafik yashil chiziq bilan chiziladi.</p>
+  <div class="card" id="a15-det">
+    <style>
+      #a15-det .a15-cases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a15-det .a15-cases button{min-width:42px}
+      #a15-det .a15-cases button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a15-det .a15-cases button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a15-det .a15-ticket{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin:6px 0 10px}
+      #a15-det .a15-g{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+      @media (max-width:720px){#a15-det .a15-g{grid-template-columns:1fr}}
+      #a15-det svg{width:100%;height:auto;background:rgba(0,0,0,.18);border-radius:12px;border:1px solid var(--line)}
+      #a15-det table{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+      #a15-det td{padding:4px 6px;border-bottom:1px solid var(--line)}
+      #a15-det td:last-child{text-align:right;font-weight:600}
+      #a15-det select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit}
+      #a15-det .a15-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media (max-width:560px){#a15-det .a15-sel{grid-template-columns:1fr}}
+      #a15-det .a15-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);min-height:44px}
+      #a15-det .a15-out.ok{border:1px solid var(--ok)} #a15-det .a15-out.bad{border:1px solid var(--bad)}
+      #a15-det .hot{color:var(--bad)} #a15-det .warm{color:var(--warn)}
+    </style>
+    <h4 style="margin-top:0">:ik-olov: Issiqlik detektivi — <span class="a15-score">0 / 7</span> holat hal qilindi</h4>
+    <div class="a15-cases"></div>
+    <div class="a15-ticket"></div>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm a15-idle" type="button">:ik-pauza: Idle (3 daqiqa)</button><button class="btn sm primary a15-load" type="button">:ik-olov: Stress-test (10 daqiqa)</button></div>
+    <div class="a15-g">
+      <div><svg class="a15-svg" viewBox="0 0 420 230" aria-label="Harorat grafigi"></svg></div>
+      <div><table class="a15-tab"><tbody></tbody></table></div>
+    </div>
+    <div class="a15-sel">
+      <label>Sabab:<select class="a15-c"><option value="">— tanlang —</option></select></label>
+      <label>Ta’mir usuli:<select class="a15-f"><option value="">— tanlang —</option></select></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a15-chk" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+    <div class="a15-out">Avval holatni tanlang va o‘lchov o‘tkazing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-det'); if(!w) return;
+    var CAUSES=[['dust','Radiator va ventilyator chang bilan to‘lgan'],['paste','Termopasta qurigan / kontakt yomon'],['fan','CPU ventilyatori ishlamayapti'],['vent','Havo kirish teshiklari to‘silgan'],['proc','Fon jarayoni protsessorni yuklayapti'],['room','Xona (muhit) harorati juda yuqori'],['pump','AIO suyuqlik sovutgich pompasi ishlamayapti']];
+    var FIXES=[['clean','Siqilgan havo va cho‘tka bilan tozalash'],['repaste','Termopastani tozalab, yangisini surtish'],['fanrep','Ventilyatorni CPU_FAN ga ulash yoki almashtirish'],['flat','Qattiq tekis sirtga qo‘yish, sovutish taglik'],['kill','Task Manager’da jarayonni topish + antivirus skaneri'],['aircon','Xonani shamollatish/konditsioner, ish vaqtini moslash'],['pumpfix','Pompa ulanishini (AIO_PUMP) tekshirish yoki AIO ni almashtirish'],['bios','BIOS’da kuchlanishni oshirish']];
+    // a: xona, i: idle, L: yuklama maqsadi, tau: soniyalarda, rpmI/rpmL, loadI: idle yuklama
+    var C=[
+      {t:'Ish stoli, internet-kafe. «3 yildan beri ochilmagan. O‘yinda 15–20 daqiqadan keyin qotadi.» Xona 27 °C.',a:27,i:52,L:104,tau:150,rpmI:1300,rpmL:2200,loadI:3,c:'dust',f:'clean',after:[38,78,90]},
+      {t:'Ish stoli, 5 yillik. «Stress-test boshlanishi bilan harorat bir zumda sakraydi.» Kuler yangi tozalangan. Xona 25 °C.',a:25,i:49,L:108,tau:12,rpmI:1100,rpmL:2150,loadI:2,c:'paste',f:'repaste',after:[36,74,40]},
+      {t:'Ish stoli. «Yoqilgandan keyin bir necha daqiqada o‘chib qoladi, ichidan shovqin yo‘q.» Xona 24 °C.',a:24,i:71,L:115,tau:35,rpmI:0,rpmL:0,loadI:3,c:'fan',f:'fanrep',after:[35,76,60]},
+      {t:'Noutbuk, yotoqxona. «Karavotda, adyol ustida ishlataman. Video montajda juda qiziydi va ventilyator «uvillaydi».» Xona 26 °C.',a:26,i:61,L:102,tau:60,rpmI:3200,rpmL:5400,loadI:4,c:'vent',f:'flat',after:[46,86,70]},
+      {t:'Ish stoli, ofis. «Hech narsa ochmasam ham ventilyator baland ishlaydi, kompyuter sekin.» Xona 25 °C.',a:25,i:84,L:92,tau:90,rpmI:2050,rpmL:2150,loadI:98,c:'proc',f:'kill',after:[37,79,90]},
+      {t:'Ish stoli, iyul oyi, konditsionersiz o‘quv xonasi. Kuler toza, termopasta yangi. Xona 38 °C.',a:38,i:58,L:99,tau:110,rpmI:1500,rpmL:2200,loadI:3,c:'room',f:'aircon',after:[45,84,100]},
+      {t:'Ish stoli, AIO suyuqlik sovutgich. «Radiator ventilyatorlari aylanadi, lekin protsessor tez qiziydi.» Xona 25 °C.',a:25,i:66,L:110,tau:25,rpmI:1200,rpmL:2000,loadI:2,c:'pump',f:'pumpfix',pump:true,after:[34,72,60]}
+    ];
+    var cur=0, solved={}, mode=null, fixed=false;
+    var cs=w.querySelector('.a15-c'), fs=w.querySelector('.a15-f'), out=w.querySelector('.a15-out'), svg=w.querySelector('.a15-svg'), tb=w.querySelector('.a15-tab tbody');
+    CAUSES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];cs.appendChild(o);});
+    FIXES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];fs.appendChild(o);});
+    var bx=w.querySelector('.a15-cases');
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'';b.addEventListener('click',function(){pick(k);});bx.appendChild(b);});
+    function series(c,load,after){
+      var pts=[], dur=load?600:180, T=c.i, tgt;
+      for(var s=0;s<=dur;s+=10){
+        if(after){ var ti=after[0], tl=after[1]; tgt= load? tl : ti; T = load ? ti+(tl-ti)*(1-Math.exp(-s/after[2])) : ti+Math.sin(s/30)*0.6; }
+        else if(load){ tgt=c.L; T=c.i+(tgt-c.i)*(1-Math.exp(-s/c.tau)); if(T>98) T=98+Math.sin(s/7)*1.6; }
+        else { T=c.i+Math.sin(s/25)*0.8+(c.loadI>50?Math.sin(s/9)*1.2:0); }
+        pts.push([s,T]);
+      }
+      return pts;
+    }
+    function draw(){
+      var c=C[cur], h='';
+      var X=function(s,d){return 40+s/d*370;}, Y=function(t){return 210-(t-20)/(110-20)*195;};
+      for(var t=20;t<=110;t+=10){h+='<line x1="40" x2="410" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="rgba(255,255,255,.08)"/><text x="34" y="'+(Y(t)+4)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+t+'</text>';}
+      h+='<line x1="40" x2="410" y1="'+Y(95)+'" y2="'+Y(95)+'" stroke="#FB7185" stroke-dasharray="5 4"/><text x="408" y="'+(Y(95)-4)+'" font-size="10" text-anchor="end" fill="#FB7185">throttling zonasi (taxm.)</text>';
+      h+='<line x1="40" x2="410" y1="'+Y(c.a)+'" y2="'+Y(c.a)+'" stroke="#60A5FA" stroke-dasharray="2 4"/><text x="44" y="'+(Y(c.a)-4)+'" font-size="10" fill="#60A5FA">xona '+c.a+' °C</text>';
+      if(mode){
+        var d=mode==='load'?600:180, p=series(c,mode==='load',null);
+        h+='<polyline fill="none" stroke="#FACC15" stroke-width="2.2" points="'+p.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';
+        if(fixed){ var p2=series(c,mode==='load',c.after); h+='<polyline fill="none" stroke="#4ADE80" stroke-width="2.4" points="'+p2.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/><text x="408" y="226" font-size="10" text-anchor="end" fill="#4ADE80">yashil — ta’mirdan keyin</text>'; }
+        h+='<text x="225" y="226" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">vaqt: 0 … '+(d/60)+' daqiqa · sariq — CPU Package, °C</text>';
+      } else h+='<text x="225" y="115" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">O‘lchovni boshlang</text>';
+      svg.innerHTML=h;
+      var rows=[];
+      if(mode){
+        var p3=series(c,mode==='load',null), mx=0, last=p3[p3.length-1][1]; p3.forEach(function(q){if(q[1]>mx)mx=q[1];});
+        var thr=mode==='load'&&mx>=97, load=mode==='load'?100:c.loadI, rpm=mode==='load'?c.rpmL:c.rpmI;
+        var clk=thr?Math.round(4300-(mx-95)*260):(load>50?4200:1200);
+        if(c.c==='fan'&&mode==='load') { rows.push(['Holat','<span class="hot">~3 daqiqada favqulodda o‘chdi</span>']); }
+        rows.push(['CPU Package (Current)',cls(last)+'°C</span>']);
+        rows.push(['CPU Package (Max)',cls(mx)+'°C</span>']);
+        rows.push(['Thermal Throttling',thr?'<span class="hot">Yes</span>':'No']);
+        rows.push(['Core Clocks (o‘rt.)',clk+' MHz']);
+        rows.push(['Total CPU Usage',load+' %']);
+        rows.push([c.pump?'Radiator fan':'CPU fan',(rpm===0?'<span class="hot">0 RPM</span>':rpm+' RPM')]);
+        if(c.pump) rows.push(['Pump (AIO_PUMP)','<span class="hot">0 RPM</span>']);
+        rows.push(['Xona harorati',c.a+' °C']);
+        rows.push(['ΔT (Max − xona)',Math.round(mx-c.a)+' °C']);
+      } else rows.push(['Sensorlar','o‘lchov kutilmoqda']);
+      tb.innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+    }
+    function cls(t){t=Math.round(t);return '<span class="'+(t>=95?'hot':t>=80?'warm':'')+'">'+t+' ';}
+    function pick(k){cur=k;mode=null;fixed=!!solved[k];cs.value='';fs.value='';
+      [].forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!solved[j]);});
+      w.querySelector('.a15-ticket').innerHTML='<b>Shikoyat #'+(k+1)+':</b> '+C[k].t;
+      out.className='a15-out'; out.textContent=solved[k]?'Bu holat hal qilingan. Grafiklarni qayta ko‘rishingiz mumkin.':'O‘lchov o‘tkazing: avval Idle, keyin Stress-test.'; draw();}
+    w.querySelector('.a15-idle').addEventListener('click',function(){mode='idle';draw();});
+    w.querySelector('.a15-load').addEventListener('click',function(){mode='load';draw();});
+    var HINT={dust:'Ventilyator maksimumda aylansa ham harorat <b>sekin, lekin to‘xtovsiz</b> ko‘tariladi — issiqlik radiatordan havoga o‘tmayapti.',paste:'Harorat bir necha <b>soniyada</b> sakraydi: issiqlik kristalldan radiatorga yetib bormayapti. Kuler esa toza.',fan:'Ventilyator yuklamada ham <b>0 RPM</b>. Idle harorati ham juda yuqori.',vent:'Noutbuk yumshoq sirtda — pastki havo kirish teshiklari yopilgan, ventilyator havo «so‘ra olmaydi».',proc:'Siz hech narsa ishga tushirmagan Idle rejimida ham yuklama <b>~100%</b>. Bu sovutish emas, dasturiy muammo.',room:'ΔT me’yorida, lekin xona 38 °C — butun grafik yuqoriga «surilgan».',pump:'Ventilyatorlar aylanadi, lekin <b>pompa 0 RPM</b>: suyuqlik aylanmayapti, issiqlik radiatorga yetmaydi.'};
+    w.querySelector('.a15-chk').addEventListener('click',function(){
+      var c=C[cur];
+      if(!mode){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Tashxisdan oldin kamida bitta o‘lchov o‘tkazing — o‘lchovsiz tashxis taxmindir.';return;}
+      if(!cs.value||!fs.value){out.className='a15-out bad';out.textContent='Sabab va ta’mir usulini tanlang.';return;}
+      if(fs.value==='bios'){out.className='a15-out bad';out.innerHTML=':ik-xato: Kuchlanishni oshirish issiqlikni <b>ko‘paytiradi</b>! Qizib ketayotgan tizimda bu xavfli.';return;}
+      if(cs.value===c.c&&fs.value===c.f){solved[cur]=true;fixed=true;mode='load';draw();
+        var n=Object.keys(solved).length; w.querySelector('.a15-score').textContent=n+' / 7';
+        bx.children[cur].classList.add('ok');
+        out.className='a15-out ok';out.innerHTML=':ik-ok: To‘g‘ri! '+HINT[c.c]+' Ta’mirdan keyin yuklamadagi maksimum ≈ '+c.after[1]+' °C (yashil chiziq).'+(n===7?' <b>Barcha 7 holat hal qilindi — ekran rasmini hisobotga qo‘shing!</b>':'');}
+      else if(cs.value===c.c){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Sabab to‘g‘ri, lekin ta’mir usuli unga mos emas. Sababni bartaraf etadigan amalni tanlang.';}
+      else {out.className='a15-out bad';out.innerHTML=':ik-xato: Sabab noto‘g‘ri. Ma’lumotlarni qayta ko‘ring: ventilyator RPM, Idle dagi yuklama, harorat qanchalik <b>tez</b> ko‘tarilgani, xona harorati.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Tozalash va termopastani almashtirish</h3>
+  <p>O‘lchov «chang» yoki «termopasta»ni ko‘rsatsa, ta’mirga o‘tamiz. Laboratoriyada buni faqat o‘qituvchi ruxsati bilan va o‘quv kompyuterida bajaring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Tayyorgarlik</div><p>Kompyuterni o‘chiring, vilkani chiqaring, quvvat tugmasini 5 soniya bosing. Antistatik bilaguzuk taqing. Ish joyiga gazeta yoki karton to‘shang — chang ko‘p chiqadi. Mumkin bo‘lsa, tozalashni xonadan tashqarida bajaring.</p></li>
+    <li><div class="st-title">Ichini rasmga oling</div><p>Korpus yon qopqog‘ini oching va ventilyator kabellari qaysi ulagichga (CPU_FAN, SYS_FAN, AIO_PUMP) ulanganini rasmga oling. Keyin qayta yig‘ishda adashmaysiz.</p></li>
+    <li><div class="st-title">Changni chiqaring</div><p>Ventilyator parragini ushlab turib, siqilgan havoni radiator qovurg‘alari orqali <b>havo oqimiga teskari</b> yo‘nalishda qisqa-qisqa puflang. Korpus filtrlari, blok ventilyatori panjarasi va videokarta radiatorini ham tozalang. Yopishgan changni yumshoq cho‘tka bilan ajrating.</p></li>
+    <li><div class="st-title">Kulerni yeching</div><p>Kuler kabelini CPU_FAN dan uzing. Vintlarni <b>diagonal tartibda</b> (krest shaklida) yarim aylanishdan bo‘shating. Kuler yopishib qolgan bo‘lsa, uni tortmang — sekin buring: qattiq tortsangiz, ayniqsa AMD AM4 kabi ba’zi platformalarda protsessor ham uyasidan sug‘urilib chiqishi mumkin. Shu sababli tozalashdan oldin kompyuterni 5 daqiqa ishlatib, pastani yumshatish foydali.</p></li>
+    <li><div class="st-title">Eski pastani tozalang</div><p>Protsessor qopqog‘i va radiator asosidan eski pastani salfetka va izopropil spirt bilan to‘liq artib oling. Pasta uyaga yoki kontaktlarga tushmasin. Yuzalar yaltiroq va quruq bo‘lishi kerak.</p></li>
+    <li><div class="st-title">Yangi pasta surting</div><p>Qopqoq markaziga no‘xatdek (yoki ishlab chiqaruvchi tavsiyasi bo‘yicha chiziq/«X» shaklida) yupqa miqdor qo‘ying. Kuler bosimi uni o‘zi tekis yoyadi. Ko‘p surtmang — ortiqchasi chetga oqib chiqadi va foyda bermaydi.</p></li>
+    <li><div class="st-title">Kulerni joyiga qo‘ying</div><p>Kulerni to‘g‘ri tushiring (qimirlatmasdan), vintlarni yana diagonal tartibda, bir tekis va bir necha bosqichda torting. Ventilyator kabelini CPU_FAN ga ulang.</p></li>
+    <li><div class="st-title">Tekshiring va qayta o‘lchang</div><p>Yoqing, BIOS’da CPU harorati va CPU fan RPM ni ko‘ring, keyin Windows’da 1-namunaviy topshiriqdagi idle va yuklama o‘lchovlarini aynan takrorlang. ΔT ni solishtiring.</p></li>
+  </ol>
+  <div class="callout tip"><b>Noutbukda</b> pastki qopqoqni yechishdan oldin kafolat muhrlari va ishlab chiqaruvchi xizmat qo‘llanmasini tekshiring. Ko‘p noutbuklarda bir nechta vint rezina oyoqchalar ostida yashiringan; plastik «zashyolka»larni plastik kurakcha bilan oching. Noutbuk ventilyatoriga ko‘pincha havo puflash yetarli emas — chang «kigiz» bo‘lib radiator kirish joyida yig‘iladi va uni faqat ventilyatorni yechib olish mumkin.</div>
+
+  <h3>Laboratoriya: korpus havo oqimi trenajyori</h3>
+  <p>Korpusda 4 ta ventilyator joyi bor. Har birini bosib rejimini almashtiring: <b>kirish</b> (havoni ichga so‘radi), <b>chiqish</b> (tashqariga haydaydi) yoki <b>o‘chiq</b>. Maqsad: sovuq havo old/pastdan kirib, issiq havo orqa/yuqoridan chiqsin, kirish oqimi chiqishdan bir oz ko‘p (yengil musbat bosim — chang filtrlar orqali kiradi) bo‘lsin.</p>
+  <div class="card" id="a15-air">
+    <style>
+      #a15-air .a15-box{position:relative;max-width:420px;margin:0 auto}
+      #a15-air svg{width:100%;height:auto}
+      #a15-air .a15-fan{cursor:pointer}
+      #a15-air .a15-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #a15-air .a15-msg.ok{border:1px solid var(--ok)} #a15-air .a15-msg.bad{border:1px solid var(--bad)}
+      #a15-air .a15-leg{font-size:.88rem;color:var(--text-2);text-align:center}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Havo oqimi: ventilyatorlarni bosing</h4>
+    <div class="a15-box"><svg viewBox="0 0 400 300" aria-label="Korpus sxemasi"></svg></div>
+    <p class="a15-leg">Ko‘k — kirish, qizil — chiqish, kulrang — o‘chiq. Protsessor kuleri markazda, videokarta pastda.</p>
+    <div class="row"><button class="btn sm primary a15-ach" type="button">:ik-tekshir: Havo oqimini tekshirish</button><button class="btn sm a15-ars" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="a15-msg">Ventilyatorlarni bosib rejimni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-air'); if(!w) return;
+    var svg=w.querySelector('svg'), msg=w.querySelector('.a15-msg');
+    var F=[{k:'front1',x:30,y:110,n:'Old (yuqori)'},{k:'front2',x:30,y:200,n:'Old (pastki)'},{k:'rear',x:370,y:90,n:'Orqa'},{k:'top',x:250,y:22,n:'Yuqori'}];
+    var START=['out','off','in','in'], st=START.slice();
+    var COL={in:'#60A5FA',out:'#FB7185',off:'#6C8C7A'}, TXT={in:'kirish',out:'chiqish',off:'o‘chiq'};
+    function draw(){
+      var h='<rect x="20" y="10" width="360" height="280" rx="14" fill="rgba(255,255,255,.03)" stroke="currentColor" stroke-opacity=".35"/>';
+      h+='<rect x="160" y="80" width="90" height="70" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="120" font-size="12" text-anchor="middle" fill="currentColor">CPU kuler</text>';
+      h+='<rect x="110" y="200" width="200" height="34" rx="6" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="210" y="222" font-size="12" text-anchor="middle" fill="currentColor">Videokarta</text>';
+      h+='<rect x="250" y="250" width="110" height="32" rx="6" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-opacity=".3"/><text x="305" y="270" font-size="11" text-anchor="middle" fill="currentColor">PSU (o‘z havosi)</text>';
+      F.forEach(function(f,i){var s=st[i], c=COL[s];
+        h+='<g class="a15-fan" data-i="'+i+'"><circle cx="'+f.x+'" cy="'+f.y+'" r="22" fill="'+c+'" fill-opacity=".25" stroke="'+c+'" stroke-width="2"/>';
+        var arrow='';
+        if(s!=='off'){ var inw = s==='in'; var dx=0,dy=0;
+          if(f.k==='front1'||f.k==='front2'){dx=inw?1:-1;} else if(f.k==='rear'){dx=inw?-1:1;} else {dy=inw?1:-1;}
+          var x1=f.x-dx*14, y1=f.y-dy*14, x2=f.x+dx*14, y2=f.y+dy*14;
+          arrow='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="'+c+'"/>'; }
+        h+=arrow+'<text x="'+f.x+'" y="'+(f.y+(f.k==='top'?36:38))+'" font-size="10" text-anchor="middle" fill="currentColor">'+f.n+': '+TXT[s]+'</text></g>';
+      });
+      svg.innerHTML=h;
+      [].forEach.call(svg.querySelectorAll('.a15-fan'),function(g){g.addEventListener('click',function(){var i=+g.getAttribute('data-i');st[i]=st[i]==='in'?'out':st[i]==='out'?'off':'in';draw();});});
+    }
+    w.querySelector('.a15-ars').addEventListener('click',function(){st=START.slice();draw();msg.className='a15-msg';msg.textContent='Boshlang‘ich holat tiklandi.';});
+    w.querySelector('.a15-ach').addEventListener('click',function(){
+      var nin=0,nout=0,err=[];
+      st.forEach(function(s){if(s==='in')nin++;if(s==='out')nout++;});
+      if(st[0]!=='in'&&st[1]!=='in') err.push('Old panel orqali sovuq havo kirmayapti — videokarta va CPU «issiq havo» bilan sovutilyapti.');
+      if(st[0]==='out'||st[1]==='out') err.push('Old ventilyatorni chiqishga qo‘yish tabiiy oqimga (pastdan-oldidan kirish, yuqori-orqadan chiqish) qarshi.');
+      if(st[2]==='in') err.push('Orqa ventilyator CPU kuleri chiqargan issiq havoni yana ichga qaytaradi.');
+      if(st[3]==='in') err.push('Issiq havo yuqoriga ko‘tariladi; yuqori ventilyator uni chiqarishi kerak.');
+      if(nout===0) err.push('Chiqish ventilyatori yo‘q — issiq havo korpusda «tiqiladi».');
+      if(nin<nout) err.push('Kirish oqimi chiqishdan kam (manfiy bosim): havo filtrsiz tirqishlardan so‘rilib, chang ko‘payadi.');
+      if(err.length){msg.className='a15-msg bad';msg.innerHTML=':ik-xato: '+err.join('<br>');}
+      else {msg.className='a15-msg ok';msg.innerHTML=':ik-ok: Ajoyib! Kirish: '+nin+', chiqish: '+nout+'. Sovuq havo oldidan kirib, CPU va videokartadan o‘tib, orqa/yuqoridan chiqadi'+(nin>nout?'; yengil musbat bosim changni filtrlar orqali ushlaydi.':'.');}
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Ta’mir natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Faqat dasturiy «sovutish»","task":"<p>Foydalanuvchi internetdan «CPU Cooler Booster» degan dasturni o‘rnatdi. Kompyuter radiatori chang bilan to‘la.</p>","predict":{"q":"Yuklamadagi harorat qanday o‘zgaradi?","o":["10–15 °C pasayadi","Deyarli o‘zgarmaydi","Ikki barobar pasayadi","Kompyuter umuman qizimaydi"],"a":1},"result":"Harorat amalda o‘zgarmaydi","why":"Issiqlik — fizik jarayon. Radiatordagi chang havo oqimini to‘sib turgan ekan, hech qanday dastur issiqlikni chiqarib yubora olmaydi. Bunday «boosterlar» ko‘pincha keraksiz reklama dasturi bo‘lib chiqadi.","more":"Dasturiy yo‘l bilan faqat issiqlik <b>manbaini</b> kamaytirish mumkin: keraksiz jarayonni yopish, quvvat rejimini o‘zgartirish."},
+   {"t":"Ortiqcha termopasta","task":"<p>Talaba termopastani «ko‘proq — yaxshiroq» deb butun qopqoq va atrofiga qalin qilib surtdi.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Harorat eng past bo‘ladi","Harorat yupqa qatlamdagidan biroz yuqori bo‘ladi, pasta chetga oqadi","Kompyuter yoqilmaydi","Throttling butunlay yo‘qoladi"],"a":1},"result":"Harorat yupqa qatlamdagidan yomonroq, ortiqchasi chetga chiqadi","why":"Termopasta issiqlikni metalldan ancha yomon o‘tkazadi. Uning vazifasi — mikroskopik bo‘shliqlarni to‘ldirish, qalin qatlam yaratish emas.","more":"Elektr o‘tkazuvchi (masalan, suyuq metall) pastalar chetga oqsa qisqa tutashuv xavfi ham bor."},
+   {"t":"Konditsionerli xona","task":"<p>Tozalanmagan kompyuter 34 °C xonada yuklamada 96 °C ko‘rsatdi. Uni 22 °C li konditsionerli xonaga ko‘chirishdi, boshqa hech narsa qilinmadi.</p>","predict":{"q":"Taxminiy yangi maksimal harorat?","o":["~96 °C (o‘zgarmaydi)","~84 °C atrofida","~60 °C","~22 °C"],"a":1},"result":"Taxminan 84 °C atrofida","why":"Sovutish tizimi xuddi shu ΔT ni (≈62 °C) saqlaydi: 22 + 62 ≈ 84 °C. Xona 12 °C sovuqroq — protsessor ham shuncha sovuqroq.","more":"Lekin bu chang muammosini yo‘qotmaydi — faqat «yashiradi». ΔT ni pasaytirish uchun baribir tozalash kerak."},
+   {"t":"Kuler kabeli SYS_FAN ga ulangan","task":"<p>Yig‘ishda CPU kuler kabeli CPU_FAN o‘rniga SYS_FAN ulagichiga ulandi. Kompyuter yoqilganda ekranda ogohlantirish chiqdi.</p>","predict":{"q":"Ehtimoliy ogohlantirish qanday?","o":["CPU Fan Error!","No bootable device","DRAM Error","Keyboard not found"],"a":0},"result":"«CPU Fan Error!» (matn ishlab chiqaruvchiga qarab farq qiladi)","why":"Ko‘p platalar CPU_FAN ulagichida aylanish signalini kutadi. Uni topmasa, yuklashni to‘xtatib ogohlantiradi. Bundan tashqari SYS_FAN ventilyatori CPU haroratiga emas, plata haroratiga qarab boshqarilishi mumkin.","more":"Yechim: kabelni CPU_FAN ga ulash. AIO bo‘lsa — pompani AIO_PUMP (yoki CPU_FAN) ga, plata qo‘llanmasiga qarab."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. 1–2-topshiriqlar yuqoridagi simulyatorlarda bajariladi (7/7 holat va «Ajoyib!» xabari), qolganlari shu yerning o‘zida avtomatik tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> «Issiqlik detektivi»dagi barcha 7 ta holatni hal qiling. <b>2-topshiriq.</b> Havo oqimi trenajyorida to‘g‘ri sxema tuzing va izohlang: nima uchun kirish ventilyatorlari chiqishdan bir oz ko‘p bo‘lgani ma’qul?</div>
+
+  <div class="w-order" data-title="3. Termopastani almashtirish ketma-ketligi"><script type="application/json">
+  ["Kompyuterni o‘chirish, vilkani chiqarish, antistatik bilaguzuk taqish","Ventilyator ulagichlarini rasmga olish va kuler kabelini uzish","Kuler vintlarini diagonal tartibda bo‘shatib, kulerni burab yechish","Eski pastani izopropil spirt bilan tozalash","Qopqoq markaziga no‘xatdek yangi pasta qo‘yish","Kulerni to‘g‘ri tushirib, vintlarni diagonal tartibda bir tekis tortish","Kabelni CPU_FAN ga ulash va BIOS’da harorat/RPM ni tekshirish","Windows’da idle va stress-test o‘lchovlarini takrorlash"]
+  </script></div>
+
+  <div class="w-match" data-title="4. Belgi → ehtimoliy sabab"><script type="application/json">
+  [["Stress-test boshlanishi bilan 10 soniyada 95 °C","Termopasta qurigan yoki kuler noto‘g‘ri o‘rnatilgan"],
+   ["Yuklamada CPU fan 0 RPM, kompyuter o‘chib qoladi","Ventilyator ishlamayapti yoki ulanmagan"],
+   ["Ventilyator maksimumda, harorat sekin, lekin to‘xtovsiz o‘sadi","Radiator chang bilan to‘lgan"],
+   ["Idle rejimida yuklama 95–100%","Fon jarayoni (masalan, yashirin mayner)"],
+   ["AIO ventilyatorlari aylanadi, pompa 0 RPM","Suyuqlik aylanmayapti"],
+   ["Hammasi toza, ΔT me’yorida, lekin harorat yuqori","Xona harorati baland"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. HWiNFO ko‘rsatkichlarini o‘qish"><script type="application/json">
+  [{"q":"HWiNFO: CPU Package Max 99 °C, Thermal Throttling — Yes, Core Clocks 4500 → 2600 MHz. Foydalanuvchi nimani sezadi?","o":["O‘yin va dasturlar sezilarli sekinlashadi","Ekran rangi o‘zgaradi","Internet uziladi","Hech narsa sezmaydi"],"a":0,"e":"Throttling — chastota pasaygani, demak unumdorlik ham pasaygan: kadrlar soni tushadi, render uzoq davom etadi."},
+   {"q":"Xona 25 °C, idle 40 °C, yuklama 79 °C. ΔT (yuklama) nechaga teng?","o":["54 °C","39 °C","79 °C","15 °C"],"a":0,"e":"ΔT = 79 − 25 = 54 °C."},
+   {"q":"Qaysi ustun stress-test davomidagi eng yuqori haroratni ko‘rsatadi?","o":["Maximum","Current","Minimum","Average"],"a":0,"e":"Maximum — o‘lchov boshlangan (yoki Reset qilingan) paytdan beri qayd etilgan eng katta qiymat."},
+   {"q":"Videokarta ventilyatori idle da 0 RPM, GPU 41 °C. Bu nima?","o":["Ko‘pincha me’yor — passiv (to‘xtagan ventilyator) rejimi","Ventilyator albatta buzilgan","GPU umuman ishlamayapti","Sensor buzilgan"],"a":0,"e":"Ko‘p videokartalar past haroratda ventilyatorni to‘xtatadi. Muammo — yuklamada ham 0 RPM bo‘lsa."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Tozalash xavfsizligi"><script type="application/json">
+  [{"s":"Siqilgan havo bilan puflaganda ventilyator parragini ushlab turish kerak.","a":true,"e":"Aks holda u haddan tashqari tez aylanib, podshipnikni shikastlashi va kuchlanish hosil qilishi mumkin."},
+   {"s":"Changni changyutgich naychasini to‘g‘ridan-to‘g‘ri plataga tegizib so‘rish xavfsiz usul.","a":false,"e":"Plastik nayning ishqalanishi statik zaryad hosil qiladi, kichik detallarni so‘rib yoki sindirib olish xavfi bor."},
+   {"s":"Termopastani tozalash uchun izopropil spirt ishlatiladi.","a":true,"e":"U tez bug‘lanadi va qoldiq qoldirmaydi (90% va undan yuqori konsentratsiya ma’qul)."},
+   {"s":"Quvvat manbai (PSU) ichini ochib tozalash — oddiy profilaktika.","a":false,"e":"PSU kondensatorlari xavfli zaryad saqlaydi. Uni faqat tashqaridan, panjarasi orqali puflash mumkin."}]
+  </script></div>
+
+  <h3>7. Real o‘lchov (o‘z kompyuteringiz yoki laboratoriya kompyuterida)</h3>
+  <p>Quyidagi bandlarni bajaring va belgilang. Natijalarni hisobotdagi «oldin/keyin» jadvaliga kiriting.</p>
+  <ul class="checklist">
+    <li data-pts="1">Xona harorati va idle (3 daqiqa) dagi CPU, GPU, disk haroratlari yozildi</li>
+    <li data-pts="1">10 daqiqalik CPU stress-testi o‘tkazildi, Max harorat, throttling va chastota qayd etildi</li>
+    <li data-pts="1">ΔT hisoblandi va 15.1-jadval bo‘yicha baho berildi (me’yor / chegarada / xavfli)</li>
+    <li data-pts="1">Ventilyatorlar (CPU, korpus, GPU) yuklamada aylanishi tekshirildi</li>
+    <li data-pts="1">Tozalash/termopasta ishlaridan keyin o‘lchov takrorlandi va farq foizda ko‘rsatildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat idle haroratiga qarab xulosa qilish</td><td>Yuklamadagi muammo ko‘rinmaydi</td><td>Idle + 10 daqiqalik stress-test, Max va throttling’ni yozish</td></tr>
+    <tr><td>Xona haroratini yozmaslik</td><td>Yozda va qishda o‘lchangan natijalar solishtirib bo‘lmaydi</td><td>Har o‘lchovda xona haroratini yozish, ΔT bilan solishtirish</td></tr>
+    <tr><td>Kulerni kuch bilan tortib olish</td><td>Protsessor uyasi bilan birga chiqib, oyoqchalar egilishi mumkin</td><td>Kulerni sekin burab ajratish, pastani oldindan isitish</td></tr>
+    <tr><td>Termopastani qalin qatlam qilib surtish</td><td>Issiqlik yomonroq o‘tadi, chetga oqadi</td><td>No‘xatdek miqdor, kuler bosimi yoyadi</td></tr>
+    <tr><td>Vintlarni bittalab oxirigacha tortish</td><td>Kuler qiyshayadi, kontakt notekis</td><td>Diagonal tartibda, bir necha bosqichda bir tekis</td></tr>
+    <tr><td>«0 RPM» ni har doim nosozlik deb hisoblash</td><td>Ishlayotgan GPU ventilyatori «almashtiriladi»</td><td>Yuklamada ham 0 RPM bo‘lsagina nosozlik</td></tr>
+    <tr><td>Ta’mirdan keyin qayta o‘lchamaslik</td><td>Natija isbotsiz, ehtimol muammo qolgan</td><td>Aynan o‘sha sharoitda «keyin» o‘lchovi</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><b>Hech qachon:</b> qizib ketish sabab bo‘lib kompyuter o‘chib qolayotganda BIOS’dagi harorat himoyasini o‘chirmang yoki ventilyatorlarni «sokinlik» uchun minimal aylanishga qo‘ymang. Bu belgilarni emas, protsessorni o‘chiradi.</div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Sinf-xona №214» — to‘rt kompyuter, to‘rt tashxis</h3>
+    <p>Iyul oyida kafedraning 214-xonasidagi to‘rtta kompyuter bo‘yicha shikoyat keldi. Har biri uchun o‘lchov natijalari berilgan. Har bir kompyuterga sabab tanlang va «Hammasini tekshirish»ni bosing. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a15-boss">
+      <style>
+        #a15-boss table{width:100%;border-collapse:collapse;font-size:.9rem}
+        #a15-boss th,#a15-boss td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+        #a15-boss select{width:100%;padding:6px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit}
+        #a15-boss .a15-bm{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+        #a15-boss .table-wrap{overflow-x:auto}
+      </style>
+      <div class="table-wrap"><table><thead><tr><th>PC</th><th>O‘lchovlar (xona 31 °C)</th><th>Sababingiz</th></tr></thead><tbody class="a15-bt"></tbody></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a15-bc" type="button">:ik-tekshir: Hammasini tekshirish</button></div>
+      <div class="a15-bm">Har bir qatorda sababni tanlang.</div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a15-boss'); if(!w) return;
+      var OPT=[['','— tanlang —'],['dust','Chang'],['paste','Termopasta'],['fan','Ventilyator ishlamaydi'],['proc','Fon jarayoni'],['air','Korpus havo oqimi noto‘g‘ri'],['ok','Me’yor, ta’mir kerak emas']];
+      var P=[
+        {d:'Idle 46 °C, yuklama 10 daq: Max 83 °C, throttling No, CPU fan 1900 RPM. Oxirgi tozalash — 2 oy oldin.',a:'ok',e:'ΔT = 83 − 31 = 52 °C, throttling yo‘q — issiq xona uchun yaxshi natija.'},
+        {d:'Idle 82 °C, Total CPU Usage idle da 97%, Task Manager’da noma’lum «svchosts.exe» (harf ortiqcha!) jarayoni.',a:'proc',e:'Yuklama sovutishdan emas — noma’lum jarayondan. Nomdagi ortiqcha «s» — zararli dastur belgisi (keyingi laboratoriya mavzusi).'},
+        {d:'Idle 50 °C, yuklama: 15 soniyada 96 °C, throttling Yes. Kuler o‘tgan hafta changdan tozalangan, lekin termopasta 6 yildan beri almashtirilmagan.',a:'paste',e:'Bir necha soniyada «sakrash» — kristalldan radiatorga issiqlik uzatilishi buzilgan.'},
+        {d:'Idle 49 °C, yuklama: CPU 88 °C, GPU 91 °C. Old ventilyator chiqishga, orqa ventilyator kirishga o‘rnatilgan, korpus ichi issiq.',a:'air',e:'Komponentlar o‘z issiq havosini qayta so‘rayapti. Old — kirish, orqa/yuqori — chiqish qilib o‘rnatish kerak.'}
+      ];
+      var tb=w.querySelector('.a15-bt');
+      tb.innerHTML=P.map(function(p,i){return '<tr><td><b>PC-'+(i+1)+'</b></td><td>'+p.d+'</td><td><select data-i="'+i+'">'+OPT.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td></tr>';}).join('');
+      w.querySelector('.a15-bc').addEventListener('click',function(){
+        var ok=0, r=[];
+        [].forEach.call(tb.querySelectorAll('select'),function(s){var i=+s.getAttribute('data-i');
+          if(s.value===P[i].a){ok++;r.push('✓ PC-'+(i+1)+': '+P[i].e);} else r.push('✗ PC-'+(i+1)+': '+(s.value?'noto‘g‘ri, yana o‘ylang.':'tanlanmagan.'));});
+        var m=w.querySelector('.a15-bm'); m.innerHTML='<b>'+ok+' / 4</b><br>'+r.join('<br>')+(ok===4?'<br>:ik-kubok: <b>Boss mag‘lub etildi!</b> Endi har bir kompyuter uchun ta’mir rejasini hisobotga yozing.':'');
+        m.style.border='1px solid '+(ok===4?'var(--ok)':'var(--bad)');
+      });
+    })();
+    </script>
+    <p><b>Hisobot uchun:</b> har bir PC bo‘yicha (1) sabab va uning dalili, (2) ta’mir amali, (3) ta’mirdan keyin kutiladigan natija (ΔT taxmini), (4) xonaning o‘zi uchun tavsiya (yozgi rejim, ventilyatsiya, profilaktika jadvali) yozing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Protsessor TjMax ga yetganda birinchi navbatda nima sodir bo‘ladi?","o":["Chastota va quvvat pasaytiriladi (throttling)","Disk formatlanadi","Monitor o‘chadi","Operatsion tizim qayta o‘rnatiladi"],"a":0,"e":"Throttling — birinchi himoya pog‘onasi. Agar bu ham yordam bermasa, favqulodda o‘chish yuz beradi."},
+   {"q":"Qaysi belgi qurigan termopastaga eng xos?","o":["Yuklama boshlanishi bilan harorat bir necha soniyada keskin ko‘tariladi","Idle da yuklama 100%","Ventilyator 0 RPM","Faqat yozda qiziydi"],"a":0,"e":"Kontakt yomon bo‘lsa, kristall issiqligi radiatorga o‘tmaydi va harorat juda tez sakraydi."},
+   {"q":"Tozalashdan keyin natijani qanday isbotlaysiz?","o":["Aynan o‘sha sharoitda idle va stress-testni takrorlab, ΔT ni solishtirib","Foydalanuvchidan so‘rab","Korpus tashqi ko‘rinishiga qarab","Ventilyator ovoziga qarab"],"a":0,"e":"Faqat bir xil sharoitdagi o‘lchov «oldin/keyin»ni adolatli solishtiradi."},
+   {"q":"Korpusda standart havo oqimi qanday tashkil etiladi?","o":["Old/pastdan kirish, orqa/yuqoridan chiqish","Hammasi kirish","Hammasi chiqish","Yuqoridan kirish, olddan chiqish"],"a":0,"e":"Issiq havo tabiiy ravishda yuqoriga ko‘tariladi; oqim shu yo‘nalishda tashkil etiladi."},
+   {"q":"Idle rejimida yuklama 98% va harorat 84 °C. Birinchi qadam?","o":["Task Manager’da yuklayotgan jarayonni topish","Termopastani almashtirish","Kulerni almashtirish","BIOS’ni yangilash"],"a":0,"e":"Muammo issiqlik manbaida — protsessorni ortiqcha yuklayotgan dasturda. Avval uni topish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Nima uchun qizib ketishni faqat idle holatida tekshirish yetarli emas?</summary><p>Idle’da protsessor kam issiqlik ajratadi va sovutish tizimidagi ko‘p nuqsonlar (chang, quruq pasta) sezilmaydi. Ular faqat to‘liq yuklamada, issiqlik oqimi katta bo‘lganda namoyon bo‘ladi.</p></details>
+    <details class="qa"><summary>Throttling nima va uni HWiNFO’da qanday aniqlaysiz?</summary><p>Haroratdan himoyalanish uchun chastota va quvvatning avtomatik pasaytirilishi. HWiNFO’da «Thermal Throttling» kabi Yes/No qatorlari va yadrolar chastotasining yuklama ostida keskin tushishi bo‘yicha aniqlanadi.</p></details>
+    <details class="qa"><summary>ΔT nima uchun xona haroratidan ko‘ra ishonchli ko‘rsatkich?</summary><p>ΔT sovutish tizimining o‘z samaradorligini ko‘rsatadi va xona haroratining o‘zgarishiga bog‘liq emas. Shu sababli turli kunlarda va xonalarda olingan o‘lchovlarni solishtirish mumkin.</p></details>
+    <details class="qa"><summary>Chang va qurigan termopasta belgilarini qanday farqlaysiz?</summary><p>Chang — ventilyator yuqori aylanishda, harorat sekin, lekin to‘xtovsiz ko‘tariladi. Quruq pasta — yuklama boshlanishi bilan bir necha soniyada keskin sakraydi, radiator esa nisbatan sovuq bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Siqilgan havo bilan tozalashda qanday xavfsizlik qoidalariga rioya qilinadi?</summary><p>Qurilma o‘chirilgan va tarmoqdan uzilgan bo‘lishi, ventilyator parragi ushlab turilishi, ballon tik holatda qisqa-qisqa ishlatilishi, chang ko‘zga tushmasligi kerak.</p></details>
+    <details class="qa"><summary>Termopastani almashtirish bosqichlarini sanab bering.</summary><p>O‘chirish va antistatik choralar → kulerni yechish (diagonal, burab) → eski pastani spirt bilan tozalash → yupqa yangi qatlam → kulerni diagonal tartibda tortish → CPU_FAN ga ulash → qayta o‘lchash.</p></details>
+    <details class="qa"><summary>Korpus ventilyatorlarini qanday joylashtirish to‘g‘ri va nega?</summary><p>Old va pastki ventilyatorlar — kirish, orqa va yuqori — chiqish. Issiq havo tabiiy ravishda yuqoriga ko‘tariladi; kirish oqimi bir oz ko‘p bo‘lsa, havo filtrlar orqali kiradi va chang kamroq yig‘iladi.</p></details>
+    <details class="qa"><summary>Noutbukning qizib ketishini kamaytirish uchun foydalanuvchiga qanday tavsiyalar berasiz?</summary><p>Qattiq tekis sirtda ishlatish, havo teshiklarini to‘smaslik, kerak bo‘lsa sovutish taglik, davriy tozalash, fon jarayonlarini nazorat qilish va issiq kunlarda og‘ir ishlarni salqin xonada bajarish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter sovitish tizimlari: havo va suyuqlik bilan sovitish, ventilyatorlar, termopasta va harorat monitoringi»</b> (2 soat). Variantingiz bo‘yicha qisqa tadqiqot qiling: real yoki tavsiflangan tizim uchun «oldin/keyin» o‘lchov rejasini tuzing, sababni asoslang va ta’mir/profilaktika tavsiyasini yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uyingizdagi kompyuter yoki noutbukda idle va 10 daqiqalik yuklama o‘lchovini bajaring, ΔT ni hisoblang va baho bering.",
+   "Havo bilan sovutish (minorali kuler) va AIO suyuqlik sovutgichini qiyoslang: tuzilishi, afzalligi, nosozlik belgilari, xizmat ko‘rsatish.",
+   "Noutbuk sovutish tizimi (issiqlik trubkalari, ventilyator, havo teshiklari) sxemasini chizing va tozalash yo‘riqnomasini yozing.",
+   "Termopasta, termoprokladka va suyuq metallni qiyoslang: qayerda ishlatiladi, qanday xavf va afzalliklari bor.",
+   "Internet-kafe uchun yillik profilaktika jadvalini tuzing: tozalash davriyligi, termopasta, filtrlar, o‘lchov jurnali shakli.",
+   "Core Temp va HWiNFO dasturlarini harorat monitoringi nuqtai nazaridan qiyoslang (ko‘rsatkichlar, jurnal yozish, qulaylik).",
+   "Korpus havo oqimining uch sxemasini (musbat, manfiy, muvozanat bosim) chizing va har birining chang va haroratga ta’sirini tushuntiring.",
+   "Videokartaning qizib ketish belgilari va sabablarini o‘rganing; GPU uchun «oldin/keyin» o‘lchov rejasini tuzing.",
+   "NVMe SSD qizishi va radiator (heatsink) zarurati haqida qisqa tadqiqot; disk haroratini qaysi dasturlar bilan kuzatish mumkin?",
+   "BIOS/UEFI’dagi ventilyator egri chiziqlari (fan curve) va harorat himoyasi sozlamalarini o‘rganing, xavfsiz sozlash tavsiyasini yozing.",
+   "Yozgi issiq xonada (35–40 °C) ishlaydigan kompyuter sinfi uchun issiqlik muammolarini kamaytirish rejasini tuzing.",
+   "Qizib ketishdan o‘chib qoladigan kompyuter uchun to‘liq tashxis algoritmi (blok-sxema) tuzing: o‘lchov → belgilar → sabab → ta’mir → tekshiruv."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va texnik jihatdan to‘g‘ri yoritilgan</td><td>2</td></tr>
+    <tr><td>O‘lchovlar yoki dalillar (jadval, ekran rasmi, sxema) keltirilgan</td><td>1</td></tr>
+    <tr><td>Xulosa va amaliy tavsiyalar asoslangan</td><td>1</td></tr>
+    <tr><td>Xavfsizlik talablari hisobga olingan, rasmiylashtirish toza</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Yuklama ostida o‘lcha</b>Idle + 10 daqiqalik stress-test; Max, throttling, chastota, RPM ni yozing.</div>
+    <div><b>ΔT bilan solishtir</b>Komponent harorati minus xona harorati — adolatli mezon.</div>
+    <div><b>Grafik gapiradi</b>Keskin sakrash — termopasta; sekin o‘sish va maksimal RPM — chang; 0 RPM — ventilyator.</div>
+    <div><b>Manbani ham tekshir</b>Idle’da 100% yuklama — sovutish emas, dasturiy muammo.</div>
+    <div><b>Havo yo‘li</b>Old/pastdan kirish, orqa/yuqoridan chiqish; noutbuk — faqat qattiq sirtda.</div>
+    <div><b>Xavfsiz ta’mir</b>Vilkani chiqar, parrakni ushla, kulerni bura, pastani yupqa sur, vintlarni diagonal tort.</div>
+    <div><b>Isbotla</b>Ta’mirdan keyingi o‘lchovsiz ish tugallanmagan hisoblanadi.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, mashqlar va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><small>← Oldingi dars</small><b>14-laboratoriya ishi. Qo‘shimcha dasturiy ta’minotlarni o‘rnatish va sozlash</b></a><a class="next" href="16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><small>Keyingi dars →</small><b>16-laboratoriya ishi. Zararli dasturlarni aniqlash va antivirus vositalari bilan tizimni tekshirish. (Microsoft Defender, Malwarebytes dasturlari misolida)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «Kompyuterlarga texnik xizmat ko‘rsatish» fan dasturi (KTXK2606) asosida · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tx26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tx26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tx26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tx26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
