@@ -1,0 +1,474 @@
+<!--meta
+{
+  "lead": "18-laboratoriyada kompyuterning o‘zi va lokal tarmog‘ini tekshirdingiz. Endi undan tashqariga chiqamiz: paket Internetda qaysi yo‘ldan ketadi va qayerda «qoqilib» qoladi? <b>ping</b> bilan sifatni (kechikish, yo‘qotish), <b>tracert</b> bilan yo‘lni o‘lchaysiz, haqiqiy nosozlikni «nosozlikka o‘xshagan me’yor»dan ajratishni o‘rganasiz — bu servis muhandisining eng qimmatli ko‘nikmalaridan biri.",
+  "goals": [
+    "ping natijasidan kechikish (min/avg/max), tarqoqlik (jitter) va paket yo‘qotishini hisoblab, ulanish sifatiga baho bera olasiz",
+    "tracert natijasini qatorma-qator o‘qib, har bir hop, vaqt va «* * *» belgilarining ma’nosini tushuntira olasiz",
+    "nosozlik joyini aniqlay olasiz: lokal tarmoq/router, provayder kanali, masofaviy server yoki DNS",
+    "oraliq router yoki serverning ICMP ga javob bermasligini haqiqiy uzilishdan farqlay olasiz",
+    "Wi-Fi beqarorligi va marshrut halqasi belgilarini taniy olasiz",
+    "provayderga murojaat uchun dalilli (ping/tracert natijali) qisqa hisobot tuza olasiz"
+  ],
+  "z": "Yo‘lni o‘lcha — uzilgan joyni top",
+  "pyto": "tracert’dagi <b>bitta</b> «* * *» qatori hali nosozlik emas: ko‘plab routerlar o‘zlariga yuborilgan ICMP so‘rovlariga javob bermaydi, lekin paketlarni bemalol uzatadi. Hal qiluvchi savol: <b>keyingi hop’lar va maqsad javob beryaptimi?</b>"
+}
+-->
+<div class="hook"><b class="q">«Internet sekin» — lekin aynan qayerda?</b><p>Ota-onangiz uyida Internet «sekin». Router almashtirildi, tarif oshirildi, foyda yo‘q. Siz esa noutbukni kabel bilan ulab, ikkita buyruq berasiz: <code>ping -n 50 192.168.1.1</code> (routergacha) va <code>tracert 8.8.8.8</code> (Internetgacha). Natija: routergacha ham yo‘qotishlar 20%, vaqt 2 ms dan 300 ms gacha sakraydi — muammo uydagi Wi-Fi yoki router, provayder emas. Besh daqiqalik o‘lchov — va pul ham, asab ham tejaldi.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Lokal tarmoq va Internet ulanishidagi asosiy nosozliklarni ping va tracert vositalari yordamida aniqlash, ulanish sifatini miqdoriy baholash (kechikish, yo‘qotish, tarqoqlik), nosozlik joyini (lokal, provayder, masofaviy tomon, DNS) aniqlash hamda natijalarni hujjatlashtirish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Internetga ulangan Windows 10/11 kompyuteri (iloji bo‘lsa — kabel va Wi-Fi orqali); buyruq satri: <code>ping</code>, <code>tracert</code>, <code>pathping</code>, <code>nslookup</code>, <code>ipconfig</code>; laboratoriya routeri; shu sahifadagi tracert trenajyori va ping tahlilchisi.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Ping va tracert’ni faqat umumiy ommaviy manzillar (masalan, 8.8.8.8, 1.1.1.1), laboratoriya qurilmalari va o‘qituvchi ruxsat bergan serverlarga yuboring. Uzoq muddatli <code>ping -t</code> va katta paketlarni (<code>-l</code> bilan) begona serverlarga yubormang — bu xizmatni buzishga urinish deb baholanishi mumkin. Router sozlamalariga faqat o‘qituvchi bilan kiring va parolni hech qayerga yozib qoldirmang. Natijalarni internetda e’lon qilishda o‘z ommaviy IP manzilingizni yashiring.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma: kechikish, yo‘qotish, TTL va tracert ishlash prinsipi (10 daqiqa).</li>
+    <li>Ping bilan sifat o‘lchovi: shlyuz va 8.8.8.8 ga 50 tadan so‘rov, natijani tahlilchiga kiritish (namunaviy topshiriq 1).</li>
+    <li>tracert bilan 2–3 ta manzilgacha yo‘lni o‘rganish va hop’larni izohlash (namunaviy topshiriq 2).</li>
+    <li>Kabel va Wi-Fi o‘lchovlarini solishtirish; pathping bilan bitta yo‘lni tahlil qilish (namunaviy topshiriq 3).</li>
+    <li>tracert trenajyoridagi 7 ta holatni hal qilish.</li>
+    <li>Mustaqil topshiriqlar, Boss level («provayderga murojaat»), Mustahkamlash; hisobotni Discord’dagi dars postiga yuborish.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, ish nomi, sana, ulanish turi (kabel/Wi-Fi), provayder (umumiy nomi)</li>
+    <li data-pts="2">Ping o‘lchovlari jadvali: manzil, yuborilgan/olingan, yo‘qotish %, min/avg/max, tarqoqlik — kabel va Wi-Fi uchun</li>
+    <li data-pts="1">Kamida 2 ta tracert natijasi: har bir hop izohi (lokal router, provayder, magistral, maqsad)</li>
+    <li data-pts="1">pathping natijasidan xulosa (qaysi hop’da yo‘qotish bor/yo‘q)</li>
+    <li data-pts="1">Trenajyor natijasi (7/7) va har bir holat uchun dalil</li>
+    <li data-pts="1">Boss level: provayderga murojaat matni (dalillar bilan)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Kechikish (latency, RTT)","d":"Paketning borib-qaytish vaqti, ms. ping’dagi <code>time=</code>. Kabel orqali routergacha odatda 1–2 ms, Internetdagi serverlargacha — o‘nlab ms."},
+   {"t":"Paket yo‘qotish (packet loss)","d":"Javobsiz qolgan so‘rovlar ulushi. Bir necha foizlik doimiy yo‘qotish ham video qo‘ng‘iroq va o‘yinlarni sezilarli buzadi."},
+   {"t":"Tarqoqlik (jitter)","d":"Kechikishning o‘zgaruvchanligi. Ketma-ket time qiymatlari orasidagi o‘rtacha farq sifatida baholash mumkin. Ovozli va video aloqa uchun muhim."},
+   {"t":"Hop","d":"Yo‘ldagi bitta marshrutizator. tracert har bir hop’ni alohida qatorda ko‘rsatadi."},
+   {"t":"TTL (Time To Live)","d":"Paketdagi hisoblagich, har bir routerda 1 ga kamayadi; 0 ga yetsa router paketni tashlab, «TTL expired» xabarini qaytaradi. tracert aynan shundan foydalanadi."},
+   {"t":"tracert","d":"Windows’dagi yo‘l kuzatish buyrug‘i: TTL = 1, 2, 3 … bilan paket yuborib, har bir hop’dan javob yig‘adi. Har hop uchun 3 ta o‘lchov."},
+   {"t":"pathping","d":"ping va tracert birikmasi: avval yo‘lni topadi, keyin har bir hop’ga ko‘p so‘rov yuborib, qaysi bo‘g‘inda yo‘qotish borligini hisoblaydi (bir necha daqiqa ishlaydi)."},
+   {"t":"Marshrut halqasi (routing loop)","d":"Noto‘g‘ri marshrutlash tufayli paket ikki (yoki undan ko‘p) router orasida aylanib yuradi; tracert’da bir xil manzillar takrorlanadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>tracert qanday ishlaydi? U birinchi paketni TTL = 1 bilan yuboradi: birinchi router TTL ni 0 ga tushirib, paketni tashlaydi va «vaqt tugadi» xabarini qaytaradi — shu tariqa biz uning manzili va vaqtini bilamiz. Keyin TTL = 2, 3, … va hokazo, maqsadga yetguncha (yoki 30 hop’gacha).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 170" role="img" aria-label="tracert ishlash prinsipi" style="width:100%;height:auto">
+      <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
+        <rect x="10" y="60" width="90" height="44" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="55" y="86" fill="currentColor">Siz</text>
+        <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">Hop 1</text><text x="205" y="96" font-size="10" fill="#FACC15">uy/kafedra routeri</text>
+        <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">Hop 2–3</text><text x="365" y="96" font-size="10" fill="#FACC15">provayder</text>
+        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">Hop 4…N</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
+        <rect x="630" y="60" width="120" height="44" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="690" y="86" fill="currentColor">Maqsad</text>
+        <g stroke="#FACC15" stroke-width="2"><line x1="100" y1="82" x2="148" y2="82"/><line x1="260" y1="82" x2="308" y2="82"/><line x1="420" y1="82" x2="468" y2="82"/><line x1="580" y1="82" x2="628" y2="82"/></g>
+        <text x="205" y="40" font-size="11" fill="currentColor">TTL=1 → «expired»</text>
+        <text x="365" y="40" font-size="11" fill="currentColor">TTL=2 → «expired»</text>
+        <text x="525" y="40" font-size="11" fill="currentColor">TTL=3… → «expired»</text>
+        <text x="690" y="40" font-size="11" fill="currentColor">Echo Reply</text>
+        <text x="380" y="140" font-size="11" fill="currentColor" opacity=".75">Har bir hop uchun 3 ta o‘lchov: «1 ms  &lt;1 ms  2 ms». Javob kelmasa — «*».</text>
+      </g>
+    </svg>
+    <figcaption>19.1-rasm. tracert TTL ni bittadan oshirib, yo‘ldagi routerlarni birma-bir «so‘roq qiladi»</figcaption>
+  </figure>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — tracert 8.8.8.8 (namunaviy chiqish; oraliq manzillar shartli)</span></div><pre>Tracing route to dns.google [8.8.8.8]
+over a maximum of 30 hops:
+
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.1.1
+  2     3 ms     2 ms     3 ms  10.20.0.1
+  3     5 ms     4 ms     5 ms  203.0.113.9
+  4     *        *        *     Request timed out.
+  5    21 ms    20 ms    22 ms  198.51.100.33
+  6    24 ms    23 ms    24 ms  dns.google [8.8.8.8]
+
+Trace complete.</pre></div>
+  <div class="table-wrap"><div class="cap">19.1-jadval. tracert manzarasini o‘qish</div>
+  <table><thead><tr><th>Manzara</th><th>Ma’nosi</th></tr></thead><tbody>
+    <tr><td>Bitta hop’da «* * *», keyingilari va maqsad javob beradi</td><td>o‘sha router ICMP javobini cheklagan — <b>nosozlik emas</b></td></tr>
+    <tr><td>1-hop’dan boshlab hammasi «* * *»</td><td>router/Wi-Fi yoki kompyuterning o‘zi; ping shlyuzni tekshiring</td></tr>
+    <tr><td>1-hop javob beradi, 2-hop’dan oxirigacha «* * *»</td><td>router bilan provayder orasidagi kanal (WAN, provayder uskunasi)</td></tr>
+    <tr><td>Maqsaddan oldingi hop’lar javob beradi, maqsad emas; lekin sayt brauzerda ochiladi</td><td>maqsad server ICMP ni bloklagan — nosozlik emas</td></tr>
+    <tr><td>Biror hop’dan boshlab vaqt keskin oshadi va <b>oxirigacha yuqori qoladi</b></td><td>o‘sha bo‘g‘inda haqiqiy kechikish (yuklama, uzoq kanal)</td></tr>
+    <tr><td>Bir xil ikki manzil navbatma-navbat takrorlanadi</td><td>marshrut halqasi — provayder tomonda xato</td></tr>
+    <tr><td><code>Unable to resolve target system name</code></td><td>DNS — nom aniqlanmadi</td></tr>
+  </tbody></table></div>
+  <div class="hayot">
+    <div><span class="e">:ik-oyin:</span><b>Onlayn o‘yin</b>«Ping 150» shikoyatida avval routergacha o‘lchang: Wi-Fi’dagi tarqoqlik kabel bilan yo‘qolsa — muammo uyda.</div>
+    <div><span class="e">:ik-video:</span><b>Onlayn dars</b>Video uzilib-uzilib ketadi: o‘rtacha ping yaxshi bo‘lsa ham, yo‘qotish va jitter aybdor bo‘lishi mumkin.</div>
+    <div><span class="e">:ik-telefon:</span><b>Provayderga qo‘ng‘iroq</b>«Internet yomon» emas, balki «2-hop’dan boshlab 100% yo‘qotish, ichki tarmoqda 0%» — bu murojaat darhol texnik bo‘limga yo‘naltiriladi.</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"tracert’dagi har qanday «* * *» qatori shu routerda nosozlik borligini bildiradi.","a":false,"e":"Ko‘p routerlar ICMP javobini cheklaydi. Keyingi hop’lar javob bersa — paketlar o‘tmoqda."},
+   {"s":"tracert har bir hop uchun uchta vaqt o‘lchovini ko‘rsatadi.","a":true,"e":"Standart bo‘yicha har bir TTL qiymati uchun 3 ta so‘rov."},
+   {"s":"O‘rtacha ping yaxshi bo‘lsa, yo‘qotish va jitter muhim emas.","a":false,"e":"Video/ovozli aloqa va o‘yinlar uchun yo‘qotish va tarqoqlik o‘rtacha qiymatdan ham muhimroq bo‘lishi mumkin."},
+   {"s":"tracert -d hop nomlarini aniqlamaydi va shuning uchun tezroq ishlaydi.","a":true,"e":"Teskari DNS so‘rovlari o‘tkazilmaydi."},
+   {"s":"Agar routergacha ping’da yo‘qotish bo‘lsa, provayderni ayblash to‘g‘ri.","a":false,"e":"Routergacha bo‘lgan qism — sizning lokal tarmog‘ingiz (kabel/Wi-Fi). Avval uni tuzatish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="ping va tracert" data-sub="19.1-mavzu">
+  <h2>Internet va lokal tarmoqdagi asosiy nosozliklarni aniqlash. (ping, tracert dasturlari misolida)</h2>
+  <p class="lead-p">Ikki o‘lchov — ikki savol: <b>ping</b> «qanchalik yaxshi?» (sifat), <b>tracert</b> «qayerda yomon?» (joy). Ularni har doim birga ishlating va natijani o‘sha zahoti saqlang.</p>
+
+  <h3>Namunaviy topshiriq 1. Ulanish sifatini o‘lchash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Lokal qismni o‘lchang</div><p><code>ping -n 50 192.168.1.1</code> (shlyuz manzilini ipconfig dan oling). Kabelda odatda 0% yo‘qotish va 1–2 ms. Wi-Fi’da biroz ko‘proq va tarqoqroq bo‘lishi tabiiy.</p></li>
+    <li><div class="st-title">Internet qismini o‘lchang</div><p><code>ping -n 50 8.8.8.8</code> va boshqa bir ommaviy manzil (masalan, <code>1.1.1.1</code>). Ikki xil manzil bir xil natija bersa, muammo umumiy yo‘lda; faqat bittasida bo‘lsa — o‘sha manzil tomonida.</p></li>
+    <li><div class="st-title">Natijani saqlang</div><p><code>ping -n 50 8.8.8.8 &gt; ping_8888.txt</code> — natija faylga yoziladi. Hisobotga ham, tahlilchiga ham shu matnni qo‘yasiz.</p></li>
+    <li><div class="st-title">Tahlil qiling</div><p>Quyidagi tahlilchiga natijani joylashtiring: u yo‘qotish, min/avg/max va tarqoqlikni hisoblab, baho beradi.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: ping tahlilchisi</h3>
+  <p>O‘z kompyuteringizdagi ping natijasini (inglizcha yoki ruscha Windows) shu maydonga joylashtiring yoki namunalardan birini yuklang. Tahlilchi har bir javob qatorini o‘qib, ko‘rsatkichlarni hisoblaydi.</p>
+  <div class="card" id="a19-pa">
+    <style>
+      #a19-pa textarea{width:100%;min-height:150px;padding:10px;border-radius:12px;background:#05080F;color:#CFFFE3;border:1px solid var(--code-line);font:13px/1.45 var(--f-mono);resize:vertical}
+      #a19-pa .a19-st{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+      @media (max-width:640px){#a19-pa .a19-st{grid-template-columns:repeat(2,1fr)}}
+      #a19-pa .a19-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);text-align:center}
+      #a19-pa .a19-st b{display:block;font:700 1.15rem var(--f-mono)}
+      #a19-pa .a19-st small{color:var(--text-2)}
+      #a19-pa svg{width:100%;height:auto;margin-top:10px;background:rgba(0,0,0,.18);border-radius:10px}
+      #a19-pa .a19-v{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" data-s="cab">Namuna: kabel → router</button><button class="btn sm" type="button" data-s="wifi">Namuna: Wi-Fi → router</button><button class="btn sm" type="button" data-s="isp">Namuna: 8.8.8.8 (kechqurun)</button></div>
+    <textarea class="a19-tx" spellcheck="false" aria-label="ping natijasi"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a19-an" type="button">:ik-grafik: Tahlil qilish</button></div>
+    <div class="a19-st"></div>
+    <svg class="a19-gr" viewBox="0 0 400 120" aria-label="Kechikish grafigi"></svg>
+    <div class="a19-v">Natijani joylashtiring va «Tahlil qilish»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a19-pa'); if(!w) return;
+    var tx=w.querySelector('.a19-tx');
+    function gen(ip,n,base,spread,loss,ttl,seed){var s='Pinging '+ip+' with 32 bytes of data:\n',x=seed;function r(){x=(x*9301+49297)%233280;return x/233280;}
+      for(var i=0;i<n;i++){ if(r()<loss){s+='Request timed out.\n';continue;} var t=Math.round(base+Math.pow(r(),3)*spread); s+='Reply from '+ip+': bytes=32 '+(t<1?'time<1ms':'time='+t+'ms')+' TTL='+ttl+'\n'; }
+      return s;}
+    var S={cab:gen('192.168.1.1',30,0.4,2,0,64,7),wifi:gen('192.168.1.1',30,2,260,0.13,64,11),isp:gen('8.8.8.8',30,24,90,0.04,117,5)};
+    [].forEach.call(w.querySelectorAll('[data-s]'),function(b){b.addEventListener('click',function(){tx.value=S[b.getAttribute('data-s')];an();});});
+    function an(){
+      var L=tx.value.split(/\r?\n/), t=[], lost=0, seq=[];
+      L.forEach(function(l){var m=l.match(/(?:time|время)\s*([=<])\s*(\d+)\s*(?:ms|мс)/i);
+        if(m){var v=m[1]==='<'?0:+m[2];t.push(v);seq.push(v);}
+        else if(/Request timed out|Превышен интервал|Destination host unreachable|Заданный узел недоступен|General failure|Общий сбой/i.test(l)){lost++;seq.push(null);} });
+      var st=w.querySelector('.a19-st'), v=w.querySelector('.a19-v'), g=w.querySelector('.a19-gr');
+      var n=t.length+lost; if(!n){st.innerHTML='';g.innerHTML='';v.innerHTML=':ik-ogoh: Javob qatorlari topilmadi. «Reply from … time=…» qatorlari bo‘lgan natijani joylashtiring.';return;}
+      var unr=/Destination host unreachable|Заданный узел недоступен/i.test(tx.value);
+      var pl=Math.round(lost/n*1000)/10, mn=t.length?Math.min.apply(0,t):0, mx=t.length?Math.max.apply(0,t):0, av=t.length?Math.round(t.reduce(function(a,b){return a+b;},0)/t.length*10)/10:0, j=0;
+      for(var i=1;i<t.length;i++) j+=Math.abs(t[i]-t[i-1]); j=t.length>1?Math.round(j/(t.length-1)*10)/10:0;
+      st.innerHTML=[['Yuborilgan',n],['Yo‘qotish',pl+'%'],['Min / Max',mn+' / '+mx+' ms'],['O‘rtacha',av+' ms'],['Tarqoqlik',j+' ms']].map(function(a){return '<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
+      var h='', top=Math.max(20,mx*1.15), X=function(i){return 10+i*(380/Math.max(1,seq.length-1));}, Y=function(v){return 110-v/top*100;};
+      var pts=[]; seq.forEach(function(v,i){ if(v===null) h+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="10" y2="110" stroke="#FB7185" stroke-opacity=".6"/>'; else pts.push(X(i).toFixed(1)+','+Y(v).toFixed(1)); });
+      h+='<polyline fill="none" stroke="#FACC15" stroke-width="2" points="'+pts.join(' ')+'"/><text x="392" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">max '+mx+' ms · qizil — yo‘qolgan paket</text>';
+      g.innerHTML=h;
+      var verdict=[];
+      if(unr) verdict.push(':ik-xato: «Destination host unreachable» qatorlari bor — maqsadga yetilmagan (shlyuz/marshrut). Bu holda statistikadagi foizga ishonmang.');
+      if(pl>=5) verdict.push(':ik-xato: Yo‘qotish yuqori ('+pl+'%) — ulanish beqaror.');
+      else if(pl>0) verdict.push(':ik-ogoh: Kichik yo‘qotish bor ('+pl+'%) — ko‘proq so‘rov bilan takrorlang.');
+      if(j>30) verdict.push(':ik-ogoh: Tarqoqlik katta ('+j+' ms) — video/ovozli aloqa va o‘yinlarda sezilarli.');
+      if(av>100) verdict.push(':ik-ogoh: O‘rtacha kechikish yuqori ('+av+' ms).');
+      if(!verdict.length) verdict.push(':ik-ok: Ulanish barqaror: yo‘qotish yo‘q, kechikish va tarqoqlik past.');
+      if(av<5&&(pl>0||j>10)) verdict.push('Maqsad yaqin (lokal) bo‘lsa ham muammo bor — demak sabab uyda/sinfda: Wi-Fi, kabel yoki router.');
+      v.innerHTML=verdict.join('<br>');
+    }
+    w.querySelector('.a19-an').addEventListener('click',an);
+    tx.value=S.wifi;
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. tracert bilan yo‘lni o‘rganish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Birinchi kuzatuv</div><p><code>tracert 8.8.8.8</code>. 1-hop — sizning shlyuzingiz (router). Keyingi 1–3 hop — odatda provayder tarmog‘i (ko‘pincha 10.x.x.x, 100.64.x.x kabi ichki manzillar ham bo‘lishi mumkin).</p></li>
+    <li><div class="st-title">Tezroq variant</div><p><code>tracert -d 8.8.8.8</code> — nomlarsiz, tezroq. <code>-h 15</code> — maksimal hop soni, <code>-w 1000</code> — har bir javobni kutish vaqti (ms).</p></li>
+    <li><div class="st-title">Ustunlarni o‘qing</div><p>Hop raqami, uchta vaqt o‘lchovi, router manzili (yoki nomi). Vaqtlar hop’dan hop’ga odatda <b>asta-sekin</b> ortadi. Bitta hop’dagi katta vaqt, agar keyingilarida yo‘qolsa — o‘sha router javob berishni ustuvor qilmaydi (me’yor).</p></li>
+    <li><div class="st-title">Ikkinchi manzil</div><p>Boshqa yo‘nalishdagi manzilga (masalan, <code>tracert 1.1.1.1</code>) ham kuzating. Ikki yo‘lning umumiy qismi — sizning provayderingiz.</p></li>
+    <li><div class="st-title">Nom bilan</div><p><code>tracert google.com</code>. Agar «Unable to resolve target system name» chiqsa — DNS (18-laboratoriyani eslang).</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. pathping va kabel/Wi-Fi solishtiruvi</h3>
+  <ol class="steps">
+    <li><div class="st-title">pathping</div><p><code>pathping -n 8.8.8.8</code> — avval yo‘lni ko‘rsatadi, so‘ng bir necha daqiqa davomida har bir hop’ga so‘rov yuborib, jadval chiqaradi. «Lost/Sent» ustunlariga qarang: yo‘qotish faqat oraliq hop’da bo‘lib, keyingilarida 0% bo‘lsa — u router shunchaki javob berishni cheklagan.</p></li>
+    <li><div class="st-title">Kabel va Wi-Fi</div><p>Bir xil manzilga (shlyuz va 8.8.8.8) avval Wi-Fi, keyin kabel orqali 50 tadan ping yuboring. Natijalarni tahlilchida solishtiring: farq katta bo‘lsa — muammo simsiz qismda (masofa, to‘siqlar, band kanal, qo‘shni routerlar).</p></li>
+    <li><div class="st-title">Xulosa jadvali</div><p>Har bir o‘lchov uchun: qayerdan → qayerga, yo‘qotish, o‘rtacha va tarqoqlik. Xulosa: muammo bormi va u qaysi bo‘g‘inda.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: tracert trenajyori</h3>
+  <p>Yetti holat. Buyruqlar: <code>ping &lt;manzil&gt; [-n N]</code>, <code>tracert &lt;manzil&gt; [-d]</code>, <code>nslookup &lt;nom&gt;</code>, <code>ipconfig</code>, <code>cls</code>, <code>help</code>. Manzillar: <code>192.168.1.1</code> (router), <code>8.8.8.8</code>, <code>1.1.1.1</code>, <code>google.com</code>, <code>lms.example.uz</code> (universitet platformasi — shartli nom). Kamida ikkita diagnostika buyrug‘idan keyin tashxis tanlang. Oraliq manzillar shartli.</p>
+  <div class="card" id="a19-term">
+    <style>
+      #a19-term .a19-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a19-term .a19-tabs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a19-term .a19-tabs button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a19-term .a19-case{padding:8px 12px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin-bottom:8px;font-size:.95rem}
+      #a19-term .a19-scr{background:#05080F;color:#CFFFE3;font:13px/1.45 var(--f-mono);border-radius:12px;padding:10px 12px;height:320px;overflow:auto;white-space:pre-wrap;word-break:break-word;border:1px solid var(--code-line)}
+      #a19-term .a19-in{display:flex;gap:6px;align-items:center;background:#05080F;border:1px solid var(--code-line);border-radius:10px;padding:6px 10px;margin-top:6px}
+      #a19-term .a19-in span{font:13px var(--f-mono);color:#7CF3B0;white-space:nowrap}
+      #a19-term .a19-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#E8F6EE;font:13px var(--f-mono)}
+      #a19-term .a19-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a19-term .a19-q button{font-family:var(--f-mono)}
+      #a19-term select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit;margin-top:8px}
+      #a19-term .a19-out{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: tracert trenajyori — <span class="a19-score">0 / 7</span></h4>
+    <div class="a19-tabs"></div>
+    <div class="a19-case"></div>
+    <div class="a19-scr" aria-live="polite"></div>
+    <div class="a19-in"><span>C:\&gt;</span><input type="text" aria-label="Buyruq" autocomplete="off" spellcheck="false"></div>
+    <div class="a19-q"><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert -d 8.8.8.8">tracert -d 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert google.com">tracert google.com</button><button class="btn sm" type="button" data-c="tracert lms.example.uz">tracert lms.example.uz</button></div>
+    <select class="a19-diag"><option value="">— Tashxis —</option><option value="ok">Hammasi me’yorida</option><option value="hop">Oraliq router ICMP ga javob bermaydi (nosozlik emas)</option><option value="lan">Lokal tarmoq/router (1-hop’gacha)</option><option value="wifi">Wi-Fi beqaror: yo‘qotish va tarqoqlik</option><option value="isp">Provayder kanali uzilgan (routerdan keyin)</option><option value="dst">Maqsad server ICMP ni bloklaydi (sayt ishlaydi)</option><option value="dns">DNS ishlamayapti</option><option value="loop">Marshrut halqasi (provayder tomonda)</option></select>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a19-chk" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+    <div class="a19-out">Holatni tanlang va buyruqlarni bajaring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a19-term'); if(!w) return;
+    var scr=w.querySelector('.a19-scr'), inp=w.querySelector('input'), out=w.querySelector('.a19-out'), sel=w.querySelector('.a19-diag'), tabs=w.querySelector('.a19-tabs');
+    var IP={'google.com':'142.250.74.46','lms.example.uz':'198.51.100.80','8.8.8.8':'8.8.8.8','1.1.1.1':'1.1.1.1','192.168.1.1':'192.168.1.1'};
+    var PATH=['192.168.1.1','10.20.0.1','203.0.113.9','203.0.113.130','198.51.100.33','198.51.100.1'];
+    var C=[
+      {n:'Hop’dagi yulduzcha',t:'Talaba: «tracert’da 4-qatorda yulduzchalar chiqdi, demak Internet buzuq?» Saytlar odatdagidek ochiladi.',a:'hop',star:[3],e:'4-hop javob bermaydi, lekin 5, 6-hop va maqsad javob beradi — paketlar o‘tmoqda. Router o‘ziga yuborilgan ICMP ni cheklagan, xolos.'},
+      {n:'Router osildi',t:'Kafedra xonasi. «Hech narsa ochilmaydi.» Kabel ulangan, IP 192.168.1.37, shlyuz 192.168.1.1.',a:'lan',lanDown:true,e:'Routergacha (1-hop) ham javob yo‘q: «Request timed out». Muammo lokal: router osilgan/o‘chgan yoki kommutator. Routerni qayta yoqish, kabel va quvvatni tekshirish.'},
+      {n:'Provayder',t:'Uy. «Router chiroqlari yonadi, Wi-Fi bor, lekin Internet yo‘q. Ertalabdan beri.»',a:'isp',ispDown:true,e:'1-hop (router) javob beradi — lokal tarmoq sog‘. 2-hop’dan oxirigacha «* * *», ping 8.8.8.8 — timeout. Uzilish router WAN qismi va provayder orasida: router WAN holati, provayder kabeli, provayderga dalil bilan murojaat.'},
+      {n:'Wi-Fi',t:'Yotoqxona, 3-qavat koridor oxiri. «Onlayn dars uzilib-uzilib ketadi, ba’zan hammasi yaxshi.»',a:'wifi',wifi:true,e:'Hatto routergacha (1-hop) yo‘qotish va 2–300 ms tarqoqlik — muammo simsiz qismda. Router yoniga yaqinlashish, kanalni almashtirish, 5 GHz yoki kabel; keyin qayta o‘lchash.'},
+      {n:'Sayt «ping bermaydi»',t:'«lms.example.uz ga ping ketmayapti, lekin brauzerda platforma ochiladi va ishlaydi. Server buzildimi?»',a:'dst',dstBlock:true,e:'Yo‘l maqsad oldigacha javob beradi, faqat server ICMP ga javob bermaydi, xizmat (veb) esa ishlaydi. Bu server firewall siyosati — nosozlik emas.'},
+      {n:'Nom topilmaydi',t:'«Hech bir sayt ochilmaydi, lekin Telegram ishlaydi.»',a:'dns',dns:true,e:'tracert/ping nom bilan — «Unable to resolve…», IP bilan (8.8.8.8) — yo‘l to‘liq. Muammo DNS da: DNS sozlamasi, router DNS i yoki provayder DNS i.'},
+      {n:'Aylanma yo‘l',t:'Kichik ofis. «Ba’zi saytlar ochilmaydi. Provayder kecha uskunani almashtirgan.»',a:'loop',loop:true,e:'tracert’da 203.0.113.9 va 203.0.113.130 navbatma-navbat takrorlanadi, ping’da «TTL expired in transit» — marshrut halqasi. Bu provayderning marshrutlash xatosi: tracert natijasini ilova qilib murojaat qiling.'}
+    ];
+    var cur=0, cnt=0, done={}, hist=[], hp=0;
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
+    function p(s){scr.textContent+=s+'\n';scr.scrollTop=scr.scrollHeight;}
+    function r(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+    function tm(v){return v<1?'<1 ms':v+' ms';}
+    function pad(s,n){s=String(s);while(s.length<n)s=' '+s;return s;}
+    function col(v){return v===null?pad('*',6)+'   ':pad(tm(v),8)+' ';}
+    function resolve(t){var c=C[cur]; if(/^\d+\.\d+\.\d+\.\d+$/.test(t)) return t; if(c.dns||c.lanDown||c.ispDown) return null; return IP[t]||'93.184.215.14';}
+    function hopTimes(i,c){ var base=[0,3,5,9,21,23][Math.min(i,5)];
+      if(c.wifi){ return [0,1,2].map(function(){return Math.random()<0.15?null:base+r(2,i===0?240:260);}); }
+      return [0,1,2].map(function(){return base===0?0:base+r(0,2);});}
+    function tracert(arg){
+      var c=C[cur], parts=arg.split(/\s+/), d=false, t='';
+      parts.forEach(function(x){if(x==='-d')d=true;else if(x&&x[0]!=='-'&&!/^\d+$/.test(x))t=x;});
+      if(!t) return 'Usage: tracert [-d] [-h maximum_hops] [-w timeout] target_name';
+      var ip=resolve(t); if(!ip) return 'Unable to resolve target system name '+t+'.';
+      var isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t);
+      var s='\nTracing route to '+(isName&&!d?t+' ['+ip+']':ip)+'\nover a maximum of 30 hops:\n\n', last=PATH.length;
+      if(ip==='192.168.1.1'&&!c.lanDown){ var t0=hopTimes(0,c); return s+'  1  '+col(t0[0])+col(t0[1])+col(t0[2])+' 192.168.1.1\n\nTrace complete.'; }
+      var lp=c.loop&&ip!=='8.8.8.8'&&ip!=='1.1.1.1';
+      for(var i=0;i<30;i++){
+        var hopIp, times;
+        if(lp){ if(i<2){hopIp=PATH[i];times=hopTimes(i,c);} else {hopIp=i%2===0?'203.0.113.9':'203.0.113.130';times=[r(5,9),r(5,9),r(5,9)];} if(i>=14){s+='\n(… 30-hop’gacha xuddi shunday takrorlanadi)\n';break;} s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
+        if(c.lanDown||(c.ispDown&&i>=1)){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; if(i>=7){s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n';break;} continue; }
+        if(i<last){ hopIp=PATH[i]; times=hopTimes(i,c);
+          if(c.star&&c.star.indexOf(i)>=0){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; continue; }
+          s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
+        if(i===last){
+          if(c.dstBlock&&ip==='198.51.100.80'){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; for(var k=i+1;k<i+4;k++) s+=pad(k+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n'; break; }
+          var tt=hopTimes(5,c).map(function(v){return v===null?null:v+1;});
+          s+=pad(i+1,3)+'  '+col(tt[0])+col(tt[1])+col(tt[2])+' '+(isName&&!d?t+' ['+ip+']':ip)+'\n\nTrace complete.'; break; }
+      }
+      return s;
+    }
+    function ping(arg){
+      var c=C[cur], parts=arg.split(/\s+/), n=4, t='';
+      for(var i=0;i<parts.length;i++){ if(parts[i]==='-n'&&parts[i+1]){n=Math.max(1,Math.min(30,parseInt(parts[i+1],10)||4));i++;} else if(parts[i]&&parts[i][0]!=='-') t=parts[i]; }
+      if(!t) return 'Usage: ping [-t] [-n count] target_name';
+      var ip=resolve(t); if(!ip) return 'Ping request could not find host '+t+'. Please check the name and try again.';
+      var isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t), lan=ip==='192.168.1.1';
+      var s='\nPinging '+(isName?t+' ['+ip+']':ip)+' with 32 bytes of data:\n', rc=0, T=[];
+      for(var k=0;k<n;k++){
+        if(c.lanDown||(c.ispDown&&!lan)){s+='Request timed out.\n';continue;}
+        if(c.loop&&!lan&&ip!=='8.8.8.8'&&ip!=='1.1.1.1'){s+='Reply from 203.0.113.130: TTL expired in transit.\n';rc++;continue;}
+        if(c.dstBlock&&ip==='198.51.100.80'){s+='Request timed out.\n';continue;}
+        if(c.wifi&&Math.random()<0.15){s+='Request timed out.\n';continue;}
+        var v=lan?(c.wifi?r(2,280):r(0,1)):(c.wifi?r(25,300):r(22,27)); rc++; T.push(v);
+        s+='Reply from '+ip+': bytes=32 '+(v<1?'time<1ms':'time='+v+'ms')+' TTL='+(lan?64:117)+'\n';
+      }
+      s+='\nPing statistics for '+ip+':\n    Packets: Sent = '+n+', Received = '+rc+', Lost = '+(n-rc)+' ('+Math.round((n-rc)/n*100)+'% loss),';
+      if(T.length) s+='\nApproximate round trip times in milli-seconds:\n    Minimum = '+Math.min.apply(0,T)+'ms, Maximum = '+Math.max.apply(0,T)+'ms, Average = '+Math.round(T.reduce(function(a,b){return a+b;},0)/T.length)+'ms';
+      return s;
+    }
+    function run(cmd){
+      var raw=cmd.trim(); if(!raw) return; p('C:\\>'+raw); hist.push(raw); hp=hist.length;
+      var l=raw.toLowerCase(), c=C[cur], o='';
+      if(l==='cls'){scr.textContent='';return;}
+      if(l==='help'){p('Buyruqlar: ping <manzil> [-n N], tracert <manzil> [-d], nslookup <nom>, ipconfig, cls\n');return;}
+      if(l.indexOf('tracert')===0){o=tracert(raw.slice(7).trim());cnt++;}
+      else if(l.indexOf('ping')===0){o=ping(raw.slice(4).trim());cnt++;}
+      else if(l.indexOf('nslookup')===0){var nm=raw.slice(8).trim(); o=(c.dns||c.lanDown||c.ispDown)?'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  192.168.1.1\n\n*** Request to UnKnown timed-out':'Server:  router\nAddress:  192.168.1.1\n\nNon-authoritative answer:\nName:    '+nm+'\nAddress:  '+(IP[nm]||'93.184.215.14');cnt++;}
+      else if(l==='ipconfig'){o='\nWindows IP Configuration\n\n'+(c.wifi?'Wireless LAN adapter Wi-Fi':'Ethernet adapter Ethernet')+':\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1';cnt++;}
+      else o="'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,\noperable program or batch file.";
+      p(o+'\n');
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){run(inp.value);inp.value='';}
+      else if(e.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp];}e.preventDefault();}
+      else if(e.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp];}else{hp=hist.length;inp.value='';}e.preventDefault();}
+    });
+    [].forEach.call(w.querySelectorAll('.a19-q button'),function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'));});});
+    function pick(k){cur=k;cnt=0;sel.value='';[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
+      w.querySelector('.a19-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trenajyor]\n«help» — buyruqlar ro‘yxati. Oraliq IP manzillar shartli.\n\n'; out.style.border='';out.textContent='Kamida ikkita diagnostika buyrug‘ini bajaring, keyin tashxis tanlang.';}
+    w.querySelector('.a19-chk').addEventListener('click',function(){var c=C[cur];
+      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval kamida ikkita diagnostika buyrug‘ini bajaring.';return;}
+      if(!sel.value){out.textContent='Tashxisni tanlang.';return;}
+      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a19-score').textContent=n+' / 7';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===7?' <b>Barcha holatlar hal qilindi!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Noto‘g‘ri. Savollar: routergacha (1-hop) javob bormi? «* * *» dan keyingi hop’lar javob beradimi? IP bilan va nom bilan natija farq qiladimi? Manzillar takrorlanyaptimi?';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Faqat bitta hop sekin","task":"<p>tracert: 3-hop — <code>180 ms 175 ms 182 ms</code>, 4-hop — <code>12 ms 11 ms 12 ms</code>, maqsad — <code>14 ms</code>.</p>","predict":{"q":"3-hop’da muammo bormi?","o":["Ha, u hamma narsani sekinlashtiradi","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","Maqsad server buzilgan","DNS muammosi"],"a":1},"result":"Haqiqiy kechikish yo‘q","why":"Agar 3-hop haqiqatan sekin bo‘lsa, undan keyingi barcha hop’lar ham kamida 180 ms bo‘lardi. Routerlar tranzit paketlarni tez uzatadi, o‘ziga kelgan so‘rovlarga esa past ustuvorlik bilan javob beradi.","more":"Qoida: kechikish biror hop’dan boshlab <b>oxirigacha</b> saqlansa — o‘sha bo‘g‘in aybdor."},
+   {"t":"Maqsad javob bermaydi","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. Brauzerda sayt ochiladi.</p>","predict":{"q":"Xulosa?","o":["Server o‘chgan","Server ICMP ni bloklaydi, veb-xizmat ishlaydi","Kompyuterda Internet yo‘q","DNS buzilgan"],"a":1},"result":"ICMP bloklangan","why":"Ping faqat ICMP ga javobni tekshiradi. Xizmat (HTTP/HTTPS) alohida protokol va portlarda ishlaydi.","more":"Xizmatni tekshirish uchun xizmatning o‘zidan foydalaning (brauzer, PowerShell’da <code>Test-NetConnection lms.example.uz -Port 443</code>)."},
+   {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 marta)</p>","predict":{"q":"Bu nimani anglatadi?","o":["Paket yo‘lda TTL tugaguncha aylanib yurgan — ehtimoliy marshrut halqasi","Server tez javob berdi","Kabel uzilgan","DNS ishlamayapti"],"a":0},"result":"Marshrut halqasi belgisi","why":"Paket maqsadga yetmay, TTL 0 ga tushgan va router xabar qaytargan. tracert’da manzillar takrorlanishi buni tasdiqlaydi.","more":"Bu provayderning marshrutlash xatosi — siz tomonda tuzatib bo‘lmaydi, dalil bilan murojaat kerak."},
+   {"t":"Kabel va Wi-Fi","task":"<p>Wi-Fi: routergacha 12% yo‘qotish, 2–260 ms. Kabel bilan: 0%, 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","Simsiz qismda (Wi-Fi)","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"Faqat ulanish turi o‘zgardi va muammo yo‘qoldi — demak u simsiz bo‘g‘inda.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1–2: simulyatorlarda; qolganlari shu yerda avtomatik tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> tracert trenajyoridagi 7 holatning hammasini hal qiling. <b>2-topshiriq.</b> O‘z kompyuteringizda shlyuz va 8.8.8.8 ga 50 tadan ping yuborib, natijalarni ping tahlilchisiga kiriting; ikkala natijaning ko‘rsatkichlarini hisobotga yozing va solishtiring.</div>
+
+  <div class="w-match" data-title="3. tracert manzarasi → xulosa"><script type="application/json">
+  [["1-hop’dan boshlab hammasi «* * *»","Lokal tarmoq yoki router"],["1-hop javob beradi, keyin hammasi «* * *»","Router–provayder kanali"],["Bitta oraliq hop’da «* * *», maqsadgacha yetadi","Router ICMP ni cheklagan, nosozlik emas"],["Oxirgi hop’lar «* * *», sayt brauzerda ochiladi","Maqsad server ICMP ni bloklagan"],["Ikki manzil navbatma-navbat takrorlanadi","Marshrut halqasi"],["Unable to resolve target system name","DNS"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. «Internet yo‘q» shikoyatini tekshirish tartibi"><script type="application/json">
+  ["ipconfig: IP va shlyuz borligini tekshirish","ping shlyuz (lokal qism)","ping 8.8.8.8 (Internet IP bo‘yicha)","ping google.com (DNS)","tracert -d 8.8.8.8 (uzilish joyi)","Kabel/Wi-Fi o‘zgartirib qayta o‘lchash","Natijani hujjatlashtirish va kerak bo‘lsa provayderga murojaat"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Raqamlar bilan ishlash"><script type="application/json">
+  [{"q":"Ping natijasi: 46 ta javob, 4 ta «Request timed out». Yo‘qotish necha foiz?","o":["8%","4%","46%","0%"],"a":0,"e":"Jami 50 ta so‘rov, 4 tasi yo‘qolgan: 4/50 = 8%."},
+   {"q":"Ketma-ket time qiymatlari: 20, 24, 20, 28 ms. O‘rtacha tarqoqlik (qo‘shni farqlar o‘rtachasi)?","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
+   {"q":"tracert’da vaqtlar: 1-hop 1 ms, 2-hop 4 ms, 3-hop 95 ms, 4-hop 97 ms, maqsad 99 ms. Qayerda kechikish qo‘shilyapti?","o":["2- va 3-hop orasidagi bo‘g‘inda","1-hop’da","Faqat maqsadda","Hech qayerda"],"a":0,"e":"3-hop’dan boshlab yuqori vaqt oxirigacha saqlanadi — kechikish 2→3 bo‘g‘inida."},
+   {"q":"Qaysi buyruq har bir hop’dagi yo‘qotishni statistik hisoblaydi?","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"pathping har bir hop’ga ko‘p so‘rov yuborib, Lost/Sent ni hisoblaydi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. To‘g‘rimi?"><script type="application/json">
+  [{"s":"tracert natijasidagi vaqtlar odatda hop’dan hop’ga asta ortadi.","a":true,"e":"Har bir bo‘g‘in kichik kechikish qo‘shadi; keskin, lekin keyin yo‘qoladigan sakrashlar — router javob ustuvorligi."},
+   {"s":"Ping 8.8.8.8 ga javob bo‘lmasa, DNS albatta buzilgan.","a":false,"e":"8.8.8.8 — IP manzil; unga ping DNS ga bog‘liq emas. Bu Internet ulanishi muammosi."},
+   {"s":"Provayderga murojaatda ping va tracert natijalarini ilova qilish foydali.","a":true,"e":"Dalil murojaatni tezlashtiradi va muammoni aniq bo‘g‘inga bog‘laydi."},
+   {"s":"tracert -d buyrug‘i DNS nomlarini ko‘rsatadi.","a":false,"e":"-d — nomlarni aniqlamaslik (faqat IP)."}]
+  </script></div>
+
+  <h3>7. Real o‘lchovlar</h3>
+  <ul class="checklist">
+    <li data-pts="1">Shlyuz va 8.8.8.8 ga ping -n 50 bajarildi va faylga saqlandi</li>
+    <li data-pts="1">tracert -d 8.8.8.8 va yana bitta manzilga tracert bajarildi, hop’lar izohlandi</li>
+    <li data-pts="1">pathping -n bilan bitta yo‘l tahlil qilindi</li>
+    <li data-pts="1">Kabel va Wi-Fi natijalari solishtirildi (iloji bo‘lsa)</li>
+    <li data-pts="1">Xulosa: ulanish sifati, zaif bo‘g‘in va tavsiyalar yozildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bitta «* * *» ni uzilish deb hisoblash</td><td>yolg‘on tashxis, provayderga asossiz shikoyat</td><td>keyingi hop’lar va maqsad javobini tekshirish</td></tr>
+    <tr><td>Bitta oraliq hop’dagi yuqori vaqtga e’tibor qaratish</td><td>noto‘g‘ri «aybdor» topiladi</td><td>kechikish oxirigacha saqlanadimi — shuni tekshirish</td></tr>
+    <tr><td>Faqat 4 ta ping bilan sifat haqida xulosa</td><td>vaqti-vaqti bilan yo‘qotish ko‘rinmaydi</td><td>kamida 50–100 ta so‘rov, turli vaqtlarda</td></tr>
+    <tr><td>Wi-Fi orqali o‘lchab, provayderni ayblash</td><td>muammo aslida uydagi simsiz qismda</td><td>kabel bilan solishtirish</td></tr>
+    <tr><td>Ping javob bermasa, «sayt ishlamaydi» deyish</td><td>ICMP bloklangan xizmatlar noto‘g‘ri baholanadi</td><td>xizmatning o‘zini tekshirish (brauzer, Test-NetConnection)</td></tr>
+    <tr><td>Nom bilan tekshirib, DNS ni hisobga olmaslik</td><td>DNS muammosi «Internet yo‘q» deb tushuniladi</td><td>IP bilan ham, nom bilan ham tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: provayderga dalilli murojaat</h3>
+    <p>Kichik o‘quv markazida har kuni kechqurun 19:00–23:00 oralig‘ida Internet «sekinlashadi». Siz o‘lchovlar o‘tkazdingiz. <span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>O‘lchovlar jurnali (kabel orqali; manzillar shartli)</span></div><pre>15:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
+15:00  ping -n 100 8.8.8.8     : 0% loss, avg 23 ms, jitter ~1 ms
+21:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
+21:00  ping -n 100 8.8.8.8     : 9% loss, avg 145 ms, jitter ~60 ms
+21:00  tracert -d 8.8.8.8:
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.1.1
+  2   118 ms   131 ms     *     10.20.0.1
+  3   125 ms   140 ms   122 ms  203.0.113.9
+  4   129 ms     *      133 ms  198.51.100.33
+  5   141 ms   150 ms   138 ms  8.8.8.8</pre></div>
+    <div class="w-quiz" data-title="Boss: tahlil"><script type="application/json">
+    [{"q":"Lokal tarmoq (routergacha) holati qanday?","o":["Sog‘lom: kunduzi ham, kechqurun ham 0% va 1 ms","Muammoli","Noma’lum","Router buzilgan"],"a":0,"e":"Routergacha ko‘rsatkichlar o‘zgarmagan."},
+     {"q":"Muammo qaysi bo‘g‘indan boshlanadi?","o":["Router → 2-hop (provayderga ulanish) bo‘g‘inidan","4-hop’dan","Faqat 8.8.8.8 da","Kompyuterning o‘zida"],"a":0,"e":"2-hop’dan boshlab yuqori kechikish va yo‘qotish oxirigacha saqlanadi."},
+     {"q":"Eng ehtimoliy sabab?","o":["Kechki soatlarda provayder kanali yoki ulanish nuqtasining haddan tashqari yuklanishi","Kompyuterda virus","DNS buzilgan","Kabel uzilgan"],"a":0,"e":"Vaqtga bog‘liq, lokal qism sog‘, 2-hop’dan boshlab yomonlashuv — tipik «kechki tirbandlik»."},
+     {"q":"Provayderga murojaatda nimalar bo‘lishi kerak?","o":["Vaqtlar, kunduzgi va kechki ping/tracert natijalari, kabel orqali o‘lchangani, routergacha sog‘ligi","Faqat «Internet yomon» degan gap","Faqat tezlik testi skrinshoti","Router paroli"],"a":0,"e":"Dalil: qachon, qayerdan, qayerga, qanday natija, lokal qism sog‘ligi isboti."}]
+    </script></div>
+    <p><b>Hisobot uchun:</b> provayderga 6–8 gapdan iborat murojaat matnini yozing: muammo tavsifi, o‘lchov sharoiti, kunduzgi va kechki natijalar (raqamlar bilan), xulosangiz va so‘rovingiz.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"tracert qaysi mexanizmdan foydalanib yo‘ldagi routerlarni aniqlaydi?","o":["TTL ni bittadan oshirib, «TTL expired» javoblarini yig‘ish","DNS so‘rovlari","ARP jadvali","DHCP"],"a":0,"e":"Har bir router TTL 0 ga yetganda xabar qaytaradi."},
+   {"q":"Routergacha ping’da 15% yo‘qotish. Birinchi qadam?","o":["Lokal qismni tekshirish: Wi-Fi/kabel, router joylashuvi","Provayderga qo‘ng‘iroq","DNS ni almashtirish","Saytni o‘zgartirish"],"a":0,"e":"Muammo routergacha bo‘lgan bo‘g‘inda — bu sizning tarmog‘ingiz."},
+   {"q":"tracert’da 5-hop «* * *», 6–9-hop va maqsad normal. Xulosa?","o":["5-router ICMP javobini cheklagan, nosozlik yo‘q","5-hop’da uzilish","Maqsad buzilgan","DNS"],"a":0,"e":"Paketlar 5-hop orqali o‘tmoqda — keyingilari javob beradi."},
+   {"q":"«Unable to resolve target system name» xabari nimani bildiradi?","o":["Nom IP ga aylantirilmadi — DNS","Marshrut halqasi","Kabel uzilgan","Server ICMP ni bloklagan"],"a":0,"e":"tracert nomni aniqlay olmadi."},
+   {"q":"Tarqoqlik (jitter) nima uchun muhim?","o":["Video/ovozli aloqa va o‘yinlar kechikish o‘zgaruvchanligiga sezgir","U tezlikni Mbit/s da ko‘rsatadi","U faqat DNS ga ta’sir qiladi","Muhim emas"],"a":0,"e":"O‘rtacha ping yaxshi bo‘lsa ham, katta jitter uzilishlarga olib keladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>ping natijasidan qaysi ko‘rsatkichlarni olasiz va ular nimani bildiradi?</summary><p>Yo‘qotish foizi (barqarorlik), min/avg/max kechikish (tezlik), tarqoqlik (barqarorlik, real vaqtli xizmatlar uchun), TTL (yo‘lning taxminiy uzunligi).</p></details>
+    <details class="qa"><summary>tracert qanday ishlaydi?</summary><p>TTL = 1, 2, 3 … qiymatli paketlar yuboradi; har bir router TTL tugaganda xabar qaytaradi va shu tariqa uning manzili va vaqti aniqlanadi. Maqsad javob berganda yoki 30 hop’da to‘xtaydi.</p></details>
+    <details class="qa"><summary>Oraliq hop’dagi «* * *» qachon nosozlik emas?</summary><p>Agar keyingi hop’lar va maqsad javob bersa: router o‘ziga kelgan ICMP ga javob bermaydi, lekin tranzit paketlarni uzatadi.</p></details>
+    <details class="qa"><summary>Lokal tarmoq va provayder muammosini qanday farqlaysiz?</summary><p>Shlyuzgacha ping: yo‘qotish/kechikish bo‘lsa — lokal. Shlyuz sog‘, 2-hop’dan boshlab muammo — router–provayder bo‘g‘ini yoki provayder.</p></details>
+    <details class="qa"><summary>Wi-Fi beqarorligini qanday isbotlaysiz?</summary><p>Routergacha ping’da yo‘qotish va katta tarqoqlik; kabel orqali xuddi shu o‘lchov toza natija beradi.</p></details>
+    <details class="qa"><summary>pathping’ning tracert’dan afzalligi nimada?</summary><p>Har bir hop uchun ko‘p so‘rov yuborib, yo‘qotish statistikasini hisoblaydi va zaif bo‘g‘inni aniqroq ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Marshrut halqasining belgilari qanday?</summary><p>tracert’da bir xil manzillar navbatma-navbat takrorlanadi, ping’da «TTL expired in transit» javoblari.</p></details>
+    <details class="qa"><summary>Provayderga murojaatni qanday tayyorlaysiz?</summary><p>Vaqt, sharoit (kabel), lokal qism sog‘ligi isboti, ping va tracert natijalari raqamlar bilan, muammo boshlanadigan hop va aniq so‘rov.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Tarmoq adapterlari va Ethernet interfeysi»</b> (2 soat). 18-laboratoriyadagi adapterning o‘zi haqidagi qismdan farqli ravishda, bu safar mavzuni <b>ulanish sifati va nosozliklar diagnostikasi</b> tomonidan yoriting.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uyingizdagi ulanishni kun davomida 3 marta (ertalab, kunduzi, kechqurun) ping bilan o‘lchab, sifat grafigini tuzing.",
+   "Kabel (Ethernet) va Wi-Fi ulanishini kechikish, yo‘qotish va tarqoqlik bo‘yicha qiyoslang; tavsiya yozing.",
+   "Ethernet duplex rejimi va tezlik nomuvofiqligi (speed/duplex mismatch) belgilari va uni aniqlash.",
+   "tracert natijasini 3 xil manzil uchun oling va provayderingiz tarmog‘i chegarasini aniqlang.",
+   "Wi-Fi adapter sozlamalari (2.4/5 GHz, kanal kengligi, quvvatni tejash rejimi) ning ping natijasiga ta’siri.",
+   "pathping natijasini tahlil qilish bo‘yicha qo‘llanma: ustunlar, yo‘qotish talqini, misollar.",
+   "Kompyuter sinfida «Internet sekin» shikoyatini tekshirish rejasi: qaysi o‘lchovlar, qaysi tartibda, qanday hujjat.",
+   "ICMP nima va nega ko‘p serverlar uni bloklaydi; xizmatni tekshirishning muqobil usullari (Test-NetConnection).",
+   "Adapter drayveri va energiya tejash sozlamalari tufayli yuzaga keladigan uzilishlar: belgilar va bartaraf etish.",
+   "USB Wi-Fi adapter va ichki adapterni sifat bo‘yicha solishtirish tajribasi (yoki tavsifi).",
+   "Marshrut halqasi va provayder tomonidagi nosozliklar: abonent nimani isbotlay oladi va nimani qila olmaydi.",
+   "Provayderga murojaat shabloni: maydonlar, o‘lchov talablari, misol to‘ldirilgan murojaat."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>O‘lchovlar yoki tahlil to‘g‘ri bajarilgan</td><td>2</td></tr>
+    <tr><td>Natijalar jadval/grafik bilan ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Xulosa va tavsiyalar asoslangan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ikki savol</b>ping — qanchalik yaxshi; tracert — qayerda yomon.</div>
+    <div><b>Sifat raqamlari</b>Yo‘qotish, o‘rtacha, tarqoqlik; kamida 50 ta so‘rov.</div>
+    <div><b>Lokal yoki tashqi</b>Avval routergacha o‘lchang; kabel bilan solishtiring.</div>
+    <div><b>Yulduzcha ≠ uzilish</b>Keyingi hop’lar javob bersa — router ICMP ni cheklagan.</div>
+    <div><b>Kechikish oxirigacha</b>Qaysi hop’dan boshlab saqlansa — o‘sha bo‘g‘in aybdor.</div>
+    <div><b>Nom va IP</b>Ikkalasi bilan tekshiring: farq — DNS.</div>
+    <div><b>Dalil bilan murojaat</b>Raqamlar, vaqt va sharoit — provayder bilan tez til topishish kaliti.</div>
+  </div>
+</section>

@@ -1,0 +1,495 @@
+<!--meta
+{
+  "lead": "Servis bo‘limiga keladigan murojaatlarning katta qismi — «klaviatura yozmayapti», «monitor signal yo‘q deyapti», «printer qotib qoldi». Ularning ko‘pchiligi yangi detalsiz, <b>to‘g‘ri tartibdagi 3–4 ta tekshiruv</b> bilan hal bo‘ladi. Bugun klaviatura-sichqoncha testerida ishlaysiz, servis chiptalarini yechasiz va «bo‘lib tashla — yeng» usulini o‘rganasiz.",
+  "goals": [
+    "periferik qurilma nosozligini «qurilma → kabel → port → drayver → OT → dastur» zanjiri bo‘yicha toraytira olasiz",
+    "klaviatura va sichqonchani test dasturida tekshirib, ishlamayotgan tugma, ghosting va rollover cheklovini aniqlay olasiz",
+    "monitor «No signal», USB qurilma tanilmasligi va printer navbati qotishi kabi tipik holatlarga tashxis qo‘ya olasiz",
+    "Print Spooler xizmatini qayta ishga tushirib, chop etish navbatini tozalay olasiz",
+    "USB portlar quvvat chegarasini hisoblab, qurilmalar uchun yetarliligini baholay olasiz",
+    "periferik qurilmalarga profilaktik xizmat (tozalash, tekshirish) tartibini bajarib, hisobot tuza olasiz"
+  ],
+  "z": "Avval oddiy, keyin murakkab",
+  "pyto": "Eng kuchli diagnostika vositasi — <b>«ma’lum soz» qurilma</b>. Shubhali klaviaturani boshqa kompyuterga, soz klaviaturani shubhali kompyuterga ulang. Ikki tekshiruvdan keyin aybdor qaysi tomonda ekani aniq bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">Nega «buzilgan» klaviaturaning 80 foizi aslida soz chiqadi?</b><p>Kafedra kompyuter sinfida bir hafta ichida 11 ta «klaviatura ishlamayapti» murojaati tushdi. Natija: 4 tasida Num Lock o‘chiq edi, 3 tasida simsiz klaviatura batareyasi o‘tirgan, 2 tasida klaviatura tili almashib qolgan, bittasida Filtrlash tugmalari (Filter Keys) yoqilgan va faqat bittasi haqiqatan ham suv to‘kilgani uchun almashtirildi. Usta yangi klaviatura olib kelishdan oldin <b>1 daqiqalik tekshiruv</b> qilishni biladi. Bugun shu tekshiruvlarni tizimga solamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Periferik qurilma","d":"Tizim blokidan tashqaridagi kiritish-chiqarish qurilmasi: klaviatura, sichqoncha, monitor, printer, skaner, karnay, veb-kamera, tashqi disk."},
+   {"t":"HID (Human Interface Device)","d":"USB’dagi «inson bilan muloqot» qurilmalari sinfi. Klaviatura va sichqoncha uchun Windows’ning standart drayveri yetarli — maxsus drayver shart emas."},
+   {"t":"Ghosting va rollover","d":"Ghosting — bir nechta tugma birga bosilganda bosilmagan tugma «paydo bo‘lishi» yoki bosilgani yo‘qolishi. Rollover — bir vaqtda to‘g‘ri qayd etiladigan tugmalar soni (NKRO — cheklovsiz)."},
+   {"t":"Polling rate va DPI","d":"Polling rate — sichqoncha kompyuterga holatini soniyasiga necha marta yuborishi (Hz). DPI (aniqrog‘i CPI) — sichqoncha 1 dyuym siljiganda necha nuqta hisoblanadi."},
+   {"t":"Filtrlash tugmalari (Filter Keys)","d":"Windows maxsus imkoniyati: qisqa yoki takroriy bosishlarni e’tiborsiz qoldiradi. O‘ng Shift 8 soniya bosib turilsa yoqilishi mumkin — «klaviatura buzildi» deb o‘ylanadi."},
+   {"t":"EDID","d":"Monitor kompyuterga o‘zi haqida yuboradigan ma’lumot: nomi, qo‘llab-quvvatlanadigan ruxsat va chastotalar. Shikastlangan kabel yoki adapter EDID’ni buzsa, ruxsat noto‘g‘ri tanlanadi."},
+   {"t":"Print Spooler","d":"Windows’ning chop etish navbatini boshqaruvchi xizmati. U qotib qolsa, barcha hujjatlar navbatda «osilib» turadi."},
+   {"t":"Device Descriptor","d":"USB qurilma ulanganda kompyuterga yuboradigan birinchi «tanishtiruv» ma’lumoti. Uni o‘qib bo‘lmasa — «Unknown USB Device (Device Descriptor Request Failed)»."},
+   {"t":"Ma’lum soz qurilma (known good)","d":"Ishlashi aniq bo‘lgan zaxira qurilma yoki kabel. Shubhali qismni u bilan almashtirib, aybdorni tez topish usuli."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Klaviatura, sichqoncha, monitor, printer va USB qurilmalarning tipik nosozliklarini tizimli tashxis usullari, Windows vositalari va test dasturlari yordamida aniqlash, ularni bartaraf etish va periferik qurilmalarga profilaktik xizmat ko‘rsatish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter; simli va simsiz klaviatura, sichqoncha; monitor va kabellar (HDMI, DisplayPort); printer; USB fleshka; Device Manager, Sozlamalar (Bluetooth va qurilmalar), <code>services.msc</code>, Event Viewer; ixtiyoriy — NirSoft USBDeview yoki USB Device Tree Viewer; tozalash uchun izopropil spirt, mikrofibra salfetka, havo purkagich.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> Qurilmani tozalashdan oldin uni kompyuterdan uzing; monitor va printerni tarmoqdan sug‘uring. <b>2.</b> Suyuqlikni qurilmaga to‘g‘ridan-to‘g‘ri sepmang — salfetkaga oz miqdorda surting. <b>3.</b> Lazer printerning termobloki (fuser) ishlagandan keyin juda issiq bo‘ladi — kamida 15–20 daqiqa soviting. <b>4.</b> Toner kukuni nafas yo‘llariga zararli: kartrijni ehtiyotkorlik bilan almashtiring, to‘kilgan tonerni oddiy changyutgich bilan yig‘mang. <b>5.</b> Monitorni ochmang: ichki ta’minot bloki xavfli kuchlanishga ega.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va nazariy eslatma bilan tanishing; tashxis zanjirini yodlang (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: klaviatura va sichqonchani testerda tekshiring, natijalarni yozing.</li>
+    <li>Namunaviy topshiriq 2: monitor, USB va printer muammolari bo‘yicha qadamlarni bajaring (haqiqiy qurilmada yoki jadvallar asosida).</li>
+    <li>«Servis chiptalari» simulyatorida 6 ta murojaatga tashxis qo‘ying — iloji boricha kam tekshiruv bilan.</li>
+    <li>Mustaqil topshiriqlarni (7 ta) va Boss level’ni bajaring.</li>
+    <li>Hisobotni tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul va tekshirilgan qurilmalar ro‘yxati (turi, interfeysi, simli/simsiz)</li>
+    <li data-pts="1">Klaviatura va sichqoncha testi natijalari: ishlamagan tugmalar, rollover soni, sichqoncha tugmalari (ekran rasmi)</li>
+    <li data-pts="1">Servis chiptalari: har bir murojaat uchun tashxis va bajarilgan tekshiruvlar soni</li>
+    <li data-pts="1">Kamida bitta haqiqiy qurilmaga profilaktik xizmat: nima tozalandi, qanday vositalar bilan</li>
+    <li data-pts="1">Xulosa: eng tez-tez uchraydigan «soxta nosozliklar» va ularni tez aniqlash usuli (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Periferik qurilma ishlamasa, nosozlik zanjirning istalgan bo‘g‘inida bo‘lishi mumkin. Usta zanjirni o‘rtasidan «bo‘lib», qaysi yarmida muammo borligini aniqlaydi — bu <b>«bo‘lib tashla va yeng»</b> (half-splitting) usuli. Masalan, klaviaturani boshqa kompyuterga ulash bitta harakat bilan zanjirni ikkiga bo‘ladi: ishlasa — muammo kompyuter tomonida (port, drayver, sozlama), ishlamasa — qurilmaning o‘zida.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 150" role="img" aria-label="Periferik qurilma tashxis zanjiri">
+      <g font-size="12" text-anchor="middle">
+        <rect x="6" y="40" width="92" height="48" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="52" y="61" fill="#E8F6EE">Qurilma</text><text x="52" y="78" fill="#A7C7B5" font-size="10">batareya, tugma</text>
+        <rect x="116" y="40" width="92" height="48" rx="9" fill="none" stroke="#A7C7B5"/><text x="162" y="61" fill="#E8F6EE">Kabel / radio</text><text x="162" y="78" fill="#A7C7B5" font-size="10">uzilish, xalaqit</text>
+        <rect x="226" y="40" width="92" height="48" rx="9" fill="none" stroke="#A7C7B5"/><text x="272" y="61" fill="#E8F6EE">Port</text><text x="272" y="78" fill="#A7C7B5" font-size="10">old/orqa, quvvat</text>
+        <rect x="336" y="40" width="92" height="48" rx="9" fill="none" stroke="#A7C7B5"/><text x="382" y="61" fill="#E8F6EE">Drayver</text><text x="382" y="78" fill="#A7C7B5" font-size="10">Device Manager</text>
+        <rect x="446" y="40" width="92" height="48" rx="9" fill="none" stroke="#A7C7B5"/><text x="492" y="61" fill="#E8F6EE">OT sozlamasi</text><text x="492" y="78" fill="#A7C7B5" font-size="10">til, maxsus imk.</text>
+        <rect x="556" y="40" width="96" height="48" rx="9" fill="rgba(250,204,21,.08)" stroke="#FACC15"/><text x="604" y="61" fill="#E8F6EE">Dastur</text><text x="604" y="78" fill="#A7C7B5" font-size="10">navbat, xizmat</text>
+      </g>
+      <g stroke="#4ADE80" stroke-width="2"><line x1="98" y1="64" x2="116" y2="64"/><line x1="208" y1="64" x2="226" y2="64"/><line x1="318" y1="64" x2="336" y2="64"/><line x1="428" y1="64" x2="446" y2="64"/><line x1="538" y1="64" x2="556" y2="64"/></g>
+      <line x1="322" y1="18" x2="322" y2="112" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="322" y="132" text-anchor="middle" fill="#FB7185" font-size="11">«boshqa kompyuterga ulash» zanjirni shu yerdan ikkiga bo‘ladi</text>
+    </svg>
+    <figcaption>9.1-rasm. Tashxis zanjiri: oddiy va arzon tekshiruvlar chapda, chuqurroqlari o‘ngda.</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Asosiy periferik interfeyslar va ularning nozik joylari</div>
+  <table><thead><tr><th>Interfeys</th><th>Qurilmalar</th><th>Nimaga e’tibor berish kerak</th></tr></thead><tbody>
+    <tr><td>USB 2.0 (Type-A)</td><td>klaviatura, sichqoncha, printer</td><td>port quvvati 500 mA gacha; old panel kabeli ko‘pincha bo‘sh ulangan bo‘ladi</td></tr>
+    <tr><td>USB 3.x (ko‘k yoki SS belgili)</td><td>tashqi disk, fleshka, kamera</td><td>900 mA gacha; ishlayotgan USB 3.x porti 2.4 GHz simsiz qabul qilgichlarga xalaqit berishi mumkin</td></tr>
+    <tr><td>USB Type-C</td><td>zamonaviy qurilmalar, monitorlar</td><td>bir xil razyom — turli imkoniyatlar: har bir kabel video yoki tez zaryadni uzatmaydi</td></tr>
+    <tr><td>Bluetooth</td><td>simsiz klaviatura, quloqchin</td><td>juftlashtirish (pairing), batareya, masofa va to‘siqlar</td></tr>
+    <tr><td>HDMI / DisplayPort</td><td>monitor, proyektor</td><td>kabel qaysi chiqishga ulangan (videokarta yoki anakart), monitor kirish manbai, kabel versiyasi</td></tr>
+    <tr><td>Wi-Fi / Ethernet</td><td>tarmoq printerlari</td><td>printer IP manzili o‘zgarib qolishi, bir tarmoqda bo‘lish</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Oddiy USB klaviatura ishlashi uchun ishlab chiqaruvchining maxsus drayveri albatta kerak.","a":false,"e":"Klaviatura HID sinfiga kiradi — Windows’ning standart drayveri yetarli. Maxsus dastur faqat qo‘shimcha funksiyalar (makros, yoritish) uchun."},
+   {"s":"Monitor «No signal» desa, monitor albatta nosoz.","a":false,"e":"Ko‘pincha kabel boshqa chiqishga ulangan, kirish manbai noto‘g‘ri tanlangan yoki kompyuter umuman ishga tushmagan."},
+   {"s":"Bitta USB port va zaif fleshka bilan muammo bo‘lsa, birinchi bo‘lib boshqa portni sinash kerak.","a":true,"e":"Bu «bo‘lib tashla» usulining eng arzon qadami: port yoki qurilma aybdorligini ajratadi."},
+   {"s":"Print Spooler xizmatini qayta ishga tushirish printer drayverini o‘chirib yuboradi.","a":false,"e":"Xizmatni qayta ishga tushirish faqat navbatni qayta yuklaydi; drayverlar o‘z joyida qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Periferiya diagnostikasi" data-sub="9.1-mavzu">
+  <h2>Periferik qurilmalarni diagnostika qilish va nosozliklarni aniqlash</h2>
+  <p class="lead-p">Avval kiritish qurilmalari (klaviatura va sichqoncha) — ularni shu sahifadagi testerda haqiqiy tekshirasiz. Keyin chiqish qurilmalari va USB. Oxirida servis chiptalari bilan bilimingizni sinaysiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Klaviatura va sichqonchani tekshirish</h3>
+  <p><b>Shart:</b> 214-xonadagi 7-kompyuter haqida murojaat: «ba’zi harflar yozilmaydi, sichqoncha g‘ildiragi sakraydi». Tekshirib, xulosa bering.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ko‘z bilan va tez tekshiruv</div><p>Kabel butunmi, razyom portga to‘liq kirganmi? Simsiz bo‘lsa — batareya, qabul qilgich (dongle) joyida va qurilmadagi o‘chirgich yoqilganmi? Num Lock, Caps Lock, <b>Fn Lock</b> indikatorlariga qarang: noutbuklarda Fn holati raqam va funksiya tugmalarini o‘zgartiradi.</p></li>
+    <li><div class="st-title">Boshqa port, boshqa kompyuter</div><p>Qurilmani orqa paneldagi portga ulang (old panel kabeli ko‘pincha zaif). Ma’lum soz klaviaturani shu kompyuterga ulab ko‘ring. Shu ikki harakat aybdorni qurilma yoki kompyuter tomoniga ajratadi.</p></li>
+    <li><div class="st-title">Windows tomonini tekshiring</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager → <b>Keyboards</b> va <b>Mice and other pointing devices</b>: sariq belgi bormi? Sozlamalar → Maxsus imkoniyatlar (Accessibility) → Klaviatura: <b>Filter keys</b> va <b>Sticky keys</b> o‘chiqmi? Yozish tili va klaviatura sxemasi (Win+Probel bilan almashadi) to‘g‘rimi?</p></li>
+    <li><div class="st-title">Test dasturida har bir tugmani sinang</div><p>Quyidagi testerda (yoki istalgan klaviatura test dasturida) barcha tugmalarni bosing. Bosilmagan tugmalar — mexanik nosozlik yoki ifloslanish. Bir nechta tugmani birga bosib, <b>rollover</b>ni tekshiring: ofis klaviaturalarida ba’zi kombinatsiyalar «yutilishi» — ghosting — normal holat.</p></li>
+    <li><div class="st-title">Sichqonchani sinang</div><p>Chap, o‘ng, o‘rta tugma, g‘ildirak ikki yo‘nalishda va ikki marta bosish. Kursor «sakrasa» — sensorni tozalang, boshqa sirtda (shisha va yaltiroq stol optik sensorlar uchun yomon) sinang. Sezgirlik: Sozlamalar → Bluetooth va qurilmalar → Sichqoncha.</p></li>
+    <li><div class="st-title">Davolash yoki almashtirish</div><p>Ifloslangan tugmalar: qurilmani uzib, havo purkagich bilan tozalash, tugma qopqoqlarini ehtiyotkorlik bilan olib, izopropil spirt bilan artish. Suv to‘kilgan bo‘lsa — darhol uzish, ag‘darib quritish; shirin ichimlikdan keyin odatda almashtiriladi.</p></li>
+  </ol>
+
+  <h3>Laboratoriya 1: klaviatura va sichqoncha testeri</h3>
+  <p>Bu — haqiqiy tester: chap maydonni bosing (fokus oling) va klaviaturangizdagi tugmalarni bosing. Bosilgan tugma yashil bo‘ladi, hozir bosib turilganlari sariq. «Bir vaqtda» ko‘rsatkichi rollover’ni o‘lchaydi: 5–6 ta harfni birga bosib ko‘ring. O‘ng maydonda sichqoncha tugmalari va g‘ildiragini sinang. Telefonda tashqi klaviatura ulanmagan bo‘lsa, klaviatura qismini kompyuterda bajaring.</p>
+  <div class="card" id="a09-kt">
+    <style>
+      #a09-kt .a09-g{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+      @media (max-width:760px){#a09-kt .a09-g{grid-template-columns:minmax(0,1fr)}}
+      #a09-kt .a09-kb{outline:none;border:2px dashed var(--line-2);border-radius:12px;padding:10px;background:#04110A;cursor:text;min-width:0;overflow-x:auto}
+      #a09-kt .a09-kb:focus{border-color:var(--accent)}
+      #a09-kt .a09-row{display:flex;gap:4px;margin-bottom:4px;min-width:520px}
+      #a09-kt .a09-k{flex:1 1 0;min-width:0;height:30px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#A7C7B5;font:600 11px var(--f-mono);display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+      #a09-kt .a09-k.on{background:rgba(74,222,128,.25);border-color:#4ADE80;color:#E8F6EE}
+      #a09-kt .a09-k.dn{background:rgba(250,204,21,.45);border-color:#FACC15;color:#07140E}
+      #a09-kt .a09-info{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font:12.5px var(--f-mono);color:var(--text-2)}
+      #a09-kt .a09-info b{color:var(--text)}
+      #a09-kt .a09-ms{border:2px dashed var(--line-2);border-radius:12px;padding:10px;background:#04110A;user-select:none;touch-action:none;display:flex;flex-direction:column;gap:8px;min-height:200px}
+      #a09-kt .a09-mz{flex:1;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;text-align:center;color:#A7C7B5;font-size:13px;padding:8px;min-height:90px}
+      #a09-kt .a09-chk{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+      #a09-kt .a09-chk span{font:11.5px var(--f-mono);padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.14);color:#A7C7B5}
+      #a09-kt .a09-chk span.on{border-color:#4ADE80;color:#4ADE80;background:rgba(74,222,128,.1)}
+      #a09-kt .a09-task{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #a09-kt .a09-task li{list-style:none;margin:3px 0}
+      #a09-kt .a09-task li:before{content:"○ "}
+      #a09-kt .a09-task li.ok{color:var(--ok)}
+      #a09-kt .a09-task li.ok:before{content:"✓ "}
+      #a09-kt .a09-task ul{margin:6px 0 0;padding:0}
+    </style>
+    <h4 style="margin-top:0">:ik-klaviatura: Kiritish qurilmalari testeri</h4>
+    <div class="a09-g">
+      <div style="min-width:0">
+        <div class="a09-kb" tabindex="0" aria-label="Klaviatura test maydoni"></div>
+        <div class="a09-info"><span>Oxirgi: <b class="a09-last">—</b></span><span>Bir vaqtda: <b class="a09-now">0</b> (maks. <b class="a09-max">0</b>)</span><span>Sinalgan: <b class="a09-cnt">0</b></span><button class="btn sm a09-rst" type="button">:ik-takror: Tozalash</button></div>
+      </div>
+      <div class="a09-ms" aria-label="Sichqoncha test maydoni">
+        <div class="a09-mz">Shu yerda sichqoncha tugmalarini bosing va g‘ildirakni aylantiring</div>
+        <div class="a09-chk"><span data-m="0">Chap tugma</span><span data-m="2">O‘ng tugma</span><span data-m="1">O‘rta tugma</span><span data-m="dbl">Ikki marta</span><span data-m="up">G‘ildirak ↑</span><span data-m="dn">G‘ildirak ↓</span></div>
+      </div>
+    </div>
+    <div class="a09-task"><b>Topshiriqlar</b> <span class="a09-sc" style="float:right;font-family:var(--f-mono)">0 / 4</span>
+      <ul>
+        <li data-t="az">A dan Z gacha barcha 26 ta harf tugmasini sinang</li>
+        <li data-t="num">Yuqori qatordagi 0–9 raqam tugmalarini sinang</li>
+        <li data-t="ro">Kamida 4 ta tugmani bir vaqtda bosing (rollover ≥ 4)</li>
+        <li data-t="ms">Sichqonchaning 6 ta tekshiruvini bajaring</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-kt'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var R=[
+      [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Bksp',2]],
+      [['Tab','Tab',1.5],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.5]],
+      [['CapsLock','Caps',1.8],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+      [['ShiftLeft','Shift',2.3],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.7]],
+      [['ControlLeft','Ctrl',1.4],['MetaLeft','Win',1.2],['AltLeft','Alt',1.2],['Space','Space',6],['AltRight','Alt',1.2],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→'],['ControlRight','Ctrl',1.4]]
+    ];
+    var kb=$('.a09-kb'), EL={}, seen={}, down={}, mx=0, ms={}, done={};
+    R.forEach(function(r){ var d=document.createElement('div'); d.className='a09-row';
+      r.forEach(function(k){ var e=document.createElement('div'); e.className='a09-k'; e.textContent=k[1]; e.style.flexGrow=k[2]||1; d.appendChild(e); EL[k[0]]=e; });
+      kb.appendChild(d); });
+    function mark(t){ if(done[t]) return; done[t]=true; var li=w.querySelector('li[data-t="'+t+'"]'); if(li) li.className='ok'; $('.a09-sc').textContent=Object.keys(done).length+' / 4'+(Object.keys(done).length===4?' ✓':''); }
+    function check(){
+      var az=0,dg=0; for(var c=65;c<=90;c++) if(seen['Key'+String.fromCharCode(c)]) az++;
+      for(var i=0;i<10;i++) if(seen['Digit'+i]) dg++;
+      if(az===26) mark('az'); if(dg===10) mark('num'); if(mx>=4) mark('ro');
+      if(['0','1','2','dbl','up','dn'].every(function(k){ return ms[k]; })) mark('ms');
+    }
+    function upd(){ var n=Object.keys(down).length; mx=Math.max(mx,n); $('.a09-now').textContent=n; $('.a09-max').textContent=mx; $('.a09-cnt').textContent=Object.keys(seen).length; }
+    kb.addEventListener('keydown',function(e){
+      if(e.code==='Tab'&&!e.shiftKey&&!seen.Tab){ e.preventDefault(); } else if(e.code!=='Tab') e.preventDefault();
+      seen[e.code]=true; down[e.code]=true; var el=EL[e.code]; if(el) el.className='a09-k dn';
+      $('.a09-last').textContent=e.code+(e.key&&e.key.length===1?' («'+e.key+'»)':''); upd(); check();
+    });
+    kb.addEventListener('keyup',function(e){ delete down[e.code]; var el=EL[e.code]; if(el) el.className='a09-k on'; upd(); });
+    kb.addEventListener('blur',function(){ down={}; Object.keys(EL).forEach(function(c){ if(seen[c]) EL[c].className='a09-k on'; }); upd(); });
+    kb.addEventListener('click',function(){ kb.focus(); });
+    var area=$('.a09-ms'), mz=$('.a09-mz');
+    function mOn(k,txt){ ms[k]=true; var s=w.querySelector('.a09-chk span[data-m="'+k+'"]'); if(s) s.className='on'; mz.textContent=txt; check(); }
+    area.addEventListener('mousedown',function(e){ if(e.button===1) e.preventDefault(); var n={0:'Chap tugma',1:'O‘rta tugma',2:'O‘ng tugma'}[e.button]; if(n) mOn(String(e.button),n+' bosildi (button = '+e.button+')'); });
+    area.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+    area.addEventListener('dblclick',function(){ mOn('dbl','Ikki marta bosish qayd etildi'); });
+    area.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0) mOn('up','G‘ildirak yuqoriga (deltaY = '+Math.round(e.deltaY)+')'); else if(e.deltaY>0) mOn('dn','G‘ildirak pastga (deltaY = '+Math.round(e.deltaY)+')'); },{passive:false});
+    $('.a09-rst').addEventListener('click',function(){ seen={}; down={}; mx=0; Object.keys(EL).forEach(function(c){ EL[c].className='a09-k'; }); $('.a09-last').textContent='—'; upd(); kb.focus(); });
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ofis klaviaturalarining ko‘pchiligida tugmalar matritsa (qator × ustun) bo‘yicha ulanadi. Shuning uchun ba’zi 3–4 tugmalik kombinatsiyalarda kontroller qaysi tugma bosilganini aniq ajrata olmaydi va ulardan birini «yutib» yuboradi. Bu nosozlik emas, konstruksiya cheklovi. O‘yin va professional klaviaturalarda har bir tugmaga diod qo‘yilib, NKRO (n-key rollover) ta’minlanadi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Monitor, USB va printer</h3>
+  <p><b>Shart:</b> uchta murojaat bor: (a) «monitor No signal deyapti», (b) «fleshka tanilmayapti», (c) «printer hech narsa chop etmayapti, navbatda hujjatlar to‘lib ketgan».</p>
+  <div class="tabs">
+    <div class="tab" data-label="(a) Monitor">
+      <ol class="num-list">
+        <li>Kompyuter haqiqatan ishga tushyaptimi? Kulerlar, disk chirog‘i, klaviaturadagi Num Lock chirog‘i yonib-o‘chadimi?</li>
+        <li>Monitor menyusidagi <b>kirish manbai</b> (Input/Source): HDMI 1, HDMI 2, DisplayPort — kabel ulangan kirish tanlanganmi?</li>
+        <li>Kabel qayerga ulangan? Alohida videokarta bo‘lsa, kabel <b>videokarta</b> chiqishiga ulanishi kerak; anakartdagi chiqish odatda bunda ishlamaydi.</li>
+        <li>Ma’lum soz kabel va boshqa monitor bilan almashtirib ko‘ring. Adapterlar (DP → HDMI va h.k.) ham nosozlik manbai bo‘lishi mumkin.</li>
+        <li>Rasm bor, lekin ruxsat noto‘g‘ri: Sozlamalar → Tizim → Displey; «Kengaytirilgan displey» bo‘limida chastota (Hz). Adapter EDID’ni buzayotgan bo‘lishi mumkin.</li>
+      </ol>
+    </div>
+    <div class="tab" data-label="(b) USB qurilma">
+      <ol class="num-list">
+        <li>Boshqa port (avval orqa panel), boshqa kompyuter — qurilma yoki port aybdorligini ajrating.</li>
+        <li>Device Manager → <b>Universal Serial Bus controllers</b>: «Unknown USB Device (Device Descriptor Request Failed)» — qurilma o‘zini tanishtira olmadi: kabel, port, quvvat yoki qurilmaning o‘zi.</li>
+        <li>Fleshka tanildi, lekin «Bu kompyuter»da ko‘rinmasa: <kbd>Win</kbd>+<kbd>X</kbd> → Disk Management — bo‘limga harf berilmagan yoki u formatlanmagan bo‘lishi mumkin.</li>
+        <li>Ko‘p qurilma bitta passiv USB-xabga ulangan bo‘lsa — quvvat yetishmaydi; aktiv (o‘z ta’minotli) xab ishlating.</li>
+        <li>Tafsilotlar uchun: USBDeview yoki USB Device Tree Viewer — ulangan va avval ulangan USB qurilmalar ro‘yxati.</li>
+      </ol>
+    </div>
+    <div class="tab" data-label="(c) Printer navbati">
+      <ol class="num-list">
+        <li>Printerning o‘zini tekshiring: displeyda xato bormi, qog‘oz va kartrij joyidami? Printer menyusidan sinov sahifasini chiqaring — chiqsa, qurilma soz.</li>
+        <li>Sozlamalar → Bluetooth va qurilmalar → Printerlar va skanerlar → printer → navbatni oching: birinchi hujjat «Xato» holatida qotgan bo‘lishi mumkin.</li>
+        <li>Navbat tozalanmasa — Print Spooler’ni qayta ishga tushiring (administrator sifatida buyruq satri):</li>
+      </ol>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>C:\&gt; net stop spooler
+The Print Spooler service is stopping.
+The Print Spooler service was stopped successfully.
+
+C:\&gt; del /q %systemroot%\System32\spool\PRINTERS\*.*
+
+C:\&gt; net start spooler
+The Print Spooler service is starting.
+The Print Spooler service was started successfully.</pre></div>
+      <p>Grafik usul: <kbd>Win</kbd>+<kbd>R</kbd> → <code>services.msc</code> → <b>Print Spooler</b> → Stop, papkani tozalash, Start. Tarmoq printeri bo‘lsa, uning IP manzili o‘zgarmaganini ham tekshiring (<code>ping</code>).</p>
+    </div>
+  </div>
+
+  <h3>Laboratoriya 2: servis chiptalari</h3>
+  <p>Servis bo‘limiga 6 ta murojaat keldi. Har birida tekshiruvlarni tanlang — natijasi ochiladi. Yetarli dalil to‘plaganingizda tashxisni tanlab tekshiring. Yaxshi usta to‘g‘ri tashxisni <b>kam tekshiruv</b> bilan qo‘yadi: «Samaradorlik» ko‘rsatkichiga qarang.</p>
+  <div class="card" id="a09-tk">
+    <style>
+      #a09-tk .a09-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+      #a09-tk .a09-tabs button{font:600 12px var(--f-mono);padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+      #a09-tk .a09-tabs button.cur{border-color:var(--accent);color:var(--accent)}
+      #a09-tk .a09-tabs button.ok{background:rgba(52,211,153,.18)}
+      #a09-tk .a09-sym{padding:10px 12px;border-radius:10px;background:rgba(250,204,21,.08);border-left:4px solid #FACC15;margin-bottom:10px}
+      #a09-tk .a09-cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      @media (max-width:640px){#a09-tk .a09-cks{grid-template-columns:minmax(0,1fr)}}
+      #a09-tk .a09-ck{border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;background:var(--surface);cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:.9rem}
+      #a09-tk .a09-ck small{display:block;color:var(--text-2);margin-top:4px;font-size:.84rem}
+      #a09-tk .a09-ck.op{border-color:var(--info);cursor:default}
+      #a09-tk .a09-dx{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+      #a09-tk .a09-dx label{display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border-radius:8px;background:var(--surface-2);cursor:pointer;font-size:.92rem}
+      #a09-tk .a09-res{margin-top:10px;padding:10px 12px;border-radius:10px;display:none;line-height:1.5}
+      #a09-tk .a09-res.on{display:block}
+      #a09-tk .a09-res.ok{background:rgba(52,211,153,.1);border:1px solid var(--ok)}
+      #a09-tk .a09-res.bad{background:rgba(251,113,133,.1);border:1px solid var(--bad)}
+      #a09-tk .a09-stat{display:flex;flex-wrap:wrap;gap:14px;font:12.5px var(--f-mono);color:var(--text-2);margin-top:10px}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: Servis chiptalari</h4>
+    <div class="a09-tabs"></div>
+    <div class="a09-sym"></div>
+    <div class="a09-cks"></div>
+    <div class="a09-dx"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a09-go" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+    <div class="a09-res"></div>
+    <div class="a09-stat"><span>Yechilgan: <b class="a09-ok">0</b> / 6</span><span>Ochilgan tekshiruvlar: <b class="a09-used">0</b></span><span>Samaradorlik: <b class="a09-ef">—</b></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-tk'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var C=[
+      {n:'#101',s:'Klaviatura: o‘ng tomondagi raqamli blokda raqamlar yozilmaydi, buning o‘rniga kursor harakatlanadi. Qolgan tugmalar ishlaydi.',
+       k:[['Boshqa USB portga ulash','O‘zgarmadi — raqamli blok baribir kursorni siljitadi.'],['Device Manager → Keyboards','HID Keyboard Device, xato belgisi yo‘q.'],['Num Lock indikatori','Indikator o‘chiq.'],['Klaviatura testeri','Raqamli blok tugmalari End, ArrowDown, PageDown kabi kodlar beradi.']],
+       d:['Num Lock o‘chiq — uni yoqish kerak','Klaviatura drayveri buzilgan','Raqamli blok mexanik shikastlangan','Klaviatura tili noto‘g‘ri'],a:0,
+       e:'Num Lock o‘chiq bo‘lsa raqamli blok navigatsiya tugmalari sifatida ishlaydi — testerdagi End/ArrowDown kodlari buni isbotlaydi. Bitta tugma bosish bilan hal bo‘ladi.'},
+      {n:'#102',s:'Klaviatura: tez yozganda harflar tushib qoladi, tugmani uzoq bosib turmasa harf chiqmaydi. Kecha hammasi joyida edi.',
+       k:[['Boshqa kompyuterga ulash','U yerda klaviatura a’lo ishlaydi.'],['Ma’lum soz klaviaturani shu kompyuterga ulash','Xuddi shu muammo — yangi klaviaturada ham.'],['Device Manager','Xato belgisi yo‘q.'],['Sozlamalar → Maxsus imkoniyatlar → Klaviatura','Filter keys: Yoqilgan.']],
+       d:['Filtrlash tugmalari (Filter Keys) yoqilgan — o‘chirish kerak','Klaviatura kabeli uzilgan','USB port nosoz','Windows’ni qayta o‘rnatish kerak'],a:0,
+       e:'Ikkala klaviatura ham shu kompyuterda bir xil xato berdi — muammo kompyuter tomonida. Filter Keys qisqa bosishlarni e’tiborsiz qoldiradi; o‘ng Shift uzoq bosib turilsa tasodifan yoqilishi mumkin.'},
+      {n:'#103',s:'Monitor: «No signal». Kompyuter ishlayapti — kulerlar aylanadi, disk chirog‘i miltillaydi. Kecha videokarta o‘rnatilgan.',
+       k:[['Monitor menyusi → Input','HDMI tanlangan, kabel HDMI kirishida.'],['Kabelni boshqa monitorga ulash','Ikkinchi monitorda ham «No signal».'],['Tizim blokining orqasi','Kabel anakartdagi HDMI chiqishiga ulangan; pastroqda videokartaning chiqishlari bo‘sh.'],['Kabelni noutbukka ulash','Kabel va monitor noutbuk bilan ishlaydi.']],
+       d:['Kabelni videokarta chiqishiga ulash kerak','Monitor nosoz','HDMI kabel nosoz','Videokarta drayverini o‘rnatish kerak'],a:0,
+       e:'Alohida videokarta o‘rnatilganda tasvir odatda shu karta orqali chiqadi, anakart chiqishi faol bo‘lmaydi. Kabel va monitor soz (noutbuk bilan ishladi).'},
+      {n:'#104',s:'Printer: hech narsa chop etilmaydi, navbatda 14 ta hujjat turibdi, birinchisi «Xato — chop etilmoqda».',
+       k:[['Printer displeyi','«Tayyor», qog‘oz va toner yetarli.'],['Printer menyusidan sinov sahifasi','Sahifa toza chiqdi.'],['Navbatdan hujjatni bekor qilish','Hujjat «O‘chirilmoqda…» holatida qotib qoldi.'],['services.msc → Print Spooler','Xizmat «Running», lekin navbat yangilanmayapti.']],
+       d:['Print Spooler’ni to‘xtatib, navbatni tozalab, qayta ishga tushirish','Printer kartriji bo‘sh','Printerni yangisiga almashtirish','USB kabel nosoz'],a:0,
+       e:'Printer mustaqil sinov sahifasini chiqardi — qurilma soz. Qotgan hujjat butun navbatni to‘sib qo‘ygan; spooler’ni qayta ishga tushirish va PRINTERS papkasini tozalash yordam beradi.'},
+      {n:'#105',s:'USB: old paneldagi portga fleshka ulansa — «USB device not recognized». Device Manager’da Unknown USB Device (Device Descriptor Request Failed).',
+       k:[['Fleshkani orqa panel portiga ulash','Fleshka darhol tanildi va ochildi.'],['Boshqa (soz) fleshkani old portga ulash','U ham tanilmadi — xuddi shu xato.'],['Fleshkani boshqa kompyuterda sinash','Muammosiz ishlaydi.'],['Korpusni ochib old panel kabelini ko‘rish','USB razyomi anakartdagi kontaktlarga yarim kirgan.']],
+       d:['Old panel USB kabeli anakartga yaxshi ulanmagan — qayta ulash','Fleshka nosoz','USB drayverini qayta o‘rnatish','Fleshkani formatlash kerak'],a:0,
+       e:'Ikki xil fleshka faqat old portda ishlamadi, orqada ishladi — muammo old panelda. Ichki razyom to‘liq kirmagan bo‘lsa, qurilma o‘zini tanishtira olmaydi.'},
+      {n:'#106',s:'Simsiz sichqoncha: kursor sakraydi, vaqti-vaqti bilan bir soniya qotadi. Batareya bir hafta oldin almashtirilgan.',
+       k:[['Batareya kuchlanishi','1.5 V — yangi, me’yorda.'],['Boshqa sirtda (gilamcha) sinash','O‘zgarmadi.'],['Qabul qilgich qayerda?','Tizim blokining orqasida, ishlayotgan tashqi USB 3.0 disk yonida; blok stol ostida.'],['Qabul qilgichni uzaytirgich bilan stol ustiga chiqarish','Muammo butunlay yo‘qoldi.']],
+       d:['Radio xalaqit va masofa — qabul qilgichni yaqinroqqa, USB 3.0 qurilmadan uzoqroqqa','Sichqoncha sensori nosoz','Batareya yaroqsiz','Sichqoncha drayveri eskirgan'],a:0,
+       e:'2.4 GHz qabul qilgichga metall korpus, masofa va ishlayotgan USB 3.x qurilmalar xalaqit beradi. Qabul qilgich yaqinlashtirilganda muammo yo‘qoldi — bu eng kuchli dalil.'}
+    ];
+    var cur=0, op=C.map(function(){ return {}; }), ok={}, used=0;
+    function shuffle(a,s){ for(var i=a.length-1;i>0;i--){ var j=(i*7+3+s*5)%(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    var ORD=C.map(function(c,ci){ return shuffle(c.d.map(function(_,i){ return i; }),ci); });
+    function tabs(){ var h=''; C.forEach(function(c,i){ h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'cur ':'')+(ok[i]?'ok':'')+'">'+c.n+(ok[i]?' ✓':'')+'</button>'; }); $('.a09-tabs').innerHTML=h; }
+    function show(){
+      var c=C[cur]; tabs(); $('.a09-sym').innerHTML='<b>Murojaat '+c.n+':</b> '+c.s;
+      var h=''; c.k.forEach(function(k,j){ var o=op[cur][j]; h+='<button type="button" class="a09-ck'+(o?' op':'')+'" data-j="'+j+'"><b>'+(o?'✓ ':'▸ ')+k[0]+'</b>'+(o?'<small>'+k[1]+'</small>':'')+'</button>'; });
+      $('.a09-cks').innerHTML=h;
+      var d=''; ORD[cur].forEach(function(i){ d+='<label><input type="radio" name="a09-dx" value="'+i+'"> <span>'+c.d[i]+'</span></label>'; });
+      $('.a09-dx').innerHTML=d; $('.a09-res').className='a09-res';
+    }
+    function stat(){ var n=Object.keys(ok).length; $('.a09-ok').textContent=n; $('.a09-used').textContent=used; $('.a09-ef').textContent=n?(used/n).toFixed(1)+' tekshiruv / chipta':'—'; }
+    $('.a09-tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cur=+b.getAttribute('data-i'); show(); });
+    $('.a09-cks').addEventListener('click',function(e){ var b=e.target.closest('.a09-ck'); if(!b) return; var j=+b.getAttribute('data-j'); if(!op[cur][j]){ op[cur][j]=true; used++; stat(); var sel=w.querySelector('input[name=a09-dx]:checked'); var v=sel?sel.value:null; show(); if(v!==null){ var r=w.querySelector('input[name=a09-dx][value="'+v+'"]'); if(r) r.checked=true; } } });
+    $('.a09-go').addEventListener('click',function(){
+      var sel=w.querySelector('input[name=a09-dx]:checked'), r=$('.a09-res'), c=C[cur];
+      if(!Object.keys(op[cur]).length){ r.className='a09-res on bad'; r.innerHTML=':ik-ogoh: Kamida bitta tekshiruv o‘tkazing — tashxis dalilsiz qo‘yilmaydi.'; return; }
+      if(!sel){ r.className='a09-res on bad'; r.innerHTML='Tashxis tanlanmagan.'; return; }
+      if(+sel.value===c.a){ ok[cur]=true; r.className='a09-res on ok'; r.innerHTML=':ik-ok: To‘g‘ri! '+c.e; tabs(); }
+      else { r.className='a09-res on bad'; r.innerHTML=':ik-xato: Dalillar bunga mos emas. Yana bir tekshiruv oching yoki ochilganlarini qayta o‘qing.'; }
+      stat();
+    });
+    show(); stat();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Shift’ni uzoq bosish","task":"<p>Windows 11’da o‘ng Shift tugmasini 8 soniya bosib turing (sozlamalarda qisqa yo‘l ruxsat etilgan bo‘lsa).</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","Filtrlash tugmalarini yoqish taklif qilinadi","Klaviatura tili almashadi","Kompyuter qulflanadi"],"a":1},"result":"Filter Keys oynasi chiqadi va «Ha» bosilsa — yoqiladi.","why":"Bu — maxsus imkoniyatlar uchun qisqa yo‘l. Bexosdan yoqilsa, klaviatura «buzilgandek» ko‘rinadi.","more":"Qisqa yo‘lni Maxsus imkoniyatlar → Klaviatura bo‘limida o‘chirish mumkin."},
+   {"t":"Passiv xab","task":"<p>Bitta USB 2.0 portga passiv xab orqali tashqi HDD (500 mA), veb-kamera (250 mA) va sichqoncha (100 mA) ulangan.</p>","predict":{"q":"Ehtimoliy natija?","o":["Hammasi barqaror ishlaydi","Qurilmalar uzilib-ulanadi, disk tanilmasligi mumkin","Faqat sichqoncha ishlamaydi","Port kuyadi"],"a":1},"result":"Jami 850 mA — USB 2.0 portning 500 mA chegarasidan ko‘p.","why":"Passiv xab portning quvvatini bo‘lib beradi, qo‘shmaydi. Port himoyasi yoki kuchlanish tushishi qurilmalarni uzib qo‘yadi.","more":"Yechim: aktiv (o‘z adapterli) xab yoki diskni alohida portga ulash."},
+   {"t":"Adapter orqali monitor","task":"<p>Monitor arzon DisplayPort → HDMI adapter orqali ulangan va tasvir faqat 1024×768 da chiqyapti.</p>","predict":{"q":"Eng ehtimoliy sabab?","o":["Monitor nosoz","Adapter monitor EDID’ini uzatmayapti, Windows xavfsiz ruxsatni tanlagan","Videokarta kuchsiz","Windows litsenziyasi yo‘q"],"a":1},"result":"Ma’lum soz to‘g‘ridan-to‘g‘ri kabel bilan to‘g‘ri ruxsat chiqadi.","why":"EDID bo‘lmasa, kompyuter monitor imkoniyatlarini bilmaydi va eng xavfsiz rejimni beradi.","more":"Bunday holda adapterni sifatlisiga almashtirish yoki to‘g‘ridan-to‘g‘ri kabel ishlatish kerak."},
+   {"t":"Spooler’ni to‘xtatish","task":"<p>Administrator buyruq satrida <code>net stop spooler</code> bajarildi va printer navbatini ochishga urinildi.</p>","predict":{"q":"Nima ko‘rinadi?","o":["Navbat odatdagidek ochiladi","Printerlar ro‘yxati bo‘sh yoki xizmat ishlamayotgani haqida xabar","Printer o‘chib qoladi","Barcha drayverlar o‘chadi"],"a":1},"result":"Chop etish quyi tizimi mavjud emasligi haqida xabar.","why":"Navbat va printerlar ro‘yxati aynan shu xizmat orqali ishlaydi.","more":"Tozalashdan keyin <code>net start spooler</code> ni unutmang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Simulyator topshiriqlari o‘zi tekshiriladi; hisoblash topshirig‘ida «Tekshirish» tugmasidan foydalaning.</p>
+
+  <div class="card"><h4 style="margin-top:0">1. Testerdagi to‘rt topshiriq</h4><p style="margin:0">«Kiritish qurilmalari testeri»da barcha 4 ta topshiriqni bajaring (hisoblagich <b>4 / 4 ✓</b>). Klaviaturangiz bir vaqtda nechta tugmani qayd etishini (maks. rollover) hisobotga yozing.</p></div>
+
+  <div class="card"><h4 style="margin-top:0">2. Servis chiptalari 6 / 6</h4><p style="margin:0">Barcha 6 ta murojaatni yeching. Maqsad — samaradorlik chipta uchun <b>2.5 tekshiruvdan</b> kam bo‘lsin. Qaysi chiptada eng ko‘p tekshiruv sarfladingiz va nima uchun — hisobotda izohlang.</p></div>
+
+  <div class="w-match" data-title="3. Belgi ↔ eng ehtimoliy sabab" data-desc="Har bir belgiga birinchi navbatda tekshiriladigan sababni moslang."><script type="application/json">
+  [["Raqamli blok kursorni siljitadi","Num Lock o‘chiq"],["Harflar o‘rniga kirill harflari chiqyapti","Yozish tili / klaviatura sxemasi almashgan"],["Optik sichqoncha shisha stolda ishlamaydi","Sirt sensorga mos emas"],["Monitor rasmni 1024×768 da ko‘rsatadi","Adapter yoki kabel EDID’ni uzatmayapti"],["Fleshka faqat old portda tanilmaydi","Old panel kabeli yoki porti nosoz"],["Printer sinov sahifasini chiqaradi, kompyuterdan chop etmaydi","Navbat / Print Spooler muammosi"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. Chop etish navbatini tozalash" data-desc="Qotib qolgan navbatni tozalash qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Printer displeyi va sinov sahifasi bilan qurilma sozligini tekshirish","Buyruq satrini administrator sifatida ochish","net stop spooler buyrug‘i bilan xizmatni to‘xtatish","spool\\PRINTERS papkasidagi fayllarni o‘chirish","net start spooler buyrug‘i bilan xizmatni ishga tushirish","Sinov hujjatini kompyuterdan chop etib ko‘rish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Interfeyslar va tashxis"><script type="application/json">
+  [{"q":"USB 2.0 port standart bo‘yicha qurilmaga qancha tok bera oladi?","o":["500 mA","100 mA","900 mA","3 A"],"a":0,"e":"USB 2.0 — 500 mA, USB 3.x — 900 mA. Ko‘proq kerak bo‘lsa — alohida ta’minot yoki USB-C quvvat rejimlari."},
+   {"q":"Alohida videokartali kompyuterda monitor kabeli qayerga ulanishi kerak?","o":["Videokarta chiqishiga","Anakart chiqishiga","Istalganiga — farqi yo‘q","USB portga"],"a":0,"e":"Odatda alohida karta o‘rnatilganda tasvir shu karta orqali chiqadi."},
+   {"q":"«Device Descriptor Request Failed» xabari nimani bildiradi?","o":["Qurilma kompyuterga o‘zini tanishtira olmadi","Drayver eskirgan","Fleshka to‘lib qolgan","Qurilma virusli"],"a":0,"e":"Qurilmaning birinchi ma’lumot almashinuvi muvaffaqiyatsiz — kabel, port, quvvat yoki qurilmaning o‘zi."},
+   {"q":"Klaviatura ishlamasa, eng birinchi va eng arzon «bo‘lib tashlash» qadami qaysi?","o":["Boshqa kompyuterga yoki boshqa portga ulab ko‘rish","Windows’ni qayta o‘rnatish","BIOS’ni yangilash","Klaviaturani ochish"],"a":0,"e":"Bitta harakat bilan aybdor qurilmami yoki kompyutermi — aniqlanadi."}]
+  </script></div>
+
+  <div class="w-py" data-title="6. USB quvvat byudjeti" data-desc="Birinchi qatorda port turi: «2.0» (500 mA) yoki «3.0» (900 mA). Ikkinchi qatorda shu portga passiv xab orqali ulangan qurilmalar toki (mA), probel bilan. Birinchi qatorda «Jami: X mA / Y mA», ikkinchisida «Yetadi» yoki «Yetmaydi: Z mA ortiqcha» chiqaring." data-stdin="2.0\n100 250 500">
+  <script type="text/plain" class="kod">
+port = input().strip()
+toklar = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2.0\n100 250 500","out":"Jami: 850 mA / 500 mA\nYetmaydi: 350 mA ortiqcha"},{"in":"3.0\n100 250 500","out":"Jami: 850 mA / 900 mA\nYetadi"},{"in":"2.0\n100 100","out":"Jami: 200 mA / 500 mA\nYetadi"},{"in":"2.0\n500","out":"Jami: 500 mA / 500 mA\nYetadi","nom":"aynan chegara"},{"in":"3.0\n500 450","out":"Jami: 950 mA / 900 mA\nYetmaydi: 50 mA ortiqcha"}]</script>
+  <script type="text/plain" class="yechim">
+port = input().strip()
+toklar = list(map(int, input().split()))
+chegara = 500 if port == "2.0" else 900
+jami = sum(toklar)
+print(f"Jami: {jami} mA / {chegara} mA")
+if jami <= chegara:
+    print("Yetadi")
+else:
+    print(f"Yetmaydi: {jami - chegara} mA ortiqcha")
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. Profilaktik xizmat (haqiqiy qurilmalarda)</h4>
+  <ul class="checklist">
+    <li data-pts="1">Klaviaturani uzib, ag‘darib qoqib, havo purkagich bilan tugmalar orasini tozaladim</li>
+    <li data-pts="1">Tugmalar va sichqoncha korpusini izopropil spirt bilan namlangan salfetka bilan artdim</li>
+    <li data-pts="1">Sichqoncha sensori va oyoqchalari (teflon) holatini tekshirib tozaladim</li>
+    <li data-pts="1">Monitor ekranini quruq mikrofibra salfetka bilan artdim (spirt va oyna suyuqligisiz)</li>
+    <li data-pts="1">Kabellar va razyomlarni ko‘zdan kechirib, shikastlanganlarini qayd etdim</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Darhol yangi qurilma almashtirish</td><td>pul va vaqt behuda, muammo qoladi (Num Lock, Filter Keys…)</td><td>avval 1 daqiqalik tekshiruv: indikatorlar, port, sozlamalar</td></tr>
+    <tr><td>Faqat old panel portlarida sinash</td><td>soz qurilma «nosoz» deb topiladi</td><td>orqa panel (anakartning o‘zidagi) portlarida sinash</td></tr>
+    <tr><td>Monitor ekraniga spirt yoki oyna suyuqligi sepish</td><td>matritsa qoplamasi shikastlanadi</td><td>quruq yoki suvda biroz namlangan mikrofibra</td></tr>
+    <tr><td>Navbatdan hujjatni qayta-qayta yuborish</td><td>navbat yanada to‘ladi, qog‘oz isrof bo‘ladi</td><td>navbatni tozalab, spooler’ni qayta ishga tushirish</td></tr>
+    <tr><td>Ko‘p qurilmani passiv xabga ulash</td><td>uzilishlar, disk tanilmasligi</td><td>quvvat byudjetini hisoblash, aktiv xab</td></tr>
+    <tr><td>Kabelni sug‘urmasdan monitor yoki printerni tozalash</td><td>elektr xavfi, qisqa tutashuv</td><td>tozalashdan oldin har doim tarmoqdan uzish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kompyuter sinfi inventari</h3>
+    <p>Kafedra kompyuter sinfini tekshirdingiz. Birinchi qatorda yozuvlar soni <code>N</code>, keyin <code>N</code> qator «<code>kompyuter qurilma holat</code>», holat — <code>soz</code> yoki <code>nosoz</code>. Hisobot: avval qurilma turlari bo‘yicha alifbo tartibida «<code>qurilma: nosoz K / jami M</code>» (har bir uchragan qurilma turi uchun), keyin bo‘sh qator va «<code>Ta’mir navbati: …</code>» — kamida bitta nosoz qurilmasi bor kompyuterlar alifbo tartibida, vergul va probel bilan. Nosoz bo‘lmasa — «<code>Ta’mir navbati: yo‘q</code>». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Inventar hisoboti" data-stdin="6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+# yozuvlarni o‘qing va hisobot tuzing
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz","out":"klaviatura: nosoz 1 / jami 2\nmonitor: nosoz 1 / jami 2\nsichqoncha: nosoz 1 / jami 2\n\nTa’mir navbati: PC-02, PC-03, PC-04"},{"in":"3\nPC-10 printer soz\nPC-11 printer soz\nPC-10 skaner soz","out":"printer: nosoz 0 / jami 2\nskaner: nosoz 0 / jami 1\n\nTa’mir navbati: yo‘q"},{"in":"4\nB monitor nosoz\nA monitor nosoz\nB klaviatura nosoz\nC monitor soz","out":"klaviatura: nosoz 1 / jami 1\nmonitor: nosoz 2 / jami 3\n\nTa’mir navbati: A, B","nom":"bir kompyuter ikki marta"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+jami = {}
+nosoz = {}
+navbat = set()
+for _ in range(n):
+    pc, qurilma, holat = input().split()
+    jami[qurilma] = jami.get(qurilma, 0) + 1
+    nosoz.setdefault(qurilma, 0)
+    if holat == "nosoz":
+        nosoz[qurilma] += 1
+        navbat.add(pc)
+for q in sorted(jami):
+    print(f"{q}: nosoz {nosoz[q]} / jami {jami[q]}")
+print()
+if navbat:
+    print("Ta’mir navbati: " + ", ".join(sorted(navbat)))
+else:
+    print("Ta’mir navbati: yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Bo‘lib tashla va yeng» usulining mohiyati nima?","o":["Tashxis zanjirini o‘rtasidan bo‘lib, nosoz yarmini aniqlash","Qurilmani qismlarga ajratish","Barcha qismlarni birdaniga almashtirish","Faqat dasturiy tekshiruv"],"a":0,"e":"Har bir tekshiruv shubhali sohani ikki barobar qisqartiradi — tashxis tezlashadi."},
+   {"q":"Ikki xil klaviatura bitta kompyuterda bir xil xato bersa, muammo qayerda?","o":["Kompyuter tomonida (port, sozlama, drayver)","Ikkala klaviaturada","Monitorda","Kabelda"],"a":0,"e":"Umumiy omil — kompyuter. Masalan, Filter Keys yoki yozish tili."},
+   {"q":"Printer o‘z menyusidan sinov sahifasini chiqardi, lekin kompyuterdan chop etmaydi. Bu nimani bildiradi?","o":["Printer mexanizmi soz, muammo navbat, drayver yoki ulanishda","Printer nosoz","Toner tugagan","Qog‘oz tiqilgan"],"a":0,"e":"Mustaqil sinov sahifasi printerning o‘zini zanjirdan ajratib tekshiradi."},
+   {"q":"Simsiz sichqoncha qabul qilgichiga eng ko‘p nima xalaqit beradi?","o":["Masofa, metall korpus va yaqindagi USB 3.x qurilmalar","Monitor yorqinligi","Klaviatura tili","Ekran ruxsati"],"a":0,"e":"2.4 GHz signali to‘siq va shovqinga sezgir; qabul qilgichni yaqinroqqa olib chiqish ko‘p muammoni hal qiladi."},
+   {"q":"Monitor ekranini qanday tozalash to‘g‘ri?","o":["O‘chirib, quruq yoki biroz namlangan mikrofibra bilan","Spirtni to‘g‘ridan-to‘g‘ri sepib","Qog‘oz sochiq bilan qattiq ishqalab","Ishlab turganda nam latta bilan"],"a":0,"e":"Matritsa qoplamasi nozik: kimyoviy moddalar va qo‘pol mato uni shikastlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Periferik qurilma tashxis zanjirini bo‘g‘inma-bo‘g‘in tushuntiring.</summary><p>Qurilmaning o‘zi → kabel yoki radio kanal → port → drayver → OT sozlamalari → dastur (navbat, xizmat). Tekshiruv oddiy va arzon bo‘g‘inlardan boshlanadi.</p></details>
+    <details class="qa"><summary>«Ma’lum soz qurilma» usuli qanday qo‘llanadi?</summary><p>Shubhali qismni ishlashi aniq bo‘lgani bilan almashtiriladi yoki shubhali qism ma’lum soz tizimga ulanadi. Natija aybdorni aniq ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Ghosting va rollover nima? Ular nosozlikmi?</summary><p>Ghosting — bir nechta tugma birga bosilganda noto‘g‘ri qayd etish; rollover — bir vaqtda qayd etiladigan tugmalar soni. Ofis klaviaturalarida cheklangan rollover — konstruksiya xususiyati, nosozlik emas.</p></details>
+    <details class="qa"><summary>Monitor «No signal» desa qanday tartibda tekshirasiz?</summary><p>Kompyuter ishga tushganmi; monitor kirish manbai; kabel qaysi chiqishga ulangan (videokarta yoki anakart); ma’lum soz kabel va monitor; adapterlar.</p></details>
+    <details class="qa"><summary>«Unknown USB Device (Device Descriptor Request Failed)» qanday hollarda chiqadi?</summary><p>Qurilma o‘zini tanishtira olmaganda: yomon kontakt, shikastlangan kabel, port nosozligi, quvvat yetishmasligi yoki qurilmaning o‘zi nosozligi.</p></details>
+    <details class="qa"><summary>Print Spooler nima va u qanday qayta ishga tushiriladi?</summary><p>Chop etish navbatini boshqaruvchi xizmat. <code>net stop spooler</code>, <code>spool\PRINTERS</code> papkasini tozalash, <code>net start spooler</code> yoki <code>services.msc</code> orqali.</p></details>
+    <details class="qa"><summary>Nega passiv USB-xabga ko‘p qurilma ulash muammo tug‘diradi?</summary><p>Xab bitta portning quvvatini (500 yoki 900 mA) qurilmalar orasida taqsimlaydi; jami iste’mol chegaradan oshsa, qurilmalar uziladi.</p></details>
+    <details class="qa"><summary>Klaviatura va sichqonchaga profilaktik xizmat nimalardan iborat?</summary><p>Uzish, chang va ushoqlarni qoqib-purkab tozalash, izopropil spirt bilan artish, sensor va oyoqchalarni tozalash, kabel holatini tekshirish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Klaviatura, sichqoncha va boshqa periferik qurilmalarga xizmat ko‘rsatish»</b> (2 soat). Variantingizdagi qurilma bo‘yicha: tipik nosozliklar jadvali (belgi → sabab → tekshiruv → bartaraf etish), tashxis daraxti sxemasi va profilaktik xizmat yo‘riqnomasini tuzing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Simli membranali klaviatura: tipik nosozliklar, tozalash tartibi, suyuqlik to‘kilganda harakatlar.",
+   "Mexanik klaviatura: tugma qopqoqlari, «chatter» (bitta bosishda ikki harf), tozalash va almashtirish.",
+   "Simsiz klaviatura va sichqoncha (2.4 GHz qabul qilgich): ulanish uzilishlari tashxisi.",
+   "Bluetooth sichqoncha va quloqchin: juftlashtirish muammolari va ularni hal qilish.",
+   "Optik va lazer sichqoncha: sensor, sirt, DPI va polling rate sozlamalari.",
+   "Monitor: «No signal», noto‘g‘ri ruxsat, miltillash va o‘lik piksellar tashxisi.",
+   "Lazer printer: qog‘oz tiqilishi, oq chiziqlar, xira chop etish — sabablar va xizmat.",
+   "Siyohli (purkagichli) printer: soplo qurishi, tozalash sikli, kalibrlash.",
+   "Planshetli skaner: tanilmaslik, chiziqli tasvir, oynani tozalash.",
+   "Veb-kamera va mikrofon: Windows maxfiylik ruxsatlari, drayver, USB quvvat.",
+   "Karnay va quloqchinlar: ovoz chiqmasligi, standart qurilma tanlash, ulanish uyalari.",
+   "Proyektor (auditoriya): ulanish, ruxsat, lampa yoki yorug‘lik manbai holati va filtr tozalash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Nosozliklar jadvali to‘liq va to‘g‘ri (kamida 6 ta belgi)</td><td>2</td></tr>
+    <tr><td>Tashxis daraxti mantiqan to‘g‘ri, oddiydan murakkabga</td><td>1</td></tr>
+    <tr><td>Profilaktik xizmat yo‘riqnomasi va xavfsizlik choralari</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar, o‘z kuzatuvlaringiz</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zanjir</b>Qurilma → kabel → port → drayver → OT → dastur: tekshiruv shu tartibda.</div>
+    <div><b>Bo‘lib tashla</b>Boshqa kompyuter yoki ma’lum soz qurilma — eng tez «ajratuvchi» tekshiruv.</div>
+    <div><b>Soxta nosozliklar</b>Num Lock, Fn Lock, Filter Keys, yozish tili, batareya — avval shular.</div>
+    <div><b>Monitor</b>Kirish manbai va kabel qaysi chiqishga ulangani — «No signal»ning eng ko‘p sababi.</div>
+    <div><b>USB</b>Orqa port, quvvat byudjeti (500/900 mA), aktiv xab.</div>
+    <div><b>Printer</b>Sinov sahifasi qurilmani ajratadi; qotgan navbat — Print Spooler.</div>
+    <div><b>Profilaktika</b>Uzib tozalash, suyuqlikni salfetkaga, ekranga — faqat mikrofibra.</div>
+  </div>
+</section>

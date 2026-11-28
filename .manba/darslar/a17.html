@@ -1,0 +1,427 @@
+<!--meta
+{
+  "lead": "Diplom ishi topshirishga bir hafta qolganda noutbuk diski «yonib» ketdi. Yoki shifrlovchi dastur kurs ishlarini «garovga» oldi. Bunday kunlarda faqat bitta narsa qutqaradi — <b>oldindan qilingan va sinab ko‘rilgan zaxira nusxa</b>. Bugun Windows’ning o‘rnatilgan vositalari (Windows Backup, File History, tizim tasviri, tiklash nuqtalari) va <b>Acronis</b> disk tasviri dasturi bilan zaxira yaratasiz, jadval tuzasiz va eng muhimi — tiklashni mashq qilasiz.",
+  "goals": [
+    "to‘liq, inkremental va differensial zaxiralash farqini tushuntirib, vaziyatga mos sxemani tanlay olasiz",
+    "«3-2-1» qoidasi, RPO va RTO tushunchalari asosida zaxira siyosatini tuza olasiz",
+    "Windows Backup, File History, tizim tasviri va tiklash nuqtasini yaratib, ularning farqini ayta olasiz",
+    "Acronis yordamida disk/bo‘lim tasvirini yaratish, jadval va sxemani sozlash, tekshirish (validation) bosqichlarini bajara olasiz",
+    "berilgan sanadagi holatni tiklash uchun qaysi zaxira fayllari kerakligini aniqlay olasiz",
+    "tiklash mashqini (restore drill) o‘tkazib, natijani hisobotda tasdiqlay olasiz"
+  ],
+  "z": "Tiklanmagan zaxira — zaxira emas",
+  "pyto": "Zaxira haqida eng ko‘p uchraydigan afsona: «nusxa olib qo‘yganman». Haqiqiy savol boshqacha: <b>uni qancha vaqtda va qaysi holatgacha tiklay olasiz?</b> Har bir zaxira rejasining oxirgi qadami — tiklashni sinash."
+}
+-->
+<div class="hook"><b class="q">Fleshkadagi nusxa nega zaxira hisoblanmaydi?</b><p>Kurs ishi faylini fleshkaga ko‘chirib qo‘ydingiz. Bir oy o‘tib fleshka yo‘qoldi — yoki undagi nusxa bir oy oldingi, eskirgan versiya bo‘lib chiqdi. Yoki shifrlovchi dastur kompyuterga ulangan fleshkadagi fayllarni ham shifrladi. Haqiqiy zaxira — bu <b>tizim</b>: muntazam (jadval bo‘yicha), avtomatik, bir nechta versiyali, asl nusxadan alohida joyda saqlanadigan va <b>tiklanishi tekshirilgan</b> nusxalar. Bugun ana shunday tizim quramiz.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Ma’lumotlarni zaxiralash usullari va sxemalarini o‘rganish, Windows’ning o‘rnatilgan vositalari va Acronis disk tasviri dasturi yordamida fayllar va tizim zaxirasini yaratish, zaxira jadvalini tuzish hamda zaxira nusxalardan fayllar va tizimni tiklash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 o‘rnatilgan kompyuter yoki virtual mashina; kamida tizim diskining band hajmidan katta bo‘sh joyli tashqi disk (USB HDD/SSD); 8–32 GB li USB-fleshka (tiklash/qutqaruv diski uchun); Windows Backup ilovasi, File History, «Backup and Restore (Windows 7)», System Protection; Acronis True Image (fan dasturida — «Acronis disk Image»; sinov yoki o‘quv litsenziyasi); sinov uchun «Lab17» papkasidagi namunaviy fayllar.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Tiklash (restore) amali maqsad diskdagi ma’lumotlarni <b>to‘liq qayta yozadi</b>. Tizim tasvirini faqat o‘quv kompyuteri yoki virtual mashinaga, o‘qituvchi ko‘rsatgan diskka tiklang. Disk va bo‘limlarni tanlashda hajmi, nomi va raqamini ikki marta tekshiring. Zaxira jarayonida tashqi diskni uzmang va kompyuterni o‘chirmang. Begona shaxsiy ma’lumotlarni zaxiralash va ko‘chirib olish taqiqlanadi. Bulutga (OneDrive, Acronis Cloud) faqat o‘z akkauntingiz bilan kiring va laboratoriyadan chiqishda akkauntdan chiqing.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma: zaxira turlari, 3-2-1, RPO/RTO (10 daqiqa).</li>
+    <li>«Lab17» papkasini tayyorlang va File History bilan fayl darajasidagi zaxirani sozlang; bitta faylni o‘zgartirib, eski versiyasini tiklang (namunaviy topshiriq 1).</li>
+    <li>Tiklash nuqtasi yarating va tizim tasvirini tashqi diskka oling (namunaviy topshiriq 2).</li>
+    <li>Acronis’da disk/bo‘lim zaxirasini jadval, sxema va tekshirish bilan sozlang, qutqaruv fleshkasini yarating (namunaviy topshiriq 3).</li>
+    <li>«Zaxira rejalashtiruvchi» va «Tiklash mashqi» simulyatorlarini bajaring.</li>
+    <li>Mustaqil topshiriqlar, Boss level, Mustahkamlash; hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, ish nomi, sana, kompyuter va tashqi disk ma’lumotlari</li>
+    <li data-pts="1">File History sozlamalari (disk, davriylik, saqlash muddati) va versiyadan tiklash isboti (ekran rasmi)</li>
+    <li data-pts="1">Tiklash nuqtasi va tizim tasviri yaratilgani isboti (sana, hajm, joylashuv)</li>
+    <li data-pts="2">Acronis zaxira rejasi: manba, manzil, jadval, sxema, tekshirish natijasi; qutqaruv fleshkasi</li>
+    <li data-pts="1">Simulyatorlar natijasi: talablarga mos haftalik sxema va 3/3 tiklash mashqi</li>
+    <li data-pts="1">O‘z kompyuteringiz uchun 3-2-1 zaxira siyosati (RPO, RTO, jadval, tashuvchilar) va xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"To‘liq zaxira (full backup)","d":"Tanlangan barcha ma’lumotlarning to‘liq nusxasi. Tiklash uchun yolg‘iz o‘zi yetarli, lekin eng ko‘p joy va vaqt talab qiladi."},
+   {"t":"Inkremental zaxira (incremental)","d":"Faqat <b>oxirgi har qanday zaxiradan</b> keyin o‘zgargan ma’lumotlar. Tez va ixcham, lekin tiklash uchun to‘liq + barcha keyingi inkrementlar zanjiri kerak."},
+   {"t":"Differensial zaxira (differential)","d":"Faqat <b>oxirgi to‘liq zaxiradan</b> keyin o‘zgargan ma’lumotlar. Har kuni kattalashadi, lekin tiklash uchun to‘liq + bitta (oxirgi) differensial yetarli."},
+   {"t":"Disk tasviri (image)","d":"Disk yoki bo‘limning sektor/fayl tizimi darajasidagi to‘liq nusxasi: OT, dasturlar, sozlamalar va fayllar birga. Butun tizimni tiklash imkonini beradi."},
+   {"t":"«3-2-1» qoidasi","d":"Kamida 3 nusxa (asl + 2 zaxira), 2 xil tashuvchida, 1 tasi boshqa joyda (masalan, bulutda yoki boshqa binoda)."},
+   {"t":"RPO","d":"Recovery Point Objective — qancha vaqtlik ma’lumot yo‘qotishga rozimiz. Kunlik zaxira bo‘lsa, RPO ≈ 1 kun."},
+   {"t":"RTO","d":"Recovery Time Objective — tizimni qancha vaqtda qayta ishga tushirishimiz kerak. Tasvirdan tiklash fayllarni qo‘lda yig‘ishdan ancha tez."},
+   {"t":"Tiklash nuqtasi (restore point)","d":"Windows tizim fayllari, reestr, drayverlar va o‘rnatilgan dasturlar holatining surati. Shaxsiy fayllarni zaxiralamaydi!"},
+   {"t":"Qutqaruv vositasi (rescue/recovery media)","d":"Kompyuter Windows’ga yuklanmasa ham undan yuklanib, zaxiradan tiklash imkonini beruvchi fleshka yoki disk."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>13-ma’ruzada zaxiralash tushunchasi va usullarini ko‘rdingiz. Laboratoriyada bularni aniq vositalar bilan bog‘laymiz. Avval asosiy savol: <b>nimani</b> zaxiralaymiz — faqat fayllarnimi yoki butun tizimnimi?</p>
+  <div class="table-wrap"><div class="cap">17.1-jadval. Windows va Acronis vositalari: nima, qayerga, qanday tiklanadi</div>
+  <table><thead><tr><th>Vosita</th><th>Nimani saqlaydi</th><th>Qayerga</th><th>Qanday tiklanadi</th></tr></thead><tbody>
+    <tr><td><b>Windows Backup</b> ilovasi (Windows 11)</td><td>foydalanuvchi papkalari (OneDrive orqali), ilovalar ro‘yxati, sozlamalar, ba’zi hisob ma’lumotlari</td><td>Microsoft hisobi / OneDrive</td><td>yangi yoki qayta o‘rnatilgan kompyuterda shu hisob bilan kirganda</td></tr>
+    <tr><td><b>File History</b> (Fayllar tarixi)</td><td>foydalanuvchi papkalaridagi fayllarning versiyalari</td><td>tashqi disk yoki tarmoq papkasi</td><td>«Restore personal files» yoki faylning «Previous versions»</td></tr>
+    <tr><td><b>Backup and Restore (Windows 7)</b> → <b>Create a system image</b></td><td>tizim diski tasviri (OT + dasturlar + fayllar)</td><td>tashqi disk</td><td>Windows tiklash muhitida «System Image Recovery»</td></tr>
+    <tr><td><b>System Protection</b> (tiklash nuqtasi)</td><td>tizim fayllari, reestr, drayverlar</td><td>o‘sha diskning o‘zi</td><td><code>rstrui</code> — System Restore</td></tr>
+    <tr><td><b>Recovery Drive</b> (tiklash diski)</td><td>Windows tiklash muhiti (ixtiyoriy — tizim fayllari)</td><td>USB-fleshka</td><td>undan yuklanib: tiklash, tasvirdan tiklash, buyruq satri</td></tr>
+    <tr><td><b>Acronis True Image</b></td><td>butun kompyuter, disk/bo‘lim tasviri yoki fayl/papkalar; klonlash</td><td>tashqi disk, tarmoq papkasi/NAS, bulut</td><td>Acronis oynasidan yoki qutqaruv fleshkasidan (bootable media)</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 760 210" role="img" aria-label="Zaxira turlari" style="width:100%;height:auto">
+      <g font-family="Fira Code,monospace" font-size="12">
+        <text x="10" y="40" fill="currentColor">To‘liq</text>
+        <text x="10" y="105" fill="currentColor">Inkremental</text>
+        <text x="10" y="170" fill="currentColor">Differensial</text>
+        <g fill="#4ADE80" fill-opacity=".35" stroke="#4ADE80">
+          <rect x="120" y="22" width="80" height="26" rx="5"/><rect x="210" y="22" width="80" height="26" rx="5"/><rect x="300" y="22" width="80" height="26" rx="5"/><rect x="390" y="22" width="80" height="26" rx="5"/>
+          <rect x="120" y="87" width="80" height="26" rx="5"/><rect x="120" y="152" width="80" height="26" rx="5"/>
+        </g>
+        <g fill="#60A5FA" fill-opacity=".35" stroke="#60A5FA">
+          <rect x="210" y="92" width="16" height="16" rx="3"/><rect x="300" y="92" width="16" height="16" rx="3"/><rect x="390" y="92" width="16" height="16" rx="3"/>
+        </g>
+        <g fill="#FACC15" fill-opacity=".35" stroke="#FACC15">
+          <rect x="210" y="157" width="16" height="16" rx="3"/><rect x="300" y="157" width="32" height="16" rx="3"/><rect x="390" y="157" width="48" height="16" rx="3"/>
+        </g>
+        <g fill="currentColor" opacity=".7" font-size="11"><text x="140" y="70">Du</text><text x="230" y="70">Se</text><text x="320" y="70">Ch</text><text x="410" y="70">Pa</text></g>
+        <text x="500" y="40" fill="currentColor" font-size="11">tiklash: 1 fayl · joy: juda ko‘p</text>
+        <text x="500" y="105" fill="currentColor" font-size="11">tiklash: F + Se + Ch + Pa · joy: kam</text>
+        <text x="500" y="170" fill="currentColor" font-size="11">tiklash: F + Pa(diff) · joy: o‘rtacha</text>
+      </g>
+    </svg>
+    <figcaption>17.1-rasm. Dushanba to‘liq zaxira, keyingi kunlar — inkremental yoki differensial (to‘rtburchak kengligi — hajm)</figcaption>
+  </figure>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Diplom ishi</b>RPO — 1 kun bo‘lsa, eng ko‘pi bilan bir kunlik ish yo‘qoladi. Oxirgi haftada RPO ni bir necha soatgacha qisqartiring.</div>
+    <div><span class="e">:ik-bino:</span><b>Dekanat</b>Buxgalteriya kompyuteri buzilsa, RTO — bir necha soat: tasvirdan tiklash shart, OT ni noldan o‘rnatish uzoq.</div>
+    <div><span class="e">:ik-bulut:</span><b>Bulut</b>OneDrive, Google Drive — «boshqa joydagi 1 nusxa» uchun qulay, lekin sinxronizatsiya ≠ zaxira: o‘chirilgan yoki shifrlangan fayl ham sinxronlanadi.</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"Tiklash nuqtasi (System Restore) o‘chirib yuborilgan shaxsiy hujjatlarni qaytaradi.","a":false,"e":"Tiklash nuqtasi tizim fayllari, reestr va dasturlar uchun. Shaxsiy fayllar uchun File History yoki boshqa zaxira kerak."},
+   {"s":"Differensial zaxiradan tiklash uchun to‘liq zaxira va oxirgi differensial yetarli.","a":true,"e":"Differensial har doim oxirgi to‘liq zaxiradan beri o‘zgarganlarni saqlaydi."},
+   {"s":"Inkremental zanjirdagi bitta fayl buzilsa, undan keyingi barcha holatlarni tiklab bo‘lmaydi.","a":true,"e":"Har bir inkrement oldingisiga tayanadi — zanjir uzilsa, keyingi nuqtalar yo‘qoladi. Shuning uchun tekshirish (validation) muhim."},
+   {"s":"Bir diskdagi C: va D: bo‘limlari «2 xil tashuvchi» hisoblanadi.","a":false,"e":"Bu bitta fizik disk. U buzilsa, ikkala bo‘lim ham yo‘qoladi."},
+   {"s":"Bulutli sinxronizatsiya papkasi shifrlovchi hujumida ham har doim toza qoladi.","a":false,"e":"Shifrlangan fayllar ham sinxronlanadi. Versiyalar tarixi yoki alohida zaxira yordam beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zaxiralash va tiklash" data-sub="17.1-mavzu">
+  <h2>Ma’lumotlarni zaxiralash va tizimni tiklash vositalaridan foydalanish. (Windows Backup, Acronis disk Image dasturlari misolida)</h2>
+  <p class="lead-p">Uch darajada ishlaymiz: <b>fayllar</b> (File History, Windows Backup), <b>tizim</b> (tiklash nuqtasi, tizim tasviri) va <b>to‘liq disk</b> (Acronis). Har bir qadamdan keyin «tiklash»ni sinab ko‘ramiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Fayllar zaxirasi: File History va Windows Backup</h3>
+  <ol class="steps">
+    <li><div class="st-title">Sinov fayllarini tayyorlang</div><p>Documents ichida <code>Lab17</code> papkasini yarating, unga 3–4 ta fayl qo‘ying (masalan, <code>hisobot.docx</code>, <code>jadval.xlsx</code>, rasm). <code>hisobot.docx</code> ga «1-versiya» deb yozib saqlang.</p></li>
+    <li><div class="st-title">File History’ni yoqing</div><p>Tashqi diskni ulang. Control Panel → <b>File History</b> → diskni tanlang (Select drive) → <b>Turn on</b>. <b>Advanced settings</b>da nusxa olish davriyligi (masalan, har soat) va versiyalarni saqlash muddatini belgilang. <b>Run now</b> bilan birinchi nusxani oling.</p></li>
+    <li><div class="st-title">Versiya yarating</div><p><code>hisobot.docx</code> ni ochib, matnni «2-versiya» ga o‘zgartiring, saqlang va yana <b>Run now</b> bosing.</p></li>
+    <li><div class="st-title">Eski versiyani tiklang</div><p>File History → <b>Restore personal files</b> → Lab17 → vaqt o‘qlari bilan oldingi nusxani tanlang → yashil tugma (Restore). Yoki faylni sichqonchaning o‘ng tugmasi → <b>Properties → Previous versions</b>. Fayl ichida «1-versiya» qaytganini tekshiring — bu tiklash isboti.</p></li>
+    <li><div class="st-title">Windows Backup (Windows 11)</div><p>Start → <b>Windows Backup</b>: qaysi papkalar (Desktop, Documents, Pictures…), ilovalar va sozlamalar Microsoft hisobiga zaxiralanishini ko‘ring. Bu vosita OneDrive hajmiga bog‘liq va asosan yangi kompyuterga o‘tishda muhitni tiklash uchun qulay. Laboratoriyada faqat sozlamalarni ko‘rib, hisobotga yozing (shaxsiy hisob bilan kirish ixtiyoriy).</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Tizim darajasi: tiklash nuqtasi va tizim tasviri</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tiklash nuqtasi</div><p>Win+R → <code>sysdm.cpl</code> → <b>System Protection</b>. C: disk uchun himoya yoqilganini tekshiring (Configure → Turn on system protection). <b>Create…</b> → nom bering, masalan «Lab17 — drayverdan oldin». PowerShell (administrator) muqobili: <code>Checkpoint-Computer -Description "Lab17" -RestorePointType MODIFY_SETTINGS</code> (standart sozlamada bir kunda bir marta).</p></li>
+    <li><div class="st-title">Tiklash nuqtasidan foydalanish</div><p><code>rstrui</code> buyrug‘i System Restore ustasini ochadi: nuqtani tanlang va <b>Scan for affected programs</b> bilan qaysi dasturlar o‘chishini ko‘ring. Laboratoriyada faqat shu oynagacha boring (tiklashni o‘qituvchi ruxsati bilan).</p></li>
+    <li><div class="st-title">Tizim tasviri</div><p>Control Panel → <b>Backup and Restore (Windows 7)</b> → chap paneldagi <b>Create a system image</b> → tashqi diskni tanlang → tizim bo‘limlari avtomatik belgilanadi → <b>Start backup</b>. Diskda <code>WindowsImageBackup</code> papkasi paydo bo‘ladi. Buyruq satri muqobili: <code>wbadmin start backup -backupTarget:E: -include:C: -allCritical -quiet</code>; mavjud nusxalar: <code>wbadmin get versions</code>.</p></li>
+    <li><div class="st-title">Tasvirdan tiklash yo‘li</div><p>Windows yuklanmasa: tiklash fleshkasidan yoki Windows tiklash muhitidan → <b>Troubleshoot → Advanced options</b> (kerak bo‘lsa «See more recovery options») → <b>System Image Recovery</b> → tasvirni tanlash. Bu amal tizim diskini to‘liq qayta yozadi.</p></li>
+    <li><div class="st-title">Tiklash diski</div><p>Start → «Create a recovery drive» (<code>RecoveryDrive.exe</code>) → fleshkani tanlang. Fleshkadagi barcha ma’lumot o‘chadi — bo‘sh fleshka ishlating.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Acronis bilan disk tasviri</h3>
+  <p>Acronis interfeysi versiyaga qarab biroz farq qiladi, lekin mantiq bir xil: <b>manba → manzil → parametrlar (jadval, sxema, tekshirish) → ishga tushirish</b>.</p>
+  <ol class="steps">
+    <li><div class="st-title">Yangi zaxira</div><p><b>Backup</b> bo‘limida yangi zaxira qo‘shing. <b>Manba</b>: «Entire PC» (butun kompyuter), «Disks and partitions» (disklar va bo‘limlar) yoki «Files and folders». Laboratoriyada tizim diskini yoki o‘qituvchi ko‘rsatgan bo‘limni tanlang.</p></li>
+    <li><div class="st-title">Manzil</div><p>Tashqi disk, tarmoq papkasi (NAS) yoki bulut. Zaxira faylini manba bilan <b>bir diskka</b> qo‘ymang.</p></li>
+    <li><div class="st-title">Jadval (Schedule)</div><p>Kunlik, haftalik, oylik yoki hodisa bo‘yicha (masalan, tizimga kirganda). Masalan: har kuni 18:00 da, kompyuter uyqu rejimida bo‘lsa — uyg‘otib.</p></li>
+    <li><div class="st-title">Sxema (Backup scheme)</div><p>Bitta versiya, versiyalar zanjiri, inkremental, differensial yoki maxsus sxema. Masalan: haftasiga 1 to‘liq + kunlik inkremental; eski versiyalarni avtomatik tozalash (saqlash qoidasi).</p></li>
+    <li><div class="st-title">Tekshirish (validation)</div><p>Parametrlarda zaxira yaratilgandan keyin uni tekshirishni yoqing. Tekshirish zaxira faylidan ma’lumotlarni o‘qish mumkinligini tasdiqlaydi — buzilgan zanjirni oldindan aniqlaydi.</p></li>
+    <li><div class="st-title">Qutqaruv vositasi</div><p><b>Tools → Rescue Media Builder</b> (qutqaruv vositasi yaratuvchisi) bilan yuklanuvchi fleshka yarating. Windows yuklanmasa ham undan yuklanib, tasvirni yangi diskka tiklash mumkin.</p></li>
+    <li><div class="st-title">Tiklash mashqi</div><p><b>Recover</b>: butun disk yoki alohida fayllar. Mashq uchun zaxira ichidan bitta faylni boshqa papkaga tiklang va ochib ko‘ring. Disk to‘liq tiklashni faqat virtual mashinada yoki o‘quv kompyuterida bajaring.</p></li>
+  </ol>
+  <div class="callout tip"><b>Klonlash va tasvir farqi.</b> Klonlash (Clone disk) diskni boshqa diskka darhol ko‘chiradi (masalan, HDD → SSD almashtirishda). Tasvir esa fayl sifatida saqlanadi, bir nechta versiyaga ega bo‘lishi va istalgan vaqtda tiklanishi mumkin. Zaxira uchun — tasvir, disk almashtirish uchun — klon.</div>
+
+  <h3>Laboratoriya: haftalik zaxira rejalashtiruvchi</h3>
+  <p><b>Buyurtmachi talablari</b> (dekanat kompyuteri, 120 GB ma’lumot, har kuni ~3 GB o‘zgaradi): (1) RPO ≤ 1 kun — har kuni qandaydir zaxira bo‘lsin; (2) haftalik zaxiralar hajmi ≤ 200 GB (tashqi disk shunday); (3) haftaning istalgan kuni uchun tiklashda <b>3 tadan ko‘p fayl</b> kerak bo‘lmasin (tez tiklash, RTO); (4) hafta to‘liq zaxira bilan boshlansin. Har bir kun uchun tur tanlang.</p>
+  <div class="card" id="a17-plan">
+    <style>
+      #a17-plan .a17-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+      @media (max-width:640px){#a17-plan .a17-days{grid-template-columns:repeat(4,1fr)}}
+      #a17-plan .a17-d{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--surface)}
+      #a17-plan .a17-d b{display:block;font-family:var(--f-mono)}
+      #a17-plan .a17-d button{width:100%;margin-top:6px;padding:6px 4px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 12px var(--f-mono);cursor:pointer}
+      #a17-plan .tF{background:rgba(74,222,128,.25)!important;border-color:#4ADE80!important}
+      #a17-plan .tI{background:rgba(96,165,250,.25)!important;border-color:#60A5FA!important}
+      #a17-plan .tD{background:rgba(250,204,21,.25)!important;border-color:#FACC15!important}
+      #a17-plan .a17-d small{display:block;margin-top:4px;font:11px var(--f-mono);color:var(--text-2)}
+      #a17-plan .a17-meter{height:12px;border-radius:7px;background:var(--surface-2);overflow:hidden;margin:10px 0 4px}
+      #a17-plan .a17-meter i{display:block;height:100%;background:var(--accent);transition:width .2s}
+      #a17-plan .a17-res{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Haftalik sxema — kunni bosib turini almashtiring (To‘liq → Inkr → Diff → yo‘q)</h4>
+    <div class="a17-days"></div>
+    <div class="a17-meter"><i></i></div><div class="a17-sum" style="font:13px var(--f-mono);color:var(--text-2)"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a17-chk" type="button">:ik-tekshir: Talablarni tekshirish</button></div>
+    <div class="a17-res">Sxemani tuzing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-plan'); if(!w) return;
+    var D=['Du','Se','Ch','Pa','Ju','Sh','Ya'], T=['F','I','D','-'], NM={F:'To‘liq',I:'Inkr',D:'Diff','-':'yo‘q'};
+    var s=['F','I','I','I','I','I','I'], FULL=120, CH=3;
+    var box=w.querySelector('.a17-days');
+    function calc(){
+      var sizes=[], chain=[], lastFull=-1, sinceFull=0, total=0;
+      for(var i=0;i<7;i++){
+        var t=s[i], sz=0;
+        if(t==='F'){sz=FULL;lastFull=i;}
+        else if(t==='I'){ var prev=-1; for(var j=i-1;j>=0;j--){ if(s[j]!=='-'){prev=j;break;} } sz= prev<0?FULL:CH*(i-prev); }
+        else if(t==='D'){ sz= lastFull<0?FULL:CH*(i-lastFull); }
+        sizes.push(sz); total+=sz;
+        // tiklash zanjiri: shu kun holati uchun kerakli fayllar soni
+        var need=null;
+        if(t==='F') need=1;
+        else if(t==='D') need= lastFull>=0 ? 2 : null;
+        else if(t==='I'){ var pj=-1; for(var q=i-1;q>=0;q--){ if(s[q]!=='-'){pj=q;break;} } need= (pj>=0&&chain[pj]) ? chain[pj]+1 : null; }
+        chain.push(need);
+      }
+      return {sizes:sizes,chain:chain,total:total};
+    }
+    function draw(){
+      var r=calc();
+      box.innerHTML=D.map(function(d,i){var t=s[i];return '<div class="a17-d"><b>'+d+'</b><button type="button" data-i="'+i+'" class="'+(t==='-'?'':'t'+t)+'">'+NM[t]+'</button><small>'+(t==='-'?'—':r.sizes[i]+' GB')+'</small><small>'+(r.chain[i]?'tiklash: '+r.chain[i]+' fayl':'tiklash: —')+'</small></div>';}).join('');
+      [].forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');s[i]=T[(T.indexOf(s[i])+1)%4];draw();});});
+      w.querySelector('.a17-meter i').style.width=Math.min(100,r.total/200*100)+'%';
+      w.querySelector('.a17-meter i').style.background=r.total>200?'var(--bad)':'var(--accent)';
+      w.querySelector('.a17-sum').textContent='Haftalik hajm: '+r.total+' GB / 200 GB';
+    }
+    w.querySelector('.a17-chk').addEventListener('click',function(){
+      var r=calc(), e=[];
+      if(s[0]!=='F') e.push('(4) Hafta to‘liq zaxira bilan boshlanmagan: dushanbadagi inkrement/differensial tayanadigan asos yo‘q.');
+      if(s.indexOf('-')>=0) e.push('(1) Zaxirasiz kun bor — o‘sha kuni RPO 1 kundan oshadi.');
+      if(r.total>200) e.push('(2) Haftalik hajm '+r.total+' GB — diskka sig‘maydi.');
+      var mx=0; r.chain.forEach(function(c){if(c&&c>mx)mx=c;}); if(mx>3) e.push('(3) Ba’zi kunlar uchun tiklashga '+mx+' ta fayl kerak — zanjir juda uzun (RTO oshadi, bitta buzilgan fayl hammasini to‘xtatadi).');
+      var o=w.querySelector('.a17-res');
+      if(e.length){o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: '+e.join('<br>');}
+      else {o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Barcha talablar bajarildi! Hajm '+r.total+' GB, eng uzun tiklash zanjiri '+mx+' fayl. '+(s.slice(1).every(function(x){return x==='D';})?'Bu klassik «to‘liq + kunlik differensial» sxemasi.':'Qiziq yechim — hisobotda nega aynan shunday tanlaganingizni tushuntiring.');}
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Laboratoriya: tiklash mashqi (restore drill)</h3>
+  <p>Har bir hodisada mavjud zaxiralar ro‘yxati berilgan. Ko‘rsatilgan holatni tiklash uchun <b>kerakli va yetarli</b> fayllarni belgilang. Ortiqcha fayl ham xato — tiklash vaqti oshadi; zararlangan nusxani tanlash esa hammasini behuda qiladi.</p>
+  <div class="card" id="a17-drill">
+    <style>
+      #a17-drill .a17-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a17-drill .a17-tabs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a17-drill .a17-tabs button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a17-drill .a17-inc{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2)}
+      #a17-drill ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+      #a17-drill li label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;flex-wrap:wrap}
+      #a17-drill li code{font-size:.85rem;word-break:break-all}
+      #a17-drill .a17-o{padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <div class="a17-tabs"></div>
+    <div class="a17-inc"></div>
+    <ul class="a17-list"></ul>
+    <div class="row"><button class="btn sm primary a17-rc" type="button">:ik-takror: Tiklashni boshlash</button></div>
+    <div class="a17-o" style="margin-top:10px">Kerakli fayllarni belgilang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-drill'); if(!w) return;
+    var H=[
+      {n:'Disk buzildi',t:'Juma kuni ertalab noutbuk SSD si ishdan chiqdi. Yangi SSD o‘rnatildi. Payshanba kechki holatni tiklash kerak.',f:['Du_FULL.tibx','Se_INC.tibx','Ch_INC.tibx','Pa_INC.tibx'],ok:[0,1,2,3],e:'Inkremental zanjir: to‘liq + undan keyingi <b>barcha</b> inkrementlar tartib bilan. Bittasi tushib qolsa, keyingilar tiklanmaydi.'},
+      {n:'Xato o‘chirish',t:'Chorshanba kuni kechki holatdagi «Hisobotlar» papkasi kerak. Zaxiralar: yakshanba to‘liq, keyin har kuni differensial.',f:['Ya_FULL','Du_DIFF','Se_DIFF','Ch_DIFF','Pa_DIFF'],ok:[0,3],e:'Differensial — to‘liq zaxiradan beri o‘zgargan hamma narsa. Shuning uchun to‘liq + kerakli kunning bitta differensiali yetarli.'},
+      {n:'Shifrlovchi',t:'Shifrlovchi <b>chorshanba ertalab</b> ishga tushgan, lekin faqat jumada sezildi. Zaxiralar: dushanba to‘liq, keyin har kuni kechqurun inkremental. Toza holatni tiklash kerak.',f:['Du_FULL','Se_INC (seshanba kechqurun)','Ch_INC (chorshanba kechqurun)','Pa_INC (payshanba kechqurun)'],ok:[0,1],e:'Chorshanba va payshanba nusxalarida allaqachon shifrlangan fayllar bor. Eng oxirgi <b>toza</b> nuqta — seshanba kechqurun. Chorshanba kundalik ishlari yo‘qoladi — RPO amalda.'}
+    ];
+    var cur=0, done={}, tabs=w.querySelector('.a17-tabs'), ul=w.querySelector('.a17-list'), o=w.querySelector('.a17-o');
+    H.forEach(function(h,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+h.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
+    function pick(k){cur=k;[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
+      w.querySelector('.a17-inc').innerHTML='<b>Hodisa '+(k+1)+':</b> '+H[k].t;
+      ul.innerHTML=H[k].f.map(function(f,i){return '<li><label><input type="checkbox" value="'+i+'"> <code>'+f+'</code></label></li>';}).join('');
+      o.style.border='';o.textContent='Kerakli fayllarni belgilang.';}
+    w.querySelector('.a17-rc').addEventListener('click',function(){var h=H[cur], sel=[].map.call(ul.querySelectorAll('input:checked'),function(i){return +i.value;});
+      var good=sel.length===h.ok.length&&h.ok.every(function(x){return sel.indexOf(x)>=0;});
+      if(good){done[cur]=true;tabs.children[cur].classList.add('ok');o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Tiklash muvaffaqiyatli! '+h.e+' ('+Object.keys(done).length+' / 3)';}
+      else{var miss=h.ok.filter(function(x){return sel.indexOf(x)<0;}).length, extra=sel.filter(function(x){return h.ok.indexOf(x)<0;}).length;
+        o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: Tiklash muvaffaqiyatsiz: '+(miss?miss+' ta kerakli fayl yetishmaydi. ':'')+(extra?extra+' ta ortiqcha yoki zararlangan fayl tanlangan. ':'')+'Zaxira turi va hodisa vaqtini qayta o‘qing.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Laboratoriya: «3-2-1» tekshiruvchi</h3>
+  <p>Talabaning diplom ishi uchun qaysi nusxalarni saqlaysiz? Belgilang va tekshiring: kamida <b>3 nusxa</b>, <b>2 xil tashuvchi</b> (bir diskdagi bo‘limlar bitta tashuvchi!), <b>1 tasi boshqa joyda</b>.</p>
+  <div class="card" id="a17-321">
+    <style>
+      #a17-321 ul{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+      #a17-321 label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+      #a17-321 .a17-q{padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <ul>
+      <li><label><input type="checkbox" checked disabled> <span><b>Asl nusxa</b> — noutbuk SSD (C:), yotoqxona</span></label></li>
+      <li><label><input type="checkbox" data-m="ssd" data-l="home"> <span>D: bo‘limi — o‘sha SSD ning ikkinchi bo‘limi</span></label></li>
+      <li><label><input type="checkbox" data-m="usbhdd" data-l="home"> <span>Tashqi USB HDD — File History, yotoqxonada saqlanadi</span></label></li>
+      <li><label><input type="checkbox" data-m="cloud" data-l="cloud"> <span>Bulut (OneDrive / Google Drive) — versiyalar tarixi bilan</span></label></li>
+      <li><label><input type="checkbox" data-m="flash" data-l="parents"> <span>Fleshka — haftada bir yangilanadi, ota-onangiz uyida turadi</span></label></li>
+    </ul>
+    <div class="row"><button class="btn sm primary a17-qc" type="button">:ik-tekshir: 3-2-1 ni tekshirish</button></div>
+    <div class="a17-q" style="margin-top:10px">Nusxalarni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a17-321'); if(!w) return;
+    w.querySelector('.a17-qc').addEventListener('click',function(){
+      var sel=[].slice.call(w.querySelectorAll('input[data-m]:checked'));
+      var hasD=sel.some(function(i){return i.getAttribute('data-m')==='ssd';});
+      var real=sel.filter(function(i){return i.getAttribute('data-m')!=='ssd';});
+      var media={ssd:1}; real.forEach(function(i){media[i.getAttribute('data-m')]=1;});
+      var copies=1+real.length, nm=Object.keys(media).length, off=real.filter(function(i){return i.getAttribute('data-l')!=='home';}).length, err=[];
+      if(copies<3) err.push('Mustaqil nusxalar soni '+copies+' ta (asl nusxa bilan) — kamida 3 ta kerak.');
+      if(nm<2) err.push('Faqat bitta tashuvchi turi.');
+      if(off<1) err.push('Boshqa joyda saqlanadigan nusxa yo‘q — yong‘in, o‘g‘irlik yoki suv toshqini hammasini yo‘qotadi.');
+      var note=hasD?' D: bo‘limi asl nusxa bilan bir diskda: SSD buzilsa yoki noutbuk o‘g‘irlansa, u ham yo‘qoladi — uni nusxa deb hisoblamadik.':'';
+      var q=w.querySelector('.a17-q');
+      if(!err.length){q.style.border='1px solid var(--ok)';q.innerHTML=':ik-ok: 3-2-1 bajarildi: '+copies+' ta nusxa, '+nm+' xil tashuvchi, '+off+' tasi boshqa joyda.'+note;}
+      else {q.style.border='1px solid var(--bad)';q.innerHTML=':ik-xato: '+err.join('<br>')+note;}
+    });
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Tiklash natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Tiklash nuqtasi va hujjat","task":"<p>Talaba kecha soat 15:00 da tiklash nuqtasi yaratdi. 16:00 da «Diplom.docx» ni o‘chirib, savatni ham tozaladi. Keyin System Restore bilan 15:00 nuqtasiga qaytdi.</p>","predict":{"q":"Diplom.docx qaytadimi?","o":["Ha","Yo‘q","Faqat nomi qaytadi","Faqat Recycle Bin’ga qaytadi"],"a":1},"result":"Yo‘q","why":"System Restore shaxsiy fayllarga tegmaydi — faqat tizim fayllari, reestr, drayverlar va dasturlarni qaytaradi.","more":"Shaxsiy fayllar uchun File History, OneDrive versiyalari yoki boshqa zaxira kerak."},
+   {"t":"Zanjirdagi buzilgan fayl","task":"<p>Sxema: Du — to‘liq, Se…Ju — inkremental. Chorshanba inkrementi buzilgan (tekshirish o‘tkazilmagan).</p>","predict":{"q":"Juma holatini tiklash mumkinmi?","o":["Ha, juma fayli yetarli","Yo‘q — zanjir chorshanbada uzilgan; eng yaxshisi seshanba holati","Ha, dushanbaning o‘zi bilan","Faqat chorshanba holati"],"a":1},"result":"Faqat seshanba holatigacha","why":"Har bir inkrement oldingisiga tayanadi. Chorshanbasiz payshanba va juma ham tiklanmaydi.","more":"Acronis’dagi tekshirish (validation) va davriy yangi to‘liq zaxira zanjirni qisqa va ishonchli qiladi."},
+   {"t":"Tasvir kichik diskka","task":"<p>500 GB HDD dagi tizim tasvirini (bandi 180 GB) 256 GB SSD ga Windows System Image Recovery bilan tiklamoqchisiz.</p>","predict":{"q":"Ehtimoliy natija?","o":["Har doim muammosiz","Xato chiqishi mumkin — Windows’ning bu vositasi odatda kamida asl disk hajmidagi maqsad diskni talab qiladi","SSD avtomatik kattalashadi","Faqat fayllar tiklanadi"],"a":1},"result":"Ko‘pincha «disk juda kichik» xatosi","why":"Windows’ning o‘rnatilgan tasvirdan tiklash vositasi bo‘limlarni kichraytirishda cheklangan. Acronis kabi dasturlar odatda bo‘limlarni yangi disk hajmiga moslab tiklay oladi (band joy sig‘sa).","more":"HDD → kichikroq SSD o‘tishda klonlash yoki moslashuvchan tiklash vositasini tanlang."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1–3: yuqoridagi uchta simulyatorda «yashil» natijaga erishing. Qolganlari shu yerda tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> Rejalashtiruvchida barcha 4 talabga javob beradigan sxema tuzing. <b>2-topshiriq.</b> Tiklash mashqida uchala hodisani hal qiling (3 / 3). <b>3-topshiriq.</b> 3-2-1 tekshiruvchida eng kam nusxa bilan qoidani bajaring va nega D: bo‘limi hisoblanmasligini tushuntiring.</div>
+
+  <div class="w-match" data-title="4. Vosita → nimani tiklaydi"><script type="application/json">
+  [["File History","foydalanuvchi fayllarining oldingi versiyalari"],["System Restore (tiklash nuqtasi)","tizim fayllari, reestr, drayverlar holati"],["Create a system image","butun tizim diskining tasviri"],["Recovery Drive","Windows yuklanmasa — tiklash muhiti"],["Windows Backup (OneDrive)","papkalar, ilovalar ro‘yxati va sozlamalar — Microsoft hisobi orqali"],["Acronis Rescue Media","yuklanuvchi fleshkadan disk tasvirini tiklash"]]
+  </script></div>
+
+  <div class="w-order" data-title="5. Tizim tasviridan tiklash (yangi diskka)"><script type="application/json">
+  ["Yangi diskni o‘rnatish va tasvir saqlangan tashqi diskni ulash","Tiklash fleshkasidan yoki Windows o‘rnatish fleshkasidan yuklanish","Troubleshoot → Advanced options ga o‘tish","System Image Recovery ni tanlash","Kerakli sana/versiyadagi tasvirni tanlash","Diskni formatlash va bo‘limlarni qayta yaratishni tasdiqlash","Tiklash tugagach qayta yuklash va fayllar/dasturlarni tekshirish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="6. RPO, RTO va sxemalar"><script type="application/json">
+  [{"q":"Zaxira har kuni 18:00 da olinadi. Disk ertasi kuni 17:00 da buzildi. Qancha ish yo‘qoladi?","o":["Taxminan 23 soatlik","1 soatlik","Hech narsa","Bir haftalik"],"a":0,"e":"Oxirgi zaxira — kecha 18:00. RPO kunlik zaxirada ~1 kun."},
+   {"q":"Buxgalteriya kompyuteri 2 soat ichida ishlashi shart (RTO = 2 soat). Qaysi zaxira eng mos?","o":["Tizim diskining tasviri + tayyor qutqaruv fleshkasi","Faqat OneDrive’dagi hujjatlar","Faqat tiklash nuqtasi","Qog‘ozga chop etilgan hujjatlar"],"a":0,"e":"Tasvirdan tiklash OT va dasturlarni ham birdaniga qaytaradi — qayta o‘rnatishdan ancha tez."},
+   {"q":"Qaysi sxemada tiklash eng sodda (eng kam fayl)?","o":["Har kuni to‘liq","To‘liq + kunlik inkremental","To‘liq + kunlik differensial","Faqat oylik to‘liq"],"a":0,"e":"Har bir to‘liq zaxira o‘zi yetarli — lekin eng ko‘p joy egallaydi."},
+   {"q":"Nima uchun Acronis’da tekshirishni (validation) yoqish kerak?","o":["Zaxira fayli buzilmagani va tiklanishi mumkinligini oldindan bilish uchun","Zaxira hajmini kichraytirish uchun","Viruslarni o‘chirish uchun","Internetni tezlashtirish uchun"],"a":0,"e":"Buzilgan zaxirani tiklash kerak bo‘lgan kuni emas, yaratilgan kuniyoq aniqlash muhim."}]
+  </script></div>
+
+  <h3>7. Real kompyuterda tiklash mashqi</h3>
+  <ul class="checklist">
+    <li data-pts="1">File History yoqildi, kamida 2 ta versiya yaratildi va eski versiya tiklandi</li>
+    <li data-pts="1">Tiklash nuqtasi yaratildi va rstrui oynasida «Scan for affected programs» ko‘rib chiqildi</li>
+    <li data-pts="1">Tizim tasviri (yoki wbadmin bilan zaxira) tashqi diskka olindi, <code>wbadmin get versions</code> natijasi saqlandi</li>
+    <li data-pts="1">Acronis’da jadval, sxema va tekshirish bilan zaxira rejasi tuzildi, zaxira ichidan bitta fayl tiklandi</li>
+    <li data-pts="1">Qutqaruv (yoki tiklash) fleshkasi yaratildi va undan yuklanish sinab ko‘rildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Zaxirani o‘sha diskning boshqa bo‘limiga saqlash</td><td>disk buzilsa, asl va nusxa birga yo‘qoladi</td><td>alohida fizik tashuvchi + boshqa joydagi nusxa</td></tr>
+    <tr><td>Tashqi diskni doim ulangan holda qoldirish</td><td>shifrlovchi zaxirani ham shifrlaydi</td><td>zaxiradan keyin uzish yoki versiyali/bulutli saqlash</td></tr>
+    <tr><td>Tiklashni hech qachon sinamaslik</td><td>favqulodda kuni zaxira buzilgan yoki to‘liq emasligi ma’lum bo‘ladi</td><td>davriy restore drill, validation</td></tr>
+    <tr><td>Tiklash nuqtasini «zaxira» deb hisoblash</td><td>shaxsiy fayllar qaytmaydi</td><td>fayllar uchun File History / tasvir</td></tr>
+    <tr><td>Sinxronizatsiyani zaxira deb hisoblash</td><td>o‘chirish va shifrlash ham sinxronlanadi</td><td>versiyalar tarixi va alohida zaxira</td></tr>
+    <tr><td>Inkremental zanjirni cheksiz uzaytirish</td><td>tiklash sekin, bitta buzilgan fayl hammasini yo‘qotadi</td><td>davriy yangi to‘liq zaxira, saqlash qoidasi</td></tr>
+    <tr><td>Tiklashda maqsad diskni noto‘g‘ri tanlash</td><td>boshqa diskdagi ma’lumotlar o‘chadi</td><td>hajm va nomini ikki marta tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Ilmiy laboratoriya» uchun zaxira siyosati</h3>
+    <p>Kafedra ilmiy laboratoriyasida 1 ta ish stantsiyasi (tizim diski 500 GB, tajriba ma’lumotlari har kuni ~10 GB qo‘shiladi) va 2 ta noutbuk bor. Laboratoriya mudiri talablari: tajriba ma’lumotlari uchun RPO ≤ 4 soat, ish stantsiyasi uchun RTO ≤ 3 soat, nusxalardan biri boshqa binoda bo‘lsin, byudjet cheklangan. <span class="xp">+50 XP</span></p>
+    <ol class="num-list">
+      <li>Har bir qurilma uchun nimani (fayllar / tizim tasviri), qaysi vosita bilan, qanday jadval va sxemada zaxiralashni jadval ko‘rinishida yozing.</li>
+      <li>3-2-1 bo‘yicha tashuvchilar va joylarni ko‘rsating; hajmlarni taxminan hisoblang (haftalik va oylik).</li>
+      <li>Saqlash qoidasini (retention) belgilang: qancha versiya, qancha muddat.</li>
+      <li>Oylik tiklash mashqi rejasini yozing: nimani, qayerga, kim tiklaydi va natija qanday tasdiqlanadi.</li>
+    </ol>
+    <p>Quyidagi tartiblash — ish stantsiyasi diski buzilgan kuni qanday harakat qilishingizni tekshiradi:</p>
+    <div class="w-order" data-title="Ish stantsiyasini Acronis bilan tiklash"><script type="application/json">
+    ["Nosoz diskni almashtirish va yangi diskni BIOS/UEFI ko‘rishini tekshirish","Acronis qutqaruv fleshkasidan yuklanish","Zaxira joylashgan tashqi disk yoki tarmoq papkasini ulash","Recover → kerakli sana/versiyadagi disk tasvirini tanlash","Maqsad sifatida yangi diskni tanlab, bo‘limlarni tasdiqlash","Tiklashni ishga tushirish va tugashini kutish","Qayta yuklab, OT, dasturlar va oxirgi tajriba fayllarini tekshirish","Oxirgi zaxiradan keyingi (RPO oralig‘idagi) ma’lumotlarni fayl zaxirasidan qo‘shish va hisobot yozish"]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Differensial zaxira nimani saqlaydi?","o":["Oxirgi to‘liq zaxiradan keyin o‘zgarganlarni","Oxirgi har qanday zaxiradan keyin o‘zgarganlarni","Faqat tizim fayllarini","Hamma narsani har safar"],"a":0,"e":"Inkremental — oxirgi har qanday zaxiradan, differensial — oxirgi to‘liqdan."},
+   {"q":"«3-2-1» dagi «1» nimani bildiradi?","o":["Kamida bitta nusxa boshqa joyda saqlanadi","Bitta to‘liq zaxira","Bir kunda bir marta","Bitta parol"],"a":0,"e":"Off-site nusxa yong‘in, o‘g‘irlik kabi joyga bog‘liq xavflardan himoya qiladi."},
+   {"q":"Windows’da tizim tasvirini qayerdan yaratish mumkin?","o":["Control Panel → Backup and Restore (Windows 7) → Create a system image","Task Manager → Startup","Device Manager","Disk Cleanup"],"a":0,"e":"Shuningdek, wbadmin buyrug‘i bilan."},
+   {"q":"File History qaysi ma’lumotlarni zaxiralaydi?","o":["Foydalanuvchi papkalaridagi fayllar versiyalarini","Butun tizim diskini","Faqat reestrni","BIOS sozlamalarini"],"a":0,"e":"Tizimni emas, shaxsiy fayllarni versiyalari bilan."},
+   {"q":"Zaxira siyosatining eng muhim, lekin eng ko‘p unutiladigan qismi?","o":["Tiklashni muntazam sinash","Zaxira fayliga chiroyli nom berish","Faqat bulutdan foydalanish","Zaxirani har soatda o‘chirish"],"a":0,"e":"Tiklanishi tekshirilmagan zaxira — faqat umid."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>To‘liq, inkremental va differensial zaxiralarning afzallik va kamchiliklari qanday?</summary><p>To‘liq — tiklash oson, lekin ko‘p joy va vaqt. Inkremental — eng ixcham va tez, lekin tiklash uchun uzun zanjir kerak. Differensial — o‘rtacha: hajmi kun sayin o‘sadi, tiklash uchun 2 fayl kifoya.</p></details>
+    <details class="qa"><summary>«3-2-1» qoidasini misol bilan tushuntiring.</summary><p>Asl fayl noutbukda, nusxa tashqi diskda (File History) va yana bir nusxa bulutda: 3 nusxa, 2 xil tashuvchi, 1 tasi boshqa joyda.</p></details>
+    <details class="qa"><summary>RPO va RTO nima? Ular zaxira jadvaliga qanday ta’sir qiladi?</summary><p>RPO — qancha vaqtlik ma’lumot yo‘qotishga yo‘l qo‘yiladi (zaxira davriyligini belgilaydi). RTO — qancha vaqtda tiklash kerak (zaxira turini — tasvir yoki fayl — va tayyor qutqaruv vositalarini belgilaydi).</p></details>
+    <details class="qa"><summary>Tiklash nuqtasi va tizim tasvirining farqi nimada?</summary><p>Tiklash nuqtasi — o‘sha diskdagi tizim holati surati, shaxsiy fayllarsiz; disk buzilsa yo‘qoladi. Tasvir — butun diskning tashqi tashuvchidagi to‘liq nusxasi.</p></details>
+    <details class="qa"><summary>File History’dan faylning eski versiyasini qanday tiklaysiz?</summary><p>File History → Restore personal files (yoki faylning Properties → Previous versions), kerakli vaqtni tanlab Restore.</p></details>
+    <details class="qa"><summary>Acronis’da zaxira rejasini sozlash bosqichlari qanday?</summary><p>Manba (butun PC, disk/bo‘lim yoki fayllar) → manzil (tashqi disk, NAS, bulut) → jadval → sxema va saqlash qoidasi → tekshirish → ishga tushirish; qo‘shimcha — qutqaruv fleshkasi.</p></details>
+    <details class="qa"><summary>Nima uchun sinxronizatsiya (OneDrive papkasi) to‘liq zaxira o‘rnini bosa olmaydi?</summary><p>O‘chirish, o‘zgartirish va shifrlash ham sinxronlanadi. Faqat versiyalar tarixi va alohida, mustaqil nusxa tiklash imkonini beradi.</p></details>
+    <details class="qa"><summary>Shifrlovchi hujumidan keyin qaysi zaxirani tanlaysiz?</summary><p>Hujum boshlanishidan oldingi oxirgi toza nusxani. Hujumdan keyingi nusxalarda shifrlangan fayllar bo‘lishi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlarni saqlash qurilmalari: HDD, SATA SSD, M.2 va NVMe SSD texnologiyalarining qiyosiy tahlili»</b> (4 soat). Bu laboratoriya bilan bog‘lab, tahlilni <b>zaxira tashuvchisini tanlash</b> nuqtai nazaridan bajaring: ishonchlilik, hajm, tezlik, narx va saqlash sharoitlari.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Talaba noutbuki uchun zaxira tashuvchisini tanlang: tashqi HDD va tashqi SSD ni ishonchlilik, tezlik va hajm bo‘yicha qiyoslang.",
+   "Kafedra kompyuter sinfi (20 PC) uchun tizim tasvirlarini saqlash: NAS (HDD massivi) va bulutni qiyoslang.",
+   "HDD va SSD ning uzoq muddat elektrsiz saqlashdagi xususiyatlarini o‘rganing: «arxiv» uchun qaysi biri ma’qul?",
+   "NVMe SSD ga o‘tishda tizimni ko‘chirish: klonlash va tasvirdan tiklash usullarini qiyoslang.",
+   "Zaxira tezligini hisoblang: 200 GB ma’lumot USB 2.0, USB 3.x va tarmoq orqali taxminan qancha vaqtda nusxalanadi (nazariy tezliklar asosida).",
+   "SMR va CMR yozuv texnologiyali HDD lar: zaxira diski sifatida farqi va tanlash tavsiyasi.",
+   "SSD ning resursi (TBW) va zaxira sxemasi: har kuni to‘liq zaxira SSD resursiga qanday ta’sir qiladi?",
+   "Dekanat uchun 3-2-1 siyosati: tashuvchilar, joylar, jadval va hajmlar jadvali.",
+   "Tashqi disklarni xavfsiz saqlash: harorat, namlik, zarba, shifrlash (BitLocker To Go) bo‘yicha qo‘llanma.",
+   "Windows File History va Acronis fayl zaxirasini funksiyalar bo‘yicha qiyoslang.",
+   "M.2 SATA va M.2 NVMe SSD farqi: ulagich kaliti, interfeys, tezlik; zaxira tashuvchi korpuslari (USB adapterlar).",
+   "Fotostudiya (katta video fayllar) uchun zaxira strategiyasi: hajm o‘sishi, tashuvchilar, inkremental sxema va tiklash vaqti."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qiyosiy tahlil to‘g‘ri va to‘liq (jadval bilan)</td><td>2</td></tr>
+    <tr><td>Zaxira nuqtai nazaridan asoslangan tavsiya</td><td>1</td></tr>
+    <tr><td>Hisob-kitoblar yoki amaliy sinov natijalari</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Uch daraja</b>Fayllar (File History, Windows Backup), tizim (tiklash nuqtasi, tasvir), to‘liq disk (Acronis).</div>
+    <div><b>Sxema tanlash</b>To‘liq — oddiy, inkremental — ixcham, differensial — tez tiklash.</div>
+    <div><b>3-2-1</b>3 nusxa, 2 tashuvchi, 1 tasi boshqa joyda; bir diskdagi bo‘limlar — bitta tashuvchi.</div>
+    <div><b>RPO va RTO</b>Davriylikni RPO, zaxira turini RTO belgilaydi.</div>
+    <div><b>Tiklash nuqtasi ≠ zaxira</b>U shaxsiy fayllarni qaytarmaydi.</div>
+    <div><b>Tekshir va mashq qil</b>Validation + davriy restore drill.</div>
+    <div><b>Shifrlovchidan keyin</b>Eng oxirgi toza nusxani tanlang.</div>
+  </div>
+</section>

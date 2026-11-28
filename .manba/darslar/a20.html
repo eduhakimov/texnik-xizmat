@@ -1,0 +1,426 @@
+<!--meta
+{
+  "lead": "Kompyuter «sekin» — bu tashxis emas, bu shikoyat. Sekinlik ortida aniq raqam turadi: protsessor 100%, xotira to‘lgan, disk band yoki tarmoq «tiqilgan». Bugun ikki asbob bilan ishlaysiz: dasturiy resurslar uchun <b>Task Manager</b> (va Resource Monitor), apparat sensorlari uchun <b>HWiNFO</b>. Simulyatorda «ochko‘z» jarayonni topib, unga to‘g‘ri munosabat bildirishni o‘rganasiz — chunki har bir yuqori ko‘rsatkichni «End task» bilan o‘ldirib bo‘lmaydi.",
+  "goals": [
+    "Task Manager’ning Processes, Performance, Startup apps va Details bo‘limlaridan foydalanib, resurs sarfini ustunlar bo‘yicha saralab tahlil qila olasiz",
+    "CPU, xotira, disk va tarmoq ko‘rsatkichlarini (Utilization, In use, Committed, Active time, Send/Receive) to‘g‘ri talqin qila olasiz",
+    "resurs «ochko‘zi» bo‘lgan jarayonni topib, vaziyatga mos amalni (yopish, qayta ishga tushirish, kutish, cheklash, antivirus) tanlay olasiz",
+    "HWiNFO Sensors oynasida Current/Min/Max/Average qiymatlarini o‘qiy, Reset qila va jurnal (CSV) yozishni yoqa olasiz",
+    "dasturiy va apparat monitoringi natijalarini birlashtirib, sekinlik sababini asoslay olasiz",
+    "monitoring natijalarini hisobot jadvaliga kiritib, tavsiya bera olasiz"
+  ],
+  "z": "Raqamni top — sababni top",
+  "pyto": "Task Manager’dagi eng kuchli tugma — <b>ustun sarlavhasi</b>. CPU yoki Memory sarlavhasini bossangiz, «aybdor» ro‘yxatning tepasiga chiqadi. «End task» esa eng oxirgi qadam: avval jarayon kimga tegishli va nima qilayotganini aniqlang."
+}
+-->
+<div class="hook"><b class="q">Nega 16 GB xotirali kompyuter «xotira yetmayapti» deydi?</b><p>Brauzerda 40 ta tab, fonda Telegram, o‘yin launcheri, bulutli sinxronizatsiya va yana bir nechta «yangilovchi». Har biri bir oz-bir oz oladi — va bir kuni xotira 95% ga yetadi, Windows diskdagi sahifalash fayliga (pagefile) o‘tadi, disk 100% band bo‘ladi, sichqoncha ham sekin yura boshlaydi. Sabab bitta jarayon emas, balki <b>yig‘indi</b> bo‘lishi ham mumkin, yoki aksincha — bitta dastur xotirani asta-sekin «yutib» boradi (xotira oqishi). Qaysi biri ekanini faqat monitoring ko‘rsatadi.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuterning apparat (harorat, chastota, quvvat, kuchlanish, ventilyatorlar) va dasturiy (protsessor vaqti, xotira, disk, tarmoq) resurslarini HWiNFO va Task Manager yordamida monitoring qilish, resurslarni ortiqcha sarflayotgan jarayonlarni aniqlash va ularga nisbatan to‘g‘ri choralarni ko‘rish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuteri; Task Manager (Ctrl+Shift+Esc), Resource Monitor (<code>resmon</code>), Reliability Monitor (<code>perfmon /rel</code>); HWiNFO (rasmiy saytdan, o‘rnatiladigan yoki portable versiya); yuklama uchun brauzer, video va (ixtiyoriy) stress-test vositasi; shu sahifadagi Task Manager va HWiNFO simulyatorlari.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Task Manager’da <b>tizim jarayonlarini</b> (System, csrss.exe, wininit.exe, winlogon.exe, lsass.exe, services.exe va boshqalar) yakunlamang — bu tizimning qulashi yoki darhol qayta yuklanishiga olib keladi. Noma’lum jarayonni yopishdan oldin uning fayl joylashuvini (Open file location) va nashriyotchisini tekshiring. Startup ro‘yxatidan faqat o‘zingiz bilgan dasturlarni o‘chiring. Saqlanmagan ishingiz bo‘lsa, «End task» dan oldin uni saqlang. HWiNFO’ni faqat rasmiy saytdan yuklang; laboratoriya kompyuterida o‘qituvchi ruxsatisiz sozlamalarni o‘zgartirmang.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma: Task Manager bo‘limlari va asosiy ko‘rsatkichlar (10 daqiqa).</li>
+    <li>Task Manager’da Processes va Performance bo‘limlarini o‘rganing; ustunlar bo‘yicha saralang (namunaviy topshiriq 1).</li>
+    <li>Startup apps va Details bo‘limlarini tahlil qiling, Resource Monitor’ni oching (namunaviy topshiriq 2).</li>
+    <li>HWiNFO’ni Sensors-only rejimida ishga tushiring, yuklama berib, jurnal yozing (namunaviy topshiriq 3).</li>
+    <li>Task Manager simulyatorida 6 ta holatni, HWiNFO simulyatorida o‘lchov topshiriqlarini bajaring.</li>
+    <li>Mustaqil topshiriqlar, Boss level, Mustahkamlash; hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, ish nomi, sana, kompyuter konfiguratsiyasi (CPU, RAM, disk turi)</li>
+    <li data-pts="1">Performance bo‘limi: CPU, Memory, Disk, Network ko‘rsatkichlari (idle va yuklamada) jadvali</li>
+    <li data-pts="1">Processes: eng ko‘p CPU va xotira sarflaydigan 5 ta jarayon va ularning izohi</li>
+    <li data-pts="1">Startup apps tahlili: qaysi dasturlar avtoyuklanadi, ularning «Startup impact» bahosi va tavsiya</li>
+    <li data-pts="2">HWiNFO: idle va yuklamadagi Current/Max/Average qiymatlari, CSV jurnalidan 5–10 qatorlik parcha va xulosa</li>
+    <li data-pts="1">Simulyatorlar natijasi (6/6 va HWiNFO topshiriqlari) hamda umumiy xulosa: tizimning zaif nuqtasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Jarayon (process)","d":"Ishlab turgan dastur nusxasi: o‘z xotirasi, oqimlari (threads) va identifikatori (PID) bor. Bitta brauzer o‘nlab jarayon ochishi mumkin."},
+   {"t":"CPU Utilization","d":"Protsessorning band bo‘lgan vaqti ulushi. Doimiy 90–100% — yuklama og‘ir yoki biror jarayon «osilib» qolgan."},
+   {"t":"Memory: In use / Available","d":"Hozir ishlatilayotgan va bo‘sh (tezda berilishi mumkin) fizik xotira. In use ichida «Compressed» — siqilgan sahifalar."},
+   {"t":"Committed","d":"Dasturlarga va\u2019da qilingan xotira (RAM + sahifalash fayli). Limitga yaqinlashsa — «xotira yetmayapti» ogohlantirishi."},
+   {"t":"Disk Active time","d":"Disk band bo‘lgan vaqt ulushi. HDD’da uzoq vaqt 100% — tizim «qotadi», hatto o‘qish/yozish tezligi past bo‘lsa ham."},
+   {"t":"Xotira oqishi (memory leak)","d":"Dastur ishlatgan xotirani qaytarmay, uning hajmi vaqt o‘tishi bilan to‘xtovsiz o‘sib borishi. Belgisi — Memory ustunidagi doimiy o‘sish."},
+   {"t":"Startup impact","d":"Task Manager’ning avtoyuklanuvchi dastur tizim ishga tushishini qanchalik sekinlashtirishi bahosi: Low, Medium, High (yoki Not measured)."},
+   {"t":"HWiNFO Sensors","d":"Apparat sensorlari oynasi: harorat, chastota, quvvat, kuchlanish, ventilyatorlar. Ustunlar: Current, Minimum, Maximum, Average."},
+   {"t":"Jurnal (logging)","d":"Sensor qiymatlarini vaqt bo‘yicha faylga (CSV) yozish. Keyin Excel’da grafik qurib, muammo qachon paydo bo‘lganini ko‘rish mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Monitoring ikki «ko‘z» bilan olib boriladi. <b>Dasturiy ko‘z</b> (Task Manager, Resource Monitor) — kim resursni ishlatmoqda. <b>Apparat ko‘z</b> (HWiNFO) — qurilmalar bu yuklamaga qanday javob bermoqda: harorat, chastota, quvvat. Ikkalasini birga ko‘rsangiz, sababni aniq topasiz: masalan, CPU 100% (Task Manager) + 98 °C va throttling (HWiNFO) = yuklama ham bor, sovutish ham yetmaydi.</p>
+  <div class="table-wrap"><div class="cap">20.1-jadval. Task Manager bo‘limlari (Windows 11)</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Nimani ko‘rsatadi</th><th>Servisda qachon kerak</th></tr></thead><tbody>
+    <tr><td><b>Processes</b></td><td>ilovalar va fon jarayonlari: CPU, Memory, Disk, Network (qo‘shimcha ustunlar: GPU, Power usage)</td><td>«ochko‘z» jarayonni topish</td></tr>
+    <tr><td><b>Performance</b></td><td>CPU, xotira, disklar, tarmoq, GPU grafiklari va texnik ma’lumotlar</td><td>umumiy yuklama, qurilma parametrlari (yadrolar, xotira tezligi, slotlar)</td></tr>
+    <tr><td><b>App history</b></td><td>ilovalarning vaqt davomida CPU va tarmoq sarfi</td><td>«kecha nima ko‘p ishlagan?»</td></tr>
+    <tr><td><b>Startup apps</b></td><td>avtoyuklanuvchi dasturlar va Startup impact</td><td>sekin yuklanishni tezlashtirish</td></tr>
+    <tr><td><b>Users</b></td><td>tizimdagi foydalanuvchilar va ularning resurs sarfi</td><td>bir nechta seans</td></tr>
+    <tr><td><b>Details</b></td><td>jarayonlarning to‘liq ro‘yxati: PID, holat, foydalanuvchi, fayl nomi</td><td>aniq exe nomi, PID, ustuvorlik</td></tr>
+    <tr><td><b>Services</b></td><td>Windows xizmatlari holati</td><td>xizmatni qayta ishga tushirish</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">20.2-jadval. Belgi → ehtimoliy sabab</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ehtimoliy sabab</th><th>Birinchi qadam</th></tr></thead><tbody>
+    <tr><td>CPU uzoq vaqt 90–100%, bitta jarayon</td><td>og‘ir vazifa, osilgan dastur, yashirin mayner</td><td>saralash, fayl joylashuvini tekshirish</td></tr>
+    <tr><td>Memory 85–100%, bitta jarayon to‘xtovsiz o‘sadi</td><td>xotira oqishi</td><td>dasturni qayta ishga tushirish, yangilash</td></tr>
+    <tr><td>Disk Active time 100% (ayniqsa HDD)</td><td>yangilanish, antivirus skani, indekslash, xotira yetishmasligidan sahifalash</td><td>Resource Monitor → Disk bo‘limi</td></tr>
+    <tr><td>Network doimiy yuqori, siz hech narsa yuklamayapsiz</td><td>torrent, bulutli sinxronizatsiya, yangilanish</td><td>Network ustuni bo‘yicha saralash</td></tr>
+    <tr><td>CPU yuqori + harorat yuqori + chastota past</td><td>throttling (15-laboratoriya)</td><td>HWiNFO bilan tasdiqlash</td></tr>
+  </tbody></table></div>
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Montaj talabasi</b>Premiere eksportida CPU 100% — bu me’yor, ish bajarilmoqda. Muammo — eksport tugagach ham 100% qolsa.</div>
+    <div><span class="e">:ik-bulut:</span><b>OneDrive/Google Drive</b>Birinchi sinxronizatsiyada disk va tarmoq uzoq band bo‘ladi — kutish kerak, o‘ldirish emas.</div>
+    <div><span class="e">:ik-oyin:</span><b>O‘yin «laglari»</b>Task Manager’da hammasi yaxshi, lekin HWiNFO’da GPU 88 °C va chastota tushgan — sabab apparatda.</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"CPU 100% har doim nosozlikni bildiradi.","a":false,"e":"Og‘ir vazifa (render, kompilyatsiya, o‘yin) paytida bu me’yor. Muammo — sababsiz yoki doimiy yuqori yuklama."},
+   {"s":"Xotira oqishining belgisi — jarayonning Memory qiymati vaqt o‘tishi bilan to‘xtovsiz o‘sishi.","a":true,"e":"Bir necha daqiqa kuzating: o‘sish to‘xtamasa — oqish ehtimoli katta."},
+   {"s":"csrss.exe ko‘p CPU olsa, uni End task bilan yopish xavfsiz.","a":false,"e":"Bu muhim tizim jarayoni; uni yakunlash Windows’ning qulashiga olib keladi."},
+   {"s":"HWiNFO’dagi Maximum ustuni Reset bosilgandan beri qayd etilgan eng katta qiymatni ko‘rsatadi.","a":true,"e":"Shuning uchun sinovdan oldin Reset bosib, toza o‘lchov olinadi."},
+   {"s":"Disk Active time 100% bo‘lsa, disk albatta buzilgan.","a":false,"e":"Ko‘pincha bu og‘ir yuklama (yangilanish, skan, sahifalash). Disk sog‘ligini alohida — CrystalDiskInfo bilan tekshirish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Resurslar monitoringi" data-sub="20.1-mavzu">
+  <h2>Kompyuterning apparat va dasturiy resurslarini monitoring qilish. (HWiNFO, Task Manager dasturlari misolida)</h2>
+  <p class="lead-p">Monitoring tartibi: <b>umumiy manzara</b> (Performance) → <b>aybdor</b> (Processes, saralash) → <b>chuqur tahlil</b> (Details, Resource Monitor) → <b>apparat javobi</b> (HWiNFO) → <b>chora va qayta o‘lchash</b>.</p>
+
+  <h3>Namunaviy topshiriq 1. Task Manager: Processes va Performance</h3>
+  <ol class="steps">
+    <li><div class="st-title">Oching</div><p><b>Ctrl+Shift+Esc</b> (yoki Ctrl+Alt+Del → Task Manager). «More details» ko‘rinsa — bosing. Windows 11’da bo‘limlar chap panelda.</p></li>
+    <li><div class="st-title">Saralang</div><p>Processes’da <b>CPU</b> sarlavhasini bosing — eng ko‘p sarflovchilar tepaga chiqadi. Keyin <b>Memory</b>, <b>Disk</b>, <b>Network</b> bo‘yicha ham. Sarlavha ustida sichqonchaning o‘ng tugmasi bilan <b>GPU</b>, <b>Power usage</b>, <b>Publisher</b> kabi ustunlarni qo‘shish mumkin.</p></li>
+    <li><div class="st-title">Guruhni oching</div><p>Brauzer yoki boshqa dastur yonidagi strelkani bosing — ichida alohida tablar/jarayonlar ko‘rinadi. Ko‘pincha «aybdor» butun brauzer emas, bitta tab yoki kengaytma.</p></li>
+    <li><div class="st-title">Performance</div><p><b>CPU</b>: Utilization, Speed, Processes, Threads, Up time, yadrolar soni. <b>Memory</b>: In use (Compressed), Available, Committed, Cached, Speed, Slots used. <b>Disk</b>: Active time, Average response time, Read/Write speed, Type (SSD/HDD). <b>Ethernet/Wi-Fi</b>: Send/Receive.</p></li>
+    <li><div class="st-title">Idle va yuklama</div><p>Hamma narsani yopib, 2 daqiqa kuting va ko‘rsatkichlarni yozing. So‘ng brauzerda 10–15 ta sayt va video oching — qayta yozing. Farq hisobotga kiradi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Startup apps, Details va Resource Monitor</h3>
+  <ol class="steps">
+    <li><div class="st-title">Startup apps</div><p>Avtoyuklanuvchi dasturlar va <b>Startup impact</b>. Keraksizini tanlab <b>Disable</b> — u o‘chirilmaydi, faqat Windows bilan birga ishga tushmaydi. Noma’lum nomlar — 16-laboratoriyadagi kabi tekshirish kerak (Open file location).</p></li>
+    <li><div class="st-title">Details</div><p>Jarayon nomi (exe), <b>PID</b>, holat, foydalanuvchi, CPU va xotira. Sichqonchaning o‘ng tugmasi: <b>Open file location</b> (fayl qayerda?), <b>Search online</b>, <b>Set priority</b>, <b>End process tree</b>. Tizim jarayonlari odatda <code>C:\Windows\System32</code> da bo‘ladi; o‘xshash nomli jarayon foydalanuvchi papkasida (<code>AppData</code>) bo‘lsa — shubhali.</p></li>
+    <li><div class="st-title">Resource Monitor</div><p>Performance → <b>Open Resource Monitor</b> (yoki <code>resmon</code>). <b>Disk</b> yorlig‘ida qaysi jarayon qaysi faylni o‘qiyotgani/yozayotgani, <b>Network</b> yorlig‘ida qaysi jarayon qaysi manzil bilan bog‘langani ko‘rinadi.</p></li>
+    <li><div class="st-title">Reliability Monitor</div><p><code>perfmon /rel</code> — kunlar bo‘yicha dastur qulashlari, Windows xatolari va yangilanishlar. «Qachondan beri sekin?» savoliga javob shu yerda.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: Task Manager simulyatori — «ochko‘z»ni toping</h3>
+  <p>Oltita holat. Jarayonlar ro‘yxati har soniyada yangilanadi. Ustun sarlavhalarini bosib saralang, «aybdor» jarayon qatorini <b>bosib tanlang</b>, so‘ng mos <b>amal</b>ni tanlab tekshiring. Diqqat: ba’zan to‘g‘ri amal — hech narsani yopmaslik.</p>
+  <div class="card" id="a20-tm">
+    <style>
+      #a20-tm .a20-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a20-tm .a20-tabs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a20-tm .a20-tabs button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a20-tm .a20-case{padding:8px 12px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin-bottom:8px;font-size:.95rem}
+      #a20-tm .a20-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+      #a20-tm .a20-sum div{padding:6px 8px;border-radius:10px;background:var(--surface-2);font:12px var(--f-mono)}
+      #a20-tm .a20-sum b{display:block;font-size:1.05rem}
+      #a20-tm .a20-sum svg{width:100%;height:26px;display:block}
+      #a20-tm .a20-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+      #a20-tm table{width:100%;border-collapse:collapse;font:13px var(--f-mono);min-width:520px}
+      #a20-tm th{position:sticky;top:0;background:var(--surface-2);text-align:right;padding:6px 8px;cursor:pointer;user-select:none;white-space:nowrap}
+      #a20-tm th:first-child,#a20-tm td:first-child{text-align:left}
+      #a20-tm td{padding:5px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+      #a20-tm tr.sel td{background:rgba(var(--accent-rgb),.18)}
+      #a20-tm tbody tr{cursor:pointer}
+      #a20-tm td.h1{background:rgba(250,204,21,.12)} #a20-tm td.h2{background:rgba(251,146,60,.22)} #a20-tm td.h3{background:rgba(251,113,133,.3)}
+      #a20-tm select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit;margin-top:8px}
+      #a20-tm .a20-out{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #a20-tm .a20-pick{font:13px var(--f-mono);color:var(--text-2);margin-top:6px}
+      @media (max-width:560px){#a20-tm .a20-sum{grid-template-columns:repeat(2,1fr)}}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Task Manager — Processes <span class="a20-score" style="float:right;font:600 .9rem var(--f-mono)">0 / 6</span></h4>
+    <div class="a20-tabs"></div>
+    <div class="a20-case"></div>
+    <div class="a20-sum"></div>
+    <div class="a20-wrap"><table><thead><tr><th data-k="n">Name</th><th data-k="cpu">CPU</th><th data-k="mem">Memory</th><th data-k="disk">Disk</th><th data-k="net">Network</th></tr></thead><tbody></tbody></table></div>
+    <div class="a20-pick">Tanlangan jarayon: —</div>
+    <select class="a20-act"><option value="">— Amal —</option><option value="end">End task (jarayonni yakunlash)</option><option value="restart">Dasturni saqlab yopish va qayta ochish (yangilash)</option><option value="wait">Tegmaslik: kutish yoki ish vaqtidan tashqariga rejalashtirish</option><option value="limit">Dastur ichida cheklash/pauza (tezlik limiti, sinxronizatsiyani to‘xtatish)</option><option value="av">End task + fayl joylashuvini tekshirish + antivirus skani</option><option value="tab">Faqat aybdor tab/kengaytmani yopish</option></select>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a20-chk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="a20-out">Holatni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a20-tm'); if(!w) return;
+    // p: [nom, cpu%, mem MB, disk MB/s, net Mbps, o‘sish: {mem:+MB/s}]
+    var BASE=[['Desktop Window Manager',1.2,90,0,0],['Windows Explorer',0.8,120,0.1,0],['Service Host: Local System',0.4,60,0.1,0],['Antimalware Service Executable',0.3,180,0,0],['System',0.6,0.1,0.2,0],['Client Server Runtime Process',0.2,2,0,0],['Telegram Desktop',0.5,310,0,0.1],['Microsoft Edge (12)',2.1,1350,0.1,0.3]];
+    var C=[
+      {n:'Brauzer tabi',t:'«Kompyuter birdaniga «uvillab» qoldi, faqat brauzerda bitta noma’lum sayt ochiq edi.»',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'Butun brauzer emas, ichidagi bitta tab (masalan, reklama yoki brauzerda mayner skripti bor sayt) protsessorni yuklayapti. Guruhni ochib, o‘sha tabni yoping — qolgan ishlar saqlanadi.'},
+      {n:'Xotira oqishi',t:'«Ertalab hammasi yaxshi edi, tushga kelib hamma narsa qotib qoldi. Telegram fonda kun bo‘yi ochiq.»',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Memory ustuni to‘xtovsiz o‘syapti — xotira oqishi belgisi. Dasturni yopib qayta oching va yangilang; muammo takrorlansa — ishlab chiquvchiga xabar.'},
+      {n:'Disk 100%',t:'Kafedra kompyuteri (HDD). «Hamma narsa sekin, disk chirog‘i doim yonib turibdi.» Bugun oyning ikkinchi seshanbasi.',mod:{'Service Host: Windows Update':[6,140,38,4]},add:[['Service Host: Windows Update',6,140,38,4]],sum:{disk:100},hog:'Service Host: Windows Update',act:'wait',e:'Windows yangilanishi diskni band qilgan. Uni o‘ldirish yangilanishni buzishi mumkin. Tugashini kuting, yangilanishlarni ish vaqtidan tashqariga (Active hours) rejalashtiring; HDD o‘rniga SSD — uzoq muddatli yechim.'},
+      {n:'Tarmoq band',t:'Yotoqxona. «Hammaning Internet’i sekin, lekin mening kompyuterim ham hech narsa yuklamayapti.»',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'Torrent mijozi fonda tarqatish (upload) bilan kanalni band qilgan. Dastur sozlamalarida tezlik limitini qo‘ying yoki tarqatishni to‘xtating; kerak bo‘lmasa avtoyuklanishdan olib tashlang.'},
+      {n:'Shubhali jarayon',t:'«Kompyuter bo‘sh tursa ham ventilyator baland ishlaydi. Task Manager ochilganda yuklama biroz pasayadi.»',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'Nomi tizim jarayoniga o‘xshatilgan («svchost» emas, «svchosts»), CPU ni doim yuklaydi — yashirin mayner belgisi. Fayl joylashuvini tekshiring (AppData bo‘lsa — aniq shubhali), jarayonni yakunlang va Defender/Malwarebytes bilan to‘liq skan qiling (16-laboratoriya).'},
+      {n:'Tizim jarayoni',t:'«Antivirus haftalik to‘liq skanni boshladi, CPU 35% atrofida. Talaba «Antimalware Service Executable» ni o‘chirmoqchi.»',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'Bu Microsoft Defender — himoya jarayoni. Uni o‘chirib bo‘lmaydi va o‘chirmaslik kerak. Skan tugashini kuting yoki rejalashtirilgan skan vaqtini o‘zgartiring.'}
+    ];
+    var cur=0, done={}, rows=[], sortK='cpu', sortD=-1, selName=null, t=0, timer=null;
+    var tabs=w.querySelector('.a20-tabs'), tb=w.querySelector('tbody'), out=w.querySelector('.a20-out'), sumEl=w.querySelector('.a20-sum'), hist={cpu:[],mem:[],disk:[],net:[]};
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
+    function build(){var c=C[cur]; rows=BASE.map(function(r){var m=c.mod&&c.mod[r[0]];return {n:r[0],b:m?m.slice():r.slice(1)};});
+      (c.add||[]).forEach(function(a){ if(!rows.some(function(r){return r.n===a[0];})) rows.push({n:a[0],b:a.slice(1)}); });
+      rows.forEach(function(r){r.cpu=r.b[0];r.mem=r.b[1];r.disk=r.b[2];r.net=r.b[3];});}
+    function jit(v,p){return Math.max(0,v*(1+(Math.random()-.5)*p));}
+    function tick(){var c=C[cur]; t++;
+      rows.forEach(function(r){r.cpu=jit(r.b[0],.35);r.disk=jit(r.b[2],.5);r.net=jit(r.b[3],.5);
+        if(c.grow&&c.grow[r.n]) r.b[1]+=c.grow[r.n]; r.mem=jit(r.b[1],.02);});
+      draw();}
+    function fmt(k,v){if(k==='cpu')return v.toFixed(1)+'%';if(k==='mem')return v<1?'0.1 MB':Math.round(v)+' MB';if(k==='disk')return v.toFixed(1)+' MB/s';return v.toFixed(1)+' Mbps';}
+    function heat(k,v){var lim={cpu:[10,30,60],mem:[500,1200,2500],disk:[2,10,25],net:[2,10,40]}[k];return v>=lim[2]?'h3':v>=lim[1]?'h2':v>=lim[0]?'h1':'';}
+    function spark(a,col){var h='',n=a.length;if(n<2)return '';for(var i=0;i<n;i++)h+=(i?' ':'')+(i*100/29).toFixed(1)+','+(26-a[i]*0.24).toFixed(1);return '<svg viewBox="0 0 100 26" preserveAspectRatio="none"><polyline fill="none" stroke="'+col+'" stroke-width="1.6" points="'+h+'"/></svg>';}
+    function draw(){var c=C[cur];
+      var cpu=Math.min(100,rows.reduce(function(a,r){return a+r.cpu;},0)+2), memMB=rows.reduce(function(a,r){return a+r.mem;},0)+2900, mem=Math.min(99,Math.round(memMB/8192*100));
+      var dsk=Math.min(100,Math.round(rows.reduce(function(a,r){return a+r.disk;},0)*2.6)); if(c.sum&&c.sum.disk) dsk=Math.min(100,96+Math.round(Math.random()*4));
+      var net=rows.reduce(function(a,r){return a+r.net;},0);
+      [['cpu',cpu],['mem',mem],['disk',dsk],['net',Math.min(100,net)]].forEach(function(x){var a=hist[x[0]];a.push(x[1]);if(a.length>30)a.shift();});
+      sumEl.innerHTML='<div>CPU<b>'+Math.round(cpu)+'%</b>'+spark(hist.cpu,'#60A5FA')+'</div><div>Memory (8 GB)<b>'+mem+'%</b>'+spark(hist.mem,'#C084FC')+'</div><div>Disk 0 ('+(cur===2?'HDD':'SSD')+')<b>'+dsk+'%</b>'+spark(hist.disk,'#4ADE80')+'</div><div>Network<b>'+net.toFixed(1)+' Mbps</b>'+spark(hist.net,'#FACC15')+'</div>';
+      var list=rows.slice().sort(function(a,b){if(sortK==='n')return sortD*(a.n<b.n?-1:1);return sortD*(a[sortK]-b[sortK]);});
+      tb.innerHTML=list.map(function(r){return '<tr data-n="'+r.n+'"'+(r.n===selName?' class="sel"':'')+'><td>'+r.n+'</td>'+['cpu','mem','disk','net'].map(function(k){return '<td class="'+heat(k,r[k])+'">'+fmt(k,r[k])+'</td>';}).join('')+'</tr>';}).join('');
+    }
+    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Tanlangan jarayon: '+selName;draw();});
+    [].forEach.call(w.querySelectorAll('th'),function(th){th.addEventListener('click',function(){var k=th.getAttribute('data-k');if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'?1:-1;}draw();});});
+    function pick(k){cur=k;selName=null;hist={cpu:[],mem:[],disk:[],net:[]};w.querySelector('.a20-act').value='';w.querySelector('.a20-pick').textContent='Tanlangan jarayon: —';
+      [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
+      w.querySelector('.a20-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='Saralang, aybdor qatorni tanlang va amalni belgilang.';
+      build();tick();if(timer)clearInterval(timer);timer=setInterval(tick,1000);}
+    w.querySelector('.a20-chk').addEventListener('click',function(){var c=C[cur],a=w.querySelector('.a20-act').value;
+      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval jadvaldan jarayonni tanlang (qatorni bosing).';return;}
+      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu jarayon emas. Mos ustun bo‘yicha saralang: muammo CPU’dami, xotiradami, diskdami yoki tarmoqdami?'+(/System|Client Server/.test(selName)?' Diqqat: bu tizim jarayoni — uni hech qachon yakunlamang!':'');return;}
+      if(!a){out.textContent='Amalni tanlang.';return;}
+      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>Barcha holatlar hal qilindi!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Jarayon to‘g‘ri topildi, lekin amal mos emas. '+(a==='end'?'«End task» — eng qo‘pol yo‘l: saqlanmagan ish yo‘qolishi, yangilanish buzilishi yoki muammo qaytishi mumkin. ':'')+'Holat tavsifini qayta o‘qing.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. HWiNFO: sensorlar va jurnal</h3>
+  <ol class="steps">
+    <li><div class="st-title">Sensors-only rejimi</div><p>HWiNFO’ni ishga tushiring, <b>Sensors-only</b> ni belgilab <b>Start</b>. (Summary-only rejimi — qurilmalar haqida qisqa ma’lumot, to‘liq rejim — batafsil apparat daraxti.)</p></li>
+    <li><div class="st-title">Kerakli guruhlar</div><p>CPU: yadro harorati, CPU Package, chastotalar, <b>CPU Package Power</b>, Total CPU Usage, throttling belgilari. Xotira: Physical Memory Used/Available. GPU: harorat, yuklama, chastota. Disklar: harorat, o‘qish/yozish faolligi. Plata: ventilyatorlar RPM, kuchlanishlar (+12V, +5V, +3.3V — taxminiy ko‘rsatkichlar).</p></li>
+    <li><div class="st-title">Reset va yuklama</div><p>Pastki paneldagi soat belgili tugma — <b>Reset</b> (Min/Max/Average ni tozalaydi). Keyin 5 daqiqa yuklama bering (o‘yin, render yoki stress-test) va Max/Average ni yozing.</p></li>
+    <li><div class="st-title">Jurnal yozing</div><p>Pastki paneldagi «yozish» tugmasi (<b>Logging start</b>) → CSV fayl nomini bering. Yuklama tugagach — <b>Logging stop</b>. CSV ni Excel’da ochib, harorat va chastota grafigini quring.</p></li>
+    <li><div class="st-title">Task Manager bilan bog‘lang</div><p>Bir xil vaqtdagi CPU yuklamasi (Task Manager) va harorat/chastota (HWiNFO) ni solishtiring: yuklama 100% bo‘lgan paytda chastota tushdimi? Unda throttling (15-laboratoriya).</p></li>
+  </ol>
+
+  <h3>Laboratoriya: HWiNFO Sensors simulyatori</h3>
+  <p>Simulyatsiya qilingan noutbuk sensorlari. Rejimni tanlang, <b>Reset</b> bosing, kuting va Current/Min/Max/Average ustunlarini kuzating. <b>Jurnal</b> yoqilsa, har soniya CSV qatori yoziladi. Pastdagi o‘lchov topshiriqlarini shu simulyatordagi qiymatlar bilan bajaring.</p>
+  <div class="card" id="a20-hw">
+    <style>
+      #a20-hw .a20-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+      #a20-hw table{width:100%;border-collapse:collapse;font:13px var(--f-mono);min-width:520px}
+      #a20-hw th{background:var(--surface-2);text-align:right;padding:6px 8px;white-space:nowrap}
+      #a20-hw th:first-child,#a20-hw td:first-child{text-align:left}
+      #a20-hw td{padding:4px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+      #a20-hw tr.grp td{background:rgba(var(--accent-rgb),.08);color:var(--accent);font-weight:600}
+      #a20-hw .a20-modes button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a20-hw textarea{width:100%;height:110px;margin-top:8px;background:#05080F;color:#CFFFE3;border:1px solid var(--code-line);border-radius:10px;font:12px var(--f-mono);padding:8px}
+      #a20-hw .a20-q{display:grid;gap:8px;margin-top:10px}
+      #a20-hw .a20-q label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      #a20-hw .a20-q input{width:110px;padding:6px 8px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:13px var(--f-mono)}
+      #a20-hw .a20-qo{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #a20-hw .hot{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-kompyuter: HWiNFO — Sensor Status (simulyatsiya) <span class="a20-clk" style="float:right;font:600 .85rem var(--f-mono)">00:00</span></h4>
+    <div class="row a20-modes" style="margin-bottom:8px"><button class="btn sm on" type="button" data-m="idle">Idle</button><button class="btn sm" type="button" data-m="cpu">CPU stress</button><button class="btn sm" type="button" data-m="game">O‘yin (CPU+GPU)</button><button class="btn sm a20-rs" type="button">:ik-takror: Reset</button><button class="btn sm a20-lg" type="button">:ik-saqlash: Jurnal: o‘chiq</button></div>
+    <div class="a20-wrap"><table><thead><tr><th>Sensor</th><th>Current</th><th>Minimum</th><th>Maximum</th><th>Average</th></tr></thead><tbody></tbody></table></div>
+    <textarea class="a20-csv" readonly aria-label="CSV jurnal"></textarea>
+    <div class="a20-q">
+      <b>O‘lchov topshiriqlari</b>
+      <label>1) Reset’dan keyin kamida 20 soniya <b>CPU stress</b>: CPU Package Maximum (°C) = <input class="a20-q1" inputmode="numeric"></label>
+      <label>2) Shu sinovda throttling bo‘ldimi? (ha/yo‘q) <input class="a20-q2"></label>
+      <label>3) Reset’dan keyin kamida 20 soniya <b>O‘yin</b>: GPU Temperature Average (°C) = <input class="a20-q3" inputmode="numeric"></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a20-qc" type="button">:ik-tekshir: Javoblarni tekshirish</button></div>
+    <div class="a20-qo">Topshiriqlarni bajaring. Tekshiruv simulyatordagi joriy qiymatlar va bajarilgan rejim bilan solishtiriladi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a20-hw'); if(!w) return;
+    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Physical Memory Used','MB'],['Drive Temperature (NVMe)','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (taxminiy)','V']];
+    var snap={}, mode='idle', sec=0, st={}, T={cpu:42,gpu:40,nv:38}, log=false, csv='', runSec={idle:0,cpu:0,game:0}, resetMode=null, maxThr=false;
+    function target(){return mode==='idle'?{cpu:44,clk:1400,pw:9,use:4,gpu:41,gl:3,mem:6100,nv:39,fan:2100,v:12.08}:mode==='cpu'?{cpu:97,clk:3300,pw:45,use:100,gpu:46,gl:5,mem:6400,nv:44,fan:5200,v:11.98}:{cpu:86,clk:3900,pw:32,use:68,gpu:79,gl:97,mem:9800,nv:47,fan:5000,v:11.94};}
+    function step(){var g=target();
+      T.cpu+= (g.cpu-T.cpu)*0.25+(Math.random()-.5)*1.2; T.gpu+=(g.gpu-T.gpu)*0.15+(Math.random()-.5)*0.8; T.nv+=(g.nv-T.nv)*0.1;
+      var thr= T.cpu>=95.5;
+      var clk= thr? 2600+Math.random()*300 : g.clk*(0.97+Math.random()*0.06);
+      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Drive Temperature (NVMe)':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (taxminiy)':g.v+(Math.random()-.5)*0.03};
+      Object.keys(v).forEach(function(k){var s=st[k]||(st[k]={min:v[k],max:v[k],sum:0,n:0});s.cur=v[k];if(v[k]<s.min)s.min=v[k];if(v[k]>s.max)s.max=v[k];s.sum+=v[k];s.n++;});
+      if(resetMode===mode) runSec[mode]++; else if(resetMode!==null) resetMode='mixed';
+      if(thr&&resetMode==='cpu') maxThr=true;
+      if(resetMode==='cpu'&&runSec.cpu>=20) snap.cpu={max:st['CPU Package'].max,thr:maxThr};
+      if(resetMode==='game'&&runSec.game>=20) snap.game={avg:st['GPU Temperature'].sum/st['GPU Temperature'].n};
+      sec++; var mm=('0'+Math.floor(sec/60)).slice(-2)+':'+('0'+sec%60).slice(-2); w.querySelector('.a20-clk').textContent=mm;
+      if(log){ csv+=mm+','+v['CPU Package'].toFixed(1)+','+Math.round(v['Core Clocks (avg)'])+','+v['Total CPU Usage'].toFixed(0)+','+(thr?'Yes':'No')+','+v['GPU Temperature'].toFixed(1)+'\n'; var ta=w.querySelector('.a20-csv'); ta.value=csv; ta.scrollTop=ta.scrollHeight; }
+      draw();}
+    function f(k,x){if(k==='Thermal Throttling')return x>=0.5?'<span class="hot">Yes</span>':'No';var u=S.filter(function(s){return s[0]===k;})[0][1];var d=(u==='V')?3:(u==='°C'||u==='W'?1:0);return x.toFixed(d)+' '+u;}
+    function draw(){w.querySelector('tbody').innerHTML=S.map(function(s){if(!s[1]&&s[1]!=='')return '<tr class="grp"><td colspan="5">'+s[0]+'</td></tr>';var q=st[s[0]];if(!q)return '<tr><td>'+s[0]+'</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+      if(s[0]==='Thermal Throttling') return '<tr><td>'+s[0]+'</td><td>'+f(s[0],q.cur)+'</td><td>'+f(s[0],q.min)+'</td><td>'+f(s[0],q.max)+'</td><td></td></tr>';
+      return '<tr><td>'+s[0]+'</td><td>'+f(s[0],q.cur)+'</td><td>'+f(s[0],q.min)+'</td><td>'+f(s[0],q.max)+'</td><td>'+f(s[0],q.sum/q.n)+'</td></tr>';}).join('');}
+    [].forEach.call(w.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');[].forEach.call(w.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b);});});});
+    w.querySelector('.a20-rs').addEventListener('click',function(){st={};resetMode=mode;runSec={idle:0,cpu:0,game:0};maxThr=false;draw();});
+    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Jurnal: yozilmoqda':':ik-saqlash: Jurnal: o‘chiq';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
+    w.querySelector('.a20-qc').addEventListener('click',function(){var o=w.querySelector('.a20-qo'),r=[],ok=0;
+      var a1=parseFloat(w.querySelector('.a20-q1').value.replace(',','.')), a2=w.querySelector('.a20-q2').value.trim().toLowerCase(), a3=parseFloat(w.querySelector('.a20-q3').value.replace(',','.'));
+      if(!snap.cpu) r.push('1–2) Avval CPU stress rejimida Reset bosib, kamida 20 soniya kuting (rejimni almashtirmang), keyin tekshiring.');
+      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) CPU Package Max ≈ '+snap.cpu.max.toFixed(1)+' °C');} else r.push('✗ 1) Maximum ustunini qayta o‘qing.');
+        var yes=/^(ha|yes|bor)$/.test(a2), no=/^(yo‘q|yo\u2019q|yoq|yo'q|no)$/.test(a2);
+        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'ha — Maximum ustunida «Yes», chastota pasaygan':'yo‘q'));} else r.push('✗ 2) Thermal Throttling qatorining Maximum ustuniga qarang.'); }
+      if(!snap.game) r.push('3) O‘yin rejimida Reset bosib, kamida 20 soniya kuting, keyin tekshiring.');
+      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('✗ 3) Average ustunini o‘qing (tekshiruv paytidagi qiymat bilan solishtiriladi).'); }
+      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Ajoyib — Min/Max/Average ni to‘g‘ri o‘qiysiz!':'');});
+    draw(); setInterval(step,1000);
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Monitoring natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Task Manager ochilganda","task":"<p>Yashirin mayner ba’zan Task Manager oynasi ochilganini sezib, o‘z yuklamasini kamaytiradi.</p>","predict":{"q":"Buni qanday aniqlash mumkin?","o":["HWiNFO yoki boshqa monitoring bilan Task Manager yopiq paytdagi CPU yuklamasi va haroratini jurnalga yozish","Task Manager’ni ko‘proq ochish","Monitorni o‘chirish","Imkonsiz"],"a":0},"result":"Jurnal yozish","why":"HWiNFO jurnali Task Manager yopiq paytdagi CPU usage, harorat va quvvatni ham yozadi — «yashirinish» ochiladi.","more":"Shuningdek, Resource Monitor va Defender/Malwarebytes skani (16-laboratoriya)."},
+   {"t":"Xotira 90%","task":"<p>8 GB RAM, brauzerda 60 ta tab. Memory 90%, Disk (HDD) Active time 100%.</p>","predict":{"q":"Disk nega band?","o":["Xotira yetmagani uchun Windows sahifalash fayliga (pagefile) yozmoqda","Disk buzilgan","Internet sekin","Antivirus doimo shunday"],"a":0},"result":"Sahifalash (paging)","why":"Fizik xotira tugaganda kamroq ishlatiladigan sahifalar diskka chiqariladi. HDD sekin — tizim qotadi.","more":"Yechim: tablarni kamaytirish, xotirani oshirish, SSD."},
+   {"t":"Startup impact","task":"<p>Startup apps’da 9 ta dastur «High» impact bilan, ular orasida 3 ta o‘yin launcheri va 2 ta «yangilovchi».</p>","predict":{"q":"Keraksizlarini «Disable» qilish nimaga olib keladi?","o":["Windows tezroq yuklanadi, dasturlar o‘chirilmaydi — qo‘lda ochish mumkin","Dasturlar butunlay o‘chiriladi","Kompyuter yuklanmay qoladi","Hech narsa o‘zgarmaydi"],"a":0},"result":"Tezroq yuklanish","why":"Disable faqat avtoyuklanishni o‘chiradi.","more":"Antivirus, drayver yordamchilari (masalan, touchpad) kabi muhimlarini o‘chirmang."},
+   {"t":"GPU harorati va FPS","task":"<p>O‘yinda FPS 30 daqiqadan keyin pasaydi. Task Manager’da GPU 99%, HWiNFO’da GPU 88 °C, GPU chastotasi boshlanishdagidan ancha past.</p>","predict":{"q":"Sabab?","o":["GPU qizib, chastotasini pasaytirgan (termik cheklash)","Internet sekin","Xotira oqishi","Disk to‘lgan"],"a":0},"result":"GPU termik cheklashi","why":"Yuklama o‘zgarmagan, harorat ko‘tarilgan, chastota tushgan — klassik termik manzara.","more":"Videokarta radiatorini tozalash, korpus havo oqimi (15-laboratoriya)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1–2: simulyatorlarda; qolganlari shu yerda avtomatik tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> Task Manager simulyatoridagi 6 ta holatning hammasini hal qiling (6 / 6). <b>2-topshiriq.</b> HWiNFO simulyatoridagi 3 ta o‘lchov topshirig‘ini bajaring va jurnaldan 5 qatorlik parchani hisobotga ko‘chiring.</div>
+
+  <div class="w-match" data-title="3. Savol → qayerdan javob olasiz"><script type="application/json">
+  [["Qaysi jarayon CPU ni eng ko‘p yuklayapti?","Task Manager → Processes, CPU bo‘yicha saralash"],["Jarayon fayli qayerda joylashgan?","Details → Open file location"],["Qaysi jarayon qaysi faylni diskka yozmoqda?","Resource Monitor → Disk"],["Protsessor throttling qildimi?","HWiNFO → Thermal Throttling, Core Clocks"],["Qaysi dasturlar Windows bilan birga yuklanadi?","Task Manager → Startup apps"],["Kecha qaysi dastur qulab tushgan?","Reliability Monitor (perfmon /rel)"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. «Kompyuter sekin» shikoyatida monitoring tartibi"><script type="application/json">
+  ["Shikoyatni aniqlashtirish: qachon, qaysi dasturda, qancha vaqtdan beri","Task Manager → Performance: qaysi resurs to‘lgan","Processes’da shu resurs bo‘yicha saralab, aybdorni topish","Details/Open file location bilan jarayonni tekshirish","HWiNFO bilan harorat, chastota va throttling’ni tekshirish","Mos chora: yopish, qayta ishga tushirish, cheklash yoki kutish","Qayta o‘lchab, natijani hisobotga yozish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Ko‘rsatkichlarni talqin qiling"><script type="application/json">
+  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Xulosa?","o":["Xotira deyarli to‘lgan, Windows sahifalarni siqmoqda — dasturlarni kamaytirish yoki RAM qo‘shish kerak","Xotira yetarli","Disk buzilgan","CPU yetishmaydi"],"a":0,"e":"Kam Available va katta Compressed — xotira tanqisligi belgisi."},
+   {"q":"Bitta jarayonning Memory qiymati 10 daqiqada 400 MB dan 1.9 GB gacha to‘xtovsiz o‘sdi. Bu?","o":["Xotira oqishi ehtimoli","Me’yoriy kesh","Disk xatosi","Tarmoq hujumi"],"a":0,"e":"Barqarorlashmay o‘sish — oqish belgisi."},
+   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. Bu nimani bildiradi?","o":["Sinov davomida kamida bir marta throttling bo‘lgan","Hech qachon throttling bo‘lmagan","Hozir throttling bor","Sensor buzilgan"],"a":0,"e":"Maximum ustunidagi Yes — Reset’dan beri hech bo‘lmaganda bir marta sodir bo‘lgan."},
+   {"q":"Disk Active time 100%, lekin Read/Write atigi 1–2 MB/s (HDD). Ehtimoliy sabab?","o":["Ko‘p kichik tasodifiy so‘rovlar yoki disk sog‘ligi muammosi — CrystalDiskInfo bilan tekshirish kerak","Disk juda tez","Tarmoq sekin","GPU yuklangan"],"a":0,"e":"HDD tasodifiy kichik so‘rovlarda juda sekin; shuningdek qayta o‘qishlar (yomon sektorlar) ham sabab bo‘lishi mumkin."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Xavfsiz monitoring"><script type="application/json">
+  [{"s":"Noma’lum jarayonni yopishdan oldin uning fayl joylashuvi va nashriyotchisini tekshirish kerak.","a":true,"e":"Tizim jarayoniga o‘xshash nomlar — zararli dasturlarning odatiy hiylasi."},
+   {"s":"Startup’da «Disable» qilingan dastur kompyuterdan o‘chib ketadi.","a":false,"e":"Faqat avtoyuklanish o‘chadi."},
+   {"s":"HWiNFO’dagi kuchlanish ko‘rsatkichlari multimetr o‘lchoviga teng aniqlikda.","a":false,"e":"Plata sensorlari taxminiy; aniq o‘lchov uchun multimetr kerak."},
+   {"s":"Windows yangilanishi diskni band qilsa, uni End task bilan to‘xtatish tavsiya etiladi.","a":false,"e":"Yangilanishni buzish tizim fayllariga zarar yetkazishi mumkin. Kutish va rejalashtirish to‘g‘ri."}]
+  </script></div>
+
+  <h3>7. Real kompyuterda monitoring</h3>
+  <ul class="checklist">
+    <li data-pts="1">Idle va yuklamadagi Performance ko‘rsatkichlari yozildi</li>
+    <li data-pts="1">CPU va Memory bo‘yicha TOP-5 jarayon aniqlandi va izohlandi</li>
+    <li data-pts="1">Startup apps tahlil qilindi, kamida 1 ta keraksiz dastur aniqlandi (o‘qituvchi ruxsati bilan o‘chirildi)</li>
+    <li data-pts="1">HWiNFO jurnali (CSV) yozildi va Excel’da grafik qurildi</li>
+    <li data-pts="1">Task Manager va HWiNFO natijalari birlashtirilib, xulosa yozildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Har qanday yuqori ko‘rsatkichga «End task»</td><td>saqlanmagan ish yo‘qoladi, yangilanish buziladi</td><td>avval sababni aniqlash, eng yumshoq chorani tanlash</td></tr>
+    <tr><td>Tizim jarayonlarini yakunlash</td><td>Windows qulaydi yoki qayta yuklanadi</td><td>System, csrss, wininit, lsass, services — tegmaslik</td></tr>
+    <tr><td>Bitta lahzalik qiymatga qarab xulosa</td><td>tasodifiy «pik» muammo deb hisoblanadi</td><td>bir necha daqiqa kuzatish, Average va jurnal</td></tr>
+    <tr><td>Reset qilmasdan Max ni o‘qish</td><td>eski sinovning qiymati hisobotga tushadi</td><td>har sinovdan oldin Reset</td></tr>
+    <tr><td>Faqat Task Manager bilan cheklanish</td><td>throttling va qizish ko‘rinmaydi</td><td>HWiNFO bilan apparat tomonini ham tekshirish</td></tr>
+    <tr><td>Startup’dan hamma narsani o‘chirish</td><td>antivirus, drayver yordamchilari ishlamay qoladi</td><td>faqat ma’lum, keraksiz dasturlarni</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Montaj stantsiyasi» — kompleks monitoring hisoboti</h3>
+    <p>Multimedia laboratoriyasidagi kompyuterda video eksport odatdagidan 2 barobar uzoq davom etmoqda. Quyida eksport paytida yig‘ilgan ma’lumotlar. Savollarga javob bering va hisobotda tavsiyalar yozing. <span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Eksport 12-daqiqasi: Task Manager + HWiNFO</span></div><pre>Task Manager / Performance:
+  CPU 100%   Speed 2.1 GHz (Base speed 3.6 GHz)
+  Memory 15.1/16 GB (94%), Committed 27/28 GB
+  Disk 0 (SSD) Active time 64%, Disk 1 (HDD, loyiha fayllari) Active time 100%
+Processes (CPU bo‘yicha): Video muharrir 82%, Chrome (31) 11%, OneDrive 3%
+HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
+        CPU Fan 2150 RPM (Max 2200), GPU 54 °C, Drive (HDD) 49 °C</pre></div>
+    <div class="w-quiz" data-title="Boss: muammolar ro‘yxati"><script type="application/json">
+    [{"q":"Nega Speed 2.1 GHz, Base speed esa 3.6 GHz?","o":["Throttling: CPU 99–100 °C da chastotani pasaytirgan","Elektr tejash rejimi doim shunday","Xotira oqishi","Internet sekin"],"a":0,"e":"HWiNFO da Thermal Throttling: Yes — sovutish yetmayapti (15-laboratoriya: tozalash, termopasta)."},
+     {"q":"Xotira bo‘yicha xulosa?","o":["94% band, Committed limitga yaqin — sahifalash; Chrome tablarini yopish va/yoki RAM qo‘shish kerak","Xotira yetarli","Xotira umuman ishlatilmayapti","Faqat GPU xotirasi muhim"],"a":0,"e":"Yuqori In use va Committed — eksportga xotira yetmayapti."},
+     {"q":"Disk 1 (HDD) 100% band. Eng foydali tavsiya?","o":["Loyiha fayllarini SSD ga ko‘chirish (yoki keshni SSD ga o‘rnatish)","HDD ni formatlash","Defender’ni o‘chirish","Monitor almashtirish"],"a":0,"e":"Video fayllar bilan ishlashda HDD tor bo‘g‘in bo‘ladi."},
+     {"q":"Muammolarni bartaraf etish tartibi qanday bo‘lgani ma’qul?","o":["Avval sovutish (throttling), keyin xotira va disk; har qadamdan keyin qayta o‘lchash","Hammasini birdan, o‘lchovsiz","Faqat Chrome’ni yopish","Windows’ni qayta o‘rnatish"],"a":0,"e":"Eng katta ta’sirli va arzon chora — sovutish; har o‘zgarishdan keyin o‘lchov ta’sirni ko‘rsatadi."}]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Task Manager’ni ochishning eng tez klaviatura birikmasi?","o":["Ctrl+Shift+Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc to‘g‘ridan-to‘g‘ri Task Manager’ni ochadi."},
+   {"q":"Jarayonning PID va exe nomini qayerda ko‘rasiz?","o":["Details bo‘limida","Startup apps","App history","Users"],"a":0,"e":"Details — jarayonlarning to‘liq texnik ro‘yxati."},
+   {"q":"HWiNFO’da Min/Max/Average ni tozalash nima deyiladi?","o":["Reset","Logging","Summary","Export"],"a":0,"e":"Reset tugmasi statistikani nolga qaytaradi."},
+   {"q":"Qaysi holatda «End task» to‘g‘ri chora?","o":["Javob bermayotgan (Not responding), muhim bo‘lmagan dastur yoki tasdiqlangan zararli jarayon","Antimalware Service Executable skan paytida","Windows Update ishlayotganda","System jarayoni"],"a":0,"e":"Tizim va himoya jarayonlarini yakunlash mumkin emas."},
+   {"q":"Throttling’ni tasdiqlash uchun qaysi ikki ko‘rsatkichni birga ko‘rish kerak?","o":["Harorat (CPU Package) va chastota (Core Clocks)","Disk va tarmoq","Xotira va disk","Faqat CPU usage"],"a":0,"e":"Yuqori harorat + yuklama ostida tushgan chastota — throttling."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Task Manager’ning asosiy bo‘limlari va ularning vazifalarini sanab bering.</summary><p>Processes (jarayonlar va resurs sarfi), Performance (umumiy grafiklar va qurilma ma’lumotlari), App history, Startup apps (avtoyuklanish), Users, Details (PID, exe), Services.</p></details>
+    <details class="qa"><summary>Memory bo‘limidagi In use, Available va Committed farqi nimada?</summary><p>In use — hozir band fizik xotira; Available — tez beriladigan bo‘sh xotira; Committed — dasturlarga va’da qilingan jami xotira (RAM + pagefile) va uning limiti.</p></details>
+    <details class="qa"><summary>Xotira oqishini qanday aniqlaysiz?</summary><p>Jarayonning Memory qiymatini bir necha daqiqa kuzatib: u barqarorlashmay, to‘xtovsiz o‘sib borsa — oqish ehtimoli katta.</p></details>
+    <details class="qa"><summary>Disk Active time 100% bo‘lishining sabablari qanday?</summary><p>Yangilanishlar, antivirus skani, indekslash, sinxronizatsiya, xotira yetishmasligi tufayli sahifalash, HDD ning sekinligi yoki uning sog‘ligidagi muammolar.</p></details>
+    <details class="qa"><summary>Shubhali jarayonni qanday tekshirasiz?</summary><p>Details → nomi va PID, Open file location (System32 yoki AppData?), raqamli imzo/nashriyotchi, Search online, so‘ng antivirus skani.</p></details>
+    <details class="qa"><summary>HWiNFO’da qaysi ko‘rsatkichlar sekinlikning apparat sababini ko‘rsatadi?</summary><p>Yuqori harorat, Thermal Throttling: Yes, yuklama ostida pasaygan chastota va quvvat, ventilyator anomaliyalari, disk harorati.</p></details>
+    <details class="qa"><summary>HWiNFO jurnali nima uchun kerak?</summary><p>Vaqt bo‘yicha o‘zgarishni ko‘rish, muammo paydo bo‘lgan lahzani topish, Task Manager yopiq paytdagi holatni qayd etish va natijani hisobotda grafik bilan isbotlash uchun.</p></details>
+    <details class="qa"><summary>Nega har bir yuqori ko‘rsatkichga End task bilan javob berilmaydi?</summary><p>Ba’zi jarayonlar foydali ish bajarmoqda (yangilanish, skan, eksport) yoki tizim uchun muhim; ularni yakunlash ma’lumot yo‘qotish va tizim nosozligiga olib keladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«HWiNFO dasturi va apparat monitoringi»</b> (2 soat). Variantingiz bo‘yicha monitoring o‘tkazing yoki tadqiqot qiling, natijalarni jadval/grafik bilan ko‘rsating.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["O‘z kompyuteringizda 15 daqiqalik HWiNFO jurnalini yozing (idle → yuklama → idle) va Excel’da harorat/chastota grafigini quring.",
+   "HWiNFO’ning uch rejimini (Sensors-only, Summary-only, to‘liq) qiyoslang: har birida qanday ma’lumot olinadi.",
+   "HWiNFO sensorlari orasidan 15 tasini tanlab, har birining ma’nosi va me’yoriy oralig‘ini (umumiy holda) jadvalga yozing.",
+   "Noutbuk batareyasi ko‘rsatkichlari (Designed/Full charge capacity, wear level) ni HWiNFO orqali o‘rganing va baho bering.",
+   "Videokarta monitoringi: o‘yin paytida GPU harorati, yuklama, chastota va xotira sarfini kuzating.",
+   "Disk sensorlari: HWiNFO va CrystalDiskInfo ma’lumotlarini solishtiring (harorat, umumiy yozilgan hajm).",
+   "Task Manager va HWiNFO’da bir xil ko‘rsatkichlar (CPU usage, chastota) qiymatlarini solishtiring; farqlarni tushuntiring.",
+   "Kompyuter sinfi uchun «monitoring pasporti» shaklini ishlab chiqing: qaysi ko‘rsatkichlar, qachon, qanday chegaralar bilan.",
+   "HWiNFO’da ogohlantirish (alert) sozlash imkoniyatlarini o‘rganing va harorat uchun ogohlantirish rejasini tuzing.",
+   "Ventilyatorlar va kuchlanishlar monitoringi: o‘qilgan qiymatlarning aniqligi va cheklovlari haqida qisqa tadqiqot.",
+   "Resource Monitor va Performance Monitor (perfmon) bilan HWiNFO ni vazifalari bo‘yicha qiyoslang.",
+   "Kichik ofis uchun «sekin kompyuter» tashxis yo‘riqnomasini tuzing: Task Manager + HWiNFO qadamlari va qaror jadvali."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Monitoring/tadqiqot to‘g‘ri bajarilgan, ko‘rsatkichlar to‘g‘ri talqin qilingan</td><td>2</td></tr>
+    <tr><td>Natijalar jadval, grafik yoki ekran rasmlari bilan</td><td>1</td></tr>
+    <tr><td>Xulosa va amaliy tavsiyalar</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ikki ko‘z</b>Task Manager — kim sarflaydi; HWiNFO — apparat qanday javob beradi.</div>
+    <div><b>Saralash</b>Ustun sarlavhasini bosing — aybdor tepaga chiqadi.</div>
+    <div><b>Belgilar</b>CPU 100% doimiy, Memory to‘xtovsiz o‘sish, Disk 100%, Network fonda yuqori.</div>
+    <div><b>Yumshoq chora</b>Tab yopish, qayta ishga tushirish, cheklash, kutish; End task — oxirgi chora.</div>
+    <div><b>Tizimga tegmang</b>System, csrss, lsass, services, Defender — yakunlanmaydi.</div>
+    <div><b>Reset → yuklama → Max/Average</b>HWiNFO statistikasini to‘g‘ri o‘qish tartibi.</div>
+    <div><b>Jurnal</b>CSV — vaqt bo‘yicha isbot va hisobot grafigi.</div>
+  </div>
+</section>

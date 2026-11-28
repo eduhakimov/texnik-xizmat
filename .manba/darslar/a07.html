@@ -1,0 +1,429 @@
+<!--meta
+{
+  "lead": "Disk — kompyuterning yagona «xotirasi», uning o‘limi esa ko‘pincha kutilmaganda keladi. Lekin disklar oldindan «ogohlantiradi»: ularning ichidagi <b>S.M.A.R.T.</b> tizimi xatolar, ish soatlari va resursni hisoblab boradi. Bugun <b>CrystalDiskInfo</b> yordamida HDD, SATA SSD va NVMe disklarning sog‘lig‘ini o‘qiymiz, xom (raw) qiymatlarni hisoblaymiz va har bir disk uchun to‘g‘ri qaror qabul qilamiz: kuzatish, kabelni almashtirish yoki <b>darhol zaxiralash</b>.",
+  "goals": [
+    "CrystalDiskInfo’ni rasmiy saytdan o‘rnatib, disklar ro‘yxati, holat (Health Status) va asosiy maydonlarni o‘qiy olasiz",
+    "S.M.A.R.T. atributlarining Current, Worst, Threshold va Raw Values ustunlari ma’nosini tushuntira olasiz",
+    "HDD uchun muhim atributlarni (05, C5, C6, C7, 09) va NVMe ko‘rsatkichlarini (Percentage Used, Available Spare, Media Errors) tahlil qila olasiz",
+    "o‘n oltilik (HEX) raw qiymatlarni o‘nlik (DEC) ga o‘tkazib, resurs (TBW) foizini hisoblay olasiz",
+    "disk muammosini kabel/ulanish muammosidan farqlay olasiz (CRC xatolari, Transfer Mode)",
+    "diagnostika natijasi bo‘yicha xavfsiz harakat rejasini (zaxiralash, almashtirish, kuzatish) tuza olasiz"
+  ],
+  "z": "Avval zaxira — keyin tashxis",
+  "pyto": "Disk diagnostikasining birinchi qoidasi: <b>«Caution» ko‘rsangiz — avval muhim ma’lumotlarni boshqa joyga nusxalang</b>, keyin tekshiruvlarni davom ettiring. Nosoz HDD ga uzoq testlar berish uni tezroq «o‘ldirishi» mumkin."
+}
+-->
+<div class="hook"><b class="q">Diplom ishingiz saqlangan disk ertaga ishlamay qolishini bugun bilish mumkinmi?</b><p>Ko‘p hollarda — ha. HDD yomon sektorlarni zaxira sektorlarga «ko‘chirib» boradi va har birini hisoblaydi; SSD esa qancha yozilganini va resursining necha foizi sarflanganini biladi. Bu raqamlar disk ichidagi <b>S.M.A.R.T.</b> (Self-Monitoring, Analysis and Reporting Technology) tizimida saqlanadi. CrystalDiskInfo ularni o‘qib, bitta so‘z bilan baho beradi: <b>Good</b>, <b>Caution</b> yoki <b>Bad</b>. Servis ustasining vazifasi — shu so‘z ortidagi raqamlarni tushunish va mijozni ma’lumot yo‘qotishdan saqlab qolish.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"S.M.A.R.T.","d":"Disk ichidagi o‘z-o‘zini kuzatish tizimi: xatolar, ish vaqti, harorat, resurs kabi ko‘rsatkichlarni (atributlarni) hisoblab boradi."},
+   {"t":"Atribut ID","d":"Har bir S.M.A.R.T. ko‘rsatkichining raqami (odatda o‘n oltilik): 05 — qayta tayinlangan sektorlar, 09 — ish soatlari, C7 — CRC xatolar va h.k."},
+   {"t":"Current / Worst / Threshold","d":"Normallashtirilgan qiymatlar (ko‘pincha 100 yoki 200 dan pastga tushadi): joriy, eng yomon va chegaraviy. Current ≤ Threshold — atribut «yiqilgan»."},
+   {"t":"Raw Values","d":"Hisoblagichning xom qiymati (masalan, sektorlar soni yoki soatlar). CrystalDiskInfo ularni odatda HEX da ko‘rsatadi; DEC ga o‘tkazish mumkin."},
+   {"t":"Reallocated Sectors (05)","d":"Shikastlangani uchun zaxira hududga ko‘chirilgan sektorlar soni. 0 dan katta va o‘sib borsa — HDD yemirilmoqda."},
+   {"t":"Current Pending Sectors (C5)","d":"O‘qib bo‘lmagan, qayta tayinlashni kutayotgan «shubhali» sektorlar. Ma’lumot yo‘qolishi xavfining eng aniq belgilaridan biri."},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"Disk va kontroller o‘rtasida uzatishdagi xatolar. Odatda diskning emas, kabel, ulagich yoki portning muammosi."},
+   {"t":"Percentage Used (NVMe)","d":"SSD ning ishlab chiqaruvchi baholagan resursidan sarflangan qismi, %. CrystalDiskInfo «Health» foizini shundan hisoblaydi: 3% sarflangan → 97%."},
+   {"t":"TBW","d":"Terabytes Written — ishlab chiqaruvchi kafolatlagan umumiy yozish hajmi. Yozilgan hajm / TBW — resurs sarfi."},
+   {"t":"Health Status","d":"CrystalDiskInfo bahosi: Good (ko‘k), Caution (sariq), Bad (qizil), Unknown (kulrang — S.M.A.R.T. o‘qilmadi)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">HDD, SATA SSD va NVMe disklarning texnik holatini CrystalDiskInfo va Windows vositalari yordamida S.M.A.R.T. ma’lumotlari asosida diagnostika qilish, muhim atributlarni tahlil qilib, disk nosozligini ulanish muammosidan farqlash hamda ma’lumotlar xavfsizligini ta’minlovchi harakat rejasini tuzish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><ul class="clean" style="margin:0">
+      <li>kamida bitta HDD va bitta SSD (SATA yoki NVMe) o‘rnatilgan kompyuter; imkon bo‘lsa — eski «shubhali» HDD (o‘quv namunasi);</li>
+      <li><b>CrystalDiskInfo</b> — rasmiy sayt: crystalmark.info (Standard Edition, o‘rnatuvchi yoki ZIP);</li>
+      <li>Windows: PowerShell (<code>Get-PhysicalDisk</code>, <code>Get-StorageReliabilityCounter</code>), <code>chkdsk</code>, Disk Management;</li>
+      <li>zaxira uchun tashqi disk yoki fleshka;</li>
+      <li>shu sahifadagi CrystalDiskInfo maketi va «Atribut tahlilchisi».</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi va ma’lumotlar xavfsizligi</span><p><b>1)</b> Shubhali diskda har qanday tekshiruvdan oldin <b>muhim ma’lumotlar zaxiralanadi</b>. <b>2)</b> «Taqillayotgan», «chirillayotgan» yoki takror-takror aylanib to‘xtaydigan HDD ni darhol o‘chiring — uzoq ishlatish plastinalarni shikastlaydi; ma’lumot qimmat bo‘lsa — mutaxassisga. <b>3)</b> HDD germetik blokini hech qachon ochmang: chang zarrachasi ham plastina va kallakni ishdan chiqaradi. <b>4)</b> Mijoz diskida ma’lumotni o‘chiradigan (yozuvchi, «destructive») testlarni o‘tkazmang. <b>5)</b> Diskni ulash va uzish — faqat o‘chirilgan va tarmoqdan uzilgan kompyuterda, antistatik bilaguzuk bilan (6-ish qoidalari). <b>6)</b> Ishlab turgan HDD ni harakatlantirmang va urmang.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Kompyuterdagi disklar ro‘yxatini Disk Management’da aniqlang (model, hajm, harf).</li>
+    <li>CrystalDiskInfo ni o‘rnating va har bir diskning holat panelini ekran rasmiga oling (namunaviy topshiriq 1).</li>
+    <li>Raw qiymatlarni DEC ko‘rinishiga o‘tkazing, muhim atributlarni jadvalga yozing (namunaviy topshiriq 2).</li>
+    <li>PowerShell bilan natijani tasdiqlang (namunaviy topshiriq 3).</li>
+    <li>CrystalDiskInfo maketidagi 4 ta disk bo‘yicha savollarga javob bering, «Atribut tahlilchisi»da mashq qiling.</li>
+    <li>Mustaqil topshiriqlar va Boss level («Qaror qabul qilish») ni bajarib, hisobot topshiring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; disklar ro‘yxati: turi (HDD/SATA SSD/NVMe), model, hajm, interfeys va Transfer Mode</li>
+    <li data-pts="1">Har bir disk uchun CrystalDiskInfo oynasi (Health, harorat, Power On Hours, Host Writes) — ekran rasmi</li>
+    <li data-pts="1">Muhim atributlar jadvali (DEC): HDD — 05, C5, C6, C7, 09; SSD/NVMe — resurs, yozilgan hajm, xatolar</li>
+    <li data-pts="1">Resurs (TBW) va qolgan muddat hisob-kitobi, PowerShell natijasi bilan taqqoslash</li>
+    <li data-pts="1">Har bir disk bo‘yicha xulosa va harakat rejasi (kuzatish / kabel / zaxira + almashtirish)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>S.M.A.R.T. — har bir disk o‘zi yuritadigan «tibbiy karta». SATA disklarda u <b>atributlar jadvali</b> ko‘rinishida (ID, nom, normallashtirilgan qiymatlar va xom qiymat), NVMe disklarda esa standart <b>«SMART/Health Information»</b> jurnali ko‘rinishida bo‘ladi. Atributlar nomi va ma’nosi qisman ishlab chiqaruvchiga bog‘liq, lekin quyidagilari deyarli universal.</p>
+  <div class="table-wrap"><div class="cap">7.1-jadval. HDD (SATA) uchun eng muhim atributlar</div>
+  <table><thead><tr><th>ID</th><th>Nomi</th><th>Raw nimani bildiradi</th><th>Xavf belgisi</th></tr></thead><tbody>
+    <tr><td>05</td><td>Reallocated Sectors Count</td><td>ko‘chirilgan (almashtirilgan) sektorlar</td><td>&gt; 0, ayniqsa o‘sib borsa</td></tr>
+    <tr><td>C5</td><td>Current Pending Sector Count</td><td>o‘qib bo‘lmagan, kutayotgan sektorlar</td><td>&gt; 0 — ma’lumot yo‘qolishi xavfi</td></tr>
+    <tr><td>C6</td><td>Uncorrectable Sector Count</td><td>tuzatib bo‘lmagan sektorlar</td><td>&gt; 0</td></tr>
+    <tr><td>C7</td><td>UltraDMA CRC Error Count</td><td>uzatish xatolari (kabel, port)</td><td>o‘sib borsa — kabel/portni almashtirish</td></tr>
+    <tr><td>09</td><td>Power-On Hours</td><td>ishlagan soatlar</td><td>o‘zi xavf emas, «yoshi»ni bildiradi</td></tr>
+    <tr><td>0C</td><td>Power Cycle Count</td><td>yoqib-o‘chirishlar soni</td><td>ma’lumot uchun</td></tr>
+    <tr><td>C2</td><td>Temperature</td><td>harorat (°C)</td><td>uzoq vaqt yuqori harorat — resursni qisqartiradi</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">7.2-jadval. NVMe «SMART/Health Information» asosiy maydonlari</div>
+  <table><thead><tr><th>Maydon</th><th>Ma’nosi</th><th>Xavf belgisi</th></tr></thead><tbody>
+    <tr><td>Critical Warning</td><td>kritik ogohlantirish bitlari</td><td>0 dan farqli</td></tr>
+    <tr><td>Available Spare / Threshold</td><td>zaxira bloklar foizi va uning chegarasi</td><td>Spare chegaraga yaqinlashsa</td></tr>
+    <tr><td>Percentage Used</td><td>resurs sarfi, % (100 dan oshishi mumkin)</td><td>yuqori qiymat — almashtirishni rejalash</td></tr>
+    <tr><td>Data Units Written</td><td>yozilgan hajm (1 birlik = 1000 × 512 bayt)</td><td>TBW ga nisbati</td></tr>
+    <tr><td>Media and Data Integrity Errors</td><td>tuzatib bo‘lmagan ma’lumot xatolari</td><td>0 dan farqli</td></tr>
+    <tr><td>Unsafe Shutdowns</td><td>tok to‘satdan uzilishlar soni</td><td>ko‘p bo‘lsa — elektr ta’minotini tekshirish</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">CrystalDiskInfo bahosi qanday chiqadi?</span><p>Soddalashtirib aytganda: biror atributning normallashtirilgan qiymati chegaraga (Threshold) yetsa — <b>Bad</b>; qayta tayinlangan, kutilayotgan yoki tuzatib bo‘lmaydigan sektorlar paydo bo‘lsa (raw &gt; 0) yoki SSD resursi kam qolsa — <b>Caution</b>. Ogohlantirish chegaralarini dastur sozlamalarida o‘zgartirish mumkin. Muhim: <b>Good</b> — «abadiy ishlaydi» degani emas; S.M.A.R.T. hamma nosozlikni oldindan ko‘ra olmaydi (masalan, elektronika to‘satdan kuyishi).</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"UltraDMA CRC xatolari ko‘paysa, birinchi navbatda SATA kabel va portni tekshirish kerak.","a":true,"e":"C7 — uzatish xatolari: ko‘pincha kabel, ulagich yoki port aybdor, disk plastinalari emas."},
+   {"s":"Raw qiymat 0000000000A8 — bu 8 ta sektor.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
+   {"s":"NVMe’da Percentage Used = 3% bo‘lsa, CrystalDiskInfo «Good (97 %)» ko‘rsatadi.","a":true,"e":"Health foizi = 100 − Percentage Used."},
+   {"s":"«Good» holatdagi disk hech qachon to‘satdan ishdan chiqmaydi.","a":false,"e":"S.M.A.R.T. barcha nosozliklarni oldindan ko‘rmaydi — shuning uchun muntazam zaxira kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="CrystalDiskInfo bilan diagnostika" data-sub="7.1-mavzu">
+  <h2>HDD, SSD va NVMe qurilmalarining texnik holatini diagnostika qilish. (CrystalDiskInfo dasturi misolida)</h2>
+  <p class="lead-p">Uch qadam: «holatni o‘qish» (CrystalDiskInfo), «raqamlarni tushunish» (raw, resurs, xatolar) va «qaror qabul qilish» (kuzatish, ulanishni tuzatish, zaxira va almashtirish).</p>
+
+  <h3>Namunaviy topshiriq 1. CrystalDiskInfo bilan tanishish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Yuklab olish</div><p><code>crystalmark.info</code> → CrystalDiskInfo → <b>Standard Edition</b> (o‘rnatuvchi yoki ZIP). Servisda ZIP qulay: mijoz kompyuteriga hech narsa o‘rnatilmaydi. Dastur administrator huquqi bilan ishga tushadi.</p></li>
+    <li><div class="st-title">Disklar paneli</div><p>Yuqoridagi tugmalar — har bir disk: rangli holat, harorat va harf. Diskni tanlash uchun tugmani bosing (yoki menyudagi <b>Disk</b> ro‘yxatidan).</p></li>
+    <li><div class="st-title">Ma’lumot maydonlari</div><p><b>Health Status</b> (foiz bilan — SSD da), <b>Temperature</b>, <b>Firmware</b>, <b>Serial Number</b>, <b>Interface</b>, <b>Transfer Mode</b> (joriy | maksimal), <b>Drive Letter</b>, <b>Features</b> (S.M.A.R.T., NCQ, TRIM, VolatileWriteCache), <b>Rotation Rate</b> (HDD: RPM; SSD: «---- (SSD)»), <b>Power On Count</b>, <b>Power On Hours</b>, <b>Total Host Reads/Writes</b>.</p></li>
+    <li><div class="st-title">Atributlar jadvali</div><p>Pastda: ID, Attribute Name, Current, Worst, Threshold, Raw Values. Har bir qator yonidagi rangli nuqta — atribut holati.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Raw qiymatlarni o‘qish va natijani saqlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">HEX → DEC</div><p>Menyu: <b>Function → Advanced Feature → Raw Values</b> → <b>10 [DEC]</b>. Endi raw ustuni o‘nlik sonlarda. (Qo‘lda hisoblash: HEX raqamlarini 16 ning darajalariga ko‘paytirib qo‘shish: A8 = 10·16 + 8 = 168.)</p></li>
+    <li><div class="st-title">Transfer Mode</div><p>«SATA/600 | SATA/600» — joriy va maksimal rejim bir xil, yaxshi. «SATA/300 | SATA/600» — disk tezroq ishlay oladi, lekin hozir sekin rejimda: port, kabel yoki rejim muammosi. NVMe uchun masalan: «PCIe 4.0 x4 | PCIe 4.0 x4».</p></li>
+    <li><div class="st-title">Hisobot</div><p><b>Edit → Copy</b> — barcha disklar ma’lumoti matn ko‘rinishida buferga nusxalanadi; uni Bloknotga qo‘yib saqlang. Ekran rasmlarini ham oling.</p></li>
+    <li><div class="st-title">Ogohlantirishlar</div><p><b>Function</b> menyusida avtomatik yangilash (Auto Refresh), tizim bilan birga ishga tushish va ogohlantirish (Alert) sozlamalari bor — mijozning muhim kompyuterida holat yomonlashsa xabar beradi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Windows vositalari bilan tasdiqlash</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus
+
+PS C:\&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object DeviceId, Temperature, Wear, PowerOnHours, ReadErrorsTotal
+
+PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zgartirishlarsiz)</pre></div>
+  <div class="callout tip"><span class="ct">Izoh</span><p><code>HealthStatus</code> faqat umumiy holatni (Healthy / Warning / Unhealthy) beradi; <code>Get-StorageReliabilityCounter</code> ning ba’zi maydonlari drayver va disk turiga qarab bo‘sh bo‘lishi mumkin. <code>chkdsk</code> — <b>fayl tizimini</b> tekshiradi, S.M.A.R.T. ni emas. Shubhali HDD da uzoq <code>chkdsk /r</code> ni faqat zaxiradan keyin bajaring.</p></div>
+
+  <h3>CrystalDiskInfo maketi: to‘rtta disk</h3>
+  <p>Servisga ofis kompyuteri keltirildi, unda 4 ta disk bor. Har bir disk tugmasini bosing, ma’lumotlarni o‘qing (kerak bo‘lsa <b>Raw: HEX/DEC</b> tugmasini almashtiring) va savollarga javob bering.</p>
+  <div class="card" id="a07-cdi"></div>
+  <div class="card" id="a07-q">
+    <h4 style="margin-top:0">:ik-tekshir: Maket bo‘yicha 8 ta savol</h4>
+    <div class="a07-qs"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a07-chk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a07-fb"></div>
+  </div>
+
+  <h3>Atribut tahlilchisi</h3>
+  <p>Atributni tanlang va raw qiymatni kiriting (HEX ko‘rinishida <code>0x…</code> yoki 0000000000A8, yoki o‘nlik son). Tahlilchi qiymatni DEC ga o‘tkazadi va xizmat ustasi nuqtai nazaridan izohlaydi.</p>
+  <div class="card" id="a07-an">
+    <div class="row"><label>Atribut: <select class="a07-at">
+      <option value="05">05 — Reallocated Sectors Count</option>
+      <option value="C5">C5 — Current Pending Sector Count</option>
+      <option value="C6">C6 — Uncorrectable Sector Count</option>
+      <option value="C7">C7 — UltraDMA CRC Error Count</option>
+      <option value="09">09 — Power-On Hours</option>
+      <option value="PU">NVMe — Percentage Used</option>
+      <option value="ME">NVMe — Media and Data Integrity Errors</option>
+    </select></label>
+    <label>Raw: <input class="a07-rv" value="0000000000A8" size="14" aria-label="Raw qiymat"></label>
+    <button class="btn sm primary a07-go" type="button">Tahlil</button></div>
+    <div class="a07-out">—</div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="S.M.A.R.T. ni talqin qiling"><script type="application/json">
+  [{"t":"CRC xatolari","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 va har kuni o‘smoqda. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Birinchi harakat?","o":["Diskni darhol almashtirish","SATA kabelni almashtirish va boshqa portga ulash","Diskni formatlash","Hech narsa qilmaslik"],"a":1},"result":"Kabel/portni almashtirish","why":"Sektorlar sog‘lom; xatolar uzatish yo‘lida. Rejimning SATA/300 ga tushishi ham ulanish sifati past ekanini ko‘rsatadi.","more":"C7 hisoblagichi nolga qaytmaydi — almashtirishdan keyin u o‘smay qolishi kerak."},
+   {"t":"Kutilayotgan sektorlar","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Ichida buxgalteriya bazasi.</p>","predict":{"q":"To‘g‘ri tartib?","o":["Avval chkdsk /r, keyin zaxira","Avval zaxira (muhim fayllardan boshlab), keyin almashtirish","Defragmentatsiya","Diskni muzlatkichga qo‘yish"],"a":1},"result":"Avval zaxira","why":"Disk yemirilmoqda; uzoq testlar uni tezroq ishdan chiqarishi mumkin. Avval eng muhim ma’lumot ko‘chiriladi.","more":"Keyin — yangi disk va ma’lumotlarni tiklash; eski disk ishlatilmaydi."},
+   {"t":"NVMe resursi","task":"<p>NVMe: Health — Good (97 %). Total Host Writes: 18 432 GB. Ishlab chiqaruvchi TBW: 600 TB.</p>","predict":{"q":"TBW resursining taxminan qancha qismi sarflangan?","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18,4 TB; 18,4 / 600 ≈ 0,031 → 3%. Bu Percentage Used bilan mos.","more":"Percentage Used ishlab chiqaruvchi algoritmi bo‘yicha hisoblanadi va TBW nisbatiga taxminan mos keladi."},
+   {"t":"Unknown holat","task":"<p>Tashqi USB disk qutisidagi HDD: CrystalDiskInfo «Unknown» ko‘rsatyapti yoki diskni umuman ko‘rmayapti.</p>","predict":{"q":"Eng ehtimolli sabab?","o":["Disk albatta nosoz","USB ko‘prigi S.M.A.R.T. so‘rovlarini o‘tkazmayapti","Windows litsenziyasi","Harorat juda past"],"a":1},"result":"USB-SATA ko‘prigi cheklovi","why":"Ba’zi USB qutilari S.M.A.R.T. buyruqlarini uzatmaydi.","more":"Diskni vaqtincha SATA portga ulab tekshirish mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">CrystalDiskInfo maketi savollari (yuqorida) — 1-topshiriq. Quyida yana 6 ta.</p>
+  <h3>2-topshiriq. HEX → DEC</h3>
+  <div class="card" id="a07-hex">
+    <div class="a07-hq"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a07-hchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a07-hfb"></div>
+  </div>
+
+  <h3>3-topshiriq. Resurs va muddat hisob-kitobi</h3>
+  <div class="card" id="a07-tbw">
+    <div class="a07-tq"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a07-tchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a07-tfb"></div>
+  </div>
+
+  <h3>4-topshiriq. Atribut va ma’nosi</h3>
+  <div class="w-match" data-title="Moslang"><script type="application/json">
+  [["05 Reallocated Sectors Count","Zaxira hududga ko‘chirilgan sektorlar"],["C5 Current Pending Sector Count","O‘qib bo‘lmagan, kutayotgan sektorlar"],["C7 UltraDMA CRC Error Count","Kabel yoki portdagi uzatish xatolari"],["09 Power-On Hours","Diskning ishlagan soatlari"],["Percentage Used (NVMe)","Resursning sarflangan foizi"],["Unsafe Shutdowns (NVMe)","To‘satdan tok uzilishlari soni"]]
+  </script></div>
+
+  <h3>5-topshiriq. Diagnostika algoritmi</h3>
+  <div class="w-order" data-title="To‘g‘ri tartib"><script type="application/json">
+  ["Mijozdan belgilarni so‘rash (sekinlik, shovqin, xatolar) va disklar ro‘yxatini aniqlash","CrystalDiskInfo’da har bir diskning Health Status va haroratini ko‘rish","Raw qiymatlarni DEC ga o‘tkazib, 05, C5, C6, C7 (yoki NVMe maydonlari) ni tahlil qilish","Caution/Bad bo‘lsa — darhol muhim ma’lumotlarni zaxiralash","Kabel/port muammosini (C7, Transfer Mode) disk muammosidan ajratish","Natijani PowerShell yoki ishlab chiqaruvchi utilitasi bilan tasdiqlash","Xulosa va harakat rejasini mijozga yozma topshirish"]
+  </script></div>
+
+  <h3>6-topshiriq. Vaziyatli savollar</h3>
+  <div class="w-quiz" data-title="5 ta vaziyat"><script type="application/json">
+  [{"q":"HDD dan bir xil oraliqda «tiq-tiq» tovushi eshitilyapti, Windows qotib qolyapti. Birinchi harakat?","o":["Kompyuterni o‘chirish va ma’lumot qimmat bo‘lsa — mutaxassisga yoki ehtiyotkor zaxiralash","Defragmentatsiya","chkdsk /r ni bir necha soatga qo‘yish","Diskni silkitish"],"a":0,"e":"Mexanik nosozlik belgisi — har bir daqiqa ish qolgan ma’lumotni xavf ostiga qo‘yadi."},
+   {"q":"CrystalDiskInfo’da raw qiymatlarni o‘nlikka o‘tkazish joyi?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"Standart ko‘rinish — 16 [HEX]."},
+   {"q":"Transfer Mode «SATA/300 | SATA/600». Ma’nosi?","o":["Disk SATA III ni qo‘llaydi, lekin hozir SATA II tezligida ulangan","Disk nosoz","Disk NVMe","Hammasi ideal"],"a":0,"e":"Joriy | maksimal. Kabel, port yoki kontroller rejimini tekshiring."},
+   {"q":"SSD: Health — Caution (8 %). Nima qilasiz?","o":["Ma’lumotlarni zaxiralab, yaqin orada almashtirishni rejalashtirish","Formatlab ishlatishda davom etish","TRIM ni o‘chirish","Hech narsa"],"a":0,"e":"Resurs deyarli tugagan — yozish xatolari va to‘satdan «faqat o‘qish» rejimi ehtimoli oshadi."},
+   {"q":"Nima uchun yangi HDD da ham Power On Hours 0 bo‘lmasligi mumkin?","o":["Zavod sinovlari paytida ishlagan","Disk ishlatilgan — albatta aldov","CrystalDiskInfo xato","Harorat tufayli"],"a":0,"e":"Bir necha soat — normal; yuzlab-minglab soat esa «yangi» emasligini bildiradi."}]
+  </script></div>
+
+  <h3>7-topshiriq. Haqiqiy kompyuterda</h3>
+  <ul class="checklist">
+    <li data-pts="1">CrystalDiskInfo’ni rasmiy saytdan (ZIP) ishga tushirdim</li>
+    <li data-pts="1">Barcha disklar uchun Health, harorat, Transfer Mode, Power On Hours, Host Writes ni yozdim</li>
+    <li data-pts="1">Raw qiymatlarni DEC ga o‘tkazdim, muhim atributlar jadvalini tuzdim</li>
+    <li data-pts="1">PowerShell’da Get-PhysicalDisk natijasini oldim va solishtirdim</li>
+    <li data-pts="1">SSD/NVMe uchun TBW bo‘yicha resurs sarfini hisobladim (ishlab chiqaruvchi saytidan TBW ni topib)</li>
+    <li data-pts="1">Edit → Copy orqali hisobot matnini saqladim</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>HEX raw’ni o‘nlik deb o‘qish (A8 → «8 ta»)</td><td>Xavf kamsitiladi</td><td>DEC rejimi yoki qo‘lda hisoblash</td></tr>
+    <tr><td>Normallashtirilgan Current’ni (100, 200) «xatolar soni» deb tushunish</td><td>Noto‘g‘ri xulosa</td><td>Xatolar — Raw ustunida</td></tr>
+    <tr><td>C7 o‘sishi uchun diskni almashtirish</td><td>Behuda xarajat, muammo qoladi</td><td>Avval kabel va port</td></tr>
+    <tr><td>Caution diskda avval uzoq testlar, keyin zaxira</td><td>Ma’lumotlar yo‘qolishi</td><td>Avval zaxira</td></tr>
+    <tr><td>«Good» ni kafolat deb qabul qilish</td><td>Zaxirasiz qolish</td><td>Muntazam zaxira — har qanday holatda</td></tr>
+    <tr><td>USB qutidagi diskning «Unknown» holatini nosozlik deb hisoblash</td><td>Soz disk tashlab yuboriladi</td><td>SATA portga ulab qayta tekshirish</td></tr>
+    <tr><td>Norasmiy saytdan «CrystalDiskInfo Pro» yuklash</td><td>Zararli dastur</td><td>Faqat crystalmark.info</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Qaror qabul qilish» — to‘rt disk, to‘rt taqdir</h3>
+    <p>Maketdagi ofis kompyuterining har bir diski uchun <b>to‘g‘ri harakat</b>ni va umumiy <b>birinchi navbatdagi</b> ishni tanlang. Mijoz byudjeti cheklangan: keraksiz almashtirish — xato. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a07-boss">
+      <div class="a07-bq"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm primary a07-bchk" type="button">:ik-tekshir: Rejani tekshirish</button></div>
+      <div class="fb a07-bfb"></div>
+    </div>
+  </div>
+<style>
+#a07-cdi{padding:12px}
+.a07-win{max-width:640px;margin:0 auto;border:1px solid #9CA3AF;border-radius:8px;background:#fff;color:#111;font:12.5px/1.35 "Segoe UI",Tahoma,sans-serif;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.a07-tb{display:flex;justify-content:space-between;align-items:center;background:#1F3B73;color:#fff;padding:5px 10px;font-weight:600}
+.a07-menu{display:flex;gap:12px;padding:3px 10px;background:#F3F4F6;border-bottom:1px solid #D1D5DB;font-size:12px;flex-wrap:wrap;align-items:center}
+.a07-menu button{font:12px "Segoe UI",sans-serif;padding:1px 8px;border:1px solid #9CA3AF;border-radius:3px;background:#fff;cursor:pointer;color:#111}
+.a07-dbar{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;border-bottom:1px solid #D1D5DB;background:#FAFAFA}
+.a07-db{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:4px 6px;border:1px solid #D1D5DB;border-radius:4px;background:#fff;cursor:pointer;font:11px "Segoe UI",sans-serif;color:#111}
+.a07-db.on{border-color:#2563EB;box-shadow:0 0 0 2px #BFDBFE}
+.a07-db i{display:block;width:14px;height:14px;border-radius:50%;margin-bottom:2px}
+.a07-hd{display:grid;grid-template-columns:150px 1fr;gap:8px;padding:8px}
+.a07-hs{border-radius:6px;padding:8px;text-align:center;color:#fff;font-weight:700}
+.a07-hs small{display:block;font-weight:600;font-size:11px;opacity:.9}
+.a07-hs b{display:block;font-size:18px;margin:2px 0}
+.a07-tp{margin-top:6px;border-radius:6px;padding:6px;text-align:center;color:#fff;font-weight:700;background:#2563EB}
+.a07-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}
+.a07-kv div{display:grid;grid-template-columns:118px 1fr;gap:6px}
+.a07-kv span{color:#1F3B73;text-align:right}
+.a07-kv i{font-style:normal;background:#F3F4F6;border:1px solid #E5E7EB;border-radius:3px;padding:0 5px;word-break:break-word}
+.a07-at{width:100%;border-collapse:collapse;font-size:12px}
+.a07-at th,.a07-at td{border-bottom:1px solid #E5E7EB;padding:2px 6px;text-align:left;white-space:nowrap}
+.a07-at th{background:#E5E7EB}
+.a07-at td.r{font-family:var(--f-mono);text-align:right}
+.a07-at i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.a07-tw{max-height:230px;overflow:auto}
+.a07-q{display:grid;grid-template-columns:1fr 240px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.a07-q input,.a07-q select,#a07-an select,#a07-an input{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body)}
+#a07-an label{display:flex;gap:6px;align-items:center;font-size:.9rem;flex:1 1 220px}
+.a07-q.ok input,.a07-q.ok select{border-color:var(--ok)!important}.a07-q.no input,.a07-q.no select{border-color:var(--bad)!important}
+#a07-an .a07-out{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+@media (max-width:620px){.a07-hd{grid-template-columns:1fr}.a07-kv{grid-template-columns:1fr}.a07-q{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  function hex(n){ var s=n.toString(16).toUpperCase(); return ('000000000000'+s).slice(-12); }
+  var COL={Good:'#2563EB',Caution:'#D97706',Bad:'#DC2626',Unknown:'#6B7280'};
+  // [ID, nom, current, worst, threshold, raw(dec), holat]
+  var DK=[
+    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1TB (o‘quv maketi)",fw:"(maket)",sn:"(yashirilgan)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
+     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Spare Threshold",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","Data Units Read",42003900,"× 512 000 bayt"],["07","Data Units Written",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","Number of Error Information Log Entries",0,""]]},
+    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB (o‘quv maketi)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
+     a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","Unexpected Power Loss Count",100,100,0,61],["E7","SSD Life Left",8,8,5,8],["F1","Total Host Writes (GB)",100,100,0,181400],["F2","Total Host Reads (GB)",100,100,0,64120]]},
+    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1TB 7200 RPM (o‘quv maketi)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
+    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2TB 5400 RPM (o‘quv maketi)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
+  ];
+  var cdi=document.getElementById('a07-cdi');
+  if(cdi){
+    var dec=false, cur=0;
+    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo (o‘quv maketi)</span><span>— ▢ ✕</span>'));
+    var mn=el('div','a07-menu','<span>File</span><span>Edit</span><span>Function</span><span>Theme</span><span>Disk</span><span>Help</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
+    var bar=el('div','a07-dbar'); w.appendChild(bar); var body=el('div'); w.appendChild(body); cdi.appendChild(w);
+    DK.forEach(function(d,i){ var b=el('button','a07-db','<i style="background:'+COL[d.h]+'"></i>'+d.h+'<br>'+d.t+' °C<br>'+d.l); b.type='button'; b.setAttribute('aria-label',d.b+' '+d.h); b.addEventListener('click',function(){ cur=i; show(); }); bar.appendChild(b); });
+    function rv(n){ return dec?String(n):hex(n); }
+    function show(){
+      [].forEach.call(bar.children,function(b,i){ b.classList.toggle('on',i===cur); });
+      var d=DK[cur]; body.innerHTML='';
+      body.appendChild(el('div','',''));
+      var hd=el('div','a07-hd');
+      var left=el('div',''); left.appendChild(el('div','a07-hs','<small>Health Status</small><b>'+d.h+'</b>'+(d.p?'<small>'+d.p+'</small>':'')).cloneNode(true)); left.firstChild.style.background=COL[d.h];
+      var tp=el('div','a07-tp','<small style="display:block;font-size:11px">Temperature</small>'+d.t+' °C'); left.appendChild(tp); hd.appendChild(left);
+      var kv=el('div','a07-kv'); [["Model",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["Power On Count",d.pc],["Power On Hours",d.ph],["Total Host Reads",d.hr],["Total Host Writes",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
+      var tw=el('div','a07-tw'), tb=el('table','a07-at');
+      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Raw Values</th><th>Izoh (maket)</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
+      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Current</th><th>Worst</th><th>Threshold</th><th>Raw Values</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
+      tw.appendChild(tb); body.appendChild(tw);
+    }
+    rb.addEventListener('click',function(){ dec=!dec; rb.textContent=dec?'Raw: 10 [DEC]':'Raw: 16 [HEX]'; show(); });
+    show();
+  }
+  function qset(rootId,boxSel,btnSel,fbSel,Q,id,label,okMsg){
+    var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector(boxSel), fb=w.querySelector(fbSel), rows=[];
+    Q.forEach(function(d,i){ var r=el('div','a07-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
+      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— tanlang —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
+      else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
+      inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
+    w.querySelector(btnSel).addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var d=x[2], v=x[1].value, ok;
+      if(d.o) ok=v!==''&&+v===d.a; else { var nv=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-d.a)<=(d.tol||0); }
+      x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+(d.o?d.o[d.a]:d.a)+(d.e?' ('+d.e+')':'')); });
+      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
+  }
+  qset('a07-q','.a07-qs','.a07-chk','.a07-fb',[
+    {q:"C: (NVMe) holati va foizi?",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
+    {q:"C: diski necha soat ishlagan?",a:3120,tol:0},
+    {q:"E: (HDD 1TB) Reallocated Sectors raw (DEC) — nechta?",a:168,tol:0,e:"HEX 0000000000A8"},
+    {q:"E: diskda «kutilayotgan» (C5) sektorlar soni?",a:8,tol:0},
+    {q:"Qaysi diskda ulanish (kabel/port) muammosi bor?",o:["F: (HDD 2TB) — C7 = 1543 va SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
+    {q:"D: (SATA SSD) nima uchun Caution?",o:["Resurs deyarli tugagan (SSD Life Left 8%)","Harorat yuqori","CRC xatolari","Disk NVMe emas"],a:0},
+    {q:"D: diskiga qancha yozilgan (TB, butun son)?",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
+    {q:"Eng shoshilinch ish?",o:["E: diskdagi ma’lumotlarni darhol zaxiralash","F: diskini almashtirish","C: diskini formatlash","D: diskni defragmentatsiya qilish"],a:0}
+  ],'a07-q','CrystalDiskInfo maketi','Ajoyib! Siz to‘rtala diskni to‘g‘ri «o‘qidingiz».');
+  qset('a07-hex','.a07-hq','.a07-hchk','.a07-hfb',[
+    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC (bu — CRC xatolar soni)",a:1544},{q:"000000009537 → DEC (soatlar)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120 soat — necha kun uzluksiz ishga teng? (butun son)",a:130,tol:0}
+  ],'a07-hex','HEX → DEC','Hammasi to‘g‘ri! Eslatma: har bir HEX xona 16 ning darajasi: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
+  qset('a07-tbw','.a07-tq','.a07-tchk','.a07-tfb',[
+    {q:"NVMe: Data Units Written = 36 000 000. Necha TB yozilgan? (1 birlik = 512 000 bayt; 1 xona)",a:18.4,tol:0.1},
+    {q:"TBW = 600 TB bo‘lsa, resursning necha foizi sarflangan? (1 xona)",a:3.1,tol:0.1},
+    {q:"Disk 3120 soatda shuncha yozgan. O‘rtacha kuniga necha GB yoziladi (24 soat ish deb; butun son)?",a:142,tol:2},
+    {q:"Shu sur’atda TBW (600 TB) gacha yana necha yil? (butun son)",a:11,tol:1},
+    {q:"SATA SSD: 181 400 GB yozilgan, TBW 200 TB. Necha foiz sarflangan? (butun son)",a:91,tol:1}
+  ],'a07-tbw','Resurs (TBW) hisob-kitobi','Hammasi to‘g‘ri! NVMe resursi bo‘yicha xotirjamsiz; SATA SSD esa TBW ning ~91% ini sarflagan — SSD Life Left 8% bilan mos.');
+  qset('a07-boss','.a07-bq','.a07-bchk','.a07-bfb',[
+    {q:"C: — NVMe, Good 97 %",o:["Kuzatishda davom etish (muntazam zaxira bilan)","Darhol almashtirish","Kabelni almashtirish","Formatlash"],a:0},
+    {q:"D: — SATA SSD, Caution 8 %",o:["Zaxiralash va yaqin vaqtda almashtirishni rejalashtirish","Kuzatishda davom etish","Kabelni almashtirish","chkdsk /r"],a:0},
+    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["Darhol zaxiralash va almashtirish","Kuzatish","Faqat kabelni almashtirish","Defragmentatsiya"],a:0},
+    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["SATA kabel va portni almashtirish, keyin C7 o‘smayotganini kuzatish","Diskni almashtirish","Formatlash","Hech narsa"],a:0},
+    {q:"Qaysi ishdan BOSHLAYSIZ?",o:["E: diskdagi muhim ma’lumotlarni boshqa diskka nusxalash","F: kabelini almashtirish","D: ni almashtirish","Barcha disklarga chkdsk /r"],a:0}
+  ],'a07-boss','Boss: qaror qabul qilish','To‘g‘ri reja: eng xavfli disk (E:) — birinchi; F: — arzon yechim (kabel); D: — rejali almashtirish; C: — kuzatish. Byudjet tejaldi, ma’lumotlar saqlandi.');
+  /* ---------- Atribut tahlilchisi ---------- */
+  var an=document.getElementById('a07-an');
+  if(an){
+    var at=an.querySelector('.a07-at'), rvI=an.querySelector('.a07-rv'), out=an.querySelector('.a07-out');
+    function parse(s){ s=String(s).trim(); if(/^0x/i.test(s)) return parseInt(s,16); if(/^[0-9A-F]{12}$/i.test(s)||/[A-F]/i.test(s)) return parseInt(s,16); return parseInt(s.replace(/\s/g,''),10); }
+    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Qiymatni o‘qib bo‘lmadi.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
+      if(k==='05') t+= v===0?'yaxshi: ko‘chirilgan sektor yo‘q.':v<10?'kam sonli ko‘chirilgan sektor — kuzatish, zaxira, qiymat o‘sib borsa almashtirish.':'ko‘p sektor ko‘chirilgan — disk yemirilmoqda: zaxira va almashtirish.';
+      else if(k==='C5') t+= v===0?'yaxshi.':'o‘qib bo‘lmagan sektorlar bor — ma’lumot yo‘qolishi xavfi: DARHOL zaxira.';
+      else if(k==='C6') t+= v===0?'yaxshi.':'tuzatib bo‘lmagan sektorlar — zaxira va almashtirish.';
+      else if(k==='C7') t+= v===0?'yaxshi.':'uzatish xatolari: SATA kabel/port/ulagichni almashtiring; keyin qiymat o‘smasligini kuzating (hisoblagich nolga qaytmaydi).';
+      else if(k==='09') t+= '≈ '+Math.round(v/24)+' kun yoki ≈ '+(v/8760).toFixed(1)+' yil uzluksiz ish. Disk «yoshi» — o‘zi nosozlik emas.';
+      else if(k==='PU') t+= v<50?'resurs yetarli.':v<90?'resursning ko‘p qismi sarflangan — almashtirishni rejalash.':'resurs deyarli tugagan yoki oshib ketgan — zaxira va almashtirish.';
+      else if(k==='ME') t+= v===0?'yaxshi.':'ma’lumot yaxlitligi xatolari bor — zaxira, ishlab chiqaruvchi utilitasi bilan tekshirish, almashtirish.';
+      out.innerHTML=t; }
+    an.querySelector('.a07-go').addEventListener('click',go); go();
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"S.M.A.R.T. jadvalida xatolarning haqiqiy soni qaysi ustunda?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold — normallashtirilgan qiymatlar."},
+   {"q":"Qaysi atribut kabel muammosini ko‘rsatadi?","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Uzatish xatolari."},
+   {"q":"NVMe: Percentage Used = 12%. CrystalDiskInfo Health foizi?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
+   {"q":"Caution holatdagi HDD bilan birinchi ish?","o":["Muhim ma’lumotlarni zaxiralash","chkdsk /r","Defragmentatsiya","Firmware yangilash"],"a":0,"e":"Ma’lumot — eng qimmat narsa."},
+   {"q":"Raw qiymatlarni o‘nlikda ko‘rsatish menyusi?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Theme","Disk"],"a":0,"e":"Standart — HEX."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>S.M.A.R.T. nima va u qanday ma’lumotlarni saqlaydi?</summary><p>Diskning o‘z-o‘zini kuzatish tizimi: xatolar (sektorlar, uzatish), ish soatlari, yoqib-o‘chirishlar, harorat, SSD da yozilgan hajm va resurs.</p></details>
+    <details class="qa"><summary>Current, Worst, Threshold va Raw ustunlari farqi nimada?</summary><p>Birinchi uchtasi — normallashtirilgan qiymatlar (joriy, eng yomon, chegara); Current ≤ Threshold — atribut yiqilgan. Raw — hisoblagichning haqiqiy qiymati.</p></details>
+    <details class="qa"><summary>HDD uchun eng muhim atributlarni ayting.</summary><p>05 Reallocated, C5 Current Pending, C6 Uncorrectable (sektor nosozliklari), C7 CRC (ulanish), 09 Power-On Hours (yoshi), C2 harorat.</p></details>
+    <details class="qa"><summary>NVMe disklar holati qanday baholanadi?</summary><p>Critical Warning, Available Spare va Threshold, Percentage Used, Media and Data Integrity Errors, Data Units Written (TBW ga nisbati), Unsafe Shutdowns.</p></details>
+    <details class="qa"><summary>Disk muammosini kabel muammosidan qanday farqlaysiz?</summary><p>Kabel/port: C7 o‘sadi, Transfer Mode past rejimda, sektor atributlari 0. Disk: 05/C5/C6 o‘sadi, o‘qish xatolari, shovqin.</p></details>
+    <details class="qa"><summary>TBW bo‘yicha resurs sarfi qanday hisoblanadi?</summary><p>Yozilgan hajm (TB) / TBW × 100%. NVMe da Data Units Written × 512 000 bayt = yozilgan baytlar.</p></details>
+    <details class="qa"><summary>CrystalDiskInfo’ning Good/Caution/Bad baholari nimani bildiradi?</summary><p>Good — kritik belgilar yo‘q; Caution — xavfli belgilar (qayta tayinlangan/kutilayotgan sektorlar, kam resurs); Bad — atribut chegaradan o‘tgan. Unknown — S.M.A.R.T. o‘qilmadi.</p></details>
+    <details class="qa"><summary>Shubhali diskda qanday harakat tartibi to‘g‘ri?</summary><p>Ishni to‘xtatish yoki minimallashtirish → muhim ma’lumotlarni zaxiralash → tashxisni tasdiqlash → almashtirish va tiklash. Uzoq testlar — faqat zaxiradan keyin.</p></details>
+    <details class="qa"><summary>CrystalDiskInfo natijasini qanday hujjatlashtirasiz?</summary><p>Edit → Copy orqali matnli hisobot, har bir disk oynasining ekran rasmi, muhim atributlar jadvali (DEC) va xulosa.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«CrystalDiskInfo dasturi va disk holatini diagnostika qilish»</b> (2 soat). Variantingiz bo‘yicha tadqiqot o‘tkazing: CrystalDiskInfo ekran rasmlari, atributlar jadvali (DEC), hisob-kitoblar va xulosa.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["O‘z kompyuteringiz (yoki noutbukingiz) barcha disklarining to‘liq diagnostikasi: Health, atributlar jadvali, xulosa va zaxira rejasi.",
+   "HDD va SSD ning S.M.A.R.T. atributlari to‘plamlarini solishtiring: umumiy va farqli atributlar, ularning ma’nosi.",
+   "NVMe SMART/Health Information jurnali: har bir maydon ma’nosi, o‘z diskingiz misolida jadval.",
+   "SSD resursi: o‘z SSD ingiz uchun ishlab chiqaruvchi TBW ni toping, yozilgan hajm va qolgan muddatni hisoblang.",
+   "UltraDMA CRC xatolari: sabablari, aniqlash va bartaraf etish; eksperiment g‘oyasi (kabelni almashtirib, qiymatni kuzatish).",
+   "CrystalDiskInfo va PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter) natijalarini solishtiring; farqlarni izohlang.",
+   "Disk ishlab chiqaruvchisining rasmiy diagnostika utilitasini toping va CrystalDiskInfo bilan solishtiring (imkoniyatlar, testlar).",
+   "Kafedra kompyuter xonasidagi 5 ta kompyuter disklarining holati bo‘yicha qisqa reyting va almashtirish ustuvorligi rejasi.",
+   "CrystalDiskInfo’ning ogohlantirish (Alert) imkoniyatlari: sozlash yo‘riqnomasi va qaysi holatlarda foydali.",
+   "Tashqi USB disklar va S.M.A.R.T.: nega ba’zilari «Unknown»; o‘z tashqi diskingiz misolida tekshiruv.",
+   "HDD nosozliklari belgilari (tovushlar, sekinlik, xatolar) va S.M.A.R.T. atributlari o‘rtasidagi bog‘liqlik — jadval.",
+   "Disk «o‘lim»idan oldin: Backblaze kabi ochiq disk statistikasi hisobotlaridan biri asosida qaysi atributlar ko‘proq ogohlantirishini tahlil qiling (manbani ko‘rsating)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Diagnostika to‘liq: ekran rasmlari, atributlar jadvali (DEC)</td><td>2</td></tr>
+    <tr><td>Atributlar to‘g‘ri talqin qilingan, hisob-kitoblar to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Disk va ulanish muammolari farqlangan, harakat rejasi asosli</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>S.M.A.R.T.</b>Disk o‘zining «tibbiy kartasi»ni yuritadi — CrystalDiskInfo uni o‘qiydi.</div>
+    <div><b>Raw — haqiqat</b>Xatolar soni Raw ustunida; HEX ni DEC ga o‘tkazing.</div>
+    <div><b>HDD to‘rtligi</b>05, C5, C6 — disk yemirilishi; C7 — kabel/port.</div>
+    <div><b>NVMe</b>Percentage Used, Available Spare, Media Errors, Data Units Written.</div>
+    <div><b>Resurs</b>Yozilgan hajm / TBW — qolgan umrni baholash.</div>
+    <div><b>Transfer Mode</b>Joriy | maksimal — past rejim ulanish muammosini ko‘rsatadi.</div>
+    <div><b>Avval zaxira</b>Caution yoki shovqin — birinchi ish ma’lumotni qutqarish.</div>
+    <div><b>Good ≠ kafolat</b>Muntazam zaxira har qanday diskda zarur.</div>
+  </div>
+</section>

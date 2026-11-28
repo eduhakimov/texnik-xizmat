@@ -1,0 +1,407 @@
+<!--meta
+{
+  "lead": "Yakuniy laboratoriya — haqiqiy servis ishining to‘liq tsikli: <b>buyurtma (tiket) → suhbat → diagnostika → tashxis → ta’mir rejasi → qayta sinov → hisobot</b>. Butun semestr davomida o‘rgangan asboblarni bitta zanjirga ulaysiz: HWiNFO bilan sensorlar, CrystalDiskInfo bilan disk sog‘ligi, OCCT bilan stress-test. Ikki «mijoz» kompyuteri sizni kutmoqda — va har bir qarorni dalil bilan asoslashingiz kerak.",
+  "goals": [
+    "mijoz shikoyatini qabul qilib, diagnostika uchun kerakli savollarni bera va servis kartasini to‘ldira olasiz",
+    "HWiNFO, CrystalDiskInfo va OCCT natijalarini birgalikda tahlil qilib, bir nechta nosozlikni bir vaqtda aniqlay olasiz",
+    "S.M.A.R.T. atributlarini (Reallocated, Pending, Uncorrectable, CRC, NVMe Percentage Used va boshqalar) o‘qiy olasiz",
+    "OCCT stress-testi natijasidan protsessor, xotira va quvvat manbai muammolarini farqlay olasiz",
+    "ta’mir rejasini to‘g‘ri ketma-ketlikda (avval ma’lumotlarni saqlash) tuza olasiz",
+    "ta’mirdan keyingi qayta sinov bilan natijani tasdiqlab, mijoz uchun servis hisobotini rasmiylashtira olasiz"
+  ],
+  "z": "Tiketdan hisobotgacha — dalil bilan",
+  "pyto": "Servis ustasining uchta oltin qoidasi: <b>1) mijoz ma’lumotlari — birinchi o‘rinda</b> (disk shubhali bo‘lsa, avval zaxira); <b>2) bitta belgi — bitta sabab emas</b> (bir kompyuterda ikki-uch nosozlik bo‘lishi mumkin); <b>3) qayta sinovsiz «tayyor» yo‘q</b>."
+}
+-->
+<div class="hook"><b class="q">Mijoz «kompyuter o‘chib qolyapti» desa, sabab nechta bo‘lishi mumkin?</b><p>Qizib ketish, quvvat manbai, xotira, ona plata, drayver, hatto zararli dastur — barchasi bir xil belgini beradi. Tajribasiz usta birinchi taxminni tuzatadi va kompyuterni qaytaradi; bir haftadan keyin mijoz yana keladi. Tajribali usta esa <b>tizimli</b> ishlaydi: suhbat, o‘lchov, bir nechta mustaqil test, dalil bilan tashxis, rejali ta’mir va qayta sinov. Bugun aynan shunday ishlaysiz — xuddi Andijondagi haqiqiy servis markazida navbatchi usta kabi.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuterga kompleks texnik xizmat ko‘rsatish jarayonini to‘liq bajarish: buyurtmani qabul qilish, HWiNFO, CrystalDiskInfo va OCCT yordamida apparat diagnostikasini o‘tkazish, nosozliklarni aniqlash va ularning sababini asoslash, ta’mir rejasini tuzish va bajarish, qayta sinov bilan natijani tasdiqlash hamda servis hisobotini rasmiylashtirish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Laboratoriya kompyuteri (yoki o‘qituvchi tayyorlagan «nosoz» stend); HWiNFO, CrystalDiskInfo, OCCT (bepul versiya), ixtiyoriy — CrystalDiskMark, MemTest86; Task Manager, Windows Security; tashqi disk (zaxira uchun); otvertkalar to‘plami, antistatik bilaguzuk, siqilgan havo, termopasta; servis kartasi shakli; shu sahifadagi «Servis ish o‘rni» simulyatori.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Disk sog‘ligi shubhali bo‘lsa (CrystalDiskInfo «Caution» yoki «Bad»), <b>hech qanday og‘ir test va «tuzatish» buyruqlarini ishga tushirmang</b> — avval ma’lumotlarni boshqa tashuvchiga ko‘chiring: har bir qo‘shimcha o‘qish/yozish disk holatini yomonlashtirishi mumkin. OCCT stress-testini harorat va kuchlanishni kuzatgan holda o‘tkazing; harorat xavfli darajaga yetsa yoki tizim beqarorlashsa — testni darhol to‘xtating. Quvvat manbai (PSU) ichini ochmang. Komponentlarni almashtirishdan oldin kompyuterni tarmoqdan uzing va antistatik choralarni ko‘ring. Mijozning shaxsiy fayllarini ko‘rib chiqish, nusxalash yoki tarqatish taqiqlanadi — faqat buyurtmada kelishilgan ish.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma: servis jarayoni bosqichlari, S.M.A.R.T. va OCCT natijalarini o‘qish (10 daqiqa).</li>
+    <li>Real kompyuterda (yoki stendda) qabul varaqasini to‘ldiring va diagnostika ketma-ketligini bajaring (namunaviy topshiriqlar 1–3).</li>
+    <li>«Servis ish o‘rni» simulyatorida ikki buyurtmani tiketdan hisobotgacha olib boring.</li>
+    <li>Mustaqil topshiriqlar va Boss level’ni bajaring.</li>
+    <li>Mustahkamlash savollariga javob bering, servis hisobotini Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli (servis hisoboti)</h3>
+  <ul class="checklist">
+    <li data-pts="1">Servis kartasi: tiket raqami, sana, qurilma, mijoz shikoyati (o‘z so‘zlari bilan), qabul paytidagi holat va savollar javoblari</li>
+    <li data-pts="2">Diagnostika: HWiNFO (yuklamadagi harorat, chastota, throttling, kuchlanishlar), CrystalDiskInfo (Health Status va asosiy atributlar), OCCT (test turi, davomiyligi, xatolar) — ekran rasmlari bilan</li>
+    <li data-pts="1">Tashxis: aniqlangan har bir nosozlik va uning dalili (qaysi ko‘rsatkich)</li>
+    <li data-pts="1">Ta’mir rejasi va bajarilgan ishlar ketma-ketligi (birinchi qadam asoslangan)</li>
+    <li data-pts="1">Qayta sinov natijalari («oldin/keyin» jadvali)</li>
+    <li data-pts="1">Mijozga tavsiyalar va simulyatordagi ikki buyurtma hisoboti</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Tiket (buyurtma, servis kartasi)","d":"Mijoz murojaatining yozma qaydi: raqam, sana, qurilma, shikoyat, kelishilgan ishlar, holat. Ish shu hujjat bilan boshlanadi va tugaydi."},
+   {"t":"S.M.A.R.T.","d":"Disklarning o‘z-o‘zini kuzatish texnologiyasi: atributlar (ID, Current, Worst, Threshold, Raw) orqali disk sog‘ligi haqida ma’lumot beradi."},
+   {"t":"Reallocated Sectors Count (05)","d":"Yomon deb topilib, zaxira sektorlarga ko‘chirilgan sektorlar soni (HDD). Raw qiymati o‘sib borsa — disk yemirilmoqda."},
+   {"t":"Current Pending Sector (C5)","d":"O‘qib bo‘lmagan va qayta taqsimlashni kutayotgan «beqaror» sektorlar. Nolga teng bo‘lmasa — ma’lumot yo‘qotish xavfi bor."},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"Disk va kontroller orasidagi uzatish xatolari. Ko‘pincha disk emas, balki SATA kabel yoki ulagich aybdor."},
+   {"t":"Percentage Used (NVMe)","d":"NVMe SSD resursining ishlab chiqaruvchi baholagan sarflangan qismi (%). 100 ga yaqinlashsa — almashtirishni rejalashtirish kerak."},
+   {"t":"OCCT","d":"Stress-test va monitoring dasturi: CPU, xotira, 3D/VRAM va quvvat (Power — CPU+GPU birga) testlari; hisoblash xatolarini aniqlaydi va sensorlarni kuzatadi."},
+   {"t":"Kuchlanish tushishi (voltage droop)","d":"Yuklama ostida quvvat manbai kuchlanishining pasayishi. ATX me’yori bo‘yicha +12V uchun ruxsat etilgan og‘ish taxminan ±5% (11.40–12.60 V)."},
+   {"t":"Qayta sinov (verification)","d":"Ta’mirdan keyin aynan o‘sha testlar bilan natijani tasdiqlash. Hisobotdagi «oldin/keyin» jadvalining asosi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>15-ma’ruzada modernizatsiya va kompleks diagnostikani nazariy ko‘rdingiz; 7, 8, 15 va 20-laboratoriyalarda CrystalDiskInfo, OCCT va HWiNFO bilan alohida ishladingiz. Endi ularni bitta jarayonga birlashtiramiz.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 120" role="img" aria-label="Servis jarayoni bosqichlari" style="width:100%;height:auto">
+      <g font-family="Fira Code,monospace" font-size="11" text-anchor="middle">
+        <g fill="rgba(74,222,128,.14)" stroke="#4ADE80"><rect x="5" y="30" width="110" height="50" rx="10"/><rect x="130" y="30" width="110" height="50" rx="10"/><rect x="255" y="30" width="110" height="50" rx="10"/><rect x="380" y="30" width="110" height="50" rx="10"/><rect x="505" y="30" width="110" height="50" rx="10"/><rect x="630" y="30" width="125" height="50" rx="10"/></g>
+        <g fill="currentColor"><text x="60" y="52">1. Qabul</text><text x="60" y="68" opacity=".7">tiket, savollar</text>
+        <text x="185" y="52">2. Ko‘rik</text><text x="185" y="68" opacity=".7">tashqi, ichki</text>
+        <text x="310" y="52">3. Diagnostika</text><text x="310" y="68" opacity=".7">HWiNFO·CDI·OCCT</text>
+        <text x="435" y="52">4. Tashxis</text><text x="435" y="68" opacity=".7">dalillar</text>
+        <text x="560" y="52">5. Ta’mir</text><text x="560" y="68" opacity=".7">reja, kelishuv</text>
+        <text x="692" y="52">6. Sinov+hisobot</text><text x="692" y="68" opacity=".7">oldin/keyin</text></g>
+        <g stroke="#FACC15" stroke-width="2"><line x1="115" y1="55" x2="130" y2="55"/><line x1="240" y1="55" x2="255" y2="55"/><line x1="365" y1="55" x2="380" y2="55"/><line x1="490" y1="55" x2="505" y2="55"/><line x1="615" y1="55" x2="630" y2="55"/></g>
+        <text x="380" y="105" fill="currentColor" opacity=".75">Disk shubhali bo‘lsa — 3-bosqichdan oldin ham ma’lumotlarni saqlash ustuvor!</text>
+      </g>
+    </svg>
+    <figcaption>21.1-rasm. Kompleks texnik xizmat ko‘rsatish jarayoni</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">21.1-jadval. CrystalDiskInfo: asosiy atributlar va talqin</div>
+  <table><thead><tr><th>ID</th><th>Atribut</th><th>Raw qiymati nimani bildiradi</th><th>Xavotir belgisi</th></tr></thead><tbody>
+    <tr><td>05</td><td>Reallocated Sectors Count</td><td>qayta taqsimlangan yomon sektorlar</td><td>&gt; 0 va o‘sib borsa</td></tr>
+    <tr><td>C5</td><td>Current Pending Sector Count</td><td>o‘qilmay qolgan beqaror sektorlar</td><td>&gt; 0</td></tr>
+    <tr><td>C6</td><td>Uncorrectable Sector Count</td><td>tuzatib bo‘lmagan xatolar</td><td>&gt; 0</td></tr>
+    <tr><td>C7</td><td>UltraDMA CRC Error Count</td><td>uzatish xatolari (kabel/ulagich)</td><td>o‘sib borsa — kabelni almashtirish</td></tr>
+    <tr><td>09 / 0C</td><td>Power-On Hours / Power Cycle Count</td><td>ishlagan soatlar / yoqilishlar soni</td><td>disk yoshi haqida ma’lumot</td></tr>
+    <tr><td>NVMe</td><td>Percentage Used, Available Spare, Media and Data Integrity Errors, Critical Warning</td><td>resurs sarfi, zaxira bloklar, ma’lumot xatolari, ogohlantirishlar</td><td>Percentage Used yuqori; Integrity Errors &gt; 0; Critical Warning ≠ 0</td></tr>
+  </tbody></table></div>
+  <p>CrystalDiskInfo umumiy holatni <b>Health Status</b> bilan ko‘rsatadi: <b>Good</b> (ko‘k), <b>Caution</b> (sariq), <b>Bad</b> (qizil), <b>Unknown</b> (kulrang). SSD’larda holat yonida foiz ham bo‘ladi. Raw qiymatlar standart sozlamada <b>o‘n oltilik</b> (hex) ko‘rinishda chiqadi: masalan, <code>000000000030</code> = 48.</p>
+  <div class="table-wrap"><div class="cap">21.2-jadval. OCCT natijasidan tashxisga</div>
+  <table><thead><tr><th>Kuzatuv</th><th>Ehtimoliy sabab</th></tr></thead><tbody>
+    <tr><td>CPU testida hisoblash xatolari, harorat me’yorda</td><td>protsessor/plata kuchlanishi beqaror, haddan tashqari tezlashtirish (overclock)</td></tr>
+    <tr><td>Memory testida xatolar</td><td>RAM moduli, XMP/EXPO profil sozlamalari, slot kontakti</td></tr>
+    <tr><td>Power testida kompyuter birdan o‘chadi/qayta yuklanadi, +12V sezilarli tushadi</td><td>quvvat manbai yuklamani ko‘tarmayapti (quvvati yetarli emas yoki eskirgan)</td></tr>
+    <tr><td>Har qanday testda harorat chegaraga yetib, chastota tushadi</td><td>sovutish (15-laboratoriya)</td></tr>
+    <tr><td>3D/VRAM testida artefaktlar yoki xatolar</td><td>videokarta (GPU yoki uning xotirasi), uning sovutishi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Eslatma:</b> HWiNFO va OCCT ko‘rsatadigan kuchlanishlar plata sensorlaridan olinadi va taxminiy. Agar dasturda +12V 11.2 V ko‘rsatilsa, buni multimetr bilan tasdiqlash yoki ma’lum soz quvvat manbai bilan almashtirib sinash — professional yondashuv.</div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"CrystalDiskInfo «Caution» ko‘rsatsa, birinchi navbatda diskni chkdsk /r bilan «davolash» kerak.","a":false,"e":"Og‘ir tekshiruvlar yemirilayotgan diskni tezroq ishdan chiqarishi mumkin. Birinchi qadam — ma’lumotlarni ko‘chirish."},
+   {"s":"UltraDMA CRC xatolari ko‘pincha SATA kabel yoki ulagich bilan bog‘liq.","a":true,"e":"Kabelni almashtirgach, atribut o‘sishdan to‘xtasa — muammo hal bo‘lgan."},
+   {"s":"Bitta kompyuterda bir vaqtning o‘zida ikki xil nosozlik bo‘lishi mumkin.","a":true,"e":"Masalan, eski HDD va zaif PSU. Shuning uchun diagnostika birinchi topilma bilan to‘xtatilmaydi."},
+   {"s":"OCCT Power testi paytida kompyuter o‘chib qolsa, bu albatta protsessor nosozligi.","a":false,"e":"Ko‘pincha quvvat manbai yuklamani ko‘tara olmaydi; harorat va boshqa ko‘rsatkichlar bilan solishtirish kerak."},
+   {"s":"Ta’mirdan keyingi qayta sinov hisobotning majburiy qismi.","a":true,"e":"Aks holda muammo bartaraf etilganini isbotlab bo‘lmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kompleks xizmat" data-sub="21.1-mavzu">
+  <h2>Kompleks texnik xizmat ko‘rsatish: kompyuterni diagnostika qilish, nosozlikni aniqlash va bartaraf etish. (HWiNFO, CrystalDiskInfo, OCCT dasturlari misolida)</h2>
+  <p class="lead-p">Avval real kompyuterda diagnostika ketma-ketligini bajaramiz, keyin simulyatorda ikki mijoz buyurtmasini to‘liq yopamiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Qabul va tashqi ko‘rik</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tiket oching</div><p>Raqam, sana, mijoz (laboratoriyada — shartli), qurilma turi va modeli, seriya raqami, butlanganligi (zaryadlovchi, sumka). Shikoyatni <b>mijoz so‘zlari bilan</b> yozing.</p></li>
+    <li><div class="st-title">Savollar bering</div><p>Qachondan beri? Qanday sharoitda (yuklama, issiq, yoqishda)? Oxirgi o‘zgarishlar (yangi dastur, drayver, yiqilish, suyuqlik)? Ovoz, hid, xato xabarlari? <b>Muhim ma’lumotlar bormi va zaxira nusxasi bormi?</b> Parol/kirish kerakmi (kelishilgan holda)?</p></li>
+    <li><div class="st-title">Tashqi ko‘rik</div><p>Korpus va ulagichlar shikastlanganmi, havo teshiklari changmi, shishgan batareya belgisi (noutbuk korpusi ko‘tarilgan) yo‘qmi, ventilyator ovozi. Topilmalarni rasm bilan qayd eting.</p></li>
+    <li><div class="st-title">Kelishuv</div><p>Diagnostika muddati va mijoz roziligi bilan qilinadigan ishlar chegarasi (masalan, «qism almashtirishdan oldin qo‘ng‘iroq qilinadi») kartaga yoziladi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Diagnostika ketma-ketligi</h3>
+  <ol class="steps">
+    <li><div class="st-title">CrystalDiskInfo — birinchi</div><p>Disk holatini <b>birinchi</b> tekshiring: u yengil va diskni yuklamaydi. Har bir disk uchun Health Status, harorat, Power On Hours va 05, C5, C6, C7 (yoki NVMe atributlari). «Caution/Bad» bo‘lsa — darhol ma’lumotlarni saqlashga o‘ting, og‘ir testlarni keyinga qoldiring.</p></li>
+    <li><div class="st-title">HWiNFO — idle</div><p>Sensors-only: idle harorat, kuchlanishlar, ventilyatorlar. Reset bosing va oynani ochiq qoldiring — u OCCT davomida Max/Min qiymatlarni yig‘adi.</p></li>
+    <li><div class="st-title">OCCT — bosqichma-bosqich</div><p>Avval qisqa <b>CPU</b> testi (10–15 daqiqa), keyin <b>Memory</b>, so‘ng (zarur bo‘lsa) <b>3D</b> va oxirida eng og‘ir <b>Power</b> testi. Har biridan keyin xatolar soni, maksimal harorat va minimal kuchlanishni yozing. Test xato topsa, OCCT uni qayd etadi (sozlamaga qarab testni to‘xtatadi).</p></li>
+    <li><div class="st-title">Natijalarni birlashtiring</div><p>Har bir topilma uchun: qaysi asbob, qaysi ko‘rsatkich, qanday qiymat va me’yor bilan farqi. Bitta belgiga bitta sabab yozmaslik uchun barcha testlarni oxirigacha tahlil qiling.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>CrystalDiskInfo — namunaviy ko‘rinish (soddalashtirilgan)</span></div><pre>Health Status : Caution                    Temperature : 41 °C
+Interface     : Serial ATA   Transfer Mode : SATA/600 | SATA/600
+Power On Hours: 21384 hours  Power On Count: 3120 count
+
+ID  Attribute Name                 Current Worst Threshold  Raw Values
+01  Read Error Rate                    117    99        6   000007A3B2C1
+05  Reallocated Sectors Count          100   100       36   000000000030
+09  Power-On Hours                      76    76        0   000000005388
+C5  Current Pending Sector Count       100   100        0   000000000010
+C6  Uncorrectable Sector Count         100   100        0   000000000002
+C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></div>
+  <p>O‘qing: 05 Raw = 0x30 = <b>48</b> qayta taqsimlangan sektor, C5 = 0x10 = <b>16</b> beqaror sektor, C6 = <b>2</b> tuzatib bo‘lmagan xato. Current qiymatlar hali Threshold’dan yuqori, lekin Raw &gt; 0 — CrystalDiskInfo shuning uchun «Caution» beradi. C7 = 0 — kabel aybdor emas. Xulosa: disk yemirilmoqda, ma’lumotlarni zudlik bilan ko‘chirish va diskni almashtirish kerak.</p>
+
+  <h3>Namunaviy topshiriq 3. Ta’mir, qayta sinov va hisobot</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ma’lumotlar xavfsizligi</div><p>Disk shubhali bo‘lsa — birinchi ish ma’lumotlarni tashqi diskka ko‘chirish yoki diskning tasvirini olish (17-laboratoriya). Mijoz bilan kelishib, eng muhim papkalardan boshlang.</p></li>
+    <li><div class="st-title">Mijoz bilan kelishing</div><p>Tashxis, almashtiriladigan qismlar va taxminiy muddatni ayting; roziligini kartaga yozing.</p></li>
+    <li><div class="st-title">Ta’mir</div><p>Qismlarni almashtirish, tozalash, termopasta, OT/ma’lumotlarni yangi diskka ko‘chirish (klon yoki tasvirdan tiklash), drayverlarni tekshirish.</p></li>
+    <li><div class="st-title">Qayta sinov</div><p>Aynan o‘sha testlar: CrystalDiskInfo (yangi disk Good), OCCT (xatosiz, kompyuter o‘chmaydi), HWiNFO (harorat va kuchlanishlar me’yorda). «Oldin/keyin» jadvali.</p></li>
+    <li><div class="st-title">Hisobot va topshirish</div><p>Bajarilgan ishlar, almashtirilgan qismlar (eskisi mijozga qaytariladi yoki uning roziligi bilan utilizatsiya), tavsiyalar va kafolat shartlari. Mijozga qurilma ishini ko‘rsatib topshiring.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: «Servis ish o‘rni» — tiketdan hisobotgacha</h3>
+  <p>Ikki buyurtma. Har birida 5 bosqich: <b>Qabul → Diagnostika → Ta’mir rejasi → Qayta sinov → Hisobot</b>. Keyingi bosqich oldingisi to‘g‘ri bajarilgandagina ochiladi. Diagnostika bosqichida uchala asbobning natijasini oching va <b>barcha</b> to‘g‘ri topilmalarni (va faqat ularni) belgilang.</p>
+  <div class="card" id="a21-svc">
+    <style>
+      #a21-svc .a21-orders{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a21-svc .a21-orders button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a21-svc .a21-orders button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a21-svc .a21-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 10px}
+      #a21-svc .a21-steps span{padding:6px 4px;border-radius:8px;text-align:center;font:600 11px var(--f-mono);background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+      #a21-svc .a21-steps span.cur{border-color:var(--accent);color:var(--text)}
+      #a21-svc .a21-steps span.done{background:rgba(52,211,153,.18);color:var(--ok);border-color:var(--ok)}
+      @media (max-width:560px){#a21-svc .a21-steps span{font-size:9.5px}}
+      #a21-svc .a21-ticket{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin-bottom:10px;font-size:.95rem}
+      #a21-svc .a21-body ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+      #a21-svc .a21-body li label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+      #a21-svc .a21-body li label.ans{border-color:var(--info)}
+      #a21-svc .a21-body li small{display:block;color:var(--info);margin-top:3px}
+      #a21-svc .a21-tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+      #a21-svc .a21-tools button.seen{box-shadow:inset 0 -3px 0 var(--info)}
+      #a21-svc .a21-panel{background:#05080F;color:#CFFFE3;font:12.5px/1.45 var(--f-mono);border-radius:12px;padding:10px 12px;white-space:pre;overflow-x:auto;border:1px solid var(--code-line);min-height:60px}
+      #a21-svc select,#a21-svc input[type=text]{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit}
+      #a21-svc .a21-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #a21-svc .a21-rep{margin-top:10px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px dashed var(--accent);font-size:.93rem}
+      #a21-svc .a21-rep table{width:100%;border-collapse:collapse;margin:6px 0}
+      #a21-svc .a21-rep td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+      #a21-svc .a21-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      @media (max-width:560px){#a21-svc .a21-g2{grid-template-columns:1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Servis ish o‘rni <span class="a21-score" style="float:right;font:600 .9rem var(--f-mono)">0 / 2 buyurtma yopildi</span></h4>
+    <div class="a21-orders"></div>
+    <div class="a21-steps"><span>1. Qabul</span><span>2. Diagnostika</span><span>3. Reja</span><span>4. Qayta sinov</span><span>5. Hisobot</span></div>
+    <div class="a21-ticket"></div>
+    <div class="a21-body"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a21-chk" type="button">:ik-tekshir: Bosqichni tekshirish</button><button class="btn sm a21-next" type="button" disabled>Keyingi bosqich :ik-oldinga:</button></div>
+    <div class="a21-out">Buyurtmani tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a21-svc'); if(!w) return;
+    var O=[
+      {id:'TX-2611-014',dev:'Ish stoli kompyuteri (buxgalteriya), Intel Core i5, 8 GB RAM, HDD 1 TB, PSU 400 W (nomi noma’lum), diskret videokarta',
+       comp:'«Og‘irroq dastur ochsam yoki hisobot chiqarsam, kompyuter birdan o‘chib qayta yonadi. Fayllar sekin ochiladi, ichidan «chiq-chiq» ovozi keladi. 1C bazasi shu kompyuterda.»',
+       q:[['Muammo qachondan beri va qanchalik tez-tez?',1,'Taxminan bir oydan beri, kuniga 2–3 marta, oxirgi haftada ko‘paygan.'],['Oxirgi paytda yangi qurilma yoki dastur o‘rnatildimi?',1,'Ikki oy oldin kuchliroq videokarta o‘rnatilgan (quvvat manbai o‘zgarmagan).'],['Muhim ma’lumotlar bormi va zaxira nusxasi bormi?',1,'1C bazasi va hujjatlar — zaxira yo‘q!'],['O‘chishdan oldin ekranda xabar yoki ovoz bo‘ladimi?',1,'Hech qanday xabar yo‘q — xuddi rozetkadan sug‘urilgandek o‘chadi.'],['Korpus qaysi rangda?',0,''],['Mijoz qaysi brauzerni yoqtiradi?',0,'']],
+       tools:{
+        cdi:'CrystalDiskInfo — Disk 0 (HDD, 1 TB)\nHealth Status : Caution        Temperature : 43 °C\nPower On Hours: 31 260 hours    Power On Count: 4 410 count\n\nID  Attribute Name                 Cur Worst Thr  Raw Values\n05  Reallocated Sectors Count      98   98   36  0000000000A8\n09  Power-On Hours                 65   65    0  000000007A1C\nC5  Current Pending Sector Count  100  100    0  000000000018\nC6  Uncorrectable Sector Count    100  100    0  000000000006\nC7  UltraDMA CRC Error Count      200  200    0  000000000000',
+        hw:'HWiNFO — Sensors (OCCT CPU testi, 15 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               74 °C     36 °C    78 °C    69 °C\nThermal Throttling        No        No       No\nCore Clocks (avg)         3 700 MHz           3 900 MHz\nGPU Temperature           49 °C     38 °C    51 °C\n+12V                      11.86 V   11.79 V  12.10 V\n+5V                       5.04 V    5.01 V   5.08 V\nCPU Fan                   1 640 RPM          1 720 RPM',
+        occt:'OCCT — natijalar\nCPU (15 daq)      : xatolar 0, harorat max 78 °C\nMemory (15 daq)   : xatolar 0\nPower (CPU+GPU)   : 3 daq 40 s da tizim kutilmaganda qayta yuklandi\n                    oxirgi qayd: +12V min 11.21 V (sensor, taxminiy)\nEslatma: 3D testida yolg‘iz o‘zi 8 daq barqaror, +12V min 11.62 V'},
+       f:[['HDD yemirilmoqda: 05, C5, C6 Raw > 0, holat «Caution»',1],['Quvvat manbai CPU+GPU yuklamasida +12V ni ushlay olmaydi (≈11.2 V, qayta yuklanish)',1],['Protsessor qizib throttling qilmoqda',0],['Operativ xotira modulida xatolar bor',0],['SATA kabel nosoz (C7 xatolari)',0],['Videokarta qizib ketgan',0]],
+       a:[['backup','Mijoz ma’lumotlarini (1C bazasi, hujjatlar) tashqi diskka zudlik bilan ko‘chirish',2],['ssd','HDD ni SSD ga almashtirish, tizimni klonlash yoki tasvirdan tiklash',2],['psu','Yangi videokarta bilan yetarli quvvatli, sifatli PSU o‘rnatish',2],['clean','Korpusni changdan profilaktik tozalash',1],['chk','chkdsk /r bilan HDD ni «davolab», shu diskda qoldirish',-1],['ram','RAM modullarini almashtirish',-1],['os','Birinchi qadam sifatida Windows’ni qayta o‘rnatish',-1],['volt','BIOS’da protsessor kuchlanishini oshirish',-1]],
+       first:'backup',
+       retest:'Qayta sinov (yangi SSD + yangi PSU):\nCrystalDiskInfo (SSD) : Health Status Good (100 %), 41 °C\nOCCT Power (CPU+GPU) : 30 daq, xatolar 0, qayta yuklanish yo‘q\nHWiNFO +12V          : min 11.94 V, max 12.06 V\nCPU Package max      : 77 °C, Throttling: No\n1C bazasi va hujjatlar: ochildi, butun',
+       res:'full',rec:['Muhim ma’lumotlar uchun haftalik avtomatik zaxira (3-2-1) yo‘lga qo‘yilsin.','Yangi qurilma qo‘shishdan oldin quvvat manbai zaxirasi hisoblansin.','Har 6 oyda CrystalDiskInfo bilan disk holati tekshirilsin.']},
+      {id:'TX-2611-022',dev:'Noutbuk (talaba), 16 GB RAM (2×8 GB, almashtiriladigan), NVMe SSD 512 GB, 3 yillik',
+       comp:'«O‘yinda 20 daqiqadan keyin FPS keskin tushadi, ventilyator juda baland. Ba’zan ko‘k ekran chiqadi: MEMORY_MANAGEMENT. Diplom ishim shu noutbukda.»',
+       q:[['Ko‘k ekran qachon chiqadi va qanday kod bilan?',1,'Asosan o‘yin yoki ko‘p tab paytida; kod — MEMORY_MANAGEMENT.'],['Noutbuk qayerda va qanday sirtda ishlatiladi?',1,'Ko‘pincha karavotda; hech qachon tozalanmagan.'],['Yaqinda xotira yoki boshqa qism qo‘shildimi?',1,'Yarim yil oldin do‘kondan qo‘shimcha 8 GB modul qo‘yilgan.'],['Muhim ma’lumotlar bormi va zaxira nusxasi bormi?',1,'Diplom ishi — faqat Google Drive’da eski nusxa bor.'],['Noutbukning sumkasi bormi?',0,''],['Qaysi o‘yinlarni yoqtiradi?',0,'']],
+       tools:{
+        cdi:'CrystalDiskInfo — Disk 0 (NVMe, 512 GB)\nHealth Status : Good (96 %)      Temperature : 46 °C\nPower On Hours: 6 120 hours      Power On Count: 1 480 count\n\nID  Attribute Name                          Raw Values\n01  Critical Warning                        000000000000\n03  Available Spare                         000000000064\n05  Percentage Used                         000000000004\n0E  Media and Data Integrity Errors         000000000000\n0D  Unsafe Shutdowns                        00000000002F',
+        hw:'HWiNFO — Sensors (o‘yin, 25 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               99 °C     47 °C    100 °C   91 °C\nThermal Throttling        Yes       No       Yes\nCore Clocks (avg)         1 900 MHz           4 200 MHz\nGPU Temperature           87 °C     45 °C    88 °C\nCPU Fan                   5 900 RPM          6 000 RPM\nBattery / AC              AC adapter, 19.5 V',
+        occt:'OCCT — natijalar\nCPU (10 daq)       : xatolar 0, 2-daqiqadan throttling, max 100 °C\nMemory (20 daq)    : xatolar 7 (dastlabki 6 daqiqada)\n                     Memory testi XMP o‘chiq holatda ham xato berdi\nPower              : o‘tkazilmadi (harorat sababli)\nQo‘shimcha: MemTest86 bilan modullar alohida sinalganda\n            2-slotdagi (qo‘shilgan) modulda xatolar, 1-modul xatosiz'},
+       f:[['Protsessor qizib throttling qilmoqda (99–100 °C, chastota 1.9 GHz)',1],['Qo‘shilgan RAM moduli nosoz (OCCT va MemTest86 xatolari)',1],['NVMe SSD yemirilmoqda',0],['Quvvat adapteri kuchlanishni ushlamayapti',0],['Unsafe Shutdowns (0D) qiymati diskni almashtirishni talab qiladi',0],['Zararli dastur protsessorni yuklayapti',0]],
+       a:[['backup','Diplom ishi va muhim fayllarni zudlik bilan zaxiralash',2],['cool','Sovutish tizimini tozalash va termopastani almashtirish',2],['ram','Nosoz RAM modulini almashtirish (mos turdagi yangi modul)',2],['advice','Noutbukni qattiq sirtda ishlatish bo‘yicha tavsiya berish',1],['nvme','NVMe SSD ni almashtirish',-1],['os','Windows’ni qayta o‘rnatish',-1],['fan','Ventilyatorni BIOS’da minimal tezlikka qo‘yish (shovqin uchun)',-1],['pagefile','Sahifalash faylini o‘chirib qo‘yish',-1]],
+       first:'backup',
+       retest:'Qayta sinov (tozalangan sovutish + yangi RAM moduli):\nHWiNFO (o‘yin 30 daq) : CPU Package max 86 °C, Throttling: No, chastota barqaror\nOCCT Memory (30 daq)  : xatolar 0\nMemTest86 (1 to‘liq o‘tish) : xatolar 0\n3 kunlik foydalanish  : ko‘k ekran yo‘q (mijoz bilan qo‘ng‘iroq)',
+       res:'full',rec:['Noutbukni yumshoq sirtda ishlatmaslik, kerak bo‘lsa sovutish taglik.','Har yili sovutish tizimini profilaktik tozalash.','Xotira qo‘shishda modullar mosligi (tur, chastota, kuchlanish) tekshirilsin; diplom ishi uchun muntazam zaxira.']}
+    ];
+    var cur=0, stg=0, st=[{},{}], closed={}, seen={};
+    var orders=w.querySelector('.a21-orders'), body=w.querySelector('.a21-body'), out=w.querySelector('.a21-out'), nx=w.querySelector('.a21-next');
+    O.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'-buyurtma ('+o.id+')';b.addEventListener('click',function(){pick(k);});orders.appendChild(b);});
+    function steps(){[].forEach.call(w.querySelectorAll('.a21-steps span'),function(s,i){s.className=(i<stg||(closed[cur]&&i<=4))?'done':(i===stg?'cur':'');});}
+    function pick(k){cur=k;stg=st[k].stg||0;seen={};[].forEach.call(orders.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!closed[j]);});
+      var o=O[k];w.querySelector('.a21-ticket').innerHTML='<b>Tiket '+o.id+'</b> · '+o.dev+'<br><b>Shikoyat:</b> '+o.comp;render();}
+    function list(arr,name){return '<ul>'+arr.map(function(x,i){return '<li><label><input type="checkbox" name="'+name+'" value="'+i+'"> <span>'+x[0]+'</span></label></li>';}).join('')+'</ul>';}
+    function render(){var o=O[cur];steps();nx.disabled=true;out.style.border='';
+      if(stg===0){body.innerHTML='<b>1. Qabul.</b> Diagnostika uchun muhim savollarni belgilang (keraksizlarini emas):'+list(o.q,'q');out.textContent='Savollarni tanlab, tekshiring.';}
+      else if(stg===1){body.innerHTML='<b>2. Diagnostika.</b> Asboblarni ishga tushiring (uchalasini ham):<div class="a21-tools"><button class="btn sm" type="button" data-t="cdi">CrystalDiskInfo</button><button class="btn sm" type="button" data-t="hw">HWiNFO</button><button class="btn sm" type="button" data-t="occt">OCCT</button></div><div class="a21-panel">Natija shu yerda chiqadi.</div><p style="margin:10px 0 0"><b>Topilmalar</b> — barcha to‘g‘rilarini belgilang:</p>'+list(o.f,'f');
+        [].forEach.call(body.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');seen[t]=1;b.classList.add('seen');body.querySelector('.a21-panel').textContent=o.tools[t];});});
+        out.textContent='Uchala asbob natijasini o‘qing, so‘ng topilmalarni belgilang.';}
+      else if(stg===2){body.innerHTML='<b>3. Ta’mir rejasi.</b> Bajariladigan ishlarni belgilang:'+list(o.a,'a')+'<label>Birinchi bajariladigan ish:<select class="a21-first"><option value="">— tanlang —</option>'+o.a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';out.textContent='Rejani tuzib, tekshiring.';}
+      else if(stg===3){body.innerHTML='<b>4. Qayta sinov.</b><div class="a21-panel">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><label style="display:block;margin-top:8px">Natija bo‘yicha xulosa:<select class="a21-res"><option value="">— tanlang —</option><option value="full">Barcha nosozliklar bartaraf etildi, qurilma topshirishga tayyor</option><option value="part">Qisman bartaraf etildi, qo‘shimcha ta’mir kerak</option><option value="no">Muammo saqlanib qolgan</option></select></label>';out.textContent='Qayta sinov natijasini o‘qib, xulosa tanlang.';}
+      else {body.innerHTML='<b>5. Hisobot.</b><div class="a21-g2"><label>Usta (F.I.Sh.):<input type="text" class="a21-who" placeholder="masalan, Aliyev Sardor"></label><label>Guruh:<input type="text" class="a21-grp" placeholder="masalan, 301-guruh"></label></div><div class="a21-rep-wrap"></div>';out.textContent='Ma’lumotlarni kiriting va «Bosqichni tekshirish» — hisobot yaratiladi.';
+        if(closed[cur]) build();}
+    }
+    function checked(name){return [].map.call(body.querySelectorAll('input[name='+name+']:checked'),function(i){return +i.value;});}
+    function build(){var o=O[cur], who=(body.querySelector('.a21-who')||{}).value||'—', grp=(body.querySelector('.a21-grp')||{}).value||'—';
+      var F=o.f.filter(function(x){return x[1];}).map(function(x){return '<li>'+x[0]+'</li>';}).join('');
+      var A=(st[cur].acts||[]).map(function(i){return '<li>'+o.a[i][1]+'</li>';}).join('');
+      var d=new Date(), ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+      body.querySelector('.a21-rep-wrap').innerHTML='<div class="a21-rep"><b>SERVIS HISOBOTI · '+o.id+'</b> · '+ds+'<table><tr><td>Qurilma</td><td>'+o.dev+'</td></tr><tr><td>Shikoyat</td><td>'+o.comp+'</td></tr><tr><td>Diagnostika</td><td>CrystalDiskInfo, HWiNFO, OCCT (natijalar ilovada)</td></tr><tr><td>Tashxis</td><td><ul>'+F+'</ul></td></tr><tr><td>Bajarilgan ishlar</td><td><ol>'+A+'</ol></td></tr><tr><td>Qayta sinov</td><td style="white-space:pre-wrap;font-family:var(--f-mono);font-size:.85rem">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td></tr><tr><td>Tavsiyalar</td><td><ul>'+o.rec.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></td></tr><tr><td>Usta</td><td>'+who.replace(/</g,'&lt;')+' ('+grp.replace(/</g,'&lt;')+')</td></tr></table><small>Hisobotni ekran rasmi sifatida saqlang yoki matnini nusxalab, o‘z servis kartangizga qo‘shing.</small></div>';}
+    w.querySelector('.a21-chk').addEventListener('click',function(){var o=O[cur],ok=false,msg='';
+      if(stg===0){var c=checked('q'),need=o.q.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
+        var miss=need.filter(function(i){return c.indexOf(i)<0;}).length, extra=c.filter(function(i){return !o.q[i][1];}).length;
+        [].forEach.call(body.querySelectorAll('input[name=q]'),function(i){var x=o.q[+i.value];if(i.checked&&x[1]){var lb=i.parentNode;lb.classList.add('ans');if(!lb.querySelector('small'))lb.querySelector('span').insertAdjacentHTML('beforeend','<small>Mijoz: '+x[2]+'</small>');}});
+        ok=!miss&&!extra; msg=ok?':ik-ok: Yaxshi suhbat! Javoblarni o‘qing — ular tashxisga yo‘l ko‘rsatadi (ayniqsa zaxira masalasi).':':ik-xato: '+(miss?miss+' ta muhim savol berilmadi. ':'')+(extra?extra+' ta savol diagnostikaga aloqasiz. ':'');}
+      else if(stg===1){ if(!(seen.cdi&&seen.hw&&seen.occt)){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval uchala asbobning natijasini oching.';return;}
+        var c2=checked('f'),need2=o.f.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
+        var miss2=need2.filter(function(i){return c2.indexOf(i)<0;}).length, extra2=c2.filter(function(i){return !o.f[i][1];}).length;
+        ok=!miss2&&!extra2; msg=ok?':ik-ok: Tashxis to‘g‘ri: '+need2.length+' ta mustaqil nosozlik topildi va har biri dalillangan.':':ik-xato: '+(miss2?miss2+' ta haqiqiy nosozlik e’tibordan chetda qoldi. ':'')+(extra2?extra2+' ta topilma dalillar bilan tasdiqlanmaydi (raqamlarni qayta o‘qing: Raw, Max, xatolar soni). ':'');}
+      else if(stg===2){var c3=checked('a'),fs=(body.querySelector('.a21-first')||{}).value;
+        var miss3=o.a.filter(function(x,i){return x[2]===2&&c3.indexOf(i)<0;}).length, bad3=c3.filter(function(i){return o.a[i][2]<0;});
+        ok=!miss3&&!bad3.length&&fs===o.first&&c3.indexOf(o.a.map(function(x){return x[0];}).indexOf(o.first))>=0;
+        if(ok){st[cur].acts=c3.slice().sort(function(a,b){return (o.a[a][0]===o.first?-1:0)-(o.a[b][0]===o.first?-1:0);});}
+        msg=ok?':ik-ok: Reja to‘g‘ri: avval mijoz ma’lumotlari, keyin sababni bartaraf etuvchi ishlar.':':ik-xato: '+(miss3?miss3+' ta zarur ish rejada yo‘q. ':'')+(bad3.length?'Rejada zararli yoki keraksiz ish bor: «'+o.a[bad3[0]][1]+'». ':'')+(fs!==o.first?'Birinchi qadamni qayta o‘ylang: disk yoki tizim beqaror bo‘lsa, eng qimmatli narsa nima? ':'');}
+      else if(stg===3){var r=(body.querySelector('.a21-res')||{}).value; ok=r===o.res; msg=ok?':ik-ok: To‘g‘ri — barcha testlar xatosiz, belgilar yo‘qolgan.':':ik-xato: Qayta sinov raqamlarini o‘qing: xatolar soni, harorat, kuchlanish, qayta yuklanish.';}
+      else {build();ok=true;closed[cur]=true;orders.children[cur].classList.add('ok');var n=Object.keys(closed).length;w.querySelector('.a21-score').textContent=n+' / 2 buyurtma yopildi';msg=':ik-kubok: Buyurtma yopildi! Hisobot tayyor.'+(n===2?' <b>Ikkala buyurtma yopildi — ekran rasmlarini hisobotga qo‘shing.</b>':'');steps();}
+      out.style.border='1px solid '+(ok?'var(--ok)':'var(--bad)');out.innerHTML=msg;nx.disabled=!(ok&&stg<4);});
+    nx.addEventListener('click',function(){if(stg<4){stg++;st[cur].stg=stg;render();}});
+    pick(0);
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Usta qarorini oldindan ayting"><script type="application/json">
+  [{"t":"CRC xatolari o‘smoqda","task":"<p>CrystalDiskInfo: Health Status Good, 05 = 0, C5 = 0, lekin C7 (UltraDMA CRC Error Count) bir haftada 12 dan 340 ga o‘sdi. Kompyuter ba’zan bir necha soniya «qotadi».</p>","predict":{"q":"Birinchi amal?","o":["SATA kabelni (va ulagichni) almashtirib, C7 o‘sishini kuzatish","Diskni darhol almashtirish","Windows’ni qayta o‘rnatish","RAM ni almashtirish"],"a":0},"result":"SATA kabelni almashtirish","why":"CRC — uzatish xatolari, disk yuzasi emas. Kabel almashtirilgach atribut o‘sishdan to‘xtasa — muammo hal.","more":"C7 qiymati kamaymaydi (u hisoblagich) — muhimi, endi o‘smasligi."},
+   {"t":"Faqat Power testida o‘chish","task":"<p>OCCT CPU — 30 daq xatosiz, 3D — 30 daq xatosiz, Power (CPU+GPU birga) — 4 daqiqada kompyuter o‘chdi. Harorat har doim me’yorda.</p>","predict":{"q":"Eng ehtimoliy aybdor?","o":["Quvvat manbai (umumiy yuklamani ko‘tara olmaydi)","Protsessor","Videokarta","Disk"],"a":0},"result":"Quvvat manbai","why":"Har bir komponent alohida barqaror, faqat ularning yig‘indi iste’moli PSU imkoniyatidan oshganda o‘chish — tipik PSU manzarasi.","more":"Tasdiqlash: ma’lum soz va yetarli quvvatli PSU bilan sinab ko‘rish."},
+   {"t":"Caution va chkdsk","task":"<p>HDD «Caution», Pending = 24. Hamkasbingiz: «Keling, chkdsk /r ni ishga tushiraylik, u yomon sektorlarni tuzatadi».</p>","predict":{"q":"To‘g‘ri yondashuv?","o":["Avval ma’lumotlarni ko‘chirish/tasvir olish, keyin diskni almashtirish","chkdsk /r ni darhol ishga tushirish","Diskni defragmentatsiya qilish","Hech narsa qilmaslik"],"a":0},"result":"Avval ma’lumotlar","why":"chkdsk /r butun diskni o‘qib chiqadi — yemirilayotgan diskka katta yuklama. Ma’lumot yo‘qolishi xavfi oshadi.","more":"Diskdan nusxa olishda avval eng muhim fayllar (mijoz bilan kelishib) ko‘chiriladi."},
+   {"t":"Ikki nosozlik","task":"<p>Noutbukda throttling (100 °C) bor va RAM testida xatolar bor. Usta faqat termopastani almashtirdi.</p>","predict":{"q":"Natija?","o":["FPS tushishi yo‘qoladi, lekin ko‘k ekranlar davom etadi","Hammasi tuzaladi","Hech narsa o‘zgarmaydi","Noutbuk yonmaydi"],"a":0},"result":"Qisman tuzalish","why":"Ikkita mustaqil sabab — ikkita ta’mir. Qayta sinovda Memory testi baribir xato beradi.","more":"Shuning uchun diagnostika birinchi topilma bilan to‘xtamaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1-topshiriq — «Servis ish o‘rni»da; qolganlari shu yerda avtomatik tekshiriladi, 7-topshiriq — real kompyuterda.</p>
+  <div class="callout note"><b>1-topshiriq.</b> «Servis ish o‘rni» simulyatorida ikkala buyurtmani to‘liq yoping (2 / 2) va ikkala hisobotni saqlang. Har bir buyurtma uchun «birinchi qadam» nega aynan shu ekanini 2–3 gapda yozing.</div>
+
+  <div class="w-match" data-title="2. Asbob → nimani aniqlaydi"><script type="application/json">
+  [["CrystalDiskInfo","Disk sog‘ligi (S.M.A.R.T.), harorat, ishlagan soatlar"],["HWiNFO","Harorat, chastota, throttling, kuchlanish, ventilyatorlar"],["OCCT CPU","Protsessorning yuklama ostidagi barqarorligi va hisoblash xatolari"],["OCCT Memory","Operativ xotira xatolari"],["OCCT Power","CPU+GPU birgalikdagi yuklamada quvvat manbai barqarorligi"],["CrystalDiskMark","Diskning o‘qish/yozish tezligi"]]
+  </script></div>
+
+  <div class="w-order" data-title="3. Kompleks xizmat ketma-ketligi"><script type="application/json">
+  ["Tiket ochish va shikoyatni mijoz so‘zlari bilan yozish","Savollar: qachondan, qanday sharoitda, o‘zgarishlar, zaxira","Tashqi ko‘rik va topilmalarni rasmga olish","CrystalDiskInfo bilan disk holatini tekshirish","Disk shubhali bo‘lsa — ma’lumotlarni ko‘chirish","HWiNFO kuzatuvi ostida OCCT testlari (CPU → Memory → Power)","Tashxis va ta’mir rejasini mijoz bilan kelishish","Ta’mir, qayta sinov va hisobot bilan topshirish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="4. S.M.A.R.T. va hex"><script type="application/json">
+  [{"q":"CrystalDiskInfo: 05 Reallocated Sectors Count, Raw = <code>0000000000A8</code>. Necha sektor?","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
+   {"q":"NVMe: Percentage Used = 4%, Available Spare = 100%, Integrity Errors = 0. Xulosa?","o":["Disk sog‘, resursning kichik qismi sarflangan","Disk almashtirilishi kerak","Disk 4% sog‘","Disk ishlamayapti"],"a":0,"e":"Percentage Used — sarflangan resurs; 4% juda kam."},
+   {"q":"Qaysi atribut ko‘pincha kabel/ulagich muammosini ko‘rsatadi?","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors Count","09 Power-On Hours","C5 Current Pending Sector"],"a":0,"e":"CRC — uzatish xatolari."},
+   {"q":"Health Status «Caution» ning odatiy sababi?","o":["05, C5 yoki C6 kabi muhim atributlarning Raw qiymati noldan katta","Disk yangi","Harorat 35 °C","Disk SSD"],"a":0,"e":"Standart sozlamada CrystalDiskInfo shu atributlar bo‘yicha ogohlantiradi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. OCCT va HWiNFO natijalari"><script type="application/json">
+  [{"q":"HWiNFO: +12V Min 11.18 V (Power testi paytida). ATX me’yori ±5% bo‘lsa, bu qanday baholanadi?","o":["Me’yordan past (11.40 V dan kam) — PSU ni tekshirish kerak","Me’yorda","Juda yuqori","Ahamiyatsiz"],"a":0,"e":"12 V × 0.95 = 11.40 V. Sensor taxminiy bo‘lsa ham, bu jiddiy signal — multimetr yoki boshqa PSU bilan tasdiqlang."},
+   {"q":"OCCT Memory: XMP yoqilganda xatolar bor, XMP o‘chirilganda — yo‘q. Xulosa?","o":["Modullar XMP chastotasi/vaqtlarida barqaror emas — standart rejim yoki boshqa sozlama","RAM butunlay nosoz","Protsessor nosoz","Disk nosoz"],"a":0,"e":"Muammo sozlamada (tezlashtirilgan profil), moduldan emas."},
+   {"q":"CPU testida harorat 100 °C, throttling Yes, xatolar 0. Birinchi ta’mir?","o":["Sovutishni tozalash va termopastani almashtirish","CPU ni almashtirish","RAM ni almashtirish","BIOS’da kuchlanishni oshirish"],"a":0,"e":"Xatolar yo‘q — protsessor soz; muammo issiqlikni chiqarishda."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Servis etikasi va tartibi"><script type="application/json">
+  [{"s":"Mijozning shaxsiy fayllarini diagnostika vaqtida ko‘rib chiqish mumkin.","a":false,"e":"Faqat kelishilgan ish doirasida va zarur bo‘lsa (masalan, ma’lumot ko‘chirishda fayl nomlarini tekshirish)."},
+   {"s":"Almashtirilgan eski qism haqida mijozga ma’lum qilinadi.","a":true,"e":"Eski qism mijozga qaytariladi yoki uning roziligi bilan utilizatsiya qilinadi."},
+   {"s":"Qism almashtirishdan oldin mijoz roziligi olinadi.","a":true,"e":"Narx va muddat kelishilgan holda."},
+   {"s":"Qayta sinovni o‘tkazmasdan qurilmani «tayyor» deb topshirish mumkin, agar usta ishonchli bo‘lsa.","a":false,"e":"Ishonch emas, o‘lchov dalil bo‘ladi."}]
+  </script></div>
+
+  <h3>7. Real kompyuterda kompleks diagnostika</h3>
+  <ul class="checklist">
+    <li data-pts="1">Tiket/servis kartasi to‘ldirildi (shartli mijoz bilan suhbat)</li>
+    <li data-pts="1">CrystalDiskInfo: barcha disklar holati va asosiy atributlari yozildi</li>
+    <li data-pts="1">HWiNFO kuzatuvi ostida OCCT CPU va Memory testlari (har biri 10–15 daqiqa) o‘tkazildi</li>
+    <li data-pts="1">O‘qituvchi ruxsati bilan OCCT Power testi qisqa muddat o‘tkazildi, minimal +12V va maksimal harorat yozildi</li>
+    <li data-pts="1">Topilmalar va tavsiyalar bilan servis hisoboti tayyorlandi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Birinchi topilma bilan diagnostikani to‘xtatish</td><td>ikkinchi nosozlik qoladi, mijoz qaytib keladi</td><td>barcha testlarni oxirigacha tahlil qilish</td></tr>
+    <tr><td>Shubhali diskda og‘ir testlar va chkdsk /r</td><td>ma’lumotlar butunlay yo‘qolishi</td><td>avval ma’lumotlarni ko‘chirish</td></tr>
+    <tr><td>Raw qiymatlarni o‘nlik deb o‘qish</td><td>0x30 ni «30» deb noto‘g‘ri baholash</td><td>hex → o‘nlik (yoki sozlamada o‘nlik ko‘rinishni yoqish)</td></tr>
+    <tr><td>Dasturiy kuchlanish ko‘rsatkichiga mutlaq ishonish</td><td>soz PSU almashtiriladi yoki nosozi qoladi</td><td>multimetr yoki ma’lum soz PSU bilan tasdiqlash</td></tr>
+    <tr><td>Windows’ni qayta o‘rnatishni «universal davo» deb bilish</td><td>apparat muammo qoladi, ma’lumot yo‘qoladi</td><td>avval apparat diagnostikasi</td></tr>
+    <tr><td>Mijoz roziligisiz qism almashtirish</td><td>nizo, ishonch yo‘qolishi</td><td>tashxis → kelishuv → ta’mir</td></tr>
+    <tr><td>Hisobotsiz topshirish</td><td>kafolat va keyingi xizmat uchun ma’lumot yo‘q</td><td>«oldin/keyin» jadvali bilan hisobot</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Uch belgili» kompyuter — mustaqil servis ishi</h3>
+    <p>O‘qituvchi laboratoriya stendida <b>ikki yoki uchta</b> nosozlikni modellashtiradi (masalan: SATA kabel bo‘sh ulangan, kuler kabeli SYS_FAN ga ulangan, RAM moduli slotga to‘liq kirmagan, Startup’da og‘ir dastur, noto‘g‘ri DNS). Siz faqat shikoyatni bilasiz: <i>«Kompyuter sekin, ba’zan qotadi va ba’zan Internet ishlamaydi»</i>. <span class="xp">+50 XP</span></p>
+    <ol class="num-list">
+      <li>Tiket oching va 5 ta savol bering (javoblarni o‘qituvchi beradi).</li>
+      <li>Diagnostika rejasini yozing: qaysi asbob, qaysi tartibda, nima uchun (CrystalDiskInfo, HWiNFO, OCCT, Task Manager, ipconfig/ping — semestr davomida o‘rgangan hamma narsa).</li>
+      <li>Har bir nosozlikni dalil bilan aniqlang (asbob + ko‘rsatkich + qiymat).</li>
+      <li>Ta’mir ketma-ketligini asoslang, bajaring va qayta sinov o‘tkazing.</li>
+      <li>Simulyatordagi shaklga o‘xshash to‘liq servis hisobotini topshiring.</li>
+    </ol>
+    <div class="w-quiz" data-title="Boss: tezkor tashxis mashqi"><script type="application/json">
+    [{"q":"Kompyuter yoqilganda «CPU Fan Error» chiqadi, lekin kuler aylanyapti. Ehtimoliy sabab?","o":["Kuler kabeli CPU_FAN emas, boshqa ulagichga ulangan","Protsessor nosoz","Disk to‘lgan","DNS noto‘g‘ri"],"a":0,"e":"Plata CPU_FAN da aylanish signalini ko‘rmayapti."},
+     {"q":"CrystalDiskInfo’da C7 o‘sib bormoqda, tizim vaqti-vaqti bilan qotadi. Birinchi amal?","o":["SATA kabel va ulagichni tekshirish/almashtirish","Diskni formatlash","RAM almashtirish","OS qayta o‘rnatish"],"a":0,"e":"CRC — uzatish xatosi."},
+     {"q":"Task Manager’da xotira 50% bo‘lsa-da, Performance → Memory → Slots used: 1 of 2, hajm kutilganidan yarmi. Sabab?","o":["Bitta modul slotga to‘liq kirmagan yoki tanilmagan","Windows litsenziyasi","Disk nosoz","Tarmoq kartasi"],"a":0,"e":"Modulni qayta o‘rnatish va BIOS’da hajmni tekshirish kerak."},
+     {"q":"ping 8.8.8.8 ishlaydi, saytlar ochilmaydi. Tekshiriladigan sozlama?","o":["DNS serverlari (ipconfig /all)","Kuler tezligi","SATA rejimi","Ekran yorqinligi"],"a":0,"e":"Nom aniqlanmayapti — DNS (18-laboratoriya)."}]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kompleks diagnostikada CrystalDiskInfo nima uchun birinchi ishga tushiriladi?","o":["U diskni yuklamaydi va disk shubhali bo‘lsa, ma’lumotlarni saqlashga vaqtida o‘tish imkonini beradi","U eng chiroyli dastur","U protsessorni sinaydi","U tarmoqni tekshiradi"],"a":0,"e":"Og‘ir testlardan oldin diskning sog‘ligini bilish kerak."},
+   {"q":"OCCT’ning qaysi testi quvvat manbaini eng ko‘p yuklaydi?","o":["Power (CPU+GPU birga)","Memory","CPU (yengil)","Hech qaysi"],"a":0,"e":"Bir vaqtda protsessor va videokarta to‘liq yuklanadi."},
+   {"q":"S.M.A.R.T. Raw qiymati <code>000000000018</code> o‘nlikda nechaga teng?","o":["24","18","12","180"],"a":0,"e":"0x18 = 16 + 8 = 24."},
+   {"q":"Servis hisobotining majburiy qismi qaysi?","o":["Qayta sinov natijalari («oldin/keyin»)","Ustaning sevimli dasturi","Mijozning parollari","Qurilmaning rangi"],"a":0,"e":"Qayta sinov — ta’mir samarasining isboti."},
+   {"q":"Bitta kompyuterda throttling va RAM xatolari topildi. To‘g‘ri yondashuv?","o":["Ikkala sababni ham bartaraf etib, keyin barcha testlarni qayta o‘tkazish","Faqat bittasini tuzatish","Windows’ni qayta o‘rnatish","Mijozga yangi kompyuter tavsiya qilish"],"a":0,"e":"Har bir mustaqil sabab — alohida ta’mir; qayta sinov ikkalasini ham tasdiqlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompleks texnik xizmat ko‘rsatish jarayonining bosqichlarini sanab bering.</summary><p>Qabul (tiket, suhbat) → tashqi/ichki ko‘rik → diagnostika (CrystalDiskInfo, HWiNFO, OCCT va boshqalar) → tashxis → ta’mir rejasi va kelishuv → ta’mir → qayta sinov → hisobot va topshirish.</p></details>
+    <details class="qa"><summary>Qabul paytida qanday savollar beriladi va nega?</summary><p>Qachondan, qanday sharoitda, nima o‘zgargan, qanday belgilar (ovoz, hid, xabarlar), muhim ma’lumotlar va zaxira bormi. Ular diagnostikaning yo‘nalishini va ustuvorligini belgilaydi.</p></details>
+    <details class="qa"><summary>CrystalDiskInfo’da qaysi atributlar disk yemirilishini ko‘rsatadi?</summary><p>05 Reallocated Sectors Count, C5 Current Pending Sector Count, C6 Uncorrectable Sector Count; NVMe’da — Percentage Used, Available Spare, Media and Data Integrity Errors, Critical Warning.</p></details>
+    <details class="qa"><summary>OCCT testlari natijasidan PSU muammosini qanday aniqlaysiz?</summary><p>Alohida CPU va 3D testlari barqaror, lekin Power (CPU+GPU) testida o‘chish/qayta yuklanish va +12V ning sezilarli tushishi; tasdiq — multimetr yoki soz PSU bilan sinov.</p></details>
+    <details class="qa"><summary>Nega disk shubhali bo‘lsa, birinchi ish — ma’lumotlarni saqlash?</summary><p>Har qanday qo‘shimcha yuklama (testlar, chkdsk) yemirilayotgan diskni tezroq ishdan chiqarishi mumkin; mijoz uchun eng qimmati — ma’lumotlar.</p></details>
+    <details class="qa"><summary>HWiNFO kompleks diagnostikada qanday rol o‘ynaydi?</summary><p>Stress-test davomida harorat, chastota, throttling, kuchlanish va ventilyatorlarni kuzatib, test natijasini apparat holati bilan bog‘laydi.</p></details>
+    <details class="qa"><summary>Servis hisobotida qaysi bo‘limlar bo‘lishi kerak?</summary><p>Qurilma, shikoyat, diagnostika natijalari, tashxis (dalillar bilan), bajarilgan ishlar va almashtirilgan qismlar, qayta sinov («oldin/keyin»), tavsiyalar, usta va sana.</p></details>
+    <details class="qa"><summary>Bir nechta nosozlik bir vaqtda bo‘lsa, qanday ish tutasiz?</summary><p>Har birini alohida dalillaysiz, ta’mirni ustuvorlik bo‘yicha (ma’lumotlar xavfsizligi, xavfsizlik, asosiy sabab) rejalashtirasiz va oxirida barcha testlarni qayta o‘tkazasiz.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«Kompyuterga kompleks texnik xizmat ko‘rsatish: apparat diagnostikasi, tozalash, BIOS/UEFI, drayverlar, disklar va operatsion tizimga xizmat ko‘rsatish»</b> (4 soat) va <b>«Kompyuter diagnostikasida HWiNFO, AIDA64, CPU-Z va boshqa utilitalardan foydalanish»</b> (2 soat). Variantingiz bo‘yicha to‘liq servis ishini (yoki uning rejasini) bajaring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uyingizdagi (yoki tanishingizning) kompyuteriga to‘liq servis ishini bajaring: tiket, diagnostika, profilaktika, hisobot.",
+   "Servis markazi uchun tiket/servis kartasi shaklini ishlab chiqing (barcha maydonlar va to‘ldirish namunasi bilan).",
+   "«Kompyuter o‘chib qoladi» shikoyati uchun tashxis daraxti (blok-sxema): qizish, PSU, RAM, disk, drayver tarmoqlari.",
+   "CrystalDiskInfo, HWiNFO va OCCT natijalari asosida «semafor» baholash jadvalini tuzing (yashil/sariq/qizil chegaralar, umumiy ma’noda).",
+   "AIDA64, HWiNFO va CPU-Z ni diagnostika imkoniyatlari bo‘yicha qiyoslang; qaysi vazifaga qaysi biri qulay.",
+   "Kompyuter sinfi uchun yillik kompleks xizmat rejasi: profilaktika, disk tekshiruvi, BIOS/UEFI va drayver yangilash, zaxira.",
+   "Noutbukka kompleks xizmat: batareya holati, sovutish, disk, OT — yo‘riqnoma va tekshiruv varaqasi.",
+   "Modernizatsiya loyihasi: eski kompyuterni (HDD, 8 GB RAM) qanday yangilash mumkin — diagnostika asosida asoslangan tavsiya.",
+   "Ma’lumotlarni yemirilayotgan diskdan xavfsiz ko‘chirish bo‘yicha yo‘riqnoma (ustuvorlik, vositalar, xavflar).",
+   "OCCT testlari (CPU, Memory, 3D, Power) uchun xavfsiz o‘tkazish protokoli: davomiylik, kuzatiladigan ko‘rsatkichlar, to‘xtatish mezonlari.",
+   "BIOS/UEFI va drayverlarni yangilash bo‘yicha servis tartibi: qachon kerak, xavflar, tiklash rejasi.",
+   "Servis etikasi va hujjatlashtirish: mijoz ma’lumotlari maxfiyligi, rozilik, kafolat, eski qismlar — qisqa nizom tuzing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ish to‘liq va texnik jihatdan to‘g‘ri bajarilgan</td><td>2</td></tr>
+    <tr><td>Diagnostika natijalari (ekran rasmlari, jadvallar) bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Tashxis, ta’mir va tavsiyalar mantiqan bog‘langan</td><td>1</td></tr>
+    <tr><td>Hisobot shakli va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tizimli jarayon</b>Qabul → ko‘rik → diagnostika → tashxis → reja → ta’mir → qayta sinov → hisobot.</div>
+    <div><b>Ma’lumotlar birinchi</b>Disk shubhali — avval zaxira, keyin testlar.</div>
+    <div><b>Uch asbob</b>CrystalDiskInfo — disk; HWiNFO — sensorlar; OCCT — yuklama ostida barqarorlik.</div>
+    <div><b>S.M.A.R.T.</b>05, C5, C6 — yemirilish; C7 — kabel; NVMe — Percentage Used, Integrity Errors.</div>
+    <div><b>Bir nechta sabab</b>Diagnostikani birinchi topilma bilan to‘xtatmang.</div>
+    <div><b>Dalil va kelishuv</b>Har bir tashxis — asbob + ko‘rsatkich + qiymat; ta’mir — mijoz roziligi bilan.</div>
+    <div><b>Isbot</b>«Oldin/keyin» jadvali va hisobot — ishning yakuni.</div>
+  </div>
+</section>

@@ -1,0 +1,494 @@
+<!--meta
+{
+  "lead": "Foydalanuvchi kompyuterni protsessor yoki disk orqali emas, balki <b>periferiya</b> orqali «his qiladi»: klaviatura, sichqoncha, monitor, printer, skaner, kamera, quloqchin. Shuning uchun texnik xizmat bo‘limiga keladigan murojaatlarning katta qismi aynan shular haqida: «printer qog‘oz tiqyapti», «sichqoncha sakrayapti», «klaviaturada E harfi ishlamayapti». Bu darsda periferik qurilmalar qanday ishlashini ichidan ko‘rasiz va nosozlik daraxti bo‘yicha tashxis qo‘yishni mashq qilasiz.",
+  "goals": [
+    "periferik qurilmalarni vazifasi (kiritish, chiqarish, kiritish-chiqarish, tashqi xotira, aloqa) va interfeysi bo‘yicha tasniflay olasiz",
+    "klaviatura matritsasi, sichqoncha optik sensori, lazerli va oqimli printer, skanerning ishlash tamoyilini tushuntira olasiz",
+    "USB avlodlari, Bluetooth va video interfeyslarning asosiy farqlarini ayta olasiz",
+    "Device Manager, sinov sahifasi, nozzle check va spooler xizmati yordamida periferiyani diagnostika qila olasiz",
+    "simptomlar bo‘yicha nosozlik daraxtidan foydalanib, keng tarqalgan nosozliklarni aniqlab, bartaraf eta olasiz",
+    "klaviatura, sichqoncha, printer va skanerga profilaktik xizmat ko‘rsatish qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Kompyuterning sezgi a’zolari",
+  "pyto": "Periferiya bilan ishlashda ustaning oltin qoidasi :ik-kalit:: <b>avval oddiy narsani tekshir</b> — kabel ulanganmi, qog‘oz bormi, batareya o‘tirganmi, to‘g‘ri kirish manbai tanlanganmi. Murojaatlarning ko‘pi shu yerda hal bo‘ladi."
+}
+-->
+<div class="hook"><b class="q">Dekanatdagi printer «Paper jam» deydi, lekin ichida birorta ham qog‘oz yo‘q. Nima qilasiz?</b><p>Kotiba uni uch marta o‘chirib-yoqdi, ikki marta «urib ko‘rdi». Usta esa qopqoqni ochib, rolik ostida qolgan pochta markasidek kichik qog‘oz parchasini topdi — datchik shuni «tiqilish» deb o‘ylagan edi. Periferiya diagnostikasi — sehr emas, <b>tizimli savollar</b>: qaysi qurilma, qaysi simptom, qaysi bosqichda? Bugun shu savollar daraxtini tuzamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Periferik qurilma (peripheral)","d":"Kompyuterning asosiy blokidan (protsessor, xotira) tashqaridagi, unga ulanadigan qurilma: klaviatura, monitor, printer, skaner va boshq."},
+   {"t":"HID (Human Interface Device)","d":"USB ning inson bilan muloqot qurilmalari sinfi: klaviatura, sichqoncha, geympad. Maxsus drayversiz, standart drayver bilan ishlaydi."},
+   {"t":"Skanlash matritsasi (key matrix)","d":"Klaviatura tugmalari qator va ustunlar to‘rida joylashgan; kontroller qatorlarni navbat bilan tekshirib, qaysi tugma bosilganini aniqlaydi."},
+   {"t":"Ghosting / Rollover (NKRO)","d":"Ghosting — bosilmagan «arvoh» tugmaning aniqlanishi. N-key rollover — istalgan sondagi bir vaqtda bosilgan tugmani to‘g‘ri aniqlash."},
+   {"t":"DPI / CPI","d":"Sichqonchada: bir dyuym harakatga to‘g‘ri keladigan hisoblar soni (sezgirlik). Printer va skanerda: bir dyuymdagi nuqtalar soni (aniqlik)."},
+   {"t":"Polling rate","d":"Sichqoncha yoki klaviatura kompyuterga ma’lumot yuboradigan chastota: 125 Hz (8 ms), 1000 Hz (1 ms)."},
+   {"t":"Fyuzer (fuser)","d":"Lazerli printerdagi qizdiruvchi va bosuvchi val: tonerni qog‘ozga eritib «pishiradi»."},
+   {"t":"Fotobaraban (drum)","d":"Lazerli printerdagi yorug‘likka sezgir silindr: lazer unda sahifaning elektrostatik tasvirini «chizadi»."},
+   {"t":"Print spooler","d":"Windows’ning chop etish navbatini boshqaruvchi xizmati. Navbat qotib qolsa, ko‘pincha shu xizmatni qayta ishga tushirish yordam beradi."},
+   {"t":"Drayver (driver)","d":"Operatsion tizimga qurilma bilan «gaplashishni» o‘rgatadigan dastur (12-ma’ruzada batafsil)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va turlari" data-sub="8.1-mavzu">
+  <h2>Periferik qurilmalar tushunchasi va ularning asosiy turlari</h2>
+  <p class="lead-p">2-ma’ruzadagi fon Neyman arxitekturasini eslang: protsessor, xotira va <b>kiritish-chiqarish qurilmalari</b>. Periferiya — aynan shu uchinchi qism: kompyuterning tashqi dunyo bilan aloqa «a’zolari».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Periferik qurilma</strong> — kompyuterning markaziy qismiga (protsessor va operativ xotira) interfeys orqali ulanib, ma’lumot kiritish, chiqarish, saqlash yoki uzatish vazifasini bajaruvchi qurilma.</p></div>
+
+  <div class="table-wrap"><div class="cap">8.1-jadval. Periferik qurilmalarning vazifasi bo‘yicha tasnifi</div>
+  <table><thead><tr><th>Guruh</th><th>Misollar</th><th>Ma’lumot yo‘nalishi</th></tr></thead><tbody>
+    <tr><td><b>Kiritish</b></td><td>klaviatura, sichqoncha, sensorli panel, skaner, veb-kamera, mikrofon, grafik planshet, shtrix-kod o‘quvchi</td><td>tashqaridan → kompyuterga</td></tr>
+    <tr><td><b>Chiqarish</b></td><td>monitor, printer, proyektor, karnay va quloqchin, plotter</td><td>kompyuterdan → tashqariga</td></tr>
+    <tr><td><b>Kiritish-chiqarish</b></td><td>sensorli ekran, MFQ (printer + skaner + nusxa), mikrofonli garnitura</td><td>ikki tomonga</td></tr>
+    <tr><td><b>Tashqi xotira</b></td><td>tashqi SSD/HDD, fleshka, kartrider</td><td>saqlash</td></tr>
+    <tr><td><b>Aloqa</b></td><td>USB Wi-Fi adapter, modem, Bluetooth adapter</td><td>boshqa qurilmalar bilan aloqa</td></tr>
+  </tbody></table></div>
+
+  <h3>Ulash interfeyslari</h3>
+  <p>Periferiya qanchalik «aqlli» bo‘lmasin, u kompyuterga qandaydir yo‘l bilan ulanadi. Bugun asosiy yo‘l — <b>USB</b>; simsizlardan — Bluetooth va Wi-Fi; tasvir uchun — HDMI va DisplayPort.</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. USB avlodlari (nazariy maksimal tezliklar)</div>
+  <table><thead><tr><th>Avlod (nomi)</th><th>Tezlik</th><th>Tipik qurilmalar</th></tr></thead><tbody>
+    <tr><td>USB 1.1 (Full Speed)</td><td>12 Mbit/s</td><td>klaviatura, sichqoncha (ularga shu ham yetadi)</td></tr>
+    <tr><td>USB 2.0 (Hi-Speed)</td><td>480 Mbit/s</td><td>printer, oddiy fleshka, veb-kamera</td></tr>
+    <tr><td>USB 3.2 Gen 1 (oldingi nomi USB 3.0)</td><td>5 Gbit/s</td><td>tashqi disk, tez fleshka</td></tr>
+    <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td><td>tashqi SSD</td></tr>
+    <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td><td>tezkor tashqi SSD (faqat USB-C)</td></tr>
+    <tr><td>USB4 / Thunderbolt</td><td>40 Gbit/s (USB4 v2 — 80)</td><td>dok-stansiyalar, monitor + disk bitta kabelda</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p><b>USB-C</b> — bu ulagich shakli, tezlik emas. USB-C kabel USB 2.0 tezligida ham, 40 Gbit/s da ham bo‘lishi mumkin; ba’zilari tasvir va katta quvvatni (USB Power Delivery) uzatadi, ba’zilari faqat zaryadlaydi. Muammo bo‘lsa, birinchi gumon — kabel.</p></div>
+  <p>USB ning muhim xususiyati — <b>«issiq ulash»</b> (hot plug) va <b>Plug and Play</b>: qurilmani kompyuter yoqiq paytida ulash mumkin, Windows uni aniqlab, drayverni o‘zi o‘rnatadi. Tashqi diskni esa uzishdan oldin «Xavfsiz chiqarish» kerak — aks holda keshda qolgan ma’lumot yozilmay qolishi mumkin.</p>
+
+  <div class="w-match" data-title="Qurilma va uning guruhi"><script type="application/json">
+  [["Veb-kamera","kiritish"],["Proyektor","chiqarish"],["Sensorli ekran","kiritish-chiqarish"],["Kartrider","tashqi xotira"],["USB Wi-Fi adapter","aloqa"],["Plotter","chiqarish (katta formatli chizma)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ishlash tamoyillari" data-sub="8.2-mavzu">
+  <h2>Klaviatura, sichqoncha, printer, skaner va boshqa periferik qurilmalarning ishlash tamoyillari</h2>
+  <p class="lead-p">Qurilma qanday ishlashini bilsangiz, u qanday buzilishini ham taxmin qila olasiz. Shuning uchun har bir qurilmaga «usta ko‘zi» bilan qaraymiz.</p>
+
+  <h3>Klaviatura: qator va ustunlar to‘ri</h3>
+  <p>Klaviaturada yuzdan ortiq tugma bor, lekin ularning har biriga alohida sim tortilmaydi. Tugmalar <b>matritsa</b> — qatorlar va ustunlar to‘ri kesishmasida joylashgan. Klaviatura kontrolleri bir soniyada yuzlab marta qatorlarni navbat bilan «yoqib», qaysi ustunda signal paydo bo‘lishini tekshiradi. Tugma bosilganda u kompyuterga <b>skan-kod</b> yuboradi; qaysi harf chiqishini esa operatsion tizimdagi <b>klaviatura tartibi</b> (layout: English, O‘zbek, Русский) hal qiladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Membranali</h4><p style="margin:0">Uch qatlamli plyonka: tugma bosilganda yuqori va pastki kontakt izlari tegadi. Arzon, sokin, lekin «yumshoq» va suyuqlikdan butunlay shikastlanishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">Mexanik</h4><p style="margin:0">Har bir tugma ostida alohida prujinali kalit (switch). Aniq, uzoq xizmat qiladi, kalitni alohida almashtirish mumkin (ba’zi modellarda «hot-swap» — kavsharsiz).</p></div>
+  </div>
+  <p>Matritsaning bir kamchiligi bor: agar to‘g‘ri burchak hosil qiluvchi uchta tugma bir vaqtda bosilsa, kontroller to‘rtinchi — umuman bosilmagan tugmani ham «ko‘radi». Bu <b>ghosting</b> deyiladi. Arzon klaviaturalar bunday holatda tugmalarni bloklaydi (<b>jamming</b>), sifatlilari esa har bir tugma oldiga <b>diod</b> qo‘yadi — tok faqat bir yo‘nalishda o‘tib, «aylanma yo‘l» yopiladi. O‘zingiz sinab ko‘ring:</p>
+  <div class="card" id="m08-kb">
+    <style>
+      #m08-kb .m08-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+      #m08-kb .m08-grid{display:grid;grid-template-columns:28px repeat(4,54px);gap:6px;align-items:center}
+      #m08-kb .m08-h{font:600 .72rem var(--f-mono);color:var(--muted);text-align:center}
+      #m08-kb .m08-k{height:50px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:700 1rem var(--f-mono);cursor:pointer;box-shadow:0 3px 0 var(--line-2);transition:.12s}
+      #m08-kb .m08-k.p{background:var(--accent);color:var(--bg);transform:translateY(2px);box-shadow:0 1px 0 var(--line-2)}
+      #m08-kb .m08-k.g{background:rgba(251,113,133,.25);border-color:#FB7185;color:#FB7185}
+      #m08-kb .m08-side{flex:1;min-width:220px}
+      #m08-kb .m08-o{padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem;border-left:4px solid var(--accent);margin-top:8px}
+      #m08-kb .m08-o.bad{border-left-color:#FB7185}
+      #m08-kb label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-klaviatura: Klaviatura matritsasi va «arvoh» tugmalar</h4>
+    <div class="m08-wrap">
+      <div class="m08-grid"></div>
+      <div class="m08-side">
+        <label><input type="checkbox" class="m08-d"> Har bir tugmada diod bor</label>
+        <div class="m08-o">Tugmalarni bosib «ushlab turing» (yana bosilsa — qo‘yib yuboriladi). Masalan, Q, W va A ni bosing.</div>
+        <div class="row" style="margin-top:8px"><button class="btn sm m08-clr" type="button">↻ Hammasini qo‘yib yuborish</button></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-kb'); if(!w) return;
+    var L=[['Q','W','E','R'],['A','S','D','F'],['Z','X','C','V'],['1','2','3','4']], P={}, g=w.querySelector('.m08-grid'), o=w.querySelector('.m08-o'), d=w.querySelector('.m08-d');
+    var h='<span></span>'; for(var c=0;c<4;c++) h+='<span class="m08-h">U'+(c+1)+'</span>';
+    for(var r=0;r<4;r++){h+='<span class="m08-h">Q'+(r+1)+'</span>';for(var c2=0;c2<4;c2++) h+='<button type="button" class="m08-k" data-r="'+r+'" data-c="'+c2+'">'+L[r][c2]+'</button>';}
+    g.innerHTML=h;
+    function det(){
+      var keys=Object.keys(P).filter(function(k){return P[k];}).map(function(k){return k.split(',').map(Number);});
+      if(d.checked) return keys.map(function(k){return k.join(',');});
+      var res=[];
+      for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+        var seenR={},seenC={},stack=[['r',r]],found=false; seenR[r]=1;
+        while(stack.length&&!found){var n=stack.pop();
+          keys.forEach(function(k){ if(n[0]==='r'&&k[0]===n[1]&&!seenC[k[1]]){seenC[k[1]]=1;stack.push(['c',k[1]]);} if(n[0]==='c'&&k[1]===n[1]&&!seenR[k[0]]){seenR[k[0]]=1;stack.push(['r',k[0]]);} });
+          if(seenC[c]) found=true;}
+        if(found) res.push(r+','+c);
+      }
+      return res;
+    }
+    function draw(){
+      var D=det(), ghosts=[];
+      w.querySelectorAll('.m08-k').forEach(function(b){var k=b.getAttribute('data-r')+','+b.getAttribute('data-c'),pr=!!P[k],dt=D.indexOf(k)>=0;b.className='m08-k'+(pr?' p':(dt?' g':''));if(dt&&!pr)ghosts.push(b.textContent);});
+      var pressed=Object.keys(P).filter(function(k){return P[k];}).map(function(k){var a=k.split(',');return L[a[0]][a[1]];});
+      o.className='m08-o'+(ghosts.length?' bad':'');
+      o.innerHTML='Bosilgan: <b>'+(pressed.join(' ')||'—')+'</b><br>Kontroller «ko‘rdi»: <b>'+(D.map(function(k){var a=k.split(',');return L[a[0]][a[1]];}).join(' ')||'—')+'</b>'+(ghosts.length?'<br>:ik-ogoh: Arvoh tugma(lar): <b>'+ghosts.join(' ')+'</b> — tok bosilgan tugmalar orqali «aylanma yo‘l» topdi. Diodlarni yoqib ko‘ring.':(pressed.length>=3&&!d.checked?'<br>Arvoh yo‘q: bosilgan tugmalar to‘g‘ri burchak hosil qilmayapti.':''))+(d.checked&&pressed.length?'<br>:ik-ok: Diodlar tufayli tok faqat bir yo‘nalishda o‘tadi — har bir tugma alohida aniqlanadi (NKRO ga yo‘l).':'');
+    }
+    w.querySelectorAll('.m08-k').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-r')+','+b.getAttribute('data-c');P[k]=!P[k];draw();});});
+    d.addEventListener('change',draw);
+    w.querySelector('.m08-clr').addEventListener('click',function(){P={};draw();});
+    draw();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>USB klaviaturaning BIOS ham tushunadigan oddiy «boot» rejimida bir vaqtda 6 ta oddiy tugma va modifikatorlar (Ctrl, Shift, Alt, Win) uzatiladi — bu <b>6KRO</b> deyiladi. O‘yinchi klaviaturalari boshqa hisobot formati orqali NKRO beradi.</p></div>
+
+  <h3>Sichqoncha: soniyasiga minglab «surat»</h3>
+  <p>Zamonaviy optik sichqoncha ostida kichik <b>kamera-sensor</b> va yoritgich (LED yoki lazer) bor. Sensor sirtni soniyasiga minglab marta suratga oladi va ketma-ket suratlar orasidagi siljishni hisoblaydi. Shuning uchun u shisha yoki ko‘zgu kabi bir xil, yaltiroq sirtda «adashadi». Ikki asosiy raqam:</p>
+  <ul>
+    <li><b>DPI/CPI</b> — 1 dyuym harakatda nechta «qadam» hisoblanadi: 800 DPI da sichqonchani 1 dyuym (2,54 sm) sursangiz, kursor ~800 piksel siljiydi (Windows tezlashtirishi o‘chiq bo‘lsa). Yuqori DPI — har doim yaxshi degani emas, bu faqat sezgirlik.</li>
+    <li><b>Polling rate</b> — kompyuterga necha marta xabar beradi: 125 Hz (har 8 ms), 500 Hz, 1000 Hz (har 1 ms). O‘yinlarda yuqori chastota kursor harakatini silliqroq qiladi.</li>
+  </ul>
+  <p>Simsiz sichqonchalar 2,4 GHz USB qabul qilgich yoki Bluetooth orqali ishlaydi. 2,4 GHz diapazonini Wi-Fi va boshqa qurilmalar ham band qiladi — shuning uchun qabul qilgichni USB 3.0 portlar va routerdan uzoqroq, sichqonchaga yaqinroq joylash tavsiya qilinadi.</p>
+
+  <h3>Printerlar: to‘rt xil «qalam»</h3>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Printer texnologiyalari</div>
+  <table><thead><tr><th>Turi</th><th>Qanday bosadi</th><th>Kuchli tomoni</th><th>Zaif tomoni</th></tr></thead><tbody>
+    <tr><td><b>Lazerli</b></td><td>elektrostatik tasvir + toner kukuni + qizdirib mahkamlash</td><td>tez, matn uchun arzon sahifa, toner qurimaydi</td><td>rangli model qimmat, fyuzer qiziydi</td></tr>
+    <tr><td><b>Oqimli (inkjet)</b></td><td>soplolardan mikroskopik siyoh tomchilari: termik (qizdirib pufak hosil qilish) yoki p’yezoelektrik</td><td>rangli foto sifati, printerning o‘zi arzon</td><td>uzoq ishlatilmasa soplolar qurib qoladi</td></tr>
+    <tr><td><b>Termik</b></td><td>maxsus issiqqa sezgir qog‘ozni qizdiradi</td><td>sodda, siyohsiz: kassa cheklari, yorliqlar</td><td>yozuv vaqt o‘tishi bilan o‘chadi</td></tr>
+    <tr><td><b>Matritsali (zarbali)</b></td><td>ignalar lenta orqali qog‘ozga uriladi</td><td>ko‘p nusxali blankalar (nusxa ko‘chirish qog‘ozi bilan)</td><td>shovqinli, sekin, sifat past</td></tr>
+  </tbody></table></div>
+  <p><b>Lazerli printer</b> eng ko‘p uchraydigan ofis qurilmasi. Uning ichida sahifa yetti bosqichdan o‘tadi:</p>
+  <ol class="steps">
+    <li><span class="st-title">Ishlov berish (processing)</span>Printer kompyuterdan kelgan sahifani o‘z xotirasida rastr tasvirga aylantiradi.</li>
+    <li><span class="st-title">Zaryadlash (charging)</span>Fotobaraban sirti zaryadlovchi val yordamida bir tekis zaryadlanadi.</li>
+    <li><span class="st-title">Yoritish (exposing)</span>Lazer nuri (yoki LED qatori) matn va rasm bo‘ladigan joylarda zaryadni o‘zgartiradi — barabanda ko‘rinmas «elektr surat» hosil bo‘ladi.</li>
+    <li><span class="st-title">Ochiltirish (developing)</span>Zaryadlangan toner kukuni barabanning faqat «chizilgan» joylariga yopishadi.</li>
+    <li><span class="st-title">Ko‘chirish (transferring)</span>Ko‘chirish vali qog‘ozga qarama-qarshi zaryad berib, tonerni barabandan qog‘ozga tortib oladi.</li>
+    <li><span class="st-title">Mahkamlash (fusing)</span>Fyuzer qog‘ozni qizdirib bosadi — toner eriydi va tolalarga singadi. Shuning uchun chiqqan varaq iliq bo‘ladi.</li>
+    <li><span class="st-title">Tozalash (cleaning)</span>Barabandagi qoldiq toner tozalovchi pichoq bilan olinadi, zaryad o‘chiriladi — keyingi aylanishga tayyor.</li>
+  </ol>
+  <div class="w-order" data-title="Lazerli printer bosqichlari" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Ishlov berish (processing)","Zaryadlash (charging)","Yoritish (exposing)","Ochiltirish (developing)","Ko‘chirish (transferring)","Mahkamlash (fusing)","Tozalash (cleaning)"]
+  </script></div>
+
+  <h3>Skaner: yorug‘lik chizig‘i</h3>
+  <p>Planshetli skanerda yorug‘lik manbai va sensorlar qatori oyna ostida harakatlanib, hujjatni qatorma-qator «o‘qiydi». Sensor ikki xil bo‘ladi: <b>CCD</b> (ko‘zgu va linzalar tizimi bilan — chuqurlik o‘tkirligi yaxshi, kitob sahifasini ham tiniq oladi) va <b>CIS</b> (sensor oynaga yaqin — ixcham, arzon, kam quvvat, lekin oynadan uzoqlashgan joy xira chiqadi). Ko‘p varaqli hujjatlar uchun <b>ADF</b> (avtomatik qog‘oz uzatgich) ishlatiladi. Skanerda DPI — aniqlik, rang chuqurligi esa piksel uchun bitlar soni. Fayl hajmini hisoblab ko‘ring:</p>
+  <div class="card" id="m08-scan">
+    <style>
+      #m08-scan .m08-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+      #m08-scan label{font-size:.82rem;color:var(--text-2);display:block;margin-bottom:3px}
+      #m08-scan select{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m08-scan .m08-o{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);font-size:.93rem}
+    </style>
+    <h4 style="margin-top:0">:ik-rasm: Skan fayli hajmi kalkulyatori</h4>
+    <div class="m08-f">
+      <div><label>Hujjat</label><select class="m08-p"><option value="8.27x11.69">A4 (210 × 297 mm)</option><option value="5.83x8.27">A5 (148 × 210 mm)</option><option value="3.94x5.91">Foto 10 × 15 sm</option><option value="3.37x2.13">ID-karta (85,6 × 54 mm)</option></select></div>
+      <div><label>Aniqlik</label><select class="m08-d"><option>150</option><option selected>300</option><option>600</option><option>1200</option></select></div>
+      <div><label>Rang rejimi</label><select class="m08-b"><option value="1">Oq-qora (1 bit)</option><option value="8">Kulrang (8 bit)</option><option value="24" selected>Rangli (24 bit)</option></select></div>
+    </div>
+    <div class="m08-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-scan'); if(!w) return;
+    function f(){
+      var p=w.querySelector('.m08-p').value.split('x').map(Number), d=+w.querySelector('.m08-d').value, b=+w.querySelector('.m08-b').value;
+      var px=Math.round(p[0]*d), py=Math.round(p[1]*d), mb=px*py*b/8/1048576, mp=px*py/1e6;
+      var tip=d>=600&&b===24&&p[0]>5?':ik-ogoh: Hujjat uchun ortiqcha: fayl katta, skanlash sekin. Matnli hujjat va OCR uchun odatda 300 DPI yetadi.':(d<=150?':ik-info: Ekranda ko‘rish uchun yetarli, lekin chop etish va matnni tanib olish (OCR) uchun past.':':ik-ok: Yaxshi muvozanat. Foto va nozik detallar uchun 600 DPI, matn uchun 300 DPI tavsiya etiladi.');
+      w.querySelector('.m08-o').innerHTML='Tasvir: <b>'+px+' × '+py+'</b> piksel (≈ '+mp.toFixed(1)+' Mpx)<br>Siqilmagan hajm: <b>'+(mb>=1?mb.toFixed(1)+' MB':(mb*1024).toFixed(0)+' KB')+'</b> (JPEG/PDF siqishda bir necha baravar kamayadi)<br>'+tip;
+    }
+    w.querySelectorAll('select').forEach(function(x){x.addEventListener('change',f);});
+    f();
+  })();
+  </script>
+
+  <h3>Boshqa periferiya qisqacha</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>Monitor</h4><p>Panel turi (IPS, VA, TN, OLED), o‘lcham, ruxsat (Full HD, QHD, 4K), yangilanish chastotasi (60–240 Hz). Ulanish — HDMI yoki DisplayPort.</p></div>
+    <div class="feature"><div class="ic">:ik-kamera:</div><h4>Veb-kamera</h4><p>Odatda USB video sinfi (UVC) — maxsus drayversiz ishlaydi. Muammolarning ko‘pi — Windows maxfiylik sozlamalarida kameraga ruxsat yopiqligi.</p></div>
+    <div class="feature"><div class="ic">:ik-mikrofon:</div><h4>Audio qurilmalar</h4><p>3,5 mm ulagich (analog), USB yoki Bluetooth. «Ovoz yo‘q» bo‘lsa — avval Windows’dagi standart chiqish qurilmasini tekshiring.</p></div>
+  </div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 8.2-mavzu"><script type="application/json">
+  [{"s":"Klaviaturada qaysi harf chiqishini klaviaturaning o‘zi hal qiladi.","a":false,"e":"Klaviatura faqat skan-kod yuboradi; harfni OT dagi klaviatura tartibi belgilaydi."},
+   {"s":"Har bir tugmaga diod qo‘yilgan matritsada ghosting bo‘lmaydi.","a":true,"e":"Diod tokni bir yo‘nalishda o‘tkazib, aylanma yo‘lni yopadi."},
+   {"s":"1000 Hz polling rate sichqoncha har 1 ms da kompyuterga ma’lumot yuboradi.","a":true,"e":"1 / 1000 s = 1 ms; 125 Hz da — 8 ms."},
+   {"s":"Lazerli printerda toner qog‘ozga siyoh tomchilari sifatida sepiladi.","a":false,"e":"Toner — kukun; u elektrostatik tortiladi va fyuzerda eritiladi."},
+   {"s":"A4 varag‘i 300 DPI rangli rejimda siqilmagan holda 20 MB dan ortiq bo‘ladi.","a":true,"e":"2480 × 3508 × 3 bayt ≈ 24,9 MB."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ulash va diagnostika" data-sub="8.3-mavzu">
+  <h2>Periferik qurilmalarni ulash, sozlash va texnik holatini diagnostika qilish</h2>
+  <p class="lead-p">Periferiya ishlamasa, muammo to‘rt joydan birida bo‘ladi: <b>qurilmaning o‘zi</b>, <b>kabel/aloqa</b>, <b>port/kontroller</b> yoki <b>dasturiy qism</b> (drayver, sozlama, xizmat). Diagnostikaning mohiyati — shu to‘rttasidan qaysi biri aybdorligini tez ajratish.</p>
+
+  <h3>Ajratish usuli: «almashtirib ko‘r»</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Qurilmani boshqa kompyuterga</h4><p style="margin:0">U yerda ham ishlamasa — qurilma yoki kabel aybdor. Ishlasa — muammo birinchi kompyuterda (port, drayver, sozlama).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-vilka: Boshqa port / boshqa kabel</h4><p style="margin:0">Old paneldagi USB o‘rniga orqa paneldagi (ona plataga to‘g‘ridan-to‘g‘ri) port; USB-hub va uzaytirgichsiz sinash.</p></div>
+  </div>
+
+  <h3>Windows vositalari</h3>
+  <div class="table-wrap"><div class="cap">8.4-jadval. Periferiya diagnostikasi vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Nima uchun</th><th>Qanday ochiladi</th></tr></thead><tbody>
+    <tr><td><b>Device Manager</b> (Диспетчер устройств)</td><td>qurilma aniqlanganmi, drayver bormi; sariq undov belgisi — muammo, xato kodi (masalan, Code 43)</td><td><code>devmgmt.msc</code> yoki Win+X</td></tr>
+    <tr><td>Sozlamalar → Bluetooth va qurilmalar</td><td>printer, skaner, sichqoncha, klaviatura sozlamalari; «Printer va skanerlar»</td><td>Win+I</td></tr>
+    <tr><td>Muammolarni bartaraf etish (Troubleshooter)</td><td>printer, audio, Bluetooth uchun avtomatik tekshiruv</td><td>Sozlamalar → Tizim → Muammolarni bartaraf etish</td></tr>
+    <tr><td>Print spooler xizmati</td><td>navbat qotib qolganda qayta ishga tushirish</td><td><code>services.msc</code> yoki buyruqlar (pastda)</td></tr>
+    <tr><td>Sinov sahifasi (test page)</td><td>printer + drayver + aloqa butun zanjirini tekshiradi</td><td>printer xususiyatlari → «Sinov sahifasini chop etish»</td></tr>
+    <tr><td>Printerning o‘z hisoboti (self-test, configuration page)</td><td>printer kompyutersiz ishlaydimi; IP manzil, sahifalar hisoblagichi, sarf materiallari</td><td>printer tugmalari kombinatsiyasi (qo‘llanma bo‘yicha)</td></tr>
+    <tr><td>Nozzle check / head cleaning</td><td>oqimli printer soplolarini tekshirish va tozalash</td><td>drayverning «Xizmat» (Maintenance) bo‘limi</td></tr>
+    <tr><td>Onlayn klaviatura va sichqoncha testerlari</td><td>har bir tugma, ikki marta bosish, g‘ildirakni tekshirish</td><td>brauzerda key tester / mouse test</td></tr>
+  </tbody></table></div>
+  <div class="term"><span class="tc"># Chop etish navbati qotib qolganda (cmd, administrator):</span>
+C:\&gt; net stop spooler
+C:\&gt; del /Q %systemroot%\System32\spool\PRINTERS\*
+C:\&gt; net start spooler
+<span class="tc"># Tarmoq printeri javob beradimi?</span>
+C:\&gt; ping 192.168.1.50</div>
+
+  <h3>Ulash va sozlash tartibi (tarmoq printeri misolida)</h3>
+  <ol class="steps">
+    <li><span class="st-title">Joy va quvvat</span>Printerni tekis joyga, issiqlik manbaidan uzoq qo‘yish; transport qisqichlari va himoya lentalarini olib tashlash; kartrijlarni o‘rnatish.</li>
+    <li><span class="st-title">Tarmoqqa ulash</span>Ethernet kabel yoki Wi-Fi; printer o‘z hisobotidan IP manzilni bilish. Ofisda printerga <b>doimiy IP</b> (yoki routerda band qilingan manzil) berish — aks holda manzil o‘zgarib, kompyuterlar uni «yo‘qotadi».</li>
+    <li><span class="st-title">Drayver</span>Ishlab chiqaruvchi saytidan aynan shu model va Windows versiyasi uchun drayver; ko‘p printerlar Windows’ning standart drayveri bilan ham ishlaydi.</li>
+    <li><span class="st-title">Sozlash</span>Standart qog‘oz o‘lchami (A4, Letter emas!), ikki tomonlama chop etish, tejamkor rejim, umumiy foydalanish (sharing).</li>
+    <li><span class="st-title">Sinov</span>Sinov sahifasi, skanerlash (MFQ bo‘lsa), boshqa kompyuterdan chop etish; xizmat jurnaliga IP va model yozish.</li>
+  </ol>
+
+  <div class="w-trials" data-title="Bashorat qiling: qayerda muammo?"><script type="application/json">
+  [{"t":"Code 43","task":"<p>USB fleshka ulanganda Device Manager’da sariq belgi va «Code 43» xatosi chiqdi. Boshqa kompyuterda ham xuddi shunday.</p>","predict":{"q":"Ehtimoliy aybdor?","o":["Windows drayveri","Fleshkaning o‘zi (apparat nosozligi)","Monitor","BIOS sozlamasi"],"a":1},"result":"Fleshka nosoz — boshqa kompyuterda ham tanilmadi.","why":"Code 43 — «qurilma muammo haqida xabar berdi, Windows uni to‘xtatdi». Ikki kompyuterda takrorlangani — qurilma yoki uning kabeliga ishora."},
+   {"t":"Old panel","task":"<p>Simsiz sichqoncha old paneldagi USB portda «sakraydi», orqa panelga ulanganda silliq ishlaydi.</p>","predict":{"q":"Sabab?","o":["Sichqoncha nosoz","Old panel kabeli/xalaqit yoki qabul qilgichning uzoqligi","Drayver yo‘q","DPI juda yuqori"],"a":1},"result":"Qabul qilgich USB uzaytirgich orqali stol ustiga chiqarildi — muammo yo‘qoldi.","why":"Old panel porti korpus ichidan uzun kabel bilan ulanadi va metall korpus signalni to‘sishi mumkin; yonidagi USB 3.0 qurilmalar ham 2,4 GHz da xalaqit berishi ma’lum."},
+   {"t":"Navbat qotdi","task":"<p>Printer o‘zi sinov hisobotini chiqaradi, lekin kompyuterdan yuborilgan hujjatlar navbatda «Xato» holatida turibdi.</p>","predict":{"q":"Birinchi qadam?","o":["Printerni almashtirish","Navbatni tozalab, Print spooler ni qayta ishga tushirish","Kartrijni almashtirish","Kompyuterni formatlash"],"a":1},"result":"Spooler qayta ishga tushirilgach, navbat bo‘shadi va chop etish tiklandi.","why":"Printer kompyutersiz ishlayapti — demak apparat soz. Muammo kompyuter tomonidagi dasturiy zanjirda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xizmat va nosozliklar" data-sub="8.4-mavzu">
+  <h2>Periferik qurilmalarga texnik xizmat ko‘rsatish va keng tarqalgan nosozliklarni bartaraf etish</h2>
+  <p class="lead-p">Periferiya — kompyuterning eng «iflos» va eng ko‘p tegiladigan qismi. Klaviatura ostida non ushoqlari, sichqoncha sensorida chang, printer ichida qog‘oz changi va toner. Muntazam profilaktika murojaatlar sonini sezilarli kamaytiradi.</p>
+
+  <h3>Profilaktika jadvali</h3>
+  <div class="table-wrap"><div class="cap">8.5-jadval. Periferiyaga xizmat ko‘rsatish</div>
+  <table><thead><tr><th>Qurilma</th><th>Nima qilinadi</th><th>Nima qilinmaydi</th></tr></thead><tbody>
+    <tr><td>Klaviatura</td><td>uzib qo‘yib, ag‘darib silkitish, siqilgan havo; tugmalarni izopropil spirtli salfetka bilan artish; mexanikada tugma qalpoqchalarini yechib tozalash</td><td>suv bilan yuvish, ulangan holda tozalash</td></tr>
+    <tr><td>Sichqoncha</td><td>sensor oynachasini quruq paxtali tayoqcha bilan tozalash, oyoqchalar (glides) va gilamchani tozalash</td><td>sensor teshigiga suyuqlik tomizish</td></tr>
+    <tr><td>Lazerli printer</td><td>toner changini maxsus changyutgich yoki salfetka bilan olish, roliklarni tozalash, sarf materiallarini resurs bo‘yicha almashtirish</td><td>oddiy changyutgich bilan tonerni so‘rish (mayda kukun va statik zaryad xavfli), barabanga qo‘l tekkizish, issiq fyuzerga tegish</td></tr>
+    <tr><td>Oqimli printer</td><td>har hafta-ikki haftada kamida bir sahifa chop etish, nozzle check, kerak bo‘lsa 1–2 marta head cleaning</td><td>ketma-ket o‘nlab tozalash (siyoh isrof, «taglik» to‘ladi)</td></tr>
+    <tr><td>Skaner</td><td>oynani shisha tozalagich purkalgan salfetka bilan artish (oynaga to‘g‘ridan-to‘g‘ri purkamang), ADF roliklari va tor oynacha</td><td>abraziv vositalar, oynaga bosim</td></tr>
+    <tr><td>Monitor</td><td>o‘chirib, mikrofibra salfetka bilan quruq yoki biroz namlab artish</td><td>spirt/ammiakli kuchli vositalar, qog‘oz salfetka</td></tr>
+  </tbody></table></div>
+
+  <h3>Nosozlik daraxti: tashxisni o‘zingiz qo‘ying</h3>
+  <p>Tajribali ustalar xayolida savollar daraxti bor: «Ha» yoki «Yo‘q» javobiga qarab keyingi tekshiruvga o‘tishadi. Quyidagi simulyator — shunday daraxtning ixcham versiyasi. Qurilmani tanlang, savollarga javob bering va tavsiyani o‘qing. Keyin boshqa yo‘llarni ham sinab ko‘ring — har bir tarmoq bitta haqiqiy holatga mos keladi.</p>
+  <div class="card" id="m08-tree">
+    <style>
+      #m08-tree .m08-dev{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      #m08-tree .m08-dev button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m08-tree .m08-path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:.8rem}
+      #m08-tree .m08-path span{padding:3px 9px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+      #m08-tree .m08-q{padding:14px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2);font-size:1.02rem;font-weight:600}
+      #m08-tree .m08-ans{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+      #m08-tree .m08-res{padding:14px 16px;border-radius:14px;border-left:5px solid var(--accent);background:rgba(var(--accent-rgb),.07)}
+      #m08-tree .m08-res h5{margin:0 0 6px;font:800 1rem var(--f-display);color:var(--accent)}
+      #m08-tree .m08-res ol{margin:6px 0 0;padding-left:20px}
+    </style>
+    <h4 style="margin-top:0">:ik-daraxt: Periferiya nosozlik daraxti</h4>
+    <div class="m08-dev"></div>
+    <div class="m08-path"></div>
+    <div class="m08-body"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m08-back" type="button">◀ Bir qadam orqaga</button><button class="btn sm m08-rst" type="button">↻ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-tree'); if(!w) return;
+    var T={
+     kb:{n:'Klaviatura',s:'k1',N:{
+      k1:{q:'Kompyuter klaviaturani umuman sezmayaptimi (hech bir tugma ishlamaydi, Caps Lock chirog‘i yonmaydi)?',y:'k2',n:'k4'},
+      k2:{q:'Boshqa USB portga (orqa panelga, hub va uzaytirgichsiz) ulaganda ishladimi?',y:'r1',n:'k3'},
+      k3:{q:'Klaviatura boshqa kompyuterda ishlaydimi?',y:'r2',n:'r3'},
+      k4:{q:'Faqat ba’zi tugmalar ishlamayaptimi?',y:'k5',n:'k6'},
+      k5:{q:'Klaviaturaga suyuqlik to‘kilganmi yoki tugmalar ostida ushoq, chang ko‘rinyaptimi?',y:'r4',n:'r5'},
+      k6:{q:'Tugmalar ishlaydi, lekin boshqa belgi chiqyaptimi (masalan, «@» o‘rniga «"», lotin o‘rniga kirill)?',y:'r6',n:'r7'},
+      r1:{r:'Port yoki hub muammosi',f:['Ishlamagan portni boshqa qurilma bilan tekshiring','Old panel kabeli va ona platadagi ulanishni tekshiring','Device Manager’da USB kontroller xatolarini ko‘ring']},
+      r2:{r:'Kompyuterdagi dasturiy muammo',f:['Device Manager → Keyboards: qurilmani o‘chirib, «Scan for hardware changes»','BIOS da ishlasa, lekin Windows’da ishlamasa — drayver yoki filtr dasturi','BIOS da ham ishlamasa — USB Legacy Support sozlamasini yoqing (10-ma’ruza)']},
+      r3:{r:'Klaviatura yoki kabel nosoz',f:['Simsiz bo‘lsa: batareyani almashtiring, qabul qilgich bilan qayta juftlang','Simli bo‘lsa: kabelning ulagich yonidagi singanini tekshiring','Nosozlik tasdiqlansa — almashtiring (arzon membranali klaviatura ta’mirlanmaydi)']},
+      r4:{r:'Ifloslanish yoki suyuqlik',f:['Darhol uzing, ag‘darib suyuqlikni oqizing, kamida bir sutka quriting','Shirin ichimlik to‘kilgan bo‘lsa — membrana yopishadi: mexanikada qalpoqchalarni yechib izopropil spirti bilan tozalang','Kafolatdagi noutbukda — o‘zingiz ochmang, servisga']},
+      r5:{r:'Matritsa izi yoki kalit nosozligi',f:['Onlayn key tester bilan qaysi tugmalar ishlamasligini aniqlang','Ishlamaydigan tugmalar bir qator/ustunda bo‘lsa — matritsa izi uzilgan','Mexanik klaviaturada — kalitni almashtirish (hot-swap bo‘lsa kavsharsiz)']},
+      r6:{r:'Klaviatura tartibi (layout) sozlamasi',f:['Til panelida faol tartibni tekshiring (Win+Probel)','Sozlamalar → Vaqt va til → Til: ortiqcha tartiblarni o‘chiring','Apparat butunlay soz — hech narsa almashtirmang']},
+      r7:{r:'Kechikish, ikki marta bosish yoki takrorlanish',f:['Simsizda — xalaqit: qabul qilgichni yaqinlashtiring, batareyani almashtiring','Sozlamalarda takrorlash tezligi va kechikishini tekshiring','Mexanikada bitta tugma ikki marta bosilsa — kalit «chatter»i: tozalash yoki almashtirish']}}},
+     ms:{n:'Sichqoncha',s:'s1',N:{
+      s1:{q:'Kursor umuman harakatlanmayaptimi?',y:'s2',n:'s3'},
+      s2:{q:'Sensor chirog‘i yonyaptimi (simsiz bo‘lsa — batareya yangimi)?',y:'r1',n:'r2'},
+      s3:{q:'Kursor sakraydi, titraydi yoki «suzib» ketyaptimi?',y:'r3',n:'s4'},
+      s4:{q:'Bir marta bosganda ikki marta bosilyaptimi (double click o‘z-o‘zidan)?',y:'r4',n:'r5'},
+      r1:{r:'Aloqa yoki port muammosi',f:['Boshqa portga ulang; simsizda qabul qilgichni qayta juftlang','Device Manager → Mice and other pointing devices','Bluetooth bo‘lsa — qurilmani o‘chirib, qayta qo‘shing']},
+      r2:{r:'Quvvat yo‘q',f:['Batareyani almashtiring yoki zaryadlang','Simli bo‘lsa — kabel va portni tekshiring','Boshqa kompyuterda ham yonmasa — sichqoncha nosoz']},
+      r3:{r:'Sirt, ifloslik yoki xalaqit',f:['Sensor oynachasini tozalang, oyoqchalardagi kirni oling','Shisha/yaltiroq stol o‘rniga gilamcha ishlating','Simsizda qabul qilgichni uzaytirgich bilan yaqinlashtiring, USB 3.0 qurilmalardan uzoqlashtiring']},
+      r4:{r:'Tugma kaliti eskirgan («chatter»)',f:['Bu mikrokalit kontaktining eskirishi — klassik nosozlik','Kafolatda bo‘lsa almashtiring; bo‘lmasa, kalitni kavsharlab almashtirish mumkin','Vaqtinchalik: ishlab chiqaruvchi dasturida «debounce» vaqtini oshirish (bo‘lsa)']},
+      r5:{r:'Sozlama masalasi',f:['Sozlamalar → Sichqoncha: kursor tezligi','«Kursor aniqligini oshirish» (tezlashtirish) ni o‘chirib ko‘ring','DPI ni ishlab chiqaruvchi dasturida o‘zgartiring']}}},
+     pr:{n:'Printer',s:'p1',N:{
+      p1:{q:'Printer kompyuterdan topshiriqni olmayaptimi (hujjat navbatda qotib qolgan)?',y:'p2',n:'p3'},
+      p2:{q:'Printer o‘zi sinov/konfiguratsiya sahifasini chop eta oladimi?',y:'r1',n:'r2'},
+      p3:{q:'Qog‘oz tiqilyaptimi (paper jam)?',y:'r3',n:'p4'},
+      p4:{q:'Printer lazerlimi?',y:'p5',n:'p6'},
+      p5:{q:'Har bir varaqda bir xil oraliqda takrorlanuvchi dog‘ yoki chiziq bormi?',y:'r4',n:'p7'},
+      p7:{q:'Toner barmoq bilan surtilsa o‘chib ketyaptimi?',y:'r5',n:'r6'},
+      p6:{q:'Bosmada oq chiziqlar bormi yoki ba’zi ranglar chiqmayaptimi?',y:'r7',n:'r8'},
+      r1:{r:'Kompyuter tomonidagi muammo (aloqa, drayver, spooler)',f:['Navbatni tozalab, Print spooler ni qayta ishga tushiring','Tarmoq printeri bo‘lsa — IP manzilni ping bilan tekshiring, manzil o‘zgarmaganini ko‘ring','Drayverni ishlab chiqaruvchi saytidan qayta o‘rnating']},
+      r2:{r:'Printerning apparat nosozligi',f:['Displeydagi xato kodini qo‘llanmadan qidiring','Kartrij va qopqoqlar to‘g‘ri yopilganini tekshiring','Kod apparat xatosini ko‘rsatsa — servis markaziga']},
+      r3:{r:'Qog‘oz tiqilishi',f:['O‘chirib, qo‘llanmadagi yo‘nalish bo‘yicha qog‘ozni ikki qo‘l bilan sekin torting; yirtilgan bo‘laklarni qoldirmang','Mos zichlikdagi, quruq qog‘oz; pachkani yelpig‘ichdek varaqlab soling, laganni to‘ldirib yubormang','Takrorlansa — tutib oluvchi roliklarni tozalash yoki almashtirish; lazerda fyuzer sovishini kuting']},
+      r4:{r:'Baraban yoki val nuqsoni',f:['Takrorlanish oralig‘ini o‘lchang: ishlab chiqaruvchining «takroriy nuqsonlar» jadvali qaysi val ekanini ko‘rsatadi','Ko‘pincha fotobaraban tirnalgan yoki ifloslangan','Kartrij/barabanni almashtiring']},
+      r5:{r:'Fyuzer yetarli qizdirmayapti',f:['Qog‘oz turi sozlamasini tekshiring (qalin qog‘oz uchun boshqa rejim)','Fyuzer resursi tugagan bo‘lishi mumkin — hisoblagichni ko‘ring','Fyuzerni almashtirish (issiq qism, ehtiyotkorlik bilan)']},
+      r6:{r:'Rangsiz yoki xira bosma',f:['Toner tugayapti: kartrijni silkitib ko‘ring, keyin almashtiring','Tejamkor (economy) rejim yoqilganmi — tekshiring','Zichlik (density) sozlamasini oshiring']},
+      r7:{r:'Soplolar qurigan yoki tiqilgan',f:['Nozzle check chop eting','Head cleaning 1–2 marta, orasida bir necha daqiqa kuting','Uzoq ishlatilmagan printer — keyinchalik har hafta bir sahifa chop eting']},
+      r8:{r:'Kalibrlash yoki sozlama',f:['Kallakni tekislash (head alignment) ni bajaring','Drayverda qog‘oz turini to‘g‘ri tanlang (oddiy/foto)','Asl yoki sifatli siyohdan foydalaning']}}},
+     sc:{n:'Skaner',s:'c1',N:{
+      c1:{q:'Skaner kompyuterda umuman ko‘rinmayaptimi?',y:'r1',n:'c2'},
+      c2:{q:'Skan qilingan tasvirda chiziq yoki dog‘lar bormi?',y:'c3',n:'r4'},
+      c3:{q:'Chiziq faqat ADF (avtomatik uzatgich) orqali skanerlaganda chiqyaptimi?',y:'r2',n:'r3'},
+      r1:{r:'Ulanish, drayver yoki transport qulfi',f:['Ko‘p planshetli skanerlarda transport qulfi bor — uni ochiq holatga o‘tkazing','Ishlab chiqaruvchi drayveri (WIA/TWAIN) o‘rnatilganini tekshiring','MFQ bo‘lsa — printer ishlasa ham skaner drayveri alohida bo‘lishi mumkin']},
+      r2:{r:'ADF tor oynachasi iflos',f:['ADF ostidagi tor shisha chiziqni tozalang — vertikal chiziqning asosiy sababi','Uzatgich roliklarini tozalang','Shtrix va skobali hujjatlarni ADF ga solmang']},
+      r3:{r:'Asosiy oyna iflos yoki tirnalgan',f:['Oynani to‘g‘ri usulda tozalang (salfetkaga purkab)','Kalibrlash dasturini ishga tushiring','Tirnalgan oyna — almashtirish']},
+      r4:{r:'Sifat sozlamalari',f:['Aniqlik va rang rejimini maqsadga moslang (matn — 300 DPI)','Fayl formati: matn — PDF, foto — JPEG/TIFF','Moire bo‘lsa — «descreen» funksiyasini yoqing']}}},
+     mn:{n:'Monitor',s:'d1',N:{
+      d1:{q:'Ekranda «No signal» (signal yo‘q) yozuvi chiqyaptimi?',y:'d3',n:'d2'},
+      d3:{q:'Kompyuterda alohida videokarta bormi?',y:'r1',n:'r2'},
+      d2:{q:'Ekran butunlay qora va quvvat chirog‘i ham yonmayaptimi?',y:'r3',n:'r4'},
+      r1:{r:'Kabel noto‘g‘ri portga ulangan bo‘lishi mumkin',f:['Kabelni ona platadagi emas, <b>videokartadagi</b> portga ulang','Monitor menyusida to‘g‘ri kirish manbai (HDMI/DP) tanlanganini tekshiring','Boshqa kabel bilan sinang']},
+      r2:{r:'Kirish manbai yoki kabel',f:['Monitor menyusida kirish manbaini tekshiring','Kabelni ikki uchidan qayta ulang, boshqa kabel bilan sinang','Kompyuter POST dan o‘tayotganini tekshiring (9- va 10-ma’ruzalar)']},
+      r3:{r:'Monitor quvvat ta’minoti',f:['Quvvat kabeli va rozetkani tekshiring','Tashqi adapterli monitorda adapterni almashtirib ko‘ring','Ichki blok nosoz bo‘lsa — servis']},
+      r4:{r:'Tasvir sifati muammosi',f:['O‘lik piksellar — kafolat shartlariga qarab almashtirish','Miltillash — yangilanish chastotasi, kabel va drayverni tekshiring','Xira ekran — yorug‘lik (backlight) sozlamasi yoki nosozligi']}}}
+    };
+    var dev='kb', path=[], body=w.querySelector('.m08-body'), dv=w.querySelector('.m08-dev'), ph=w.querySelector('.m08-path');
+    Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=T[k].n;b.setAttribute('data-d',k);b.addEventListener('click',function(){dev=k;path=[];draw();});dv.appendChild(b);});
+    function cur(){return path.length?path[path.length-1].to:T[dev].s;}
+    function draw(){
+      dv.querySelectorAll('button').forEach(function(b){b.className='btn sm'+(b.getAttribute('data-d')===dev?' on':'');});
+      ph.innerHTML='<span>'+T[dev].n+'</span>'+path.map(function(p){return '<span>'+(p.a?'Ha':'Yo‘q')+'</span>';}).join('');
+      var nd=T[dev].N[cur()];
+      if(!nd){path=[];nd=T[dev].N[T[dev].s];}
+      if(nd.q){ body.innerHTML='<div class="m08-q">'+nd.q+'</div><div class="m08-ans"><button type="button" class="btn sm primary m08-y">Ha</button><button type="button" class="btn sm m08-n">Yo‘q</button></div>';
+        body.querySelector('.m08-y').addEventListener('click',function(){path.push({a:1,to:nd.y});draw();});
+        body.querySelector('.m08-n').addEventListener('click',function(){path.push({a:0,to:nd.n});draw();}); }
+      else body.innerHTML='<div class="m08-res"><h5>:ik-asbob: Tashxis: '+nd.r+'</h5><b>Harakatlar:</b><ol><li>'+nd.f.join('</li><li>')+'</li></ol></div>';
+    }
+    w.querySelector('.m08-back').addEventListener('click',function(){path.pop();draw();});
+    w.querySelector('.m08-rst').addEventListener('click',function(){path=[];draw();});
+    draw();
+  })();
+  </script>
+
+  <h3>Lazerli printer bosma nuqsonlari</h3>
+  <div class="table-wrap"><div class="cap">8.6-jadval. Nuqson → ehtimoliy sabab</div>
+  <table><thead><tr><th>Nuqson</th><th>Ehtimoliy sabab</th></tr></thead><tbody>
+    <tr><td>Takroriy dog‘lar bir xil oraliqda</td><td>baraban, zaryadlovchi yoki fyuzer valida nuqson (oraliq val aylanasiga teng)</td></tr>
+    <tr><td>Vertikal oq chiziq</td><td>toner kamaygan yoki lazer oynasi iflos</td></tr>
+    <tr><td>Vertikal qora chiziq</td><td>baraban tirnalgan yoki tozalovchi pichoq shikastlangan</td></tr>
+    <tr><td>Toner surtilsa o‘chadi</td><td>fyuzer yetarli qizdirmaydi, qog‘oz turi noto‘g‘ri</td></tr>
+    <tr><td>«Arvoh» tasvir (sahifada oldingi tasvirning xira takrori)</td><td>baraban tozalanmayapti yoki fyuzer nosoz</td></tr>
+    <tr><td>Butun varaq kulrang fon</td><td>baraban eskirgan, zaryadlash buzilgan</td></tr>
+  </tbody></table></div>
+
+  <div class="boss">
+    <h3>Boss level: dekanat «tiklanish kuni»</h3>
+    <p>Bir kunda beshta murojaat keldi: (1) noutbukda «ж» o‘rniga «;» chiqyapti; (2) sichqoncha o‘zi ikki marta bosyapti; (3) lazerli printer har varaqda 3 ta bir xil nuqta qoldiryapti; (4) MFQ chop etadi, lekin skaner kompyuterda ko‘rinmaydi; (5) yangi monitor «No signal» deydi, kompyuterda alohida videokarta bor. Har biri uchun nosozlik daraxtidan o‘ting, tashxis va harakatni bir jumlada yozing, so‘ng murojaatlarni hal qilish tezligi bo‘yicha (eng tezdan) tartiblang. <span class="xp">+40 XP</span></p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Muammoni tekshirmasdan qurilmani «nosoz» deb almashtirish</td><td>soz qurilma isrof, muammo qoladi (port, drayver, sozlama)</td><td>«almashtirib ko‘r» usuli bilan aybdorni ajratish</td></tr>
+    <tr><td>Monitor kabelini ona plataga ulash (alohida videokarta bor)</td><td>«No signal»</td><td>videokarta portiga ulash</td></tr>
+    <tr><td>Tonerni oddiy changyutgich bilan tozalash</td><td>mayda kukun filtrdan o‘tib havoga chiqadi; statik zaryad xavfi</td><td>maxsus toner changyutgichi yoki salfetka</td></tr>
+    <tr><td>Oqimli printerni oylab ishlatmaslik</td><td>soplolar quriydi, qimmat ta’mir</td><td>har hafta-ikki haftada bir sahifa chop etish</td></tr>
+    <tr><td>Oynaga to‘g‘ridan-to‘g‘ri suyuqlik purkash</td><td>suyuqlik oyna ostiga oqib, sensor ifloslanadi</td><td>salfetkaga purkab, keyin artish</td></tr>
+    <tr><td>Tarmoq printeriga dinamik IP qoldirish</td><td>bir kun printer «yo‘qoladi»</td><td>doimiy IP yoki routerda band qilingan manzil</td></tr>
+    <tr><td>Fleshkani «Xavfsiz chiqarish»siz sug‘urish</td><td>yozilayotgan fayl buziladi</td><td>avval xavfsiz chiqarish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Periferiya: kiritish, chiqarish, kiritish-chiqarish, tashqi xotira, aloqa; asosiy interfeys — USB (USB-C — shakl, tezlik emas).</li>
+    <li>Klaviatura — matritsa; diodsiz bo‘lsa ghosting; harfni OT dagi tartib belgilaydi.</li>
+    <li>Sichqoncha — kamera-sensor; DPI — sezgirlik, polling rate — xabar chastotasi.</li>
+    <li>Lazerli printer: ishlov → zaryad → yoritish → ochiltirish → ko‘chirish → mahkamlash → tozalash.</li>
+    <li>Diagnostika: qurilma / kabel / port / dastur — «almashtirib ko‘r»; Device Manager, sinov sahifasi, spooler.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Dekanat va kafedra</b>Eng ko‘p murojaat — printer: qog‘oz tiqilishi, qotib qolgan navbat va tugagan toner.</div>
+    <div><span class="e">:ik-oyin:</span><b>Kibersport</b>Mexanik klaviatura (NKRO) va 1000 Hz sichqoncha — tezlik va aniqlik uchun.</div>
+    <div><span class="e">:ik-hujjat:</span><b>Davlat xizmatlari markazi</b>Hujjatlarni 300 DPI da PDF ga skanerlash — aniq va hajmi kichik.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"USB-C ulagichli har qanday kabel 40 Gbit/s tezlikni qo‘llaydi.","a":false,"e":"USB-C — shakl; kabel USB 2.0 darajasida ham bo‘lishi mumkin."},
+   {"s":"Printer o‘zi sinov sahifasini chiqarsa-yu, kompyuterdan chop etmasa, muammo katta ehtimol bilan kompyuter tomonida.","a":true,"e":"Apparat soz — demak aloqa, drayver yoki spooler."},
+   {"s":"Oqimli printer soplolarini har kuni o‘nlab marta tozalash foydali.","a":false,"e":"Siyoh isrof bo‘ladi va taglik to‘ladi; 1–2 marta yetarli."},
+   {"s":"Lazerli printerda takroriy nuqsonlar orasidagi masofa qaysi val aybdorligini aniqlashga yordam beradi.","a":true,"e":"Oraliq val aylanasiga teng."},
+   {"s":"Klaviatura tartibi noto‘g‘ri bo‘lsa, klaviaturani almashtirish kerak.","a":false,"e":"Bu OT sozlamasi; apparat soz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Quyidagilardan qaysi biri kiritish-chiqarish qurilmasi?","o":["Sensorli ekran","Proyektor","Klaviatura","Karnay"],"a":0,"e":"Tasvirni chiqaradi va teginishni kiritadi."},
+   {"q":"Klaviatura matritsasida ghosting qachon yuz beradi?","o":["To‘g‘ri burchak hosil qiluvchi 3 ta tugma bosilganda bosilmagan 4-tugma aniqlanadi","Tugma ikki marta bosilganda","Klaviatura tartibi noto‘g‘ri bo‘lganda","USB porti sekin bo‘lganda"],"a":0,"e":"Tok bosilgan tugmalar orqali aylanma yo‘l topadi."},
+   {"q":"125 Hz polling rate qanday intervalga mos keladi?","o":["8 ms","1 ms","125 ms","0,8 ms"],"a":0,"e":"1/125 s = 8 ms."},
+   {"q":"Lazerli printerda tonerni qog‘ozga eritib mahkamlaydigan qism?","o":["Fyuzer","Fotobaraban","Ko‘chirish vali","Lazer bloki"],"a":0,"e":"Fyuzer qizdirib bosadi."},
+   {"q":"Lazerli printerning ishlash bosqichlarida «yoritish»dan keyin qaysi bosqich keladi?","o":["Ochiltirish (developing)","Mahkamlash (fusing)","Zaryadlash (charging)","Tozalash (cleaning)"],"a":0,"e":"Yoritilgan joylarga toner yopishadi."},
+   {"q":"USB 3.2 Gen 1 (oldingi USB 3.0) ning nazariy tezligi?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","40 Gbit/s"],"a":0,"e":"Gen 2 — 10, Gen 2×2 — 20 Gbit/s."},
+   {"q":"Chop etish navbati qotib qolganda Windows’da qaysi xizmat qayta ishga tushiriladi?","o":["Print Spooler","Windows Update","DHCP Client","Plug and Play"],"a":0,"e":"net stop spooler / net start spooler."},
+   {"q":"Oqimli printer uzoq turgandan keyin ba’zi ranglarni chiqarmayapti. Birinchi qadam?","o":["Nozzle check va head cleaning","Fyuzerni almashtirish","Drayverni o‘chirish","Barabanni almashtirish"],"a":0,"e":"Soplolar qurigan bo‘lishi mumkin."},
+   {"q":"ADF orqali skanerlaganda har varaqda bitta vertikal chiziq chiqadi, oynadan skanerlaganda — yo‘q. Sabab?","o":["ADF ostidagi tor oynacha iflos","Drayver eskirgan","DPI juda yuqori","Kompyuter RAM i kam"],"a":0,"e":"Hujjat ADF da harakatlanadi, sensor joyida turadi — bitta dog‘ butun chiziq bo‘lib chiqadi."},
+   {"q":"Device Manager’dagi sariq undov belgisi nimani bildiradi?","o":["Qurilma yoki uning drayverida muammo bor","Qurilma eng yangi","Qurilma o‘chirilgan, lekin soz","Qurilma tarmoqqa ulangan"],"a":0,"e":"Xususiyatlarda xato kodi ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Periferik qurilma nima va ular qanday guruhlarga bo‘linadi?</summary><p>Markaziy qismga interfeys orqali ulanuvchi qurilma. Guruhlar: kiritish, chiqarish, kiritish-chiqarish, tashqi xotira, aloqa qurilmalari.</p></details>
+    <details class="qa"><summary>Klaviatura qanday ishlaydi? Ghosting va NKRO nima?</summary><p>Tugmalar qator va ustunlar matritsasida; kontroller qatorlarni navbat bilan skanerlab, skan-kod yuboradi. Ghosting — bosilmagan tugmaning aniqlanishi; NKRO — istalgan sondagi tugmalarni to‘g‘ri aniqlash (diodlar bilan).</p></details>
+    <details class="qa"><summary>Optik sichqonchaning ishlash tamoyili va asosiy parametrlari qanday?</summary><p>Sensor-kamera sirtni ketma-ket suratga oladi va siljishni hisoblaydi. Parametrlar: DPI/CPI (sezgirlik), polling rate (xabar chastotasi), ulanish turi.</p></details>
+    <details class="qa"><summary>Lazerli printerning yetti bosqichini ayting.</summary><p>Ishlov berish, zaryadlash, yoritish, ochiltirish, ko‘chirish, mahkamlash (fyuzer), tozalash.</p></details>
+    <details class="qa"><summary>Oqimli va lazerli printerlarning afzallik va kamchiliklarini taqqoslang.</summary><p>Oqimli: rangli/foto sifati, arzon printer, lekin soplolar quriydi va sahifa qimmatroq. Lazerli: tez, matn uchun arzon sahifa, toner qurimaydi, lekin rangli model qimmat.</p></details>
+    <details class="qa"><summary>CCD va CIS sensorli skanerlar qanday farq qiladi?</summary><p>CCD — ko‘zgu va linzali, chuqurlik o‘tkirligi yaxshi; CIS — ixcham, arzon, kam quvvatli, oynadan uzoqlashgan joyni xira oladi.</p></details>
+    <details class="qa"><summary>USB avlodlari va ularning tezliklarini ayting.</summary><p>1.1 — 12 Mbit/s, 2.0 — 480 Mbit/s, 3.2 Gen 1 — 5 Gbit/s, Gen 2 — 10, Gen 2×2 — 20, USB4 — 40 (v2 — 80) Gbit/s.</p></details>
+    <details class="qa"><summary>Periferiya nosozligini aniqlashda «almashtirib ko‘r» usuli qanday qo‘llanadi?</summary><p>Qurilmani boshqa kompyuterda, boshqa port va kabel bilan sinab, aybdor qism (qurilma, kabel, port, dastur) ajratiladi.</p></details>
+    <details class="qa"><summary>Qotib qolgan chop etish navbati qanday tozalanadi?</summary><p>Print spooler xizmati to‘xtatiladi, spool\PRINTERS papkasi tozalanadi, xizmat qayta ishga tushiriladi; kerak bo‘lsa drayver qayta o‘rnatiladi.</p></details>
+    <details class="qa"><summary>Klaviatura, printer va skaner profilaktikasida nimalar qilinmaydi?</summary><p>Ulangan holda tozalash, suv bilan yuvish, tonerni oddiy changyutgich bilan so‘rish, barabanga tegish, oynaga to‘g‘ridan-to‘g‘ri suyuqlik purkash, abraziv vositalar.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«Klaviatura, sichqoncha va boshqa periferik qurilmalarga xizmat ko‘rsatish»</b> (2 soat) va <b>«Printer va skaner qurilmalariga texnik xizmat ko‘rsatish»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>Uyingiz yoki kafedradagi barcha periferik qurilmalarni ro‘yxatga oling: turi, guruhi, interfeysi, holati. Device Manager’dan ekran rasmi bilan tasdiqlang.</li>
+    <li>Variantingizdagi qurilma bo‘yicha xizmat ko‘rsatish yo‘riqnomasini tuzing: profilaktika (nima, qachon, qanday vosita bilan), 5 ta keng tarqalgan nosozlik va ularni bartaraf etish.</li>
+    <li>Shu qurilma uchun kichik nosozlik daraxtini (kamida 3 savol, 4 tashxis) chizing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis lazerli printeri (monoxrom, tarmoqli).","Rangli oqimli printer (uy, CISS siyoh tizimi bilan).","Ko‘p funksiyali qurilma (MFQ: printer + skaner + ADF).","Mexanik o‘yin klaviaturasi.","Simsiz ofis sichqonchasi va klaviatura to‘plami.","Planshetli skaner (arxiv hujjatlari uchun).","Kassa termoprinteri va shtrix-kod skaneri.","Veb-kamera va mikrofon (onlayn darslar uchun).","Interaktiv doska va proyektor (auditoriya).","Grafik planshet (dizayner uchun).","Ikki monitorli ish joyi (HDMI va DisplayPort).","Kafedra kompyuter sinfidagi 20 ta klaviatura va sichqoncha."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar ro‘yxati to‘liq, Device Manager ekran rasmi bilan</td><td>1</td></tr>
+    <tr><td>Profilaktika yo‘riqnomasi aniq va xavfsiz (nima qilinmasligi ham ko‘rsatilgan)</td><td>2</td></tr>
+    <tr><td>5 ta nosozlik va bartaraf etish usullari to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Nosozlik daraxti mantiqan to‘g‘ri va o‘qiladigan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Periferiya</b>Kiritish, chiqarish, kiritish-chiqarish, tashqi xotira, aloqa.</div>
+    <div><b>Interfeyslar</b>USB 2.0 — 480 Mbit/s, 3.2 Gen 1 — 5 Gbit/s, USB4 — 40; USB-C — shakl.</div>
+    <div><b>Klaviatura</b>Matritsa skanlash; diodlar ghosting ni yo‘qotadi; harfni OT tartibi belgilaydi.</div>
+    <div><b>Sichqoncha</b>Kamera-sensor; DPI — sezgirlik, polling — chastota; sirt va xalaqit muhim.</div>
+    <div><b>Printerlar</b>Lazerli — 7 bosqich, fyuzer va baraban; oqimli — soplolar; termik, matritsali.</div>
+    <div><b>Skaner</b>CCD/CIS, DPI va rang chuqurligi fayl hajmini belgilaydi; matnga 300 DPI.</div>
+    <div><b>Diagnostika</b>Qurilma / kabel / port / dastur; Device Manager, sinov sahifasi, spooler.</div>
+    <div><b>Xizmat</b>Uzib tozalash, to‘g‘ri vositalar, muntazam chop etish, nosozlik daraxti.</div>
+  </div>
+</section>

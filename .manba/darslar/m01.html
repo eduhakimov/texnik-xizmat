@@ -1,0 +1,527 @@
+<!--meta
+{
+  "lead": "Imtihon oldidan noutbuk yoqilmay qoldi, kompyuter sinfidagi printer «qog‘oz tiqildi» deydi, ofisdagi kompyuter har yarim soatda qotadi. Bunday paytda kimdir kelib, tinchgina sababini topadi va tuzatadi. Bu odam — <b>kompyuterlarga texnik xizmat ko‘rsatuvchi mutaxassis</b>. Bu darsda fanning predmeti va vazifalari, kompyuter tizimining tarkibiy qismlari, texnik xizmatning asosiy tushunchalari va tamoyillari bilan tanishasiz hamda birinchi «servis tiketlaringiz»ni saralaysiz.",
+  "goals": [
+    "fanning predmeti, maqsadi va vazifalarini o‘z so‘zlaringiz bilan tushuntira olasiz",
+    "kompyuter tizimining apparat, dasturiy va foydalanuvchi qismlarini hamda har bir asosiy qurilmaning vazifasini ayta olasiz",
+    "«soz», «ishga layoqatli», «nosoz» holatlarini va nosozlik turlarini farqlay olasiz",
+    "nosozlikni izlashning 6 bosqichli uslubini va texnik xizmatning asosiy tamoyillarini qo‘llay olasiz",
+    "murojaat (servis tiketi) belgilariga qarab muammoni toifaga ajrata olasiz",
+    "MTBF, MTTR va tayyorlik koeffitsiyenti orqali texnik xizmatning ahamiyatini hisob-kitob bilan asoslay olasiz"
+  ],
+  "z": "Kompyuter shifokori",
+  "pyto": "Salom! Men ⌁ — ustaxonadagi yordamchingiz. Bu kursda biz kompyuterni xuddi bemorni ko‘rgandek tekshiramiz: avval shikoyatni tinglaymiz, keyin «tahlil» qilamiz, so‘ng davolaymiz. Eng muhim qoida — <b>avval xavfsizlik va zaxira nusxa, keyin ta’mir</b>."
+}
+-->
+<style>
+  .m01-svg text{font-family:var(--f-body)}
+  .m01-svg .t{fill:var(--text)} .m01-svg .m{fill:var(--muted)}
+  .m01-svg .ln{stroke:var(--line-2)}
+  #m01-pc svg{width:100%;height:auto;display:block}
+  #m01-pc .m01-p{cursor:pointer}
+  #m01-pc .m01-p rect,#m01-pc .m01-p circle,#m01-pc .m01-p path.b{fill:rgba(74,222,128,.08);stroke:var(--accent);stroke-width:1.6;transition:fill .2s,stroke .2s}
+  #m01-pc .m01-p:hover rect,#m01-pc .m01-p:hover circle,#m01-pc .m01-p:hover path.b{fill:rgba(250,204,21,.18);stroke:var(--accent-2)}
+  #m01-pc .m01-p.on rect,#m01-pc .m01-p.on circle,#m01-pc .m01-p.on path.b{fill:rgba(250,204,21,.32);stroke:var(--accent-2);stroke-width:2.4}
+  #m01-pc .m01-p.ok rect,#m01-pc .m01-p.ok circle,#m01-pc .m01-p.ok path.b{fill:rgba(52,211,153,.35);stroke:var(--ok)}
+  #m01-pc .m01-p.no rect,#m01-pc .m01-p.no circle,#m01-pc .m01-p.no path.b{fill:rgba(251,113,133,.35);stroke:var(--bad)}
+  #m01-pc .m01-p text{font:600 11px var(--f-body);fill:var(--text);pointer-events:none}
+  #m01-pc .m01-box,#m01-tri .m01-box,#m01-av .m01-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:70px}
+  #m01-pc .m01-box p{margin:.35rem 0 0}
+  .m01-tag{display:inline-block;font:600 .75rem var(--f-mono);padding:2px 8px;border-radius:8px;margin-left:6px;background:rgba(var(--accent-rgb),.18);color:var(--accent)}
+  #m01-tri .m01-ticket{padding:14px 16px;border-radius:12px;border:1px dashed var(--line-2);background:var(--surface);font-size:1.02rem}
+  #m01-tri .m01-ticket small{display:block;color:var(--muted);font:600 .78rem var(--f-mono);margin-bottom:4px}
+  #m01-tri .m01-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+  #m01-tri .m01-cats .btn{justify-content:center;text-align:center}
+  #m01-tri .m01-bar{height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:10px 0 0}
+  #m01-tri .m01-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+  #m01-tri .m01-st{font:600 .85rem var(--f-mono);color:var(--muted);margin-left:auto}
+  #m01-av .m01-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  #m01-av label{display:block;font-weight:600;margin-bottom:4px}
+  #m01-av input[type=range]{width:100%}
+  #m01-av .m01-big{font:800 1.6rem var(--f-display);color:var(--accent)}
+</style>
+
+<div class="hook"><b class="q">Kompyuter ham «kasal» bo‘ladimi?</b><p>Albatta. U ham shamollaydi (changdan qiziydi), «bosh og‘rig‘i» tutadi (operatsion tizim qotadi), «yurak urishi» buziladi (quvvat manbai sakraydi). Farqi shundaki, kompyuter shikoyatini o‘zi aytolmaydi — buni signal, xato xabari, g‘alati shovqin yoki sekinlik orqali «aytadi». Bu fan sizni <b>kompyuter shifokori</b> qiladi: belgilarni o‘qish, tashxis qo‘yish, davolash va eng muhimi — kasallikning oldini olish.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Texnik xizmat ko‘rsatish (maintenance, техническое обслуживание)","d":"Qurilmaning ishga layoqatli va soz holatini saqlash yoki tiklash uchun bajariladigan ishlar majmui: tekshirish, tozalash, sozlash, yangilash, ta’mirlash."},
+   {"t":"Diagnostika (diagnostics)","d":"Qurilmaning texnik holatini aniqlash, nosozlik bor-yo‘qligini, uning joyi va sababini topish jarayoni."},
+   {"t":"Profilaktika (preventive maintenance)","d":"Nosozlik hali yuz bermasdan, reja asosida bajariladigan xizmat: changdan tozalash, termopastani almashtirish, yangilanishlarni o‘rnatish, zaxira nusxa olish."},
+   {"t":"Nosozlik (fault, неисправность)","d":"Qurilmaning texnik hujjatda belgilangan kamida bitta talabga javob bermay qolgan holati."},
+   {"t":"Rad etish (failure, отказ)","d":"Qurilma o‘z asosiy vazifasini bajara olmay qolgan hodisa — ishga layoqatlilikning yo‘qolishi."},
+   {"t":"Apparat ta’minoti (hardware)","d":"Kompyuterning fizik qismlari: protsessor, ona plata, xotira, disklar, quvvat manbai, periferik qurilmalar."},
+   {"t":"Dasturiy ta’minot (software)","d":"Kompyuterni boshqaruvchi dasturlar: mikrodastur (BIOS/UEFI), operatsion tizim, drayverlar, amaliy dasturlar."},
+   {"t":"Servis tiketi (ticket, ariza)","d":"Foydalanuvchining muammo haqidagi qayd etilgan murojaati: kim, qachon, qaysi qurilma, qanday belgi, ustuvorlik, kim bajardi, natija."},
+   {"t":"MTBF (Mean Time Between Failures)","d":"Rad etishlar orasidagi o‘rtacha ishlash vaqti — qurilma ishonchliligining ko‘rsatkichi (soatlarda)."},
+   {"t":"ESD (Electrostatic Discharge)","d":"Elektrostatik razryad — tanadagi statik zaryadning mikrosxemaga o‘tishi. Sezilmas darajadagi razryad ham elektron komponentni shikastlashi mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Fan predmeti va vazifalari" data-sub="1.1-mavzu">
+  <h2>Kompyuterlarga texnik xizmat ko‘rsatish fanining predmeti, maqsadi va vazifalari</h2>
+  <p class="lead-p">Avtomobilni olaylik: haydovchi uni boshqarishni biladi, avtoservis ustasi esa uning <b>ichida nima bo‘layotganini</b> biladi — moy qachon almashtiriladi, g‘ijirlash nimadan, nima uchun dvigatel qiziyapti. Kompyuter ham shunday. Siz uni ishlatishni allaqachon bilasiz. Endi uning «ustasi» bo‘lishni o‘rganasiz.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kompyuterlarga texnik xizmat ko‘rsatish</strong> — kompyuter tizimining apparat va dasturiy qismlarini <b>soz, ishga layoqatli va xavfsiz</b> holatda saqlash, nosozliklarni aniqlash va bartaraf etish, ularning oldini olish bo‘yicha rejali va rejadan tashqari ishlar majmui.</p></div>
+
+  <h3>Fanning predmeti</h3>
+  <p>Har bir fanning o‘z «o‘rganish obyekti» bor. Bu fanning predmeti — <b>kompyuter tizimining texnik holati</b> va uni <b>baholash, saqlash va tiklash usullari</b>. Ya’ni biz kompyuterni «qanday yasalgan» (bu kompyuter arxitekturasi fani) deb emas, balki «qanday qilib uzoq, barqaror va xavfsiz ishlatiladi, buzilsa qanday tuzatiladi» degan nuqtai nazardan o‘rganamiz.</p>
+
+  <h3>Fanning maqsadi</h3>
+  <p>Fan dasturida maqsad quyidagicha belgilangan: talabalarda kompyuterlarning texnik va dasturiy ta’minoti, ularning tuzilishi va ishlash prinsiplari, <b>texnik xizmat ko‘rsatish, diagnostika qilish, sozlash, profilaktik xizmatlarni</b> amalga oshirish, <b>nosozliklarni aniqlash va bartaraf etish</b> usullari hamda kompyuter tizimlarining <b>barqaror va samarali ishlashini</b> ta’minlash bo‘yicha nazariy bilim, amaliy ko‘nikma va malakalarni shakllantirish.</p>
+
+  <h3>Fanning asosiy vazifalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Bilish</h4><p>Kompyuter komponentlari, ularning ko‘rsatkichlari va o‘zaro bog‘liqligini bilish (CPU, RAM, disklar, PSU, ona plata, periferiya).</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Tashxis qo‘yish</h4><p>Belgilar, signallar, dastur ko‘rsatkichlari (harorat, SMART, kuchlanish) asosida nosozlik joyi va sababini aniqlash.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Bartaraf etish</h4><p>Komponentni almashtirish, sozlash, drayver yoki OT ni tiklash, tarmoq ulanishini tuzatish.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Oldini olish</h4><p>Profilaktik tozalash, yangilash, harorat va disk holatini monitoring qilish, zaxira nusxa olish.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Modernizatsiya</h4><p>Eski kompyuterni yangi vazifalarga moslash: RAM qo‘shish, HDD ni SSD ga almashtirish va h.k.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Hujjatlashtirish</h4><p>Har bir ish, nosozlik va almashtirilgan qism qayd etiladi — keyingi mutaxassis uchun «kasallik tarixi».</p></div>
+  </div>
+
+  <h3>Fan qaysi kasblarga olib boradi?</h3>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Texnik xizmat bilimlari kerak bo‘ladigan lavozimlar</div>
+  <table><thead><tr><th>Lavozim</th><th>Qayerda ishlaydi</th><th>Kundalik ishi</th></tr></thead><tbody>
+    <tr><td>Servis muhandisi (kompyuter ustasi)</td><td>Servis markazi, kompyuter do‘koni</td><td>Ta’mir, komponent almashtirish, tozalash, yig‘ish</td></tr>
+    <tr><td>Helpdesk / texnik yordam mutaxassisi</td><td>Bank, universitet, kompaniya IT-bo‘limi</td><td>Murojaatlarni qabul qilish, masofadan yordam, tiketlarni yopish</td></tr>
+    <tr><td>Tizim administratori</td><td>Tashkilot IT-bo‘limi</td><td>OT, foydalanuvchilar, zaxira nusxa, tarmoq, yangilanishlar</td></tr>
+    <tr><td>IT-infratuzilma muhandisi</td><td>Ma’lumotlar markazi, provayder</td><td>Serverlar, saqlash tizimlari, monitoring, rejali xizmat</td></tr>
+    <tr><td>Multimedia stansiyalari texnigi</td><td>Studiya, telekanal, dizayn agentligi</td><td>Kuchli grafik stansiyalar, sovutish, disklar tezligi, monitor kalibrovkasi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Yo‘nalishingizga ko‘prik</span><p>Siz <b>Multimedia texnologiyalari</b> yo‘nalishidasiz. Video montaj, 3D render va strim kompyuterni uzoq vaqt to‘liq yuklaydi: protsessor va videokarta qiziydi, disklar katta hajmda yoziladi. Shuning uchun aynan sizning sohangizda sovutish, disk holati va quvvat manbaini to‘g‘ri kuzatish ayniqsa muhim.</p></div>
+
+  <h3>Kurs xaritasi</h3>
+  <p>15 ta ma’ruza bir-biriga zanjir kabi bog‘langan. Hozir siz birinchi halqadasiz:</p>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Ma’ruzalar bloklari</div>
+  <table><thead><tr><th>Blok</th><th>Ma’ruzalar</th><th>Savol</th></tr></thead><tbody>
+    <tr><td>Asoslar</td><td>1–3</td><td>Texnik xizmat nima, kompyuter qanday tuzilgan, holati qanday baholanadi?</td></tr>
+    <tr><td>Apparat</td><td>4–9</td><td>Ona plata, CPU, sovutish, RAM, disklar, quvvat manbai, periferiya, yig‘ish</td></tr>
+    <tr><td>Dasturiy qism</td><td>10–13</td><td>BIOS/UEFI, operatsion tizim, drayverlar, optimallashtirish, zaxira nusxa</td></tr>
+    <tr><td>Tarmoq va kompleks</td><td>14–15</td><td>Tarmoq qurilmalari, modernizatsiya, kompleks diagnostika</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Vazifa va hayotiy misol"><script type="application/json">
+  [["Diagnostika","Noutbuk o‘chib qolyapti — harorat va quvvat manbaini tekshirish"],["Profilaktika","Har olti oyda kompyuter sinfidagi tizim bloklarini changdan tozalash"],["Bartaraf etish","Ishdan chiqqan quvvat blokini yangisiga almashtirish"],["Modernizatsiya","Sekin ishlayotgan kompyuterda HDD o‘rniga SSD o‘rnatish"],["Hujjatlashtirish","Ta’mir jurnaliga «12.11 — 3-xona, PC-07: kuler almashtirildi» deb yozish"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tizimning tarkibiy qismlari" data-sub="1.2-mavzu">
+  <h2>Kompyuter tizimlarining asosiy tarkibiy qismlari va ularning vazifalari</h2>
+  <p class="lead-p">«Kompyuter» deganda ko‘pchilik faqat sistema blokini tasavvur qiladi. Aslida <b>kompyuter tizimi</b> uch qatlamdan iborat: apparat ta’minoti, dasturiy ta’minot va foydalanuvchi. Nosozlik ularning istalganida bo‘lishi mumkin — va tajribali usta birinchi navbatda «qaysi qatlamda?» deb so‘raydi.</p>
+
+  <figure class="fig">
+    <svg class="m01-svg" viewBox="0 0 720 230" role="img" aria-label="Kompyuter tizimining uch qatlami">
+      <g font-size="14" text-anchor="middle">
+        <rect x="40" y="20" width="640" height="52" rx="12" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/>
+        <text class="t" x="360" y="44" font-weight="700">Foydalanuvchi (peopleware)</text><text class="m" x="360" y="62" font-size="12">bilimi, ehtiyotkorligi, to‘g‘ri sozlashi, parollari</text>
+        <rect x="40" y="88" width="640" height="52" rx="12" fill="rgba(250,204,21,.14)" stroke="#FACC15"/>
+        <text class="t" x="360" y="112" font-weight="700">Dasturiy ta’minot (software)</text><text class="m" x="360" y="130" font-size="12">ilovalar · operatsion tizim · drayverlar · BIOS/UEFI mikrodasturi</text>
+        <rect x="40" y="156" width="640" height="52" rx="12" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/>
+        <text class="t" x="360" y="180" font-weight="700">Apparat ta’minoti (hardware)</text><text class="m" x="360" y="198" font-size="12">CPU · ona plata · RAM · disklar · PSU · videokarta · periferiya · tarmoq qurilmalari</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Kompyuter tizimining uch qatlami: muammo har birida bo‘lishi mumkin</figcaption>
+  </figure>
+
+  <h3>Apparat ta’minoti: sistema bloki ichida</h3>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Asosiy apparat komponentlari</div>
+  <table><thead><tr><th>Komponent</th><th>Vazifasi</th><th>Buzilganda tipik belgi</th></tr></thead><tbody>
+    <tr><td>Markaziy protsessor (CPU)</td><td>Dastur buyruqlarini bajaradi, hisoblaydi va boshqaradi</td><td>Kompyuter yoqiladi-yu tasvir yo‘q; qizib ketsa — sekinlashish, o‘chib qolish</td></tr>
+    <tr><td>Ona plata (motherboard)</td><td>Barcha komponentlarni bog‘laydi, ularni quvvat va signal bilan ta’minlaydi</td><td>Umuman yoqilmaslik, portlar ishlamasligi, shishgan kondensatorlar</td></tr>
+    <tr><td>Operativ xotira (RAM)</td><td>Ishlayotgan dastur va ma’lumotlarni vaqtincha saqlaydi</td><td>Ko‘k ekran (BSOD), qotish, POST da signal</td></tr>
+    <tr><td>Saqlash qurilmasi (HDD/SSD)</td><td>OT, dasturlar va fayllarni doimiy saqlaydi</td><td>Sekin yuklanish, «disk topilmadi», taqillash (HDD), fayllar buzilishi</td></tr>
+    <tr><td>Quvvat manbai (PSU)</td><td>Tarmoqdagi o‘zgaruvchan tokni komponentlar uchun past o‘zgarmas kuchlanishlarga aylantiradi</td><td>Yoqilmaslik, yuklama ostida o‘chib qolish, kuyish hidi</td></tr>
+    <tr><td>Videokarta (GPU)</td><td>Tasvirni hisoblaydi va monitorga chiqaradi</td><td>Ekranda artefaktlar (chiziq, kvadratchalar), o‘yinda qotish</td></tr>
+    <tr><td>Sovutish tizimi</td><td>Komponentlardan issiqlikni olib chiqadi (radiator, ventilyator, suyuqlik)</td><td>Shovqin, yuqori harorat, kutilmagan o‘chish</td></tr>
+    <tr><td>Korpus</td><td>Himoya, havo oqimi, ekranlash, komponentlarni mahkamlash</td><td>Chang to‘planishi, front-panel tugma va portlari ishlamasligi</td></tr>
+  </tbody></table></div>
+
+  <h3>Periferiya va tarmoq</h3>
+  <p><b>Kiritish qurilmalari</b> (klaviatura, sichqoncha, skaner, mikrofon, veb-kamera) ma’lumotni kompyuterga beradi; <b>chiqarish qurilmalari</b> (monitor, printer, karnay) natijani ko‘rsatadi; ba’zilari ikkalasini ham bajaradi (sensorli ekran, MFQ — ko‘p funksiyali qurilma). <b>Tarmoq qurilmalari</b> (tarmoq kartasi, router, kommutator) kompyuterni boshqa tizimlar bilan bog‘laydi. Ularning har biriga alohida ma’ruza ajratilgan (8- va 14-ma’ruzalar).</p>
+
+  <h3>Dasturiy ta’minot qatlamlari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Mikrodastur (firmware)</h4><p style="margin:0">Ona plata ichidagi BIOS/UEFI — kompyuter yoqilganda birinchi ishlaydi, uskunani tekshiradi (POST) va OT ni yuklaydi. Disk, router, printerlarda ham o‘z mikrodasturi bor.</p></div>
+    <div class="card"><h4 style="margin-top:0">Operatsion tizim (OT)</h4><p style="margin:0">Windows, Linux, macOS — resurslarni taqsimlaydi, fayllarni boshqaradi, foydalanuvchi va dasturlar o‘rtasida «vositachi».</p></div>
+    <div class="card"><h4 style="margin-top:0">Drayverlar</h4><p style="margin:0">OT bilan aniq bir qurilma o‘rtasidagi «tarjimon». Drayver noto‘g‘ri bo‘lsa, soz qurilma ham ishlamaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">Amaliy dasturlar</h4><p style="margin:0">Brauzer, ofis paketi, Premiere Pro, Blender, Telegram — foydalanuvchi ishi uchun.</p></div>
+  </div>
+
+  <h3>Simulyator: ustaxona stolidagi kompyuter</h3>
+  <p>Pastdagi sxemada har bir qismni bosing: vazifasi, buzilganda qanday «shikoyat» qilishi va kursning qaysi darsida chuqur o‘rganilishi chiqadi. Keyin <b>«Topish rejimi»</b>ni yoqing — savolga mos qurilmani sxemadan toping.</p>
+
+  <div class="card" id="m01-pc">
+    <h4 style="margin-top:0">:ik-kompyuter: Kompyuter tizimi xaritasi</h4>
+    <svg viewBox="0 0 720 330" aria-label="Kompyuter tizimi xaritasi">
+      <rect x="14" y="14" width="300" height="302" rx="14" fill="none" stroke="var(--line-2)" stroke-dasharray="6 5"/>
+      <text x="164" y="34" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--muted)">SISTEMA BLOKI</text>
+      <g class="m01-p" data-k="psu"><rect x="30" y="44" width="130" height="50" rx="8"/><text x="95" y="73" text-anchor="middle">Quvvat manbai</text></g>
+      <g class="m01-p" data-k="fan"><circle cx="270" cy="70" r="26"/><text x="270" y="74" text-anchor="middle">Ventilyator</text></g>
+      <g class="m01-p" data-k="mb"><rect x="30" y="104" width="268" height="200" rx="10"/><text x="60" y="296" text-anchor="start">Ona plata</text></g>
+      <g class="m01-p" data-k="cpu"><rect x="56" y="122" width="78" height="66" rx="8"/><text x="95" y="160" text-anchor="middle">CPU + kuler</text></g>
+      <g class="m01-p" data-k="ram"><rect x="150" y="118" width="50" height="76" rx="6"/><text x="175" y="160" text-anchor="middle">RAM</text></g>
+      <g class="m01-p" data-k="gpu"><rect x="56" y="206" width="160" height="36" rx="7"/><text x="136" y="228" text-anchor="middle">Videokarta</text></g>
+      <g class="m01-p" data-k="ssd"><rect x="216" y="122" width="70" height="40" rx="6"/><text x="251" y="146" text-anchor="middle">SSD/HDD</text></g>
+      <g class="m01-p" data-k="nic"><rect x="226" y="206" width="62" height="36" rx="7"/><text x="257" y="228" text-anchor="middle">LAN/Wi-Fi</text></g>
+      <g class="m01-p" data-k="bios"><rect x="150" y="252" width="80" height="28" rx="6"/><text x="190" y="270" text-anchor="middle">BIOS/UEFI</text></g>
+      <g class="m01-p" data-k="mon"><rect x="360" y="24" width="200" height="130" rx="10"/><text x="460" y="94" text-anchor="middle">Monitor</text></g>
+      <g class="m01-p" data-k="os"><rect x="390" y="50" width="140" height="26" rx="6"/><text x="460" y="68" text-anchor="middle">Operatsion tizim</text></g>
+      <g class="m01-p" data-k="kb"><rect x="350" y="200" width="200" height="44" rx="8"/><text x="450" y="227" text-anchor="middle">Klaviatura</text></g>
+      <g class="m01-p" data-k="mouse"><rect x="566" y="200" width="40" height="56" rx="18"/><text x="586" y="276" text-anchor="middle">Sichqon</text></g>
+      <g class="m01-p" data-k="prn"><rect x="590" y="24" width="112" height="70" rx="8"/><text x="646" y="64" text-anchor="middle">Printer</text></g>
+      <g class="m01-p" data-k="rt"><rect x="610" y="120" width="92" height="44" rx="8"/><text x="656" y="147" text-anchor="middle">Router</text></g>
+      <g class="m01-p" data-k="ups"><rect x="350" y="268" width="140" height="44" rx="8"/><text x="420" y="295" text-anchor="middle">UPS / uzaytirgich</text></g>
+      <g class="m01-p" data-k="user"><circle cx="640" cy="282" r="32"/><text x="640" y="286" text-anchor="middle">Foydalanuvchi</text></g>
+    </svg>
+    <div class="m01-box"><b class="m01-t">Qismni tanlang</b><span class="m01-tag"></span><p class="m01-d">Sxemadagi istalgan bo‘lakni bosing.</p></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm primary m01-mode" type="button">:ik-qidiruv: Topish rejimi</button>
+      <button class="btn sm m01-reset" type="button">:ik-takror: Qaytadan</button>
+      <span class="m01-tag m01-sc" style="margin-left:auto"></span>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-pc'); if(!w) return;
+    var D={
+      psu:['Quvvat manbai (PSU)','Apparat · elektr','Tarmoqdagi 220 V o‘zgaruvchan tokni +12 V, +5 V, +3,3 V o‘zgarmas kuchlanishlarga aylantiradi. <b>Belgilari:</b> kompyuter umuman yoqilmaydi, o‘yin yoki renderda o‘chib qoladi, kuyish hidi. <b>7-ma’ruza.</b>'],
+      fan:['Korpus ventilyatori','Apparat · sovutish','Korpus ichidan issiq havoni chiqarib, sovuq havo kiritadi. <b>Belgilari:</b> g‘ijirlash, tebranish, harorat oshishi. Changga to‘lsa samarasi keskin tushadi. <b>5-ma’ruza.</b>'],
+      mb:['Ona plata','Apparat · asos','Barcha komponentlar ulanadigan asosiy plata: protsessor uyasi, RAM slotlari, kengaytirish slotlari, portlar, chipset, BIOS mikrosxemasi. <b>Belgilari:</b> yoqilmaslik, portlarning ishlamasligi, shishgan kondensatorlar. <b>4-ma’ruza.</b>'],
+      cpu:['Protsessor va kuler','Apparat · hisoblash','Buyruqlarni bajaruvchi «miya». Ustidagi radiator va ventilyator (kuler) uni sovutadi, orada termopasta bo‘ladi. <b>Belgilari:</b> yuqori harorat, sekinlashish (throttling), kutilmagan o‘chish. <b>5-ma’ruza.</b>'],
+      ram:['Operativ xotira (RAM)','Apparat · xotira','Ishlab turgan dasturlar va ma’lumotlarni vaqtincha saqlaydi, elektr o‘chsa tozalanadi. <b>Belgilari:</b> BSOD, tasodifiy qotishlar, POST da signal, tasvir chiqmasligi. <b>5-ma’ruza.</b>'],
+      gpu:['Videokarta (GPU)','Apparat · grafika','Tasvirni hisoblaydi va monitorga uzatadi; montaj va renderda katta ish bajaradi. <b>Belgilari:</b> artefaktlar, qora ekran, drayver «to‘xtadi» xabari. <b>4-, 9-ma’ruzalar.</b>'],
+      ssd:['Saqlash qurilmasi (SSD/HDD)','Apparat · saqlash','OT, dasturlar va fayllarni doimiy saqlaydi. <b>Belgilari:</b> sekin yuklanish, «disk topilmadi», taqillash (HDD), SMART ogohlantirishlari. <b>6-ma’ruza.</b>'],
+      nic:['Tarmoq adapteri','Apparat · tarmoq','Kompyuterni simli (Ethernet) yoki simsiz (Wi-Fi) tarmoqqa ulaydi. <b>Belgilari:</b> «Internet yo‘q», sariq undov belgisi, port chirog‘i yonmaydi. <b>14-ma’ruza.</b>'],
+      bios:['BIOS/UEFI mikrodasturi','Dasturiy · firmware','Yoqilganda birinchi ishlaydi: uskunani tekshiradi (POST), sozlamalarni saqlaydi va OT yuklovchisini ishga tushiradi. <b>Belgilari:</b> signallar, «No bootable device», sana-vaqtning qayta tushib ketishi. <b>10-ma’ruza.</b>'],
+      mon:['Monitor','Periferiya · chiqarish','Tasvirni ko‘rsatadi. <b>Belgilari:</b> «No signal», o‘lik piksellar, miltillash, rang buzilishi. Ko‘pincha aybdor — kabel yoki noto‘g‘ri kirish (input) tanlangani. <b>8-ma’ruza.</b>'],
+      os:['Operatsion tizim','Dasturiy · tizim','Resurslarni boshqaradi, dasturlarni ishga tushiradi. <b>Belgilari:</b> sekin yuklanish, qotish, yangilanish xatolari, «tizim tiklanmoqda». <b>11-ma’ruza.</b>'],
+      kb:['Klaviatura','Periferiya · kiritish','Matn va buyruqlar kiritadi. <b>Belgilari:</b> ba’zi tugmalar bosilmaydi (choy to‘kilgan!), noto‘g‘ri til tartibi. <b>8-ma’ruza.</b>'],
+      mouse:['Sichqoncha','Periferiya · kiritish','Kursorni boshqaradi. <b>Belgilari:</b> kursor sakraydi (sirt yoki sensor iflos), qo‘sh bosish o‘z-o‘zidan, simsiz modelda batareya tugagan. <b>8-ma’ruza.</b>'],
+      prn:['Printer','Periferiya · chiqarish','Hujjatni qog‘ozga chiqaradi. <b>Belgilari:</b> qog‘oz tiqilishi, oqarib chiqish (toner tugagan), navbatda qotib qolgan vazifa. <b>8-ma’ruza.</b>'],
+      rt:['Router','Tarmoq qurilmasi','Uy yoki ofis tarmog‘ini Internetga ulaydi, IP manzillarni tarqatadi. <b>Belgilari:</b> hamma qurilmada Internet yo‘q, Wi-Fi uziladi. Ko‘pincha qayta yoqish yordam beradi. <b>14-ma’ruza.</b>'],
+      ups:['UPS / himoyalangan uzaytirgich','Elektr ta’minoti','Kuchlanish sakrashi va qisqa o‘chishlardan himoya qiladi; UPS akkumulyatori ishni saqlab, kompyuterni to‘g‘ri o‘chirishga vaqt beradi. <b>7-ma’ruza.</b>'],
+      user:['Foydalanuvchi','Inson omili','Ko‘p murojaatlarning sababi — noto‘g‘ri sozlama, unutilgan parol, uzilgan kabel yoki shoshilinch «o‘chirib-yoqish». Foydalanuvchini o‘qitish ham texnik xizmatning bir qismi.']
+    };
+    var Q=[['Ma’lumotni elektr o‘chganda ham saqlaydigan qurilma qaysi?','ssd'],['220 V ni +12 V, +5 V, +3,3 V ga aylantiruvchi qism?','psu'],['Kompyuter yoqilganda birinchi bo‘lib ishlaydigan mikrodastur?','bios'],['Ko‘k ekran (BSOD) va POST signali ko‘pincha qaysi modul bilan bog‘liq?','ram'],['Barcha komponentlar ulanadigan asosiy plata?','mb'],['Elektr uzilganda kompyuterni bir necha daqiqa ishlatib turadigan qurilma?','ups'],['Uy tarmog‘ini Internetga ulab, IP manzillarni tarqatadigan qurilma?','rt'],['Ekranda chiziq va kvadratcha artefaktlar chiqsa, birinchi gumon qaysi qismga?','gpu']];
+    var parts=[].slice.call(w.querySelectorAll('.m01-p'));
+    var T=w.querySelector('.m01-t'),G=w.querySelector('.m01-box .m01-tag'),P=w.querySelector('.m01-d'),SC=w.querySelector('.m01-sc');
+    var mode=false,qi=0,got=0,order=[],lock=false;
+    function clear(){parts.forEach(function(p){p.classList.remove('on','ok','no');});}
+    function show(k){var d=D[k];T.textContent=d[0];G.textContent=d[1];P.innerHTML=d[2];}
+    function ask(){ if(qi>=order.length){T.textContent='Natija: '+got+' / '+order.length;G.textContent='';P.innerHTML=got>=7?':ik-kubok: Ajoyib! Siz kompyuter «anatomiyasi»ni yaxshi bilasiz.':':ik-takror: «Qaytadan» tugmasini bosib yana urinib ko‘ring — har bosilgan qism haqidagi izohni o‘qing.';SC.textContent='';if(window.KG)window.KG.setScore('m01-pc',got,order.length,'Kompyuter xaritasi');mode=false;return;}
+      T.textContent='Savol '+(qi+1)+'/'+order.length;G.textContent='topish';P.innerHTML=order[qi][0];SC.textContent=got+' ball'; }
+    parts.forEach(function(p){p.addEventListener('click',function(){
+      var k=p.getAttribute('data-k'); clear();
+      if(!mode){p.classList.add('on');show(k);return;}
+      if(lock||qi>=order.length) return; lock=true;
+      var right=order[qi][1];
+      if(k===right){got++;p.classList.add('ok');}else{p.classList.add('no');var rp=w.querySelector('.m01-p[data-k="'+right+'"]');if(rp)rp.classList.add('ok');}
+      var msg=(k===right?':ik-ok: To‘g‘ri! ':':ik-yoq: Bu — '+D[k][0]+'. To‘g‘ri javob: <b>'+D[right][0]+'</b>. ')+D[right][2];
+      T.textContent='Savol '+(qi+1)+'/'+order.length;P.innerHTML=msg; qi++; SC.textContent=got+' ball';
+      setTimeout(function(){ lock=false; if(mode){clear();ask();} },2600);
+    });});
+    function start(){lock=false;order=Q.slice().sort(function(){return Math.random()-.5;});qi=0;got=0;mode=true;clear();ask();}
+    w.querySelector('.m01-mode').addEventListener('click',start);
+    w.querySelector('.m01-reset').addEventListener('click',function(){mode=false;clear();T.textContent='Qismni tanlang';G.textContent='';P.textContent='Sxemadagi istalgan bo‘lakni bosing.';SC.textContent='';});
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 1.2-mavzu"><script type="application/json">
+  [{"q":"Quyidagilardan qaysi biri <b>dasturiy</b> ta’minotga kiradi?","o":["Qurilma drayveri","Quvvat manbai","Operativ xotira","Korpus ventilyatori"],"a":0,"e":"Drayver — OT va qurilma orasidagi dastur. Qolganlari fizik qismlar."},
+   {"q":"BIOS/UEFI qaysi toifaga kiradi?","o":["Mikrodastur (firmware) — ona plata xotirasidagi dastur","Periferik qurilma","Amaliy dastur","Tarmoq qurilmasi"],"a":0,"e":"Firmware — qurilma ichidagi doimiy xotirada saqlanadigan dastur."},
+   {"q":"Ko‘p funksiyali qurilma (MFQ: printer + skaner) qanday qurilma?","o":["Ham kiritish, ham chiqarish","Faqat kiritish","Faqat chiqarish","Saqlash qurilmasi"],"a":0,"e":"Skaner qismi kiritadi, printer qismi chiqaradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushunchalar va tamoyillar" data-sub="1.3-mavzu">
+  <h2>Kompyuterlarga texnik xizmat ko‘rsatishning asosiy tushunchalari va tamoyillari</h2>
+  <p class="lead-p">Shifokor «bemor kasal» demaydi — «harorati 38,5, tomog‘i yallig‘langan» deydi. Usta ham aniq atamalar bilan gapiradi. Avval texnik holat turlarini, keyin nosozlik turlarini va nihoyat ishni to‘g‘ri tashkil qilish tamoyillarini ko‘ramiz.</p>
+
+  <h3>Texnik holat turlari</h3>
+  <div class="table-wrap"><div class="cap">1.4-jadval. Qurilmaning texnik holatlari</div>
+  <table><thead><tr><th>Holat</th><th>Ma’nosi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Soz</b> (исправное)</td><td>Barcha texnik talablarga to‘liq javob beradi</td><td>Yangi, sinovdan o‘tgan kompyuter</td></tr>
+    <tr><td><b>Nosoz</b> (неисправное)</td><td>Kamida bitta talab buzilgan</td><td>Korpusda tirnalish, bitta USB port ishlamaydi</td></tr>
+    <tr><td><b>Ishga layoqatli</b> (работоспособное)</td><td>Asosiy vazifalarini belgilangan ko‘rsatkichlar bilan bajara oladi</td><td>Bitta USB ishlamasa ham kompyuter to‘liq ishlayapti</td></tr>
+    <tr><td><b>Ishga layoqatsiz</b> (неработоспособное)</td><td>Kamida bitta asosiy vazifani bajara olmaydi</td><td>Disk ishdan chiqqan — OT yuklanmaydi</td></tr>
+    <tr><td><b>Chegaraviy</b> (предельное)</td><td>Ishlatishni davom ettirish xavfli yoki iqtisodiy jihatdan foydasiz</td><td>Ta’mir narxi yangisidan qimmat, platada ko‘p kuygan joy</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Esda tuting</span><p>Har qanday soz qurilma ishga layoqatli, lekin har qanday ishga layoqatli qurilma soz emas. «Nosoz, lekin ishlab turibdi» — servisdagi eng ko‘p uchraydigan holat: masalan, kuler shovqin qilyapti, ammo kompyuter hali ishlaydi. Aynan shu bosqichda aralashish arzonroq tushadi.</p></div>
+
+  <h3>Nosozlik turlari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Kelib chiqishi bo‘yicha</h4><p style="margin:0"><b>Apparat</b> (fizik qism buzilgan), <b>dasturiy</b> (OT, drayver, virus, sozlama), <b>tarmoq</b> (ulanish, IP, DNS), <b>elektr ta’minoti</b> (rozetka, PSU, kuchlanish), <b>inson omili</b> (noto‘g‘ri harakat).</p></div>
+    <div class="card"><h4 style="margin-top:0">Namoyon bo‘lishi bo‘yicha</h4><p style="margin:0"><b>Doimiy</b> — har safar takrorlanadi (oson topiladi). <b>Vaqti-vaqti bilan</b> (intermittent) — ba’zan bo‘ladi, ba’zan yo‘q (eng qiyini: bo‘sh kontakt, qizish, kuchlanish sakrashi).</p></div>
+    <div class="card"><h4 style="margin-top:0">Rivojlanishi bo‘yicha</h4><p style="margin:0"><b>To‘satdan</b> — oldindan belgisiz (kuchlanish sakrab PSU kuyishi). <b>Asta-sekin</b> — parametrlar yomonlashib boradi (disk sektorlarining ko‘payishi, kulerning eskirishi). Asta-sekinlarini monitoring orqali oldindan sezish mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">Oqibati bo‘yicha</h4><p style="margin:0"><b>Kritik</b> — ish to‘xtaydi yoki ma’lumot yo‘qolishi mumkin. <b>Kritik bo‘lmagan</b> — noqulaylik bor, lekin ish davom etadi. Bu bo‘linish tiketning <b>ustuvorligini</b> belgilaydi.</p></div>
+  </div>
+
+  <h3>Nosozlikni izlashning 6 bosqichli uslubi</h3>
+  <p>Xalqaro IT-sertifikatlash dasturlarida (masalan, CompTIA A+) keng qo‘llanadigan nosozlikni izlash uslubi oltita bosqichdan iborat. Uni yodlab oling — har bir laboratoriya ishida qo‘llaymiz:</p>
+  <ol class="steps">
+    <li><div class="st-title">Muammoni aniqlash</div>Foydalanuvchidan so‘rash: nima bo‘ldi, qachondan, oxirgi marta nima o‘zgardi? Belgilarni o‘zingiz takrorlab ko‘rish. <b>Ishni boshlashdan oldin ma’lumotlarning zaxira nusxasi bor-yo‘qligini aniqlash.</b></li>
+    <li><div class="st-title">Ehtimoliy sabab haqida faraz qilish</div>Eng oddiy va eng ko‘p uchraydigan sabablardan boshlash: kabel, rozetka, sozlama. «Oddiydan murakkabga».</li>
+    <li><div class="st-title">Farazni tekshirish</div>Farazni sinab ko‘rish (boshqa kabel, boshqa rozetka, diagnostika dasturi). Tasdiqlanmasa — 2-bosqichga qaytib yangi faraz.</li>
+    <li><div class="st-title">Harakat rejasini tuzish va bajarish</div>Tuzatish rejasi; kerak bo‘lsa, ruxsat olish (masalan, diskni formatlashdan oldin). Bir vaqtda bitta o‘zgarish.</li>
+    <li><div class="st-title">Tizim to‘liq ishlashini tekshirish</div>Faqat «belgi yo‘qoldi»ga emas, butun tizimga qarash. Kerak bo‘lsa — profilaktik choralar.</li>
+    <li><div class="st-title">Hujjatlashtirish</div>Topilgan sabab, bajarilgan ish, natija — tiketga yoziladi. Keyingi safar shu muammo daqiqalarda hal bo‘ladi.</li>
+  </ol>
+  <div class="w-order" data-title="Bosqichlarni tartiblang" data-desc="Talabaning noutbuki Wi-Fi ga ulanmayapti. Ustaning harakatlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Talabadan so‘rash: qachondan, boshqa joyda ulanadimi, nima o‘rnatildi?","Faraz: Wi-Fi tugmasi yoki «Samolyot rejimi» yoqilgan bo‘lishi mumkin","Tekshirish: «Samolyot rejimi» haqiqatan yoniq ekan","O‘chirib, tarmoqqa qayta ulash","Brauzerda saytlar ochilishini va boshqa tarmoq ham ishlashini tekshirish","Tiketga yozish: «Sabab — samolyot rejimi; talabaga tezkor tugma ko‘rsatildi»"]
+  </script></div>
+
+  <h3>Texnik xizmatning asosiy tamoyillari</h3>
+  <div class="table-wrap"><div class="cap">1.5-jadval. Ustaxona qoidalari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Nima uchun?</th></tr></thead><tbody>
+    <tr><td><b>Avval xavfsizlik</b></td><td>Korpusni ochishdan oldin kompyuterni o‘chirish va vilkani chiqarish; ESD bilaguzugi; PSU va monitor ichini ochmaslik (kondensatorlarda xavfli zaryad qolishi mumkin).</td></tr>
+    <tr><td><b>Ma’lumot — eng qimmat</b></td><td>Disk, OT yoki BIOS bilan ishlashdan oldin zaxira nusxa. Kompyuterni almashtirish mumkin, diplom ishini — yo‘q.</td></tr>
+    <tr><td><b>Oddiydan murakkabga</b></td><td>Avval kabel, rozetka, sozlama; keyin dastur; eng oxirida plata va komponentlar.</td></tr>
+    <tr><td><b>Bir vaqtda bitta o‘zgarish</b></td><td>Uch narsani birdaniga almashtirsangiz, qaysi biri yordam berganini bilmaysiz.</td></tr>
+    <tr><td><b>Ma’lum soz qism bilan almashtirish</b></td><td>Shubhali qismni aniq ishlaydigani bilan almashtirib ko‘rish — tez va ishonchli tekshiruv.</td></tr>
+    <tr><td><b>Sababni davolang, belgini emas</b></td><td>Kompyuter qizib o‘chsa — har safar qayta yoqish emas, changni tozalash va termopastani yangilash kerak.</td></tr>
+    <tr><td><b>Hujjatlashtirish</b></td><td>Tiket, ta’mir jurnali, inventar raqami — servis xotirasi.</td></tr>
+    <tr><td><b>Ishlab chiqaruvchi tavsiyasi</b></td><td>Ona plata qo‘llanmasi, rasmiy drayverlar, kafolat shartlari (kafolat plombasini buzmaslik).</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘yin: servis tiketlari triaji</h3>
+  <p>Universitet IT-bo‘limiga kun davomida murojaatlar tushadi. Birinchi vazifangiz — har birini <b>to‘g‘ri toifaga</b> ajratish (bu «triaj» deyiladi, shifoxonadagi qabul bo‘limi kabi). Toifa to‘g‘ri tanlansa, ariza kerakli mutaxassisga tushadi va tez hal bo‘ladi.</p>
+
+  <div class="boss">
+    <h3>Boss level: navbatchi texnik</h3>
+    <p>12 ta tiketdan kamida <b>10 tasini</b> to‘g‘ri toifaga ajrating. Har javobdan keyin izohni o‘qing — unda «nima uchun» yozilgan. <span class="xp">+30 XP</span></p>
+    <div class="card" id="m01-tri">
+      <div class="row"><b>:ik-royxat: Murojaatlar navbati</b><span class="m01-st"></span></div>
+      <div class="m01-bar"><i></i></div>
+      <div class="m01-ticket" style="margin-top:10px"><small class="m01-no"></small><span class="m01-q"></span></div>
+      <div class="m01-cats"></div>
+      <div class="m01-box"><span class="m01-fb">Toifani tanlang.</span></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary m01-next" type="button" disabled>Keyingi tiket ▶</button><button class="btn sm m01-again" type="button">:ik-takror: Yangi smena</button></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-tri'); if(!w) return;
+    var C=['Apparat','Dasturiy','Tarmoq','Elektr ta’minoti','Foydalanuvchi / sozlama'];
+    var T=[
+      ['Kompyuter yoqilganda uzun takroriy signal chalinadi, ekran qora.',0,'POST bosqichidagi takroriy uzun signallar ko‘p BIOS’larda operativ xotira muammosini bildiradi — apparat.'],
+      ['Windows yuklangandan keyin «Brauzer o‘z-o‘zidan reklama sahifalarini ochyapti».',1,'O‘z-o‘zidan ochiladigan reklama — zararli dastur yoki kiruvchi kengaytma belgisi. Dasturiy muammo.'],
+      ['Xonadagi barcha kompyuterlarda Internet yo‘q, lekin lokal papkalar ochilyapti.',2,'Hammada birdaniga — demak muammo bitta kompyuterda emas, tarmoq qurilmasi yoki provayder tomonida.'],
+      ['Kompyuter tugmasi bosilganda hech narsa bo‘lmaydi: na chiroq, na ventilyator.',3,'Hech qanday hayot belgisi yo‘q — avvalo rozetka, uzaytirgich, PSU kaliti va kabelni tekshirish kerak.'],
+      ['«Printerim chop etmayapti» — tekshirilganda boshqa printer tanlangan ekan.',4,'Qurilma soz, faqat noto‘g‘ri printer tanlangan — foydalanuvchi sozlamasi.'],
+      ['Tizim blokidan taqillagan ovoz keladi, fayllar juda sekin ochiladi.',0,'Taqillash va sekinlik — mexanik HDD ning eskirishi belgisi. Darhol zaxira nusxa va disk diagnostikasi!'],
+      ['Videomontaj paytida kompyuter to‘satdan o‘chib qoladi, ichidan kuyish hidi keladi.',3,'Yuklama ostida o‘chish va kuyish hidi — quvvat manbai yoki elektr ta’minoti tizimi. Kompyuterni darhol tarmoqdan uzing.'],
+      ['Yangi drayver o‘rnatilgandan keyin ovoz yo‘qoldi.',1,'Muammo drayver o‘zgarishidan keyin paydo bo‘ldi — dasturiy. Drayverni orqaga qaytarish (Roll Back) mumkin.'],
+      ['Klaviaturada «Caps Lock» yoniq, parol «noto‘g‘ri» deyapti.',4,'Klaviatura soz, foydalanuvchi bosh harf bilan yozyapti — foydalanuvchi omili.'],
+      ['Wi-Fi ulangan, lekin saytlar ochilmaydi; ping 8.8.8.8 o‘tadi, sayt nomi bilan — yo‘q.',2,'IP bo‘yicha ulanish bor, nom bo‘yicha yo‘q — DNS muammosi, tarmoq toifasi.'],
+      ['Ekranda vertikal rangli chiziqlar paydo bo‘ldi, BIOS menyusida ham bor.',0,'Chiziqlar BIOS ekranida ham bo‘lsa, OT va drayverda emas — apparat (videokarta, kabel yoki matritsa).'],
+      ['Har kuni ertalab kompyuter soati 2010-yil 1-yanvarni ko‘rsatadi.',0,'Sana-vaqt tushib ketishi — ona platadagi CMOS batareyasi tugagani. Apparat (arzon va tez almashtiriladi).']
+    ];
+    var cats=w.querySelector('.m01-cats'),Q=w.querySelector('.m01-q'),N=w.querySelector('.m01-no'),F=w.querySelector('.m01-fb'),B=w.querySelector('.m01-bar i'),S=w.querySelector('.m01-st'),nx=w.querySelector('.m01-next');
+    var ord,i,got,lock;
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=c;b.addEventListener('click',function(){pick(k,b);});cats.appendChild(b);});
+    function render(){ var t=ord[i]; N.textContent='TIKET #'+(1041+i)+' · '+(i+1)+'/'+ord.length; Q.textContent=t[0]; F.textContent='Toifani tanlang.'; lock=false; nx.disabled=true;
+      [].forEach.call(cats.children,function(b){b.disabled=false;b.style.borderColor='';}); S.textContent=got+' to‘g‘ri'; B.style.width=(i/ord.length*100)+'%'; }
+    function pick(k,b){ if(lock) return; lock=true; var t=ord[i];
+      [].forEach.call(cats.children,function(x,j){x.disabled=true; if(j===t[1]) x.style.borderColor='var(--ok)';});
+      if(k===t[1]){got++;F.innerHTML=':ik-ok: <b>To‘g‘ri — '+C[t[1]]+'.</b> '+t[2];} else {b.style.borderColor='var(--bad)';F.innerHTML=':ik-yoq: <b>Aslida — '+C[t[1]]+'.</b> '+t[2];}
+      S.textContent=got+' to‘g‘ri'; nx.disabled=false; if(i===ord.length-1){nx.textContent='Natijani ko‘rish ▶';} }
+    nx.addEventListener('click',function(){ i++; if(i<ord.length){render();return;}
+      B.style.width='100%'; N.textContent='SMENA YAKUNLANDI'; Q.textContent='Natija: '+got+' / '+ord.length;
+      F.innerHTML=got>=10?':ik-kubok: Boss yengildi! Siz murojaatlarni professional navbatchi kabi saraladingiz.':':ik-takror: Hali '+(10-got)+' ta ball yetmadi. «Yangi smena» bilan qayta urinib ko‘ring.';
+      [].forEach.call(cats.children,function(x){x.disabled=true;}); nx.disabled=true;
+      if(window.KG) window.KG.setScore('m01-tri',got,ord.length,'Tiketlar triaji'); });
+    function start(){ord=T.slice().sort(function(){return Math.random()-.5;});i=0;got=0;nx.textContent='Keyingi tiket ▶';render();}
+    w.querySelector('.m01-again').addEventListener('click',start); start();
+  })();
+  </script>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Korpus ichida ishlashdan oldin: kompyuterni o‘chiring, vilkani rozetkadan chiqaring, quvvat tugmasini bir necha soniya bosib qoldiq zaryadni «tushiring». Antistatik bilaguzukni korpusning bo‘yalmagan metall qismiga ulang. <b>Quvvat manbai, monitor va printerning yuqori kuchlanishli qismlarini hech qachon ochmang</b> — ular alohida malaka talab qiladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Texnik xizmat ahamiyati" data-sub="1.4-mavzu">
+  <h2>Kompyuterlarning barqaror va samarali ishlashini ta’minlashda texnik xizmat ko‘rsatishning ahamiyati</h2>
+  <p class="lead-p">Tasavvur qiling: DTM test sinovi kuni test markazidagi kompyuterlarning bir qismi ishlamay qoldi. Yoki bank filialida operator kompyuteri qotib, navbat cho‘zildi. Yoki Uzum topshirish punktida skaner ishlamay, buyurtmalar berilmayapti. Bularning hammasida yo‘qotilgan narsa — <b>vaqt, pul va ishonch</b>. Texnik xizmat aynan shuni himoya qiladi.</p>
+
+  <h3>Nosozliklar vaqt bo‘yicha: «vanna» egri chizig‘i</h3>
+  <p>Ishonchlilik nazariyasida qurilmaning rad etish intensivligi vaqt bo‘yicha o‘zgarishi «vanna» shaklidagi egri chiziq (bathtub curve) bilan tasvirlanadi:</p>
+  <figure class="fig">
+    <svg class="m01-svg" viewBox="0 0 720 250" role="img" aria-label="Vanna egri chizig‘i">
+      <path class="ln" d="M60 210 L690 210 M60 210 L60 30" stroke-width="2" fill="none"/>
+      <path d="M70 60 C 110 160, 150 185, 220 188 L 470 188 C 560 186, 620 150, 680 60" stroke="#FACC15" stroke-width="4" fill="none"/>
+      <path class="ln" d="M220 40 L220 210 M470 40 L470 210" stroke-dasharray="5 5" fill="none"/>
+      <g font-size="13" text-anchor="middle">
+        <text class="t" x="140" y="48" font-weight="700">Erta nosozliklar</text><text class="m" x="140" y="66" font-size="11">zavod nuqsonlari, «chaqaloqlik»</text>
+        <text class="t" x="345" y="160" font-weight="700">Normal ishlash davri</text><text class="m" x="345" y="178" font-size="11">tasodifiy, kam rad etishlar</text>
+        <text class="t" x="580" y="48" font-weight="700">Eskirish davri</text><text class="m" x="580" y="66" font-size="11">ventilyator, disk, kondensatorlar</text>
+        <text class="m" x="375" y="236" font-size="12">vaqt →</text>
+        <text class="m" x="40" y="120" font-size="12" transform="rotate(-90 40 120)">rad etish intensivligi</text>
+      </g>
+    </svg>
+    <figcaption><b>1.2-rasm.</b> «Vanna» egri chizig‘i: har bir davrda texnik xizmatning vazifasi turlicha</figcaption>
+  </figure>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">Erta davr</h4><p style="margin:0">Yangi kompyuterni yig‘ishdan keyin <b>stress-test</b> va kafolat muddatida sinchkov kuzatuv — nuqsonli qism shu davrda «chiqib qoladi».</p></div>
+    <div class="card"><h4 style="margin-top:0">Normal davr</h4><p style="margin:0">Rejali <b>profilaktika</b>: tozalash, yangilash, zaxira nusxa, monitoring. Bu davrni uzaytirish — asosiy maqsad.</p></div>
+    <div class="card"><h4 style="margin-top:0">Eskirish davri</h4><p style="margin:0">Mexanik va eskiruvchi qismlarni (kuler, HDD, termopasta, CMOS batareya) <b>rejali almashtirish</b> yoki modernizatsiya.</p></div>
+  </div>
+
+  <h3>Ishonchlilik ko‘rsatkichlari: MTBF, MTTR va tayyorlik</h3>
+  <p><b>MTBF</b> — rad etishlar orasidagi o‘rtacha ishlash vaqti, <b>MTTR</b> (Mean Time To Repair) — tiklashning o‘rtacha vaqti. Ulardan <b>tayyorlik koeffitsiyenti</b> (availability) hisoblanadi:</p>
+  <pre class="code"><span class="code-cap">formula</span>Tayyorlik (A) = MTBF / (MTBF + MTTR)
+Yiliga to‘xtab turish ≈ (1 − A) × 8760 soat</pre>
+  <p>Ko‘rinib turibdiki, tayyorlikni ikki yo‘l bilan oshirish mumkin: <b>kamroq buzilish</b> (MTBF ni oshirish — profilaktika, sifatli qismlar, sovutish) va <b>tezroq tiklash</b> (MTTR ni kamaytirish — zaxira qismlar, tayyor zaxira nusxa, hujjatlashtirilgan tartib, tajriba). Ikkalasi ham texnik xizmatning ishi.</p>
+
+  <div class="card" id="m01-av">
+    <h4 style="margin-top:0">:ik-kalkulyator: Tayyorlik kalkulyatori</h4>
+    <div class="m01-in">
+      <div><label for="m01-mtbf">MTBF (soat): <span class="m01-v1"></span></label><input id="m01-mtbf" type="range" min="200" max="20000" step="100" value="2000"></div>
+      <div><label for="m01-mttr">MTTR (soat): <span class="m01-v2"></span></label><input id="m01-mttr" type="range" min="1" max="96" step="1" value="24"></div>
+    </div>
+    <div class="m01-box"><div>Tayyorlik: <span class="m01-big m01-a"></span></div><p class="m01-o" style="margin:.3rem 0 0"></p></div>
+    <p class="muted" style="margin:.6rem 0 0;font-size:.9rem">Tajriba: MTTR ni 24 soatdan 2 soatga tushiring (zaxira qism ombori va tayyor tiklash tasviri bor deb tasavvur qiling). Keyin MTBF ni ikki baravar oshiring (profilaktika). Qaysi biri ko‘proq foyda berdi?</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-av'); if(!w) return;
+    var a=document.getElementById('m01-mtbf'),r=document.getElementById('m01-mttr');
+    function upd(){ var f=+a.value,t=+r.value,A=f/(f+t),down=(1-A)*8760;
+      w.querySelector('.m01-v1').textContent=f; w.querySelector('.m01-v2').textContent=t;
+      w.querySelector('.m01-a').textContent=(A*100).toFixed(2)+' %';
+      var cnt=8760/(f+t);
+      w.querySelector('.m01-o').innerHTML='Yiliga taxminan <b>'+cnt.toFixed(1)+'</b> marta buzilish va jami <b>'+down.toFixed(0)+' soat</b> (≈ '+(down/8).toFixed(1)+' ish kuni) to‘xtab turish. '+(A>=0.999?':ik-ok: Juda yaxshi daraja.':(A>=0.99?':ik-info: Qoniqarli, lekin yaxshilash mumkin.':':ik-ogoh: Tizim tez-tez ishlamay qoladi — texnik xizmatni kuchaytirish kerak.'));
+    }
+    a.addEventListener('input',upd); r.addEventListener('input',upd); upd();
+  })();
+  </script>
+
+  <h3>Texnik xizmatning foydalari</h3>
+  <div class="table-wrap"><div class="cap">1.6-jadval. Rejali xizmat va «buzilganda tuzatamiz» yondashuvi</div>
+  <table><thead><tr><th>Mezon</th><th>Rejali texnik xizmat</th><th>Faqat buzilganda ta’mir</th></tr></thead><tbody>
+    <tr><td>To‘xtab turish</td><td>Rejalashtirilgan, qisqa (ish vaqtidan tashqari)</td><td>Kutilmagan, ko‘pincha eng noqulay paytda</td></tr>
+    <tr><td>Xarajat</td><td>Kichik, oldindan ma’lum</td><td>Katta: zanjir bo‘ylab boshqa qismlar ham buzilishi mumkin</td></tr>
+    <tr><td>Ma’lumot xavfsizligi</td><td>Zaxira nusxalar muntazam</td><td>Disk to‘satdan ishdan chiqsa — yo‘qotish xavfi</td></tr>
+    <tr><td>Qurilma umri</td><td>Uzayadi (sovutish, toza muhit)</td><td>Qisqaradi (doimiy qizish, chang)</td></tr>
+    <tr><td>Foydalanuvchi ishonchi</td><td>Yuqori</td><td>«IT-bo‘lim hech narsa qilmaydi» degan fikr</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Issiqlik elektron komponentlarning asosiy «dushmanlaridan» biri: ko‘plab komponentlarda ish harorati oshgani sari xizmat muddati qisqaradi. Shu sabab oddiy changdan tozalash ham qurilma umrini sezilarli uzaytirishi mumkin — bu haqda 5-ma’ruzada batafsil.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.4-mavzu"><script type="application/json">
+  [{"s":"MTTR ni kamaytirish ham tayyorlik koeffitsiyentini oshiradi.","a":true,"e":"A = MTBF/(MTBF+MTTR): maxraj kichrayadi, A oshadi."},
+   {"s":"«Vanna» egri chizig‘ining o‘rta qismida rad etishlar eng ko‘p bo‘ladi.","a":false,"e":"O‘rtada — normal ishlash davri, rad etishlar eng kam va tasodifiy."},
+   {"s":"Profilaktika qurilma eskirish davriga yetib borishini kechiktiradi.","a":true,"e":"Toza, sovuq va yangilangan tizim uzoqroq normal davrda qoladi."},
+   {"s":"Agar kompyuter ishlab turgan bo‘lsa, unga texnik xizmat kerak emas.","a":false,"e":"«Nosoz, lekin ishlayapti» holat ko‘p uchraydi; asta-sekin rivojlanayotgan nosozliklarni aynan shu paytda ushlash arzon."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato harakat</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kompyuter rozetkaga ulangan holda ichini tozalash yoki qism almashtirish</td><td>Qisqa tutashuv, komponentning kuyishi, elektr toki urishi</td><td>O‘chirish, vilkani chiqarish, qoldiq zaryadni tushirish</td></tr>
+    <tr><td>Antistatik choralarsiz, sintetik kiyimda gilam ustida ishlash</td><td>ESD — RAM yoki plata sezilmasdan shikastlanadi, keyin «vaqti-vaqti bilan» nosozlik</td><td>ESD bilaguzugi, antistatik gilamcha, metallga tegib zaryadni tushirish</td></tr>
+    <tr><td>Zaxira nusxasiz disk yoki OT bilan ishlash</td><td>Foydalanuvchi ma’lumotlarini qaytarib bo‘lmas yo‘qotish</td><td>Avval zaxira nusxa yoki foydalanuvchining yozma roziligi</td></tr>
+    <tr><td>Bir vaqtda RAM, drayver va BIOS ni o‘zgartirish</td><td>Qaysi biri yordam bergani (yoki buzgani) noma’lum</td><td>Bir vaqtda bitta o‘zgarish va natijani tekshirish</td></tr>
+    <tr><td>Siqilgan havo bilan puflaganda ventilyatorni ushlamaslik</td><td>Ventilyator haddan tashqari tez aylanib, podshipnigi yoki elektronikasi shikastlanishi mumkin</td><td>Parraklarni barmoq yoki plastik tayoqcha bilan ushlab turish</td></tr>
+    <tr><td>Ishni hujjatlashtirmaslik</td><td>Bir xil muammoni har safar boshidan izlash</td><td>Tiket va ta’mir jurnali</td></tr>
+    <tr><td>Belgini «yo‘qotish» bilan cheklanish (qayta yoqib qo‘yish)</td><td>Sabab qoladi, nosozlik kuchayadi</td><td>Ildiz sababini topish (6 bosqichli uslub)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Fan predmeti — kompyuter tizimining <b>texnik holati</b> va uni baholash, saqlash, tiklash usullari.</li>
+    <li>Tizim uch qatlam: <b>apparat</b>, <b>dasturiy</b> (firmware, OT, drayver, ilova), <b>foydalanuvchi</b>.</li>
+    <li>Holatlar: soz / nosoz, ishga layoqatli / layoqatsiz, chegaraviy.</li>
+    <li>6 bosqich: aniqlash → faraz → tekshirish → reja va bajarish → to‘liq tekshirish → hujjatlash.</li>
+    <li>Tamoyillar: xavfsizlik, zaxira nusxa, oddiydan murakkabga, bitta o‘zgarish, sababni davolash.</li>
+    <li>Tayyorlik A = MTBF / (MTBF + MTTR).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet kompyuter sinfi</b>Sessiyadan oldin hamma kompyuterlarni tekshirish, tozalash va yangilash — imtihon kuni «hech narsa ishlamayapti» bo‘lmasligi uchun.</div>
+    <div><span class="e">:ik-pul:</span><b>Bank filiali</b>Operator kompyuteri va chek printeri to‘xtasa, navbat o‘sadi. Shuning uchun banklarda zaxira qurilma va tezkor IT-yordam bor.</div>
+    <div><span class="e">:ik-savat:</span><b>Uzum topshirish punkti</b>Shtrix-kod skaneri va kompyuter — punktning «yuragi». Kuniga yuzlab buyurtma faqat ular ishlaganda beriladi.</div>
+    <div><span class="e">:ik-video:</span><b>Montaj studiyasi</b>Render soatlab davom etadi: qizib ketgan kompyuter o‘chsa, ish qaytadan boshlanadi. Sovutish va disk monitoringi — majburiy.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Ishga layoqatli qurilma har doim soz bo‘ladi.","a":false,"e":"Ishga layoqatli, ammo nosoz bo‘lishi mumkin: masalan, bitta port ishlamaydi, lekin kompyuter ishlayapti."},
+   {"s":"Drayver — apparat ta’minotining bir qismi.","a":false,"e":"Drayver — dastur, u OT va qurilma orasida vositachi."},
+   {"s":"Nosozlikni izlashda avval eng oddiy sabablar tekshiriladi.","a":true,"e":"«Oddiydan murakkabga» tamoyili: kabel, rozetka, sozlama — keyin murakkab qismlar."},
+   {"s":"Vaqti-vaqti bilan yuz beradigan nosozliklarni topish odatda doimiylaridan osonroq.","a":false,"e":"Aksincha: ular har safar takrorlanmaydi, shu sabab eng qiyini."},
+   {"s":"Hujjatlashtirish — nosozlikni izlash uslubining oxirgi bosqichi.","a":true,"e":"Topilgan sabab va bajarilgan ish qayd etiladi."},
+   {"s":"Monitorni ochib, ichini changdan tozalash oddiy foydalanuvchi uchun xavfsiz.","a":false,"e":"Monitor va PSU ichida xavfli kuchlanish saqlanishi mumkin — faqat malakali mutaxassis."}]
+  </script></div>
+  <div class="w-match" data-title="Belgi va ehtimoliy toifa"><script type="application/json">
+  [["Ventilyator ham aylanmaydi, chiroq ham yonmaydi","Elektr ta’minoti"],["Faqat bitta saytga kirib bo‘lmaydi, qolganlari ochiladi","Tarmoq / sayt tomoni"],["Yangilanishdan keyin dastur ishga tushmaydi","Dasturiy"],["HDD dan metall taqillashi","Apparat"],["Parol to‘g‘ri, lekin kirolmayapti — klaviatura tili boshqa","Foydalanuvchi / sozlama"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Kompyuterlarga texnik xizmat ko‘rsatish» fanining predmeti nima?","o":["Kompyuter tizimining texnik holati va uni baholash, saqlash, tiklash usullari","Dasturlash tillari sintaksisi","Kompyuter grafikasi algoritmlari","Kompyuter savdosi va marketingi"],"a":0,"e":"Fan kompyuterni uzoq, barqaror va xavfsiz ishlatish hamda tiklash nuqtai nazaridan o‘rganadi."},
+   {"q":"Qaysi biri profilaktik ishga misol bo‘ladi?","o":["Har olti oyda tizim blokini changdan tozalash","Kuygan quvvat manbaini almashtirish","Yo‘qolgan faylni tiklash","Siniq ekranni almashtirish"],"a":0,"e":"Profilaktika — nosozlik yuz bermasdan oldingi rejali ish."},
+   {"q":"BIOS/UEFI qaysi qatlamga tegishli?","o":["Dasturiy ta’minot (mikrodastur)","Periferiya","Foydalanuvchi","Tarmoq qurilmalari"],"a":0,"e":"Ona plata ichidagi doimiy xotirada saqlanadigan dastur — firmware."},
+   {"q":"Kompyuter ishlayapti, ammo bitta USB port ishlamaydi. Uning holati:","o":["Nosoz, lekin ishga layoqatli","Soz va ishga layoqatli","Ishga layoqatsiz","Chegaraviy"],"a":0,"e":"Talab buzilgan (nosoz), lekin asosiy vazifalar bajarilyapti (ishga layoqatli)."},
+   {"q":"Nosozlikni izlashning birinchi bosqichi qaysi?","o":["Muammoni aniqlash (foydalanuvchidan so‘rash, belgini takrorlash)","Qismni almashtirish","Hujjatlashtirish","Diskni formatlash"],"a":0,"e":"Avval muammo aniq tushunilishi kerak."},
+   {"q":"«Bir vaqtda bitta o‘zgarish» tamoyilining maqsadi nima?","o":["Qaysi harakat natija berganini aniq bilish","Ishni tezlashtirish","Ehtiyot qismlarni tejash","Foydalanuvchini chalg‘itmaslik"],"a":0,"e":"Bir nechta o‘zgarish birdaniga qilinsa, sabab-oqibat bog‘lanishi yo‘qoladi."},
+   {"q":"MTBF = 990 soat, MTTR = 10 soat. Tayyorlik koeffitsiyenti:","o":["0,99 (99 %)","0,90 (90 %)","0,999 (99,9 %)","0,01 (1 %)"],"a":0,"e":"990 / (990 + 10) = 0,99."},
+   {"q":"«Vanna» egri chizig‘ining oxirgi qismida rad etishlar nima sababdan ko‘payadi?","o":["Qismlarning eskirishi (ventilyator, disk, kondensatorlar)","Zavod nuqsonlari","Foydalanuvchi xatolari","Yangi drayverlar"],"a":0,"e":"Eskirish davri — mexanik va eskiruvchi qismlar resursi tugaydi."},
+   {"q":"ESD nima?","o":["Elektrostatik razryad — statik zaryadning mikrosxemaga o‘tishi","Elektr ta’minoti diagnostikasi","Disk tozalash dasturi","Ehtiyot qismlar ombori"],"a":0,"e":"Electrostatic Discharge — komponentlarni sezdirmasdan shikastlashi mumkin."},
+   {"q":"Xonadagi barcha kompyuterlarda bir vaqtda Internet yo‘qolsa, birinchi navbatda nimani tekshirish mantiqiy?","o":["Umumiy tarmoq qurilmasi (router/kommutator) va provayder ulanishini","Har bir kompyuterning RAM modulini","Har bir kompyuterning monitorini","Har bir kompyuterdagi printer drayverini"],"a":0,"e":"Hammaga ta’sir qilgan muammo umumiy nuqtada — tarmoq qurilmasida yoki provayderda bo‘lishi ehtimoli yuqori."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuterlarga texnik xizmat ko‘rsatish deganda nima tushuniladi?</summary><p>Kompyuterning apparat va dasturiy qismlarini soz, ishga layoqatli va xavfsiz holatda saqlash, nosozliklarni aniqlash, bartaraf etish va oldini olish bo‘yicha rejali va rejadan tashqari ishlar majmui.</p></details>
+    <details class="qa"><summary>Fanning predmeti, maqsadi va asosiy vazifalarini ayting.</summary><p>Predmet — kompyuter tizimining texnik holati va uni baholash, saqlash, tiklash usullari. Maqsad — diagnostika, sozlash, profilaktika va ta’mir bo‘yicha bilim va ko‘nikmalar. Vazifalar: komponentlarni bilish, tashxis qo‘yish, bartaraf etish, oldini olish, modernizatsiya, hujjatlashtirish.</p></details>
+    <details class="qa"><summary>Kompyuter tizimi qanday qatlamlardan iborat?</summary><p>Apparat ta’minoti, dasturiy ta’minot (mikrodastur, OT, drayverlar, ilovalar) va foydalanuvchi.</p></details>
+    <details class="qa"><summary>Quvvat manbai, RAM va SSD ning vazifalarini taqqoslang.</summary><p>PSU — tarmoq kuchlanishini komponentlar uchun o‘zgarmas kuchlanishlarga aylantiradi; RAM — ishlayotgan ma’lumotni vaqtincha saqlaydi; SSD — ma’lumotni doimiy (elektrsiz ham) saqlaydi.</p></details>
+    <details class="qa"><summary>«Soz» va «ishga layoqatli» holatlarining farqi nimada?</summary><p>Soz — barcha talablarga javob beradi. Ishga layoqatli — asosiy vazifalarini bajaradi, ammo ba’zi talablar buzilgan bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Nosozliklar qanday belgilar bo‘yicha tasniflanadi?</summary><p>Kelib chiqishi (apparat, dasturiy, tarmoq, elektr, inson), namoyon bo‘lishi (doimiy, vaqti-vaqti bilan), rivojlanishi (to‘satdan, asta-sekin), oqibati (kritik, kritik bo‘lmagan).</p></details>
+    <details class="qa"><summary>Nosozlikni izlashning 6 bosqichini ketma-ket ayting.</summary><p>Muammoni aniqlash → ehtimoliy sabab haqida faraz → farazni tekshirish → reja tuzish va bajarish → tizim to‘liq ishlashini tekshirish → hujjatlashtirish.</p></details>
+    <details class="qa"><summary>Korpus ichida ishlashda qanday xavfsizlik qoidalariga rioya qilinadi?</summary><p>O‘chirish va vilkani chiqarish, qoldiq zaryadni tushirish, ESD himoyasi, PSU va monitor ichini ochmaslik, kuch ishlatmaslik.</p></details>
+    <details class="qa"><summary>MTBF, MTTR va tayyorlik koeffitsiyenti qanday bog‘langan?</summary><p>A = MTBF / (MTBF + MTTR). Profilaktika MTBF ni oshiradi, zaxira qismlar va tayyor tartiblar MTTR ni kamaytiradi — ikkalasi ham A ni oshiradi.</p></details>
+    <details class="qa"><summary>Nega rejali texnik xizmat «faqat buzilganda ta’mirlash»dan foydaliroq?</summary><p>To‘xtab turish qisqa va rejalashtirilgan, xarajat kam va oldindan ma’lum, ma’lumot himoyalangan, qurilma umri uzayadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuterning asosiy qurilmalari va ularning vazifalari»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Uyingizdagi (yoki universitetdagi) bitta kompyuter tizimi uchun «texnik pasport» tuzing: sistema bloki komponentlari, periferik va tarmoq qurilmalari, OT. Korpusni ochmang — ma’lumotni «Tizim haqida» oynasi, Qurilmalar dispetcheri (Device Manager) yoki qurilma yorlig‘idan oling.</li>
+    <li>Har bir qurilma uchun jadvalga yozing: vazifasi, qaysi qatlamga tegishli (apparat/dasturiy), buzilganda tipik belgisi.</li>
+    <li>Quyidagi variantingiz bo‘yicha qisqa (1–2 bet) tahliliy yozuv tayyorlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis kompyuteri: asosiy qurilmalar ro‘yxati va har birining vazifasi; qaysi uchtasi eng ko‘p buziladi va nima uchun?","Videomontaj stansiyasi: qaysi komponentlar eng katta yuklama oladi va ularga qanday texnik xizmat kerak?","Noutbuk va stol kompyuteri: tarkibiy qismlari va texnik xizmatdagi farqlarini jadval bilan taqqoslang.","Universitet kompyuter sinfi (20 ta PK): qurilmalar ro‘yxati va yillik profilaktika rejasini tuzing.","Kiritish va chiqarish qurilmalari: har biridan 4 tadan misol, vazifasi va tipik nosozligi.","Dasturiy ta’minot qatlamlari: firmware, OT, drayver, ilova — har biriga misol va ular buzilganda belgilar.","Bank operatori ish joyi: kompyuter, chek printeri, skaner, UPS — vazifalari va to‘xtab qolish oqibatlari.","Uy tarmog‘i: router, kompyuter, telefon, Smart TV — qaysi qurilma qaysi vazifani bajaradi, nosozlik toifalari.","Geymer kompyuteri: komponentlar, ularning vazifasi va qizish bilan bog‘liq xavflar.","Eski (10 yillik) kompyuter: qaysi qismlar «eskirish davri»da va qaysilarini birinchi navbatda almashtirish kerak?","Kompyuter sinfida 5 ta real ko‘rinishdagi servis tiketini o‘ylab toping va ularni toifaga ajrating, ustuvorligini belgilang.","Tayyorlik koeffitsiyenti: o‘zingiz tanlagan MTBF va MTTR qiymatlari uchun uchta stsenariyni hisoblang va xulosa yozing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qurilmalar va ularning vazifalari to‘g‘ri va to‘liq keltirilgan</td><td>2</td></tr>
+    <tr><td>Har bir qurilma uchun tipik nosozlik belgisi to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Jadval/sxema bilan tushunarli rasmiylashtirilgan</td><td>1</td></tr>
+    <tr><td>Mustaqil xulosa va amaliy tavsiyalar bor</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Fan predmeti</b>Kompyuter tizimining texnik holati va uni baholash, saqlash, tiklash usullari.</div>
+    <div><b>Uch qatlam</b>Apparat, dasturiy (firmware, OT, drayver, ilova) va foydalanuvchi.</div>
+    <div><b>Komponentlar</b>CPU, ona plata, RAM, disk, PSU, GPU, sovutish, periferiya, tarmoq — har birining o‘z «belgilari».</div>
+    <div><b>Holatlar</b>Soz / nosoz, ishga layoqatli / layoqatsiz, chegaraviy.</div>
+    <div><b>6 bosqich</b>Aniqlash → faraz → tekshirish → bajarish → to‘liq tekshirish → hujjatlash.</div>
+    <div><b>Tamoyillar</b>Xavfsizlik, zaxira nusxa, oddiydan murakkabga, bitta o‘zgarish, sababni davolash.</div>
+    <div><b>Ishonchlilik</b>A = MTBF / (MTBF + MTTR): profilaktika va tezkor tiklash tayyorlikni oshiradi.</div>
+    <div><b>Keyingi dars</b>Kompyuter arxitekturasi, holatini baholash mezonlari va texnik xizmat turlari.</div>
+  </div>
+</section>

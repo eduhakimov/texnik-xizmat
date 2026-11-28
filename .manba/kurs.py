@@ -1,0 +1,233 @@
+# -*- coding: utf-8 -*-
+FAN = {
+    "nom": "Kompyuterlarga texnik xizmat ko‘rsatish",
+    "kod": "KTXK2606",
+    "yonalish": "60610500 – Kompyuter injiniringi: Multimedia texnologiyalari",
+    "shakl": "kunduzgi",
+    "kurs": "3-kurs", "semestr": "6-semestr", "kredit": 6,
+    "soat": "180 soat: 30 soat ma’ruza, 42 soat laboratoriya, 108 soat mustaqil ta’lim",
+    "manba": r"D:\Bahtiyor\Saytlar\_fan_dasturlari\Fan dasturlari\3-kurs Kunduzgi\Kompyuterlarga texnik xizmat korsatish.pdf",
+    "tuzuvchi": "J.A.Matkarimov, S.D.Uzaqov",
+    "maqsad": "“Kompyuterlarga texnik xizmat ko‘rsatish” fanining maqsadi - talabalarga kompyuterlarning texnik va dasturiy ta’minoti, ularning tuzilishi va ishlash prinsiplari, kompyuter qurilmalariga texnik xizmat ko‘rsatish, diagnostika qilish, sozlash, profilaktik xizmatlarni amalga oshirish, nosozliklarni aniqlash va bartaraf etish usullari hamda kompyuter tizimlarining barqaror va samarali ishlashini ta’minlash bo‘yicha nazariy bilim, amaliy ko‘nikma va malakalarni shakllantirishdan iborat.",
+}
+AMALIY_TUR = "laboratoriya"
+MARUZA = [
+    (2, "Kompyuterlarga texnik xizmat ko‘rsatish faniga kirish, uning asosiy tushunchalari va vazifalari.", [
+        "Kompyuterlarga texnik xizmat ko‘rsatish fanining predmeti, maqsadi va vazifalari.",
+        "Kompyuter tizimlarining asosiy tarkibiy qismlari va ularning vazifalari.",
+        "Kompyuterlarga texnik xizmat ko‘rsatishning asosiy tushunchalari va tamoyillari.",
+        "Kompyuterlarning barqaror va samarali ishlashini ta’minlashda texnik xizmat ko‘rsatishning ahamiyati. [1, 2, 4, 5]",
+    ]),
+    (2, "Kompyuter tizimlarining arxitekturasi, ishlash tamoyillari, texnik holatini baholash va texnik xizmat ko‘rsatish turlari.", [
+        "Kompyuter tizimlarining arxitekturasi va asosiy tarkibiy qismlari.",
+        "Kompyuter tizimlarining ishlash tamoyillari va komponentlarning o‘zaro bog‘liqligi.",
+        "Kompyuterning texnik holatini baholash usullari va diagnostika mezonlari.",
+        "Kompyuterlarga texnik xizmat ko‘rsatishning asosiy turlari va ularni tashkil etish. [1, 2, 4, 5, 6]",
+    ]),
+    (2, "Shaxsiy kompyuterlarning apparat ta’minoti va asosiy komponentlarini diagnostika qilishning usullari.", [
+        "Shaxsiy kompyuterlarning apparat ta’minoti va uning tarkibiy qismlari.",
+        "Kompyuter komponentlarining texnik holatini aniqlash usullari.",
+        "Apparatura nosozliklarini aniqlashda diagnostika vositalari va dasturlaridan foydalanish.",
+        "Diagnostika natijalarini tahlil qilish va aniqlangan nosozliklarni bartaraf etish. [1, 2, 4, 5, 6, 10, 14]",
+    ]),
+    (2, "Ona plata (Anakart, Motherboard) va uning funksional imkoniyatlari.", [
+        "Ona plataning tuzilishi va kompyuter tizimidagi vazifasi.",
+        "Ona plataning chipseti, protsessor uyasi, tezkor xotira slotlari va kengaytirish slotlari.",
+        "Ona plata interfeyslari va tashqi qurilmalarni ulash imkoniyatlari.",
+        "Ona plataning texnik holatini diagnostika qilish va unga texnik xizmat ko‘rsatish. [1, 2, 4, 5]",
+    ]),
+    (2, "Markaziy protsessor (CPU), sovutish tizimlari, operativ xotiralar (RAM) va issiqlik muammolarini bartaraf etish.", [
+        "Markaziy protsessorning tuzilishi, vazifalari va asosiy texnik ko‘rsatkichlari.",
+        "Sovutish tizimlarining turlari va protsessor haroratini nazorat qilish.",
+        "Operativ xotiraning tuzilishi, ishlash tamoyillari va texnik holatini diagnostika qilish.",
+        "Kompyuter komponentlarining ortiqcha qizib ketish sabablari va issiqlik muammolarini bartaraf etish. [1, 2, 4, 5, 6, 10]",
+    ]),
+    (2, "Ma’lumotlarni saqlash qurilmalari, qattiq disk (HDD), SSD, NVMe zamonaviy saqlash texnologiyalarini diagnostika qilish va texnik xizmat ko‘rsatish.", [
+        "Ma’lumotlarni saqlash qurilmalarining turlari va ishlash tamoyillari.",
+        "HDD, SSD va NVMe qurilmalarining tuzilishi va texnik xususiyatlari.",
+        "Ma’lumotlarni saqlash qurilmalarining texnik holatini diagnostika qilish usullari.",
+        "HDD, SSD va NVMe qurilmalariga texnik xizmat ko‘rsatish va nosozliklarning oldini olish. [1, 2, 4, 5, 6, 14]",
+    ]),
+    (2, "Quvvat manbalari (Power Supply Unit) va elektr ta’minoti tizimiga texnik xizmat ko‘rsatish.", [
+        "Quvvat manbaining tuzilishi, vazifalari va ishlash tamoyili.",
+        "Kompyuter komponentlarini elektr energiyasi bilan ta’minlash tizimi.",
+        "Quvvat manbalarining asosiy texnik ko‘rsatkichlari va nosozliklarini diagnostika qilish.",
+        "Quvvat manbai va elektr ta’minoti tizimiga texnik xizmat ko‘rsatish hamda xavfsizlik talablari. [1, 2, 4, 5, 6, 10]",
+    ]),
+    (2, "Periferik qurilmalar va ularga texnik xizmat ko‘rsatish.", [
+        "Periferik qurilmalar tushunchasi va ularning asosiy turlari.",
+        "Klaviatura, sichqoncha, printer, skaner va boshqa periferik qurilmalarning ishlash tamoyillari.",
+        "Periferik qurilmalarni ulash, sozlash va texnik holatini diagnostika qilish.",
+        "Periferik qurilmalarga texnik xizmat ko‘rsatish va keng tarqalgan nosozliklarni bartaraf etish. [1, 2, 5, 6, 10, 14]",
+    ]),
+    (2, "Kompyuterni yig‘ish va komponentlarini almashtirish texnologiyalari.", [
+        "Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash.",
+        "Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi.",
+        "Komponentlarni almashtirish texnologiyalari va texnik talablar.",
+        "Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish. [1, 2, 4, 5, 6, 10]",
+    ]),
+    (2, "BIOS/UEFI sozlamalari va yuklanish muammolarini aniqlash.", [
+        "BIOS/UEFI tushunchasi, vazifalari va kompyuter tizimidagi o‘rni.",
+        "BIOS/UEFI asosiy sozlamalari va yuklanish parametrlarini boshqarish.",
+        "Kompyuterning yuklanish jarayoni va yuklanish bilan bog‘liq muammolar.",
+        "BIOS/UEFI sozlamalari orqali yuklanish muammolarini aniqlash va bartaraf etish. [2, 4, 5, 6, 10, 14]",
+    ]),
+    (2, "Operatsion tizimni o‘rnatish, sozlash va texnik xizmat ko‘rsatish.", [
+        "Operatsion tizim tushunchasi, vazifalari va asosiy komponentlari.",
+        "Operatsion tizimni o‘rnatishga tayyorgarlik va o‘rnatish jarayoni.",
+        "Operatsion tizimning asosiy sozlamalari va foydalanuvchi muhitini konfiguratsiya qilish.",
+        "Operatsion tizimga texnik xizmat ko‘rsatish, yangilash va tizim barqarorligini ta’minlash. [7, 8, 14]",
+    ]),
+    (2, "Qurilma drayverlari va kompyuter dasturiy ta’minotini optimallashtirish va tizim unumdorligini oshirish.", [
+        "Qurilma drayverlarining vazifalari va operatsion tizim bilan o‘zaro ishlashi.",
+        "Drayverlarni o‘rnatish, yangilash va texnik holatini nazorat qilish.",
+        "Kompyuter dasturiy ta’minotini optimallashtirish usullari.",
+        "Tizim unumdorligini oshirish va dasturiy nosozliklarni bartaraf etish. [3, 7, 8, 14]",
+    ]),
+    (2, "Ma’lumotlarni zaxiralash, tiklash va saqlash texnologiyalari.", [
+        "Ma’lumotlarni zaxiralash tushunchasi va uning zarurati.",
+        "Ma’lumotlarni zaxiralash usullari va saqlash vositalari.",
+        "Zaxira nusxalardan ma’lumotlarni tiklash texnologiyalari.",
+        "Ma’lumotlarni xavfsiz saqlash va zaxiralash tizimini tashkil etish. [5, 7, 8, 14]",
+    ]),
+    (2, "Kompyuter tarmog‘i va tarmoq qurilmalariga texnik xizmat ko‘rsatish.", [
+        "Kompyuter tarmoqlarining tuzilishi, turlari va ishlash tamoyillari.",
+        "Tarmoq qurilmalari va ularning vazifalari.",
+        "Tarmoq ulanishlarini diagnostika qilish va tarmoq parametrlarini sozlash.",
+        "Kompyuter tarmoqlari va tarmoq qurilmalariga texnik xizmat ko‘rsatish. [2, 5, 7, 10, 15]",
+    ]),
+    (2, "Kompyuter modernizatsiyasi va nosozliklarni kompleks bartaraf etish.", [
+        "Kompyuterni modernizatsiya qilish tushunchasi, maqsadi va asosiy yo‘nalishlari.",
+        "Kompyuter komponentlarini yangilash va tizim imkoniyatlarini kengaytirish.",
+        "Apparatura va dasturiy ta’minot bilan bog‘liq nosozliklarni kompleks diagnostika qilish.",
+        "Aniqlangan nosozliklarni bartaraf etish, tizimni sinovdan o‘tkazish va modernizatsiya natijalarini baholash. [1, 2, 4, 5, 6, 10, 14]",
+    ]),
+]
+AMALIY = [
+    (2, "Kompyuter qurilmalarini identifikatsiya qilish va texnik holatini baholash. (CPU-Z dasturi misolida)."),
+    (2, "Kompyuter blokini qismlarga ajratish, texnik holatini tekshirish va qayta yig‘ish."),
+    (2, "Anakart (Motherboard) da joylashgan PORTlar."),
+    (2, "Ona plata va ichki komponentlarni slotlarga o‘rnatish."),
+    (2, "Protsessor va sovitish tizimining holatini tekshirish. (Core Temp, HWiNFO dasturlari misolida)."),
+    (2, "Operativ xotira va saqlash qurilmalarini o‘rnatish."),
+    (2, "HDD, SSD va NVMe qurilmalarining texnik holatini diagnostika qilish. (CrystalDiskInfo dasturi misolida)."),
+    (2, "Quvvat manbai va elektr ta’minoti bilan bog‘liq muammolarni aniqlash. (OCCT dasturi misolida)."),
+    (2, "Periferik qurilmalarni diagnostika qilish va nosozliklarni aniqlash."),
+    (2, "Kompyuter komponentlarini aniqlash va ularning texnik xususiyatlarini o‘rganish"),
+    (2, "BIOS/UEFI sozlamalarini tekshirish va yuklanish muammolarini aniqlash."),
+    (2, "Operatsion tizimni o‘rnatish va dastlabki sozlash. (Windows 11 OT misolida)."),
+    (2, "Qurilma drayverlarini o‘rnatish, yangilash va muammolarini bartaraf etish. (Device Manager va universal paketlar misolida)."),
+    (2, "Qo‘shimcha dasturiy ta’minotlarni o‘rnatish va sozlash"),
+    (2, "Kompyuterning qizib ketishini aniqlash va bartaraf etish."),
+    (2, "Zararli dasturlarni aniqlash va antivirus vositalari bilan tizimni tekshirish. (Microsoft Defender, Malwarebytes dasturlari misolida)."),
+    (2, "Ma’lumotlarni zaxiralash va tizimni tiklash vositalaridan foydalanish. (Windows Backup, Acronis disk Image dasturlari misolida)."),
+    (2, "Tarmoq adapteri va tarmoq ulanishlarini diagnostika qilish. (ipconfig, ping dasturlari misolida)."),
+    (2, "Internet va lokal tarmoqdagi asosiy nosozliklarni aniqlash. (ping, tracert dasturlari misolida)."),
+    (2, "Kompyuterning apparat va dasturiy resurslarini monitoring qilish. (HWiNFO, Task Manager dasturlari misolida)."),
+    (2, "Kompleks texnik xizmat ko‘rsatish: kompyuterni diagnostika qilish, nosozlikni aniqlash va bartaraf etish. (HWiNFO, CrystalDiskInfo, OCCT dasturlari misolida)."),
+]
+MUSTAQIL = [
+    (4, "Kompyuterning asosiy qurilmalari va ularning vazifalari"),
+    (4, "Sistemali blokning ichki tuzilishi va asosiy komponentlari"),
+    (2, "Anakart va uning asosiy qismlari"),
+    (4, "Anakartlarning turlari va form-faktorlari"),
+    (2, "Anakart chipsetlari va ularning vazifalari"),
+    (2, "BIOS va UEFI texnologiyalarining rivojlanishi"),
+    (2, "Markaziy protsessorning asosiy texnik xususiyatlari"),
+    (6, "Intel va AMD protsessorlarining asosiy xususiyatlari"),
+    (2, "CPU-Z dasturi va protsessor parametrlarini aniqlash"),
+    (2, "Operativ xotira va uning asosiy texnik xususiyatlari"),
+    (2, "RAM turlari: DDR3, DDR4 va DDR5"),
+    (4, "Operativ xotira chastotasi, hajmi va ishlash rejimlari"),
+    (2, "MemTest86 dasturi va RAM diagnostikasi"),
+    (2, "HWiNFO dasturi va apparat monitoringi"),
+    (2, "AIDA64 dasturi va kompyuter diagnostikasi"),
+    (4, "Core Temp dasturi va protsessor haroratini monitoring qilish"),
+    (2, "Kompyuter sovitish tizimlari va ularning turlari"),
+    (2, "Havo orqali sovitish tizimlari va CPU kulerlari"),
+    (2, "Suyuqlik bilan sovitish tizimlari va AIO qurilmalari"),
+    (4, "Kompyuter quvvat manbai (PSU) va uning asosiy parametrlari"),
+    (2, "OCCT dasturi yordamida kompyuter komponentlarini stress-test qilish"),
+    (4, "HDD qurilmasining tuzilishi va ishlash prinsipi"),
+    (2, "HDD nosozliklari va ularni aniqlash usullari"),
+    (2, "SSD qurilmalari va ularning ishlash prinsipi"),
+    (4, "SATA SSD va NVMe SSD qurilmalarining farqlari"),
+    (2, "M.2 interfeysi va NVMe texnologiyasi"),
+    (2, "CrystalDiskInfo dasturi va disk holatini diagnostika qilish"),
+    (2, "CrystalDiskMark dasturi va disk tezligini baholash"),
+    (2, "Kompyuter kesh xotirasi va uning darajalari"),
+    (4, "PCI Express interfeysi va uning avlodlari"),
+    (2, "USB interfeysi va USB qurilmalarining rivojlanishi"),
+    (4, "HDMI, DisplayPort va boshqa video interfeyslar"),
+    (2, "Kiritish-chiqarish qurilmalari va ularning turlari"),
+    (2, "Klaviatura, sichqoncha va boshqa periferik qurilmalarga xizmat ko‘rsatish"),
+    (2, "Printer va skaner qurilmalariga texnik xizmat ko‘rsatish"),
+    (2, "Tarmoq adapterlari va Ethernet interfeysi"),
+    (2, "Kompyuter diagnostikasida HWiNFO, AIDA64, CPU-Z va boshqa utilitalardan foydalanish"),
+    (2, "Kompyuter sovitish tizimlari: havo va suyuqlik bilan sovitish, ventilyatorlar, termopasta va harorat monitoringi"),
+    (4, "Ma’lumotlarni saqlash qurilmalari: HDD, SATA SSD, M.2 va NVMe SSD texnologiyalarining qiyosiy tahlili"),
+    (4, "Kompyuterga kompleks texnik xizmat ko‘rsatish: apparat diagnostikasi, tozalash, BIOS/UEFI, drayverlar, disklar va operatsion tizimga xizmat ko‘rsatish"),
+]
+TN = [
+    # Kasbiy kompetensiyalar
+    "TN1. Kompyuterlarning apparat va dasturiy ta’minoti tuzilishini bilish hamda ularning texnik holatini baholash.",
+    "TN2. Kompyuter komponentlari va periferik qurilmalarni diagnostika qilish, sozlash va texnik xizmat ko‘rsatish.",
+    "TN3. Kompyuter nosozliklarini aniqlash, ularning sabablarini tahlil qilish va bartaraf etish.",
+    "TN4. Operatsion tizim, qurilma drayverlari va xizmat dasturlarini o‘rnatish, sozlash va yangilash.",
+    "TN5. Kompyuter tizimining unumdorligi, harorati, xotira va disk resurslarini monitoring qilish.",
+    "TN6. Kompyuter qurilmalariga profilaktik va texnik xizmat ko‘rsatish ishlarini amalga oshirish.",
+    "TN7. Ma’lumotlarni zaxiralash, tiklash va kompyuter tizimining axborot xavfsizligini ta’minlash.",
+    "TN8. Tarmoq qurilmalari va ulanishlaridagi asosiy nosozliklarni aniqlash hamda bartaraf etish.",
+    "TN9. Texnik xizmat ko‘rsatish jarayonida zamonaviy diagnostika va monitoring dasturlaridan foydalanish.",
+    # Ko‘nikmalar (skanda «TK10»–«TK20» deb raqamlangan)
+    "TK10. Kompyuterning apparat konfiguratsiyasini aniqlash va texnik parametrlarini baholash.",
+    "TK11. Kompyuter komponentlarini o‘rnatish, almashtirish va texnik holatini tekshirish.",
+    "TK12. CPU, RAM, HDD, SSD va boshqa qurilmalarni diagnostika qilish.",
+    "TK13. BIOS/UEFI sozlamalarini tekshirish va zarur konfiguratsiyalarni amalga oshirish.",
+    "TK14. Operatsion tizim va qurilma drayverlarini o‘rnatish, sozlash va yangilash.",
+    "TK15. Kompyuterning apparat va dasturiy resurslarini monitoring qilish.",
+    "TK16. HDD, SSD va NVMe qurilmalarining holatini tekshirish va nosozliklarni aniqlash.",
+    "TK17. Virus va zararli dasturlarni aniqlash hamda antivirus vositalaridan foydalanish.",
+    "TK18. Tarmoq ulanishlari va tarmoq adapterlarining ishlashini tekshirish.",
+    "TK19. Ma’lumotlarni zaxiralash va tizimni tiklash vositalaridan foydalanish.",
+    "TK20. Kompyuter nosozliklarini aniqlash va ularni bartaraf etish bo‘yicha texnik amallarni bajarish.",
+]
+ADABIYOT = [
+    # Asosiy adabiyotlar
+    "1. “Kompyuterning texnik ta’minoti”-uslubiy ko‘rsatma. A.A.Abdug‘aniyev. Toshlent. 2011 y.",
+    "2. Miryusupov Z. Z., Djumanov J. X., Kompyuter arxitekturasi. O‘quv qo‘llanma. Toshkent. 2017 y.",
+    "3. Hamidov A., Abdurahmonov O., Kompyuter arxitekturasi va tizim dasturlari. - Toshkent, 2018.",
+    "4. H.Nigmatov., Kompyuter arxitekturasi. Darslik. Toshkent, 2019 y.",
+    "5. Архитектура компьютера: перевод с английского / Э.Таненбаум, Т.Остин. - 6-е изд.. - МоскваСанкт-ПетербургМинск: Питер, 2024. - 812 с.: ил.",
+    "6. Stallings, W. Computer Organization and Architecture: Designing for Performance. Pearson.",
+    # Qo‘shimcha adabiyotlar
+    "7. Создание и обслуживание сетей в Windows 7, Ватаманюк А. СПб., 2010.-184 с.",
+    "8. Новейшая энциклопедия: Компьютер и интернет 2016 / Виталий Леонтьев. – Москва : Издательство «Э», 2016. – 560 с",
+    "9. Structured computer organization. Andrew S. Tanenbaum, Todd Austin. --6th ed. p. cm. 2013.",
+    "10. Computer Organization and Design. THE HARDWARE/SOF TWARE INTERFACE. David A. Patterson, John L. Hennessy. 2018.",
+    # TOP – 300 ga kirgan xorijiy oliy ta’lim muassasasidan olingan adabiyotlar va ularning ssilkasi
+    "11. https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/",
+    "12. https://oli.cmu.edu/courses/pc-hardware-open-free/?utm_sourc",
+    "13. https://www.cs.ox.ac.uk/teaching/courses/2025-2026/ca/?utm_source",
+    "14. https://www.cl.cam.ac.uk/teaching/2526/IntComArch/?utm_source",
+    # Axborot manbalari
+    "15. www.ziyonet.uz - ta’lim portali.",
+    "16. Microsoft Learn-Microsoft texnologiyalari va dasturiy vositalari bo‘yicha o‘quv resurslari.",
+    "17. Cisco Networking Academy-kompyuter tarmoqlari va tarmoq texnologiyalari bo‘yicha o‘quv materiallari.",
+]
+MOSLIK = [
+    (r"D:\Bahtiyor\Saytlar\_fan_dasturlari\Fan dasturlari\2-kurs masofaviy\kompyuterga texnik xizmat korsatish.pdf",
+     "60610500 – Kompyuter injiniringi: Multimedia texnologiyalari; muqovada «2-kurs, bakalavriat, masofaviy ta’lim shakli», «ISHCHI O‘QUV DASTURI»; KTXK2606, semestr qo‘lda «4» deb yozilgan; 180 soat: 30 M / 42 Lab-ya / 108 MT, 12 sahifa. Ko‘zdan kechirilgan sahifalarda (1-jadval, maqsad, TN1–TN3, M14–M15, A1–A15) matn kunduzgi variant bilan aynan bir xil — alohida skan nusxasi."),
+    (r"D:\Bahtiyor\Saytlar\_fan_dasturlari\Fan dasturlari\3- kurs sirtqi\kompyuterga texnik xizmat korsatish.pdf",
+     "Muqova va 2-sahifada yo‘nalish 60610300 – Kompyuter injiniringi: Multimedia texnologiyalari (kunduzgida 60610500), sirtqi; KTXK2506, 5-semestr, 6 kredit, 180 soat: 10 M (5 ta) / 12 Lab-ya (6 ta, «Laboratoriya mashg‘uloti (L)», L1–L6) / 158 MT (15 ta yirik topshiriq, oxirgisi «44» deb raqamlangan). Tuzuvchi M.Abdumannopov. Mavzular kunduzgidagilarning qisqartirilgan/birlashtirilgan ko‘rinishi; 10 sahifa."),
+    (r"D:\Bahtiyor\Saytlar\_fan_dasturlari\Fan dasturlari\5- kurs Sirtqi\Kompyuterlarga texnik xizmat ko'rsatish.pdf",
+     "60610500 – Kompyuter injiniringi (AT-Servis), sirtqi, «5-bosqich»; KTXK2704, 9-semestr, 4 kredit, 120 soat: 6 M (3 ta) / 10 «Tajriba» (5 ta, «Laboratoriya mashg‘ulotlari», L1–L5) / 104 MT (18 ta). Tuzuvchilar N.K.Sayidova, M.B.Turg‘unov; boshqacha (qisqa) dastur, TN1–TN20; skan 5 sahifa, har biri ikki varaqdan."),
+]
+IZOH = ("Asos: 3-kurs kunduzgi variant — eng ko‘p soatli (30 M / 42 Lab-ya / 108 MT), har bir ma’ruza kichik mavzulari bilan, adabiyotlar to‘liq. "
+        "AMALIY_TUR: 1-jadvalda 42 soat «Lab-ya» ustunida («Amaliy» ustunida «-»), 7-bo‘limda «amaliy (laboratoriya)ishlarini bajarish», baholash mezonlarida «amaliy va laboratoriya topshiriqlarini»; ammo 5-bo‘limdagi ro‘yxat sarlavhasi «Amaliy mashg‘ulotlar (A)» va raqamlar A1–A21 — shuning uchun \"laboratoriya\" tanlandi. "
+        "Soatlar yig‘indisi mos: 15×2=30 M, 21×2=42 Lab, 40 ta MT jami 108 (4+4+2+4+2+2+2+6+2+2+2+4+2+2+2+4+2+2+2+4+2+4+2+2+4+2+2+2+2+4+2+4+2+2+2+2+2+2+4+4). "
+        "Mustaqil ta’lim jadvali skanda qiyshaygan: «108» jami katagi 1-qator ro‘parasida, raqam/matn/soat ustunlari ko‘z bilan qarasa bir qatorga siljigan; soatlar ikki qatorli kataklar (21, 34, 37–40) bo‘yicha tartib bilan moslashtirildi. "
+        "Ta’lim natijalari: kasbiy kompetensiyalar TN1–TN9, ko‘nikmalar skanda «TK10»–«TK20» deb raqamlangan — aynan qoldirildi. "
+        "Ma’ruza kichik mavzularining oxiridagi [1, 2, 4, 5] kabi havolalar adabiyotlar raqamlari, aynan qoldirildi; M12 va M13 kichik mavzulari skanda kursivda emas. "
+        "Tuzuvchi familiyasi 2-sahifada «S.D.Uzaqov», 12-sahifada «S.D.Uzakov». Skanda shunday yozilgan va aynan qoldirilgan: 1-adabiyotda «Toshlent», 10-adabiyotda «SOF TWARE», 12-havola «?utm_sourc» bilan uzilgan, 13–14-havolalar «?utm_source» bilan tugaydi; A10 va A14 oxirida nuqta yo‘q; A3 «Anakart (Motherboard) da joylashgan PORTlar.». "
+        "Fanning vazifalari matni (2-bo‘lim) FAN lug‘atiga kiritilmadi (formatda maydoni yo‘q). [o‘qilmadi] joylar yo‘q.")

@@ -1,0 +1,455 @@
+<!--meta
+{
+  "lead": "E’londa «Core i7, 16 GB, 1 TB» deb yozilgan ikki kompyuter bir-biridan bir necha barobar farq qilishi mumkin: protsessor avlodi, RAM kanallari, disk turi, videokarta xotirasi… Bugun kompyuter ichidagi har bir komponentni <b>Windows vositalari, CPU-Z, HWiNFO va GPU-Z</b> bilan aniqlaysiz, spetsifikatsiya varag‘ini o‘qishni o‘rganasiz va konfiguratorda mos qismlardan montaj stansiyasi yig‘asiz.",
+  "goals": [
+    "kompyuter komponentlarini Windows vositalari (Sozlamalar, msinfo32, dxdiag, Task Manager, PowerShell) yordamida aniqlay olasiz",
+    "CPU-Z, HWiNFO va GPU-Z oynalaridagi asosiy parametrlarni o‘qib, ularning ma’nosini tushuntira olasiz",
+    "protsessor, anakart, RAM, disk, videokarta va PSU’ning asosiy texnik xususiyatlarini bir-biri bilan bog‘lay olasiz",
+    "komponentlar mosligini (socket, RAM turi, form-faktor, quvvat) tekshira olasiz",
+    "ikki konfiguratsiyaning spetsifikatsiyasini taqqoslab, vazifaga mosini asoslab tanlay olasiz",
+    "o‘z kompyuteringizning texnik pasportini tuza olasiz"
+  ],
+  "z": "Raqamlar ortida — ma’no",
+  "pyto": "Spetsifikatsiyani o‘qishda <b>«eng katta raqam» emas, «vazifaga mos raqam»</b> qidiring. Montaj uchun yadrolar va RAM, o‘yin uchun videokarta, ofis uchun esa tez SSD va ishonchlilik muhimroq."
+}
+-->
+<div class="hook"><b class="q">Ikki noutbukda ham «16 GB RAM» — nega biri montajda qotadi?</b><p>Dilnoza Uzum Market’dan montaj uchun noutbuk tanlayapti. Ikkala e’londa ham «16 GB RAM, 512 GB SSD» deb yozilgan, narxlar yaqin. Lekin birida xotira <b>bitta modul</b> (bir kanalli rejim), ikkinchisida <b>ikki modul</b> (ikki kanalli) — xotira o‘tkazuvchanligi ikki barobar farq qiladi. Birida SSD SATA orqali, ikkinchisida NVMe — fayl ko‘chirish tezligi bir necha barobar farq qiladi. Bu tafsilotlar e’londa yozilmaydi, lekin CPU-Z yoki Task Manager’da ikki daqiqada ko‘rinadi. Servis muhandisi aynan shu «yashirin» raqamlarni o‘qiy bilishi kerak.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Konfiguratsiya","d":"Kompyuterdagi barcha komponentlar va ularning parametrlari to‘plami. Texnik pasport — shu konfiguratsiyaning yozma ko‘rinishi."},
+   {"t":"Socket (protsessor uyasi)","d":"Anakartdagi protsessor o‘rnatiladigan uya turi: masalan, AM5 yoki LGA1700. Protsessor va anakart socket’i bir xil bo‘lishi shart."},
+   {"t":"Chipset","d":"Anakartdagi mikrosxemalar to‘plami: qaysi protsessorlar, nechta USB, SATA va PCIe liniyalari, overklok imkoniyati — shunga bog‘liq."},
+   {"t":"Yadro va oqim (core / thread)","d":"Yadro — mustaqil hisoblash bloki. Oqim — yadro bir vaqtda bajara oladigan buyruqlar oqimi (SMT/Hyper-Threading bilan bitta yadroda 2 ta)."},
+   {"t":"TDP","d":"Issiqlik paketi: sovitish tizimi uzoq yuklamada chiqarishi kerak bo‘lgan issiqlik quvvati (W). Iste’mol quvvatiga yaqin, lekin aynan teng emas."},
+   {"t":"Ikki kanalli rejim (dual channel)","d":"Ikki RAM moduli alohida kanallarda ishlab, o‘tkazuvchanlikni ikki barobar oshiradi. Bitta katta modul — bir kanalli rejim."},
+   {"t":"XMP / EXPO","d":"RAM modulidagi tayyor «tezkor» profillar. Yoqilmasa, xotira odatda pastroq standart chastotada ishlaydi."},
+   {"t":"Form-faktor","d":"Anakart va korpus o‘lchami standarti: ATX, Micro-ATX (mATX), Mini-ITX. Katta plata kichik korpusga sig‘maydi."},
+   {"t":"PCIe avlodi va liniyalar","d":"PCI Express versiyasi (3.0, 4.0, 5.0) va liniyalar soni (x4, x16) — videokarta va NVMe SSD tezligining shifti."},
+   {"t":"SPD","d":"RAM modulidagi kichik mikrosxema: ishlab chiqaruvchi, hajm, chastota va taymingslar yozilgan. CPU-Z’ning SPD varag‘i aynan shuni o‘qiydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuter komponentlarini dasturiy vositalar va ko‘z bilan aniqlash, ularning asosiy texnik xususiyatlarini o‘qish va talqin qilish, komponentlar mosligini tekshirish hamda vazifaga mos konfiguratsiyani asoslab tanlash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter; Windows vositalari: Sozlamalar → Tizim → Haqida, <code>msinfo32</code>, <code>dxdiag</code>, Task Manager, PowerShell; CPU-Z, HWiNFO, GPU-Z (faqat ishlab chiquvchilarning rasmiy saytlaridan); ochiq korpusli o‘quv stendi; antistatik bilaguzuk.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> Korpus ichiga qarashdan oldin kompyuterni o‘chiring va quvvat kabelini sug‘uring. <b>2.</b> Antistatik bilaguzukni korpusning bo‘yalmagan metall qismiga ulang; komponentlarni kontaktlaridan ushlamang. <b>3.</b> Faqat ko‘rish uchun ochilganda hech narsani sug‘urmang — bu lab ishida komponentlar almashtirilmaydi. <b>4.</b> Diagnostika dasturlarini faqat rasmiy saytlardan yuklang: «crack» qilingan to‘plamlar zararli dastur tarqatishning keng tarqalgan usuli.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va nazariy eslatmani o‘qing (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: Windows’ning standart vositalari bilan konfiguratsiyani aniqlang va jadvalga yozing.</li>
+    <li>Namunaviy topshiriq 2: CPU-Z, HWiNFO va GPU-Z yordamida jadvalni to‘ldiring, standart vositalar bilan solishtiring.</li>
+    <li>Spetsifikatsiya taqqoslagichida e’lonlarni solishtiring; konfiguratorda 3 ta ssenariyni yeching.</li>
+    <li>Mustaqil topshiriqlar (7 ta) va Boss level’ni bajaring.</li>
+    <li>O‘z kompyuteringiz texnik pasportini hisobotga qo‘shib, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; kompyuter texnik pasporti: CPU, anakart, RAM (hajm, modullar, chastota, kanal), disklar, videokarta, PSU, OT</li>
+    <li data-pts="1">Har bir parametr qaysi vosita bilan aniqlangani (Windows vositasi yoki utilita) va kamida 3 ta ekran rasmi</li>
+    <li data-pts="1">Standart vositalar va utilitalar ko‘rsatkichlari farqi (bo‘lsa) va uning izohi</li>
+    <li data-pts="1">Konfigurator: 3 ta ssenariy va Boss uchun tanlangan konfiguratsiyalar va ularning asosnomasi</li>
+    <li data-pts="1">Xulosa: kompyuteringizning «zaif bo‘g‘ini» va modernizatsiya tavsiyasi (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Kompyuterning imkoniyatini bitta eng kuchli komponent emas, <b>eng zaif bo‘g‘in</b> belgilaydi: kuchli protsessor bir kanalli xotira yoki sekin HDD bilan to‘liq ochilmaydi. Shuning uchun komponentlarni bir-biri bilan bog‘lab o‘qish kerak.</p>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Komponentlar, asosiy parametrlar va ularni qayerdan ko‘rish</div>
+  <table><thead><tr><th>Komponent</th><th>Asosiy parametrlar</th><th>Windows vositasi</th><th>Utilita</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>model, yadro/oqim, chastota, kesh, socket, TDP</td><td>Task Manager → Performance → CPU; msinfo32</td><td>CPU-Z: CPU, Caches</td></tr>
+    <tr><td>Anakart</td><td>ishlab chiqaruvchi, model, chipset, BIOS versiyasi</td><td>msinfo32 (BaseBoard, BIOS Version/Date)</td><td>CPU-Z: Mainboard; HWiNFO</td></tr>
+    <tr><td>RAM</td><td>hajm, modullar soni, turi, chastota, kanal rejimi</td><td>Task Manager → Memory (Speed, Slots used)</td><td>CPU-Z: Memory, SPD</td></tr>
+    <tr><td>Disklar</td><td>turi (HDD/SSD), interfeys (SATA/NVMe), hajm</td><td>Task Manager → Disk; Disk Management</td><td>HWiNFO; CrystalDiskInfo</td></tr>
+    <tr><td>Videokarta</td><td>model, xotira (VRAM), drayver versiyasi, interfeys</td><td>dxdiag → Display; Task Manager → GPU</td><td>GPU-Z</td></tr>
+    <tr><td>Quvvat manbai</td><td>quvvat, sertifikat</td><td>— (dastur ko‘rmaydi)</td><td>— korpusni ochib yorliqni o‘qish</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Komponentlar mosligi sxemasi">
+      <g font-size="12" text-anchor="middle">
+        <rect x="250" y="80" width="140" height="56" rx="10" fill="rgba(74,222,128,.1)" stroke="#4ADE80"/><text x="320" y="104" fill="#E8F6EE" font-weight="700">Anakart</text><text x="320" y="122" fill="#A7C7B5" font-size="10">socket · chipset · RAM turi</text>
+        <rect x="20" y="20" width="140" height="44" rx="9" fill="none" stroke="#FACC15"/><text x="90" y="46" fill="#E8F6EE">Protsessor</text>
+        <rect x="480" y="20" width="140" height="44" rx="9" fill="none" stroke="#60A5FA"/><text x="550" y="46" fill="#E8F6EE">RAM</text>
+        <rect x="20" y="152" width="140" height="44" rx="9" fill="none" stroke="#FB923C"/><text x="90" y="178" fill="#E8F6EE">Korpus</text>
+        <rect x="480" y="152" width="140" height="44" rx="9" fill="none" stroke="#F87171"/><text x="550" y="178" fill="#E8F6EE">PSU</text>
+      </g>
+      <g stroke-width="2" font-size="11">
+        <line x1="160" y1="48" x2="250" y2="92" stroke="#FACC15"/><text x="196" y="62" fill="#FACC15">socket</text>
+        <line x1="480" y1="48" x2="390" y2="92" stroke="#60A5FA"/><text x="420" y="62" fill="#60A5FA">DDR4/DDR5</text>
+        <line x1="160" y1="170" x2="250" y2="126" stroke="#FB923C"/><text x="176" y="140" fill="#FB923C">form-faktor</text>
+        <line x1="480" y1="170" x2="390" y2="126" stroke="#F87171"/><text x="420" y="140" fill="#F87171">quvvat, razyomlar</text>
+      </g>
+    </svg>
+    <figcaption>10.1-rasm. Moslikning to‘rt asosiy «qulfi»: socket, xotira turi, form-faktor va quvvat.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"DDR4 moduli DDR5 uyasiga o‘rnatiladi, faqat sekinroq ishlaydi.","a":false,"e":"DDR4 va DDR5 modullarining kalit kesigi turli joyda — ular fizik jihatdan bir-biriga mos emas."},
+   {"s":"Bitta 16 GB modul va ikkita 8 GB modul har doim bir xil tezlikda ishlaydi.","a":false,"e":"Ikki modul ikki kanalli rejimda o‘tkazuvchanlikni ikki barobar oshiradi; bitta modul — bir kanalli."},
+   {"s":"Task Manager’ning Performance → Memory oynasida band uyalar soni (Slots used) ko‘rinadi.","a":true,"e":"U yerda Speed, Slots used, Form factor va Hardware reserved ham bor."},
+   {"s":"Dasturlar PSU modelini va quvvatini aniq ko‘rsata oladi.","a":false,"e":"Oddiy PSU’da kompyuter bilan ma’lumot almashadigan interfeys yo‘q. Yorliqni o‘qish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponentlarni aniqlash" data-sub="10.1-mavzu">
+  <h2>Kompyuter komponentlarini aniqlash va ularning texnik xususiyatlarini o‘rganish</h2>
+  <p class="lead-p">Avval Windows’ning o‘zi bilan (hech narsa o‘rnatmasdan), keyin maxsus utilitalar bilan. So‘ng spetsifikatsiyalarni taqqoslaymiz va konfigurator yig‘amiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Hech narsa o‘rnatmasdan konfiguratsiyani aniqlash</h3>
+  <p><b>Shart:</b> kafedraning yangi kompyuteri uchun texnik pasport kerak, lekin unga dastur o‘rnatish taqiqlangan. Faqat Windows vositalari bilan aniqlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Umumiy ma’lumot</div><p>Sozlamalar → Tizim → <b>Haqida</b> (About): protsessor nomi, o‘rnatilgan RAM, tizim turi (64-bit), Windows nashri va versiyasi.</p></li>
+    <li><div class="st-title">msinfo32 — tizim ma’lumoti</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code>. «System Summary»: Processor, BaseBoard Manufacturer/Product (anakart), BIOS Version/Date, <b>BIOS Mode</b> (UEFI yoki Legacy), Secure Boot State, Installed Physical Memory. Components → Storage → Disks: disk modellari.</p></li>
+    <li><div class="st-title">Task Manager → Performance</div><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → Performance. <b>CPU</b>: Base speed, Sockets, Cores, Logical processors, L1/L2/L3 cache, Virtualization. <b>Memory</b>: Speed, Slots used (masalan, «2 of 4»), Form factor. <b>Disk</b>: Type (SSD/HDD). <b>GPU</b>: Dedicated GPU memory, Driver version.</p></li>
+    <li><div class="st-title">dxdiag — grafika</div><p><kbd>Win</kbd>+<kbd>R</kbd> → <code>dxdiag</code> → Display varag‘i: videokarta nomi, xotirasi, drayver versiyasi va sanasi, DirectX imkoniyatlari.</p></li>
+    <li><div class="st-title">PowerShell — aniq raqamlar</div><p>Quyidagi buyruqlar natijasini to‘g‘ridan-to‘g‘ri hisobotga ko‘chirish mumkin:</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS&gt; Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed
+PS&gt; Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product
+PS&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Capacity, Speed, Manufacturer, PartNumber
+PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, Size
+PS&gt; Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate</pre></div>
+      <p><code>Capacity</code> baytlarda chiqadi: 8589934592 bayt = 8 GB (8 × 1024³). <code>BusType</code>: NVMe, SATA yoki USB. <code>Win32_PhysicalMemory</code> qatorlari soni — o‘rnatilgan modullar soni.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. CPU-Z, HWiNFO va GPU-Z bilan chuqurroq</h3>
+  <p><b>Shart:</b> shu kompyuterda RAM qaysi chastotada va qaysi rejimda ishlayotganini, protsessorning haqiqiy chastotasini va videokarta interfeysini aniqlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">CPU-Z: CPU va Caches</div><p><b>CPU</b> varag‘i: Name, Code Name, Package (socket), Technology, Core Speed (joriy chastota — yuklamaga qarab o‘zgaradi), Multiplier × Bus Speed, Cores va Threads. <b>Caches</b>: L1, L2, L3 hajmlari.</p></li>
+    <li><div class="st-title">CPU-Z: Mainboard va Memory</div><p><b>Mainboard</b>: anakart ishlab chiqaruvchisi va modeli, chipset, BIOS versiyasi, grafika interfeysi (PCI-Express avlodi va liniyalar). <b>Memory</b>: Type (DDR4/DDR5), Size, <b>Channel #</b> (Single, Dual…), DRAM Frequency. Diqqat: DDR xotirada «DRAM Frequency» haqiqiy takt chastotasini ko‘rsatadi — 3200 MT/s xotira uchun taxminan 1600 MHz. Bu xato emas: ma’lumot har bir taktda ikki marta uzatiladi (Double Data Rate).</p></li>
+    <li><div class="st-title">CPU-Z: SPD</div><p>Har bir uyani tanlab, modul ishlab chiqaruvchisi, hajmi, Part Number va profillarini (JEDEC, XMP/EXPO) ko‘ring. Profil chastotasi «Memory» varag‘idagi joriy chastotadan yuqori bo‘lsa — XMP/EXPO yoqilmagan (11-laboratoriyada yoqamiz).</p></li>
+    <li><div class="st-title">HWiNFO: Summary oynasi</div><p>Ishga tushirishda «Summary-only» yoki to‘liq rejimni tanlang. Summary oynasi butun konfiguratsiyani bitta sahifada ko‘rsatadi: protsessor, anakart, xotira modullari, videokarta, disklar. To‘liq rejimda har bir qurilma daraxt ko‘rinishida.</p></li>
+    <li><div class="st-title">GPU-Z: videokarta</div><p>Name, GPU, Memory Size va Type, Bus Interface (masalan, «PCIe x16 4.0 @ x16 4.0» — karta va slot imkoniyati hamda hozirgi ish rejimi), Driver Version. Bus Interface’da ikkinchi qism kichik bo‘lsa (masalan, @ x4), karta noto‘g‘ri slotga o‘rnatilgan bo‘lishi mumkin. Bo‘sh turganda energiya tejash uchun avlod pasayishi normal.</p></li>
+  </ol>
+  <p>Quyida — CPU-Z’ning CPU va Memory varaqlarini eslatuvchi namunaviy ko‘rinish (qiymatlar o‘quv maqsadida):</p>
+  <div class="grid c2">
+    <div class="card" style="font-family:var(--f-mono);font-size:.86rem">
+      <h4 style="margin-top:0">CPU · namuna</h4>
+      <div class="table-wrap"><table><tbody>
+        <tr><td>Name</td><td>6-Core Processor</td></tr><tr><td>Package</td><td>Socket AM5 (LGA1718)</td></tr><tr><td>Technology</td><td>5 nm</td></tr>
+        <tr><td>Core Speed</td><td>4 690 MHz</td></tr><tr><td>Multiplier</td><td>x 46.9</td></tr><tr><td>Bus Speed</td><td>100.0 MHz</td></tr>
+        <tr><td>Cores / Threads</td><td>6 / 12</td></tr><tr><td>L2 / L3</td><td>6 × 1 MB / 32 MB</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card" style="font-family:var(--f-mono);font-size:.86rem">
+      <h4 style="margin-top:0">Memory · namuna</h4>
+      <div class="table-wrap"><table><tbody>
+        <tr><td>Type</td><td>DDR5</td></tr><tr><td>Size</td><td>32 GBytes</td></tr><tr><td>Channel #</td><td>4 x 32-bit</td></tr>
+        <tr><td>DRAM Frequency</td><td>2 400 MHz</td></tr><tr><td>SPD profil (XMP/EXPO)</td><td>6 000 MT/s</td></tr><tr><td>Slots (SPD)</td><td>#1: 16 GB, #2: bo‘sh, #3: 16 GB, #4: bo‘sh</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="w-quiz" data-title="Namuna oynalarni o‘qing"><script type="application/json">
+  [{"q":"Core Speed = Multiplier × Bus Speed. Namunada bu qanday hisoblanadi?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"Ko‘paytuvchi (multiplier) bazaviy shina chastotasiga ko‘paytiriladi. Yuklamaga qarab ko‘paytuvchi o‘zgaradi — Core Speed ham o‘zgaradi."},
+   {"q":"Memory varag‘ida DRAM Frequency 2 400 MHz, SPD profili 6 000 MT/s. Xotira hozir qanday ishlayapti?","o":["4 800 MT/s da — XMP/EXPO yoqilmagan","6 000 MT/s da — hammasi joyida","2 400 MT/s da — nosoz","Bir kanalli rejimda"],"a":0,"e":"DDR: haqiqiy takt × 2 = 4 800 MT/s. Profil 6 000 MT/s, demak u BIOS’da yoqilmagan."},
+   {"q":"DDR5 uchun Channel # «4 x 32-bit» ko‘rsatilgan, modullar ikkita. Bu nimani bildiradi?","o":["Har bir DDR5 modulida ikkita 32 bitli quyi kanal bor: 2 modul × 2 = 4 — bu ikki kanalli rejimning DDR5 dagi ko‘rinishi","To‘rt kanalli server rejimi","Xotira nosoz","Faqat 32 bitli rejim ishlayapti"],"a":0,"e":"DDR5 har bir modulni ikkita 32 bitli quyi kanalga bo‘ladi. Shuning uchun CPU-Z ikki modulda «4 x 32-bit» ko‘rsatadi."},
+   {"q":"Modullar #1 va #3 uyada. Bu nima uchun to‘g‘ri bo‘lishi mumkin?","o":["Ko‘p anakartlarda ikki kanal uchun modullar bitta oraliq bilan (A2/B2 yoki 1/3) o‘rnatiladi","Bu xato — #1 va #2 bo‘lishi kerak","Uyalar raqami ahamiyatsiz","#3 uya — zaxira uya"],"a":0,"e":"Qaysi uyalar ishlatilishi anakart qo‘llanmasida ko‘rsatiladi; odatda ikki kanal uchun modullar «bittadan sakrab» o‘rnatiladi."}]
+  </script></div>
+
+  <h3>Laboratoriya 1: spetsifikatsiya taqqoslagichi</h3>
+  <p>To‘rtta e’lon. Ikkitasini tanlang — taqqoslagich har bir qatorda yaxshiroq qiymatni yashil bilan belgilaydi. So‘ng vazifaga mosini tanlang. E’tibor bering: «yaxshiroq raqam» va «vazifaga mos» har doim ham bir xil emas.</p>
+  <div class="card" id="a10-cmp">
+    <style>
+      #a10-cmp .a10-sel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+      #a10-cmp select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);max-width:100%}
+      #a10-cmp td.w{color:var(--ok);font-weight:700}
+      #a10-cmp td.l{color:var(--text-2)}
+      #a10-cmp td,#a10-cmp th{font-size:.88rem}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Ikki e’lonni taqqoslash</h4>
+    <div class="a10-sel"><select class="a10-a" aria-label="Birinchi e’lon"></select><span>va</span><select class="a10-b" aria-label="Ikkinchi e’lon"></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Parametr</th><th class="a10-ha">—</th><th class="a10-hb">—</th></tr></thead><tbody class="a10-tb"></tbody></table></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-cmp'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var E=[
+      {n:'A · noutbuk (o‘qish uchun)',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
+      {n:'B · noutbuk (ijodkor)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
+      {n:'C · stol kompyuteri',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'monitor alohida'},
+      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'monitor alohida'}
+    ];
+    var R=[['Yadro / oqim',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
+      ['RAM hajmi',function(e){return e.ram+' GB';},function(e){return e.ram;}],
+      ['RAM rejimi',function(e){return e.ch===2?'ikki kanalli (2 modul)':'bir kanalli (1 modul)';},function(e){return e.ch;}],
+      ['Disk turi',function(e){return e.dt;},function(e){return e.ds;}],
+      ['Disk hajmi',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
+      ['Grafika (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
+      ['Ekran',function(e){return e.scr;},null]];
+    var a=$('.a10-a'), b=$('.a10-b');
+    E.forEach(function(e,i){ a.add(new Option(e.n,i)); b.add(new Option(e.n,i)); }); a.value='0'; b.value='1';
+    function draw(){
+      var x=E[+a.value], y=E[+b.value], h='';
+      $('.a10-ha').textContent=x.n.split(' · ')[0]; $('.a10-hb').textContent=y.n.split(' · ')[0];
+      R.forEach(function(r){ var cx='',cy=''; if(r[2]&&a.value!==b.value){ var p=r[2](x), q=r[2](y); if(p>q){cx='w';cy='l';} else if(q>p){cy='w';cx='l';} }
+        h+='<tr><td>'+r[0]+'</td><td class="'+cx+'">'+r[1](x)+'</td><td class="'+cy+'">'+r[1](y)+'</td></tr>'; });
+      $('.a10-tb').innerHTML=h;
+    }
+    a.addEventListener('change',draw); b.addEventListener('change',draw); draw();
+  })();
+  </script>
+  <div class="w-quiz" data-title="Vazifaga mos e’lon"><script type="application/json">
+  [{"q":"Talaba 4K video montaj va 3D grafika bilan shug‘ullanadi, ko‘chma kompyuter kerak. Qaysi e’lon mos?","o":["B — 8 yadro, ikki kanalli RAM, NVMe, alohida grafika","A — arzon va yengil","D — mini PC","C — eng ko‘p RAM"],"a":0,"e":"Ko‘chma bo‘lishi shart — C va D chiqib ketadi. B montaj uchun barcha muhim parametrlarda kuchli."},
+   {"q":"D (mini PC) va C (stol kompyuteri) ning RAM qatoridagi farqi montajda nimaga olib keladi?","o":["D bir kanalli — xotira o‘tkazuvchanligi pastroq, integrallashgan grafika ham xotiradan foydalanadi","Farqi yo‘q, hajm bir xil emas xolos","D tezroq, chunki DDR5","C sekinroq, chunki 32 GB"],"a":0,"e":"Integrallashgan grafika umumiy RAM’dan foydalanadi — bir kanalli rejimda bu ayniqsa sezilarli."},
+   {"q":"Kafedraga hujjatlar va onlayn darslar uchun 20 ta kompyuter kerak, joy kam. Eng oqilona tanlov?","o":["D — kichik, NVMe, yetarli quvvat; RAM’ni ikkinchi modul bilan to‘ldirish mumkin","B — eng kuchli","C — eng ko‘p disk","A — noutbuk"],"a":0,"e":"Ofis vazifalari uchun kuchli grafika shart emas. Ikkinchi modul qo‘shib, ikki kanalli rejimga o‘tkazish arzon yaxshilanish."}]
+  </script></div>
+
+  <h3>Laboratoriya 2: konfigurator — mos qismlardan yig‘ish</h3>
+  <p>Ssenariyni tanlang va har bir komponentni ro‘yxatdan belgilang. Pastdagi «Spetsifikatsiya varag‘i» jonli yangilanadi, «Moslik» bloki esa socket, xotira turi, form-faktor, grafika va quvvatni tekshiradi (PSU uchun: (CPU + GPU + 80 W) × 1.3). «Tekshirish» ssenariy talablarini ham sinaydi.</p>
+  <div class="card" id="a10-cfg">
+    <style>
+      #a10-cfg .a10-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+      @media (max-width:720px){#a10-cfg .a10-g{grid-template-columns:minmax(0,1fr)}}
+      #a10-cfg label{display:block;font-size:.84rem;color:var(--text-2);margin-bottom:3px}
+      #a10-cfg select{width:100%;font:inherit;font-size:.9rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text)}
+      #a10-cfg .a10-sc{padding:10px 12px;border-radius:10px;background:rgba(250,204,21,.08);border-left:4px solid #FACC15;margin:10px 0}
+      #a10-cfg .a10-sheet{font:12.5px/1.6 var(--f-mono);background:#04110A;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;color:#CFFFE3;white-space:pre-wrap;margin-top:10px}
+      #a10-cfg .a10-ck{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #a10-cfg .a10-ck div{margin:2px 0;font-size:.92rem}
+      #a10-cfg .a10-ck .y{color:var(--ok)}
+      #a10-cfg .a10-ck .n{color:var(--bad)}
+      #a10-cfg .a10-done{font-family:var(--f-mono);margin-left:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Konfigurator — ta’mir stoli</h4>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select class="a10-s" aria-label="Ssenariy" style="max-width:100%;width:auto"></select><span class="a10-done">Yechilgan: 0 / 4</span></div>
+    <div class="a10-sc"></div>
+    <div class="a10-g"></div>
+    <div class="a10-sheet"></div>
+    <div class="a10-ck"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a10-go" type="button">:ik-tekshir: Ssenariy bo‘yicha tekshirish</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-cfg'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var D={
+      cpu:{t:'Protsessor',o:[
+        {n:'CPU-1 · AM5 · 6 yadro / 12 oqim · 65 W · grafikali',sock:'AM5',c:6,w:65,ig:1},
+        {n:'CPU-2 · AM5 · 8 yadro / 16 oqim · 120 W · grafikali',sock:'AM5',c:8,w:120,ig:1},
+        {n:'CPU-3 · LGA1700 · 6 yadro / 12 oqim · 65 W · grafikali',sock:'LGA1700',c:6,w:65,ig:1},
+        {n:'CPU-4 · LGA1700 · 14 yadro / 20 oqim · 125 W · grafikasiz',sock:'LGA1700',c:14,w:125,ig:0}]},
+      mb:{t:'Anakart',o:[
+        {n:'A620 · AM5 · DDR5 · Micro-ATX',sock:'AM5',ram:'DDR5',ff:'mATX'},
+        {n:'B650 · AM5 · DDR5 · ATX',sock:'AM5',ram:'DDR5',ff:'ATX'},
+        {n:'B760 · LGA1700 · DDR4 · Micro-ATX',sock:'LGA1700',ram:'DDR4',ff:'mATX'},
+        {n:'Z790 · LGA1700 · DDR5 · ATX',sock:'LGA1700',ram:'DDR5',ff:'ATX'}]},
+      ram:{t:'Operativ xotira',o:[
+        {n:'DDR4 · 2 × 8 GB · 3200 MT/s',ty:'DDR4',m:2,gb:16},
+        {n:'DDR4 · 2 × 16 GB · 3200 MT/s',ty:'DDR4',m:2,gb:32},
+        {n:'DDR5 · 1 × 32 GB · 5600 MT/s',ty:'DDR5',m:1,gb:32},
+        {n:'DDR5 · 2 × 8 GB · 5600 MT/s',ty:'DDR5',m:2,gb:16},
+        {n:'DDR5 · 2 × 16 GB · 6000 MT/s',ty:'DDR5',m:2,gb:32}]},
+      gpu:{t:'Videokarta',o:[
+        {n:'Yo‘q (protsessor grafikasi)',w:0,v:0},
+        {n:'GPU-8 · 8 GB · 160 W',w:160,v:8},
+        {n:'GPU-12 · 12 GB · 220 W',w:220,v:12},
+        {n:'GPU-16 · 16 GB · 320 W',w:320,v:16}]},
+      ssd:{t:'Asosiy disk',o:[
+        {n:'HDD · 2 TB · 7200 rpm',ty:'HDD'},
+        {n:'SATA SSD · 1 TB',ty:'SATA'},
+        {n:'NVMe SSD · PCIe 4.0 · 1 TB',ty:'NVMe'}]},
+      psu:{t:'Quvvat manbai',o:[{n:'450 W',w:450},{n:'550 W',w:550},{n:'650 W',w:650},{n:'750 W',w:750},{n:'850 W',w:850}]},
+      cs:{t:'Korpus',o:[
+        {n:'Mini-ITX korpus',ok:['ITX']},
+        {n:'Micro-ATX korpus',ok:['mATX','ITX']},
+        {n:'ATX Midi-tower',ok:['ATX','mATX','ITX']}]}
+    };
+    var K=['cpu','mb','ram','gpu','ssd','psu','cs'];
+    var S=[
+      {n:'1. Video montaj stansiyasi (4K)',d:'Kamida 8 yadro; kamida 32 GB RAM ikki kanalli rejimda; NVMe disk; videokarta kamida 12 GB; barcha qismlar mos va PSU yetarli.',
+       f:function(c,need){ return [[c.cpu.c>=8,'kamida 8 yadro'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
+      {n:'2. Ofis va o‘quv kompyuteri',d:'Kamida 6 yadro; kamida 16 GB ikki kanalli; SSD (SATA yoki NVMe); alohida videokarta shart emas; PSU yetarli, lekin 550 W dan oshmasin (ortiqcha xarajat).',
+       f:function(c){ return [[c.cpu.c>=6,'kamida 6 yadro'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB, 2 modul'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
+      {n:'3. Kichik korpusli multimedia',d:'Micro-ATX korpus; kamida 32 GB ikki kanalli; NVMe; videokarta iste’moli 220 W dan oshmasin (kichik korpusda issiqlik).',
+       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX korpus'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
+      {n:'Boss. Striming + montaj, eng kuchli',d:'Eng ko‘p yadroli protsessor; 32 GB DDR5 ikki kanalli; 16 GB videokarta; NVMe; ATX korpus; PSU — yetarli bo‘lganlar ichida <b>eng kichigi</b> (ortiqcha zaxirasiz).',
+       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14 yadroli protsessor'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 GB DDR5, 2 modul'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX korpus'],[c.psu.w===min,'eng kichik yetarli PSU ('+(min||'—')+' W)']]; }}
+    ];
+    var g=$('.a10-g'), sel={}, solved={}, ss=$('.a10-s');
+    S.forEach(function(s,i){ ss.add(new Option(s.n,i)); });
+    K.forEach(function(k){ var d=document.createElement('div'); var l=document.createElement('label'); l.textContent=D[k].t; var s=document.createElement('select'); s.setAttribute('aria-label',D[k].t);
+      s.add(new Option('— tanlang —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
+    function cur(){ var c={}; for(var i=0;i<K.length;i++){ var v=+sel[K[i]].value; if(v<0) return null; c[K[i]]=D[K[i]].o[v]; } return c; }
+    function need(c){ return Math.ceil((c.cpu.w+c.gpu.w+80)*1.3); }
+    function compat(c){
+      return [[c.cpu.sock===c.mb.sock,'Socket: protsessor '+c.cpu.sock+', anakart '+c.mb.sock],
+        [c.ram.ty===c.mb.ram,'Xotira turi: modul '+c.ram.ty+', anakart '+c.mb.ram],
+        [c.cs.ok.indexOf(c.mb.ff)>=0,'Form-faktor: '+c.mb.ff+' plata → '+c.cs.n],
+        [c.gpu.w>0||c.cpu.ig===1,'Tasvir chiqishi: '+(c.gpu.w>0?'videokarta bor':(c.cpu.ig?'protsessor grafikasi':'grafikasiz protsessor va videokartasiz — tasvir yo‘q!'))],
+        [c.psu.w>=need(c),'Quvvat: kerak ≥ '+need(c)+' W, tanlangan '+c.psu.w+' W']];
+    }
+    function upd(){
+      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Talablar:</b> '+sc.d;
+      var lines=K.map(function(k){ var v=+sel[k].value; return (D[k].t+':                 ').slice(0,18)+(v<0?'—':D[k].o[v].n); });
+      if(c) lines.push('','Hisobiy iste’mol: '+(c.cpu.w+c.gpu.w+80)+' W  →  zaxira bilan '+need(c)+' W');
+      $('.a10-sheet').textContent=lines.join('\n');
+      if(!c){ $('.a10-ck').innerHTML='<div>Barcha 7 ta komponentni tanlang — moslik shundan keyin tekshiriladi.</div>'; return; }
+      $('.a10-ck').innerHTML='<b>Moslik</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
+    }
+    ss.addEventListener('change',upd);
+    $('.a10-go').addEventListener('click',function(){
+      var c=cur(), box=$('.a10-ck'); if(!c){ upd(); return; }
+      var i=+ss.value, comp=compat(c), req=S[i].f(c,need(c)), all=comp.concat(req).every(function(r){ return r[0]; });
+      box.innerHTML='<b>Moslik</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<b style="display:block;margin-top:6px">Ssenariy talablari</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Konfiguratsiya qabul qilindi!':':ik-xato: Hali hammasi bajarilmagan — qizil qatorlarni tuzating.')+'</div>';
+      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Yechilgan: '+n+' / 4'+(n===4?' ✓':''); }
+    });
+    upd();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Grafikasiz protsessor","task":"<p>Konfiguratorda CPU-4 (grafikasiz) va «Videokarta: yo‘q» ni tanlang.</p>","predict":{"q":"Kompyuter yig‘ilsa nima bo‘ladi?","o":["Hammasi ishlaydi","Kompyuter yonadi, lekin monitorga tasvir chiqmaydi","Protsessor kuyadi","Windows o‘rnatilmaydi, lekin tasvir bor"],"a":1},"result":"Moslik blokida «tasvir yo‘q» ogohlantirishi.","why":"Protsessorda grafika yadrosi bo‘lmasa, anakartdagi video chiqishlar ishlamaydi — alohida videokarta shart.","more":"Bunday protsessorlar odatda nomidagi maxsus harf bilan belgilanadi; spetsifikatsiyani o‘qing."},
+   {"t":"Bitta katta modul","task":"<p>Montaj ssenariysida RAM sifatida «DDR5 · 1 × 32 GB» ni tanlang, qolganlari to‘g‘ri.</p>","predict":{"q":"Ssenariy qabul qilinadimi?","o":["Ha, 32 GB yetarli","Yo‘q — bir kanalli rejim talabga zid","Yo‘q — DDR5 mos emas","Ha, lekin PSU yetmaydi"],"a":1},"result":"«≥ 32 GB, 2 modul» qatori qizil.","why":"Hajm yetarli, lekin bitta modul o‘tkazuvchanlikni yarmiga tushiradi.","more":"Keyinchalik ikkinchi xuddi shunday modul qo‘shib, ikki kanalli rejimga o‘tish mumkin."},
+   {"t":"Task Manager’dagi Slots used","task":"<p>Task Manager → Memory: «Slots used: 1 of 2», hajm 16 GB.</p>","predict":{"q":"Qanday xulosa?","o":["Bitta 16 GB modul, bir kanalli rejim; ikkinchi uya bo‘sh","Ikki modul, ikki kanalli","Xotira nosoz","Uyalar soni noma’lum"],"a":0},"result":"Bitta modul o‘rnatilgan.","why":"Band uyalar soni — modullar soni. Bitta modul — bir kanalli rejim.","more":"Modernizatsiya: xuddi shunday parametrli ikkinchi modul qo‘shish."},
+   {"t":"Videokarta noto‘g‘ri slotda","task":"<p>GPU-Z: Bus Interface «PCIe x16 4.0 @ x4 4.0», karta to‘liq yuklamada.</p>","predict":{"q":"Ehtimoliy sabab?","o":["Karta pastki, x4 liniyali slotga o‘rnatilgan","Bu energiya tejash, normal","Drayver eskirgan","PSU kuchsiz"],"a":0},"result":"Karta yuqori x16 slotga ko‘chirilganda «@ x16 4.0» bo‘ldi.","why":"Yuklamada liniyalar soni kamaygan bo‘lsa, bu energiya tejash emas — slot imkoniyati cheklangan.","more":"Bo‘sh turganda <b>avlod</b> (4.0 → 1.1) pasayishi esa energiya tejash uchun normal."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Konfigurator va taqqoslagich o‘zi tekshiradi; hisoblash topshiriqlarida «Tekshirish» tugmasi.</p>
+
+  <div class="w-match" data-title="1. Parametr ↔ qayerda ko‘rinadi" data-desc="Har bir parametrni uni eng oson ko‘rish mumkin bo‘lgan joy bilan moslang."><script type="application/json">
+  [["BIOS Mode (UEFI yoki Legacy)","msinfo32 → System Summary"],["RAM modullari soni (Slots used)","Task Manager → Performance → Memory"],["Videokarta drayveri va DirectX","dxdiag → Display"],["RAM modulining Part Number va XMP profillari","CPU-Z → SPD"],["Videokarta slot rejimi (Bus Interface)","GPU-Z"],["Disk interfeysi (BusType: NVMe/SATA)","PowerShell: Get-PhysicalDisk"],["PSU quvvati","Korpus ichidagi PSU yorlig‘i"]]
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">2–4. Konfigurator ssenariylari</h4><p style="margin:0">Konfiguratorda 1, 2 va 3-ssenariylarni yeching (har biri — alohida topshiriq). Har bir yechimning spetsifikatsiya varag‘ini ekran rasmi bilan hisobotga qo‘shing va bitta gapda asoslang: nega aynan shu protsessor va videokarta?</p></div>
+
+  <div class="w-py" data-title="5. Xotira o‘tkazuvchanligi" data-desc="Ikki qator: xotira tezligi (MT/s) va kanallar soni (1 yoki 2). Nazariy maksimal o‘tkazuvchanlik = MT/s × 8 bayt × kanallar / 1000 (GB/s). «O‘tkazuvchanlik: X GB/s» ko‘rinishida, 1 xona aniqlikda chiqaring." data-stdin="3200\n2">
+  <script type="text/plain" class="kod">
+tezlik = int(input())
+kanal = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"bir kanalli"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
+  <script type="text/plain" class="yechim">
+tezlik = int(input())
+kanal = int(input())
+gbs = tezlik * 8 * kanal / 1000
+print(f"O‘tkazuvchanlik: {gbs:.1f} GB/s")
+  </script></div>
+
+  <div class="w-py" data-title="6. PowerShell natijasini o‘qish" data-desc="Get-CimInstance Win32_PhysicalMemory natijasidan olingan ma’lumot: birinchi qatorda modullar soni N, keyin N qator — har birida Capacity (baytlarda) va Speed. Chiqaring: «Modullar: N», «Jami: X GB» (1024³ ga bo‘lib, butun son), «Rejim: bir kanalli» (N = 1), «Rejim: ikki kanalli (ehtimol)» (N juft va barcha hajmlar teng) yoki «Rejim: aralash — tekshiring»." data-stdin="2\n8589934592 3200\n8589934592 3200">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"har xil hajm"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"toq son"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+hajmlar = []
+for _ in range(n):
+    cap, speed = input().split()
+    hajmlar.append(int(cap))
+print(f"Modullar: {n}")
+print(f"Jami: {sum(hajmlar) // 1024**3} GB")
+if n == 1:
+    print("Rejim: bir kanalli")
+elif n % 2 == 0 and len(set(hajmlar)) == 1:
+    print("Rejim: ikki kanalli (ehtimol)")
+else:
+    print("Rejim: aralash — tekshiring")
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. O‘z kompyuteringiz pasporti</h4>
+  <ul class="checklist">
+    <li data-pts="1">Protsessor: nomi, socket, yadro/oqim, L3 kesh (CPU-Z yoki Task Manager)</li>
+    <li data-pts="1">Anakart: ishlab chiqaruvchi, model, chipset, BIOS versiyasi va rejimi (msinfo32, CPU-Z)</li>
+    <li data-pts="1">RAM: modullar soni, hajmi, turi, joriy va profil chastotasi, kanal rejimi (CPU-Z Memory, SPD)</li>
+    <li data-pts="1">Disklar: model, turi, interfeysi, hajmi (Get-PhysicalDisk yoki HWiNFO)</li>
+    <li data-pts="1">Videokarta: model, VRAM, drayver versiyasi, Bus Interface (dxdiag, GPU-Z)</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>CPU-Z’dagi DRAM Frequency’ni «xotira yarim tezlikda ishlayapti» deb o‘qish</td><td>soxta muammo qidiriladi</td><td>DDR: takt × 2 = MT/s (1600 MHz ↔ 3200 MT/s)</td></tr>
+    <tr><td>Core Speed bo‘sh holatdagi qiymatini «protsessor sekin» deb baholash</td><td>noto‘g‘ri xulosa</td><td>chastota yuklamaga qarab o‘zgaradi; yuklama ostida qarang</td></tr>
+    <tr><td>Faqat RAM hajmiga qarash</td><td>bir kanalli rejim e’tibordan chetda qoladi</td><td>modullar soni va Channel # ni tekshirish</td></tr>
+    <tr><td>Protsessorni socket bo‘yicha emas, «avlod» bo‘yicha tanlash</td><td>mos kelmaydigan anakart sotib olinadi</td><td>socket, chipset va BIOS qo‘llab-quvvatlashini tekshirish</td></tr>
+    <tr><td>Diagnostika utilitalarini norasmiy saytlardan yuklash</td><td>zararli dastur, reklama dasturlari</td><td>faqat ishlab chiquvchi saytidan</td></tr>
+    <tr><td>PSU’ni dastur orqali aniqlashga urinish</td><td>ma’lumot yo‘q yoki noto‘g‘ri</td><td>yorliqni o‘qish (quvvat, +12V tok, sertifikat)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: striming va montaj uchun eng kuchli stansiya</h3>
+    <p>Kafedra multimedia laboratoriyasi uchun bitta «flagman» kompyuter yig‘iladi. Konfiguratorda <b>«Boss. Striming + montaj, eng kuchli»</b> ssenariysini tanlang. Qiyinligi: eng ko‘p yadroli protsessor faqat bitta socket’da va u grafikasiz; xotira turi anakartga bog‘liq; PSU esa yetarli bo‘lganlar ichida <b>eng kichigi</b> bo‘lishi kerak — hisob-kitobni qo‘lda ham bajaring: (125 + 320 + 80) × 1.3 = ? <span class="xp">+50 XP</span></p>
+    <p>Hisobotda yakuniy spetsifikatsiya varag‘ini keltiring va har bir tanlovni bitta gap bilan asoslang. Qo‘shimcha savol: agar byudjet qisqarsa, qaysi komponentni pasaytirish montaj tezligiga eng kam ta’sir qiladi?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Protsessor va anakart mosligining birinchi sharti nima?","o":["Socket bir xil bo‘lishi","Rangi bir xil bo‘lishi","Bir xil ishlab chiqaruvchi","TDP bir xil bo‘lishi"],"a":0,"e":"Socket mos bo‘lmasa protsessor fizik jihatdan o‘rnatilmaydi; keyin chipset va BIOS qo‘llab-quvvatlashi tekshiriladi."},
+   {"q":"DDR4-3200 xotira ikki kanalli rejimda nazariy jihatdan qancha o‘tkazuvchanlikka ega?","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
+   {"q":"BIOS rejimi (UEFI yoki Legacy) va Secure Boot holatini qaysi standart vositada ko‘rish mumkin?","o":["msinfo32","dxdiag","Task Manager","Device Manager"],"a":0,"e":"System Summary bo‘limida BIOS Mode va Secure Boot State qatorlari bor."},
+   {"q":"Micro-ATX anakart ATX korpusga o‘rnatiladimi?","o":["Ha — katta korpus kichikroq platalarni ham qabul qiladi","Yo‘q, faqat Micro-ATX korpusga","Faqat adapter bilan","Faqat Mini-ITX korpusga"],"a":0,"e":"ATX korpusda mATX va Mini-ITX uchun ham mahkamlash teshiklari bor. Aksincha esa sig‘maydi."},
+   {"q":"Videokarta xotirasi (VRAM) va drayver versiyasini o‘rnatmasdan ko‘rish uchun qaysi vosita qulay?","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag grafik qurilma nomi, xotirasi va drayver ma’lumotlarini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter konfiguratsiyasini dastur o‘rnatmasdan qanday aniqlash mumkin?</summary><p>Sozlamalar → Haqida, msinfo32, Task Manager → Performance, dxdiag, Disk Management va PowerShell’dagi Get-CimInstance / Get-PhysicalDisk buyruqlari orqali.</p></details>
+    <details class="qa"><summary>CPU-Z’ning asosiy varaqlari va ularda nimani ko‘rish mumkin?</summary><p>CPU (model, socket, chastota, yadro/oqim), Caches (kesh), Mainboard (anakart, chipset, BIOS), Memory (turi, hajmi, kanal, chastota), SPD (modullar ma’lumoti va profillar), Graphics (grafika).</p></details>
+    <details class="qa"><summary>Nega CPU-Z’dagi DRAM Frequency xotira yorlig‘idagi raqamning yarmiga teng?</summary><p>DDR xotira har bir taktda ma’lumotni ikki marta uzatadi; yorliqda samarali tezlik (MT/s), CPU-Z’da esa haqiqiy takt chastotasi ko‘rsatiladi.</p></details>
+    <details class="qa"><summary>Ikki kanalli rejim nima beradi va qanday ta’minlanadi?</summary><p>Xotira o‘tkazuvchanligi ikki barobar oshadi. Bir xil modullarni anakart qo‘llanmasida ko‘rsatilgan uyalarga (odatda bittadan sakrab) o‘rnatish orqali.</p></details>
+    <details class="qa"><summary>Komponentlar mosligining asosiy «qulflari» qaysilar?</summary><p>Socket (CPU ↔ anakart), xotira turi (RAM ↔ anakart), form-faktor (anakart ↔ korpus), quvvat va razyomlar (PSU ↔ CPU, GPU), grafika chiqishi (grafikasiz CPU ↔ videokarta).</p></details>
+    <details class="qa"><summary>GPU-Z’dagi Bus Interface qatori nimani bildiradi?</summary><p>Karta va slot qo‘llab-quvvatlaydigan PCIe avlodi va liniyalar soni hamda hozirgi ish rejimi. Yuklamada liniyalar kam bo‘lsa — karta noto‘g‘ri slotda bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Nega PSU parametrlarini dasturlar ko‘rsatmaydi?</summary><p>Oddiy PSU kompyuter bilan ma’lumot almashinadigan interfeysga ega emas; parametrlar faqat yorliqda.</p></details>
+    <details class="qa"><summary>Ikki konfiguratsiyani qanday taqqoslash to‘g‘ri?</summary><p>Avval vazifaning talablarini aniqlash (montaj, o‘yin, ofis), so‘ng shu vazifaga muhim parametrlarni (yadro, RAM va kanal, disk turi, VRAM) solishtirish va eng zaif bo‘g‘inni topish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Intel va AMD protsessorlarining asosiy xususiyatlari»</b> (6 soat). Variantingizdagi vazifa uchun ikkala ishlab chiqaruvchining zamonaviy protsessor qatoridan bittadan mos model tanlang (ishlab chiqaruvchining rasmiy spetsifikatsiya sahifasidan), parametrlarini jadvalda taqqoslang va mos anakart (socket, chipset, xotira turi) bilan bog‘lab xulosa yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis va hujjat bilan ishlash uchun arzon kompyuter (grafikasi bor protsessor shart).",
+   "4K video montaj stansiyasi: ko‘p yadro va xotira o‘tkazuvchanligi muhim.",
+   "O‘yin kompyuteri: bitta yadro unumdorligi va kesh muhimligini tahlil qiling.",
+   "Talaba noutbuki: energiya tejamkorligi va integrallashgan grafika.",
+   "Kichik server (fayl serveri, virtual mashinalar): yadro soni, xotira hajmi va virtualizatsiya.",
+   "3D renderlash fermasi uchun tugun: ko‘p oqimli unumdorlik va TDP.",
+   "Striming kompyuteri: video kodlash (apparat kodlovchilar) imkoniyatlarini solishtiring.",
+   "Mini PC (kichik korpus): TDP chegarasi va sovitish.",
+   "Dasturlash va kompilyatsiya uchun ish stansiyasi: yadrolar, kesh va RAM.",
+   "Sun’iy intellekt bilan ishlash uchun noutbuk: protsessordagi neyron bloklar (NPU) borligini tahlil qiling.",
+   "Kafedra kompyuter sinfi (20 ta bir xil kompyuter): narx/unumdorlik va ishonchlilik.",
+   "Eski kompyuterni modernizatsiya qilish: mavjud socket doirasida eng kuchli protsessorni topish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Taqqoslash jadvali to‘liq (yadro/oqim, chastota, kesh, TDP, socket, xotira, grafika) va manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Mos anakart va xotira tanlangan, moslik asoslangan</td><td>1</td></tr>
+    <tr><td>Vazifaga mosligi bo‘yicha xulosa mantiqiy</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish va atamalarning to‘g‘ri ishlatilishi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Standart vositalar</b>Haqida, msinfo32, Task Manager, dxdiag, PowerShell — dastur o‘rnatmasdan pasport.</div>
+    <div><b>Utilitalar</b>CPU-Z (CPU, Memory, SPD), HWiNFO (Summary), GPU-Z (Bus Interface) — chuqur tafsilotlar.</div>
+    <div><b>DDR va MT/s</b>CPU-Z’dagi chastota × 2 = yorliqdagi MT/s.</div>
+    <div><b>Kanal rejimi</b>Ikki modul — ikki kanal, o‘tkazuvchanlik ikki barobar.</div>
+    <div><b>Moslik qulflari</b>Socket, xotira turi, form-faktor, quvvat, grafika chiqishi.</div>
+    <div><b>Vazifaga mos</b>Eng katta raqam emas — eng zaif bo‘g‘inni toping.</div>
+    <div><b>PSU</b>Dastur ko‘rmaydi — yorliqni o‘qing.</div>
+  </div>
+</section>

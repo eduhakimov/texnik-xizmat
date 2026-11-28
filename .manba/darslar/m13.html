@@ -1,0 +1,480 @@
+<!--meta
+{
+  "lead": "Disk hech qachon ogohlantirib buzilmaydi: bugun ishlaydi, ertaga «klik-klik» qiladi. Bitiruv ishining yagona nusxasi, oilaviy to‘y videolari, do‘konning bir yillik hisobi — zaxira nusxa bo‘lmasa, ularni hech qanday usta qaytara olmasligi mumkin. Bu darsda zaxiralash turlarini (to‘liq, inkremental, differensial), saqlash vositalarini, tiklash texnologiyalarini va «3-2-1» qoidasini simulyatorlarda rejalashtirishni o‘rganasiz.",
+  "goals": [
+    "ma’lumot yo‘qolishining asosiy sabablarini va zaxiralash zaruratini tushuntira olasiz",
+    "to‘liq, inkremental va differensial zaxiralashni hajm va tiklash tezligi bo‘yicha taqqoslay olasiz",
+    "fayl darajasidagi zaxira, disk tasviri, sinxronlash va RAID farqini ajrata olasiz",
+    "zaxiradan fayl, tizim tasviri va o‘chirilgan ma’lumotni tiklash usullarini bilasiz",
+    "RPO va RTO ko‘rsatkichlarini hisoblab, zaxiralash jadvalini asoslay olasiz",
+    "3-2-1 qoidasi, shifrlash va oflayn nusxa asosida xavfsiz zaxiralash tizimini loyihalay olasiz"
+  ],
+  "z": "Zaxira — xotirjamlik",
+  "pyto": "Ustaxonada eng og‘ir kun — mijoz yig‘lab «hamma rasmlarim shu diskda edi» deganda :ik-yurak:. Bugungi darsdan keyin siz o‘z ma’lumotlaringizni ham, mijozlaringiznikini ham bunday kundan himoya qila olasiz."
+}
+-->
+<div class="hook"><b class="q">Telefoningizdagi rasmlar nechta joyda saqlanadi?</b><p>Faqat telefonda bo‘lsa — telefon suvga tushgan kuni ular yo‘qoladi. Telefon va bulutda bo‘lsa — yaxshiroq. Telefon, bulut va uydagi tashqi diskda bo‘lsa — siz deyarli professional darajadasiz. Korxonalar ham xuddi shu mantiq bilan ishlaydi, faqat ular buni <b>RPO, RTO</b> va <b>3-2-1</b> kabi aniq o‘lchovlar bilan rejalashtiradi. Bugun shu tilni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Zaxira nusxa (backup)","d":"Asl ma’lumot yo‘qolganda tiklash uchun boshqa joyda saqlanadigan nusxasi."},
+   {"t":"Tiklash (restore)","d":"Zaxira nusxadan ma’lumotni yoki butun tizimni ishchi holatga qaytarish."},
+   {"t":"To‘liq zaxira (full backup)","d":"Tanlangan barcha ma’lumotning to‘liq nusxasi. Tiklash oson, lekin ko‘p joy va vaqt talab qiladi."},
+   {"t":"Inkremental zaxira (incremental)","d":"Faqat oxirgi istalgan zaxiradan keyin o‘zgargan ma’lumot. Tez va ixcham, tiklashda butun zanjir kerak."},
+   {"t":"Differensial zaxira (differential)","d":"Oxirgi to‘liq zaxiradan keyin o‘zgargan barcha ma’lumot. Tiklashda to‘liq + oxirgi differensial yetarli."},
+   {"t":"Disk tasviri (image)","d":"Diskning yoki bo‘limning bo‘limlar, yuklovchi va OT bilan birga to‘liq «surati». Butun tizimni tiklash uchun."},
+   {"t":"RPO","d":"Recovery Point Objective — qancha vaqtlik ma’lumot yo‘qotilishiga rozimiz. Kunlik zaxirada RPO ≈ 24 soat."},
+   {"t":"RTO","d":"Recovery Time Objective — avariyadan keyin tizim qancha vaqtda yana ishlashi kerak."},
+   {"t":"3-2-1 qoidasi","d":"Kamida 3 ta nusxa, 2 xil turdagi saqlash vositasida, 1 tasi boshqa joyda (ofsayt)."},
+   {"t":"Ransomware (shifrlovchi virus)","d":"Fayllarni shifrlab, ochish uchun to‘lov talab qiladigan zararli dastur. Unga qarshi eng ishonchli himoya — oflayn yoki o‘zgartirib bo‘lmaydigan zaxira."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zaxiralash zarurati" data-sub="13.1-mavzu">
+  <h2>Ma’lumotlarni zaxiralash tushunchasi va uning zarurati</h2>
+  <p class="lead-p">6-ma’ruzada HDD va SSD qanday buzilishini ko‘rdik. Lekin disk nosozligi — ma’lumot yo‘qolishining yagona sababi emas. Ko‘p hollarda aybdor — inson qo‘li, virus yoki oddiy tasodif.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Zaxiralash (backup)</strong> — ma’lumotlarning nusxasini asl manbadan <b>mustaqil</b> joyda, ma’lum jadval bo‘yicha yaratish va saqlash jarayoni. Uning maqsadi — ma’lumot yo‘qolganda, buzilganda yoki o‘zgartirilganda uni ma’lum vaqt nuqtasidagi holatga tiklash.</p></div>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-asbob:</div><h4>Apparat nosozligi</h4><p>HDD mexanikasi, SSD kontrolleri, quvvat sakrashi, noutbukning tushib ketishi.</p></div>
+    <div class="feature"><div class="ic">:ik-odam:</div><h4>Inson xatosi</h4><p>Noto‘g‘ri faylni o‘chirish, ustidan yozish, noto‘g‘ri diskni formatlash.</p></div>
+    <div class="feature"><div class="ic">:ik-bosh-suyak:</div><h4>Zararli dasturlar</h4><p>Ransomware fayllarni shifrlaydi; ulangan zaxira diskni ham shifrlashi mumkin.</p></div>
+    <div class="feature"><div class="ic">:ik-sumka:</div><h4>O‘g‘irlik va yo‘qotish</h4><p>Noutbuk, telefon, fleshka yo‘qolishi — ma’lumot va maxfiylik birga ketadi.</p></div>
+    <div class="feature"><div class="ic">:ik-olov:</div><h4>Tabiiy ofat</h4><p>Yong‘in, suv bosishi — bir xonadagi barcha nusxalar birga yo‘qoladi.</p></div>
+    <div class="feature"><div class="ic">:ik-kod:</div><h4>Dasturiy xato</h4><p>Ma’lumotlar bazasining buzilishi, yangilanishdagi xato, sinxronlash «o‘chirib» yuborishi.</p></div>
+  </div>
+
+  <h3>Zaxira EMAS bo‘lgan narsalar</h3>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Ko‘p chalkashtiriladigan tushunchalar</div>
+  <table><thead><tr><th>Tushuncha</th><th>Nimadan himoya qiladi</th><th>Nimadan himoya qilmaydi</th></tr></thead><tbody>
+    <tr><td><b>RAID 1</b> (oyna)</td><td>Bitta diskning jismoniy nosozligidan — tizim ishlashda davom etadi</td><td>O‘chirish, virus, ustidan yozish — ikkala diskka bir zumda yoziladi</td></tr>
+    <tr><td><b>Sinxronlash</b> (OneDrive, Google Drive papkasi)</td><td>Qurilma yo‘qolishidan, bir nechta qurilmada ishlashga qulay</td><td>O‘chirish va shifrlash ham sinxronlanadi (versiyalar va savat cheklangan muddatda yordam beradi)</td></tr>
+    <tr><td><b>Shu diskdagi boshqa bo‘lim</b> (D:)</td><td>Windows qayta o‘rnatilganda fayllar saqlanib qoladi</td><td>Disk buzilsa — C: va D: birga yo‘qoladi</td></tr>
+    <tr><td><b>Haqiqiy zaxira</b></td><td>Barchasidan — agar u mustaqil, versiyali va tekshirilgan bo‘lsa</td><td>—</td></tr>
+  </tbody></table></div>
+
+  <h3>Ikki asosiy o‘lchov: RPO va RTO</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 640 170" role="img" aria-label="RPO va RTO vaqt o‘qida">
+      <g font-family="Source Sans 3, sans-serif" font-size="13">
+        <line x1="20" y1="90" x2="620" y2="90" stroke="#A7C7B5" stroke-width="2"/>
+        <circle cx="150" cy="90" r="7" fill="#4ADE80"/><text x="150" y="70" text-anchor="middle" class="svg-text">oxirgi zaxira</text>
+        <circle cx="330" cy="90" r="9" fill="#FB7185"/><text x="330" y="70" text-anchor="middle" class="svg-text" font-weight="700">AVARIYA</text>
+        <circle cx="520" cy="90" r="7" fill="#60A5FA"/><text x="520" y="70" text-anchor="middle" class="svg-text">tizim tiklandi</text>
+        <path d="M150 112 H330" stroke="#FACC15" stroke-width="3"/><text x="240" y="132" text-anchor="middle" class="svg-text" font-weight="700">RPO</text><text x="240" y="150" text-anchor="middle" class="svg-muted">yo‘qolgan ma’lumot davri</text>
+        <path d="M330 112 H520" stroke="#60A5FA" stroke-width="3"/><text x="425" y="132" text-anchor="middle" class="svg-text" font-weight="700">RTO</text><text x="425" y="150" text-anchor="middle" class="svg-muted">ish to‘xtagan vaqt</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> RPO — orqaga qarab (qancha ma’lumot yo‘qotamiz), RTO — oldinga qarab (qancha vaqt ishlamaymiz)</figcaption>
+  </figure>
+  <p>Do‘kon kassasi uchun RPO 1 soat, RTO 2 soat bo‘lishi mumkin — kechagi savdolar yo‘qolsa soliq hisoboti buziladi. Talabaning kurs ishi uchun esa kunlik zaxira (RPO 24 soat) va bir necha soatlik tiklash yetarli. Talab qanchalik qattiq bo‘lsa, zaxiralash tizimi shunchalik qimmat.</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 13.1-mavzu"><script type="application/json">
+  [{"s":"RAID 1 massivi zaxira nusxani to‘liq almashtiradi.","a":false,"e":"RAID faqat disk nosozligidan himoya qiladi; o‘chirilgan yoki shifrlangan fayl ikkala diskda ham yo‘qoladi."},
+   {"s":"Kunlik zaxirada eng yomon holatda bir kunlik ma’lumot yo‘qolishi mumkin (RPO ≈ 24 soat).","a":true,"e":"Avariya keyingi zaxiradan oldin yuz bersa, oxirgi zaxiradan keyingi o‘zgarishlar yo‘qoladi."},
+   {"s":"Shu diskning D: bo‘limidagi nusxa disk buzilganda ham saqlanib qoladi.","a":false,"e":"Bo‘limlar bitta jismoniy diskda — disk bilan birga yo‘qoladi."},
+   {"s":"RTO — tizim qancha vaqtda qayta ishlashi kerakligini bildiradi.","a":true,"e":"Recovery Time Objective — tiklanishgacha ruxsat etilgan vaqt."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Usullar va vositalar" data-sub="13.2-mavzu">
+  <h2>Ma’lumotlarni zaxiralash usullari va saqlash vositalari</h2>
+  <p class="lead-p">Har kuni 500 GB ni to‘liq nusxalash — joy va vaqtni isrof qilish. Shuning uchun amalda to‘liq zaxira kamdan-kam, oradagi kunlarda esa faqat o‘zgarishlar saqlanadi. Qanday saqlash — tiklash tezligini belgilaydi.</p>
+
+  <div class="table-wrap"><div class="cap">13.2-jadval. Zaxiralash turlari</div>
+  <table><thead><tr><th>Turi</th><th>Nimani saqlaydi</th><th>Joy va vaqt</th><th>Tiklash uchun kerak</th></tr></thead><tbody>
+    <tr><td><b>To‘liq</b></td><td>Hammasini</td><td>Eng ko‘p</td><td>Faqat bitta nusxa</td></tr>
+    <tr><td><b>Inkremental</b></td><td>Oxirgi istalgan zaxiradan keyingi o‘zgarishlar</td><td>Eng kam</td><td>To‘liq + undan keyingi <b>barcha</b> inkrementallar</td></tr>
+    <tr><td><b>Differensial</b></td><td>Oxirgi <b>to‘liq</b> zaxiradan keyingi o‘zgarishlar</td><td>O‘rtacha, kun sayin o‘sadi</td><td>To‘liq + <b>oxirgi</b> differensial</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: zaxira zanjiri</h3>
+  <p>Strategiyani, ma’lumot hajmini va kunlik o‘zgarish ulushini tanlang. So‘ng avariya kunini tanlab, tiklash uchun <b>qaysi nusxalar kerakligini</b> ko‘ring.</p>
+  <div class="card" id="m13-ch">
+    <style>
+      #m13-ch .m13-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
+      #m13-ch label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--text-2)}
+      #m13-ch select,#m13-ch input[type=number]{padding:7px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m13-ch select option{background:var(--bg-2);color:var(--text)}
+      #m13-ch .m13-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:170px;margin-top:12px;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+      #m13-ch .d{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer}
+      #m13-ch .col{width:100%;max-width:56px;border-radius:7px 7px 2px 2px;background:var(--line-2);transition:.25s;position:relative}
+      #m13-ch .col.full{background:#4ADE80}#m13-ch .col.inc{background:#60A5FA}#m13-ch .col.dif{background:#FACC15}
+      #m13-ch .col.need{outline:3px solid #FB7185;outline-offset:2px}
+      #m13-ch .d small{font:600 .72rem var(--f-mono);color:var(--text-2);margin-bottom:3px}
+      #m13-ch .lbl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font:600 .78rem var(--f-body);color:var(--muted);margin-top:4px}
+      #m13-ch .lbl span.fail{color:var(--bad)}
+      #m13-ch .m13-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+      #m13-ch .s{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2);font-size:.86rem}
+      #m13-ch .s b{display:block;font:800 1.35rem var(--f-display);color:var(--accent)}
+      #m13-ch .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--text-2);margin-top:8px}
+      #m13-ch .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+    </style>
+    <h4 style="margin-top:0">:ik-kalendar: Bir haftalik zaxira zanjiri</h4>
+    <div class="m13-ctl">
+      <label>Strategiya<select class="m13-s"><option value="full">Har kuni to‘liq</option><option value="inc" selected>Yakshanba to‘liq + inkremental</option><option value="dif">Yakshanba to‘liq + differensial</option></select></label>
+      <label>Ma’lumot hajmi, GB<input class="m13-v" type="number" min="10" max="5000" value="200"></label>
+      <label>Kunlik o‘zgarish, %<input class="m13-c" type="number" min="1" max="50" value="5"></label>
+      <label>Avariya kuni (zaxiradan keyin)<select class="m13-f"><option value="1">Dushanba</option><option value="2">Seshanba</option><option value="3">Chorshanba</option><option value="4">Payshanba</option><option value="5" selected>Juma</option><option value="6">Shanba</option></select></label>
+    </div>
+    <div class="m13-days"></div>
+    <div class="lbl"></div>
+    <div class="lg"><span><i style="background:#4ADE80"></i>to‘liq</span><span><i style="background:#60A5FA"></i>inkremental</span><span><i style="background:#FACC15"></i>differensial</span><span><i style="outline:2px solid #FB7185;background:transparent"></i>tiklash uchun kerak</span></div>
+    <div class="m13-sum">
+      <div class="s">Haftalik egallangan joy<b class="m13-tot">—</b></div>
+      <div class="s">Tiklash uchun nusxalar soni<b class="m13-n">—</b></div>
+      <div class="s">Tiklashda o‘qiladigan hajm<b class="m13-r">—</b></div>
+    </div>
+    <p class="m13-txt" style="margin:10px 0 0;color:var(--text-2)"></p>
+    <p style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Soddalashtirish: har kuni ma’lumotning boshqa qismi o‘zgaradi deb olingan; siqish va deduplikatsiya hisobga olinmagan.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-ch'); if(!w) return;
+    var DN=['Yak','Du','Se','Cho','Pa','Ju','Sha'];
+    function g(c){return w.querySelector('.'+c);}
+    function f(x){return x>=1000?(x/1000).toFixed(2)+' TB':(Math.round(x*10)/10)+' GB';}
+    function calc(){
+      var s=g('m13-s').value, V=Math.max(1,parseFloat(g('m13-v').value)||1), c=Math.min(50,Math.max(1,parseFloat(g('m13-c').value)||1))/100, F=+g('m13-f').value;
+      var sz=[],tp=[];
+      for(var d=0;d<7;d++){
+        if(d===0||s==='full'){sz.push(V);tp.push('full');}
+        else if(s==='inc'){sz.push(V*c);tp.push('inc');}
+        else {sz.push(Math.min(V,V*c*d));tp.push('dif');}
+      }
+      var need=[];
+      if(s==='full') need=[F]; else if(s==='inc'){for(var i=0;i<=F;i++)need.push(i);} else need=[0,F];
+      var mx=Math.max.apply(null,sz);
+      g('m13-days').innerHTML=sz.map(function(x,i){return '<div class="d" data-d="'+i+'"><small>'+f(x)+'</small><div class="col '+tp[i]+(need.indexOf(i)>=0?' need':'')+'" style="height:'+Math.max(4,x/mx*130)+'px"></div></div>';}).join('');
+      g('lbl').innerHTML=DN.map(function(n,i){return '<span class="'+(i===F?'fail':'')+'">'+n+(i===F?' ✕':'')+'</span>';}).join('');
+      var tot=sz.reduce(function(a,b){return a+b;},0), rd=need.reduce(function(a,i){return a+sz[i];},0);
+      g('m13-tot').textContent=f(tot); g('m13-n').textContent=need.length; g('m13-r').textContent=f(rd);
+      var t={full:'Har kuni to‘liq: tiklash eng oddiy — bitta nusxa, lekin joy eng ko‘p sarflanadi.',inc:'Inkremental: joy eng kam, lekin tiklashda to‘liq nusxa va undan keyingi barcha '+(need.length-1)+' ta inkremental kerak. Zanjirning bitta halqasi buzilsa, keyingi kunlar tiklanmaydi!',dif:'Differensial: tiklash uchun faqat 2 nusxa (to‘liq + oxirgi differensial), lekin differensial hajmi har kuni o‘sib boradi.'};
+      g('m13-txt').textContent=t[s];
+      w.querySelectorAll('.d').forEach(function(el){el.addEventListener('click',function(){var d=+el.getAttribute('data-d');if(d>0){g('m13-f').value=d;calc();}});});
+    }
+    ['m13-s','m13-v','m13-c','m13-f'].forEach(function(c){g(c).addEventListener('input',calc);g(c).addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+
+  <h3>Nimani zaxiralaymiz: fayl yoki disk tasviri?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-papka: Fayl darajasidagi zaxira</h4><p>Hujjatlar, rasmlar, loyihalar papkalari. Ixcham, alohida faylni tez tiklash qulay. Windows’da — <b>File History</b> (fayl tarixi), Windows 11 dagi <b>Windows Backup</b> ilovasi (OneDrive bilan), Linux’da — rsync, macOS’da — Time Machine.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-saqlash: Disk tasviri (image)</h4><p>Butun disk: bo‘limlar, yuklovchi, OT, dasturlar, sozlamalar. Disk butunlay buzilganda yangi diskka «xuddi o‘zidek» tiklanadi (bare-metal restore). Vositalar: Acronis, Macrium Reflect, Clonezilla, Windows’ning eski «System Image» vositasi.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ochiq turgan faylni (masalan, ishlab turgan ma’lumotlar bazasini) nusxalash muammoli: nusxa olinayotganda u o‘zgarib turadi. Windows buni <b>Volume Shadow Copy (VSS)</b> xizmati bilan hal qiladi — bir lahzalik «surat» (snapshot) olinadi va zaxira shu suratdan yoziladi.</p></div>
+
+  <h3>Saqlash vositalari</h3>
+  <div class="table-wrap"><div class="cap">13.3-jadval. Zaxira saqlash vositalarini taqqoslash</div>
+  <table><thead><tr><th>Vosita</th><th>Afzalligi</th><th>Kamchiligi</th><th>Kimga</th></tr></thead><tbody>
+    <tr><td>Tashqi HDD</td><td>Katta hajm, arzon GB narxi</td><td>Zarbaga sezgir, ulangan holda virusga ochiq</td><td>Uy, kichik ofis</td></tr>
+    <tr><td>Tashqi SSD</td><td>Tez, zarbaga chidamli</td><td>GB narxi yuqoriroq; uzoq vaqt elektr ta’minotisiz (ulanmagan holda) saqlashga tavsiya etilmaydi</td><td>Tez-tez tiklash, safarda</td></tr>
+    <tr><td>Fleshka</td><td>Ixcham</td><td>Ishonchliligi past, kichik hajm, oson yo‘qoladi</td><td>Vaqtinchalik ko‘chirish, zaxira emas</td></tr>
+    <tr><td>NAS (tarmoq ombori)</td><td>Bir nechta kompyuterni avtomatik zaxiralaydi, RAID, snapshot</td><td>Bir binoda turadi (ofsayt emas)</td><td>Ofis, oila</td></tr>
+    <tr><td>Bulut (Google Drive, OneDrive, iCloud, korporativ bulut)</td><td>Ofsayt, istalgan joydan kirish, versiyalar</td><td>Internet tezligiga bog‘liq, obuna, maxfiylik masalasi</td><td>Hamma uchun — ikkinchi nusxa sifatida</td></tr>
+    <tr><td>Magnit lenta (LTO)</td><td>Katta hajm, uzoq saqlash, oflayn</td><td>Maxsus qurilma, ketma-ket kirish</td><td>Yirik korxona, ma’lumotlar markazi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Vaziyat — eng mos usul"><script type="application/json">
+  [["Noutbuk diski butunlay almashtiriladi, hamma dastur va sozlama saqlansin","Disk tasviri (image)"],["Kecha o‘chirilgan bitta Word faylini qaytarish","Fayl tarixi / fayl darajasidagi zaxira"],["Haftasiga bir to‘liq, har kuni minimal joy bilan","To‘liq + inkremental"],["Tiklashda faqat ikki nusxa bilan ishlash","To‘liq + differensial"],["Yong‘in bo‘lsa ham ma’lumot qolsin","Ofsayt (bulut yoki boshqa bino)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tiklash texnologiyalari" data-sub="13.3-mavzu">
+  <h2>Zaxira nusxalardan ma’lumotlarni tiklash texnologiyalari</h2>
+  <p class="lead-p">Zaxira — vosita, maqsad esa <b>tiklash</b>. Hech qachon sinab ko‘rilmagan zaxira — umid, reja emas. Tiklashning bir necha darajasi bor: bitta fayldan butun serverxonagacha.</p>
+
+  <div class="table-wrap"><div class="cap">13.4-jadval. Tiklash darajalari</div>
+  <table><thead><tr><th>Daraja</th><th>Vaziyat</th><th>Vosita</th></tr></thead><tbody>
+    <tr><td>Fayl</td><td>Fayl o‘chirildi yoki ustidan yozildi</td><td>Savat, «Previous Versions», File History, bulutdagi versiyalar tarixi</td></tr>
+    <tr><td>Papka / loyiha</td><td>Loyiha papkasi buzildi</td><td>Fayl darajasidagi zaxira dasturi (sana bo‘yicha tanlash)</td></tr>
+    <tr><td>Tizim</td><td>Windows yuklanmaydi, lekin disk sog‘</td><td>Tiklash nuqtasi, WinRE, tizim tasviridan tiklash</td></tr>
+    <tr><td>Butun disk (bare-metal)</td><td>Disk almashtirildi</td><td>Yuklovchi fleshka (Acronis, Macrium, Clonezilla) + disk tasviri</td></tr>
+    <tr><td>Zaxirasiz tiklash</td><td>Zaxira yo‘q, fayl o‘chirilgan</td><td>Tiklash dasturlari (PhotoRec, Recuva kabi) — kafolat yo‘q</td></tr>
+    <tr><td>Jismoniy shikast</td><td>Disk «klik-klik» qiladi, aniqlanmaydi</td><td>Faqat ixtisoslashgan laboratoriya (toza xona)</td></tr>
+  </tbody></table></div>
+
+  <h3>Bare-metal tiklash qadamlari</h3>
+  <ol class="steps">
+    <li><span class="st-title">Yangi diskni o‘rnatish</span> Hajmi zaxira tasviridagi ishlatilgan ma’lumotdan kichik bo‘lmasin.</li>
+    <li><span class="st-title">Tiklash muhitidan yuklanish</span> Zaxira dasturining yuklovchi fleshkasi yoki WinRE.</li>
+    <li><span class="st-title">Tasvirni tanlash</span> Kerakli sana bo‘yicha (zanjir bo‘lsa — dastur kerakli nusxalarni o‘zi birlashtiradi).</li>
+    <li><span class="st-title">Tiklash va tekshirish</span> Bo‘limlar yoziladi; birinchi yuklanishda fayllar, dasturlar, faollashtirish holati tekshiriladi.</li>
+    <li><span class="st-title">Hujjatlash</span> Haqiqiy RTO qayd etiladi — reja bilan solishtiriladi.</li>
+  </ol>
+
+  <h3>Zaxira yo‘q bo‘lsa: o‘chirilgan faylni qutqarish</h3>
+  <p>Fayl o‘chirilganda HDD da ma’lumot darhol yo‘qolmaydi — fayl tizimi faqat joyni «bo‘sh» deb belgilaydi. Ustidan yangi ma’lumot yozilmaguncha uni tiklash imkoniyati bor. Shuning uchun birinchi qoida: <b>shu diskka hech narsa yozmang</b> (tiklash dasturini ham boshqa diskka o‘rnating va tiklangan fayllarni boshqa diskka saqlang).</p>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>SSD da vaziyat boshqacha: OT o‘chirilgan bloklar haqida <b>TRIM</b> buyrug‘ini yuboradi va kontroller ularni tozalaydi. Natijada SSD dan o‘chirilgan faylni dastur bilan tiklash ko‘pincha imkonsiz. Bu zaxiralashni SSD davrida yanada muhim qiladi.</p></div>
+
+  <h3>Simulyator: RPO/RTO kalkulyatori</h3>
+  <p>Zaxiralash davriyligi, ma’lumot hajmi va tiklash tezligini kiriting — kalkulyator eng yomon holatdagi yo‘qotishni va taxminiy tiklash vaqtini hisoblaydi hamda maqsad ko‘rsatkichlar bilan solishtiradi.</p>
+  <div class="card" id="m13-rr">
+    <style>
+      #m13-rr .m13-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
+      #m13-rr label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--text-2)}
+      #m13-rr input,#m13-rr select{padding:7px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m13-rr select option{background:var(--bg-2);color:var(--text)}
+      #m13-rr .m13-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+      #m13-rr .o{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+      #m13-rr .o b{display:block;font:800 1.35rem var(--f-display)}
+      #m13-rr .o.ok{border-color:var(--ok)} #m13-rr .o.ok b{color:var(--ok)}
+      #m13-rr .o.no{border-color:var(--bad)} #m13-rr .o.no b{color:var(--bad)}
+      #m13-rr .m13-tip{margin-top:10px;color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: RPO / RTO kalkulyatori</h4>
+    <div class="m13-g">
+      <label>Zaxira davriyligi<select class="r-int"><option value="1">har soatda</option><option value="4">har 4 soatda</option><option value="24" selected>har kuni</option><option value="168">har hafta</option></select></label>
+      <label>Tiklanadigan hajm, GB<input class="r-v" type="number" min="1" value="300"></label>
+      <label>Zaxira qayerda<select class="r-m"><option value="usb">Tashqi HDD (USB 3)</option><option value="ssd">Tashqi SSD (USB 3.2)</option><option value="nas">NAS (1 Gbit/s LAN)</option><option value="cloud">Bulut (Internet)</option></select></label>
+      <label>Internet tezligi, Mbit/s (bulut uchun)<input class="r-net" type="number" min="1" value="100"></label>
+      <label>Tayyorgarlik vaqti, daqiqa<input class="r-prep" type="number" min="0" value="30"></label>
+      <label>Maqsad RPO, soat<input class="r-trpo" type="number" min="0" value="24"></label>
+      <label>Maqsad RTO, soat<input class="r-trto" type="number" min="0" value="4"></label>
+    </div>
+    <div class="m13-out">
+      <div class="o r-o1">Eng yomon holatda yo‘qotish (RPO)<b class="r-rpo">—</b></div>
+      <div class="o r-o2">Taxminiy tiklash vaqti (RTO)<b class="r-rto">—</b></div>
+      <div class="o">Hisobda olingan tezlik<b class="r-sp" style="color:var(--accent)">—</b></div>
+    </div>
+    <div class="m13-tip" aria-live="polite"></div>
+    <p style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Tezliklar o‘rtacha amaliy qiymatlar asosida taxminiy olingan (nazariy maksimumdan past). Real tezlik disk, kabel va fayllar soniga bog‘liq.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-rr'); if(!w) return;
+    function q(c){return w.querySelector('.'+c);}
+    var SP={usb:120,ssd:400,nas:100};
+    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' soat'+(M?' '+M+' daq':'');}
+    function calc(){
+      var iv=+q('r-int').value, V=Math.max(0,+q('r-v').value||0), m=q('r-m').value, net=Math.max(1,+q('r-net').value||1), prep=Math.max(0,+q('r-prep').value||0);
+      var trpo=+q('r-trpo').value, trto=+q('r-trto').value;
+      var mbs=m==='cloud'?net/8*0.85:SP[m];
+      var rto=(V*1024/mbs)/3600+prep/60;
+      q('r-rpo').textContent=hm(iv); q('r-rto').textContent=hm(rto); q('r-sp').textContent='≈ '+Math.round(mbs)+' MB/s';
+      var okR=iv<=trpo, okT=rto<=trto;
+      q('r-o1').className='o r-o1 '+(okR?'ok':'no'); q('r-o2').className='o r-o2 '+(okT?'ok':'no');
+      var t=[];
+      t.push(okR?':ik-ok: RPO maqsadga mos.':':ik-xato: RPO maqsaddan katta — zaxirani tez-tez oling (masalan, inkremental har '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' soatda).');
+      if(okT) t.push(':ik-ok: RTO maqsadga mos.');
+      else t.push(':ik-xato: RTO maqsaddan katta — '+(m==='cloud'?'bulutdan tiklash Internetga bog‘liq: mahalliy nusxa (USB/NAS) qo‘shing — 3-2-1 qoidasi aynan shuning uchun.':'tezroq vosita (SSD, NAS) yoki oldindan tayyor zaxira kompyuter/disk tasviri kerak; birinchi navbatda eng muhim ma’lumotni tiklang.'));
+      q('m13-tip').innerHTML=t.join('<br>');
+    }
+    w.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Inkremental zanjirda bitta nusxa buzilgan","task":"<p>Yakshanba — to‘liq, Du–Ju — inkremental. Seshanbadagi inkremental fayl buzilgan. Avariya juma kuni.</p>","predict":{"q":"Qaysi holatgacha tiklay olasiz?","o":["Faqat dushanbadagi holatgacha","Juma holatigacha","Hech narsani tiklab bo‘lmaydi","Faqat seshanbagacha"],"a":0},"result":"Yakshanba + dushanba — butun; seshanba buzilgani uchun undan keyingi inkrementallar ham foydasiz.","why":"Inkremental zanjirning har bir halqasi oldingisiga tayanadi. Shuning uchun zaxira dasturlari nusxalarni tekshirish (validation) funksiyasiga ega va to‘liq zaxira muntazam yangilanadi."},
+   {"t":"SSD dan o‘chirilgan fayl","task":"<p>Talaba NVMe SSD dagi papkani Shift+Delete bilan o‘chirdi, bir kundan keyin tiklash dasturini ishga tushirdi. Zaxira yo‘q.</p>","predict":{"q":"Tiklash ehtimoli qanday?","o":["Juda past — TRIM bloklarni tozalagan bo‘lishi mumkin","100% — har doim tiklanadi","Faqat RAID bo‘lsa","SSD dan o‘chirib bo‘lmaydi"],"a":0},"result":"Ko‘p hollarda tiklash dasturi bo‘sh (nollangan) bloklarni topadi.","why":"TRIM tufayli SSD da o‘chirilgan ma’lumot tez orada fizik tozalanadi. Yagona ishonchli himoya — oldindan olingan zaxira."},
+   {"t":"Ransomware va ulangan disk","task":"<p>Ofis kompyuteri har kuni doimiy ulangan tashqi diskka zaxiralanadi. Ransomware tizimga kirdi.</p>","predict":{"q":"Tashqi diskdagi zaxira bilan nima bo‘lishi mumkin?","o":["U ham shifrlanishi mumkin","Albatta xavfsiz qoladi","Avtomatik tozalanadi","Virus faqat C: ga ta’sir qiladi"],"a":0},"result":"Ulangan va harf berilgan disk tizim uchun oddiy disk — virus uni ham shifrlashi mumkin.","why":"Shuning uchun kamida bitta nusxa <b>oflayn</b> (uzib qo‘yilgan) yoki o‘zgartirib bo‘lmaydigan (immutable) bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsiz zaxira tizimi" data-sub="13.4-mavzu">
+  <h2>Ma’lumotlarni xavfsiz saqlash va zaxiralash tizimini tashkil etish</h2>
+  <p class="lead-p">Yaxshi zaxira tizimi — bitta dastur emas, balki qoidalar to‘plami: nima, qachon, qayerga, qancha muddat saqlanadi, kim javobgar va qanday tekshiriladi.</p>
+
+  <h3>3-2-1 qoidasi (va uning zamonaviy davomi)</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">3</div><h4>Uch nusxa</h4><p>Asl ma’lumot + kamida ikkita zaxira. Bitta nusxa — «nusxa yo‘q» degani.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Ikki xil vosita</h4><p>Masalan, ichki SSD + tashqi HDD yoki NAS + bulut — bir xil sabab bilan birga buzilmasligi uchun.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Bitta ofsayt</h4><p>Boshqa bino, boshqa shahar yoki bulut — yong‘in, o‘g‘irlikdan himoya.</p></div>
+  </div>
+  <p>Ransomware davrida qoidaga ko‘pincha yana ikki raqam qo‘shiladi: <b>3-2-1-1-0</b> — kamida <b>1</b> nusxa oflayn yoki o‘zgartirib bo‘lmaydigan (immutable), va tiklash tekshiruvida <b>0</b> xato.</p>
+
+  <h3>Simulyator: 3-2-1 rejalashtiruvchi</h3>
+  <p>Asl ma’lumot kompyuterning ichki SSD sida. Zaxira nusxalarni qo‘shing: vosita turi, joylashuvi va ulanish holatini tanlang. Rejalashtiruvchi qoidaning har bir bandini tekshiradi.</p>
+  <div class="card" id="m13-pl">
+    <style>
+      #m13-pl .row2{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+      #m13-pl select{width:100%;padding:7px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-body)}
+      #m13-pl select option{background:var(--bg-2);color:var(--text)}
+      #m13-pl .orig{padding:8px 10px;border:1px dashed var(--line-2);border-radius:10px;margin-bottom:8px;color:var(--text-2);font-size:.88rem}
+      #m13-pl .rm{border:1px solid var(--line-2);background:var(--surface);color:var(--bad);border-radius:8px;padding:6px 10px;cursor:pointer}
+      #m13-pl .chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+      #m13-pl .chk div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.85rem;background:var(--surface-2)}
+      #m13-pl .chk div b{display:block;font:800 1.6rem var(--f-display)}
+      #m13-pl .chk div.ok{border-color:var(--ok)} #m13-pl .chk div.ok b{color:var(--ok)}
+      #m13-pl .chk div.no{border-color:var(--bad)} #m13-pl .chk div.no b{color:var(--bad)}
+      #m13-pl .m13-msg{margin-top:10px;white-space:pre-line}
+      @media (max-width:560px){#m13-pl .row2{grid-template-columns:1fr 1fr}}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: 3-2-1-1 rejalashtiruvchi</h4>
+    <div class="orig">1-nusxa (asl): kompyuterning ichki SSD si · ofisda · doim ulangan</div>
+    <div class="m13-list"></div>
+    <div class="row"><button class="btn sm m13-add" type="button">:ik-plus: Nusxa qo‘shish</button><button class="btn sm primary m13-chk" type="button">:ik-tekshir: Rejani tekshirish</button></div>
+    <div class="chk"><div class="c3">Nusxalar<b>—</b></div><div class="c2">Vosita turlari<b>—</b></div><div class="c1">Ofsayt<b>—</b></div><div class="c0">Oflayn / immutable<b>—</b></div></div>
+    <div class="m13-msg" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m13-pl'); if(!w) return;
+    var MED={hdd:'Tashqi HDD',ssd2:'Tashqi SSD',usb:'Fleshka',nas:'NAS',cloud:'Bulut xizmati',tape:'Magnit lenta',same:'Shu SSD dagi boshqa papka'};
+    var LOC={pc:'shu kompyuter ichida',room:'shu xona/bino',home:'boshqa bino/shahar',cl:'bulut (provayder)'};
+    var CON={on:'doim ulangan',off:'uzib saqlanadi (oflayn)',imm:'o‘zgartirib bo‘lmaydigan (immutable)'};
+    var L=[{m:'hdd',l:'room',c:'on'}];
+    function opt(o,v){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+o[k]+'</option>';}).join('');}
+    function draw(){
+      var box=w.querySelector('.m13-list');
+      box.innerHTML=L.map(function(x,i){return '<div class="row2" data-i="'+i+'"><select data-k="m" aria-label="Vosita">'+opt(MED,x.m)+'</select><select data-k="l" aria-label="Joylashuv">'+opt(LOC,x.l)+'</select><select data-k="c" aria-label="Ulanish">'+opt(CON,x.c)+'</select><button type="button" class="rm" aria-label="O‘chirish">✕</button></div>';}).join('');
+      box.querySelectorAll('.row2').forEach(function(r){
+        var i=+r.getAttribute('data-i');
+        r.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){L[i][s.getAttribute('data-k')]=s.value;check(false);});});
+        r.querySelector('.rm').addEventListener('click',function(){L.splice(i,1);draw();check(false);});
+      });
+    }
+    function check(msg){
+      var copies=1+L.filter(function(x){return x.m!=='same';}).length;
+      var types={ssd:1}; L.forEach(function(x){var t=x.m==='same'?'ssd':(x.m==='ssd2'?'ssd-ext':x.m);types[t]=1;});
+      var media=Object.keys(types).length;
+      var off=L.some(function(x){return (x.l==='home'||x.l==='cl')&&x.m!=='same';});
+      var air=L.some(function(x){return x.c!=='on'&&x.m!=='same';});
+      function set(c,ok,txt){var d=w.querySelector('.'+c);d.className=c+' '+(ok?'ok':'no');d.querySelector('b').textContent=txt;}
+      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'yo‘q'); set('c0',air,air?'bor':'yo‘q');
+      if(!msg) return;
+      var t=[];
+      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: «Shu SSD dagi boshqa papka» — disk buzilsa, u ham yo‘qoladi; bu nusxa xavfsizlikni oshirmaydi.');
+      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: Fleshka — ishonchliligi past vosita, uni yagona ofsayt nusxa qilmang.');
+      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Eslatma: «shu SSD» faqat kompyuter ichida bo‘la oladi.');
+      if(copies<3) t.push(':ik-xato: Nusxalar kam — kamida 2 ta zaxira kerak.');
+      if(media<2) t.push(':ik-xato: Barcha nusxalar bir xil vositada.');
+      if(!off) t.push(':ik-xato: Ofsayt nusxa yo‘q — yong‘in yoki o‘g‘irlikda hammasi birga yo‘qoladi.');
+      if(!air) t.push(':ik-ogoh: Oflayn/immutable nusxa yo‘q — ransomware hamma ulangan nusxalarni shifrlashi mumkin.');
+      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Ajoyib! Reja 3-2-1-1 talablariga javob beradi. Endi tiklashni muntazam sinashni (…-0) unutmang.');
+      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 bajarildi. Mukammallik uchun bitta oflayn yoki immutable nusxa qo‘shing.');
+      w.querySelector('.m13-msg').innerHTML=t.join('<br>');
+    }
+    w.querySelector('.m13-add').addEventListener('click',function(){if(L.length>=5)return;L.push({m:'cloud',l:'cl',c:'on'});draw();check(false);});
+    w.querySelector('.m13-chk').addEventListener('click',function(){check(true);});
+    draw(); check(false);
+  })();
+  </script>
+
+  <h3>Zaxira tizimining boshqa tarkibiy qismlari</h3>
+  <div class="table-wrap"><div class="cap">13.5-jadval. Zaxiralash siyosati elementlari</div>
+  <table><thead><tr><th>Element</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Qamrov</b></td><td>Nima zaxiralanadi</td><td>1C bazasi, Hujjatlar, pochta arxivi, server tasviri</td></tr>
+    <tr><td><b>Jadval</b></td><td>Qachon va qaysi turda</td><td>Har kuni 22:00 da inkremental, yakshanba to‘liq</td></tr>
+    <tr><td><b>Saqlash muddati</b> (retention)</td><td>Qancha nusxa va qancha vaqt</td><td>«Bobo–ota–o‘g‘il» (GFS): 7 kunlik, 4 haftalik, 12 oylik nusxa</td></tr>
+    <tr><td><b>Shifrlash</b></td><td>Begona qo‘lga tushsa o‘qib bo‘lmasin</td><td>BitLocker To Go, zaxira dasturining AES shifrlashi; kalit alohida saqlanadi</td></tr>
+    <tr><td><b>Tekshirish</b></td><td>Nusxa haqiqatan tiklanadimi</td><td>Har oy tasodifiy fayllarni tiklash, chorakda to‘liq tiklash mashqi</td></tr>
+    <tr><td><b>Mas’ul va jurnal</b></td><td>Kim kuzatadi, muvaffaqiyatsizlik haqida kim xabar oladi</td><td>Zaxira hisobotlari pochtaga keladi, jurnal yuritiladi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Shifrlangan zaxiraning kaliti yoki paroli yo‘qolsa, zaxira ham yo‘qolgan hisoblanadi. Kalitni zaxiradan alohida, xavfsiz joyda (masalan, parol menejerida va bosma nusxada seyfda) saqlang.</p></div>
+
+  <div class="boss">
+    <h3>Boss level: dorixona tarmog‘i uchun zaxira rejasi</h3>
+    <p>Andijondagi 3 filialli dorixona: har filialda kassa kompyuteri (savdo bazasi 20 GB), markaziy ofisda buxgalteriya. Talab: savdo ma’lumotlarining ko‘pi bilan 1 soatlik qismi yo‘qolishi mumkin, kassa 2 soatda qayta ishlashi kerak, ransomware’dan himoya bo‘lsin. Ikki simulyatordan foydalanib reja tuzing: davriylik, strategiya, vositalar va joylar. RPO/RTO kalkulyatorida ikkala ko‘rsatkich yashil bo‘lsin, 3-2-1-1 rejalashtiruvchisida esa hamma band bajarilsin. <span class="xp">+50 XP</span></p>
+    <details class="qa"><summary>Namunaviy yechim</summary><p>Har soatda inkremental + har kuni kechasi to‘liq (yoki differensial) zaxira filialdagi NAS ga (tez mahalliy tiklash, RTO uchun); har kechasi shifrlangan nusxa bulutga (ofsayt); haftasiga bir marta oflayn tashqi diskka nusxa yoki bulutda immutable saqlash (ransomware uchun). Saqlash muddati — GFS. Har oy sinov tiklashi va natijalar jurnali.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>«Zaxira bor» deb hech qachon tiklashni sinamaslik</td><td>Kerakli kuni nusxa buzilgan yoki to‘liq emasligi ma’lum bo‘ladi</td><td>Muntazam sinov tiklashlari</td></tr>
+    <tr><td>Zaxira diskni doim ulab qo‘yish</td><td>Ransomware zaxirani ham shifrlaydi</td><td>Oflayn yoki immutable nusxa</td></tr>
+    <tr><td>RAID yoki sinxronlashni zaxira deb hisoblash</td><td>O‘chirish va shifrlash hamma joyga tarqaladi</td><td>Mustaqil, versiyali zaxira</td></tr>
+    <tr><td>Barcha nusxalar bir xonada</td><td>Yong‘in yoki o‘g‘irlikda hammasi yo‘qoladi</td><td>Ofsayt nusxa</td></tr>
+    <tr><td>O‘chirilgan fayl turgan diskka tiklash dasturini o‘rnatish</td><td>Fayl ustidan yozilib, yo‘qoladi</td><td>Dastur va tiklangan fayllar — boshqa diskka</td></tr>
+    <tr><td>Shifrlash kalitini zaxira bilan birga saqlash yoki yo‘qotish</td><td>Xavfsizlik yo‘q yoki zaxira ochilmaydi</td><td>Kalitni alohida, ishonchli joyda saqlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ma’lumot yo‘qolish sabablari: apparat, inson, virus, o‘g‘irlik, ofat, dasturiy xato.</li>
+    <li>RAID, sinxronlash va shu diskdagi bo‘lim — zaxira emas.</li>
+    <li>To‘liq — oson tiklash; inkremental — kam joy, uzun zanjir; differensial — to‘liq + oxirgisi.</li>
+    <li>RPO — qancha ma’lumot yo‘qotamiz; RTO — qancha vaqt ishlamaymiz.</li>
+    <li>3-2-1(-1-0): 3 nusxa, 2 xil vosita, 1 ofsayt, 1 oflayn, 0 xato tiklash.</li>
+    <li>SSD da o‘chirilgan fayl TRIM tufayli ko‘pincha tiklanmaydi — zaxira muhimroq.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Bitiruv malakaviy ishi</b>Noutbuk + bulut papkasi + haftalik fleshka emas, tashqi disk — himoya kunidan oldin noutbuk buzilsa ham ish tayyor.</div>
+    <div><span class="e">:ik-kamera:</span><b>To‘y videooperatori</b>Xom videolar ikki xil diskka nusxalanadi, biri boshqa uyda saqlanadi — mijoz videosi hech qachon yo‘qolmaydi.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank va davlat idoralari</b>Zaxira ma’lumotlar markazlari boshqa shaharda joylashadi va tiklash mashqlari muntazam o‘tkaziladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Differensial zaxiradan tiklash uchun to‘liq nusxa va oxirgi differensial nusxa yetarli.","a":true,"e":"Differensial har doim oxirgi to‘liq zaxiradan keyingi barcha o‘zgarishlarni o‘z ichiga oladi."},
+   {"s":"Inkremental zaxira har kuni differensialdan ko‘proq joy egallaydi.","a":false,"e":"Aksincha: inkremental faqat oxirgi zaxiradan keyingi o‘zgarishlarni saqlaydi, shuning uchun eng ixcham."},
+   {"s":"Bulutli nusxa 3-2-1 qoidasidagi ofsayt talabini bajaradi.","a":true,"e":"Bulut boshqa joyda (provayder ma’lumotlar markazida) joylashgan."},
+   {"s":"Disk tasvirini yangi diskka tiklab, OT va dasturlarni qayta o‘rnatmasdan ishlatish mumkin.","a":true,"e":"Bu bare-metal tiklash deyiladi."},
+   {"s":"O‘chirilgan faylni tiklashda tiklash dasturini shu diskka o‘rnatish xavfsiz.","a":false,"e":"Yangi yozuvlar o‘chirilgan fayl joyini egallab, uni butunlay yo‘q qilishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="13-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Inkremental zaxira nimani saqlaydi?","o":["Oxirgi istalgan zaxiradan keyin o‘zgargan ma’lumotni","Har safar barcha ma’lumotni","Faqat oxirgi to‘liq zaxiradan keyingi o‘zgarishlarni","Faqat tizim fayllarini"],"a":0,"e":"Inkremental — oldingi zaxira (to‘liq yoki inkremental)dan keyingi o‘zgarishlar."},
+   {"q":"Yakshanba to‘liq + har kuni differensial. Payshanba avariya. Tiklash uchun nima kerak?","o":["Yakshanba to‘liq + payshanba differensial","Barcha kunlarning nusxalari","Faqat payshanba nusxasi","Yakshanba va dushanba"],"a":0,"e":"Differensial oxirgi to‘liq zaxiradan beri barcha o‘zgarishni o‘z ichiga oladi."},
+   {"q":"RPO nimani bildiradi?","o":["Ruxsat etilgan ma’lumot yo‘qotish davri","Tizim tiklanish vaqti","Disk tezligi","Zaxira hajmi"],"a":0,"e":"Recovery Point Objective — qaysi vaqt nuqtasigacha tiklay olishimiz."},
+   {"q":"Nega RAID 1 zaxira o‘rnini bosmaydi?","o":["O‘chirilgan yoki shifrlangan fayl ikkala diskda bir vaqtda o‘zgaradi","RAID 1 juda sekin","RAID 1 faqat serverlarda bor","RAID 1 ma’lumotni siqadi"],"a":0,"e":"RAID faqat disk nosozligidan himoya qiladi."},
+   {"q":"3-2-1 qoidasidagi «1» nimani anglatadi?","o":["Kamida bitta nusxa boshqa joyda (ofsayt)","Bitta to‘liq zaxira","Kuniga bir marta zaxira","Bitta parol"],"a":0,"e":"3 nusxa, 2 xil vosita, 1 ofsayt."},
+   {"q":"Ransomware’dan eng yaxshi himoya qiladigan nusxa qaysi?","o":["Oflayn yoki immutable nusxa","Doim ulangan tashqi disk","Shu diskdagi D: bo‘limi","Sinxronlanadigan papka"],"a":0,"e":"Virus yetib bora olmaydigan yoki o‘zgartira olmaydigan nusxa."},
+   {"q":"Ochiq fayllarni izchil zaxiralash uchun Windows qaysi texnologiyadan foydalanadi?","o":["Volume Shadow Copy (VSS)","TRIM","S.M.A.R.T.","Secure Boot"],"a":0,"e":"VSS bir lahzalik snapshot yaratadi."},
+   {"q":"Nega SSD dan o‘chirilgan faylni tiklash ko‘pincha qiyin?","o":["TRIM tufayli kontroller bo‘shatilgan bloklarni tozalaydi","SSD da fayl tizimi yo‘q","SSD faqat o‘qiladi","SSD ga tiklash dasturi o‘rnatilmaydi"],"a":0,"e":"TRIM o‘chirilgan bloklar haqida diskka xabar beradi."},
+   {"q":"Disk butunlay almashtirilganda OT va dasturlar bilan birga tiklash nima deyiladi?","o":["Bare-metal tiklash","Inkremental tiklash","Sinxronlash","Defragmentatsiya"],"a":0,"e":"Bo‘sh diskka to‘liq tasvirdan tiklash."},
+   {"q":"300 GB ma’lumot 100 Mbit/s Internet orqali bulutdan tiklanmoqda. Taxminiy vaqt?","o":["Taxminan 7 soat","10 daqiqa","1 soat","3 kun"],"a":0,"e":"100 Mbit/s ≈ 12,5 MB/s; 300 × 1024 / 12,5 ≈ 24 600 s ≈ 6,8 soat (+ amaliy yo‘qotishlar)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Zaxiralash nima va nima uchun zarur?</summary><p>Ma’lumot nusxasini mustaqil joyda jadval bo‘yicha yaratish va saqlash. Apparat nosozligi, inson xatosi, virus, o‘g‘irlik, ofat va dasturiy xatolarda ma’lumotni tiklash uchun zarur.</p></details>
+    <details class="qa"><summary>RPO va RTO ning farqini misol bilan tushuntiring.</summary><p>RPO — qancha vaqtlik ma’lumot yo‘qolishiga rozimiz (kunlik zaxirada 24 soat); RTO — tizim qancha vaqtda tiklanishi kerak (masalan, 2 soat). Biri orqaga, biri oldinga qarab o‘lchanadi.</p></details>
+    <details class="qa"><summary>To‘liq, inkremental va differensial zaxiralarni taqqoslang.</summary><p>To‘liq — hammasi, ko‘p joy, oson tiklash; inkremental — oxirgi zaxiradan keyingi o‘zgarish, kam joy, tiklashda butun zanjir; differensial — oxirgi to‘liqdan keyingi o‘zgarish, o‘sib boradi, tiklashda ikki nusxa.</p></details>
+    <details class="qa"><summary>Fayl darajasidagi zaxira va disk tasvirining farqi nimada?</summary><p>Fayl zaxirasi tanlangan papkalarni saqlaydi va alohida faylni tez tiklash uchun qulay; disk tasviri butun diskni (bo‘limlar, OT, dasturlar) saqlaydi va bare-metal tiklashga imkon beradi.</p></details>
+    <details class="qa"><summary>Nima uchun RAID va sinxronlash zaxira hisoblanmaydi?</summary><p>Ular o‘zgarishlarni darhol barcha nusxalarga tarqatadi — o‘chirish, ustidan yozish va shifrlash ham tarqaladi. Zaxira esa mustaqil va versiyali bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>Zaxira saqlash vositalarini afzallik va kamchiliklari bo‘yicha taqqoslang.</summary><p>Tashqi HDD — arzon va katta, lekin zarbaga sezgir; SSD — tez, qimmatroq; NAS — avtomatik, lekin bir binoda; bulut — ofsayt, Internetga bog‘liq; lenta — korxonalar uchun uzoq va oflayn saqlash.</p></details>
+    <details class="qa"><summary>O‘chirilgan faylni zaxirasiz tiklashda qanday qoidalarga rioya qilinadi?</summary><p>Diskka yozishni to‘xtatish, tiklash dasturini va natijani boshqa diskka joylash; SSD da TRIM sababli imkoniyat past; jismoniy shikastda — faqat laboratoriya.</p></details>
+    <details class="qa"><summary>3-2-1 va 3-2-1-1-0 qoidalarini tushuntiring.</summary><p>3 nusxa, 2 xil vosita, 1 ofsayt; qo‘shimcha ravishda 1 oflayn/immutable nusxa va tiklash tekshiruvida 0 xato.</p></details>
+    <details class="qa"><summary>Zaxiralash siyosati qanday elementlardan iborat?</summary><p>Qamrov, jadval, saqlash muddati (masalan, GFS), shifrlash va kalitlarni saqlash, tiklashni tekshirish, mas’ul shaxs va jurnal.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Ma’lumotlarni saqlash qurilmalari: HDD, SATA SSD, M.2 va NVMe SSD texnologiyalarining qiyosiy tahlili»</b> (4 soat). Tahlilni zaxiralash nuqtai nazaridan bajaring: qaysi qurilma asl ma’lumot uchun, qaysi biri zaxira uchun mos?</p>
+  <ol class="num-list">
+    <li>HDD, SATA SSD, M.2 SATA va M.2 NVMe SSD ni interfeys, tezlik tartibi, chidamlilik, nosozlik belgilari va o‘chirilgan ma’lumotni tiklash imkoniyati bo‘yicha jadvalda taqqoslang (aniq narx va modellar shart emas).</li>
+    <li>Kompyuteringizdagi diskning turi va holatini CrystalDiskInfo bilan aniqlang, ekran rasmini ilova qiling.</li>
+    <li>Variant bo‘yicha zaxiralash rejasini tuzing: qamrov, strategiya, vositalar, joylar, RPO/RTO, saqlash muddati, tekshirish jadvali. Darsdagi kalkulyator va rejalashtiruvchi natijalarini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: zaxira rejasi"><script type="application/json">
+  ["Talaba noutbuki (512 GB NVMe, 80 GB hujjat va loyihalar), bitiruv ishi tayyorlanmoqda.","Oilaviy foto-video arxiv: 1,5 TB, uyda ikki kompyuter va smartfonlar.","Kichik do‘kon kassasi: savdo bazasi 10 GB, RPO 1 soat, RTO 2 soat.","Videomontaj studiyasi: har bir loyiha 300–500 GB, xom materiallar qimmatli.","Maktab o‘quv kompyuter sinfi: 20 ta kompyuter, bir xil tasvir, o‘qituvchi hujjatlari.","Buxgalteriya ofisi: 1C bazasi 30 GB, soliq hisobotlari, 5 xodim.","Dasturchi: Git omborlari, ma’lumotlar bazasi, virtual mashinalar (400 GB).","Klinika qabulxonasi: bemorlar yozuvlari — maxfiylik va shifrlash talablari bilan.","Fotograf: SD kartalardan har kuni 50 GB RAW fayllar, ofsayt talab qilinadi.","Universitet kafedrasi: o‘quv-uslubiy majmualar va ilmiy maqolalar, umumiy NAS.","Onlayn do‘kon serveri: ma’lumotlar bazasi va mahsulot rasmlari, ransomware xavfi yuqori.","Yolg‘iz ishlaydigan dizayner: bulutga cheklangan Internet (20 Mbit/s), 600 GB loyihalar."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Saqlash qurilmalarining qiyosiy jadvali to‘g‘ri va to‘liq</td><td>1</td></tr>
+    <tr><td>Zaxiralash strategiyasi (turi, jadvali) vaziyatga mos asoslangan</td><td>1</td></tr>
+    <tr><td>RPO/RTO hisoblangan va talabga mosligi ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>3-2-1(-1-0) qoidasi, shifrlash va saqlash muddati hisobga olingan</td><td>1</td></tr>
+    <tr><td>Tiklashni tekshirish rejasi va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zaxira zarurati</b>Apparat, inson, virus, o‘g‘irlik, ofat — bittasi albatta yuz beradi.</div>
+    <div><b>Zaxira emas</b>RAID, sinxronlash va shu diskdagi bo‘lim.</div>
+    <div><b>Uch tur</b>To‘liq, inkremental (kam joy), differensial (oson tiklash).</div>
+    <div><b>Fayl va tasvir</b>Fayl — tez alohida tiklash; tasvir — butun tizim (bare-metal).</div>
+    <div><b>RPO / RTO</b>Qancha ma’lumot va qancha vaqt yo‘qotishga rozimiz.</div>
+    <div><b>3-2-1-1-0</b>3 nusxa, 2 vosita, 1 ofsayt, 1 oflayn, 0 xato.</div>
+    <div><b>SSD va TRIM</b>O‘chirilgan fayl ko‘pincha qaytmaydi — zaxira yagona najot.</div>
+    <div><b>Sinov</b>Tekshirilmagan zaxira — reja emas, umid.</div>
+  </div>
+</section>

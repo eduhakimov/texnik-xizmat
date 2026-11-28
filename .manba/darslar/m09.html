@@ -1,0 +1,443 @@
+<!--meta
+{
+  "lead": "Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa soket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfiguratsiyani moslik bo‘yicha tekshirishni, statik elektrdan himoyalangan holda bosqichma-bosqich yig‘ishni, komponentlarni to‘g‘ri almashtirishni va yangi kompyuterni birinchi marta ishga tushirishni o‘rganasiz.",
+  "goals": [
+    "kompyuter konfiguratsiyasini vazifaga (ofis, multimedia, o‘yin, server) qarab tanlay olasiz",
+    "soket, chipset, xotira turi, form-faktor, o‘lchamlar va quvvat bo‘yicha komponentlar mosligini tekshira olasiz",
+    "ESD (elektrostatik razryad) xavfsizligi qoidalariga rioya qilib, kompyuterni to‘g‘ri ketma-ketlikda yig‘a olasiz",
+    "protsessor, xotira, disk, videokarta va quvvat manbaini almashtirishning texnik talablarini qo‘llay olasiz",
+    "yig‘ilgan kompyuterni birinchi marta ishga tushirib, POST va Debug LED belgilarini talqin qila olasiz",
+    "yig‘ilgan tizimni BIOS/UEFI, harorat va stress-testlar bilan tekshirib, natijani hujjatlashtira olasiz"
+  ],
+  "z": "To‘g‘ri tartib — yarim ish",
+  "pyto": "Yig‘ishdan oldin ikki narsani eslang :ik-qalqon:: <b>statik elektr ko‘rinmaydi, lekin mikrosxemani o‘ldiradi</b>, va <b>hech narsa kuch bilan kirmaydi</b>. Agar biror qism «sig‘mayapti» — demak, u yo noto‘g‘ri tomonda, yo noto‘g‘ri joyda."
+}
+-->
+<div class="hook"><b class="q">Yangi kompyuter yig‘ildi, tugma bosildi — ventilyatorlar aylanadi, ekran esa qora. Nima unutildi?</b><p>Ustaxonadagi «birinchi yoqish» muammolarining kichik «top»i taxminan shunday: protsessor uchun 8-pinli quvvat kabeli ulanmagan, xotira moduli oxirigacha kirmagan, monitor kabeli videokartaga emas, ona plataga ulangan, kuler ostidagi himoya plyonkasi olinmagan. Ularning hech biri murakkab emas — hammasi <b>tartib va ro‘yxat</b> yo‘qligidan. Bugun shu tartibni o‘rnatamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Konfiguratsiya","d":"Kompyuterni tashkil etuvchi komponentlar to‘plami va ularning parametrlari: protsessor, ona plata, xotira, disklar, videokarta, quvvat manbai, korpus, sovutish."},
+   {"t":"Moslik (compatibility)","d":"Komponentlarning bir-biri bilan fizik, elektr va dasturiy jihatdan birga ishlay olishi."},
+   {"t":"Soket (socket)","d":"Ona platadagi protsessor uyasi: AM5, LGA1700, LGA1851 va boshqalar. Protsessor va plata soketi bir xil bo‘lishi shart."},
+   {"t":"Form-faktor","d":"Ona plata, korpus yoki quvvat manbaining standart o‘lcham va mahkamlash nuqtalari: ATX, micro-ATX, Mini-ITX; SFX blok."},
+   {"t":"QVL (Qualified Vendor List)","d":"Ona plata ishlab chiqaruvchisi sinab ko‘rgan xotira modullari va boshqa qurilmalar ro‘yxati."},
+   {"t":"ESD (electrostatic discharge)","d":"Elektrostatik razryad: tanada to‘plangan statik zaryadning komponentga «sakrashi». Odam sezmaydigan razryad ham mikrosxemaga zarar yetkazishi mumkin."},
+   {"t":"Termopasta (thermal paste)","d":"Protsessor qopqog‘i va kuler asosi orasidagi mikroskopik bo‘shliqlarni to‘ldirib, issiqlik o‘tkazishni yaxshilovchi modda."},
+   {"t":"Tayanch vintlar (standoffs)","d":"Ona platani korpusdan ko‘tarib turuvchi metall tirgaklar; plata korpusga tegib qisqa tutashmasligi uchun kerak."},
+   {"t":"POST (Power-On Self-Test)","d":"Yoqilganda BIOS/UEFI bajaradigan o‘z-o‘zini tekshirish: protsessor, xotira, videokarta va boshqalar."},
+   {"t":"XMP / EXPO","d":"Xotira modulining zavod tomonidan sinalgan yuqori chastota va kechikish profillari; BIOS da yoqilmasa, xotira odatda sekinroq standart rejimda ishlaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Konfiguratsiya va moslik" data-sub="9.1-mavzu">
+  <h2>Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash</h2>
+  <p class="lead-p">Yaxshi konfiguratsiya «eng qimmat qismlar to‘plami» emas, balki <b>vazifaga mos va muvozanatli</b> to‘plam. Kuchli videokartani kuchsiz protsessor bilan yoki tez protsessorni sekin HDD bilan birlashtirsangiz, pulning bir qismi isrof bo‘ladi — bunday nomutanosiblik «tor bo‘g‘iz» (bottleneck) deyiladi.</p>
+
+  <h3>Vazifadan konfiguratsiyaga</h3>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Odatiy konfiguratsiya turlari</div>
+  <table><thead><tr><th>Vazifa</th><th>Ustuvor komponent</th><th>Odatiy tanlov</th></tr></thead><tbody>
+    <tr><td>Ofis, o‘quv sinfi</td><td>ishonchlilik, tejamkorlik</td><td>integrallashgan grafikali protsessor, 8–16 GB RAM, SSD, kichik korpus, 400–500 W blok</td></tr>
+    <tr><td>Multimedia, video montaj</td><td>protsessor yadrolari, RAM hajmi, tez disk</td><td>ko‘p yadroli protsessor, 32–64 GB RAM, NVMe (loyihalar) + HDD (arxiv), o‘rta videokarta (kodlashni tezlashtirish)</td></tr>
+    <tr><td>O‘yin kompyuteri</td><td>videokarta</td><td>o‘rta/yuqori videokarta, 6–8 yadroli protsessor, 16–32 GB tez RAM, NVMe, sifatli blok</td></tr>
+    <tr><td>Server, fayl ombori</td><td>ishonchlilik, disklar soni, 24/7</td><td>ECC xotira (qo‘llansa), ko‘p disk uyalari, UPS, yaxshi havo oqimi</td></tr>
+  </tbody></table></div>
+
+  <h3>Moslikning yetti savoli</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">1. Soket va chipset</h4><p style="margin:0">Protsessor soketi plata soketiga teng bo‘lishi shart. Bir soketda ham har bir chipset/BIOS versiyasi har bir protsessorni qo‘llamaydi — plata saytidagi <b>CPU Support List</b> ga qarang. Yangi protsessor uchun ko‘pincha <b>BIOS ni yangilash</b> kerak bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">2. Xotira turi</h4><p style="margin:0">DDR4 va DDR5 modullarining o‘yig‘i (kaliti) turli joyda — bir-biriga kirmaydi. Plata qaysi turini qo‘llasa, faqat o‘sha. Hajm, chastota va modullar soni — QVL va qo‘llanma bo‘yicha.</p></div>
+    <div class="card"><h4 style="margin-top:0">3. Form-faktor</h4><p style="margin:0">ATX (305 × 244 mm) plata Mini-ITX (170 × 170 mm) korpusga sig‘maydi. Katta korpus odatda kichik platalarni ham qabul qiladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">4. O‘lchamlar</h4><p style="margin:0">Videokarta uzunligi va qalinligi, kuler balandligi, radiator o‘lchami — korpus spetsifikatsiyasidagi chegaralar bilan solishtiriladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">5. Quvvat va ulagichlar</h4><p style="margin:0">Blok quvvati yetarlimi, videokarta uchun PCIe yoki 12V-2x6 ulagichlari bormi, blok korpusga mosmi (ATX/SFX) — 7-ma’ruza.</p></div>
+    <div class="card"><h4 style="margin-top:0">6. Sovutish</h4><p style="margin:0">Kuler soketni qo‘llaydimi (mahkamlash to‘plami) va protsessor issiqligini (TDP) chiqarib tashlay oladimi.</p></div>
+    <div class="card"><h4 style="margin-top:0">7. Disklar va liniyalar</h4><p style="margin:0">M.2 uyalari soni va turi; ba’zi platalarda M.2 band bo‘lsa, ayrim SATA portlar o‘chadi — qo‘llanmadagi izohga qarang.</p></div>
+    <div class="card"><h4 style="margin-top:0">+ Tasvir chiqishi</h4><p style="margin:0">Protsessorda grafika yadrosi bo‘lmasa (ba’zi modellar), alohida videokartasiz ekran umuman bo‘lmaydi.</p></div>
+  </div>
+
+  <h3>Moslik tekshiruvchisi</h3>
+  <p>Quyidagi simulyatorda komponentlarni tanlang — u yuqoridagi savollarni avtomatik tekshiradi. Nomlar umumlashtirilgan (aniq modellar emas), lekin qoidalar haqiqiy. Avval ataylab xato konfiguratsiya tuzib ko‘ring, keyin uni tuzating.</p>
+  <div class="card" id="m09-cfg">
+    <style>
+      #m09-cfg .m09-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+      #m09-cfg label{font-size:.82rem;color:var(--text-2);display:block;margin-bottom:3px}
+      #m09-cfg select{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .86rem var(--f-body)}
+      #m09-cfg .m09-l{margin-top:14px;display:grid;gap:6px}
+      #m09-cfg .m09-l div{padding:8px 12px;border-radius:10px;background:var(--surface-2);border-left:4px solid var(--line-2);font-size:.9rem}
+      #m09-cfg .m09-l .ok{border-left-color:var(--ok)}
+      #m09-cfg .m09-l .wr{border-left-color:var(--warn)}
+      #m09-cfg .m09-l .no{border-left-color:var(--bad)}
+      #m09-cfg .m09-sum{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">:ik-pazl: Konfiguratorni tekshirish</h4>
+    <div class="m09-f">
+      <div><label>Protsessor</label><select class="m09-cpu">
+        <option value="0">AM5 protsessor, 6 yadro, 65 W, grafika yadrosi bor</option>
+        <option value="1">AM5 protsessor, 16 yadro, 170 W, grafika yadrosi bor</option>
+        <option value="2">LGA1700 protsessor, 6 yadro, 65 W, grafika yadrosiz (F)</option>
+        <option value="3">LGA1851 protsessor, 14 yadro, 125 W, grafika yadrosi bor</option></select></div>
+      <div><label>Ona plata</label><select class="m09-mb">
+        <option value="0">AM5, DDR5, micro-ATX</option>
+        <option value="1">AM5, DDR5, ATX</option>
+        <option value="2">LGA1700, DDR4, ATX</option>
+        <option value="3">LGA1700, DDR5, Mini-ITX</option>
+        <option value="4">LGA1851, DDR5, ATX</option></select></div>
+      <div><label>Operativ xotira</label><select class="m09-ram">
+        <option value="0">DDR5, 2 × 16 GB (to‘plam)</option>
+        <option value="1">DDR5, 1 × 16 GB</option>
+        <option value="2">DDR4, 2 × 8 GB (to‘plam)</option></select></div>
+      <div><label>Videokarta</label><select class="m09-gpu">
+        <option value="0">Yo‘q (integrallashgan grafika)</option>
+        <option value="1">O‘rta: 250 mm, 2 × PCIe 8-pin, ~200 W</option>
+        <option value="2">Yuqori: 340 mm, 12V-2x6, ~350 W</option></select></div>
+      <div><label>Korpus</label><select class="m09-case">
+        <option value="0">Mini-ITX: GPU ≤ 300 mm, kuler ≤ 70 mm, faqat SFX blok</option>
+        <option value="1">micro-ATX: GPU ≤ 330 mm, kuler ≤ 160 mm, 240 mm radiator</option>
+        <option value="2" selected>ATX Mid-tower: GPU ≤ 400 mm, kuler ≤ 170 mm, 360 mm radiator</option></select></div>
+      <div><label>Quvvat manbai</label><select class="m09-psu">
+        <option value="0">450 W ATX, 1 × PCIe 8-pin</option>
+        <option value="1" selected>650 W ATX, 2 × PCIe 8-pin</option>
+        <option value="2">850 W ATX 3.1, 12V-2x6 + 2 × PCIe 8-pin</option>
+        <option value="3">650 W SFX, 2 × PCIe 8-pin</option></select></div>
+      <div><label>Protsessor sovutgichi</label><select class="m09-cool">
+        <option value="0">Qutidagi standart kuler (AM5 uchun), ~65 W</option>
+        <option value="1">Past profilli, 65 mm, barcha soketlar, ~95 W</option>
+        <option value="2" selected>Minorali (tower), 158 mm, barcha soketlar, ~220 W</option>
+        <option value="3">240 mm AIO suyuqlikli, barcha soketlar, ~250 W</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary m09-go" type="button">:ik-tekshir: Moslikni tekshirish</button></div>
+    <div class="m09-l"></div>
+    <div class="m09-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-cfg'); if(!w) return;
+    var CPU=[{s:'AM5',t:65,ig:1},{s:'AM5',t:170,ig:1},{s:'LGA1700',t:65,ig:0},{s:'LGA1851',t:125,ig:1}];
+    var MB=[{s:'AM5',m:'DDR5',f:'matx'},{s:'AM5',m:'DDR5',f:'atx'},{s:'LGA1700',m:'DDR4',f:'atx'},{s:'LGA1700',m:'DDR5',f:'itx'},{s:'LGA1851',m:'DDR5',f:'atx'}];
+    var RAM=[{m:'DDR5',n:2},{m:'DDR5',n:1},{m:'DDR4',n:2}];
+    var GPU=[{l:0,w:0,c:''},{l:250,w:200,c:'pcie2'},{l:340,w:350,c:'hp'}];
+    var CASE=[{mb:['itx'],g:300,k:70,p:['sfx'],r:0},{mb:['matx','itx'],g:330,k:160,p:['atx','sfx'],r:240},{mb:['atx','matx','itx'],g:400,k:170,p:['atx','sfx'],r:360}];
+    var PSU=[{w:450,f:'atx',c:['pcie1']},{w:650,f:'atx',c:['pcie2']},{w:850,f:'atx',c:['hp','pcie2']},{w:650,f:'sfx',c:['pcie2']}];
+    var CO=[{h:60,s:['AM5'],t:65,r:0},{h:65,s:['AM5','LGA1700','LGA1851'],t:95,r:0},{h:158,s:['AM5','LGA1700','LGA1851'],t:220,r:0},{h:55,s:['AM5','LGA1700','LGA1851'],t:250,r:240}];
+    var FN={atx:'ATX',matx:'micro-ATX',itx:'Mini-ITX'};
+    function v(c){return +w.querySelector('.'+c).value;}
+    function go(){
+      var c=CPU[v('m09-cpu')], m=MB[v('m09-mb')], r=RAM[v('m09-ram')], g=GPU[v('m09-gpu')], k=CASE[v('m09-case')], p=PSU[v('m09-psu')], o=CO[v('m09-cool')], L=[], bad=0, warn=0;
+      function add(cls,t){L.push('<div class="'+cls+'">'+t+'</div>'); if(cls==='no')bad++; if(cls==='wr')warn++;}
+      if(c.s===m.s) add('ok','✓ Soket: protsessor va plata — '+c.s+'. (Plataning CPU Support List va BIOS versiyasini baribir tekshiring.)'); else add('no','✕ Soket mos emas: protsessor '+c.s+', plata '+m.s+'. Protsessor jismonan o‘rnatilmaydi.');
+      if(r.m===m.m) add('ok','✓ Xotira turi: '+r.m+'.'); else add('no','✕ Xotira turi mos emas: plata '+m.m+' ni qo‘llaydi, modul — '+r.m+'. O‘yiq boshqa joyda — modul slotga kirmaydi.');
+      if(r.n===1) add('wr',':ik-ogoh: Bitta modul — xotira bir kanalli rejimda ishlaydi; ikki modul (to‘plam) o‘tkazish qobiliyatini oshiradi, ayniqsa integrallashgan grafikada.');
+      if(k.mb.indexOf(m.f)>=0) add('ok','✓ Form-faktor: '+FN[m.f]+' plata korpusga sig‘adi.'); else add('no','✕ '+FN[m.f]+' plata bu korpusga sig‘maydi.');
+      if(g.l){ if(g.l<=k.g) add('ok','✓ Videokarta uzunligi '+g.l+' mm ≤ korpus chegarasi '+k.g+' mm.'); else add('no','✕ Videokarta '+g.l+' mm, korpus faqat '+k.g+' mm gacha qabul qiladi.'); }
+      if(!g.l&&!c.ig) add('no','✕ Protsessorda grafika yadrosi yo‘q va videokarta tanlanmagan — monitorga tasvir chiqmaydi.');
+      if(!g.l&&c.ig) add('ok','✓ Tasvir integrallashgan grafika orqali — monitorni ona plata portiga ulang.');
+      if(k.p.indexOf(p.f)>=0) add('ok','✓ Blok form-faktori ('+p.f.toUpperCase()+') korpusga mos.'); else add('no','✕ Korpus faqat SFX blokni qabul qiladi, tanlangani ATX.');
+      if(p.f==='sfx'&&k.p.indexOf('atx')>=0) add('wr',':ik-ogoh: SFX blok ATX korpusga maxsus o‘tkazgich (bracket) bilan o‘rnatiladi — u to‘plamda bormi, tekshiring.');
+      var load=c.t+g.w+90, need=load/0.65;
+      if(p.w>=need) add('ok','✓ Quvvat: yuk ostida ~'+Math.round(load)+' W, blok '+p.w+' W (yuklama ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Quvvat: ~'+Math.round(load)+' W ga '+p.w+' W — ishlaydi, lekin zaxira kam ('+Math.round(load/p.w*100)+'%). Kattaroq blok ma’qul.'); else add('no','✕ Quvvat yetmaydi: ~'+Math.round(load)+' W ga '+p.w+' W.');
+      if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ Videokarta quvvat ulagichlari blokda bor.'); else if(g.c==='hp') add('wr',':ik-ogoh: Videokarta 12V-2x6 talab qiladi, blokda yo‘q — faqat karta bilan kelgan adapter orqali, yetarli sondagi alohida PCIe kabellar bilan. Yangi ATX 3.x blok afzal.'); else add('no','✕ Videokarta 2 ta PCIe 8-pin talab qiladi, blokda faqat bitta.'); }
+      if(o.s.indexOf(c.s)>=0) add('ok','✓ Kuler soketni qo‘llaydi.'); else add('no','✕ Kuler '+c.s+' soketini qo‘llamaydi (mahkamlash to‘plami yo‘q).');
+      if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' mm radiator korpusga sig‘adi.'); else add('no','✕ Korpusda '+o.r+' mm radiator uchun joy yo‘q.'); }
+      else { if(o.h<=k.k) add('ok','✓ Kuler balandligi '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Kuler '+o.h+' mm, korpus faqat '+k.k+' mm gacha — yon qopqoq yopilmaydi.'); }
+      if(o.t>=c.t) add('ok','✓ Sovutish quvvati (~'+o.t+' W) protsessor issiqligiga ('+c.t+' W) yetadi.'); else add('wr',':ik-ogoh: Kuler (~'+o.t+' W) '+c.t+' W protsessor uchun kuchsiz: yuk ostida qizib, chastota pasayadi (throttling).');
+      w.querySelector('.m09-l').innerHTML=L.join('');
+      var s=w.querySelector('.m09-sum');
+      if(bad){s.style.background='rgba(251,113,133,.12)';s.innerHTML=':ik-xato: '+bad+' ta jiddiy nomuvofiqlik — bu konfiguratsiya yig‘ilmaydi yoki ishlamaydi.';}
+      else if(warn){s.style.background='rgba(250,204,21,.12)';s.innerHTML=':ik-ogoh: Yig‘iladi va ishlaydi, lekin '+warn+' ta ogohlantirishni hal qilish tavsiya etiladi.';}
+      else {s.style.background='rgba(74,222,128,.12)';s.innerHTML=':ik-ok: Konfiguratsiya mos — yig‘ishga tayyor!';}
+    }
+    w.querySelectorAll('select').forEach(function(x){x.addEventListener('change',go);});
+    w.querySelector('.m09-go').addEventListener('click',go);
+    go();
+  })();
+  </script>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Haqiqiy loyihada moslikni uch manbadan tekshiring: <b>ona plata sahifasi</b> (CPU Support List, QVL, qo‘llanma), <b>korpus spetsifikatsiyasi</b> (GPU, kuler, radiator, blok o‘lchamlari) va <b>blok spetsifikatsiyasi</b> (ulagichlar soni). Onlayn konfiguratorlar ham yordam beradi, lekin oxirgi so‘z — ishlab chiqaruvchi hujjati.</p></div>
+</section>
+
+<section class="sec" data-toc="Yig‘ish ketma-ketligi" data-sub="9.2-mavzu">
+  <h2>Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi</h2>
+  <p class="lead-p">Yig‘ish ketma-ketligi bitta maqsadga xizmat qiladi: <b>har bir qismga qulay kirish</b>. Protsessor va xotirani ona plata korpusga kirmasdan, stol ustida o‘rnatish ancha oson; kabellarni esa videokarta joyiga tushmasdan ulash qulay.</p>
+
+  <h3>ESD: ko‘rinmas dushman</h3>
+  <p>Gilam ustida yurib, eshik tutqichiga tekkanda «chirt» etgan uchqunni sezasiz — bu bir necha ming voltli razryad. Mikrosxemalarga esa odam <b>sezmaydigan</b> ancha kichik razryad ham zarar yetkazishi mumkin. Zarar ba’zan darhol ko‘rinmaydi: komponent ishlaydi, lekin keyinchalik «tushunarsiz» xatolar beradi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Antistatik bilakuzuk</h4><p>Simining qisqichi korpusning bo‘yalmagan metall qismiga ulanadi — tana va korpus potensiali tenglashadi.</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Antistatik paket va gilamcha</h4><p>Ona plata va kartalarni faqat antistatik sirtga qo‘ying; paketning <b>ichi</b> himoyalangan, ustiga qo‘yish har doim ham kafolat emas.</p></div>
+    <div class="feature"><div class="ic">:ik-qol:</div><h4>Qirrasidan ushlash</h4><p>Kontaktlar, mikrosxemalar va protsessor kontakt maydonchalariga tegmaslik; kartalarni chetidan ushlash.</p></div>
+  </div>
+
+  <h3>Yig‘ish tartibi</h3>
+  <ol class="steps">
+    <li><span class="st-title">Ish joyi va hujjatlar</span>Yorug‘, keng, gilamsiz stol; magnitli bo‘lishi mumkin bo‘lgan krestli otvyortka, kabel bog‘ichlari, termopasta; ona plata va korpus qo‘llanmalari ochiq holda. Bilakuzuk taqiladi.</li>
+    <li><span class="st-title">Protsessor</span>Plata qutisi ustida: soket qulfini ochish, protsessorni <b>uchburchak belgisi</b> bo‘yicha joylab, kuchsiz qo‘yish (tushirish emas!), qulfni yopish. Intel platalarida qora himoya qopqoq qulf yopilganda o‘zi chiqadi — uni saqlab qo‘ying (kafolat uchun kerak bo‘ladi).</li>
+    <li><span class="st-title">Operativ xotira</span>Slot qisqichlarini ochish, o‘yiqni moslab, ikki chetidan bir tekis bosib, qisqichlar «chiq» etguncha kiritish. Ikki modul — qo‘llanmada ko‘rsatilgan slotlarga (odatda A2 va B2).</li>
+    <li><span class="st-title">M.2 SSD</span>Radiator qopqog‘ini yechish, diskni ~30° burchak ostida kiritib, tekislab vint bilan mahkamlash; radiatordagi termoprokladka plyonkasini olib tashlash.</li>
+    <li><span class="st-title">Kuler va termopasta</span>Protsessor markaziga no‘xatdek termopasta (yoki kuler qo‘llanmasidagi usul); kuler asosidagi <b>himoya plyonkasini olish</b>; vintlarni diagonal bo‘yicha navbat bilan tortish; ventilyator kabelini CPU_FAN ga ulash.</li>
+    <li><span class="st-title">Korpusni tayyorlash</span>Tayanch vintlar plata teshiklariga mos joylardami — ortiqchasi olib tashlanadi; I/O shield (agar platada o‘rnatilgan bo‘lmasa) ichkaridan joylanadi; quvvat manbai o‘rnatiladi (havo olish tomoni filtrga qaratib).</li>
+    <li><span class="st-title">Ona plata korpusga</span>Plata I/O shield ga moslab tushiriladi, barcha tayanchlarga vint bilan mahkamlanadi (haddan tashqari tortmasdan).</li>
+    <li><span class="st-title">Kabellar</span>24-pin ATX, EPS12V (CPU), old panel (PWR_SW, RESET, LED lar — qo‘llanmadagi sxema bo‘yicha), USB va HD Audio, ventilyatorlar, SATA disklar.</li>
+    <li><span class="st-title">Videokarta</span>Kerakli qopqoqlar olinadi, karta asosiy (odatda yuqori) PCIe ×16 slotga «chiq» etguncha kiritiladi, vint bilan mahkamlanadi, PCIe/12V-2x6 quvvati ulanadi.</li>
+    <li><span class="st-title">Yakuniy ko‘rik</span>Kabellar tartiblanadi, ventilyatorlar yo‘nalishi tekshiriladi (old — kirish, orqa/yuqori — chiqish), korpus ichida ortiqcha vint qolmaganiga ishonch hosil qilinadi.</li>
+  </ol>
+
+  <h3>Simulyator: avval xavfsizlik, keyin tartib</h3>
+  <p>Avval ish joyidagi ESD holatini to‘g‘ri belgilang — faqat to‘g‘ri amaliyotlarni tanlang. Keyin qadamlarni bosib, to‘g‘ri ketma-ketlikni yig‘ing (belgilangan qadamni qayta bosish uni olib tashlaydi). Bir xil bosqichdagi qadamlar o‘rnini almashtirish mumkin — masalan, RAM va M.2.</p>
+  <div class="card" id="m09-asm">
+    <style>
+      #m09-asm .m09-esd{display:grid;gap:6px;margin:8px 0}
+      #m09-asm .m09-esd label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;font-size:.92rem}
+      #m09-asm .m09-esd label.ok{border-color:var(--ok)}
+      #m09-asm .m09-esd label.no{border-color:var(--bad)}
+      #m09-asm .m09-z{display:none;margin-top:14px}
+      #m09-asm.go .m09-z{display:block}
+      #m09-asm .m09-pool,#m09-asm .m09-seq{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:12px;border:1px dashed var(--line-2)}
+      #m09-asm .m09-seq{flex-direction:column;flex-wrap:nowrap;border-style:solid;background:var(--surface-2)}
+      #m09-asm .m09-ch{padding:7px 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .86rem var(--f-body);cursor:pointer;text-align:left}
+      #m09-asm .m09-seq .m09-ch{display:flex;gap:8px;align-items:center}
+      #m09-asm .m09-seq .m09-ch b{font-family:var(--f-mono);color:var(--accent);min-width:1.6em}
+      #m09-asm .m09-ch.ok{border-color:var(--ok)}
+      #m09-asm .m09-ch.no{border-color:var(--bad);background:rgba(251,113,133,.1)}
+      #m09-asm .m09-o{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Yig‘ish stoli</h4>
+    <b>1-bosqich. ESD va xavfsizlik nazorati</b>
+    <div class="m09-esd"></div>
+    <div class="row"><button class="btn sm primary m09-start" type="button">:ik-qalqon: Ish joyini tekshirish</button></div>
+    <div class="m09-o m09-eo">To‘g‘ri amaliyotlarni belgilang.</div>
+    <div class="m09-z">
+      <b>2-bosqich. Qadamlarni to‘g‘ri tartibda bosing</b>
+      <div class="m09-pool" style="margin-top:6px"></div>
+      <div style="margin:10px 0 4px;color:var(--text-2);font-size:.85rem">Sizning ketma-ketligingiz:</div>
+      <div class="m09-seq"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary m09-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m09-rs" type="button">↻ Qaytadan</button></div>
+      <div class="m09-o m09-so">Qadamlarni bosing.</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-asm'); if(!w) return;
+    var E=[{t:'Kompyuter vilkasi rozetkadan sug‘urilgan',ok:1},{t:'Antistatik bilakuzuk korpusning bo‘yalmagan metall qismiga ulangan',ok:1},{t:'Gilam ustida, jun sviterda ishlash — qulay va issiq',ok:0},{t:'Komponentlar antistatik paketlarda, kartalar qirrasidan ushlanadi',ok:1},{t:'Protsessor kontaktlariga barmoq bilan tegib, toza ekanini tekshirish',ok:0},{t:'Ona platani changdan tozalash uchun oddiy changyutgich bilan ustidan so‘rish',ok:0}];
+    var S=[{t:'ESD himoyasi va ish joyini tayyorlash',g:1},{t:'Protsessorni soketga o‘rnatish (korpus tashqarisida)',g:2},{t:'RAM modullarini A2/B2 slotlariga o‘rnatish',g:3},{t:'M.2 SSD ni o‘rnatish',g:3},{t:'Termopasta va protsessor kulerini o‘rnatish',g:4},{t:'Korpusda tayanch vintlar, I/O shield va blokni joylash',g:5},{t:'Ona platani korpusga mahkamlash',g:6},{t:'24-pin, EPS12V va old panel kabellarini ulash',g:7},{t:'SATA disklarni o‘rnatish va ulash',g:7},{t:'Videokartani o‘rnatish va PCIe quvvatini ulash',g:8},{t:'Kabellarni tartiblash va yakuniy ko‘rik',g:9},{t:'Birinchi yoqish: POST va BIOS tekshiruvi',g:10}];
+    var es=w.querySelector('.m09-esd'), pool=w.querySelector('.m09-pool'), seq=w.querySelector('.m09-seq'), so=w.querySelector('.m09-so'), eo=w.querySelector('.m09-eo'), chosen=[];
+    es.innerHTML=E.map(function(e,i){return '<label><input type="checkbox" data-i="'+i+'"> <span>'+e.t+'</span></label>';}).join('');
+    w.querySelector('.m09-start').addEventListener('click',function(){
+      var wrong=0;
+      es.querySelectorAll('label').forEach(function(l,i){var c=l.querySelector('input').checked;l.className=(c===!!E[i].ok)?'ok':'no';if(c!==!!E[i].ok)wrong++;});
+      if(wrong){eo.innerHTML=':ik-xato: '+wrong+' ta belgi noto‘g‘ri. Gilam va jun kiyim statik zaryad to‘playdi, protsessor kontaktlariga tegish ularni ifloslaydi va ESD xavfi bor, changyutgich soplosi ham statik zaryad hosil qilishi mumkin. Qizil qatorlarni tuzating.';w.className='card';}
+      else {eo.innerHTML=':ik-ok: Ish joyi xavfsiz. Yig‘ishni boshlashingiz mumkin!';w.className='card go';}
+    });
+    function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+    var order=shuffle(S.map(function(_,i){return i;}));
+    function draw(){
+      pool.innerHTML=order.filter(function(i){return chosen.indexOf(i)<0;}).map(function(i){return '<button type="button" class="m09-ch" data-i="'+i+'">'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Barcha qadamlar tanlandi.</span>';
+      seq.innerHTML=chosen.map(function(i,k){return '<button type="button" class="m09-ch" data-i="'+i+'"><b>'+(k+1)+'.</b>'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Bo‘sh</span>';
+      pool.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){chosen.push(+b.getAttribute('data-i'));draw();});});
+      seq.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');chosen.splice(chosen.indexOf(i),1);draw();});});
+    }
+    w.querySelector('.m09-chk').addEventListener('click',function(){
+      if(chosen.length<S.length){so.innerHTML=':ik-ogoh: Avval barcha '+S.length+' ta qadamni tartibga qo‘ying ('+chosen.length+' ta tanlandi).';return;}
+      var err=0, mx=0, items=seq.querySelectorAll('.m09-ch');
+      chosen.forEach(function(i,k){var g=S[i].g, ok=g>=mx; if(ok) mx=g; else err++; items[k].className='m09-ch '+(ok?'ok':'no');});
+      so.innerHTML=err?':ik-xato: '+err+' ta qadam joyida emas (qizil). O‘ylab ko‘ring: shu qadamdan oldin unga xalaqit beradigan yoki uni imkonsiz qiladigan ish bajarilganmi? Masalan, videokarta o‘rnatilgach, 24-pin va EPS kabellariga qo‘l yetishi qiyinlashadi.':':ik-tabrik: Ajoyib! Ketma-ketlik to‘g‘ri — kompyuter birinchi urinishda yoqiladi.';
+    });
+    w.querySelector('.m09-rs').addEventListener('click',function(){chosen=[];order=shuffle(order);so.textContent='Qadamlarni bosing.';draw();});
+    draw();
+  })();
+  </script>
+
+  <h3>Old panel ulagichlari</h3>
+  <p>Eng ko‘p vaqt oladigan «mayda» ish — korpusning tugma va chiroqlarini ona plataga ulash. Ulagichlar kichik, yozuvlari mayda, sxemasi esa faqat qo‘llanmada.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Old panel (F_PANEL) ulagichlari</div>
+  <table><thead><tr><th>Ulagich</th><th>Vazifasi</th><th>Qutblilik muhimmi?</th></tr></thead><tbody>
+    <tr><td>PWR_SW (POWER SW)</td><td>yoqish tugmasi</td><td>yo‘q (tugma — oddiy kontakt)</td></tr>
+    <tr><td>RESET_SW</td><td>qayta yuklash tugmasi</td><td>yo‘q</td></tr>
+    <tr><td>PLED + / − (POWER LED)</td><td>quvvat chirog‘i</td><td><b>ha</b> — teskari ulansa yonmaydi (zarar yo‘q)</td></tr>
+    <tr><td>HDD_LED + / −</td><td>disk faolligi chirog‘i</td><td><b>ha</b></td></tr>
+    <tr><td>USB 3.x (19/20-pin), USB-C (Key-A), USB 2.0 (9-pin), HD_AUDIO</td><td>old paneldagi portlar va audio</td><td>ulagich kalitli — faqat bir tomonga kiradi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 9.2-mavzu"><script type="application/json">
+  [{"s":"Protsessorni soketga kuch bilan bosib kiritish kerak.","a":false,"e":"Protsessor belgi bo‘yicha erkin tushadi; kuch — pin yoki kontaktlarni bukadi."},
+   {"s":"Kuler asosidagi himoya plyonkasini olib tashlamaslik protsessorning qizib ketishiga olib keladi.","a":true,"e":"Plyonka issiqlik o‘tkazishni to‘sadi — klassik yangi boshlovchi xatosi."},
+   {"s":"Ortiqcha tayanch vint (standoff) plata ostida qolsa, qisqa tutashuv bo‘lishi mumkin.","a":true,"e":"Plata ostidagi o‘tkazgichlarga metall tegadi."},
+   {"s":"PWR_SW ulagichini teskari ulasangiz, kompyuter yoqilmaydi.","a":false,"e":"Tugma qutbsiz; teskari ulanish faqat LED larga ta’sir qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Almashtirish texnologiyalari" data-sub="9.3-mavzu">
+  <h2>Komponentlarni almashtirish texnologiyalari va texnik talablar</h2>
+  <p class="lead-p">Yangi kompyuter yig‘ish — kamdan-kam ish. Ustaxonada ko‘proq <b>almashtirish</b> bajariladi: «disk o‘ldi», «xotira yetmaydi», «yangi videokarta oldik». Har bir almashtirishning o‘z «oldidan» va «keyinidan» talablari bor.</p>
+
+  <h3>Issiq va sovuq almashtirish</h3>
+  <p><b>Issiq almashtirish</b> (hot swap) — tizim ishlab turganda qurilmani almashtirish. U faqat shunga mo‘ljallangan interfeyslarda mumkin: USB, SATA (AHCI rejimida va port «hot plug» ga ruxsat berilgan bo‘lsa), serverlardagi maxsus disk savatlari va quvvat bloklari. Protsessor, operativ xotira, kengaytirish kartalari, ona plata — faqat <b>sovuq almashtirish</b>: o‘chirib, vilkani sug‘urib.</p>
+
+  <div class="table-wrap"><div class="cap">9.3-jadval. Almashtirish talablari</div>
+  <table><thead><tr><th>Komponent</th><th>Oldin</th><th>Almashtirishda</th><th>Keyin</th></tr></thead><tbody>
+    <tr><td><b>Protsessor</b></td><td>CPU Support List; kerak bo‘lsa <b>eski protsessor bilan BIOS ni yangilash</b></td><td>eski termopastani spirt bilan tozalash, yangisini surtish</td><td>BIOS da protsessor nomi, haroratlar, stress-test</td></tr>
+    <tr><td><b>Operativ xotira</b></td><td>tur, chastota, hajm; iloji bo‘lsa bir xil to‘plam</td><td>to‘g‘ri slotlar, oxirigacha kiritish</td><td>hajm va chastota (BIOS, Task Manager), XMP/EXPO, MemTest86</td></tr>
+    <tr><td><b>Tizim diski</b></td><td>zaxira; klonlash yoki yangi o‘rnatish rejasi</td><td>M.2 da vint va radiator, SATA da kabel</td><td>yuklanish tartibi, TRIM, S.M.A.R.T. (6-ma’ruza)</td></tr>
+    <tr><td><b>Videokarta</b></td><td>blok quvvati va ulagichlari, korpus o‘lchami; eski drayverni olib tashlash (masalan, DDU vositasi bilan)</td><td>slot qisqichi, vint, quvvat kabellari</td><td>yangi drayver, monitor kabeli kartaga, harorat va stress</td></tr>
+    <tr><td><b>Quvvat manbai</b></td><td>quvvat, ulagichlar, form-faktor</td><td>kabellarni suratga olish; modul kabellarini aralashtirmaslik</td><td>kuchlanishlar, OCCT (7-ma’ruza)</td></tr>
+    <tr><td><b>Ona plata</b></td><td>soket va xotira mosligi; Windows litsenziyasi va drayverlar</td><td>to‘liq qayta yig‘ish deyarli</td><td>BIOS sozlamalari, chipset drayveri, ko‘pincha OT ni qayta o‘rnatish</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Kafolat va hujjatlashtirish</span><p>Almashtirishdan oldin: kafolat muhrlari va shartlarini tekshiring (noutbuk va brend kompyuterlarda ochish kafolatni bekor qilishi mumkin). Eski qismning seriya raqami, yangi qismning modeli va sanasi <b>xizmat jurnaliga</b> yoziladi. Olib qo‘yilgan protsessor kontaktlarini himoya qopqog‘i yoki paket bilan saqlang.</p></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: almashtirishdan keyin nima bo‘ladi?"><script type="application/json">
+  [{"t":"Yangi protsessor, eski BIOS","task":"<p>Talaba eski platasiga shu soketdagi yangiroq avlod protsessorini qo‘ydi. BIOS yangilanmagan.</p>","predict":{"q":"Eng ehtimoliy natija?","o":["Hammasi odatdagidek ishlaydi","POST dan o‘tmaydi — tasvir yo‘q, Debug LED «CPU» da to‘xtaydi","Protsessor kuyadi","Faqat ovoz chiqmaydi"],"a":1},"result":"Eski protsessor qaytarib qo‘yildi, BIOS yangilandi, keyin yangi protsessor ishladi. Ba’zi platalarda protsessorsiz BIOS yangilash tugmasi (BIOS Flashback) bor.","why":"BIOS yangi protsessorni ishga tushirish uchun mikrokodni bilishi kerak. Bir xil soket — hali to‘liq moslik emas."},
+   {"t":"Turli xotira modullari","task":"<p>8 GB DDR4-3200 ga boshqa ishlab chiqaruvchining 8 GB DDR4-2666 moduli qo‘shildi.</p>","predict":{"q":"Tizim qanday ishlaydi?","o":["Ikkalasi ham 3200 da","Odatda ikkalasi ham sekinroq moduliga (2666 yoki undan past) moslashib ishlaydi","Kompyuter umuman yoqilmaydi","Faqat yangi modul ishlaydi"],"a":1},"result":"16 GB, 2666 MT/s. Ba’zan aralash modullar beqarorlik beradi — MemTest86 bilan tekshirish shart.","why":"Barcha modullar bir umumiy chastota va kechikishda ishlashi kerak — eng sekiniga moslashadi."},
+   {"t":"Videokarta almashtirildi","task":"<p>Eski videokarta yangisiga almashtirildi, eski drayverlar o‘chirilmadi. Windows’da tasvir bor, lekin o‘yinlar xato bilan yopiladi.</p>","predict":{"q":"Birinchi qadam?","o":["Videokartani qaytarish","Eski drayverlarni to‘liq olib tashlab, yangisini toza o‘rnatish","Blokni almashtirish","Windows ni qayta o‘rnatish"],"a":1},"result":"Drayverlar toza o‘rnatilgach, o‘yinlar barqaror ishladi.","why":"Eski drayver qoldiqlari yangi karta bilan ziddiyatga kirishi mumkin — ayniqsa ishlab chiqaruvchi o‘zgarganda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tekshirish va ishga tushirish" data-sub="9.4-mavzu">
+  <h2>Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish</h2>
+  <p class="lead-p">Birinchi yoqish — imtihon. Uni muvaffaqiyatli o‘tish uchun tugmani bosishdan oldin bir daqiqalik «uchish oldi tekshiruvi» qilinadi, keyin esa tizim bosqichma-bosqich sinovdan o‘tkaziladi.</p>
+
+  <h3>Yoqishdan oldingi tekshiruv ro‘yxati</h3>
+  <ul class="checklist">
+    <li>24-pin va EPS12V (CPU) kabellari oxirigacha kirgan.</li>
+    <li>Videokarta quvvat kabellari ulangan, karta slotda qulflangan.</li>
+    <li>RAM modullari ikkala qisqich bilan qulflangan, to‘g‘ri slotlarda.</li>
+    <li>CPU_FAN ga kuler ulangan, kuler plyonkasi olingan.</li>
+    <li>Korpus ichida ortiqcha vint va metall buyum yo‘q; kabellar ventilyatorlarga tegmaydi.</li>
+    <li>Monitor kabeli videokartaga (alohida karta bo‘lsa) ulangan.</li>
+    <li>Blok orqasidagi kalit I holatida, vilka yerga ulangan rozetkada.</li>
+  </ul>
+
+  <h3>Birinchi yoqish: POST nima deydi?</h3>
+  <p>Yoqilgach, UEFI <b>POST</b> ni bajaradi. Zamonaviy platalarda to‘rtta <b>Debug LED</b> (CPU, DRAM, VGA, BOOT) bor: tekshiruv qaysi bosqichda to‘xtasa, o‘sha chiroq yonib qoladi. Ba’zi platalarda ikki xonali POST-kod displeyi, eskilarida esa dinamikdan <b>signal kodlari</b> (beep codes) — ularning ma’nosi ishlab chiqaruvchiga qarab farq qiladi, shuning uchun qo‘llanmaga qarang (10-ma’ruzada batafsil).</p>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>DDR5 xotirali yangi kompyuter birinchi yoqilishda ekranga tasvir chiqarishdan oldin bir daqiqa va undan ko‘proq «o‘ylashi» mumkin — bu <b>xotira treningi</b> (memory training): plata modullar uchun optimal vaqt parametrlarini tanlaydi. Shoshilib o‘chirib-yoqmang — DRAM chirog‘i yonib turgan bo‘lsa, biroz kuting.</p></div>
+  <div class="w-match" data-title="Debug LED → birinchi tekshiruv"><script type="application/json">
+  [["CPU chirog‘i yonib qoldi","EPS12V kabeli, protsessor o‘rnatilishi, BIOS ning protsessorni qo‘llashi"],["DRAM chirog‘i yonib qoldi","modullar oxirigacha kirganmi, to‘g‘ri slotlar, bitta modul bilan sinash"],["VGA chirog‘i yonib qoldi","videokarta slotda va quvvati ulanganmi, monitor kabeli"],["BOOT chirog‘i yonib qoldi","yuklanadigan disk yoki OT topilmadi — boot tartibi, disk ulanishi"],["Hech bir chiroq va ventilyator yo‘q","rozetka, blok kaliti, 24-pin, PWR_SW ulanishi"]]
+  </script></div>
+
+  <h3>Bosqichma-bosqich ishga tushirish</h3>
+  <ol class="steps">
+    <li><span class="st-title">BIOS/UEFI ga kirish</span>Protsessor nomi, xotira hajmi, disklar ko‘rinishi, harorat va ventilyator tezliklarini tekshirish.</li>
+    <li><span class="st-title">Asosiy sozlamalar</span>XMP/EXPO profilini yoqish, yuklanish tartibi, kerak bo‘lsa ventilyator egri chiziqlari; sozlamani saqlab chiqish.</li>
+    <li><span class="st-title">Operatsion tizim va drayverlar</span>OT o‘rnatish (11-ma’ruza), chipset, videokarta, tarmoq drayverlari (12-ma’ruza).</li>
+    <li><span class="st-title">Stress-testlar</span>OCCT yoki shunga o‘xshash vosita bilan protsessor, videokarta va blok; MemTest86 bilan xotira; harorat va kuchlanishlarni kuzatish (HWiNFO).</li>
+    <li><span class="st-title">Hujjatlashtirish</span>Konfiguratsiya, seriya raqamlari, BIOS versiyasi, test natijalari va haroratlar — xizmat pasportiga.</li>
+  </ol>
+  <div class="table-wrap"><div class="cap">9.4-jadval. Birinchi yoqishdagi muammolar</div>
+  <table><thead><tr><th>Simptom</th><th>Ehtimoliy sabab</th></tr></thead><tbody>
+    <tr><td>Hech qanday reaksiya yo‘q</td><td>blok kaliti, rozetka, 24-pin, PWR_SW noto‘g‘ri pinlarga ulangan</td></tr>
+    <tr><td>Ventilyatorlar aylanadi, tasvir yo‘q</td><td>EPS12V yo‘q, RAM oxirigacha kirmagan, monitor ona plataga ulangan, BIOS protsessorni bilmaydi</td></tr>
+    <tr><td>Bir necha soniyada o‘chadi va qayta yonadi</td><td>xotira treningi (kuting), qisqa tutashuv (ortiqcha tayanch vint), kuler ulanmagan</td></tr>
+    <tr><td>Protsessor harorati BIOS dayoq juda yuqori</td><td>kuler noto‘g‘ri o‘rnatilgan, plyonka olinmagan, termopasta yo‘q yoki AIO nasosi ulanmagan</td></tr>
+    <tr><td>Xotira hajmi kam ko‘rinadi</td><td>modul to‘liq kirmagan yoki noto‘g‘ri slotda</td></tr>
+  </tbody></table></div>
+
+  <div class="boss">
+    <h3>Boss level: multimedia laboratoriyasi uchun stansiya</h3>
+    <p>Kafedra video montaj uchun bitta stansiya yig‘moqchi. Moslik tekshiruvchisida konfiguratsiya tuzing: 16 yadroli protsessor, ATX plata, 32 GB xotira (ikki modul), o‘rta videokarta, ATX korpus. Barcha tekshiruvlar yashil bo‘lishi kerak. Keyin: (1) qaysi kuler va blokni tanladingiz va nega; (2) yig‘ish ketma-ketligini 10 qadamda yozing; (3) birinchi yoqishda DRAM chirog‘i 2 daqiqa yonib tursa, nima qilasiz? <span class="xp">+40 XP</span></p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bir xil soket — demak mos deb o‘ylash</td><td>BIOS yangi protsessorni tanimaydi</td><td>CPU Support List va BIOS versiyasini tekshirish</td></tr>
+    <tr><td>EPS12V (CPU 8-pin) ni ulamaslik</td><td>tasvir yo‘q, Debug LED «CPU»</td><td>yoqishdan oldingi ro‘yxat</td></tr>
+    <tr><td>RAM ni yarim kiritish yoki noto‘g‘ri slotlar</td><td>POST yo‘q yoki bir kanalli rejim</td><td>«chiq» ovozigacha, qo‘llanmadagi A2/B2</td></tr>
+    <tr><td>Kuler plyonkasini olmaslik, termopastani juda ko‘p surtish</td><td>yuqori harorat, pasta soketga oqishi</td><td>plyonkani olish, no‘xatdek miqdor</td></tr>
+    <tr><td>Ortiqcha tayanch vint</td><td>qisqa tutashuv, yoqilmaslik</td><td>faqat plata teshiklariga mos tayanchlar</td></tr>
+    <tr><td>Monitor kabelini ona plataga ulash</td><td>«No signal»</td><td>alohida karta bo‘lsa — kartaga</td></tr>
+    <tr><td>XMP/EXPO ni yoqmaslik</td><td>xotira standart past chastotada</td><td>BIOS da profilni yoqish va barqarorlikni tekshirish</td></tr>
+    <tr><td>Antistatik himoyasiz ishlash</td><td>ko‘rinmas shikast, keyinchalik «tushunarsiz» xatolar</td><td>bilakuzuk, gilamsiz joy, qirrasidan ushlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Konfiguratsiya vazifadan boshlanadi; muvozanat — «tor bo‘g‘iz»siz.</li>
+    <li>Moslik: soket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat va ulagichlar, sovutish, M.2/SATA, tasvir chiqishi.</li>
+    <li>ESD: bilakuzuk, antistatik sirt, qirrasidan ushlash, gilam va jun kiyimsiz.</li>
+    <li>Tartib: CPU → RAM/M.2 → kuler → korpus tayyorlash → plata → kabellar → videokarta → ko‘rik → yoqish.</li>
+    <li>Debug LED: CPU, DRAM, VGA, BOOT — qayerda to‘xtasa, o‘shani tekshiring; DDR5 — birinchi yoqishda trening.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Montaj stansiyasi</b>Ko‘p yadro, 64 GB RAM, NVMe + HDD — yig‘ishdan oldin moslik jadvali, keyin stress-test.</div>
+    <div><span class="e">:ik-bino:</span><b>Kompyuter sinfini yangilash</b>20 ta bir xil kompyuter — bitta to‘g‘ri tartib va tekshiruv ro‘yxati vaqtni bir necha baravar tejaydi.</div>
+    <div><span class="e">:ik-oyin:</span><b>Do‘stingizning o‘yin kompyuteri</b>Yangi videokarta: uzunlik, blok ulagichlari va eski drayverni tozalash — uchta savol.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"DDR4 modulini DDR5 slotiga kiritib bo‘lmaydi.","a":true,"e":"O‘yiq (kalit) turli joyda."},
+   {"s":"Protsessor va xotirani ona plata korpusga o‘rnatilgandan keyin qo‘yish qulayroq.","a":false,"e":"Stol ustida, korpusdan tashqarida qulayroq va xavfsizroq."},
+   {"s":"Operativ xotirani kompyuter ishlab turganda almashtirish mumkin.","a":false,"e":"RAM faqat sovuq almashtiriladi."},
+   {"s":"DDR5 li yangi tizim birinchi yoqilishda tasvir chiqarishdan oldin uzoqroq kutishi normal hol bo‘lishi mumkin.","a":true,"e":"Xotira treningi."},
+   {"s":"Yangi videokarta o‘rnatishdan oldin blok quvvati va ulagichlarini tekshirish shart.","a":true,"e":"Aks holda yuk ostida o‘chish yoki karta umuman ishlamasligi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Protsessor va ona plata mosligining birinchi sharti?","o":["Soketlar bir xil bo‘lishi (va BIOS protsessorni qo‘llashi)","Bir xil rang","Bir ishlab chiqaruvchi","Bir xil narx"],"a":0,"e":"Soket + CPU Support List + BIOS versiyasi."},
+   {"q":"ATX ona platani qaysi korpusga o‘rnatib bo‘lmaydi?","o":["Mini-ITX korpus","ATX Mid-tower","Full-tower","E-ATX ni qo‘llaydigan korpus"],"a":0,"e":"Mini-ITX korpus faqat 170 × 170 mm platalar uchun."},
+   {"q":"ESD dan himoyalanishning asosiy vositasi?","o":["Korpusning metall qismiga ulangan antistatik bilakuzuk","Rezina qo‘lqop","Jun gilam","Magnitli otvyortka"],"a":0,"e":"Tana va korpus potensiallarini tenglashtiradi."},
+   {"q":"Ikki RAM modulini to‘rt slotli platada odatda qaysi slotlarga o‘rnatish tavsiya etiladi?","o":["A2 va B2 (qo‘llanma bo‘yicha)","A1 va A2","Istalgan ikkitasiga","B1 va B2"],"a":0,"e":"Ikki kanalli rejim uchun — qo‘llanmada ko‘rsatilgan juft."},
+   {"q":"Kuler o‘rnatishda eng ko‘p uchraydigan xato?","o":["Kuler asosidagi himoya plyonkasini olmaslik","Vintlarni diagonal tortish","Ventilyatorni CPU_FAN ga ulash","Termopastani ozroq surtish"],"a":0,"e":"Plyonka issiqlik o‘tkazishni to‘sadi."},
+   {"q":"Old paneldagi qaysi ulagichda qutblilik (+/−) muhim?","o":["PLED (quvvat chirog‘i)","PWR_SW","RESET_SW","Hammasida muhim emas"],"a":0,"e":"LED — diod, tok faqat bir yo‘nalishda o‘tadi."},
+   {"q":"Debug LED da «CPU» chirog‘i yonib qoldi. Birinchi navbatda nimani tekshirasiz?","o":["EPS12V kabeli va protsessor o‘rnatilishi","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"Protsessor quvvati yoki o‘rnatilishi."},
+   {"q":"Qaysi komponentni tizim ishlab turganda almashtirish mumkin?","o":["USB tashqi disk","Operativ xotira","Videokarta","Protsessor"],"a":0,"e":"USB issiq ulashni qo‘llaydi."},
+   {"q":"Yangi avlod protsessorini eski platada ishlatishdan oldin ko‘pincha nima qilinadi?","o":["BIOS yangilanadi","Windows qayta o‘rnatiladi","RAM almashtiriladi","Blok almashtiriladi"],"a":0,"e":"BIOS protsessor mikrokodini bilishi kerak."},
+   {"q":"Kompyuter yig‘ilgach barqarorlikni tekshirish uchun qaysi juftlik mos?","o":["OCCT (stress) va MemTest86 (xotira)","Word va Excel","Paint va Notepad","Brauzer va pleyer"],"a":0,"e":"Yuk ostida barqarorlik va xotira xatolari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter konfiguratsiyasi qanday tanlanadi?</summary><p>Vazifadan kelib chiqib ustuvor komponent aniqlanadi (ofis — tejamkorlik, montaj — protsessor va RAM, o‘yin — videokarta, server — ishonchlilik), so‘ng qolgan qismlar muvozanat va moslik bo‘yicha tanlanadi.</p></details>
+    <details class="qa"><summary>Komponentlar mosligi qaysi mezonlar bo‘yicha tekshiriladi?</summary><p>Soket va BIOS, xotira turi va QVL, form-faktor, videokarta/kuler/radiator o‘lchamlari, blok quvvati va ulagichlari, sovutish quvvati, M.2/SATA liniyalari, tasvir chiqishi.</p></details>
+    <details class="qa"><summary>ESD nima va undan qanday himoyalaniladi?</summary><p>Elektrostatik razryad. Himoya: antistatik bilakuzuk, antistatik gilamcha va paketlar, komponentlarni qirrasidan ushlash, gilam va sintetik/jun kiyimdan qochish.</p></details>
+    <details class="qa"><summary>Kompyuterni yig‘ish ketma-ketligini ayting.</summary><p>Ish joyi va ESD → protsessor → RAM va M.2 → kuler → korpusni tayyorlash (tayanchlar, I/O shield, blok) → ona plata → kabellar (24-pin, EPS, old panel, SATA) → videokarta → ko‘rik → birinchi yoqish.</p></details>
+    <details class="qa"><summary>Termopasta nima uchun kerak va qanday surtiladi?</summary><p>Protsessor va kuler orasidagi mikro bo‘shliqlarni to‘ldiradi. Markazga no‘xatdek miqdor (yoki kuler qo‘llanmasi bo‘yicha), ortiqcha emas; eski pasta spirt bilan tozalanadi.</p></details>
+    <details class="qa"><summary>Issiq va sovuq almashtirishning farqi nima? Misollar keltiring.</summary><p>Issiq — tizim ishlab turganda (USB, SATA AHCI, server disk savatlari); sovuq — o‘chirib, vilkani sug‘urib (CPU, RAM, kartalar, ona plata).</p></details>
+    <details class="qa"><summary>Protsessor va videokartani almashtirishda qanday talablar bor?</summary><p>Protsessor: CPU Support List, kerak bo‘lsa BIOS yangilash, termopastani yangilash. Videokarta: blok quvvati va ulagichlari, korpus o‘lchami, eski drayverni tozalash, monitor kabelini kartaga ulash.</p></details>
+    <details class="qa"><summary>Yoqishdan oldin nimalar tekshiriladi?</summary><p>24-pin va EPS, videokarta quvvati, RAM qisqichlari, CPU_FAN va kuler plyonkasi, korpusda ortiqcha buyum yo‘qligi, monitor kabeli, blok kaliti va rozetka.</p></details>
+    <details class="qa"><summary>Debug LED lar nimani ko‘rsatadi?</summary><p>POST qaysi bosqichda to‘xtaganini: CPU, DRAM, VGA yoki BOOT; yonib qolgan chiroq tekshirish yo‘nalishini beradi.</p></details>
+    <details class="qa"><summary>Yig‘ilgan kompyuter qanday sinovdan o‘tkaziladi?</summary><p>BIOS da qurilmalar va haroratlar, XMP/EXPO, OT va drayverlar, stress-testlar (OCCT, MemTest86), HWiNFO bilan monitoring va natijalarni hujjatlashtirish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Sistemali blokning ichki tuzilishi va asosiy komponentlari»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringiz (yoki kafedra kompyuteri) sistemali blokining ichki tuzilishini sxema shaklida chizing: har bir komponent nomi, ulanish joyi (slot, soket, ulagich) va quvvat kabeli.</li>
+    <li>Variantingizdagi vazifa uchun to‘liq konfiguratsiya tuzing (8 ta komponent) va moslik jadvalini to‘ldiring: har bir moslik mezoni bo‘yicha «mos / mos emas» va manba (ishlab chiqaruvchi sahifasi).</li>
+    <li>Shu konfiguratsiyani yig‘ish uchun texnologik xarita yozing: qadamlar, kerakli asboblar, ESD choralari, yoqishdan oldingi tekshiruv ro‘yxati va sinov rejasi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Kafedra ofis kompyuteri (integrallashgan grafika, ixcham korpus).","Talabalar uchun video montaj stansiyasi (4K).","Boshlang‘ich o‘yin kompyuteri (cheklangan byudjet).","Yuqori sinf o‘yin va striming kompyuteri.","3D modellashtirish va render stansiyasi.","Uy media-serveri va fayl ombori (ko‘p HDD).","Mini-ITX ixcham mehmonxona kompyuteri (HTPC).","Dasturchi ish stansiyasi (virtual mashinalar, ko‘p RAM).","Ovoz yozish studiyasi kompyuteri (sokin ishlash muhim).","Kompyuter sinfi uchun 15 ta bir xil kompyuter (seriyali yig‘ish).","Eski ofis kompyuterini modernizatsiya qilish (SSD, RAM, blok).","Kichik ofis serveri (24/7, UPS bilan)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Sistemali blok sxemasi to‘liq va to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Konfiguratsiya vazifaga mos, moslik jadvali manbalar bilan</td><td>2</td></tr>
+    <tr><td>Texnologik xarita: ketma-ketlik, ESD, yoqishdan oldingi tekshiruv</td><td>1</td></tr>
+    <tr><td>Sinov rejasi (BIOS, stress-test, monitoring) keltirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Vazifadan boshlang</b>Konfiguratsiya — muvozanatli to‘plam, «tor bo‘g‘iz»siz.</div>
+    <div><b>Moslik</b>Soket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat, sovutish, liniyalar.</div>
+    <div><b>ESD</b>Ko‘rinmas, lekin xavfli: bilakuzuk, antistatik sirt, qirrasidan ushlash.</div>
+    <div><b>Tartib</b>Stolda: CPU, RAM, M.2, kuler; korpusda: plata, kabellar, videokarta.</div>
+    <div><b>Kuch ishlatmang</b>Hech bir qism kuch bilan kirmaydi; belgi va o‘yiqlarga qarang.</div>
+    <div><b>Almashtirish</b>Issiq — faqat USB/SATA kabi; protsessor oldidan BIOS, videokarta — drayverni tozalash.</div>
+    <div><b>Birinchi yoqish</b>Tekshiruv ro‘yxati, Debug LED, DDR5 treningi, BIOS da qurilmalar va harorat.</div>
+    <div><b>Sinov va hujjat</b>XMP/EXPO, OCCT, MemTest86, HWiNFO — natijalar xizmat pasportiga.</div>
+  </div>
+</section>

@@ -1,0 +1,473 @@
+<!--meta
+{
+  "lead": "Kompyuter oddiy ishda jim, lekin video render yoki o‘yin boshlanishi bilan «pat» etib o‘chib qolyaptimi? Ko‘pincha aybdor — <b>quvvat manbai (PSU)</b>. Bugun uning kuchlanish liniyalarini o‘qishni, multimetr bilan o‘lchashni va <b>OCCT</b> uslubidagi Power testida ±5% tolerans bo‘yicha tashxis qo‘yishni o‘rganasiz.",
+  "goals": [
+    "ATX quvvat manbaining asosiy liniyalari (+12V, +5V, +3.3V, +5VSB) va sim ranglarini taniy olasiz",
+    "PSU va elektr ta’minoti nosozliklarini tashqi belgilaridan farqlay olasiz (yonmaslik, yuklamada o‘chish, vizillash)",
+    "kuchlanish chetlanishini foizda hisoblab, ATX talablaridagi ±5% tolerans bilan solishtira olasiz",
+    "OCCT dasturida Power testini xavfsiz o‘tkazib, monitoring grafiklarini o‘qiy olasiz",
+    "kompyuter konfiguratsiyasi uchun kerakli PSU quvvatini zaxira bilan hisoblay olasiz",
+    "test natijalari asosida asoslangan xulosa va hisobot tayyorlay olasiz"
+  ],
+  "z": "Kuchlanish yolg‘on gapirmaydi",
+  "pyto": "Ustaxona qoidasi: <b>avval rozetka, keyin kabel, keyin blok</b>. Ko‘p «PSU nosozligi» aslida bo‘shab qolgan uzaytirgich yoki ulanmay qolgan 8-pinli CPU kabeli bo‘lib chiqadi. Oddiy narsalarni birinchi tekshiring."
+}
+-->
+<div class="hook"><b class="q">Nega kompyuter Telegram’da jim ishlaydi-yu, montajda o‘chib qoladi?</b><p>Talabalar turar joyida Sardor DaVinci Resolve’da kurs ishi videosini render qilyapti. Brauzer, Telegram, Word — hammasi joyida. Lekin render 30 foizga yetganda ekran qorayadi va kompyuter qayta yuklanadi. Kompyuterni «virus» deb tozalashdi, Windows’ni qayta o‘rnatishdi — foydasi yo‘q. Aslida protsessor va videokarta to‘liq yuklanganda quvvat manbai so‘ralgan tokni bera olmayapti: +12V liniya «cho‘kadi» yoki himoya o‘chirib qo‘yadi. Bunday nosozlik faqat <b>yuklama ostida</b> ko‘rinadi — shuning uchun uni stress-test bilan «ushlash» kerak.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Quvvat manbai (PSU, Power Supply Unit)","d":"Tarmoqdagi 220–230 V o‘zgaruvchan tokni kompyuter uchun past kuchlanishli o‘zgarmas tokka (+12V, +5V, +3.3V) aylantiruvchi blok."},
+   {"t":"Liniya (rail)","d":"PSU chiqishidagi bitta kuchlanish kanali. Eng og‘ir yuklama +12V liniyada: protsessor va videokarta shundan oziqlanadi."},
+   {"t":"Tolerans ±5%","d":"ATX talablariga ko‘ra asosiy liniyalar nominaldan ko‘pi bilan 5% chetlashishi mumkin: +12V uchun 11.40–12.60 V."},
+   {"t":"Pulsatsiya (ripple)","d":"O‘zgarmas kuchlanish ustidagi mayda tebranishlar. Faqat ossillograf bilan aniq o‘lchanadi; dasturiy monitoring uni ko‘rmaydi."},
+   {"t":"+5VSB (standby)","d":"Kompyuter o‘chiq bo‘lsa ham ishlab turadigan navbatchi kuchlanish (binafsha sim). Tugma bosilishini va USB orqali zaryadlashni ta’minlaydi."},
+   {"t":"PS_ON# va PWR_OK","d":"PS_ON# (yashil sim) — anakart PSU’ni yoqish uchun yerga ulaydi. PWR_OK (kulrang) — PSU «kuchlanishlar barqaror» signalini beradi."},
+   {"t":"OCP / OPP / OVP","d":"Himoya sxemalari: tok bo‘yicha (OCP), quvvat bo‘yicha (OPP), kuchlanish oshishi bo‘yicha (OVP). Ishlasa, PSU darhol o‘chadi."},
+   {"t":"80 PLUS","d":"Foydali ish koeffitsiyenti (FIK) sertifikati: White, Bronze, Silver, Gold, Platinum, Titanium. Quvvat sifati yoki ishonchlilik kafolati emas — faqat samaradorlik."},
+   {"t":"OCCT","d":"Komponentlarni stress-test qiluvchi va bir vaqtda sensorlarni kuzatuvchi dastur. Power testi protsessor va videokartani birga yuklab, PSU’ni og‘ir sharoitga qo‘yadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Quvvat manbai va elektr ta’minoti bilan bog‘liq nosozliklarni tashqi belgilar, multimetr o‘lchovlari va OCCT dasturidagi yuklama testi yordamida aniqlash; kuchlanish liniyalarini ATX tolerans talablari bilan solishtirib, asoslangan tashxis qo‘yish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 o‘rnatilgan stol kompyuteri; OCCT (rasmiy saytidan, shaxsiy foydalanish uchun bepul nashri); HWiNFO (sensorlarni solishtirish uchun); raqamli multimetr; ixtiyoriy — PSU tester; antistatik bilaguzuk; shu sahifadagi OCCT simulyatori.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> PSU korpusini hech qachon ochmang: ichidagi katta kondensatorlar tarmoqdan uzilgandan keyin ham xavfli zaryad saqlaydi. <b>2.</b> Kompyuter ichida ishlashdan oldin kabelni rozetkadan sug‘uring va quvvat tugmasini 5 soniya bosib, qoldiq zaryadni tushiring. <b>3.</b> Multimetr bilan faqat PSU’ning past kuchlanishli chiqish razyomlarida, qora shchupni qora simga (COM) ulab o‘lchang. <b>4.</b> Stress-test paytida harorat va kuchlanishni doim kuzating; g‘ayrioddiy shovqin, hid yoki tutun bo‘lsa — testni darhol to‘xtating va tarmoqdan uzing. <b>5.</b> Noutbukda Power testini uzoq qoldirmang — uning sovitishi bunday yuklamaga mo‘ljallanmagan.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va nazariy eslatmani o‘qing; sim ranglari jadvalini yodlang (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: tashqi belgilardan tashxis va multimetr bilan o‘lchash qadamlarini bajaring (haqiqiy kompyuter bo‘lmasa — simulyator va jadvallar bilan).</li>
+    <li>Namunaviy topshiriq 2: OCCT’da Power testini o‘tkazing yoki simulyatorda 4 ta PSU’ni sinab, har biriga tashxis qo‘ying.</li>
+    <li>Mustaqil topshiriqlarni (7 ta) bajaring: hisoblash topshiriqlarini «Tekshirish» orqali testdan o‘tkazing.</li>
+    <li>Boss level — internet-kafe kompyuterlari bo‘yicha tahlil skriptini yozing.</li>
+    <li>Hisobotni quyidagi shaklda tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, laboratoriya ishi nomi, sana; tekshirilgan kompyuter va PSU (yorliqdagi quvvat, sertifikat)</li>
+    <li data-pts="1">Bo‘sh turgan va yuklama ostidagi +12V, +5V, +3.3V qiymatlari jadvali (OCCT/HWiNFO yoki multimetr) va chetlanish foizlari</li>
+    <li data-pts="1">Power testi grafigining ekran rasmi (yoki simulyatordagi 4 ta tashxis natijasi)</li>
+    <li data-pts="1">Konfiguratsiya uchun PSU quvvatini hisoblash (formula va natija)</li>
+    <li data-pts="1">Xulosa: blok soz yoki nosoz, qaysi dalil bilan; nosoz bo‘lsa — tavsiya (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Quvvat manbai — kompyuterning «yuragi». U rozetkadagi o‘zgaruvchan tokni to‘g‘rilaydi, impulsli o‘zgartirgich yordamida past kuchlanishlarga tushiradi va har bir komponentga kerakli liniyani beradi. Zamonaviy kompyuterda yuklamaning asosiy qismi <b>+12V</b> liniyaga to‘g‘ri keladi: protsessorning kuchlanish regulyatori (VRM) ham, videokarta ham aynan +12V dan oziqlanadi. +5V va +3.3V esa asosan anakart mantiqi, SATA disklar va USB portlar uchun.</p>
+  <div class="table-wrap"><div class="cap">8.1-jadval. ATX quvvat manbaining asosiy liniyalari</div>
+  <table><thead><tr><th>Liniya</th><th>Sim rangi</th><th>Ruxsat etilgan oraliq</th><th>Kimni oziqlantiradi</th></tr></thead><tbody>
+    <tr><td><b>+12V</b></td><td>sariq</td><td>11.40 – 12.60 V (±5%)</td><td>CPU (EPS 4+4 pin), videokarta (PCIe 6+2 pin, 12V-2x6), kulerlar, HDD motori</td></tr>
+    <tr><td><b>+5V</b></td><td>qizil</td><td>4.75 – 5.25 V (±5%)</td><td>USB portlar, SATA disklar elektronikasi, anakart mantiqi</td></tr>
+    <tr><td><b>+3.3V</b></td><td>to‘q sariq</td><td>3.135 – 3.465 V (±5%)</td><td>anakart, M.2 SSD, ba’zi kengaytirish kartalari</td></tr>
+    <tr><td><b>+5VSB</b></td><td>binafsha</td><td>4.75 – 5.25 V (±5%)</td><td>navbatchi rejim: tugma, Wake-on-LAN, o‘chiq holatda USB</td></tr>
+    <tr><td><b>−12V</b></td><td>ko‘k</td><td>±10%</td><td>eski interfeyslar (amalda deyarli ishlatilmaydi)</td></tr>
+    <tr><td>COM (yer)</td><td>qora</td><td>0 V</td><td>barcha liniyalar uchun umumiy qaytish</td></tr>
+    <tr><td>PS_ON#</td><td>yashil</td><td>signal</td><td>yerga ulansa — PSU yonadi</td></tr>
+    <tr><td>PWR_OK</td><td>kulrang</td><td>signal</td><td>«kuchlanishlar tayyor» — anakart shundan keyin ishga tushadi</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Elektr ta’minoti zanjiri">
+      <defs><marker id="a08-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4ADE80"/></marker></defs>
+      <rect x="10" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="60" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">Rozetka</text><text x="60" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">220–230 V ~</text>
+      <rect x="150" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="200" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">UPS / filtr</text><text x="200" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">ixtiyoriy</text>
+      <rect x="290" y="56" width="120" height="84" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="350" y="88" text-anchor="middle" fill="#E8F6EE" font-size="14" font-weight="700">PSU</text><text x="350" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">AC → DC</text><text x="350" y="122" text-anchor="middle" fill="#A7C7B5" font-size="11">himoyalar</text>
+      <line x1="110" y1="98" x2="146" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
+      <line x1="250" y1="98" x2="286" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
+      <line x1="410" y1="72" x2="476" y2="30" stroke="#FACC15" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="34" fill="#FACC15" font-size="12">+12V → CPU, GPU</text>
+      <line x1="410" y1="92" x2="476" y2="80" stroke="#F87171" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="84" fill="#F87171" font-size="12">+5V → USB, SATA</text>
+      <line x1="410" y1="108" x2="476" y2="128" stroke="#FB923C" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="132" fill="#FB923C" font-size="12">+3.3V → anakart, M.2</text>
+      <line x1="410" y1="128" x2="476" y2="176" stroke="#C084FC" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="180" fill="#C084FC" font-size="12">+5VSB → navbatchi</text>
+    </svg>
+    <figcaption>8.1-rasm. Elektr ta’minoti zanjiri: nosozlik har bir bo‘g‘inda bo‘lishi mumkin — rozetkadan tortib razyomgacha.</figcaption>
+  </figure>
+  <p><b>Muhim nuance:</b> OCCT, HWiNFO kabi dasturlar kuchlanishni anakartdagi monitoring mikrosxemasi (Super I/O) orqali o‘qiydi. Bu o‘lchov taxminiy: anakart ishlab chiqaruvchisi bo‘luvchi koeffitsiyentni noto‘g‘ri sozlagan bo‘lsa, «+12V = 10.9 V» kabi qo‘rqinchli, lekin yolg‘on qiymat ko‘rinishi mumkin. Shuning uchun dasturiy ko‘rsatkich shubhali bo‘lsa, uni <b>multimetr bilan</b> tasdiqlang. Aksincha, dastur ko‘rsatkichlarining <b>yuklama ostida o‘zgarishi</b> (bo‘sh holatdan farq) juda foydali ma’lumot.</p>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Yuklama ostida +12V liniya 11.55 V ko‘rsatsa, bu ATX tolerans ichida.","a":true,"e":"Ruxsat etilgan pastki chegara 11.40 V. 11.55 V — nominaldan −3.75%."},
+   {"s":"80 PLUS Gold sertifikati blokning ishonchli va sifatli ekanini kafolatlaydi.","a":false,"e":"80 PLUS faqat foydali ish koeffitsiyentini baholaydi. Kuchlanish barqarorligi, himoyalar va komponentlar sifati alohida masala."},
+   {"s":"Kompyuter o‘chiq bo‘lsa ham +5VSB liniyasida kuchlanish bo‘ladi.","a":true,"e":"Navbatchi kuchlanish tarmoqqa ulangan zahoti paydo bo‘ladi. Shuning uchun ichida ishlashdan oldin kabelni sug‘urish shart."},
+   {"s":"HWiNFO’dagi +12V qiymati multimetrdan ham aniqroq.","a":false,"e":"Dastur anakart sensorini o‘qiydi, u taxminiy. Aniq o‘lchov — kalibrlangan multimetr bilan, razyomning o‘zida."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="PSU diagnostikasi" data-sub="8.1-mavzu">
+  <h2>Quvvat manbai va elektr ta’minoti bilan bog‘liq muammolarni aniqlash. (OCCT dasturi misolida)</h2>
+  <p class="lead-p">Ikki namunaviy topshiriq: avval tashqi belgilar va multimetr, keyin OCCT’dagi yuklama testi. Oxirida simulyatorda to‘rtta «bemor» blokka tashxis qo‘yasiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Belgilardan tashxisgacha</h3>
+  <p><b>Shart:</b> universitetning 214-xonasidagi kompyuter ba’zan umuman yonmaydi, ba’zan esa yonib, 2–3 soniyadan keyin o‘chadi. Tartib bilan tekshiring.</p>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Belgilar va ehtimoliy sabablar</div>
+  <table><thead><tr><th>Belgi</th><th>Ehtimoliy sabab</th><th>Birinchi tekshiruv</th></tr></thead><tbody>
+    <tr><td>Hech qanday reaksiya yo‘q (chiroq, kuler)</td><td>rozetka, kabel, PSU orqasidagi kalit, PSU o‘zi, korpus tugmasi</td><td>boshqa rozetka va kabel; kalit «I» holatidami; qog‘oz qisqich testi</td></tr>
+    <tr><td>Kulerlar bir lahza aylanib to‘xtaydi</td><td>qisqa tutashuv (himoya ishlaydi), ulanmagan CPU 8-pin, nosoz anakart</td><td>barcha qo‘shimcha qurilmalarni uzib, minimal konfiguratsiyada yoqish</td></tr>
+    <tr><td>O‘yin/render paytida o‘chish yoki qayta yuklanish</td><td>+12V cho‘kishi, quvvat yetishmasligi (OPP), qizib ketish</td><td>OCCT Power testi + harorat monitoringi</td></tr>
+    <tr><td>Windows’da «Kernel-Power 41» hodisasi</td><td>kutilmagan o‘chish (sabab — elektr ham, boshqa narsa ham bo‘lishi mumkin)</td><td>Event Viewer → System; vaqtini yuklama bilan solishtirish</td></tr>
+    <tr><td>Vizillash, chiyillash yuklamaga qarab o‘zgaradi</td><td>drossel shovqini (coil whine) — ko‘pincha zararsiz</td><td>kuchlanishlar me’yorda bo‘lsa kuzatish; kuchayib borsa almashtirish</td></tr>
+    <tr><td>Kuygan hid, PSU ichidan chirsillash</td><td>komponentlar ishdan chiqmoqda</td><td><b>darhol tarmoqdan uzish</b>, blokni almashtirish</td></tr>
+    <tr><td>USB qurilmalar o‘z-o‘zidan uzilib qoladi</td><td>+5V liniya past, uzaytirgich yoki port yuklamasi</td><td>+5V ni o‘lchash; qurilmani boshqa portga yoki aktiv USB-xabga ulash</td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">Tashqi zanjirni tekshiring</div><p>Rozetkaga boshqa qurilma (zaryadlovchi, chiroq) ulab ko‘ring. Uzaytirgich va filtrni chetlab, kompyuterni to‘g‘ridan-to‘g‘ri rozetkaga ulang. Quvvat kabelini almashtiring. PSU orqasidagi kalit <b>I</b> holatida bo‘lsin. Eski bloklarda 115/230 V tanlagichi bo‘ladi — u <b>230</b> da turishi shart.</p></li>
+    <li><div class="st-title">Ichki ulanishlarni ko‘ring</div><p>Kabelni sug‘uring, korpusni oching. Anakartdagi 24-pin va protsessor yonidagi EPS 8-pin (4+4) razyomlari oxirigacha kirganmi? Videokartaning qo‘shimcha quvvat razyomlari ulanganmi? Old paneldagi tugma simi (PWR_SW) to‘g‘ri pinlardami?</p></li>
+    <li><div class="st-title">Minimal konfiguratsiya</div><p>Faqat anakart, protsessor (kuler bilan), bitta RAM moduli va (integrallashgan grafika bo‘lmasa) videokarta qoldiring. Disklar, qo‘shimcha kartalar, USB qurilmalar uziladi. Shunda ham yonmasa — PSU yoki anakartdan biri aybdor.</p></li>
+    <li><div class="st-title">Qog‘oz qisqich testi (PSU’ni alohida yoqish)</div><p>PSU tarmoqdan <b>uzilgan</b> holatda 24-pin razyomni anakartdan chiqaring. Bitta izolyatsiyalangan sim yoki qisqich bilan <b>yashil</b> simli kontaktni (PS_ON#) istalgan <b>qora</b> simli kontakt (COM) bilan tutashtiring. So‘ng tarmoqqa ulab, kalitni yoqing. PSU kuleri aylansa — blok hech bo‘lmasa yonmoqda (lekin bu uning yuklama ostida sozligini isbotlamaydi!). Bunday yoqishni uzoq qoldirmang.</p></li>
+    <li><div class="st-title">Multimetr bilan o‘lchash</div><p>Multimetrni o‘zgarmas kuchlanish (DCV yoki «V=» belgisi, 20 V diapazon) rejimiga qo‘ying. Qora shchup — qora simga, qizil shchup navbatma-navbat: <b>sariq</b> (+12V), <b>qizil</b> (+5V), <b>to‘q sariq</b> (+3.3V). Kompyuter ishlayotganda bo‘sh SATA yoki Molex razyomida o‘lchash qulay. Natijalarni jadvalga yozing va chetlanishni hisoblang:</p>
+      <pre class="code"><span class="code-cap">chetlanish formulasi</span>chetlanish (%) = (o‘lchangan − nominal) / nominal × 100
++12V: (11.62 − 12) / 12 × 100 = −3.17 %   → me’yorda (|−3.17| ≤ 5)
++5V : (5.31 − 5) / 5 × 100  = +6.20 %   → NOSOZ (5 dan katta)</pre></li>
+    <li><div class="st-title">Xulosa qiling</div><p>Bo‘sh holatda kuchlanishlar me’yorda bo‘lsa ham, nosozlik yuklama ostida chiqishi mumkin. Shuning uchun keyingi qadam — yuklama testi.</p></li>
+  </ol>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ko‘p xonadonlarda kechki payt tarmoq kuchlanishi pasayib-ko‘tarilib turadi. Sifatli PSU keng kirish oralig‘ida ishlay oladi, lekin chuqur pasayish yoki «sakrash»lardan himoya uchun <b>UPS</b> (uzluksiz quvvat manbai) yoki kamida kuchlanish stabilizatori ishlatiladi. Tarmoq muammosini PSU nosozligidan farqlash uchun kompyuterni boshqa xona yoki binoda sinab ko‘rish ham foydali.</p></div>
+
+  <h3>Namunaviy topshiriq 2. OCCT’da Power testi</h3>
+  <p><b>Shart:</b> 214-xonadagi kompyuter render paytida o‘chyapti. Yuklama ostida kuchlanishlar qanday o‘zgarishini OCCT bilan aniqlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Dasturni ishonchli manbadan oling</div><p>OCCT’ni faqat uning <b>rasmiy saytidan</b> yuklab oling (nusxa ko‘chirilgan «portativ» to‘plamlar zararli kod tashishi mumkin). O‘rnatishni talab qilmaydigan bitta bajariluvchi fayl ko‘rinishida ishlaydi; administrator huquqi so‘ralsa — ruxsat bering, aks holda sensorlar o‘qilmaydi.</p></li>
+    <li><div class="st-title">Avval monitoringni o‘rganing</div><p>Testni boshlamasdan, monitoring panelida sensorlar ro‘yxatini toping: protsessor va videokarta harorati, quvvati, hamda anakart kuchlanishlari (+12V, +5V, +3.3V, Vcore). Bo‘sh holatdagi qiymatlarni yozib oling — bu «nol nuqta».</p></li>
+    <li><div class="st-title">Test turini tanlang</div><p>Testlar ro‘yxatidan <b>Power</b> testini tanlang: u protsessor va videokartani bir vaqtda yuklaydi va PSU uchun eng og‘ir sharoit yaratadi. Davomiylikni birinchi sinovda qisqa (10–15 daqiqa) qilib qo‘ying.</p></li>
+    <li><div class="st-title">Boshlang va kuzating</div><p>Start tugmasini bosing. Grafiklarda kuchlanish chiziqlari va harorat ko‘tarilishini kuzating. Komponent harorati xavfli darajaga yaqinlashsa yoki tizim beqaror bo‘lsa — <b>Stop</b>. OCCT o‘zi ham xato aniqlasa yoki chegaraviy harorat oshsa testni to‘xtatadi.</p></li>
+    <li><div class="st-title">Natijani tahlil qiling</div><p>Yuklama ostidagi minimal +12V qiymatini toping va ±5% bilan solishtiring. Kompyuter test paytida o‘chib qolsa — bu ham natija: PSU himoyasi ishlagan yoki quvvat yetmagan bo‘lishi mumkin. Test oxirida grafiklarning ekran rasmini saqlang.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">Professional maslahat</span><p>Bitta testning o‘zi «hukm» emas. Yuklama ostida kompyuter o‘chsa, sababni toraytiring: <b>alohida CPU testi</b> o‘chirmasa-yu, Power testi o‘chirsa — umumiy quvvat yetishmaydi; harorat chegaraga yetgan zahoti o‘chsa — sovitish muammosi (bu 15-laboratoriya mavzusi); kuchlanish asta-sekin pasayib borsa — PSU eskirgan.</p></div>
+
+  <h3>Laboratoriya: OCCT uslubidagi Power testi simulyatori</h3>
+  <p>Ta’mir stolida to‘rtta quvvat manbai. Har birini tanlab <b>Testni boshlash</b> tugmasini bosing: 60 «soniya» davomida tizim bo‘sh turadi, so‘ng protsessor va videokarta to‘liq yuklanadi, oxirida yana bo‘shaydi. Grafikda har bir liniyaning nominaldan chetlanishi (%) chiziladi, yashil yo‘lak — ruxsat etilgan ±5%. Ko‘k uzuq chiziq — tizim iste’mol qilayotgan quvvat. Test tugagach, tashxisni tanlang va tekshiring.</p>
+  <div class="card" id="a08-occt">
+    <style>
+      #a08-occt .a08-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+      #a08-occt select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);max-width:100%}
+      #a08-occt canvas{width:100%;height:250px;display:block;background:#04110A;border:1px solid var(--line-2);border-radius:10px}
+      #a08-occt .a08-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+      @media (max-width:640px){#a08-occt .a08-read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      #a08-occt .a08-rd{background:var(--surface-2);border-radius:10px;padding:8px 10px;border-left:4px solid var(--line-2)}
+      #a08-occt .a08-rd small{display:block;color:var(--text-2);font-size:.78rem}
+      #a08-occt .a08-rd b{font:700 1.15rem var(--f-mono)}
+      #a08-occt .a08-tb td,#a08-occt .a08-tb th{font-size:.85rem;padding:5px 8px}
+      #a08-occt .a08-st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem}
+      #a08-occt .a08-st.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+      #a08-occt .a08-st.bad{background:rgba(251,113,133,.15);color:var(--bad)}
+      #a08-occt .a08-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);display:none;line-height:1.5}
+      #a08-occt .a08-msg.on{display:block}
+      #a08-occt .a08-msg.ok{border:1px solid var(--ok)}
+      #a08-occt .a08-msg.bad{border:1px solid var(--bad)}
+      #a08-occt .a08-sc{font-family:var(--f-mono);margin-left:auto}
+      #a08-occt .a08-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--text-2);margin-top:6px}
+      #a08-occt .a08-leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Power testi — ta’mir stoli</h4>
+    <div class="a08-top">
+      <select class="a08-psu" aria-label="Quvvat manbai">
+        <option value="0">PSU-1 · 650 W · ofis-montaj kompyuteri</option>
+        <option value="1">PSU-2 · 500 W · 6 yillik, montaj stansiyasi</option>
+        <option value="2">PSU-3 · 550 W · arzon, guruhli stabilizatsiya</option>
+        <option value="3">PSU-4 · 450 W · o‘yin kompyuteri</option>
+      </select>
+      <button class="btn sm primary a08-go" type="button">:ik-ijro: Testni boshlash</button>
+      <button class="btn sm a08-stop" type="button">:ik-toxta: To‘xtatish</button>
+      <span class="a08-sc">Tashxis: 0 / 4</span>
+    </div>
+    <canvas class="a08-cv" aria-label="Kuchlanish chetlanishi grafigi"></canvas>
+    <div class="a08-leg"><span><i style="background:#FACC15"></i>+12V</span><span><i style="background:#F87171"></i>+5V</span><span><i style="background:#FB923C"></i>+3.3V</span><span><i style="background:#60A5FA"></i>quvvat (o‘ng o‘q, 0–700 W)</span><span><i style="background:rgba(74,222,128,.5)"></i>±5% yo‘lak</span></div>
+    <div class="a08-read">
+      <div class="a08-rd" style="border-color:#FACC15"><small>+12V</small><b class="a08-r0">—</b></div>
+      <div class="a08-rd" style="border-color:#F87171"><small>+5V</small><b class="a08-r1">—</b></div>
+      <div class="a08-rd" style="border-color:#FB923C"><small>+3.3V</small><b class="a08-r2">—</b></div>
+      <div class="a08-rd" style="border-color:#60A5FA"><small>Quvvat / vaqt</small><b class="a08-r3">—</b></div>
+    </div>
+    <div class="table-wrap" style="margin-top:10px"><table class="a08-tb"><thead><tr><th>Liniya</th><th>Ruxsat</th><th>Min</th><th>Maks</th><th>Maks. chetlanish</th><th>Holat</th></tr></thead><tbody class="a08-body"><tr><td colspan="6">Testni boshlang…</td></tr></tbody></table></div>
+    <div class="a08-top" style="margin-top:10px">
+      <select class="a08-v" aria-label="Tashxis">
+        <option value="-1">— Tashxisni tanlang —</option>
+        <option value="0">Blok soz: barcha liniyalar yuklama ostida ham ±5% ichida</option>
+        <option value="1">+12V liniya yuklama ostida tolerans chegarasidan pastga tushadi</option>
+        <option value="2">+5V / +3.3V liniyalar yuklama ostida yuqoriga og‘adi (tolerans tashqarisi)</option>
+        <option value="3">Yuklama ostida himoya ishladi — blok quvvati yetarli emas</option>
+      </select>
+      <button class="btn sm primary a08-chk" type="button">:ik-tekshir: Tashxisni tekshirish</button>
+    </div>
+    <div class="a08-msg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-occt'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var cv=$('.a08-cv'), ctx=cv.getContext('2d'), psu=$('.a08-psu'), vs=$('.a08-v'), msg=$('.a08-msg');
+    var NOM=[12,5,3.3], COL=['#FACC15','#F87171','#FB923C'], NM=['+12V','+5V','+3.3V'];
+    var P=[
+      {w:650,idle:[12.08,5.05,3.35],load:[11.94,5.01,3.31],ld:390,v:0},
+      {w:500,idle:[12.04,5.03,3.33],load:[11.22,4.98,3.29],ld:420,v:1,dip:true},
+      {w:550,idle:[12.10,5.07,3.36],load:[11.86,5.34,3.50],ld:370,v:2},
+      {w:450,idle:[12.06,5.04,3.34],load:[11.78,4.99,3.30],ld:540,v:3}
+    ];
+    var EXP=['Barcha liniyalar butun test davomida yashil yo‘lak ichida qoldi; eng katta chetlanish 1% atrofida. Blok bu yuklamani bemalol ko‘taradi — nosozlikni boshqa joydan qidiring (harorat, RAM, drayver).',
+      'Yuklama oshgach +12V 11.2 V atrofiga tushdi (−6% dan ko‘p) va vaqti-vaqti bilan yana «cho‘kdi». Bu eskirgan blok belgisi (masalan, quriydigan kondensatorlar). Render paytidagi o‘chishlar shundan. Tavsiya — almashtirish.',
+      'Bu blokda +12V me’yorda, lekin +5V va +3.3V yuklama ostida yuqoriga og‘ib, +5% dan oshdi. Arzon «guruhli stabilizatsiya» (group regulation) sxemalarida bir liniya og‘ir yuklansa, qolganlari ko‘tarilib ketadi. Disklar va anakart uchun xavfli — almashtirish kerak.',
+      'Quvvat sarfi blok quvvatidan oshganda himoya (OPP/OCP) ishladi va barcha liniyalar 0 ga tushdi — kompyuter o‘chdi. Kuchlanishlar o‘chishdan oldin me’yorda edi, ya’ni blok «yomon» emas, shunchaki bu konfiguratsiya uchun kuchsiz. Tavsiya — 650 W va undan yuqori blok.'];
+    var data=[], timer=null, run=-1, fin={}, solved={}, seed=7, off=false;
+    function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647-0.5; }
+    function phase(t){ return t<10?0:t<30?(t-10)/20:t<50?1:t<54?1-(t-50)/4:0; }
+    function sample(p,t){
+      var ph=phase(t), load=85+(p.ld-85)*ph;
+      if(off||load>p.w*1.1){ off=true; return {t:t,v:[0,0,0],load:0,off:true}; }
+      var v=[];
+      for(var i=0;i<3;i++){ v[i]=p.idle[i]+(p.load[i]-p.idle[i])*ph+rnd()*NOM[i]*0.006; }
+      if(p.dip&&ph===1&&t%6===0) v[0]-=0.14;
+      return {t:t,v:v,load:load+rnd()*8};
+    }
+    function pct(x,i){ return (x-NOM[i])/NOM[i]*100; }
+    function draw(){
+      var dpr=window.devicePixelRatio||1, W=cv.clientWidth||600, H=cv.clientHeight||250;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+      var L=38,R=W-36,T=10,B=H-22;
+      function y(p){ return T+(10-p)/20*(B-T); } function x(s){ return L+s/60*(R-L); }
+      ctx.fillStyle='rgba(74,222,128,.12)'; ctx.fillRect(L,y(5),R-L,y(-5)-y(5));
+      ctx.font='10px monospace'; ctx.lineWidth=1;
+      [-10,-5,0,5,10].forEach(function(p){ ctx.strokeStyle=p===0?'rgba(255,255,255,.25)':'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.moveTo(L,y(p)); ctx.lineTo(R,y(p)); ctx.stroke(); ctx.fillStyle='#A7C7B5'; ctx.fillText((p>0?'+':'')+p+'%',2,y(p)+3); });
+      for(var s=0;s<=60;s+=10){ ctx.fillStyle='#6C8C7A'; ctx.fillText(s+'s',x(s)-6,H-6); }
+      ctx.fillText('700W',R+3,T+8); ctx.fillText('0W',R+3,B);
+      if(!data.length) return;
+      ctx.setLineDash([5,4]); ctx.strokeStyle='#60A5FA'; ctx.lineWidth=1.5; ctx.beginPath();
+      data.forEach(function(d,i){ var yy=B-Math.min(d.load,700)/700*(B-T); if(i) ctx.lineTo(x(d.t),yy); else ctx.moveTo(x(d.t),yy); }); ctx.stroke(); ctx.setLineDash([]);
+      for(var k=0;k<3;k++){ ctx.strokeStyle=COL[k]; ctx.lineWidth=2; ctx.beginPath();
+        data.forEach(function(d,i){ var p=Math.max(-10,Math.min(10,pct(d.v[k],k))); if(i) ctx.lineTo(x(d.t),y(p)); else ctx.moveTo(x(d.t),y(p)); }); ctx.stroke(); }
+    }
+    function table(){
+      var good=data.filter(function(d){ return !d.off; }), rows='';
+      for(var k=0;k<3;k++){
+        if(!good.length){ rows+='<tr><td>'+NM[k]+'</td><td colspan="5">—</td></tr>'; continue; }
+        var mn=Infinity,mx=-Infinity; good.forEach(function(d){ mn=Math.min(mn,d.v[k]); mx=Math.max(mx,d.v[k]); });
+        var dv=Math.abs(pct(mn,k))>Math.abs(pct(mx,k))?pct(mn,k):pct(mx,k), bad=Math.abs(dv)>5;
+        var lo=(NOM[k]*0.95).toFixed(k===2?3:2), hi=(NOM[k]*1.05).toFixed(k===2?3:2);
+        rows+='<tr><td><b style="color:'+COL[k]+'">'+NM[k]+'</b></td><td>'+lo+'–'+hi+'</td><td>'+mn.toFixed(2)+'</td><td>'+mx.toFixed(2)+'</td><td>'+(dv>0?'+':'')+dv.toFixed(1)+'%</td><td><span class="a08-st '+(bad?'bad':'ok')+'">'+(bad?'✗ tashqarida':'✓ me’yorda')+'</span></td></tr>';
+      }
+      if(off) rows+='<tr><td colspan="6"><span class="a08-st bad">✗ '+data.filter(function(d){return !d.off;}).length+'-soniyada himoya ishladi: barcha chiqishlar 0 V, tizim o‘chdi</span></td></tr>';
+      $('.a08-body').innerHTML=rows;
+    }
+    function readout(d){
+      for(var k=0;k<3;k++) $('.a08-r'+k).textContent=d.off?'0.00 V':d.v[k].toFixed(2)+' V';
+      $('.a08-r3').textContent=Math.round(d.load)+' W · '+d.t+'s';
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    function start(){
+      stop(); run=+psu.value; data=[]; off=false; seed=7+run*101; var t=0, p=P[run];
+      msg.className='a08-msg';
+      timer=setInterval(function(){
+        var d=sample(p,t); data.push(d); readout(d); draw(); table();
+        t++; if(t>60){ stop(); fin[run]=true; msg.className='a08-msg on'; msg.innerHTML=':ik-info: Test tugadi. Jadvalni tahlil qiling va pastdan tashxisni tanlang.'; }
+      },90);
+    }
+    $('.a08-go').addEventListener('click',start);
+    $('.a08-stop').addEventListener('click',function(){ stop(); });
+    psu.addEventListener('change',function(){ stop(); data=[]; off=false; draw(); $('.a08-body').innerHTML='<tr><td colspan="6">Testni boshlang…</td></tr>'; msg.className='a08-msg'; });
+    $('.a08-chk').addEventListener('click',function(){
+      var i=+psu.value, v=+vs.value;
+      if(!fin[i]||run!==i){ msg.className='a08-msg on bad'; msg.innerHTML=':ik-ogoh: Avval shu blok uchun testni oxirigacha o‘tkazing — tashxis dalilga tayanishi kerak.'; return; }
+      if(v<0){ msg.className='a08-msg on bad'; msg.innerHTML='Tashxis tanlanmagan.'; return; }
+      if(v===P[i].v){ solved[i]=true; msg.className='a08-msg on ok'; msg.innerHTML=':ik-ok: To‘g‘ri! '+EXP[i]; }
+      else { msg.className='a08-msg on bad'; msg.innerHTML=':ik-xato: Dalillarga mos emas. Jadvaldagi «Maks. chetlanish» ustunini va testning oxirigacha borgan-bormaganini qayta ko‘ring.'; }
+      var n=Object.keys(solved).length; $('.a08-sc').textContent='Tashxis: '+n+' / 4'+(n===4?' ✓':'');
+    });
+    window.addEventListener('resize',draw); draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Bo‘sh holatdagi o‘lchov","task":"<p>Kompyuter faqat yuklama paytida o‘chadi. Bo‘sh holatda multimetr +12V = 12.05 V ko‘rsatdi.</p>","predict":{"q":"Bu natija PSU sozligini isbotlaydimi?","o":["Ha, 12.05 V ideal","Yo‘q, nosozlik yuklama ostida namoyon bo‘lishi mumkin","Ha, chunki chetlanish 0.4%","Yo‘q, multimetr bilan o‘lchab bo‘lmaydi"],"a":1},"result":"Isbotlamaydi.","why":"Eskirgan blok kichik tokda nominalni ushlab turadi, katta tokda esa kuchlanish cho‘kadi. Shuning uchun Power testi yoki yuklama ostida o‘lchash kerak.","more":"Simulyatordagi PSU-2 aynan shunday: bo‘sh holatda 12.04 V, yuklamada 11.2 V."},
+   {"t":"Qog‘oz qisqich testi","task":"<p>24-pin razyomda yashil va qora kontaktlar tutashtirildi, PSU kuleri aylanmoqda.</p>","predict":{"q":"Qanday xulosa to‘g‘ri?","o":["PSU to‘liq soz","PSU hech bo‘lmasa yonmoqda, lekin yuklama ostidagi holati noma’lum","Anakart nosoz","+5VSB ishlamayapti"],"a":1},"result":"Faqat «blok yonadi» degan xulosa.","why":"Bu test yuklamasiz o‘tadi: kuchlanishlar sifati va quvvat zaxirasi haqida hech narsa demaydi.","more":"Keyingi qadam: multimetr bilan liniyalarni o‘lchash yoki PSU tester."},
+   {"t":"Dasturdagi g‘alati qiymat","task":"<p>HWiNFO bo‘sh holatda ham +12V = 10.6 V ko‘rsatyapti, lekin kompyuter hech qachon o‘chmaydi. Multimetr 12.08 V ko‘rsatdi.</p>","predict":{"q":"Qaysi qiymatga ishonamiz?","o":["HWiNFO","Multimetr","Ikkalasi ham noto‘g‘ri","O‘rtachasiga"],"a":1},"result":"Multimetrga.","why":"Anakart sensori bo‘luvchi koeffitsiyent bilan noto‘g‘ri hisoblashi mumkin. Razyomdagi bevosita o‘lchov ishonchliroq.","more":"Bunday holda dasturdagi qiymatning <b>o‘zgarishi</b>ni kuzatish mumkin, lekin mutlaq qiymatga tayanmang."},
+   {"t":"Kuchsiz blok","task":"<p>Simulyatorda PSU-4 ni sinang (450 W, o‘yin kompyuteri).</p>","predict":{"q":"Nima bo‘ladi?","o":["Kuchlanishlar asta pasayadi","Yuklama oshganda tizim to‘satdan o‘chadi","+5V ko‘tariladi","Hech narsa o‘zgarmaydi"],"a":1},"result":"Taxminan 28-soniyada himoya ishlaydi, barcha liniyalar 0 V.","why":"Iste’mol 495 W dan oshganda OPP ishlaydi. O‘chishdan oldin kuchlanishlar me’yorda edi — blok nosoz emas, kuchsiz.","more":"Real hayotda bu «o‘yin boshlanishi bilan o‘chadi» degan shikoyat ko‘rinishida keladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Hisoblash topshiriqlarida <code>input()</code> ni taklif matnisiz yozing va «Tekshirish» tugmasi bilan testdan o‘tkazing.</p>
+
+  <div class="w-match" data-title="1. Sim rangi ↔ vazifasi" data-desc="ATX razyomidagi sim ranglarini ularning vazifasi bilan moslang."><script type="application/json">
+  [["Sariq","+12V — CPU va videokarta"],["Qizil","+5V — USB, SATA elektronikasi"],["To‘q sariq","+3.3V — anakart, M.2"],["Binafsha","+5VSB — navbatchi kuchlanish"],["Yashil","PS_ON# — blokni yoqish signali"],["Kulrang","PWR_OK — «kuchlanishlar tayyor»"],["Qora","COM — umumiy yer"]]
+  </script></div>
+
+  <div class="w-py" data-title="2. Tolerans tekshiruvchi" data-desc="Ikki qator: nominal kuchlanish (12, 5 yoki 3.3) va o‘lchangan qiymat. Birinchi qatorda «Chetlanish: +1.5%» (ishora bilan, 1 xona aniqlikda), ikkinchisida chetlanish moduli 5 dan oshmasa «Me’yorda», aks holda «Nosoz». Maslahat: chetlanishni round(…, 2) bilan yaxlitlab, keyin 5 bilan solishtiring (aynan 5% — me’yorda)." data-stdin="12\n12.18">
+  <script type="text/plain" class="kod">
+nominal = float(input())
+olchangan = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"12\n12.18","out":"Chetlanish: +1.5%\nMe’yorda"},{"in":"12\n11.22","out":"Chetlanish: -6.5%\nNosoz","nom":"+12V cho‘kkan"},{"in":"5\n5.25","out":"Chetlanish: +5.0%\nMe’yorda","nom":"aynan chegara"},{"in":"3.3\n3.12","out":"Chetlanish: -5.5%\nNosoz"},{"in":"3.3\n3.3","out":"Chetlanish: +0.0%\nMe’yorda"},{"in":"12\n11.4","out":"Chetlanish: -5.0%\nMe’yorda","nom":"pastki chegara"}]</script>
+  <script type="text/plain" class="yechim">
+nominal = float(input())
+olchangan = float(input())
+d = round((olchangan - nominal) / nominal * 100, 2)
+print(f"Chetlanish: {d:+.1f}%")
+if abs(d) <= 5:
+    print("Me’yorda")
+else:
+    print("Nosoz")
+  </script></div>
+
+  <div class="w-py" data-title="3. PSU quvvatini tanlash" data-desc="Uch qator: protsessor quvvati (W), videokarta quvvati (W), qolgan komponentlar jami (W). Yuklama — yig‘indi. Zaxira bilan — yuklama × 1.3, yuqoriga butun songa yaxlitlang (math.ceil). Standart bloklar: 400, 450, 500, 550, 650, 750, 850, 1000, 1200 W — zaxiradan kichik bo‘lmagan eng kichigini tavsiya qiling. Hech biri yetmasa — «Tavsiya: maxsus blok kerak». Chiqish formati testlardagidek." data-stdin="65\n200\n80">
+  <script type="text/plain" class="kod">
+import math
+cpu = int(input())
+gpu = int(input())
+boshqa = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"65\n200\n80","out":"Yuklama: 345 W\nZaxira bilan: 449 W\nTavsiya: 450 W"},{"in":"125\n320\n90","out":"Yuklama: 535 W\nZaxira bilan: 696 W\nTavsiya: 750 W"},{"in":"65\n0\n60","out":"Yuklama: 125 W\nZaxira bilan: 163 W\nTavsiya: 400 W","nom":"integrallashgan grafika"},{"in":"250\n600\n150","out":"Yuklama: 1000 W\nZaxira bilan: 1300 W\nTavsiya: maxsus blok kerak"},{"in":"105\n285\n110","out":"Yuklama: 500 W\nZaxira bilan: 650 W\nTavsiya: 650 W","nom":"aynan standart qiymat"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+cpu = int(input())
+gpu = int(input())
+boshqa = int(input())
+yuklama = cpu + gpu + boshqa
+zaxira = math.ceil(yuklama * 13 / 10)
+print(f"Yuklama: {yuklama} W")
+print(f"Zaxira bilan: {zaxira} W")
+tavsiya = None
+for q in [400, 450, 500, 550, 650, 750, 850, 1000, 1200]:
+    if q >= zaxira:
+        tavsiya = q
+        break
+if tavsiya is None:
+    print("Tavsiya: maxsus blok kerak")
+else:
+    print(f"Tavsiya: {tavsiya} W")
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">4. Simulyatorda to‘rtta tashxis</h4><p style="margin:0">Yuqoridagi Power testi simulyatorida PSU-1 … PSU-4 ning har birini oxirigacha sinab, to‘g‘ri tashxis qo‘ying. Hisoblagich <b>«Tashxis: 4 / 4 ✓»</b> ko‘rsatsin. Ekran rasmini hisobotga qo‘shing.</p></div>
+
+  <div class="w-order" data-title="5. Qog‘oz qisqich testi tartibi" data-desc="PSU’ni anakartsiz xavfsiz yoqib ko‘rish qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kompyuterni o‘chirib, quvvat kabelini rozetkadan sug‘urish","24-pin razyomni anakartdan chiqarish","Yashil (PS_ON#) va istalgan qora (COM) kontaktni izolyatsiyalangan sim bilan tutashtirish","Quvvat kabelini ulab, PSU orqasidagi kalitni «I» holatiga o‘tkazish","PSU kuleri aylanishini kuzatish va multimetr bilan liniyalarni o‘lchash","Kalitni o‘chirib, kabelni sug‘urish va qisqichni olib tashlash"]
+  </script></div>
+
+  <div class="w-quiz" data-title="6. Shikoyatdan tashxisga"><script type="application/json">
+  [{"q":"Mijoz: «Kompyuter tugmani bossam, kulerlar bir soniya aylanadi-da to‘xtaydi». Birinchi navbatda nima qilasiz?","o":["Minimal konfiguratsiyada yoqib ko‘raman va ulanishlarni tekshiraman","Windows’ni qayta o‘rnataman","Darhol yangi PSU sotib olaman","BIOS’ni yangilayman"],"a":0,"e":"Bir lahza yonib o‘chish ko‘pincha qisqa tutashuvga himoya reaksiyasi yoki ulanmagan CPU 8-pin. Avval minimal konfiguratsiya va ulanishlar."},
+   {"q":"Event Viewer’da «Kernel-Power 41» hodisasi aynan nimani bildiradi?","o":["Tizim to‘g‘ri yopilmasdan qayta yuklangan","PSU albatta nosoz","Drayver yangilangan","Disk to‘lib qolgan"],"a":0,"e":"Bu hodisa faqat «kutilmagan o‘chish» faktini qayd etadi; sababini boshqa dalillar bilan aniqlash kerak."},
+   {"q":"Power testida harorat 100 °C ga yetgan zahoti kompyuter o‘chdi, kuchlanishlar esa me’yorda edi. Eng ehtimoliy sabab?","o":["Sovitish tizimi muammosi (termal himoya)","+12V cho‘kishi","+5VSB nosozligi","Tarmoq kuchlanishi"],"a":0,"e":"O‘chish harorat bilan bog‘liq, kuchlanishlar toza — bu termal himoya. Kuler, termopasta, chang tekshiriladi."},
+   {"q":"USB fleshkalar va tashqi disk o‘z-o‘zidan uzilib qolyapti. Qaysi liniyani o‘lchaysiz?","o":["+5V","+12V","−12V","+3.3V"],"a":0,"e":"USB portlar +5V dan oziqlanadi; u past bo‘lsa yoki port ortiqcha yuklansa, qurilmalar uziladi."}]
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. Haqiqiy kompyuterda o‘lchov (laboratoriya stendida)</h4>
+  <ul class="checklist">
+    <li data-pts="1">PSU yorlig‘idan quvvat, +12V bo‘yicha maksimal tok va sertifikatni yozib oldim</li>
+    <li data-pts="1">HWiNFO’da bo‘sh holatdagi +12V, +5V, +3.3V qiymatlarini yozdim</li>
+    <li data-pts="1">OCCT Power testini 10 daqiqa o‘tkazib, yuklama ostidagi minimal qiymatlarni yozdim</li>
+    <li data-pts="1">Kamida bitta liniyani multimetr bilan o‘lchab, dastur ko‘rsatkichi bilan solishtirdim</li>
+    <li data-pts="1">Har bir liniya uchun chetlanishni hisoblab, ±5% bilan solishtirdim</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat bo‘sh holatda o‘lchab «PSU soz» deyish</td><td>yuklama ostidagi cho‘kish ko‘rinmay qoladi</td><td>Power testi yoki yuklama ostida o‘lchash</td></tr>
+    <tr><td>Dastur ko‘rsatkichiga mutlaq ishonish</td><td>soz blok «nosoz» deb almashtiriladi</td><td>shubhali qiymatni multimetr bilan tasdiqlash</td></tr>
+    <tr><td>Multimetrni o‘zgaruvchan tok (V~) rejimida qo‘yish</td><td>noto‘g‘ri yoki nol ko‘rsatkich</td><td>o‘zgarmas kuchlanish (DCV), 20 V diapazon</td></tr>
+    <tr><td>PSU quvvatini «yorliqdagi eng katta raqam» bo‘yicha baholash</td><td>arzon blok va’da qilingan quvvatni bermaydi</td><td>+12V bo‘yicha tok (A × 12 V) va ishonchli sertifikatlarga qarash</td></tr>
+    <tr><td>Power testini qarovsiz qoldirish</td><td>qizib ketish, eng yomon holda komponent shikastlanishi</td><td>qisqa sinovdan boshlash, harorat va kuchlanishni doim kuzatish</td></tr>
+    <tr><td>Kuygan hid bo‘lsa ham «yana bir marta yoqib ko‘rish»</td><td>qo‘shimcha komponentlar ishdan chiqishi</td><td>darhol tarmoqdan uzish, blokni almashtirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: internet-kafe tekshiruvi</h3>
+    <p>Andijondagi internet-kafeda kechqurun bir nechta kompyuter o‘yin paytida qayta yuklanmoqda. Siz har bir kompyuterda yuklama ostidagi kuchlanishlarni yozib oldingiz. Skript yozing: birinchi qatorda kompyuterlar soni <code>N</code>, keyin <code>N</code> qator «<code>nom v12 v5 v33</code>». Har bir nosoz kompyuter uchun (kiritilgan tartibda) bitta qator chiqaring: <code>PC-03: +12V -6.2%</code> — tolerans tashqarisidagi barcha liniyalar «, » bilan, +12V, +5V, +3.3V tartibida. Oxirida <code>Almashtirish: K ta</code>; nosoz bo‘lmasa — faqat <code>Barcha bloklar me’yorda</code>. Chetlanish 2-topshiriqdagidek hisoblanadi. <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Kafe tahlilchisi" data-stdin="4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+# har bir qatorni o‘qing va tahlil qiling
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21","out":"PC-02: +12V -6.2%\nPC-03: +5V +6.6%, +3.3V +5.8%\nAlmashtirish: 2 ta"},{"in":"2\nA 12.1 5.0 3.3\nB 11.4 4.75 3.465","out":"Barcha bloklar me’yorda","nom":"chegaralar me’yorda"},{"in":"3\nK1 10.9 5.6 3.0\nK2 12.0 5.0 3.3\nK3 12.7 5.0 3.3","out":"K1: +12V -9.2%, +5V +12.0%, +3.3V -9.1%\nK3: +12V +5.8%\nAlmashtirish: 2 ta"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+nominal = [12, 5, 3.3]
+nomlar = ["+12V", "+5V", "+3.3V"]
+k = 0
+for _ in range(n):
+    q = input().split()
+    xatolar = []
+    for i in range(3):
+        d = round((float(q[i + 1]) - nominal[i]) / nominal[i] * 100, 2)
+        if abs(d) > 5:
+            xatolar.append(f"{nomlar[i]} {d:+.1f}%")
+    if xatolar:
+        k += 1
+        print(q[0] + ": " + ", ".join(xatolar))
+if k == 0:
+    print("Barcha bloklar me’yorda")
+else:
+    print(f"Almashtirish: {k} ta")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"+12V liniya uchun ATX bo‘yicha ruxsat etilgan oraliq qaysi?","o":["11.40 – 12.60 V","11.00 – 13.00 V","11.80 – 12.20 V","10.80 – 13.20 V"],"a":0,"e":"±5%: 12 × 0.95 = 11.40, 12 × 1.05 = 12.60."},
+   {"q":"OCCT’ning Power testi nimasi bilan PSU uchun eng og‘ir?","o":["Protsessor va videokartani bir vaqtda yuklaydi","Faqat RAM’ni yuklaydi","Diskni to‘ldiradi","Tarmoqni yuklaydi"],"a":0,"e":"Eng katta iste’molchilar (CPU va GPU) birga ishlaganda +12V ga eng katta tok tushadi."},
+   {"q":"Yashil sim (PS_ON#) nima uchun kerak?","o":["Anakart uni yerga ulab PSU’ni yoqadi","+12V ni uzatadi","Kuler tezligini boshqaradi","Navbatchi kuchlanishni beradi"],"a":0,"e":"PS_ON# signali yerga tortilsa, PSU asosiy liniyalarni yoqadi. Qog‘oz qisqich testi shunga asoslangan."},
+   {"q":"Kuchlanishlar me’yorda, lekin iste’mol blok quvvatidan oshganda kompyuter o‘chdi. Bu nima?","o":["Himoya (OPP/OCP) ishladi — blok kuchsiz","Blok soz va yetarli","+3.3V nosoz","Drayver xatosi"],"a":0,"e":"O‘chishdan oldin kuchlanishlar toza — demak sabab quvvat chegarasi. Kuchliroq blok kerak."},
+   {"q":"Konfiguratsiya yuklamasi 420 W. 30% zaxira bilan standart qatordan qaysi blok mos?","o":["550 W","450 W","500 W","400 W"],"a":0,"e":"420 × 1.3 = 546 W → 550 W."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Quvvat manbaining asosiy liniyalari va ularning iste’molchilarini sanang.</summary><p>+12V (protsessor VRM, videokarta, kulerlar), +5V (USB, SATA elektronikasi), +3.3V (anakart, M.2), +5VSB (navbatchi rejim), −12V (eski interfeyslar).</p></details>
+    <details class="qa"><summary>±5% tolerans nimani anglatadi? +5V uchun oraliqni hisoblang.</summary><p>Liniya kuchlanishi nominaldan 5% dan ko‘p chetlashmasligi kerak. +5V uchun: 4.75 – 5.25 V.</p></details>
+    <details class="qa"><summary>Nega nosoz PSU ko‘pincha faqat yuklama ostida o‘zini ko‘rsatadi?</summary><p>Eskirgan kondensatorlar va kuchsiz komponentlar kichik tokda kuchlanishni ushlab turadi, katta tokda esa uni barqarorlashtira olmaydi — kuchlanish cho‘kadi yoki himoya ishlaydi.</p></details>
+    <details class="qa"><summary>Qog‘oz qisqich testi nimani ko‘rsatadi va nimani ko‘rsatmaydi?</summary><p>PSU ning yonish qobiliyatini ko‘rsatadi. Yuklama ostidagi kuchlanish sifati, pulsatsiya va quvvat zaxirasi haqida ma’lumot bermaydi.</p></details>
+    <details class="qa"><summary>Dasturiy monitoring va multimetr o‘lchovining farqi nimada?</summary><p>Dastur anakart sensorini o‘qiydi — taxminiy, ba’zan noto‘g‘ri koeffitsiyentli. Multimetr razyomdagi haqiqiy kuchlanishni o‘lchaydi. Dastur esa vaqt bo‘yicha o‘zgarishni kuzatishda qulay.</p></details>
+    <details class="qa"><summary>OCCT’da Power testini o‘tkazish tartibi qanday?</summary><p>Rasmiy saytdan yuklash, administrator sifatida ishga tushirish, bo‘sh holat ko‘rsatkichlarini yozish, Power testini qisqa davomiylik bilan boshlash, harorat va kuchlanishni kuzatish, natijani saqlash va ±5% bilan solishtirish.</p></details>
+    <details class="qa"><summary>PSU quvvati qanday tanlanadi?</summary><p>Barcha komponentlar iste’moli yig‘iladi, 20–30% zaxira qo‘shiladi va undan kichik bo‘lmagan standart blok tanlanadi. +12V liniya bo‘yicha tok ham yetarli bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>80 PLUS sertifikati nimani kafolatlaydi?</summary><p>Faqat belgilangan yuklamalarda foydali ish koeffitsiyenti darajasini. Kuchlanish barqarorligi, himoyalar va xizmat muddati alohida baholanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«OCCT dasturi yordamida kompyuter komponentlarini stress-test qilish»</b> (2 soat). Variantingiz bo‘yicha konfiguratsiyani tahlil qiling: kerakli PSU quvvatini hisoblang, Power testi rejasini tuzing (davomiylik, kuzatiladigan sensorlar, to‘xtatish mezonlari) va kutilayotgan natijalar jadvalini tayyorlang. Imkon bo‘lsa, rejani haqiqiy kompyuterda bajaring.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis kompyuteri: 6 yadroli protsessor (65 W), integrallashgan grafika, 1 ta SSD. Mavjud blok — 400 W. Yetarlimi? Power testi rejasini tuzing.",
+   "Montaj stansiyasi: 8 yadroli protsessor (105 W), videokarta (220 W), 2 ta SSD, 1 ta HDD, 5 ta kuler. PSU quvvatini tanlang.",
+   "O‘yin kompyuteri: protsessor (125 W), videokarta (320 W). Render paytida o‘chyapti, blok 550 W. Sababni asoslang va reja tuzing.",
+   "Universitet kompyuter sinfi: 20 ta bir xil kompyuter (har biri yuklamada 180 W). Bitta xona uchun umumiy quvvat va UPS tanlash mezonlarini yozing.",
+   "Eski kompyuter: HWiNFO +12V = 11.31 V (yuklamada). Chetlanishni hisoblang, xulosa va keyingi tekshiruv qadamlarini yozing.",
+   "Arzon blok: yuklamada +12V = 11.90 V, +5V = 5.29 V, +3.3V = 3.47 V. Har bir liniya bo‘yicha xulosa va sabab (guruhli stabilizatsiya) haqida yozing.",
+   "Striming kompyuteri: protsessor (125 W), videokarta (285 W), video tutish kartasi (15 W), 3 ta disk. PSU tanlang va 80 PLUS darajasini asoslang.",
+   "Kichik korpusli (mini-ITX) kompyuter: SFX blok 450 W, protsessor 65 W, videokarta 200 W. Quvvat va issiqlik nuqtai nazaridan tahlil qiling.",
+   "Ofisda kechqurun kompyuterlar o‘chib qolyapti, faqat bir binoda. Tarmoq muammosini PSU nosozligidan farqlash rejasini tuzing.",
+   "Kompyuter umuman yonmaydi: tashxis daraxtini (rozetkadan PSU gacha) chizing va har bir tugun uchun tekshiruv usulini yozing.",
+   "Videokartani yangilash rejasi: eski videokarta 150 W, yangisi 300 W, blok 500 W. Yangilash mumkinmi? Hisob-kitob bilan asoslang.",
+   "PSU yorlig‘ini o‘qish: +12V liniya 45 A. U necha vattni beradi? Umumiy quvvat 650 W deb yozilgan bo‘lsa, bu raqamlar mosmi? Tahlil qiling."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Quvvat hisobi formulasi va natijasi to‘g‘ri, zaxira asoslangan</td><td>2</td></tr>
+    <tr><td>Stress-test rejasi: davomiylik, kuzatiladigan sensorlar, to‘xtatish mezonlari</td><td>1</td></tr>
+    <tr><td>±5% tolerans bo‘yicha tahlil va xulosa</td><td>1</td></tr>
+    <tr><td>Xavfsizlik choralari ko‘rsatilgan, hisobot toza va tushunarli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zanjir bo‘ylab</b>Rozetka → kabel → PSU kaliti → ichki razyomlar → blokning o‘zi: oddiydan murakkabga.</div>
+    <div><b>±5% qoidasi</b>+12V: 11.40–12.60 V; +5V: 4.75–5.25 V; +3.3V: 3.135–3.465 V.</div>
+    <div><b>Yuklama ostida</b>Nosoz PSU ko‘pincha faqat CPU va GPU birga ishlaganda «ochiladi» — Power testi kerak.</div>
+    <div><b>Dasturga ehtiyotkor ishonch</b>Sensor taxminiy; shubhali qiymatni multimetr tasdiqlaydi.</div>
+    <div><b>O‘chish turlari</b>Kuchlanish cho‘kishi, liniyalar og‘ishi, himoya ishlashi va termal o‘chish — har biri boshqa davo talab qiladi.</div>
+    <div><b>Quvvat zaxirasi</b>Yuklama + 20–30%, so‘ng standart blok; +12V tokiga ham qarang.</div>
+    <div><b>Xavfsizlik</b>PSU ochilmaydi; ichki ishlar faqat kabel sug‘urilgandan keyin; test qarovsiz qolmaydi.</div>
+  </div>
+</section>

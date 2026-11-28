@@ -1,0 +1,437 @@
+<!--meta
+{
+  "lead": "Yozning issiq kunida render paytida noutbuk «uchishga tayyor samolyot»dek shovqin qiladi, keyin sekinlashadi va o‘chib qoladi. Tanish manzara? Bu darsda kompyuterning «yuragi» — protsessor, uning «qisqa muddatli xotirasi» — operativ xotira va ularni tirik saqlovchi sovutish tizimi bilan tanishasiz. Protsessor ko‘rsatkichlarini o‘qishni, sovutish turlarini va harorat nazoratini, RAM ning ishlash tamoyili va diagnostikasini o‘rganasiz, issiqlik simulyatorida tajriba qilasiz va ikki kanalli xotira pazlini yechasiz.",
+  "goals": [
+    "protsessorning tuzilishi va asosiy ko‘rsatkichlarini (yadro, oqim, chastota, kesh, TDP) tushuntira olasiz",
+    "havo va suyuqlik bilan sovutish turlarini, termointerfeys va korpus havo oqimining rolini izohlay olasiz",
+    "protsessor haroratini dasturlar bilan nazorat qilib, throttling belgilarini taniy olasiz",
+    "RAM ning ishlash tamoyili, DDR avlodlari, chastota, taymingi va kanallarini farqlay olasiz",
+    "xotira modullarini ikki kanalli rejim uchun to‘g‘ri slotlarga o‘rnata olasiz va RAM ni diagnostika qila olasiz",
+    "qizib ketish sabablarini aniqlab, ularni bosqichma-bosqich bartaraf eta olasiz"
+  ],
+  "z": "Sovuq bosh — tez protsessor",
+  "pyto": "Issiqlik simulyatorida avval bitta parametrni o‘zgartiring, keyin boshqasini — «bir vaqtda bitta o‘zgarish» tamoyilini eslaysizmi? Shunda qaysi omil haroratga qanchalik ta’sir qilishini aniq ko‘rasiz."
+}
+-->
+<style>
+  .m05-svg text{font-family:var(--f-body)} .m05-svg .t{fill:var(--text)} .m05-svg .m{fill:var(--muted)}
+  .m05-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+  .m05-box p{margin:.35rem 0 0}
+  #m05-th .m05-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media (max-width:720px){#m05-th .m05-g{grid-template-columns:1fr}}
+  #m05-th .m05-ctl{display:grid;gap:10px}
+  #m05-th label{display:block;font-weight:600;font-size:.92rem;margin-bottom:3px}
+  #m05-th input[type=range]{width:100%}
+  #m05-th select{width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+  #m05-th .m05-gauge{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+  #m05-th .m05-tube{position:relative;width:34px;height:220px;border-radius:17px;background:var(--surface);border:2px solid var(--line-2);overflow:hidden}
+  #m05-th .m05-fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .5s,background .5s}
+  #m05-th .m05-mk{position:absolute;left:0;right:0;border-top:1px dashed var(--bad);font:600 9px var(--f-mono);color:var(--bad)}
+  #m05-th .m05-read{font:800 2rem var(--f-display);line-height:1}
+  #m05-th .m05-kv{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:.92rem;margin-top:8px}
+  #m05-th .m05-kv b{font-family:var(--f-mono)}
+  #m05-ram .m05-board{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;padding:16px;border-radius:14px;background:linear-gradient(135deg,#0c3b22,#08261a);border:1px solid rgba(74,222,128,.35)}
+  #m05-ram .m05-cpu{width:84px;height:84px;border-radius:8px;background:#c9ccd1;color:#111;display:flex;align-items:center;justify-content:center;font:800 .9rem var(--f-mono)}
+  #m05-ram .m05-slots{display:flex;gap:10px}
+  #m05-ram .m05-s{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;color:#d9f99d;font:700 .75rem var(--f-mono);padding:0}
+  #m05-ram .m05-s i{display:block;width:22px;height:150px;border-radius:4px;border:2px solid #9aa3b1;transition:.2s}
+  #m05-ram .m05-s.a i{background:#1b2a3a} #m05-ram .m05-s.b i{background:#2a1b3a}
+  #m05-ram .m05-s.on i{background:linear-gradient(#22c55e,#15803d);border-color:#FACC15;box-shadow:0 0 10px rgba(250,204,21,.6)}
+  #m05-ram .m05-task{font-weight:700}
+</style>
+
+<div class="hook"><b class="q">Nega bir xil kompyuter qishda tez, yozda esa sekin ishlaydi?</b><p>Chunki protsessor — issiqlik manbai. U qanchalik ko‘p ishlasa, shunchalik ko‘p issiqlik chiqaradi. Sovutish tizimi bu issiqlikni olib chiqib ulgurmasa, protsessor o‘zini himoya qilib chastotasini pasaytiradi (throttling). Xona isisa, radiatorda chang ko‘paysa yoki termopasta qurisa — xuddi shu narsa tezroq yuz beradi. Bugun bu «issiqlik iqtisodiyoti»ni va uning ikki asosiy qahramoni — protsessor va operativ xotirani o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Yadro va oqim (core, thread)","d":"Yadro — mustaqil hisoblash bloki. Oqim — yadro bir vaqtda bajara oladigan buyruqlar ketma-ketligi; SMT/Hyper-Threading bitta yadroda ikki oqimga imkon beradi."},
+   {"t":"Takt chastotasi (clock)","d":"Protsessor ishlash tezligi, GGs da. Bazaviy (base) va avtomatik oshiriladigan (boost/turbo) chastotalar bo‘ladi."},
+   {"t":"Kesh (cache)","d":"Protsessor ichidagi tezkor xotira: L1, L2, L3 darajalari. RAM ga murojaatni kamaytiradi."},
+   {"t":"TDP (Thermal Design Power)","d":"Sovutish tizimi uzoq muddat olib chiqishi kerak bo‘lgan issiqlik quvvatining hisobiy ko‘rsatkichi (Vt). Real iste’mol undan oshishi mumkin."},
+   {"t":"Tjmax","d":"Protsessor kristalining ruxsat etilgan maksimal harorati. Unga yaqinlashganda throttling, oshsa — avariyali o‘chish."},
+   {"t":"Throttling","d":"Qizib ketish yoki quvvat cheklovi sababli protsessor chastotasini avtomatik pasaytirishi."},
+   {"t":"Termointerfeys (termopasta)","d":"Protsessor qopqog‘i va radiator orasidagi mikroskopik havo bo‘shliqlarini to‘ldirib, issiqlik o‘tkazuvchanlikni yaxshilovchi material."},
+   {"t":"AIO (All-in-One)","d":"Yopiq tizimli suyuqlik bilan sovutish: nasosli suv bloki, shlanglar va ventilyatorli radiator — zavodda to‘ldirilgan."},
+   {"t":"DRAM va regeneratsiya (refresh)","d":"Operativ xotira yacheykasi — kondensator + tranzistor. Zaryad asta yo‘qolgani uchun ular muntazam qayta yangilanadi."},
+   {"t":"Ikki kanalli rejim (dual-channel)","d":"Xotira modullari ikki kanalga taqsimlanganda o‘tkazuvchanlik oshadi. Buning uchun modullar qo‘llanmadagi to‘g‘ri slotlarga qo‘yiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Protsessor va ko‘rsatkichlari" data-sub="5.1-mavzu">
+  <h2>Markaziy protsessorning tuzilishi, vazifalari va asosiy texnik ko‘rsatkichlari</h2>
+  <p class="lead-p">Protsessor — kaft kattaligidagi «shahar»: ichida milliardlab tranzistor, bir necha yadro, kesh xotira, xotira kontrolleri, ko‘pincha grafik yadro ham bor. Usta uchun uning «pasporti»ni o‘qiy bilish muhim: qaysi plataga mos, qancha issiqlik chiqaradi, qaysi sovutish kerak.</p>
+
+  <h3>Protsessor tuzilishi</h3>
+  <figure class="fig">
+    <svg class="m05-svg" viewBox="0 0 720 250" role="img" aria-label="Protsessor tuzilishi">
+      <rect x="20" y="20" width="680" height="210" rx="16" fill="rgba(201,204,209,.08)" stroke="#9aa3b1" stroke-width="2"/>
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="40" y="40" width="110" height="80" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="95" y="72" font-weight="700">Yadro 1</text><text class="m" x="95" y="90" font-size="11">ALU · boshqaruv</text><text class="m" x="95" y="106" font-size="11">L1 + L2 kesh</text>
+        <rect x="160" y="40" width="110" height="80" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="215" y="72" font-weight="700">Yadro 2</text><text class="m" x="215" y="90" font-size="11">ALU · boshqaruv</text><text class="m" x="215" y="106" font-size="11">L1 + L2 kesh</text>
+        <rect x="280" y="40" width="110" height="80" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="335" y="72" font-weight="700">Yadro …</text><text class="m" x="335" y="90" font-size="11">ALU · boshqaruv</text><text class="m" x="335" y="106" font-size="11">L1 + L2 kesh</text>
+        <rect x="40" y="132" width="350" height="40" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="215" y="157" font-weight="700">Umumiy L3 kesh</text>
+        <rect x="410" y="40" width="130" height="132" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="475" y="98" font-weight="700">Grafik yadro</text><text class="m" x="475" y="116" font-size="11">(ko‘p modellarda)</text>
+        <rect x="560" y="40" width="120" height="60" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="620" y="66" font-weight="700">Xotira</text><text class="t" x="620" y="84">kontrolleri</text>
+        <rect x="560" y="112" width="120" height="60" rx="10" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text class="t" x="620" y="138" font-weight="700">PCIe va</text><text class="t" x="620" y="156">chipset aloqasi</text>
+        <text class="m" x="360" y="208" font-size="12">Ustida — metall qopqoq (IHS): issiqlikni kuler tagligiga uzatadi</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Zamonaviy stol protsessorining soddalashtirilgan tuzilishi</figcaption>
+  </figure>
+
+  <h3>Asosiy texnik ko‘rsatkichlar</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Protsessor «pasporti» va uning texnik xizmatdagi ahamiyati</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ma’nosi</th><th>Usta uchun nima beradi</th></tr></thead><tbody>
+    <tr><td>Uya (socket)</td><td>Qaysi plataga o‘rnatiladi</td><td>Almashtirishda moslik (va BIOS versiyasi)</td></tr>
+    <tr><td>Yadro / oqim soni</td><td>Parallel ishlash imkoniyati</td><td>Montaj, render, kodlashda muhim; Task Manager da yuklama taqsimotini ko‘rasiz</td></tr>
+    <tr><td>Bazaviy va boost chastota</td><td>Kafolatlangan va maksimal tezlik</td><td>Yuklamada chastota bazaviydan pastga tushsa — throttling belgisi</td></tr>
+    <tr><td>Kesh (L2, L3)</td><td>Ichki tezkor xotira hajmi</td><td>Bir xil chastotada unumdorlik farqini tushuntiradi</td></tr>
+    <tr><td>TDP / quvvat cheklovlari</td><td>Hisobiy issiqlik quvvati</td><td>Kuler tanlash: kuler protsessor TDP sidan kam bo‘lmagan issiqlikni olib chiqa olishi kerak</td></tr>
+    <tr><td>Tjmax</td><td>Maksimal kristall harorati</td><td>Harorat monitoringidagi «qizil chiziq»</td></tr>
+    <tr><td>Integrallashgan grafika</td><td>Videokartasiz tasvir chiqarish</td><td>Diagnostikada juda foydali: videokartani olib tashlab tekshirish mumkin</td></tr>
+    <tr><td>Texnologik jarayon (nm)</td><td>Ishlab chiqarish avlodi</td><td>Odatda yangiroq jarayon — kamroq issiqlikka nisbatan ko‘proq ish (raqam bugun ko‘proq marketing nomi)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">CPU-Z da qayerda?</span><p><b>CPU</b> yorlig‘ida: nomi, uya (Package), texnologiya, yadro kuchlanishi, joriy chastota (Core Speed), yadro va oqimlar soni, kesh. <b>Caches</b> yorlig‘ida keshlar batafsil. 1-laboratoriya ishida buni o‘z kompyuteringizda topasiz.</p></div>
+  <div class="w-match" data-title="Ko‘rsatkich va uning ma’nosi"><script type="application/json">
+  [["Boost chastota","Yuklama va harorat imkon bersa, avtomatik oshiriladigan maksimal tezlik"],["TDP","Sovutish tizimi uchun hisobiy issiqlik quvvati"],["Tjmax","Kristallning ruxsat etilgan maksimal harorati"],["L3 kesh","Barcha yadrolar uchun umumiy tezkor xotira"],["Oqim (thread)","Yadro bajaradigan buyruqlar ketma-ketligi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sovutish va harorat" data-sub="5.2-mavzu">
+  <h2>Sovutish tizimlarining turlari va protsessor haroratini nazorat qilish</h2>
+  <p class="lead-p">Issiqlikni yo‘qotib bo‘lmaydi — uni faqat <b>ko‘chirish</b> mumkin: kristalldan qopqoqqa, qopqoqdan radiatorga, radiatordan havoga, havodan korpus tashqarisiga. Bu zanjirning eng zaif halqasi butun tizim haroratini belgilaydi.</p>
+
+  <figure class="fig">
+    <svg class="m05-svg" viewBox="0 0 720 140" role="img" aria-label="Issiqlik yo‘li">
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="40" width="110" height="56" rx="10" fill="rgba(251,113,133,.2)" stroke="#FB7185"/><text class="t" x="65" y="66" font-weight="700">Kristall</text><text class="m" x="65" y="84" font-size="11">issiqlik manbai</text>
+        <rect x="150" y="40" width="110" height="56" rx="10" fill="rgba(250,204,21,.16)" stroke="#FACC15"/><text class="t" x="205" y="66" font-weight="700">Qopqoq (IHS)</text>
+        <rect x="290" y="40" width="110" height="56" rx="10" fill="rgba(250,204,21,.16)" stroke="#FACC15"/><text class="t" x="345" y="66" font-weight="700">Termopasta</text><text class="m" x="345" y="84" font-size="11">yupqa qatlam</text>
+        <rect x="430" y="40" width="130" height="56" rx="10" fill="rgba(96,165,250,.16)" stroke="#60A5FA"/><text class="t" x="495" y="62" font-weight="700">Radiator</text><text class="m" x="495" y="80" font-size="11">issiqlik quvurlari</text>
+        <rect x="590" y="40" width="120" height="56" rx="10" fill="rgba(74,222,128,.16)" stroke="#4ADE80"/><text class="t" x="650" y="62" font-weight="700">Havo oqimi</text><text class="m" x="650" y="80" font-size="11">korpusdan tashqariga</text>
+      </g>
+      <g stroke="#FB7185" stroke-width="3"><path d="M120 68 L150 68 M260 68 L290 68 M400 68 L430 68 M560 68 L590 68"/></g>
+      <text class="m" x="360" y="125" font-size="12" text-anchor="middle">Har bir halqa «issiqlik qarshiligi»ga ega — eng kattasi umumiy haroratni belgilaydi</text>
+    </svg>
+    <figcaption><b>5.2-rasm.</b> Issiqlikning kristalldan korpus tashqarisigacha yo‘li</figcaption>
+  </figure>
+
+  <h3>Sovutish turlari</h3>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Protsessor sovutish tizimlari</div>
+  <table><thead><tr><th>Tur</th><th>Tuzilishi</th><th>Afzalligi</th><th>Texnik xizmat</th></tr></thead><tbody>
+    <tr><td><b>Passiv</b></td><td>Faqat radiator, ventilyatorsiz</td><td>Jim, buziladigan harakatlanuvchi qism yo‘q</td><td>Kam issiqlik chiqaruvchi tizimlar uchun; yaxshi korpus havo oqimi kerak</td></tr>
+    <tr><td><b>Komplektdagi (box) kuler</b></td><td>Kichik radiator + ventilyator</td><td>Arzon, protsessor bilan birga</td><td>Kuchli protsessorni uzoq yuklamada sovutishga ko‘pincha yetmaydi; chang tez to‘planadi</td></tr>
+    <tr><td><b>Minorali havo kuleri</b></td><td>Mis issiqlik quvurlari (heat pipe) + katta qovurg‘ali radiator + 1–2 ventilyator</td><td>Ishonchli, samarali, suyuqliksiz</td><td>Radiatorni tozalash, ventilyator podshipnigi, termopasta</td></tr>
+    <tr><td><b>AIO suyuqlik sovutish</b></td><td>Nasosli suv bloki, shlanglar, 120–360 mm radiator</td><td>Kuchli protsessorlar uchun yuqori samaradorlik, korpus ichida joy</td><td>Nasos shovqini va ishlashi, radiator changi; nasos to‘xtasa harorat juda tez ko‘tariladi</td></tr>
+    <tr><td><b>Maxsus (custom) suyuq kontur</b></td><td>Alohida nasos, rezervuar, bloklar</td><td>Eng yuqori samaradorlik, estetika</td><td>Murakkab: suyuqlikni almashtirish, oqishni tekshirish</td></tr>
+  </tbody></table></div>
+
+  <h3>Termointerfeys</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">Termopasta</h4><p style="margin:0">Eng keng tarqalgan. Yupqa va tekis qatlam kerak — «ko‘p» degani «yaxshi» emas. Vaqt o‘tib quriydi; odatda bir necha yilda yangilanadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">Termoprokladka (pad)</h4><p style="margin:0">Elastik plastinka: xotira chiplari, VRM, SSD kontrollerlari uchun. Qalinligi muhim — noto‘g‘ri qalinlik kontaktni buzadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">Suyuq metall</h4><p style="margin:0">Juda yuqori issiqlik o‘tkazuvchanlik, lekin <b>elektr tokini o‘tkazadi</b> va alyuminiyni yemiradi. Faqat tajribali mutaxassislar uchun.</p></div>
+  </div>
+
+  <h3>Korpus havo oqimi</h3>
+  <p>Eng yaxshi kuler ham issiq havoni korpus ichida aylantirsa, foydasi kam. Klassik sxema: <b>old va past tomondan sovuq havo kiradi, orqa va yuqoridan issiq havo chiqadi</b> (issiq havo yuqoriga ko‘tariladi). Kiritish ventilyatorlari chiqaruvchilardan biroz ko‘p bo‘lsa (musbat bosim), chang faqat filtrli teshiklardan kiradi. Kabellarni bog‘lab tartiblash ham havo yo‘lini ochadi.</p>
+
+  <h3>Haroratni nazorat qilish</h3>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Monitoring vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Nima ko‘rsatadi</th></tr></thead><tbody>
+    <tr><td>BIOS/UEFI (PC Health / H/W Monitor)</td><td>Bo‘sh holatdagi harorat, ventilyator aylanishi; fan egri chiziqlarini sozlash</td></tr>
+    <tr><td>Core Temp</td><td>Har bir yadro harorati, Tjmax ga masofa, yuklama</td></tr>
+    <tr><td>HWiNFO</td><td>Barcha sensorlar, joriy/minimal/maksimal qiymatlar, throttling bayroqlari, jurnalga yozish</td></tr>
+    <tr><td>Task Manager</td><td>Yuklama va joriy chastota (harorat — ayrim komponentlar uchun)</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Me’yor haqida</span><p>Aniq chegaralar protsessor modeliga bog‘liq: ishlab chiqaruvchi Tjmax ni e’lon qiladi (ko‘plab zamonaviy stol protsessorlarida 90–105 °C oralig‘ida). Amaliy mo‘ljal: <b>bo‘sh holatda</b> harorat xona haroratidan unchalik yuqori emas, <b>uzoq yuklamada</b> esa Tjmax gacha sezilarli zaxira qoladi va chastota bazaviydan pastga tushmaydi. Ba’zi zamonaviy protsessorlar ataylab Tjmax ga yaqin ishlab, maksimal chastotani ushlab turadi — bunday hollarda ishlab chiqaruvchi tavsiyasiga tayaning.</p></div>
+
+  <h3>Simulyator: issiqlik laboratoriyasi</h3>
+  <p>Protsessor yuklamasi, kuler turi, termopasta holati, chang, korpus havo oqimi va xona haroratini o‘zgartiring. Model soddalashtirilgan va o‘quv maqsadida: real raqamlar konkret protsessor va kulerga bog‘liq, ammo <b>omillarning yo‘nalishi va nisbiy ta’siri</b> to‘g‘ri ko‘rsatilgan.</p>
+  <div class="card" id="m05-th">
+    <h4 style="margin-top:0">:ik-olov: Issiqlik laboratoriyasi</h4>
+    <div class="m05-g">
+      <div class="m05-ctl">
+        <div><label for="m05-load">Protsessor yuklamasi: <span data-o="load"></span> %</label><input id="m05-load" type="range" min="0" max="100" value="100"></div>
+        <div><label for="m05-cool">Kuler</label><select id="m05-cool"><option value="0.42">Komplektdagi (box) kuler</option><option value="0.26" selected>Minorali havo kuleri</option><option value="0.2">AIO 240 mm</option><option value="2.5">Kuler ventilyatori to‘xtagan</option></select></div>
+        <div><label for="m05-paste">Termopasta</label><select id="m05-paste"><option value="1" selected>Yangi, yupqa qatlam</option><option value="1.3">Eski, qurigan</option><option value="1.12">Juda ko‘p surtilgan</option><option value="2.6">Yo‘q (yoki himoya plyonkasi olinmagan!)</option></select></div>
+        <div><label for="m05-dust">Chang darajasi: <span data-o="dust"></span>/5</label><input id="m05-dust" type="range" min="0" max="5" value="1"></div>
+        <div><label for="m05-air">Korpus havo oqimi</label><select id="m05-air"><option value="0" selected>Yaxshi (oldda kirish, orqada chiqish)</option><option value="6">O‘rtacha (faqat bitta ventilyator)</option><option value="12">Yomon (ventilyatorsiz, kabellar to‘sgan)</option></select></div>
+        <div><label for="m05-amb">Xona harorati: <span data-o="amb"></span> °C</label><input id="m05-amb" type="range" min="15" max="40" value="25"></div>
+      </div>
+      <div>
+        <div class="m05-gauge">
+          <div class="m05-tube"><div class="m05-fill"></div><div class="m05-mk" style="bottom:calc(100% * 100 / 120)">Tjmax 100</div></div>
+          <div><div class="m05-read">— °C</div><div class="m05-kv">
+            <span>Iste’mol:</span><b class="m05-p"></b><span>Chastota:</span><b class="m05-f"></b><span>Holat:</span><b class="m05-st"></b></div></div>
+        </div>
+        <div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm primary m05-fix" type="button">:ik-asbob: Xizmat ko‘rsatish</button><button class="btn sm m05-brk" type="button">:ik-ogoh: «Yozgi stsenariy»</button></div>
+      </div>
+    </div>
+    <div class="m05-box"><p class="m05-msg" style="margin:0"></p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-th'); if(!w) return;
+    function g(id){return document.getElementById('m05-'+id);}
+    var IDLE=12,MAXP=125,FMAX=4.8,FBASE=3.6,TJ=100;
+    function calc(){
+      var L=+g('load').value/100,R=+g('cool').value*(+g('paste').value)*(1+0.07*(+g('dust').value)),Tc=(+g('amb').value)+(+g('air').value);
+      var P=IDLE+MAXP*L,T=Tc+P*R,f=L>0?FMAX:1.2,thr=false,shut=false;
+      if(T>TJ){ var Pm=(TJ-Tc)/R; if(Pm<IDLE+5){shut=true;Pm=IDLE+5;} thr=true; var ratio=Math.max(0.15,(Pm-IDLE)/(P-IDLE)); f=Math.max(0.8,FMAX*Math.pow(ratio,0.5)); P=Pm; T=shut?TJ+5:TJ-1; }
+      return {T:T,P:P,f:f,thr:thr,shut:shut,L:L};
+    }
+    function upd(){
+      ['load','dust','amb'].forEach(function(k){w.querySelector('[data-o="'+k+'"]').textContent=g(k).value;});
+      var r=calc(),fill=w.querySelector('.m05-fill'),pct=Math.max(0,Math.min(100,r.T/120*100));
+      fill.style.height=pct+'%'; fill.style.background=r.T<70?'var(--ok)':(r.T<88?'var(--warn)':'var(--bad)');
+      w.querySelector('.m05-read').textContent=(r.shut?'>'+TJ:Math.round(r.T))+' °C'; w.querySelector('.m05-read').style.color=fill.style.background;
+      w.querySelector('.m05-p').textContent=Math.round(r.P)+' Vt';
+      w.querySelector('.m05-f').textContent=r.shut?'—':(r.L>0?r.f.toFixed(1)+' GGs':'1,2 GGs (bo‘sh)');
+      var st,msg;
+      if(r.shut){st='Avariyali o‘chish';msg=':ik-xato: Sovutish deyarli ishlamayapti — protsessor himoya uchun kompyuterni o‘chiradi. Kuler ventilyatori va termopastani darhol tekshiring!';}
+      else if(r.thr&&r.f<FBASE){st='Kuchli throttling';msg=':ik-ogoh: Harorat Tjmax ga yetdi va chastota bazaviy ('+FBASE+' GGs) dan ham pastga tushdi — foydalanuvchi buni «kompyuter qotyapti» deb sezadi. Eng katta ta’sir qilayotgan omilni toping.';}
+      else if(r.thr){st='Throttling';msg=':ik-info: Protsessor maksimal chastotani ushlab turolmayapti — boost chastota qisman yo‘qoldi. Sovutishni yaxshilash unumdorlikni qaytaradi.';}
+      else if(r.T>=85){st='Yuqori';msg=':ik-info: Hali chegara ichida, lekin zaxira kam: yozda yoki chang to‘planganda throttling boshlanishi mumkin.';}
+      else {st='Me’yorda';msg=':ik-ok: Harorat yaxshi, protsessor to‘liq chastotada ishlaydi.';}
+      w.querySelector('.m05-st').textContent=st; w.querySelector('.m05-msg').innerHTML=msg;
+    }
+    [].forEach.call(w.querySelectorAll('input,select'),function(i){i.addEventListener('input',upd);i.addEventListener('change',upd);});
+    w.querySelector('.m05-fix').addEventListener('click',function(){g('paste').value='1';g('dust').value='0';if(g('cool').value==='2.5')g('cool').value='0.26';if(g('air').value!=='0')g('air').value='0';upd();});
+    w.querySelector('.m05-brk').addEventListener('click',function(){g('load').value=100;g('cool').value='0.42';g('paste').value='1.3';g('dust').value=4;g('air').value='6';g('amb').value=36;upd();});
+    upd();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda sinang: bashorat qiling"><script type="application/json">
+  [{"t":"Faqat xona harorati","task":"<p>Simulyatorda yuklama 100 %, minorali kuler, yangi pasta, chang 1, yaxshi havo oqimi. Xona haroratini 25 °C dan 35 °C ga ko‘taring.</p>","predict":{"q":"Protsessor harorati qanchaga o‘zgaradi?","o":["Deyarli o‘zgarmaydi","Taxminan xona harorati qancha oshsa, shuncha oshadi","Ikki baravar oshadi","Pasayadi"],"a":1},"result":"Protsessor harorati ham taxminan 10 °C ga oshdi.","why":"Sovutish tizimi issiqlikni atrof havoga beradi: harorat «xona harorati + issiqlik quvvati × issiqlik qarshiligi». Xona isisa, butun egri chiziq yuqoriga siljiydi."},
+   {"t":"Himoya plyonkasi","task":"<p>«Termopasta» ro‘yxatidan «Yo‘q (yoki himoya plyonkasi olinmagan!)» ni tanlang.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","Harorat biroz oshadi","Harorat keskin oshib, throttling yoki o‘chish yuz beradi","Kompyuter tezlashadi"],"a":2},"result":"Yuklamada harorat Tjmax ga yetdi va protsessor chastotasini pasaytirdi (throttling) — kuchli kuler ham yordam bermadi.","why":"Yangi kuler tagligidagi plastik plyonka yoki pastasiz montaj — yig‘uvchilarning klassik xatosi. Havo bo‘shliqlari issiqlik o‘tkazishni keskin yomonlashtiradi."},
+   {"t":"Ventilyator to‘xtadi","task":"<p>Kuler ro‘yxatidan «Kuler ventilyatori to‘xtagan» ni tanlang va yuklamani 20 % dan 100 % gacha suring.</p>","predict":{"q":"Qaysi yuklamada muammo boshlanadi?","o":["Faqat 100 % da","Hatto o‘rtacha yuklamada ham harorat chegaraga yetadi","Hech qachon","Faqat bo‘sh holatda"],"a":1},"result":"O‘rtacha yuklamadayoq harorat chegaraga yetdi, katta yuklamada esa kuchli throttling: chastota bazaviy qiymatdan ham pastga tushdi.","why":"Radiator havo oqimisiz issiqlikni deyarli bera olmaydi. Shuning uchun platalar CPU_FAN aylanmasa ogohlantiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Operativ xotira" data-sub="5.3-mavzu">
+  <h2>Operativ xotiraning tuzilishi, ishlash tamoyillari va texnik holatini diagnostika qilish</h2>
+  <p class="lead-p">Telefoningizda o‘nta ilova ochiq bo‘lsa, ba’zilari «qayta yuklanib» qoladi — xotira yetmadi. Kompyuterda ham shunday: RAM — ishlayotgan hamma narsaning «ish stoli». Stol kichik bo‘lsa yoki unda «chuqurcha» (nosoz yacheyka) bo‘lsa, ish buziladi.</p>
+
+  <h3>Ishlash tamoyili</h3>
+  <p>Operativ xotira — <b>dinamik</b> xotira (DRAM). Har bir bit kichkina kondensatordagi zaryad sifatida saqlanadi va tranzistor orqali o‘qiladi. Zaryad asta-sekin «oqib ketadi», shu sabab xotira kontrolleri barcha yacheykalarni muntazam <b>qayta yangilaydi</b> (refresh). Elektr o‘chsa, ma’lumot yo‘qoladi — RAM <b>energiyaga bog‘liq</b> xotira.</p>
+
+  <h3>Modul turlari va DDR avlodlari</h3>
+  <div class="table-wrap"><div class="cap">5.4-jadval. DDR avlodlari (nominal kuchlanishlar — standart bo‘yicha)</div>
+  <table><thead><tr><th>Avlod</th><th>Nominal kuchlanish</th><th>O‘ziga xosliklari</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td>DDR3</td><td>1,5 V (DDR3L — 1,35 V)</td><td>Eski platformalar</td><td>Eski ofis kompyuterlari, noutbuklar</td></tr>
+    <tr><td>DDR4</td><td>1,2 V</td><td>Uzoq yillar asosiy standart bo‘lib keldi</td><td>Ko‘plab amaldagi kompyuterlar</td></tr>
+    <tr><td>DDR5</td><td>1,1 V</td><td>Modul ustida kuchlanish boshqaruvi (PMIC), har modulda ikkita mustaqil 32 bitli kichik kanal, yuqoriroq chastotalar</td><td>Zamonaviy platformalar</td></tr>
+  </tbody></table></div>
+  <p>Avlodlar <b>o‘zaro mos emas</b>: kalit kesigi (key notch) turli joyda. Stol kompyuterida — uzun <b>DIMM</b>, noutbukda — qisqa <b>SO-DIMM</b> modullar.</p>
+
+  <h3>Asosiy parametrlar</h3>
+  <div class="table-wrap"><div class="cap">5.5-jadval. RAM ko‘rsatkichlari</div>
+  <table><thead><tr><th>Parametr</th><th>Ma’nosi</th><th>Diagnostikadagi ahamiyati</th></tr></thead><tbody>
+    <tr><td>Hajm (GB)</td><td>Bir vaqtda saqlanadigan ma’lumot miqdori</td><td>Yetmasa — disk ishlatiladi, tizim sekinlashadi</td></tr>
+    <tr><td>Samarali chastota (MT/s)</td><td>Bir soniyadagi uzatishlar soni, masalan DDR4-3200, DDR5-5600</td><td>Plata/protsessor qo‘llab-quvvatlaydigan qiymatdan yuqori bo‘lsa, past chastotada ishlaydi</td></tr>
+    <tr><td>Taymingilar (CL va b.)</td><td>Kechikishlar, taktlarda</td><td>Haddan tashqari «tez» sozlamalar beqarorlik beradi</td></tr>
+    <tr><td>XMP / EXPO profili</td><td>Modulda yozilgan tezkor rejim sozlamalari</td><td>Yoqilganda xatolar chiqsa — profilni o‘chirib, standart rejimda tekshirish</td></tr>
+    <tr><td>Kanallar</td><td>Xotira kontrolleri bilan parallel yo‘llar</td><td>Noto‘g‘ri slot — bir kanalli rejim, unumdorlik pasayadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Pazl: modullarni to‘g‘ri slotlarga qo‘ying</h3>
+  <p>Ko‘p platalarda 4 ta slot protsessordan uzoqlashish tartibida <b>A1, A2, B1, B2</b> deb belgilangan. Ikki modul uchun qo‘llanmalarda ko‘pincha <b>A2 va B2</b> tavsiya etiladi (har kanalda bittadan). Slotni bosib modul qo‘ying yoki oling, so‘ng tekshiring. Har doim aniq plata qo‘llanmasiga qarang!</p>
+  <div class="card" id="m05-ram">
+    <div class="row"><span class="m05-task"></span><span class="m05-tag" style="margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted)"></span></div>
+    <div class="m05-board" style="margin-top:10px">
+      <div class="m05-cpu">CPU</div>
+      <div class="m05-slots">
+        <button class="m05-s a" type="button" data-s="A1"><i></i>A1</button>
+        <button class="m05-s a" type="button" data-s="A2"><i></i>A2</button>
+        <button class="m05-s b" type="button" data-s="B1"><i></i>B1</button>
+        <button class="m05-s b" type="button" data-s="B2"><i></i>B2</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m05-ck" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m05-nx" type="button">Keyingi vazifa ▶</button></div>
+    <div class="m05-box m05-out">Slotlarni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-ram'); if(!w) return;
+    var TK=[
+      {n:2,t:'1-vazifa: 2 ta 8 GB modulni ikki kanalli rejimda, qo‘llanma tavsiyasi bo‘yicha o‘rnating.',best:['A2','B2']},
+      {n:1,t:'2-vazifa: Diagnostika uchun bitta modul qoldiring (qo‘llanmalar ko‘pincha A2 ni tavsiya qiladi).',best:['A2']},
+      {n:4,t:'3-vazifa: To‘rtta bir xil modulni o‘rnating.',best:['A1','A2','B1','B2']},
+      {n:2,t:'4-vazifa: Talaba ikkala modulni A1 va A2 ga qo‘ygan edi. Xatoni tuzating — ikki kanalli rejim kerak.',best:['A2','B2'],pre:['A1','A2']}
+    ];
+    var ti=0,got=0,done={},S=[].slice.call(w.querySelectorAll('.m05-s')),out=w.querySelector('.m05-out');
+    function on(){return S.filter(function(s){return s.classList.contains('on');}).map(function(s){return s.getAttribute('data-s');});}
+    function load(){ var t=TK[ti]; S.forEach(function(s){s.classList.toggle('on',!!(t.pre&&t.pre.indexOf(s.getAttribute('data-s'))>=0));});
+      w.querySelector('.m05-task').textContent=t.t; w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' ball'; out.textContent='Slotlarni bosing.'; }
+    S.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on');});});
+    w.querySelector('.m05-ck').addEventListener('click',function(){ var t=TK[ti],o=on(),a=o.filter(function(x){return x[0]==='A';}).length,b=o.length-a;
+      var mode=o.length===0?'modul yo‘q':(a&&b?(a===b?'ikki kanalli (dual-channel)':'aralash (Flex) rejim'):'bir kanalli (single-channel)');
+      var ok,msg;
+      if(o.length!==t.n){ok=false;msg='Modullar soni '+t.n+' ta bo‘lishi kerak (hozir '+o.length+').';}
+      else if(t.n===1){ok=o[0]==='A2';msg=ok?'To‘g‘ri: bitta modul bilan bir kanalli rejim — diagnostikada me’yor.':'Ishlashi mumkin, lekin ko‘p qo‘llanmalar bitta modul uchun A2 ni tavsiya qiladi.';}
+      else if(t.n===4){ok=true;msg='Hamma slot band: ikki kanal, har kanalda 2 modul. Eslatma: 4 modulda maksimal barqaror chastota ba’zan pasayadi.';}
+      else{ var best=o.sort().join()==='A2,B2'; ok=a===1&&b===1; msg=best?'Mukammal: A2 + B2 — har kanalda bittadan, qo‘llanma tavsiyasi.':(ok?'Ikki kanalli rejim ishlaydi, lekin ko‘p platalar ikki modul uchun A2 + B2 ni tavsiya qiladi (signal sifati uchun).':'Ikkala modul bitta kanalda — bir kanalli rejim, o‘tkazuvchanlik kamroq.'); }
+      if(ok&&!done[ti]){done[ti]=1;got++;}
+      out.innerHTML=(ok?':ik-ok: ':':ik-yoq: ')+'<b>Rejim: '+mode+'.</b> '+msg;
+      w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' ball';
+      if(window.KG) window.KG.setScore('m05-ram',got,TK.length,'RAM slot pazli'); });
+    w.querySelector('.m05-nx').addEventListener('click',function(){ ti=(ti+1)%TK.length; load(); });
+    load();
+  })();
+  </script>
+
+  <h3>RAM diagnostikasi</h3>
+  <div class="table-wrap"><div class="cap">5.6-jadval. Xotira tekshiruvi usullari</div>
+  <table><thead><tr><th>Usul</th><th>Qanday bajariladi</th><th>Nima beradi</th></tr></thead><tbody>
+    <tr><td>Ma’lumotni o‘qish</td><td>CPU-Z (<b>Memory</b> va <b>SPD</b> yorliqlari), Task Manager → Xotira</td><td>Hajm, tur, joriy chastota, kanal rejimi, band slotlar, modul ishlab chiqaruvchisi</td></tr>
+    <tr><td>Windows xotira diagnostikasi</td><td><code>mdsched</code> → qayta yuklashda test</td><td>Tez boshlang‘ich tekshiruv</td></tr>
+    <tr><td>MemTest86</td><td>Fleshkadan yuklab, bir necha to‘liq o‘tish</td><td>Chuqur test; bitta xato ham nosozlik belgisi</td></tr>
+    <tr><td>Birma-bir sinash</td><td>Har bir modulni alohida, ma’lum soz slotda</td><td>Aynan qaysi modul yoki slot nosozligini aniqlash</td></tr>
+    <tr><td>Profilni o‘chirish</td><td>BIOS da XMP/EXPO ni o‘chirib qayta test</td><td>Muammo modulda emas, haddan tashqari sozlamada ekanini ajratish</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Kontakt muammosi</span><p>Ba’zan RAM nosoz emas, kontaktlari oksidlangan yoki modul oxirigacha kirmagan bo‘ladi. Modulni chiqarib, kontaktlarni quruq, toza mato yoki izopropil spirti bilan artib, ikkala qulf «chiq» etib yopilguncha bosib qayta o‘rnating.</p></div>
+</section>
+
+<section class="sec" data-toc="Qizib ketishni bartaraf etish" data-sub="5.4-mavzu">
+  <h2>Kompyuter komponentlarining ortiqcha qizib ketish sabablari va issiqlik muammolarini bartaraf etish</h2>
+  <p class="lead-p">Qizib ketish — servis ustaxonalarida eng ko‘p uchraydigan shikoyatlardan biri, ayniqsa noutbuklarda va issiq mavsumda. Yaxshi xabar: ko‘pincha uni bartaraf etish arzon va oddiy.</p>
+
+  <h3>Asosiy sabablar</h3>
+  <div class="table-wrap"><div class="cap">5.7-jadval. Qizib ketish sabablari va belgilar</div>
+  <table><thead><tr><th>Sabab</th><th>Belgisi</th><th>Bartaraf etish</th></tr></thead><tbody>
+    <tr><td>Chang (radiator, ventilyator, filtrlar)</td><td>Harorat oylar davomida asta oshib boradi, shovqin kuchayadi</td><td>Siqilgan havo va cho‘tka bilan tozalash, filtrlarni yuvish/quritish</td></tr>
+    <tr><td>Qurigan termopasta</td><td>Tozalashdan keyin ham yuklamada harorat tez ko‘tariladi</td><td>Eski pastani spirt bilan tozalab, yangi yupqa qatlam surtish</td></tr>
+    <tr><td>Ventilyator yoki nasos nosozligi</td><td>Aylanish 0 yoki juda past, g‘ijirlash; AIO da nasos shovqini yoki aylanishi yo‘q</td><td>Ulanish va BIOS sozlamasini tekshirish, almashtirish</td></tr>
+    <tr><td>Noto‘g‘ri o‘rnatilgan kuler</td><td>Yangi yig‘ilgan kompyuterda yuqori harorat</td><td>Himoya plyonkasini olish, mahkamlash bosimini teng taqsimlash</td></tr>
+    <tr><td>Yomon korpus havo oqimi</td><td>Hamma komponentlar issiq, korpus ichi qizigan</td><td>Kirish/chiqish ventilyatorlari, kabellarni tartiblash</td></tr>
+    <tr><td>Yuqori atrof harorati, noto‘g‘ri joylashuv</td><td>Yozda yoki devorga taqab qo‘yilganda</td><td>Ventilyatsiya teshiklarini ochish, issiqlik manbalaridan uzoqlashtirish</td></tr>
+    <tr><td>Noutbukni yumshoq yuzada ishlatish</td><td>Pastdagi kirish teshiklari yopiladi</td><td>Qattiq yuza, sovutuvchi taglik</td></tr>
+    <tr><td>Haddan tashqari overklok yoki kuchlanish</td><td>Kuler yetarli bo‘lsa ham harorat yuqori</td><td>BIOS da standart sozlamalarga qaytarish</td></tr>
+    <tr><td>Dasturiy yuklama (yashirin jarayonlar, zararli dastur)</td><td>Bo‘sh turganda ham yuklama va harorat yuqori</td><td>Task Manager da jarayonlarni tekshirish, antivirus</td></tr>
+  </tbody></table></div>
+
+  <h3>Bartaraf etish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">O‘lchash</div>HWiNFO/Core Temp: bo‘sh holat va 10–15 daqiqalik yuklama, chastota va throttling belgisi. «Oldin» qiymatlarini yozib oling.</li>
+    <li><div class="st-title">Dasturiy sababni istisno qilish</div>Bo‘sh holatda yuklama nega yuqori? Task Manager, avtoyuklanish, antivirus.</li>
+    <li><div class="st-title">Xavfsiz tayyorgarlik</div>O‘chirish, vilkani chiqarish, ESD, noutbukda — akkumulyatorni uzish (ishlab chiqaruvchi qo‘llanmasi bo‘yicha).</li>
+    <li><div class="st-title">Tozalash</div>Ventilyatorlarni ushlab turib siqilgan havo, radiator qovurg‘alari, filtrlar.</li>
+    <li><div class="st-title">Termopastani yangilash</div>Eski pastani to‘liq olib tashlash, yangisini yupqa qatlam, kulerni teng bosim bilan mahkamlash.</li>
+    <li><div class="st-title">Havo oqimini tartibga solish</div>Ventilyator yo‘nalishi, kabellar, fan egri chiziqlari (BIOS).</li>
+    <li><div class="st-title">Qayta o‘lchash va hisobot</div>Xuddi o‘sha test bilan «keyin» qiymatlari; farqni hisobotga yozish.</li>
+  </ol>
+  <div class="w-order" data-title="Termopastani almashtirish tartibi" data-desc="Kuler va termopastani yangilash qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kompyuterni o‘chirib, vilkani chiqarish va ESD himoyasini taqish","Kuler ventilyator kabelini CPU_FAN dan uzish","Kulerni mahkamlagichlarini navbatma-navbat bo‘shatib, ehtiyotkorlik bilan olish","Eski pastani protsessor va kuler tagligidan spirt bilan to‘liq tozalash","Yangi pastani yupqa qatlam (yoki o‘rtaga kichik tomchi) qo‘yish","Kulerni o‘rnatib, vintlarni diagonal tartibda teng tortish va kabelni qayta ulash","Stress-test bilan haroratni tekshirib, natijani yozish"]
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>PGA protsessorlarda (masalan, AM4) eski pasta yopishqoq bo‘lsa, kuler bilan birga protsessor uyadan «sug‘urilib» chiqishi va oyoqchalari egilishi mumkin. Kulerni olishdan oldin bir necha daqiqa yuklama berib pastani isitish yoki kulerni ehtiyotkorlik bilan burab ajratish tavsiya etiladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Yangi kuler tagligidagi himoya plyonkasini olmaslik</td><td>Kuchli qizish, throttling</td><td>O‘rnatishdan oldin tagligini tekshirish</td></tr>
+    <tr><td>Termopastani juda qalin surtish yoki protsessor atrofiga oqizish</td><td>Issiqlik o‘tkazish yomonlashadi, iflos ish (o‘tkazuvchan pastalarda xavfli)</td><td>Yupqa, tekis qatlam</td></tr>
+    <tr><td>Kuler ventilyatorini CPU_FAN emas, boshqa ulagichga ulash</td><td>Plata ogohlantiradi yoki aylanish to‘g‘ri boshqarilmaydi</td><td>CPU_FAN (yoki AIO nasosi uchun AIO_PUMP)</td></tr>
+    <tr><td>DDR4 va DDR5 ni adashtirish, modulni majburlab kiritish</td><td>Slot va modul shikastlanadi</td><td>Kalit kesigini tekshirish</td></tr>
+    <tr><td>Ikki modulni bitta kanalga qo‘yish</td><td>Bir kanalli rejim — unumdorlik pasayadi</td><td>Qo‘llanma bo‘yicha (ko‘pincha A2 + B2)</td></tr>
+    <tr><td>Harorat muammosini faqat ventilyator tezligini oshirib «hal qilish»</td><td>Shovqin, sabab (chang, pasta) qoladi</td><td>Ildiz sababni topish</td></tr>
+    <tr><td>Turli parametrli modullarni aralashtirish va XMP ni yoqish</td><td>Beqarorlik, BSOD</td><td>Bir xil to‘plam (kit); muammoda — standart rejim</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Protsessor pasporti: uya, yadro/oqim, bazaviy/boost chastota, kesh, TDP, Tjmax, grafika.</li>
+    <li>Issiqlik yo‘li: kristall → qopqoq → pasta → radiator → havo → korpusdan tashqari.</li>
+    <li>Sovutish: passiv, box, minorali havo, AIO, maxsus kontur; havo oqimi — old/pastdan kirish, orqa/yuqoridan chiqish.</li>
+    <li>Throttling — qizish yoki quvvat cheklovi sababli chastotaning pasayishi.</li>
+    <li>RAM: DRAM, regeneratsiya; DDR3/4/5 mos emas; hajm, MT/s, taymingi, XMP/EXPO, kanallar (A2 + B2).</li>
+    <li>Qizish sabablari: chang, pasta, ventilyator/nasos, montaj, havo oqimi, atrof, overklok, dasturiy yuklama.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-quyosh:</span><b>Andijon yozi</b>Xona +35 °C bo‘lsa, protsessor ham shuncha «yuqoridan» boshlaydi. Yozdan oldin profilaktik tozalash — eng arzon «konditsioner».</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Talabaning noutbuki</b>Yotoqda, ko‘rpa ustida ishlatilgan noutbuk pastdagi teshiklardan havo ololmaydi — qizish va sekinlashish kafolatlangan.</div>
+    <div><span class="e">:ik-oyin:</span><b>Geymer kompyuteri</b>O‘yinda FPS «tushib ketyaptimi»? HWiNFO da throttling bayrog‘iga qarang — ko‘pincha aybdor issiqlik.</div>
+    <div><span class="e">:ik-video:</span><b>Render fermasi</b>Soatlab 100 % yuklama — AIO yoki kuchli minorali kuler, toza filtrlar va harorat jurnali majburiy.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Termopasta qancha qalin bo‘lsa, sovutish shuncha yaxshi.","a":false,"e":"Pasta faqat mikro-bo‘shliqlarni to‘ldirishi kerak; qalin qatlam issiqlik qarshiligini oshiradi."},
+   {"s":"Throttling — protsessorning o‘zini himoya qilish mexanizmi.","a":true,"e":"Harorat yoki quvvat chegarasiga yetganda chastota pasayadi."},
+   {"s":"DDR5 modulini DDR4 slotiga o‘rnatish mumkin.","a":false,"e":"Kalit kesigi boshqacha — mos emas."},
+   {"s":"Ikki modul turli kanallarda bo‘lsa, ikki kanalli rejim ishlaydi.","a":true,"e":"Masalan, A2 + B2."},
+   {"s":"AIO nasosi to‘xtasa, harorat sekin va bilinmas oshadi.","a":false,"e":"Suyuqlik aylanmasa, issiqlik radiatorga yetmaydi — harorat juda tez ko‘tariladi."},
+   {"s":"Suyuq metall termointerfeysi elektr tokini o‘tkazadi.","a":true,"e":"Shu sabab u bilan ishlash alohida ehtiyotkorlik talab qiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"TDP nimani bildiradi?","o":["Sovutish tizimi uchun hisobiy issiqlik quvvatini","Protsessorning maksimal chastotasini","Kesh hajmini","Uya turini"],"a":0,"e":"Thermal Design Power — vattlarda."},
+   {"q":"Tjmax ga yaqinlashganda protsessor nima qiladi?","o":["Chastotani pasaytiradi (throttling), oshsa — o‘chadi","Chastotani oshiradi","Yadrolarni qo‘shadi","Keshni tozalaydi"],"a":0,"e":"O‘zini himoya qilish mexanizmi."},
+   {"q":"Issiqlik yo‘lida termopastaning vazifasi:","o":["Qopqoq va radiator orasidagi mikro-bo‘shliqlarni to‘ldirish","Protsessorni elektr bilan ta’minlash","Ventilyatorni moylash","Radiatorni mahkamlash"],"a":0,"e":"Havo yomon issiqlik o‘tkazadi — pasta uni siqib chiqaradi."},
+   {"q":"Klassik korpus havo oqimi sxemasi:","o":["Old/pastdan kirish, orqa/yuqoridan chiqish","Hamma ventilyator ichkariga","Hamma ventilyator tashqariga","Faqat yon panel"],"a":0,"e":"Issiq havo yuqoriga ko‘tariladi — tabiiy konveksiyaga mos."},
+   {"q":"Yangi yig‘ilgan kompyuterda protsessor yuklamada darhol chegaraga yetadi. Eng ehtimoliy sabab:","o":["Kuler tagligidagi himoya plyonkasi olinmagan yoki pasta yo‘q","Monitor rezolyutsiyasi yuqori","Klaviatura simli","Disk to‘la"],"a":0,"e":"Yig‘ishdagi klassik xato."},
+   {"q":"DRAM nima uchun muntazam qayta yangilanadi (refresh)?","o":["Kondensatordagi zaryad asta yo‘qoladi","Disk sekin","Protsessor qiziydi","Elektr tejash uchun"],"a":0,"e":"Dinamik xotira — zaryad oqib ketadi."},
+   {"q":"DDR4 ning nominal kuchlanishi:","o":["1,2 V","1,5 V","3,3 V","12 V"],"a":0,"e":"DDR3 — 1,5 V, DDR4 — 1,2 V, DDR5 — 1,1 V."},
+   {"q":"Ikki modul uchun ko‘p qo‘llanmalar tavsiya etadigan slotlar (A1, A2, B1, B2 tartibida):","o":["A2 va B2","A1 va A2","B1 va B2","A1 va B1 faqat"],"a":0,"e":"Har kanalda bittadan, protsessordan uzoqroq slotlar."},
+   {"q":"RAM ni chuqur tekshirish uchun eng mos vosita:","o":["MemTest86","CrystalDiskMark","Paint","ping"],"a":0,"e":"OT dan tashqarida yuklanib, xotirani to‘liq tekshiradi."},
+   {"q":"Bo‘sh turgan kompyuterda protsessor yuklamasi va harorati yuqori. Birinchi qadam:","o":["Task Manager da jarayonlarni tekshirish","Termopastani darhol almashtirish","Yangi kuler sotib olish","RAM ni olib tashlash"],"a":0,"e":"Avval dasturiy yuklamani (yashirin jarayon, zararli dastur) istisno qiling."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Protsessorning asosiy qismlarini sanab bering.</summary><p>Yadrolar (ALU, boshqaruv, L1/L2 kesh), umumiy L3 kesh, xotira kontrolleri, PCIe va chipset aloqasi, ko‘p modellarda grafik yadro; ustida issiqlik tarqatuvchi qopqoq.</p></details>
+    <details class="qa"><summary>Protsessorning qaysi ko‘rsatkichlari texnik xizmatda muhim?</summary><p>Uya, yadro/oqim, bazaviy va boost chastota, kesh, TDP, Tjmax, integrallashgan grafika.</p></details>
+    <details class="qa"><summary>Issiqlik kristalldan korpus tashqarisigacha qanday yo‘l bosadi?</summary><p>Kristall → qopqoq (IHS) → termointerfeys → radiator (issiqlik quvurlari) → ventilyator havo oqimi → korpus ventilyatsiyasi.</p></details>
+    <details class="qa"><summary>Havo va suyuqlik bilan sovutishni taqqoslang.</summary><p>Havo — sodda, ishonchli, suyuqliksiz; AIO — yuqori samaradorlik, ammo nasos va shlanglar qo‘shimcha nosozlik nuqtasi.</p></details>
+    <details class="qa"><summary>Protsessor harorati qaysi vositalar bilan nazorat qilinadi va throttling qanday aniqlanadi?</summary><p>BIOS, Core Temp, HWiNFO, Task Manager. Yuklamada chastotaning pasayishi va HWiNFO dagi throttling belgilari.</p></details>
+    <details class="qa"><summary>DRAM qanday ishlaydi va nega elektr o‘chganda ma’lumot yo‘qoladi?</summary><p>Har bir bit kondensator zaryadi sifatida saqlanadi va muntazam yangilanadi; quvvat bo‘lmasa zaryad saqlanmaydi.</p></details>
+    <details class="qa"><summary>DDR3, DDR4, DDR5 ning farqlari nimada?</summary><p>Kuchlanish (1,5 / 1,2 / 1,1 V), chastotalar, DDR5 da modul ustidagi PMIC va ikkita kichik kanal; kalit kesigi turli — o‘zaro mos emas.</p></details>
+    <details class="qa"><summary>Ikki kanalli rejim nima va uni qanday ta’minlash mumkin?</summary><p>Modullar ikki kanalga taqsimlanib, o‘tkazuvchanlik oshadi. Modullar qo‘llanmadagi slotlarga (ko‘pincha A2 + B2) qo‘yiladi.</p></details>
+    <details class="qa"><summary>Operativ xotira qanday diagnostika qilinadi?</summary><p>CPU-Z/Task Manager da parametrlarni o‘qish, mdsched, MemTest86, modullarni birma-bir sinash, XMP/EXPO ni o‘chirib qayta test.</p></details>
+    <details class="qa"><summary>Qizib ketishning asosiy sabablari va bartaraf etish tartibi qanday?</summary><p>Chang, qurigan pasta, ventilyator/nasos, montaj xatosi, havo oqimi, atrof harorati, overklok, dasturiy yuklama. Tartib: o‘lchash → dasturiy sababni istisno → xavfsiz tayyorgarlik → tozalash → pasta → havo oqimi → qayta o‘lchash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«Markaziy protsessorning asosiy texnik xususiyatlari»</b> (2 soat), <b>«Kompyuter sovitish tizimlari va ularning turlari»</b> (2 soat) va <b>«Operativ xotira va uning asosiy texnik xususiyatlari»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringizda CPU-Z bilan protsessor va xotira ma’lumotlarini, Core Temp yoki HWiNFO bilan bo‘sh va yuklama haroratlarini qayd eting.</li>
+    <li>Natijalarni 5.1 va 5.5-jadvallardagi ko‘rsatkichlar bilan solishtirib, qisqa xulosa yozing.</li>
+    <li>Variantingiz bo‘yicha topshiriqni bajaring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["O‘z kompyuteringiz protsessori pasporti: barcha asosiy ko‘rsatkichlar va ularning ma’nosi (CPU-Z ekran rasmlari bilan).","Protsessor harorati monitoringi: bo‘sh holat, 10 daqiqalik yuklama va natijalar tahlili (Core Temp/HWiNFO).","Havo kulerlari: box, minorali, past profilli — tuzilishi, afzallik va kamchiliklari.","AIO va maxsus suyuq sovutish: tuzilishi, texnik xizmat va xavflar.","Termointerfeyslar: pasta, prokladka, suyuq metall — qiyosiy jadval va qo‘llash qoidalari.","Korpus havo oqimi: o‘z kompyuteringiz uchun sxema va yaxshilash takliflari.","DDR3, DDR4, DDR5: kuchlanish, tezlik, o‘ziga xosliklar bo‘yicha qiyosiy jadval.","Operativ xotira chastotasi, taymingi va XMP/EXPO profillari: ular nimaga ta’sir qiladi?","Ikki kanalli rejim: o‘z platangiz (yoki tanlangan model) qo‘llanmasidagi slotlar tavsiyasi va sxemasi.","MemTest86 bilan RAM ni tekshirish yo‘riqnomasi (fleshka tayyorlashdan natijani o‘qishgacha).","Noutbukni qizib ketishdan himoyalash: foydalanuvchi uchun 10 ta amaliy tavsiya va asoslash.","«Yozgi profilaktika»: kompyuter sinfi uchun qizishning oldini olish rejasini tuzing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Texnik ma’lumotlar to‘g‘ri, o‘lchovlar ekran rasmi yoki jadval bilan tasdiqlangan</td><td>2</td></tr>
+    <tr><td>Natijalar me’yor bilan solishtirilgan va to‘g‘ri talqin qilingan</td><td>1</td></tr>
+    <tr><td>Texnik xizmat bo‘yicha amaliy tavsiyalar asoslangan</td><td>1</td></tr>
+    <tr><td>Aniq va tushunarli rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Protsessor</b>Yadrolar, kesh, xotira kontrolleri, grafika; pasporti — uya, chastota, TDP, Tjmax.</div>
+    <div><b>Issiqlik yo‘li</b>Kristall → qopqoq → pasta → radiator → havo: eng zaif halqa haroratni belgilaydi.</div>
+    <div><b>Sovutish</b>Passiv, box, minorali, AIO, maxsus kontur — har biriga o‘z xizmati.</div>
+    <div><b>Nazorat</b>Core Temp, HWiNFO, BIOS; yuklamada o‘lchang, throttlingni kuzating.</div>
+    <div><b>RAM</b>DRAM va regeneratsiya; DDR avlodlari mos emas; hajm, MT/s, taymingi, profil.</div>
+    <div><b>Kanallar</b>Modullar qo‘llanma bo‘yicha (ko‘pincha A2 + B2) — ikki kanalli rejim.</div>
+    <div><b>Diagnostika</b>CPU-Z, mdsched, MemTest86, birma-bir sinash, profilni o‘chirish.</div>
+    <div><b>Qizish</b>Chang, pasta, ventilyator, montaj, havo oqimi — o‘lchang, tozalang, qayta o‘lchang.</div>
+  </div>
+</section>

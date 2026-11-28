@@ -1,0 +1,494 @@
+<!--meta
+{
+  "lead": "Shifokor organizmni bilmasa, tashxis qo‘ya olmaydi. Usta ham kompyuter «organlari» bir-biri bilan qanday bog‘langanini bilmasa, nosozlikni topolmaydi: quvvat manbaidagi muammo protsessorni «kasal» qilib ko‘rsatishi, chang esa diskni sekinlashtirishi mumkin. Bu darsda kompyuter arxitekturasini <b>texnik xizmat ko‘zi bilan</b> ko‘rib chiqasiz, texnik holatni baholash usullari va mezonlarini o‘rganasiz hamda profilaktik, tiklovchi va bashoratli xizmatni farqlashni mashq qilasiz.",
+  "goals": [
+    "fon Neyman arxitekturasi va zamonaviy shaxsiy kompyuterning blok-sxemasini chizib, tushuntira olasiz",
+    "buyruq sikli, xotira iyerarxiyasi va komponentlarning o‘zaro bog‘liqligini nosozliklar misolida izohlay olasiz",
+    "texnik holatni baholashning organoleptik, dasturiy, o‘lchov va almashtirish usullarini farqlay olasiz",
+    "harorat, kuchlanish, SMART, xatolar jurnali kabi diagnostika mezonlari bo‘yicha qurilma holatiga baho bera olasiz",
+    "profilaktik, tiklovchi va bashoratli texnik xizmatni farqlab, ularga misol keltira olasiz",
+    "kichik tashkilot uchun texnik xizmat jadvalini va murojaatlar tartibini tuza olasiz"
+  ],
+  "z": "Tizimni yaxlit ko‘ring",
+  "pyto": "Bitta qism buzilsa, belgi butunlay boshqa joyda chiqishi mumkin. Shuning uchun bugungi «bog‘liqlik simulyatori»da qismlarni ataylab «sindirib» ko‘ring — qaysi zanjir uzilishini kuzating."
+}
+-->
+<style>
+  .m02-svg text{font-family:var(--f-body)} .m02-svg .t{fill:var(--text)} .m02-svg .m{fill:var(--muted)} .m02-svg .ln{stroke:var(--line-2)}
+  #m02-dep svg{width:100%;height:auto;display:block}
+  #m02-dep .m02-n{cursor:pointer}
+  #m02-dep .m02-n rect{fill:rgba(52,211,153,.16);stroke:var(--ok);stroke-width:1.8;transition:.25s}
+  #m02-dep .m02-n.off rect{fill:rgba(251,113,133,.25);stroke:var(--bad)}
+  #m02-dep .m02-n.root rect{fill:rgba(251,113,133,.45);stroke:var(--bad);stroke-width:3}
+  #m02-dep .m02-n text{font:600 11.5px var(--f-body);fill:var(--text);pointer-events:none}
+  #m02-dep .m02-e{stroke:var(--ok);stroke-width:2;fill:none;opacity:.7;transition:.25s}
+  #m02-dep .m02-e.off{stroke:var(--bad);stroke-dasharray:5 4;opacity:.9}
+  .m02-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
+  .m02-box p{margin:.35rem 0 0}
+  #m02-hl .m02-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  #m02-hl label{display:block;font-weight:600;font-size:.93rem;margin-bottom:3px}
+  #m02-hl input[type=range]{width:100%}
+  #m02-hl .m02-c{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface);margin-top:6px;font-size:.9rem}
+  #m02-hl .m02-d{width:12px;height:12px;border-radius:50%;flex:none}
+  #m02-hl .m02-v{font:800 1.35rem var(--f-display)}
+  #m02-so .m02-items{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  #m02-so .m02-it{padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-size:.92rem;user-select:none;max-width:100%}
+  #m02-so .m02-it.sel{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(250,204,21,.35)}
+  #m02-so .m02-it.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+  #m02-so .m02-it.no{border-color:var(--bad);background:rgba(251,113,133,.14)}
+  #m02-so .m02-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  #m02-so .m02-bin{border:2px dashed var(--line-2);border-radius:12px;padding:10px;min-height:120px;cursor:pointer;transition:.2s}
+  #m02-so .m02-bin:hover{border-color:var(--accent)}
+  #m02-so .m02-bin h5{margin:0 0 6px;font:700 .95rem var(--f-display);color:var(--accent)}
+  #m02-so .m02-bin small{display:block;color:var(--muted);margin-bottom:6px}
+  #m02-so .m02-bin .m02-it{display:block;margin-top:6px}
+</style>
+
+<div class="hook"><b class="q">Nega «protsessor qiziyapti» degan shikoyatda ba’zan aybdor — quvvat manbai?</b><p>Chunki kompyuterda hech bir qism yolg‘iz ishlamaydi. Protsessor kuchlanishni ona plata orqali quvvat manbaidan oladi, ma’lumotni xotiradan, buyruqlarni diskdagi dasturlardan. Zanjirning bitta halqasi zaiflashsa, belgi boshqa joyda ko‘rinadi. Bugun shu zanjirni — <b>arxitekturani</b> — ustaning ko‘zi bilan o‘rganamiz va kompyuter «sog‘ligini» qanday o‘lchashni bilib olamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Kompyuter arxitekturasi","d":"Kompyuterning asosiy qismlari, ularning vazifalari va o‘zaro bog‘lanish tamoyillarining umumiy tavsifi."},
+   {"t":"Fon Neyman arxitekturasi","d":"Dastur va ma’lumotlar bitta umumiy xotirada saqlanadigan, protsessor ularni ketma-ket o‘qib bajaradigan kompyuter tuzilishi."},
+   {"t":"Shina (bus)","d":"Komponentlar orasida ma’lumot, manzil va boshqaruv signallarini uzatuvchi umumiy aloqa yo‘li. Zamonaviy misol — PCI Express."},
+   {"t":"Chipset (PCH)","d":"Ona platadagi mikrosxema(lar) to‘plami: protsessorni SATA, USB, qo‘shimcha PCIe liniyalari, tarmoq va audio bilan bog‘laydi."},
+   {"t":"Buyruq sikli (instruction cycle)","d":"Protsessorning takrorlanuvchi ishi: buyruqni olish (fetch) → dekodlash (decode) → bajarish (execute) → natijani yozish."},
+   {"t":"Xotira iyerarxiyasi","d":"Registrlar → kesh → RAM → SSD/HDD: yuqoriga chiqqan sari tezroq, kichikroq va qimmatroq xotira."},
+   {"t":"Tor joy (bottleneck)","d":"Butun tizim tezligini cheklayotgan eng sust komponent. Masalan, kuchli protsessorli kompyuterda sekin HDD."},
+   {"t":"Diagnostika mezoni","d":"Texnik holatni baholash uchun o‘lchanadigan ko‘rsatkich va uning ruxsat etilgan chegaralari: harorat, kuchlanish, xatolar soni, SMART atributlari."},
+   {"t":"Bashoratli xizmat (predictive maintenance)","d":"Qurilma holatini doimiy kuzatib, ko‘rsatkichlar yomonlasha boshlaganda — buzilishdan oldin — aralashish."},
+   {"t":"SLA (Service Level Agreement)","d":"Xizmat darajasi kelishuvi: murojaatga qancha vaqtda javob berilishi va muammo qancha vaqtda hal qilinishi kafolati."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Arxitektura va qismlar" data-sub="2.1-mavzu">
+  <h2>Kompyuter tizimlarining arxitekturasi va asosiy tarkibiy qismlari</h2>
+  <p class="lead-p">Shahar xaritasini eslang: mahallalar (komponentlar), ularni bog‘lovchi ko‘chalar (shinalar) va chorrahalar (kontrollerlar). Arxitektura — kompyuterning aynan shunday «shahar rejasi».</p>
+
+  <h3>Fon Neyman g‘oyasi</h3>
+  <p>1945-yilda Jon fon Neyman va hamkasblari tavsiflagan tuzilish bugungi deyarli barcha umumiy maqsadli kompyuterlarning asosida yotadi. Uning asosiy tamoyillari:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Saqlanadigan dastur</h4><p>Dastur ham, ma’lumot ham bitta xotirada saqlanadi. Dasturni almashtirish uchun simlarni qayta ulash shart emas — boshqa dasturni yuklash kifoya.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Ikkilik kodlash</h4><p>Buyruqlar ham, ma’lumotlar ham 0 va 1 lar ko‘rinishida ifodalanadi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Ketma-ket bajarish</h4><p>Protsessor buyruqlarni xotiradan birin-ketin o‘qib bajaradi (keyingi buyruq manzilini maxsus registr saqlaydi).</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Manzillanuvchi xotira</h4><p>Xotiraning har bir yacheykasi o‘z manziliga ega va unga to‘g‘ridan-to‘g‘ri murojaat qilish mumkin.</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg class="m02-svg" viewBox="0 0 720 260" role="img" aria-label="Fon Neyman arxitekturasi">
+      <g font-size="13" text-anchor="middle">
+        <rect x="250" y="20" width="220" height="110" rx="14" fill="rgba(74,222,128,.12)" stroke="#4ADE80" stroke-width="2"/>
+        <text class="t" x="360" y="42" font-weight="700">Markaziy protsessor</text>
+        <rect x="266" y="54" width="90" height="60" rx="8" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="311" y="80">Boshqaruv</text><text class="t" x="311" y="96">qurilmasi</text>
+        <rect x="364" y="54" width="90" height="60" rx="8" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="409" y="80">ALU</text><text class="m" x="409" y="96" font-size="11">+ registrlar</text>
+        <rect x="40" y="40" width="150" height="70" rx="12" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="115" y="72" font-weight="700">Kiritish</text><text class="m" x="115" y="90" font-size="11">klaviatura, skaner</text>
+        <rect x="530" y="40" width="150" height="70" rx="12" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="605" y="72" font-weight="700">Chiqarish</text><text class="m" x="605" y="90" font-size="11">monitor, printer</text>
+        <rect x="250" y="170" width="220" height="64" rx="12" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="360" y="198" font-weight="700">Xotira</text><text class="m" x="360" y="216" font-size="11">dastur + ma’lumot birga</text>
+      </g>
+      <g stroke-width="3" fill="none">
+        <path d="M190 75 L250 75" stroke="#60A5FA"/><path d="M470 75 L530 75" stroke="#60A5FA"/>
+        <path d="M335 130 L335 170" stroke="#A78BFA"/><path d="M385 170 L385 130" stroke="#A78BFA"/>
+      </g>
+      <text class="m" x="430" y="155" font-size="11">shina: ma’lumot · manzil · boshqaruv</text>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> Fon Neyman arxitekturasi: protsessor, xotira, kiritish-chiqarish va ularni bog‘lovchi shinalar</figcaption>
+  </figure>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Dastur va ma’lumotlar uchun <b>alohida</b> xotira va shinalar ishlatilgan tuzilish <b>Garvard arxitekturasi</b> deyiladi. U ko‘plab mikrokontrollerlarda qo‘llanadi. Zamonaviy protsessorlarda esa ikkalasi aralash: birinchi darajali kesh buyruqlar va ma’lumotlar uchun alohida (Garvard g‘oyasi), asosiy xotira esa umumiy (fon Neyman g‘oyasi).</p></div>
+
+  <h3>Zamonaviy shaxsiy kompyuterning blok-sxemasi</h3>
+  <p>Bugungi PK da klassik sxema ancha o‘zgargan: xotira kontrolleri va videokarta uchun PCIe liniyalari protsessorning o‘ziga ko‘chgan, qolgan qurilmalar esa <b>chipset</b> orqali ulanadi. Usta uchun bu muhim: qaysi qurilma qayerga ulanganini bilsangiz, nosozlik joyini tezroq topasiz.</p>
+  <figure class="fig">
+    <svg class="m02-svg" viewBox="0 0 720 300" role="img" aria-label="Zamonaviy PK blok-sxemasi">
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="270" y="20" width="180" height="76" rx="12" fill="rgba(74,222,128,.14)" stroke="#4ADE80" stroke-width="2"/><text class="t" x="360" y="50" font-weight="700">Protsessor (CPU)</text><text class="m" x="360" y="68" font-size="11">yadrolar · kesh · xotira kontrolleri</text><text class="m" x="360" y="84" font-size="11">(ko‘pincha integrallashgan grafika)</text>
+        <rect x="40" y="26" width="150" height="62" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="115" y="54" font-weight="700">Operativ xotira</text><text class="m" x="115" y="72" font-size="11">DDR4 / DDR5 modullar</text>
+        <rect x="530" y="14" width="160" height="48" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="610" y="43">Videokarta (PCIe x16)</text>
+        <rect x="530" y="72" width="160" height="40" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="610" y="97">M.2 NVMe SSD</text>
+        <rect x="270" y="150" width="180" height="60" rx="12" fill="rgba(250,204,21,.14)" stroke="#FACC15" stroke-width="2"/><text class="t" x="360" y="176" font-weight="700">Chipset (PCH)</text><text class="m" x="360" y="194" font-size="11">kiritish-chiqarish markazi</text>
+        <rect x="20" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="75" y="262">SATA disklar</text>
+        <rect x="145" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="200" y="262">USB portlar</text>
+        <rect x="270" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="325" y="262">LAN / Wi-Fi</text>
+        <rect x="395" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="450" y="262">Audio</text>
+        <rect x="520" y="236" width="180" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="610" y="256">Qo‘shimcha PCIe, M.2</text><text class="m" x="610" y="272" font-size="11">slotlar</text>
+        <rect x="560" y="150" width="130" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text class="t" x="625" y="172">BIOS/UEFI</text><text class="m" x="625" y="188" font-size="11">flesh-xotira</text>
+      </g>
+      <g stroke-width="3" fill="none">
+        <path d="M190 57 L270 57" stroke="#A78BFA"/>
+        <path d="M450 40 L530 38" stroke="#60A5FA"/><path d="M450 80 L530 92" stroke="#60A5FA"/>
+        <path d="M360 96 L360 150" stroke="#FACC15"/>
+        <path d="M300 210 L75 236 M325 210 L200 236 M345 210 L325 236 M375 210 L450 236 M420 210 L610 236" stroke="#FACC15" opacity=".7"/>
+        <path d="M450 178 L560 175" stroke="#FB7185" opacity=".8"/>
+      </g>
+      <text class="m" x="400" y="126" font-size="11">protsessor–chipset shinasi</text>
+    </svg>
+    <figcaption><b>2.2-rasm.</b> Zamonaviy PK ning soddalashtirilgan blok-sxemasi (aniq ulanishlar platforma va plata modeliga qarab farq qiladi)</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Arxitektura qismlari va texnik xizmat nuqtai nazari</div>
+  <table><thead><tr><th>Qism</th><th>Arxitekturadagi o‘rni</th><th>Ustaga nima beradi?</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>Hisoblash, boshqaruv, xotira kontrolleri</td><td>RAM muammosi ba’zan protsessor uyasidagi egilgan kontakt yoki noto‘g‘ri o‘rnatilgan kuler bosimi bilan bog‘liq bo‘lishi mumkin</td></tr>
+    <tr><td>Operativ xotira</td><td>To‘g‘ridan-to‘g‘ri protsessorga ulanadi</td><td>Tasvir chiqmasa va signal bo‘lsa — RAM ni qayta o‘rnatish birinchi qadamlardan</td></tr>
+    <tr><td>Chipset</td><td>Ko‘pchilik portlar va SATA uchun «markaz»</td><td>Bir vaqtda bir necha USB va SATA ishlamay qolsa, gumon umumiy nuqtaga — chipset yoki uning drayveriga</td></tr>
+    <tr><td>Shinalar (PCIe, SATA, USB)</td><td>Qurilmalarni bog‘laydi</td><td>Kabel, ulagich va slot — eng ko‘p nosoz bo‘ladigan «kontakt» nuqtalari</td></tr>
+    <tr><td>BIOS/UEFI</td><td>Yoqilishda birinchi ishlaydi</td><td>POST signallari va xabarlari — birinchi diagnostika manbai</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Qism va uning arxitekturadagi vazifasi"><script type="application/json">
+  [["Boshqaruv qurilmasi","Buyruqni dekodlab, boshqa bloklarga signal beradi"],["ALU","Arifmetik va mantiqiy amallarni bajaradi"],["Manzil shinasi","Qaysi xotira yacheykasiga murojaat qilinayotganini ko‘rsatadi"],["Chipset","USB, SATA, tarmoq kabi qurilmalarni protsessor bilan bog‘laydi"],["BIOS/UEFI","Yoqilishda uskunani tekshiradi va OT ni yuklaydi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ishlash tamoyillari" data-sub="2.2-mavzu">
+  <h2>Kompyuter tizimlarining ishlash tamoyillari va komponentlarning o‘zaro bog‘liqligi</h2>
+  <p class="lead-p">Kompyuterni oshxona deb tasavvur qiling: oshpaz (protsessor) retseptni (dastur) o‘qiydi, masalliqni stoldan (RAM) oladi, stolda yo‘q bo‘lsa — omborga (disk) boradi. Stol kichik bo‘lsa yoki ombor uzoq bo‘lsa, eng zo‘r oshpaz ham sekin ishlaydi.</p>
+
+  <h3>Buyruq sikli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Olish (fetch)</div>Protsessor navbatdagi buyruqni xotiradan (avval keshdan) oladi.</li>
+    <li><div class="st-title">Dekodlash (decode)</div>Boshqaruv qurilmasi buyruq nimani anglatishini aniqlaydi.</li>
+    <li><div class="st-title">Bajarish (execute)</div>ALU yoki boshqa blok amalni bajaradi, kerak bo‘lsa xotiradan ma’lumot o‘qiydi.</li>
+    <li><div class="st-title">Natijani yozish (write back)</div>Natija registrga yoki xotiraga yoziladi va keyingi buyruqqa o‘tiladi.</li>
+  </ol>
+  <p>Bu sikl soniyasiga milliardlab marta takrorlanadi va juda ko‘p issiqlik ajratadi. Shuning uchun protsessorning ishlash tezligi bilan uning <b>sovutilishi</b> to‘g‘ridan-to‘g‘ri bog‘liq: qizib ketgan protsessor o‘zini himoya qilish uchun chastotasini pasaytiradi (throttling).</p>
+
+  <h3>Xotira iyerarxiyasi</h3>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Xotira darajalari (qiymatlar taxminiy tartibni ko‘rsatadi)</div>
+  <table><thead><tr><th>Daraja</th><th>Hajmi (tipik tartib)</th><th>Tezligi</th><th>Elektr o‘chsa</th></tr></thead><tbody>
+    <tr><td>Registrlar</td><td>baytlar</td><td>eng tez (protsessor ichida)</td><td>yo‘qoladi</td></tr>
+    <tr><td>Kesh (L1, L2, L3)</td><td>kilobayt — o‘nlab megabayt</td><td>juda tez</td><td>yo‘qoladi</td></tr>
+    <tr><td>Operativ xotira (RAM)</td><td>gigabaytlar</td><td>tez</td><td>yo‘qoladi</td></tr>
+    <tr><td>SSD (NVMe, SATA)</td><td>yuzlab GB — bir necha TB</td><td>RAM dan ancha sekin</td><td>saqlanadi</td></tr>
+    <tr><td>HDD</td><td>terabaytlar</td><td>SSD dan ham sekin (mexanik)</td><td>saqlanadi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Ustaning xulosasi</span><p>RAM yetmasa, OT ma’lumotni vaqtincha diskka (sahifalash fayli) chiqaradi — kompyuter keskin sekinlashadi, ayniqsa HDD bo‘lsa. Foydalanuvchi «protsessor eski» deydi, aslida esa <b>tor joy</b> — RAM hajmi yoki sekin disk. Shu sabab arzon modernizatsiyalardan biri — HDD ni SSD ga almashtirish yoki RAM qo‘shish (15-ma’ruza).</p></div>
+
+  <h3>Komponentlarning o‘zaro bog‘liqligi</h3>
+  <p>Har bir komponent boshqalarga tayanadi. Elektr ta’minoti zanjiri: <b>rozetka → PSU → ona plata → kuchlanish regulyatorlari (VRM) → protsessor, RAM</b>. Ma’lumot zanjiri: <b>disk → chipset/PCIe → RAM → protsessor → videokarta → monitor</b>. Zanjirning istalgan halqasi uzilsa, oxirgi belgi butunlay boshqa joyda ko‘rinadi.</p>
+
+  <h3>Simulyator: «bog‘liqlik zanjiri»</h3>
+  <p>Pastdagi sxemada istalgan qismni bosib uni «ishdan chiqaring». Qaysi qismlar unga bog‘liq bo‘lgani uchun ishlamay qolishini va foydalanuvchi qanday <b>belgini</b> ko‘rishini kuzating. Qayta bossangiz — qism tiklanadi.</p>
+  <div class="card" id="m02-dep">
+    <h4 style="margin-top:0">:ik-tarmoq: Komponentlar bog‘liqligi</h4>
+    <svg viewBox="0 0 720 320" aria-label="Bog‘liqlik grafi"><g class="m02-edges"></g><g class="m02-nodes"></g></svg>
+    <div class="m02-box"><b class="m02-t">Hammasi ishlayapti</b><p class="m02-d">Qismni bosing — u ishdan chiqadi.</p></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m02-rs" type="button">:ik-takror: Hammasini tiklash</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-dep'); if(!w) return;
+    var NS='http://www.w3.org/2000/svg';
+    var N={
+      ac:{x:20,y:140,l:'Rozetka 220 V'},psu:{x:150,y:140,l:'Quvvat manbai'},mb:{x:290,y:140,l:'Ona plata'},vrm:{x:290,y:40,l:'VRM'},
+      cpu:{x:440,y:40,l:'Protsessor'},ram:{x:440,y:120,l:'RAM'},pch:{x:440,y:200,l:'Chipset'},gpu:{x:590,y:40,l:'Videokarta'},
+      mon:{x:590,y:120,l:'Monitor'},ssd:{x:590,y:200,l:'SSD'},usb:{x:440,y:270,l:'USB portlar'},os:{x:590,y:270,l:'Operatsion tizim'}
+    };
+    var E=[['ac','psu'],['psu','mb'],['mb','vrm'],['vrm','cpu'],['mb','ram'],['cpu','ram'],['mb','pch'],['cpu','pch'],['psu','gpu'],['cpu','gpu'],['gpu','mon'],['pch','ssd'],['pch','usb'],['ssd','os'],['ram','os'],['cpu','os']];
+    var SYM={
+      ac:'Kompyuter umuman yoqilmaydi: chiroq ham, ventilyator ham yo‘q. Avval rozetka va uzaytirgichni tekshiring!',
+      psu:'Tugma bosilganda hech narsa bo‘lmaydi yoki bir lahza ventilyator aylanib to‘xtaydi. Yuklama ostida o‘chib qolish ham PSU belgisi.',
+      mb:'Barcha qism soz bo‘lishi mumkin, lekin tizim ishga tushmaydi — ona plata «hamma narsaning markazi».',
+      vrm:'Protsessor yetarli va barqaror kuchlanish olmaydi: yuklamada qotish, o‘chish. VRM qizib ketsa protsessor chastotasi tushadi.',
+      cpu:'Ventilyatorlar aylanadi, lekin tasvir yo‘q va POST tugamaydi. Hech qanday OT yuklanmaydi.',
+      ram:'POST da signal (ko‘pincha takroriy uzun), tasvir yo‘q yoki ishlash paytida BSOD va qotishlar.',
+      pch:'Bir vaqtda disk, USB va tarmoq ishlamay qoladi — umumiy nuqta chipset.',
+      gpu:'Kompyuter yoqiladi, lekin monitorda «No signal». Integrallashgan grafika bo‘lsa, kabelni plataga ulab tekshirish mumkin.',
+      mon:'Tizim ishlayapti (ventilyator, disk chirog‘i), faqat tasvir yo‘q. Kabel va kirish manbaini (input) tekshiring.',
+      ssd:'BIOS ishlaydi, lekin «No bootable device» yoki OT yuklanmaydi.',
+      usb:'Klaviatura va sichqoncha ishlamaydi — boshqa portga ulab, BIOS’da USB sozlamasini tekshiring.',
+      os:'Apparat soz, lekin OT yuklanmaydi yoki qotadi — dasturiy tiklash kerak (11-ma’ruza).'
+    };
+    var W=118,H=40,eg=w.querySelector('.m02-edges'),ng=w.querySelector('.m02-nodes'),broken={},els={},lines=[];
+    function c(k){return [N[k].x+W/2,N[k].y+H/2];}
+    E.forEach(function(e){var a=c(e[0]),b=c(e[1]);var p=document.createElementNS(NS,'path');p.setAttribute('d','M'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1]);p.setAttribute('class','m02-e');eg.appendChild(p);lines.push([e,p]);});
+    Object.keys(N).forEach(function(k){var g=document.createElementNS(NS,'g');g.setAttribute('class','m02-n');var r=document.createElementNS(NS,'rect');r.setAttribute('x',N[k].x);r.setAttribute('y',N[k].y);r.setAttribute('width',W);r.setAttribute('height',H);r.setAttribute('rx',9);var t=document.createElementNS(NS,'text');t.setAttribute('x',N[k].x+W/2);t.setAttribute('y',N[k].y+25);t.setAttribute('text-anchor','middle');t.textContent=N[k].l;g.appendChild(r);g.appendChild(t);ng.appendChild(g);els[k]=g;
+      g.addEventListener('click',function(){ if(broken[k]) delete broken[k]; else broken[k]=1; upd(k); });});
+    function deps(k){return E.filter(function(e){return e[1]===k;}).map(function(e){return e[0];});}
+    function alive(){var ok={},ch=true;Object.keys(N).forEach(function(k){ok[k]=!broken[k];});
+      while(ch){ch=false;Object.keys(N).forEach(function(k){ if(!ok[k]) return; var d=deps(k); for(var i=0;i<d.length;i++){ if(!ok[d[i]]){ok[k]=false;ch=true;break;} } });}
+      return ok;}
+    function upd(last){var ok=alive(),off=[];
+      Object.keys(N).forEach(function(k){els[k].classList.toggle('off',!ok[k]);els[k].classList.toggle('root',!!broken[k]); if(!ok[k]&&!broken[k]) off.push(N[k].l);});
+      lines.forEach(function(x){x[1].classList.toggle('off',!ok[x[0][0]]);});
+      var b=Object.keys(broken),T=w.querySelector('.m02-t'),D=w.querySelector('.m02-d');
+      if(!b.length){T.textContent='Hammasi ishlayapti';D.textContent='Qismni bosing — u ishdan chiqadi.';return;}
+      var k=broken[last]?last:b[b.length-1];
+      T.innerHTML=':ik-ogoh: Ishdan chiqdi: '+b.map(function(x){return N[x].l;}).join(', ');
+      D.innerHTML='<b>Zanjir bo‘ylab ishlamay qolganlar:</b> '+(off.length?off.join(', '):'yo‘q')+'.<br><b>Foydalanuvchi ko‘radigan belgi ('+N[k].l+'):</b> '+SYM[k];
+    }
+    w.querySelector('.m02-rs').addEventListener('click',function(){broken={};upd();});
+    upd();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.2-mavzu"><script type="application/json">
+  [{"s":"Kesh xotira RAM dan tezroq, lekin hajmi kichikroq.","a":true,"e":"Iyerarxiyada yuqoriga chiqqan sari tezlik oshadi, hajm kamayadi."},
+   {"s":"RAM yetishmasa, kompyuter ishlashni butunlay to‘xtatadi.","a":false,"e":"Odatda OT ma’lumotni diskka (sahifalash fayli) chiqaradi va tizim sekinlashadi."},
+   {"s":"Monitorda «No signal» chiqsa, aybdor faqat videokarta bo‘lishi mumkin.","a":false,"e":"Kabel, noto‘g‘ri kirish manbai, RAM, protsessor, quvvat — sabablar ko‘p. Bog‘liqlik zanjirini eslang."},
+   {"s":"Protsessor qizib ketsa, o‘zini himoya qilish uchun chastotasini pasaytirishi mumkin.","a":true,"e":"Bu throttling deyiladi; haddan oshsa, kompyuter o‘chadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Holatni baholash" data-sub="2.3-mavzu">
+  <h2>Kompyuterning texnik holatini baholash usullari va diagnostika mezonlari</h2>
+  <p class="lead-p">Shifokor bemorni ko‘radi, eshitadi, analiz topshirtiradi, kerak bo‘lsa yuklama bilan tekshiradi (masalan, yugurtirib EKG oladi). Kompyuter uchun ham xuddi shunday usullar to‘plami bor.</p>
+
+  <h3>Baholash usullari</h3>
+  <div class="table-wrap"><div class="cap">2.3-jadval. Texnik holatni baholash usullari</div>
+  <table><thead><tr><th>Usul</th><th>Nima qilinadi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>Organoleptik</b> (sezgi a’zolari bilan)</td><td>Ko‘rish, eshitish, hid bilish</td><td>Shishgan kondensator, kuygan iz, chang qatlami; kuler g‘ijirlashi, HDD taqillashi; kuyish hidi</td></tr>
+    <tr><td><b>Dasturiy (o‘z-o‘zini tekshirish)</b></td><td>Qurilmaning ichki testlari va jurnallari</td><td>POST signallari, BIOS xabarlari, OT hodisalar jurnali, diskning SMART ma’lumotlari</td></tr>
+    <tr><td><b>Diagnostika dasturlari</b></td><td>Maxsus utilitalar bilan o‘qish va test</td><td>CPU-Z, HWiNFO, Core Temp, CrystalDiskInfo, MemTest86, OCCT (3-ma’ruza va laboratoriyalar)</td></tr>
+    <tr><td><b>Instrumental o‘lchov</b></td><td>O‘lchash asboblari</td><td>Multimetr bilan kuchlanish, PSU tester, POST-karta, pirometr (harorat)</td></tr>
+    <tr><td><b>Almashtirish usuli</b></td><td>Shubhali qismni ma’lum soz qism bilan almashtirish</td><td>Boshqa RAM moduli, boshqa kabel, boshqa PSU bilan sinab ko‘rish</td></tr>
+    <tr><td><b>Yuklama (stress) testi</b></td><td>Qurilmani maksimal yuklab, barqarorlikni kuzatish</td><td>Protsessor, xotira, videokarta va PSU ni bir vaqtda yuklab, harorat va xatolarni kuzatish</td></tr>
+    <tr><td><b>Taqqoslash (benchmark)</b></td><td>Natijani shu turdagi soz qurilma natijasi bilan solishtirish</td><td>Disk tezligi o‘xshash modellarnikidan ancha past bo‘lsa — muammo bor</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Organoleptik usulda «teginish» — faqat o‘chirilgan va sovigan qurilmada, ehtiyotkorlik bilan. Ishlab turgan kompyuterning radiatorlari va VRM issiq bo‘lishi mumkin. Kuyish hidi sezilsa — avval tarmoqdan uzing, keyin tekshiring.</p></div>
+
+  <h3>Diagnostika mezonlari</h3>
+  <p>Mezon — o‘lchanadigan ko‘rsatkich + uning me’yori. «Kompyuter yaxshi ishlayapti» — mezon emas. «Protsessor yuklamada 72 °C, +12 V liniya 12,05 V, disk SMART holati Good, RAM testida 0 xato» — mana bu baholash.</p>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Asosiy diagnostika mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Qanday o‘lchanadi</th><th>Me’yor (umumiy mo‘ljal)</th></tr></thead><tbody>
+    <tr><td>Protsessor harorati</td><td>HWiNFO, Core Temp</td><td>Ishlab chiqaruvchi belgilagan maksimal haroratdan (Tjmax) yetarlicha past; uzoq yuklamada barqaror. Amaliy mo‘ljal sifatida ko‘p mutaxassislar 80–85 °C dan oshmaslikni maqbul deb hisoblaydi</td></tr>
+    <tr><td>Asosiy kuchlanishlar (+12 V, +5 V, +3,3 V)</td><td>Multimetr, PSU tester, monitoring dasturlari (sensor aniqligi cheklangan)</td><td>ATX standarti bo‘yicha nominaldan ±5 % ichida</td></tr>
+    <tr><td>Disk holati</td><td>SMART (CrystalDiskInfo)</td><td>Qayta tayinlangan va beqaror sektorlar 0; SSD da qolgan resurs yetarli; holat «Good»</td></tr>
+    <tr><td>Operativ xotira</td><td>MemTest86, Windows xotira diagnostikasi</td><td>To‘liq o‘tishda 0 xato (bitta xato ham nosozlik belgisi)</td></tr>
+    <tr><td>Ventilyator aylanishi</td><td>BIOS/UEFI, HWiNFO</td><td>Barcha kulerlarda aylanish bor, yuklamada aylanish oshadi</td></tr>
+    <tr><td>Barqarorlik</td><td>Stress-test, OT jurnali</td><td>Test davomida qotish, xato, o‘chish yo‘q; jurnalda takrorlanuvchi kritik xatolar yo‘q</td></tr>
+    <tr><td>Unumdorlik</td><td>Benchmark, Task Manager</td><td>Shu konfiguratsiya uchun odatiy natijalarga yaqin</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: texnik holat kartasi</h3>
+  <p>Ustaxonaga talabaning kompyuteri keldi. O‘lchov natijalarini slayderlar bilan kiriting — har bir mezon «yashil / sariq / qizil» bo‘ladi va umumiy xulosa chiqadi. Chegaralar o‘quv maqsadida soddalashtirilgan; real ishda ishlab chiqaruvchi hujjatlariga tayaning.</p>
+  <div class="card" id="m02-hl">
+    <h4 style="margin-top:0">:ik-hujjat: Texnik holat kartasi — PC-014</h4>
+    <div class="m02-g">
+      <div><label for="m02-t">Protsessor harorati (yuklamada): <span data-o="t"></span> °C</label><input id="m02-t" type="range" min="40" max="105" value="78"><div class="m02-c" data-c="t"></div></div>
+      <div><label for="m02-v">+12 V liniya: <span data-o="v"></span> V</label><input id="m02-v" type="range" min="1100" max="1300" value="1196"><div class="m02-c" data-c="v"></div></div>
+      <div><label for="m02-s">Diskdagi qayta tayinlangan sektorlar: <span data-o="s"></span></label><input id="m02-s" type="range" min="0" max="200" value="0"><div class="m02-c" data-c="s"></div></div>
+      <div><label for="m02-r">RAM testi xatolari: <span data-o="r"></span></label><input id="m02-r" type="range" min="0" max="20" value="0"><div class="m02-c" data-c="r"></div></div>
+      <div><label for="m02-f">Kuler aylanishi: <span data-o="f"></span> ayl/min</label><input id="m02-f" type="range" min="0" max="2400" step="50" value="1300"><div class="m02-c" data-c="f"></div></div>
+      <div><label for="m02-c">Ichki chang darajasi (0–10): <span data-o="c"></span></label><input id="m02-c" type="range" min="0" max="10" value="3"><div class="m02-c" data-c="c"></div></div>
+    </div>
+    <div class="m02-box"><div>Umumiy holat: <span class="m02-v"></span></div><p class="m02-rec"></p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-hl'); if(!w) return;
+    var col={g:'var(--ok)',y:'var(--warn)',r:'var(--bad)'};
+    function get(id){return +document.getElementById('m02-'+id).value;}
+    var R={
+      t:function(v){return v<=80?['g','Me’yorda']:v<=90?['y','Yuqori: sovutishni tekshiring']:['r','Xavfli: throttling/o‘chish ehtimoli']; },
+      v:function(v){v=v/100;var d=Math.abs(v-12)/12;return d<=0.03?['g','Me’yorda']:d<=0.05?['y','Chegara yaqinida (±5 % ichida)']:['r','±5 % dan tashqarida — PSU ni tekshirish']; },
+      s:function(v){return v===0?['g','Sektorlar toza']:v<20?['y','Disk yomonlasha boshladi — zaxira nusxa!']:['r','Disk ishdan chiqmoqda — almashtirish']; },
+      r:function(v){return v===0?['g','Xatosiz']:['r','Har qanday xato — modulni almashtirish']; },
+      f:function(v){return v===0?['r','Kuler aylanmayapti!']:v<500?['y','Juda sekin — ulanish/sozlamani tekshiring']:['g','Aylanmoqda']; },
+      c:function(v){return v<=3?['g','Toza']:v<=6?['y','Tozalash rejalashtirilsin']:['r','Kuchli chang — darhol tozalash']; }
+    };
+    var REC={t:'termopastani yangilash va radiatorni tozalash',v:'quvvat manbaini multimetr/PSU tester bilan tekshirish',s:'ma’lumotlarni zaxiralash va diskni almashtirish',r:'RAM modullarini birma-bir sinab, nosozini almashtirish',f:'kuler ulanishini, BIOS dagi fan sozlamasini tekshirish yoki kulerni almashtirish',c:'korpus, kuler va filtrlarni changdan tozalash'};
+    function upd(){var worst='g',todo=[];
+      Object.keys(R).forEach(function(k){var v=get(k);w.querySelector('[data-o="'+k+'"]').textContent=(k==='v'?(v/100).toFixed(2):v);
+        var r=R[k](v),c=w.querySelector('[data-c="'+k+'"]');c.innerHTML='<span class="m02-d" style="background:'+col[r[0]]+'"></span>'+r[1];
+        if(r[0]==='r')worst='r';else if(r[0]==='y'&&worst==='g')worst='y'; if(r[0]!=='g')todo.push(REC[k]);});
+      var V=w.querySelector('.m02-v');V.style.color=col[worst];
+      V.textContent=worst==='g'?'SOZ — profilaktika jadvali bo‘yicha':worst==='y'?'ISHGA LAYOQATLI, kuzatuv va reja kerak':'NOSOZ — zudlik bilan aralashish';
+      w.querySelector('.m02-rec').innerHTML=todo.length?'<b>Tavsiya:</b> '+todo.join('; ')+'.':':ik-ok: Barcha mezonlar me’yorda. Keyingi rejali tekshiruvni jurnalga yozing.';
+    }
+    [].forEach.call(w.querySelectorAll('input'),function(i){i.addEventListener('input',upd);}); upd();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 2.3-mavzu"><script type="application/json">
+  [{"q":"HDD dan taqillagan ovoz eshitildi. Bu qaysi baholash usuliga misol?","o":["Organoleptik","Benchmark","Almashtirish","Instrumental o‘lchov"],"a":0,"e":"Sezgi a’zolari (eshitish) bilan aniqlandi."},
+   {"q":"+12 V liniyada 11,2 V o‘lchandi. ATX ±5 % me’yori bo‘yicha xulosa:","o":["Me’yordan tashqarida — PSU tekshirilishi kerak","Me’yorda","Bu faqat SSD uchun muhim","Kuchlanish har doim shunday"],"a":0,"e":"12 V ning 5 % i — 0,6 V; ruxsat etilgan oraliq ≈ 11,4–12,6 V. 11,2 V undan past."},
+   {"q":"RAM testida bitta xato chiqdi. To‘g‘ri xulosa?","o":["Modul nosoz deb hisoblanadi, qo‘shimcha tekshiruv va almashtirish kerak","Bitta xato — e’tiborga loyiq emas","Faqat OT ni qayta o‘rnatish kerak","Disk nosoz"],"a":0,"e":"Xotira testida xatolar bo‘lmasligi kerak; bitta xato ham tasodifiy qotish va ma’lumot buzilishiga olib kelishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Texnik xizmat turlari" data-sub="2.4-mavzu">
+  <h2>Kompyuterlarga texnik xizmat ko‘rsatishning asosiy turlari va ularni tashkil etish</h2>
+  <p class="lead-p">Avtomobil misolida: moyni har 10 ming km da almashtirish — <b>profilaktika</b>; yo‘lda g‘ildirak teshilsa almashtirish — <b>tiklovchi (korrektiv)</b> xizmat; datchik «tormoz kolodkasi 15 % qoldi» deb ogohlantirsa, buzilmasdan almashtirish — <b>bashoratli</b> xizmat. Kompyuterda ham aynan shu uchlik.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">P</div><h4>Profilaktik (preventive)</h4><p>Taqvim yoki ish soati bo‘yicha <b>reja asosida</b>: tozalash, termopasta, yangilanishlar, zaxira nusxa, kabellarni tekshirish. Nosozlik hali yo‘q.</p></div>
+    <div class="feature"><div class="ic">K</div><h4>Tiklovchi (corrective)</h4><p>Nosozlik <b>yuz bergandan keyin</b>: almashtirish, ta’mirlash, OT ni tiklash, virusni tozalash. Rejadan tashqari, ko‘pincha shoshilinch.</p></div>
+    <div class="feature"><div class="ic">B</div><h4>Bashoratli (predictive)</h4><p><b>Holatni kuzatib</b>, ko‘rsatkich yomonlasha boshlaganda aralashish: SMART sektorlari ko‘paysa — disk almashtiriladi; harorat asta oshsa — tozalash.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Qo‘shimcha</span><p>Adabiyotlarda yana <b>modernizatsiya</b> (imkoniyatlarni oshirish uchun yangilash) va <b>favqulodda</b> xizmat (avariyadan keyingi tiklash) alohida ajratiladi. Shuningdek, ish hajmi bo‘yicha <b>kundalik</b> (foydalanuvchi bajaradi), <b>davriy</b> (haftalik, oylik — texnik) va <b>kapital</b> (yillik, chuqur) xizmat farqlanadi.</p></div>
+
+  <h3>O‘yin: xizmat turini aniqlang</h3>
+  <p>Avval ishni bosib tanlang, keyin uni mos «quti»ga bosing (telefonda ham qulay). Hammasini joylagach, <b>Tekshirish</b>ni bosing.</p>
+  <div class="card" id="m02-so">
+    <h4 style="margin-top:0">:ik-pazl: Xizmat turlari saralagichi</h4>
+    <div class="m02-items"></div>
+    <div class="m02-bins">
+      <div class="m02-bin" data-b="0"><h5>Profilaktik</h5><small>reja/taqvim bo‘yicha, nosozlikdan oldin</small></div>
+      <div class="m02-bin" data-b="1"><h5>Tiklovchi</h5><small>nosozlik yuz bergandan keyin</small></div>
+      <div class="m02-bin" data-b="2"><h5>Bashoratli</h5><small>ko‘rsatkich yomonlashganda, buzilishdan oldin</small></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m02-ck" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m02-rs2" type="button">:ik-takror: Qaytadan</button></div>
+    <div class="m02-box m02-out">Ishni tanlang, so‘ng qutini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-so'); if(!w) return;
+    var I=[
+      ['Har yili avgustda kompyuter sinfidagi barcha bloklarni changdan tozalash',0],
+      ['Har oyning birinchi dushanbasida OT yangilanishlarini o‘rnatish',0],
+      ['Har 2–3 yilda protsessor termopastasini yangilash',0],
+      ['Har kuni kechasi serverdan avtomatik zaxira nusxa olish',0],
+      ['Kuygan quvvat manbaini yangisiga almashtirish',1],
+      ['Virus yuqqan kompyuterni tozalash va tizimni tiklash',1],
+      ['Sinib qolgan klaviaturani almashtirish',1],
+      ['Yuklanmay qolgan Windows ni tiklash diskidan qayta tiklash',1],
+      ['SMART da qayta tayinlangan sektorlar ko‘paya boshlagan diskni almashtirish',2],
+      ['Monitoring kuler aylanishi asta pasayayotganini ko‘rsatdi — kulerni oldindan almashtirish',2],
+      ['UPS akkumulyatorining avtotest natijasi yomonlashdi — akkumulyatorni almashtirish',2],
+      ['Protsessor harorati haftadan-haftaga oshib borayotgani uchun tozalashni oldinga surish',2]
+    ];
+    var box=w.querySelector('.m02-items'),bins=[].slice.call(w.querySelectorAll('.m02-bin')),out=w.querySelector('.m02-out'),sel=null,els=[];
+    function build(){ box.innerHTML='';els=[];sel=null;bins.forEach(function(b){[].slice.call(b.querySelectorAll('.m02-it')).forEach(function(x){x.remove();});});
+      I.slice().sort(function(){return Math.random()-.5;}).forEach(function(it){var d=document.createElement('div');d.className='m02-it';d.textContent=it[0];d._a=it[1];d._b=-1;
+        d.addEventListener('click',function(e){e.stopPropagation();els.forEach(function(x){x.classList.remove('sel');});if(sel===d){sel=null;return;}sel=d;d.classList.add('sel');});
+        box.appendChild(d);els.push(d);});
+      out.textContent='Ishni tanlang, so‘ng qutini bosing.'; }
+    bins.forEach(function(b){b.addEventListener('click',function(){ if(!sel) return; sel.classList.remove('sel','ok','no'); b.appendChild(sel); sel._b=+b.getAttribute('data-b'); sel=null; });});
+    box.addEventListener('click',function(){ if(sel&&sel._b!==-1){sel.classList.remove('sel','ok','no');box.appendChild(sel);sel._b=-1;sel=null;} });
+    w.querySelector('.m02-ck').addEventListener('click',function(){ var left=els.filter(function(x){return x._b===-1;}).length;
+      if(left){out.innerHTML=':ik-info: Yana '+left+' ta ish joylanmagan.';return;}
+      var got=0; els.forEach(function(x){var ok=x._b===x._a;x.classList.toggle('ok',ok);x.classList.toggle('no',!ok);if(ok)got++;});
+      out.innerHTML=(got===els.length?':ik-kubok: Mukammal! ':':ik-info: ')+'Natija: <b>'+got+' / '+els.length+'</b>. '+(got<els.length?'Qizil ishlarni qayta ko‘rib chiqing: «nosozlik bormi?» va «buzilishdan oldin ko‘rsatkich kuzatildimi?» degan savollarni bering.':'Uchala turni aniq farqlaysiz.');
+      if(window.KG) window.KG.setScore('m02-so',got,els.length,'Xizmat turlari saralagichi'); });
+    w.querySelector('.m02-rs2').addEventListener('click',build); build();
+  })();
+  </script>
+
+  <h3>Texnik xizmatni tashkil etish</h3>
+  <p>Kichik ofis yoki universitet fakulteti uchun texnik xizmat bir necha elementdan quriladi:</p>
+  <div class="table-wrap"><div class="cap">2.5-jadval. Texnik xizmat tizimining elementlari</div>
+  <table><thead><tr><th>Element</th><th>Mazmuni</th></tr></thead><tbody>
+    <tr><td>Inventarizatsiya</td><td>Har bir qurilmaga inventar raqami, «texnik pasport»: konfiguratsiya, xarid sanasi, kafolat muddati, joylashuvi.</td></tr>
+    <tr><td>Murojaatlar tizimi (helpdesk)</td><td>Tiketlar: kim, qachon, nima; ustuvorlik; mas’ul; holat (ochiq / jarayonda / yopildi).</td></tr>
+    <tr><td>Profilaktika jadvali</td><td>Qaysi ish, qaysi davriylikda, kim bajaradi (2.6-jadval).</td></tr>
+    <tr><td>Monitoring</td><td>Disk SMART, harorat, bo‘sh joy, zaxira nusxa natijalarini muntazam kuzatish — bashoratli xizmat uchun asos.</td></tr>
+    <tr><td>Zaxira qismlar va vositalar</td><td>Ombordagi RAM, disk, PSU, kabellar; asbob-uskuna; tiklash fleshkalari. MTTR ni kamaytiradi.</td></tr>
+    <tr><td>Xizmat darajasi (SLA)</td><td>Masalan: «kritik murojaatga 30 daqiqada javob, 4 soatda yechim». Ichki IT-bo‘lim yoki tashqi servis bilan shartnoma.</td></tr>
+    <tr><td>Hujjatlar va hisobot</td><td>Ta’mir jurnali, oylik hisobot: nechta murojaat, o‘rtacha hal qilish vaqti, eng ko‘p takrorlangan muammolar.</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">2.6-jadval. Namunaviy profilaktika jadvali (kompyuter sinfi)</div>
+  <table><thead><tr><th>Davriylik</th><th>Ishlar</th></tr></thead><tbody>
+    <tr><td>Har kuni</td><td>Kompyuterlarni to‘g‘ri o‘chirish, ish joyini tartibda saqlash, ichimliklarni klaviaturadan uzoq tutish (foydalanuvchi)</td></tr>
+    <tr><td>Har hafta</td><td>Antivirus bazasi va tekshiruvi, zaxira nusxa natijasini tekshirish, sirtlarni tozalash</td></tr>
+    <tr><td>Har oy</td><td>OT va dastur yangilanishlari, disk bo‘sh joyi va SMART holati, vaqtinchalik fayllarni tozalash</td></tr>
+    <tr><td>Har semestr</td><td>Korpus ichini changdan tozalash, kulerlarni tekshirish, kabellar va periferiya holati</td></tr>
+    <tr><td>Har 2–3 yil</td><td>Termopastani yangilash, CMOS batareyani tekshirish, modernizatsiya ehtiyojini baholash</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="Murojaat hayot sikli" data-desc="Helpdesk tiketining hayot siklini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Foydalanuvchi murojaat qiladi (telefon, portal, Telegram-bot)","Tiket ro‘yxatga olinadi va toifa hamda ustuvorlik belgilanadi","Mas’ul mutaxassisga biriktiriladi","Diagnostika va nosozlikni bartaraf etish","Foydalanuvchi bilan natija tekshiriladi","Tiket yopiladi va bajarilgan ish hujjatlashtiriladi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr yoki harakat</th><th>Nima uchun noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Monitorda tasvir yo‘q — demak videokarta buzilgan»</td><td>Bog‘liqlik zanjiri: kabel, RAM, CPU, PSU, monitor kirishi ham sabab bo‘ladi</td><td>Zanjir bo‘ylab oddiydan murakkabga tekshirish</td></tr>
+    <tr><td>Bitta sensor ko‘rsatkichiga ko‘r-ko‘rona ishonish</td><td>Plata sensorlari xato ko‘rsatishi mumkin (ayniqsa kuchlanish)</td><td>Muhim qarorlardan oldin multimetr yoki boshqa dastur bilan tasdiqlash</td></tr>
+    <tr><td>Haroratni faqat bo‘sh turganda o‘lchash</td><td>Muammo ko‘pincha yuklama ostida chiqadi</td><td>Bo‘sh holat + yuklama (stress-test) ostida o‘lchash</td></tr>
+    <tr><td>«SMART da bir nechta sektor — hali ishlayapti-ku»</td><td>Bunday disk yomonlashishda davom etishi mumkin</td><td>Darhol zaxira nusxa, kuzatuv va rejali almashtirish (bashoratli xizmat)</td></tr>
+    <tr><td>Profilaktikani «vaqt bo‘lganda» qilish</td><td>Hech qachon vaqt bo‘lmaydi — nosozlik o‘zi «vaqt topadi»</td><td>Jadval, mas’ul va jurnal</td></tr>
+    <tr><td>Murojaatlarni og‘zaki qabul qilish</td><td>Unutiladi, statistika yo‘q, takroriy muammolar ko‘rinmaydi</td><td>Har bir murojaat — tiket</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Fon Neyman: protsessor (boshqaruv + ALU), umumiy xotira, kiritish-chiqarish, shinalar.</li>
+    <li>Zamonaviy PK: RAM va asosiy PCIe protsessorga, qolgan qurilmalar chipset orqali.</li>
+    <li>Buyruq sikli: olish → dekodlash → bajarish → yozish. Xotira: registr → kesh → RAM → SSD → HDD.</li>
+    <li>Baholash usullari: organoleptik, o‘z-o‘zini tekshirish, dasturlar, o‘lchov, almashtirish, stress, benchmark.</li>
+    <li>Mezon = ko‘rsatkich + me’yor (masalan, kuchlanish ±5 %, RAM testida 0 xato).</li>
+    <li>Xizmat turlari: profilaktik, tiklovchi, bashoratli; tashkil etish — inventar, tiket, jadval, monitoring, SLA.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-mashina:</span><b>Avtoservis</b>Moy almashtirish — profilaktika, teshilgan g‘ildirak — tiklovchi, datchik ogohlantirishi — bashoratli xizmat.</div>
+    <div><span class="e">:ik-bino:</span><b>Davlat xizmatlari markazi</b>Navbat terminali va operator kompyuterlari ishlamasa, xizmat to‘xtaydi — shu sabab jadvalli tekshiruv va tezkor yordam muhim.</div>
+    <div><span class="e">:ik-telefon:</span><b>Telefoningiz</b>«Batareya holati 82 %» — bu bashoratli xizmat uchun mezon: qachon almashtirishni oldindan rejalashtirasiz.</div>
+    <div><span class="e">:ik-server:</span><b>Ma’lumotlar markazi</b>Minglab disklar SMART bo‘yicha kuzatiladi; yomonlashgani buzilmasidan almashtiriladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Fon Neyman arxitekturasida dastur va ma’lumotlar alohida xotiralarda saqlanadi.","a":false,"e":"Bu Garvard arxitekturasi. Fon Neymanda — bitta umumiy xotira."},
+   {"s":"Bashoratli xizmat ko‘rsatkichlarni muntazam kuzatishni talab qiladi.","a":true,"e":"Monitoring bo‘lmasa, yomonlashuvni oldindan ko‘rib bo‘lmaydi."},
+   {"s":"Virusni tozalash — profilaktik xizmat.","a":false,"e":"Infeksiya allaqachon bor — bu tiklovchi xizmat. Antivirus bazasini yangilash esa profilaktika."},
+   {"s":"Almashtirish usulida shubhali qism ma’lum soz qism bilan almashtirib tekshiriladi.","a":true,"e":"Tez va ishonchli usul, ayniqsa RAM, kabel, PSU uchun."},
+   {"s":"Chipset odatda USB, SATA va tarmoq kabi qurilmalarni protsessor bilan bog‘laydi.","a":true,"e":"U kiritish-chiqarish markazi vazifasini bajaradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Fon Neyman arxitekturasining asosiy g‘oyasi qaysi?","o":["Dastur va ma’lumotlar bitta umumiy xotirada saqlanadi","Har bir dastur uchun alohida protsessor","Ma’lumot faqat diskda saqlanadi","Buyruqlar o‘nlik sanoq tizimida yoziladi"],"a":0,"e":"Saqlanadigan dastur tamoyili."},
+   {"q":"Zamonaviy PK da operativ xotira odatda nimaga to‘g‘ridan-to‘g‘ri ulanadi?","o":["Protsessordagi xotira kontrolleriga","Chipsetning USB kontrolleriga","Quvvat manbaiga","SATA portiga"],"a":0,"e":"Xotira kontrolleri protsessor ichiga integrallashgan."},
+   {"q":"Buyruq siklining to‘g‘ri tartibi:","o":["Olish → dekodlash → bajarish → yozish","Bajarish → olish → yozish → dekodlash","Dekodlash → olish → yozish → bajarish","Yozish → bajarish → dekodlash → olish"],"a":0,"e":"Fetch → decode → execute → write back."},
+   {"q":"Qaysi xotira eng tez?","o":["Registrlar","RAM","SSD","HDD"],"a":0,"e":"Registrlar protsessor ichida joylashgan."},
+   {"q":"Bir vaqtda USB portlar, SATA disk va tarmoq ishlamay qoldi. Eng mantiqiy umumiy gumon:","o":["Chipset yoki uning drayveri/quvvati","Monitor","Klaviatura","Printer"],"a":0,"e":"Bularning umumiy nuqtasi — chipset."},
+   {"q":"ATX standarti bo‘yicha +12 V liniya uchun ruxsat etilgan og‘ish:","o":["±5 %","±50 %","±0,1 %","Og‘ish ruxsat etilmaydi"],"a":0,"e":"Asosiy liniyalar (+12, +5, +3,3 V) uchun ±5 %."},
+   {"q":"Shubhali RAM modulini ma’lum soz modul bilan almashtirib tekshirish — bu:","o":["Almashtirish usuli","Organoleptik usul","Benchmark","Bashoratli xizmat"],"a":0,"e":"Swap-test — almashtirish usuli."},
+   {"q":"SMART da sektorlar ko‘payayotganini ko‘rib, disk buzilmasidan almashtirildi. Bu qaysi xizmat turi?","o":["Bashoratli","Tiklovchi","Kapital ta’mir","Favqulodda"],"a":0,"e":"Holat kuzatilib, buzilishdan oldin aralashildi."},
+   {"q":"SLA nimani belgilaydi?","o":["Murojaatga javob va hal qilish muddatlari kafolatini","Protsessor chastotasini","Disk hajmini","Kompyuter narxini"],"a":0,"e":"Service Level Agreement — xizmat darajasi kelishuvi."},
+   {"q":"Foydalanuvchi «kompyuter sekin» deyapti; 4 GB RAM, HDD, ochiq ko‘p brauzer oynalari. Eng ehtimoliy tor joy:","o":["RAM hajmi va sekin disk","Monitor o‘lchami","Klaviatura turi","Sichqoncha sezgirligi"],"a":0,"e":"RAM yetmasa, ma’lumot sekin HDD ga chiqariladi — tizim sekinlashadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter arxitekturasi deganda nima tushuniladi?</summary><p>Kompyuterning asosiy qismlari, ularning vazifalari va o‘zaro bog‘lanish tamoyillarining umumiy tavsifi.</p></details>
+    <details class="qa"><summary>Fon Neyman tamoyillarini sanab bering.</summary><p>Saqlanadigan dastur (dastur va ma’lumot bitta xotirada), ikkilik kodlash, buyruqlarni ketma-ket bajarish, manzillanuvchi xotira.</p></details>
+    <details class="qa"><summary>Zamonaviy PK blok-sxemasida protsessor va chipsetning vazifalari qanday taqsimlangan?</summary><p>Protsessor — hisoblash, xotira kontrolleri, asosiy PCIe liniyalari (videokarta, ko‘pincha bitta M.2). Chipset — SATA, USB, tarmoq, audio va qo‘shimcha PCIe qurilmalarini protsessor bilan bog‘laydi.</p></details>
+    <details class="qa"><summary>Buyruq siklini tushuntiring va u sovutish bilan qanday bog‘liq?</summary><p>Olish → dekodlash → bajarish → yozish; soniyasiga milliardlab takrorlanib issiqlik ajratadi. Sovutish yetmasa, protsessor chastotani pasaytiradi yoki o‘chadi.</p></details>
+    <details class="qa"><summary>Xotira iyerarxiyasi va «tor joy» tushunchasini misol bilan izohlang.</summary><p>Registr → kesh → RAM → SSD → HDD. Kuchli protsessor, lekin kam RAM va HDD bo‘lsa, butun tizimni disk sekinlashtiradi.</p></details>
+    <details class="qa"><summary>Texnik holatni baholashning qanday usullari bor?</summary><p>Organoleptik, o‘z-o‘zini tekshirish (POST, SMART, jurnallar), diagnostika dasturlari, instrumental o‘lchov, almashtirish, stress-test, benchmark.</p></details>
+    <details class="qa"><summary>Diagnostika mezoniga 4 ta misol keltiring.</summary><p>Protsessor harorati (Tjmax dan ancha past), kuchlanishlar (±5 %), SMART (sektorlar 0), RAM testi (0 xato), kuler aylanishi, barqarorlik.</p></details>
+    <details class="qa"><summary>Profilaktik, tiklovchi va bashoratli xizmatning farqi nimada?</summary><p>Profilaktik — reja bo‘yicha, nosozlikdan oldin; tiklovchi — nosozlikdan keyin; bashoratli — holat ko‘rsatkichlari yomonlasha boshlaganda, buzilishdan oldin.</p></details>
+    <details class="qa"><summary>Texnik xizmat tizimi qanday elementlardan iborat?</summary><p>Inventarizatsiya, murojaatlar tizimi, profilaktika jadvali, monitoring, zaxira qismlar, SLA, hujjatlar va hisobotlar.</p></details>
+    <details class="qa"><summary>Helpdesk tiketining hayot siklini ayting.</summary><p>Murojaat → ro‘yxatga olish va ustuvorlik → mas’ulga biriktirish → diagnostika va bartaraf etish → natijani tekshirish → yopish va hujjatlash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Sistemali blokning ichki tuzilishi va asosiy komponentlari»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>Sistema blokining ichki tuzilishini sxema shaklida chizing: ona plata, protsessor va kuler, RAM, disklar, videokarta, PSU, ventilyatorlar va kabellar yo‘nalishi.</li>
+    <li>Sxemangizda ma’lumot zanjiri va elektr ta’minoti zanjirini ikki xil rang bilan belgilang.</li>
+    <li>Variantingiz bo‘yicha tahliliy topshiriqni bajaring (1–2 bet, jadval yoki sxema bilan).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis kompyuteri sistema blokining ichki tuzilishi sxemasi va har bir komponent uchun bitta diagnostika mezoni.","Videomontaj stansiyasi: sistema bloki komponentlari, havo oqimi yo‘nalishi va issiqlik manbalari sxemasi.","Mini-PK va to‘liq o‘lchamli (ATX) korpus ichki tuzilishini taqqoslang: texnik xizmatdagi qulaylik va qiyinchiliklar.","Fon Neyman va Garvard arxitekturalari: farqlari va zamonaviy protsessorlarda qo‘llanishi.","Zamonaviy PK blok-sxemasi: qaysi qurilmalar protsessorga, qaysilari chipsetga ulanadi (o‘z kompyuteringiz misolida).","Xotira iyerarxiyasi: har daraja uchun misol va «tor joy» holatiga 3 ta real misol.","20 ta kompyuterli o‘quv xonasi uchun yillik profilaktika jadvalini tuzing (davriylik, ish, mas’ul).","Profilaktik, tiklovchi va bashoratli xizmatning har biriga 5 tadan misol va ularning xarajatlari bo‘yicha sifat tahlili.","«Texnik holat kartasi» shablonini ishlab chiqing: kamida 8 ta mezon va ularning me’yorlari.","Kichik ofis uchun helpdesk tartibi: tiket shakli, ustuvorlik darajalari va SLA namunasi.","Elektr ta’minoti zanjiri (rozetka → PSU → plata → VRM → CPU): har bir halqa nosozligining belgilari.","Bitta kompyuterni almashtirish usuli bilan tekshirish rejasini tuzing: qaysi qismlar, qanday tartibda, qanday soz zaxira qism kerak."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Sxema/jadval texnik jihatdan to‘g‘ri va to‘liq</td><td>2</td></tr>
+    <tr><td>Komponentlarning o‘zaro bog‘liqligi to‘g‘ri ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Diagnostika mezonlari yoki xizmat turlari to‘g‘ri qo‘llangan</td><td>1</td></tr>
+    <tr><td>Mustaqil xulosa, aniq va tushunarli rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Arxitektura</b>Protsessor, xotira, kiritish-chiqarish va shinalar — fon Neyman asosi bugun ham amal qiladi.</div>
+    <div><b>Zamonaviy PK</b>RAM va asosiy PCIe — protsessorga, boshqa qurilmalar — chipset orqali.</div>
+    <div><b>Ishlash tamoyili</b>Buyruq sikli va xotira iyerarxiyasi; eng sust qism — tor joy.</div>
+    <div><b>Bog‘liqlik</b>Bitta halqa uzilsa, belgi boshqa joyda chiqadi — zanjir bo‘ylab fikrlang.</div>
+    <div><b>Baholash usullari</b>Ko‘rish-eshitish, POST/SMART, dasturlar, o‘lchov, almashtirish, stress, benchmark.</div>
+    <div><b>Mezonlar</b>Ko‘rsatkich + me’yor: harorat, ±5 % kuchlanish, 0 xato, SMART toza.</div>
+    <div><b>Xizmat turlari</b>Profilaktik, tiklovchi, bashoratli — ularni jadval, monitoring va tiketlar birlashtiradi.</div>
+    <div><b>Keyingi dars</b>Apparat komponentlarini diagnostika qilish usullari va vositalari.</div>
+  </div>
+</section>

@@ -1,0 +1,480 @@
+<!--meta
+{
+  "lead": "Bugun ta’mir stoliga birinchi marta sistemali blok qo‘yiladi. Uni <b>xavfsiz</b> ajratamiz, har bir qismni ko‘zdan kechirib <b>texnik holatini</b> baholaymiz, changdan tozalaymiz va <b>qayta yig‘ib</b>, birinchi urinishda ishga tushiramiz. Bu ishda eng muhim asbob — otvertka emas, <b>to‘g‘ri tartib</b>.",
+  "goals": [
+    "elektr xavfsizligi va elektrostatik razryad (ESD) himoyasi qoidalarini ish jarayonida qo‘llay olasiz",
+    "sistemali blokni to‘g‘ri ketma-ketlikda qismlarga ajrata olasiz va har bir qadam sababini tushuntira olasiz",
+    "komponentlarni ko‘zdan kechirib, shishgan kondensator, chang, qurigan termopasta, shikastlangan kabel kabi nosozlik belgilarini aniqlay olasiz",
+    "profilaktik tozalashni (siqilgan havo, cho‘tka, izopropil spirt) xavfsiz bajara olasiz",
+    "blokni qayta yig‘ib, ulanishlarni tekshira va birinchi ishga tushirishni (POST) baholay olasiz",
+    "ajratish-yig‘ish jarayonini fotosuratlar va inspeksiya jurnali bilan hujjatlashtira olasiz"
+  ],
+  "z": "Tok uzildi — keyin otvertka",
+  "pyto": "Ajratishdan oldin <b>telefoningizni oling</b>: har bir ulanishni suratga olish — qayta yig‘ishdagi xatolarning yarmini yo‘q qiladi. Vintlarni esa qaysi qismdan chiqqan bo‘lsa, shu nom yozilgan alohida idishga soling."
+}
+-->
+<div class="hook"><b class="q">Kompyuter uch yildan beri ochilmagan: shovqin kuchaygan, o‘yinda «qotib» qolyapti. Usta nima qiladi?</b><p>Yotoqxonadagi do‘stingiz kompyuterini ko‘tarib keldi. Ventilyator samolyotdek shovqin qiladi, korpus qizigan. Ichini ochsangiz — radiatorda «kigiz» bo‘lib qolgan chang, kuler zo‘rg‘a aylanadi. Bunday holatda yangi qism sotib olish shart emas: ko‘pincha <b>to‘g‘ri ajratish, tozalash va qayta yig‘ish</b> kompyuterga «ikkinchi hayot» beradi. Lekin bitta noto‘g‘ri harakat — tok ostida qism sug‘urish yoki statik zaryad — butun platani ishdan chiqarishi mumkin. Shuning uchun bugun avval <b>xavfsizlik</b>, keyin <b>tartib</b>, oxirida <b>tekshiruv</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"ESD (elektrostatik razryad)","d":"Odam tanasida to‘plangan statik zaryadning qurilmaga o‘tishi. Siz sezmaydigan kichik uchqun ham mikrosxemaga zarar yetkazishi mumkin."},
+   {"t":"Antistatik bilaguzuk","d":"Qo‘lga taqiladigan, sim bilan korpusning bo‘yalmagan metall qismiga (yoki yerga ulangan nuqtaga) ulanadigan tasma. Tana va korpus potensialini tenglashtiradi."},
+   {"t":"Qoldiq zaryad","d":"Quvvat manbai uzilgandan keyin ham kondensatorlarda saqlanib qoladigan energiya. Tarmoqdan uzilgan holda Power tugmasini bosib turish uni ona plata tomonidan tushiradi."},
+   {"t":"Standoff (tirgak)","d":"Ona platani korpusdan ko‘tarib turuvchi metall tirgak-vint. Platani korpusga tegib qisqa tutashuvdan saqlaydi."},
+   {"t":"I/O plastina (I/O shield)","d":"Korpus orqasidagi ona plata portlari uchun teshikli metall plastina. Ko‘p platalarda alohida, ba’zilarida oldindan o‘rnatilgan."},
+   {"t":"24-pin ATX va 8-pin EPS","d":"Ona plataning asosiy quvvat ulagichi (24-pin) va protsessor quvvat ulagichi (4+4 yoki 8-pin, platada CPU_PWR/ATX12V deb yoziladi)."},
+   {"t":"Front panel ulagichlari","d":"Korpus tugmalari va indikatorlari simlari: PWR_SW, RESET_SW, PWR_LED, HDD_LED. Platada odatda F_PANEL yoki JFP1 deb belgilanadi."},
+   {"t":"Termopasta","d":"Protsessor qopqog‘i va kuler asosi orasidagi mikroskopik bo‘shliqlarni to‘ldiruvchi issiqlik o‘tkazuvchi modda. Vaqt o‘tishi bilan qurib, samarasini yo‘qotadi."},
+   {"t":"Profilaktika","d":"Nosozlik paydo bo‘lishini kutmasdan rejali ravishda bajariladigan xizmat: tozalash, termopastani almashtirish, ulanishlarni tekshirish."},
+   {"t":"POST","d":"Power-On Self-Test — kompyuter yoqilganda ona plata dasturi (BIOS/UEFI) protsessor, xotira va videoni tekshiradi. Muvaffaqiyatli bo‘lsa — logotip yoki BIOS ekrani chiqadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Sistemali blokni elektr va ESD xavfsizligi qoidalariga rioya qilgan holda qismlarga ajratish, komponentlarning texnik holatini vizual va mexanik usullar bilan tekshirish, profilaktik tozalash o‘tkazish, blokni qayta yig‘ish va ishga tushirib, ishlashini tasdiqlash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va materiallar</h4><ul class="clean" style="margin:0">
+      <li>o‘quv sistemali bloki (ATX/mATX), monitor, klaviatura, sichqoncha;</li>
+      <li>krestli otvertkalar PH1 va PH2 (magnitli uchli bo‘lsa — qulay), pinset;</li>
+      <li>antistatik bilaguzuk va antistatik gilamcha, antistatik paketlar;</li>
+      <li>vintlar uchun bo‘linmali quti yoki magnitli idish, marker, qog‘oz yorliqlar;</li>
+      <li>siqilgan havo balloni yoki elektr puflagich, yumshoq cho‘tka, mikrofibra latta;</li>
+      <li>izopropil spirt (90% va undan yuqori), paxta tayoqchalar, termopasta, kabel bog‘ichlari (xomut);</li>
+      <li>qo‘l chirog‘i, telefon kamerasi (ulanishlarni suratga olish uchun).</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Xavfsizlik texnikasi: elektr toki</span><p><b>1)</b> Korpusni ochishdan oldin OT orqali o‘chiring, quvvat manbai (PSU) orqasidagi tugmani <b>0</b> holatiga o‘tkazing va <b>tarmoq kabelini rozetkadan uzing</b>. <b>2)</b> Kabel uzilgandan keyin Power tugmasini 5–10 soniya bosib turing — qoldiq zaryad tushadi. <b>3)</b> <b>Quvvat manbaining o‘zini hech qachon ochmang</b>: uning ichidagi yuqori kuchlanishli kondensatorlar tarmoqdan uzilgandan keyin ham xavfli zaryadni saqlashi mumkin. Nosoz PSU ta’mirlanmaydi — almashtiriladi. <b>4)</b> Ho‘l qo‘l bilan, suyuqlik yonida, yerga ulanmagan uzaytirgich bilan ishlamang.</p></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi: ESD va mexanik xavf</span><p><b>1)</b> Antistatik bilaguzukni taqing va qisqichini korpusning <b>bo‘yalmagan metall</b> qismiga ulang; bilaguzuk bo‘lmasa — ish boshida va har bir qismni olishdan oldin korpus metalliga qo‘l tekkizing. <b>2)</b> Junli yoki sintetik kiyimda, gilam ustida ishlamang. <b>3)</b> Platalarni <b>chetidan</b> ushlang, kontaktlar, mikrosxemalar va protsessor oyoqchalari (pin)ga tegmang; olingan qismni antistatik paketga yoki gilamchaga qo‘ying. <b>4)</b> Korpus ichidagi metall qirralar o‘tkir — shoshilmang. <b>5)</b> Ventilyatorni havo bilan tozalaganda parragini barmoq bilan ushlab turing: o‘ta tez aylanish podshipnikni shikastlaydi va motor generator kabi kuchlanish hosil qiladi. <b>6)</b> Siqilgan havo ballonini teskari ushlamang — sovuq suyuqlik otilib chiqadi.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Xavfsizlik qoidalari bo‘yicha o‘qituvchiga og‘zaki hisobot bering va ish joyini tayyorlang (5 daqiqa).</li>
+    <li>Ish boshlanishidan oldin kompyuterni yoqib, BIOS/UEFI dagi komponentlar ro‘yxatini va OT dagi holatini yozib oling (bazaviy holat).</li>
+    <li>«Ajratish simulyatori»da tartibni mashq qiling, so‘ng haqiqiy blokni namunaviy topshiriq 1 bo‘yicha ajrating.</li>
+    <li>Har bir qismni inspeksiya qiling, «Inspeksiya» vidjetida nosozlik belgilarini topishni mashq qiling, jurnalni to‘ldiring.</li>
+    <li>Profilaktik tozalash o‘tkazing (namunaviy topshiriq 2).</li>
+    <li>Blokni qayta yig‘ing, o‘qituvchi tekshiruvidan keyin ishga tushiring (namunaviy topshiriq 3).</li>
+    <li>Mustaqil topshiriqlar va Boss level («yig‘ildi, lekin yonmayapti») ni bajaring, hisobotni topshiring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul, ish joyi va blok inventar raqami; xavfsizlik choralari ro‘yxati (nimalar qilindi)</li>
+    <li data-pts="1">Ajratishdan oldingi va keyingi fotosuratlar (kamida 6 ta: umumiy ko‘rinish, quvvat ulagichlari, front panel, RAM/GPU, kuler, tozalangan holat)</li>
+    <li data-pts="1">Ajratish ketma-ketligi jadvali: qadam, qism, mahkamlash usuli, vintlar soni</li>
+    <li data-pts="1">Inspeksiya jurnali: har bir komponent holati (soz / kuzatuv / almashtirish kerak) va asos</li>
+    <li data-pts="1">Qayta yig‘ishdan keyingi tekshiruv: POST natijasi, BIOS dagi komponentlar, harorat va shovqin taqqoslamasi, xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Sistemali blok — bir-biriga ulangan modullar to‘plami. Har bir modul o‘ziga xos usulda mahkamlanadi: vint, qulf (latch), richag yoki shunchaki ulagich ishqalanishi bilan. Ajratish tartibi shu bog‘liqliklardan kelib chiqadi: <b>ustida turgan yoki yo‘lni to‘sib turgan qism birinchi olinadi</b>, ona plata esa doim oxirida.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 360" role="img" aria-label="ATX sistemali blok ichki tuzilishi sxemasi">
+      <rect x="20" y="15" width="720" height="330" rx="14" class="svg-surface svg-stroke"/>
+      <rect x="60" y="40" width="380" height="250" rx="8" fill="rgba(74,222,128,.10)" stroke="#4ADE80"/>
+      <text x="70" y="60" font-family="Fira Code,monospace" font-size="12" fill="#4ADE80">Ona plata (ATX)</text>
+      <rect x="150" y="80" width="90" height="90" rx="10" fill="rgba(250,204,21,.18)" stroke="#FACC15"/>
+      <text x="195" y="120" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">CPU +</text><text x="195" y="136" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">kuler</text>
+      <g fill="#60A5FA"><rect x="270" y="78" width="8" height="96" rx="2"/><rect x="284" y="78" width="8" height="96" rx="2"/><rect x="298" y="78" width="8" height="96" rx="2"/><rect x="312" y="78" width="8" height="96" rx="2"/></g>
+      <text x="296" y="192" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" class="svg-text">RAM</text>
+      <rect x="350" y="80" width="60" height="26" rx="4" fill="none" stroke="#FB7185"/><text x="380" y="98" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" fill="#FB7185">24-pin</text>
+      <rect x="150" y="48" width="50" height="18" rx="4" fill="none" stroke="#FB7185"/><text x="175" y="61" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#FB7185">EPS 8</text>
+      <rect x="90" y="215" width="300" height="34" rx="6" fill="rgba(167,139,250,.25)" stroke="#A78BFA"/><text x="240" y="237" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">Videokarta (PCIe x16)</text>
+      <rect x="350" y="258" width="70" height="20" rx="4" fill="none" stroke="#94A3B8"/><text x="385" y="272" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" class="svg-text">F_PANEL</text>
+      <rect x="60" y="300" width="230" height="36" rx="6" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="175" y="323" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">Quvvat manbai (PSU)</text>
+      <rect x="480" y="60" width="220" height="70" rx="8" fill="none" stroke="#94A3B8" stroke-dasharray="5 4"/><text x="590" y="90" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">5,25″ / 3,5″ / 2,5″</text><text x="590" y="108" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">disk joylari (SATA)</text>
+      <circle cx="590" cy="220" r="42" fill="none" stroke="#4ADE80"/><circle cx="590" cy="220" r="9" fill="#4ADE80"/><text x="590" y="285" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">old ventilyatorlar (kirish)</text>
+      <circle cx="40" cy="120" r="0"/>
+      <text x="470" y="320" font-family="Source Sans 3,sans-serif" font-size="13" class="svg-text">Havo oqimi: old → orqa/yuqori; PSU — o‘z ventilyatori bilan</text>
+    </svg>
+    <figcaption>2.1-rasm. ATX sistemali blokining ichki tuzilishi (soddalashtirilgan sxema)</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Komponentlar qanday mahkamlanadi va nimani tekshiramiz</div>
+  <table><thead><tr><th>Komponent</th><th>Mahkamlanishi</th><th>Inspeksiyada nimaga qaraymiz</th></tr></thead><tbody>
+    <tr><td>Yon qopqoq</td><td>orqadagi 2 ta vint (ko‘pincha qo‘l bilan buraladigan) yoki tugmali qulf; shisha panel — 4 ta burchak vinti</td><td>shisha yoriq, chang filtrlari</td></tr>
+    <tr><td>Videokarta</td><td>orqa panelga 1–2 vint + PCIe slotining qulfi; qo‘shimcha quvvat kabeli</td><td>ventilyatorlar, radiatordagi chang, ulagich kuyishi</td></tr>
+    <tr><td>Operativ xotira</td><td>slot chetidagi qulf(lar)</td><td>kontaktlar oksidlanishi, mexanik shikast</td></tr>
+    <tr><td>Protsessor kuleri</td><td>4 ta vint, ilgak-richag yoki tayanch plastina (backplate)</td><td>ventilyator aylanishi, chang, termopasta holati</td></tr>
+    <tr><td>Ona plata</td><td>tirgaklar (standoff) ustida 6–9 ta vint</td><td>kondensatorlar, kuygan izlar, BIOS batareyasi (CR2032)</td></tr>
+    <tr><td>Disklar</td><td>savatchaga vint yoki vintsiz «salazka»; SATA ma’lumot + SATA quvvat kabeli</td><td>kabel ulagichlari, HDD shovqini</td></tr>
+    <tr><td>Quvvat manbai</td><td>orqa panelga 4 ta vint</td><td>ventilyator, hid (kuygan), kabellar izolyatsiyasi — <b>faqat tashqaridan</b></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Tarmoq kabeli uzilgan bo‘lsa, Power tugmasini bosishning ma’nosi yo‘q.","a":false,"e":"Bosib turish ona plata va PSU chiqish zanjirlaridagi qoldiq zaryadni tushiradi — bu ESD va qisqa tutashuv xavfini kamaytiradi."},
+   {"s":"Antistatik bilaguzuk qisqichi korpusning bo‘yalgan qismiga ulansa ham yaxshi ishlaydi.","a":false,"e":"Bo‘yoq izolyator. Qisqich bo‘yalmagan metallga (masalan, orqa panel, PCIe planka teshiklari) ulanishi kerak."},
+   {"s":"Ona plata kompyuter ajratilganda odatda eng oxirida olinadi.","a":true,"e":"Videokarta, kuler, kabellar uning ustida yoki unga ulangan — ular avval olinadi."},
+   {"s":"Quvvat manbaini changdan tozalash uchun uning qopqog‘ini ochish kerak.","a":false,"e":"PSU ochilmaydi. U tashqaridan — panjara orqali siqilgan havo bilan tozalanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ajratish, tekshirish, yig‘ish" data-sub="2.1-mavzu">
+  <h2>Kompyuter blokini qismlarga ajratish, texnik holatini tekshirish va qayta yig‘ish</h2>
+  <p class="lead-p">Ish uch bosqichdan iborat: <b>ajratish</b> (xavfsiz va hujjatlashtirilgan), <b>tekshirish va tozalash</b> (inspeksiya), <b>qayta yig‘ish</b> (teskari tartib + tekshiruv). Har bir bosqichda avval simulyatorda mashq qiling, keyin haqiqiy blokda bajaring.</p>
+
+  <h3>Namunaviy topshiriq 1. Sistemali blokni ajratish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Bazaviy holatni yozib olish</div><p>Kompyuterni yoqing, BIOS/UEFI ga kiring (odatda <b>Del</b> yoki <b>F2</b>) va protsessor, xotira hajmi, disklar ro‘yxatini suratga oling. Bu — yig‘ishdan keyingi taqqoslash uchun «oldingi holat».</p></li>
+    <li><div class="st-title">To‘liq o‘chirish</div><p>Windows → Shut down. PSU tugmasi → <b>0</b>. Tarmoq kabelini uzing. Power tugmasini 5–10 soniya bosib turing.</p></li>
+    <li><div class="st-title">Tashqi kabellar va joylashtirish</div><p>Monitor, USB, LAN, audio kabellarini uzing. Blokni antistatik gilamcha ustiga <b>yon tomoni bilan</b> yotqizing (ona plata pastda), shunda qismlar tushib ketmaydi.</p></li>
+    <li><div class="st-title">ESD himoyasi va qopqoq</div><p>Bilaguzukni taqib, korpus metalliga ulang. Orqadagi vintlarni burab, yon qopqoqni orqaga surib oling. <b>Ichkarini suratga oling</b>: quvvat kabellari, front panel simlari, SATA kabellari.</p></li>
+    <li><div class="st-title">Videokarta</div><p>PCIe qo‘shimcha quvvat kabelini (6/8-pin yoki 12VHPWR) qulfini bosib uzing. Orqa paneldagi vint(lar)ni burang. PCIe slot qulfini bosing (yoki suring) va kartani ikkala chetidan teng tortib chiqaring.</p></li>
+    <li><div class="st-title">Operativ xotira</div><p>Slot qulflarini ochib (ikkala tomonda yoki bir tomonda), modulni chetidan ushlab chiqaring. Qaysi slotda turganini yorliqqa yozing.</p></li>
+    <li><div class="st-title">Kuler</div><p>Ventilyator kabelini <b>CPU_FAN</b> ulagichidan uzing. Vintlarni <b>diagonal (X shaklida)</b> bir oz-bir ozdan bo‘shating. Kuler yopishib qolgan bo‘lsa, yengil buring — kuch bilan tortmang (AMD AM4 da protsessor kuler bilan birga sug‘urilib, oyoqchalari egilishi mumkin). Oldin 2–3 daqiqa ishlatib, pastani iliq qilish ham yordam beradi.</p></li>
+    <li><div class="st-title">Quvvat va signal kabellari</div><p>24-pin ATX (qulfini bosib), 8-pin EPS, SATA, front panel (F_PANEL), USB va audio sarlavhalaridan simlarni uzing. Kabelni simidan emas, <b>ulagichidan</b> torting.</p></li>
+    <li><div class="st-title">Ona plata (agar ish talab qilsa)</div><p>Plata vintlarini burang, uni ehtiyotkorlik bilan ko‘tarib, I/O teshiklaridan chiqarib oling. Tirgaklar (standoff) joylashuvini eslab qoling. Laboratoriya ishida ko‘pincha plata korpusda qoldiriladi — o‘qituvchi ko‘rsatmasiga amal qiling.</p></li>
+  </ol>
+
+  <h3>Ajratish simulyatori</h3>
+  <p>Amallarni to‘g‘ri tartibda bajaring. Tartib qat’iy bitta emas (masalan, RAM ni videokartadan oldin ham olish mumkin), lekin <b>bog‘liqliklar</b> buzilsa — simulyator sababini tushuntiradi va xato hisoblanadi. Maqsad: 0 ta xato bilan barcha 15 amalni bajarish.</p>
+  <div class="card" id="a02-sim">
+    <div class="a02-g">
+      <svg viewBox="0 0 360 300" class="a02-svg" role="img" aria-label="Sistemali blok maketi">
+        <rect x="6" y="6" width="348" height="288" rx="12" fill="#0E1A14" stroke="#3F6B54"/>
+        <rect id="a02-p-cover" x="6" y="6" width="348" height="288" rx="12" fill="rgba(120,140,130,.55)" stroke="#9FB9AB"/>
+        <rect x="30" y="24" width="220" height="190" rx="6" fill="#123524" stroke="#4ADE80" id="a02-p-mb"/>
+        <rect x="60" y="30" width="34" height="12" rx="2" fill="#FB7185" id="a02-p-eps"/>
+        <rect x="222" y="60" width="14" height="60" rx="2" fill="#FB7185" id="a02-p-atx"/>
+        <g id="a02-p-cool"><rect x="70" y="56" width="70" height="70" rx="8" fill="#334155" stroke="#94A3B8"/><circle cx="105" cy="91" r="26" fill="none" stroke="#CBD5E1"/><circle cx="105" cy="91" r="6" fill="#CBD5E1"/></g>
+        <g id="a02-p-ram" fill="#60A5FA"><rect x="160" y="50" width="7" height="80" rx="1"/><rect x="172" y="50" width="7" height="80" rx="1"/><rect x="184" y="50" width="7" height="80" rx="1"/><rect x="196" y="50" width="7" height="80" rx="1"/></g>
+        <g id="a02-p-gpu"><rect x="40" y="150" width="196" height="34" rx="4" fill="#4C1D95" stroke="#A78BFA"/><rect x="236" y="156" width="14" height="14" rx="2" fill="#FB7185"/></g>
+        <rect x="190" y="196" width="50" height="12" rx="2" fill="#94A3B8" id="a02-p-fp"/>
+        <g id="a02-p-sata"><rect x="270" y="40" width="70" height="44" rx="4" fill="#1E293B" stroke="#94A3B8"/><path d="M270 62 C255 62 250 120 236 130" stroke="#FACC15" stroke-width="3" fill="none"/></g>
+        <rect x="30" y="236" width="140" height="44" rx="6" fill="#3B1F25" stroke="#FB7185"/>
+        <text x="100" y="263" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" fill="#FECDD3">PSU</text>
+        <g id="a02-p-plug"><rect x="2" y="250" width="22" height="14" rx="3" fill="#FACC15"/></g>
+        <g id="a02-p-ext"><rect x="340" y="200" width="16" height="8" fill="#60A5FA"/><rect x="340" y="214" width="16" height="8" fill="#60A5FA"/><rect x="340" y="228" width="16" height="8" fill="#4ADE80"/></g>
+        <g id="a02-p-band" opacity="0"><circle cx="320" cy="270" r="12" fill="none" stroke="#4ADE80" stroke-width="3"/><path d="M308 270 H260 V250" stroke="#4ADE80" stroke-width="2" fill="none"/></g>
+        <text x="180" y="146" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#A7C7B5" id="a02-st">ishlayapti</text>
+      </svg>
+      <div>
+        <div class="a02-acts"></div>
+        <div class="a02-stat"></div>
+      </div>
+    </div>
+    <div class="a02-log" aria-live="polite">Birinchi amalni tanlang.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a02-rst" type="button">↻ Qaytadan</button></div>
+  </div>
+
+  <h3>Texnik holatni tekshirish (inspeksiya)</h3>
+  <p>Qismlar olingach, har birini yaxshi yorug‘likda (qo‘l chirog‘i bilan) ko‘zdan kechiramiz. Inspeksiya — «ko‘z, quloq, burun va barmoq» bilan tekshiruv: ko‘rinish, aylanish, hid va mexanik holat.</p>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Vizual va mexanik inspeksiya mezonlari</div>
+  <table><thead><tr><th>Ob’ekt</th><th>Soz holat</th><th>Nosozlik belgisi</th><th>Choralar</th></tr></thead><tbody>
+    <tr><td>Elektrolitik kondensatorlar</td><td>Ustki qismi tekis, korpus butun</td><td>Ustki «xoch» bo‘rtgan, tagidan jigarrang suyuqlik oqqan, kondensator qiyshaygan</td><td>Plata ta’mirga (kavsharlash) yoki almashtirish; kompyuterni ishlatmaslik</td></tr>
+    <tr><td>Plata yuzasi va ulagichlar</td><td>Bir xil rang, iz yo‘q</td><td>Qoraygan, erigan joy, kuygan hid; ulagich plastmassasi qoraygan</td><td>Sababini aniqlash (qisqa tutashuv, yomon kontakt), qismni almashtirish</td></tr>
+    <tr><td>Ventilyatorlar</td><td>Qo‘lda aylantirsa erkin, ravon, uzoq aylanadi</td><td>Qiyin aylanadi, «g‘ijirlaydi», tebranadi, parrak singan</td><td>Tozalash; podshipnik eskirgan bo‘lsa — ventilyatorni almashtirish</td></tr>
+    <tr><td>Radiatorlar</td><td>Qovurg‘alar orasi ochiq</td><td>Chang «kigizi» qovurg‘alarni yopgan</td><td>Siqilgan havo, cho‘tka</td></tr>
+    <tr><td>Termopasta</td><td>Yupqa, elastik qatlam</td><td>Qurib, qotib, ushalib ketgan yoki umuman yo‘q</td><td>Eski pastani izopropil spirt bilan tozalash, yangisini surtish</td></tr>
+    <tr><td>Kabellar</td><td>Izolyatsiya butun, ulagich mahkam</td><td>Yorilgan izolyatsiya, ezilgan sim, bo‘sh o‘tiradigan ulagich</td><td>Kabelni almashtirish</td></tr>
+    <tr><td>RAM / kartalar kontaktlari</td><td>Yaltiroq oltinrang</td><td>Xira, dog‘li, oksidlangan</td><td>Izopropil spirt bilan yengil artish, quritish</td></tr>
+    <tr><td>BIOS batareyasi (CR2032)</td><td>Nominal 3 V, sana/vaqt saqlanadi</td><td>Kompyuter har yoqilganda vaqt va BIOS sozlamalari «tushib» ketadi</td><td>Batareyani almashtirish (multimetr bilan kuchlanishni o‘lchash)</td></tr>
+  </tbody></table></div>
+
+  <h3>Inspeksiya simulyatori: nosozliklarni toping</h3>
+  <p>Ona plata va komponentlarning «yaqin suratida» 9 ta ob’ekt bor. Ulardan <b>5 tasida</b> nosozlik belgisi bor. Shubhali ob’ektlarni bosing (qayta bosish — belgini olib tashlaydi), so‘ng «Tekshirish» ni bosing.</p>
+  <div class="card" id="a02-ins">
+    <svg viewBox="0 0 520 300" class="a02-isvg" role="img" aria-label="Inspeksiya uchun ona plata surati maketi">
+      <rect x="4" y="4" width="512" height="292" rx="12" fill="#10301F" stroke="#3F6B54"/>
+      <g class="a02-obj" data-i="0"><rect x="20" y="20" width="110" height="80" rx="6" fill="#1A4430"/><circle cx="45" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M38 53 L52 67 M52 53 L38 67" stroke="#9CA3AF"/><circle cx="80" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M73 53 L87 67 M87 53 L73 67" stroke="#9CA3AF"/><circle cx="112" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M105 53 L119 67 M119 53 L105 67" stroke="#9CA3AF"/><text x="75" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">C1–C3</text></g>
+      <g class="a02-obj" data-i="1"><rect x="140" y="20" width="110" height="80" rx="6" fill="#1A4430"/><circle cx="165" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M158 53 L172 67 M172 53 L158 67" stroke="#9CA3AF"/><ellipse cx="200" cy="54" rx="15" ry="9" fill="#374151" stroke="#FBBF24"/><circle cx="200" cy="62" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M190 48 Q200 38 210 48" stroke="#FBBF24" stroke-width="2" fill="none"/><path d="M196 76 Q200 86 205 78" stroke="#92400E" stroke-width="3" fill="none"/><circle cx="232" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><text x="195" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">C4–C6</text></g>
+      <g class="a02-obj" data-i="2"><rect x="260" y="20" width="110" height="80" rx="6" fill="#1A4430"/><rect x="275" y="35" width="80" height="45" rx="3" fill="#6B7280"/><g stroke="#4B5563"><line x1="280" y1="35" x2="280" y2="80"/><line x1="290" y1="35" x2="290" y2="80"/><line x1="300" y1="35" x2="300" y2="80"/><line x1="310" y1="35" x2="310" y2="80"/><line x1="320" y1="35" x2="320" y2="80"/><line x1="330" y1="35" x2="330" y2="80"/><line x1="340" y1="35" x2="340" y2="80"/><line x1="350" y1="35" x2="350" y2="80"/></g><text x="315" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">VRM radiatori</text></g>
+      <g class="a02-obj" data-i="3"><rect x="380" y="20" width="120" height="80" rx="6" fill="#1A4430"/><rect x="395" y="32" width="90" height="50" rx="3" fill="#6B7280"/><rect x="395" y="32" width="90" height="50" rx="3" fill="#A8A29E" opacity=".85"/><path d="M398 45 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#D6D3D1" stroke-width="3" fill="none"/><path d="M398 62 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#D6D3D1" stroke-width="3" fill="none"/><text x="440" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">kuler radiatori</text></g>
+      <g class="a02-obj" data-i="4"><rect x="20" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="40" y="125" width="70" height="50" rx="4" fill="#D1D5DB"/><rect x="47" y="132" width="56" height="36" rx="3" fill="#9CA3AF"/><text x="75" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">CPU qopqog‘i</text><g fill="#E7E5E4"><circle cx="58" cy="142" r="3"/><circle cx="75" cy="150" r="4"/><circle cx="92" cy="140" r="3"/><circle cx="66" cy="160" r="2.5"/></g></g>
+      <g class="a02-obj" data-i="5"><rect x="140" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="160" y="125" width="70" height="38" rx="3" fill="#F5F5F4"/><g fill="#57534E"><rect x="166" y="131" width="6" height="6"/><rect x="176" y="131" width="6" height="6"/><rect x="186" y="131" width="6" height="6"/><rect x="196" y="131" width="6" height="6"/><rect x="206" y="131" width="6" height="6"/><rect x="216" y="131" width="6" height="6"/><rect x="166" y="149" width="6" height="6"/><rect x="176" y="149" width="6" height="6"/><rect x="186" y="149" width="6" height="6"/><rect x="196" y="149" width="6" height="6"/><rect x="206" y="149" width="6" height="6"/><rect x="216" y="149" width="6" height="6"/></g><text x="195" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">24-pin ulagich</text></g>
+      <g class="a02-obj" data-i="6"><rect x="260" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="275" y="125" width="80" height="38" rx="3" fill="#F5F5F4"/><g fill="#57534E"><rect x="282" y="135" width="8" height="8"/><rect x="295" y="135" width="8" height="8"/><rect x="308" y="135" width="8" height="8"/><rect x="321" y="135" width="8" height="8"/></g><ellipse cx="338" cy="145" rx="14" ry="11" fill="#292524" opacity=".9"/><ellipse cx="336" cy="146" rx="7" ry="5" fill="#78350F"/><text x="315" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">8-pin EPS</text></g>
+      <g class="a02-obj" data-i="7"><rect x="380" y="110" width="120" height="80" rx="6" fill="#1A4430"/><circle cx="440" cy="148" r="30" fill="#1F2937" stroke="#9CA3AF"/><g fill="#6B7280"><path d="M440 148 L440 120 Q452 128 446 146 Z"/><path d="M440 148 L466 158 Q458 170 444 152 Z"/><path d="M440 148 L418 166 Q412 152 436 146 Z"/><path d="M440 148 L413 136 Q421 124 438 144 Z" opacity=".25"/></g><circle cx="440" cy="148" r="7" fill="#9CA3AF"/><text x="440" y="186" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">korpus ventilyatori</text></g>
+      <g class="a02-obj" data-i="8"><rect x="20" y="200" width="480" height="80" rx="6" fill="#1A4430"/><g fill="#60A5FA"><rect x="40" y="220" width="200" height="14" rx="2"/><rect x="40" y="244" width="200" height="14" rx="2"/></g><g fill="#FACC15"><rect x="40" y="232" width="200" height="3"/><rect x="40" y="256" width="200" height="3"/></g><circle cx="320" cy="240" r="20" fill="#D1D5DB" stroke="#6B7280"/><text x="320" y="244" text-anchor="middle" font-size="9" fill="#111" font-family="Fira Code,monospace">CR2032</text><text x="410" y="244" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">RAM, batareya</text></g>
+    </svg>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a02-ichk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a02-irst" type="button">↻ Tozalash</button></div>
+    <div class="fb a02-ifb"></div>
+  </div>
+
+  <h3>Namunaviy topshiriq 2. Profilaktik tozalash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Joy va tartib</div><p>Tozalashni iloji boricha ochiq havoda yoki shamollatiladigan joyda o‘tkazing — chang ko‘tariladi. Ventilyator parraklarini barmoq yoki tayoqcha bilan ushlab turing.</p></li>
+    <li><div class="st-title">Yuqoridan pastga</div><p>Avval yuqori ventilyator va kuler radiatori, keyin videokarta, oxirida korpus tubi va old filtrlar. Siqilgan havoni qisqa «zarbalar» bilan, 10–15 sm masofadan bering; ballonni tik ushlang.</p></li>
+    <li><div class="st-title">Cho‘tka va changyutgich</div><p>Yumshoq cho‘tka bilan changni ko‘chiring. Oddiy maishiy changyutgich trubkasini platalarga yaqinlashtirmang — u statik zaryad hosil qiladi; faqat korpus tubi va filtrlar uchun ishlating.</p></li>
+    <li><div class="st-title">Termopasta (zarur bo‘lsa)</div><p>Eski pastani protsessor qopqog‘i va kuler asosidan izopropil spirt namlangan mikrofibra bilan arting, quriting. Yangi pastadan markazga <b>no‘xatdek</b> miqdor qo‘ying — kuler bosimi uni o‘zi yoyadi. Ortiqcha pasta yaxshi emas.</p></li>
+    <li><div class="st-title">Filtrlar va kabellar</div><p>Old va pastki chang filtrlarini chiqarib, yuvish mumkin bo‘lsa yuving va to‘liq quriting. Kabellarni havo oqimini to‘smaydigan qilib xomut bilan bog‘lang.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Qayta yig‘ish va ishga tushirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Teskari tartib</div><p>Yig‘ish ajratishning teskarisi: ona plata (agar olingan bo‘lsa) → kuler → RAM → videokarta → quvvat va signal kabellari. Fotosuratlarga qarab, har bir ulagichni qo‘ying.</p></li>
+    <li><div class="st-title">Kuler va termopasta</div><p>Kuler vintlarini diagonal bo‘yicha, bir oz-bir ozdan, oxirigacha (lekin haddan tashqari emas) torting. Ventilyator kabelini <b>CPU_FAN</b> ga ulang — boshqa ulagichga ulansa, BIOS «CPU Fan Error» berishi mumkin.</p></li>
+    <li><div class="st-title">Quvvat ulagichlari</div><p>24-pin ATX qulfi «chiq» etib o‘tirishi kerak. 8-pin EPS ni unutmang — usiz tizim odatda ishga tushmaydi. Videokarta quvvat kabeli to‘liq kirganini tekshiring.</p></li>
+    <li><div class="st-title">«Qopqoqsiz» birinchi start</div><p>O‘qituvchi tekshiruvidan so‘ng, qopqoqni yopmasdan, monitor va klaviaturani ulab yoqing. Barcha ventilyatorlar aylanayotganini, POST o‘tishini (logotip yoki BIOS) kuzating.</p></li>
+    <li><div class="st-title">Taqqoslash</div><p>BIOS da protsessor, xotira hajmi va disklar ro‘yxatini ish boshidagi suratlar bilan solishtiring. Windows yuklangach, harorat va shovqinni baholang, keyin qopqoqni yoping.</p></li>
+  </ol>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Yig‘ishdagi xatoning oqibatini ayting"><script type="application/json">
+  [{"t":"Unutilgan 8-pin EPS","task":"<p>Talaba 24-pin ni uladi, lekin protsessor quvvat ulagichi (8-pin EPS) ni unutdi. Power tugmasi bosildi.</p>","predict":{"q":"Eng ehtimolli natija?","o":["Hammasi normal ishlaydi","Ventilyatorlar aylanishi mumkin, lekin POST o‘tmaydi va tasvir yo‘q","Kompyuter yonadi va darhol yonib ketadi","Faqat USB ishlamaydi"],"a":1},"result":"POST o‘tmaydi, ekran qorong‘i","why":"Protsessor o‘z kuchlanishini EPS ulagichidan oladi. Usiz u ishga tushmaydi, ona plata esa ventilyatorlarni aylantirishi mumkin.","more":"Zamonaviy platalarda debug LED (CPU) yonib qoladi — bu ham ishora."},
+   {"t":"Kuler CPU_FAN da emas","task":"<p>Kuler ventilyatori yaqin turgan SYS_FAN (CHA_FAN) ulagichiga ulangan.</p>","predict":{"q":"Yoqilganda nima bo‘ladi?","o":["Kompyuter umuman yonmaydi","Ko‘p BIOS larda «CPU Fan Error» ogohlantirishi chiqadi","Protsessor darhol kuyadi","Hech qanday farq yo‘q va bo‘lishi ham mumkin emas"],"a":1},"result":"«CPU Fan Error» ogohlantirishi","why":"BIOS CPU_FAN dagi aylanishni nazorat qiladi va u yerda 0 RPM ni ko‘rib ogohlantiradi; ventilyator boshqa ulagichda boshqa egri chiziq bilan boshqariladi.","more":"To‘g‘risi — CPU_FAN (yoki ikkinchi ventilyator uchun CPU_OPT)."},
+   {"t":"RAM oxirigacha kirmagan","task":"<p>Modul bir chetidan qulflandi, ikkinchi cheti esa slotdan biroz chiqib turibdi.</p>","predict":{"q":"Natija?","o":["Xotira hajmi ikki barobar ko‘payadi","Tasvir chiqmasligi, signal yoki DRAM indikatori yonishi mumkin","Faqat ovoz yo‘qoladi","Hech qanday ta’sir yo‘q"],"a":1},"result":"POST xotira bosqichida to‘xtaydi","why":"Kontaktlarning bir qismi ulanmagan — kontroller modulni tanimaydi.","more":"Modulni ikkala chetidan teng bosing, ikkala qulf ham «chiq» etsin."},
+   {"t":"PWR_SW simlari teskari","task":"<p>Front paneldagi Power tugmasi simi (PWR_SW, 2 pin) qutbini almashtirib ulandi.</p>","predict":{"q":"Kompyuter yonadimi?","o":["Ha, yonadi — tugma oddiy kontakt, qutb ahamiyatsiz","Yo‘q, ona plata kuyadi","Faqat Reset ishlaydi","Faqat LED yonadi"],"a":0},"result":"Yonadi","why":"PWR_SW va RESET_SW — oddiy tutashtiruvchi tugmalar, qutbi yo‘q. Qutb faqat LED lar (PWR_LED+/−, HDD_LED+/−) uchun muhim.","more":"LED teskari ulansa ishlamaydi, lekin odatda shikastlanmaydi — shunchaki aylantirib qo‘yiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: tartib, xavfsizlik, asboblar va amaliy ish. Avtomatik tekshiriladiganlari natija paneliga qo‘shiladi.</p>
+
+  <h3>1-topshiriq. To‘liq ajratish tartibi</h3>
+  <div class="w-order" data-title="Qadamlarni to‘g‘ri tartibga keltiring"><script type="application/json">
+  ["OT orqali o‘chirish va PSU tugmasini 0 ga o‘tkazish","Tarmoq kabelini uzish va Power tugmasini 5–10 s bosib turish","Antistatik bilaguzukni taqib, korpus metalliga ulash","Yon qopqoqni olib, ulanishlarni suratga olish","Videokartaning quvvat kabelini uzib, kartani chiqarish","Kuler kabelini CPU_FAN dan uzib, kulerni diagonal bo‘yicha bo‘shatib olish","24-pin, 8-pin, SATA va front panel kabellarini uzish","Ona plata vintlarini burab, platani chiqarish"]
+  </script></div>
+
+  <h3>2-topshiriq. Qayta yig‘ish tartibi</h3>
+  <div class="w-order" data-title="Yig‘ish va ishga tushirish"><script type="application/json">
+  ["Tirgaklar (standoff) va I/O plastina o‘rnida ekanini tekshirish","Ona platani tirgaklar ustiga qo‘yib, vintlarni burash","Termopasta surtib, kulerni diagonal bo‘yicha mahkamlash va CPU_FAN ga ulash","RAM modullarini tavsiya etilgan slotlarga qulf «chiq» etguncha o‘rnatish","Videokartani PCIe x16 slotga o‘rnatib, vint va quvvat kabelini ulash","24-pin, 8-pin EPS, SATA va front panel kabellarini ulash","Qopqoqsiz birinchi ishga tushirish va POST ni kuzatish","BIOS dagi komponentlarni boshlang‘ich holat bilan solishtirib, qopqoqni yopish"]
+  </script></div>
+
+  <h3>3-topshiriq. Asbob va uning vazifasi</h3>
+  <div class="w-match" data-title="Asbobni vazifasi bilan moslang"><script type="application/json">
+  [["Antistatik bilaguzuk","Tana va korpus potensialini tenglashtirish"],["PH2 krestli otvertka","Korpus, PSU va disk vintlarini burash"],["Siqilgan havo balloni","Radiator va ventilyatorlardan changni puflash"],["Izopropil spirt (90%+)","Eski termopastani va kontaktlarni tozalash"],["Bo‘linmali vint qutisi","Vintlarni qism bo‘yicha alohida saqlash"],["Multimetr","CR2032 batareya va kuchlanishlarni o‘lchash"],["Kabel bog‘ichi (xomut)","Kabellarni havo oqimini to‘smaydigan qilib yig‘ish"]]
+  </script></div>
+
+  <h3>4-topshiriq. Xavfsizlik vaziyatlari</h3>
+  <div class="w-quiz" data-title="Elektr va ESD xavfsizligi"><script type="application/json">
+  [{"q":"Antistatik bilaguzuk yo‘q. Eng to‘g‘ri harakat?","o":["Ish boshida va har bir qismni olishdan oldin korpusning bo‘yalmagan metalliga qo‘l tekkizish","Rezina qo‘lqop kiyib ishlash","Gilam ustida o‘tirib ishlash","Ishni umuman boshlamaslik"],"a":0,"e":"Bu tana va korpus potensialini tenglashtiradi. Gilam va sintetika esa aksincha statik zaryad hosil qiladi."},
+   {"q":"Quvvat manbaidan kuygan hid kelyapti. Nima qilasiz?","o":["Kompyuterni o‘chirib, tarmoqdan uzish; PSU ni ochmasdan almashtirishni tavsiya qilish","PSU qopqog‘ini ochib, kondensatorlarni tekshirish","Ishlatishda davom etish","Ventilyatorni o‘chirib qo‘yish"],"a":0,"e":"PSU ichida yuqori kuchlanish saqlanadi — uni ochish xavfli. Nosoz PSU almashtiriladi."},
+   {"q":"Ventilyatorni siqilgan havo bilan tozalashda nima qilish kerak?","o":["Parrakni barmoq yoki tayoqcha bilan ushlab turish","Ventilyatorni maksimal tezlikda aylantirish","Ballonni teskari ushlash","Kompyuterni yoqib qo‘yish"],"a":0,"e":"Erkin aylanayotgan ventilyator haddan tashqari tezlashib, podshipnigi shikastlanadi va kuchlanish hosil qiladi."},
+   {"q":"Olingan RAM modulini vaqtincha qayerga qo‘yasiz?","o":["Antistatik paket yoki antistatik gilamcha ustiga","Junli sviter ustiga","Metall stolga, kontaktlari pastga qaratib","Polietilen xaltachaga"],"a":0,"e":"Oddiy polietilen va jun statik zaryad to‘playdi."},
+   {"q":"Korpusni ochishdan oldin eng birinchi nima qilinadi?","o":["OT orqali o‘chirish, PSU tugmasini 0 ga o‘tkazish va kabelni uzish","Yon qopqoq vintlarini burash","Videokartani sug‘urish","Termopastani tayyorlash"],"a":0,"e":"Tok ostida hech qanday ichki ish qilinmaydi."}]
+  </script></div>
+
+  <h3>5-topshiriq. To‘g‘ri yoki noto‘g‘ri?</h3>
+  <div class="w-tf" data-title="Servis afsonalari"><script type="application/json">
+  [{"s":"Termopasta qancha ko‘p surtilsa, sovutish shuncha yaxshi bo‘ladi.","a":false,"e":"Pasta faqat mikro-bo‘shliqlarni to‘ldiradi. Qalin qatlam issiqlik qarshiligini oshiradi va chetga oqib chiqadi."},
+   {"s":"Kuler vintlarini diagonal bo‘yicha navbatma-navbat burash kerak.","a":true,"e":"Bosim protsessor yuzasiga tekis taqsimlanadi, kuler qiyshaymaydi."},
+   {"s":"Kabelni ulagichidan emas, simidan tortib uzish xavfsizroq.","a":false,"e":"Simdan tortilganda kontakt ulagichdan chiqib ketadi yoki sim uziladi. Doim ulagichidan, qulfini bosib torting."},
+   {"s":"Shishgan kondensatorli ona platani tozalab, ishlatishda davom etish mumkin.","a":false,"e":"Bu kondensatorlar o‘z vazifasini bajarmaydi — tizim beqaror ishlaydi va yanada jiddiy nosozlik yuzaga kelishi mumkin. Ta’mir yoki almashtirish kerak."},
+   {"s":"Qayta yig‘ishdan keyin birinchi startni qopqoqsiz qilish — ventilyatorlar va indikatorlarni kuzatish imkonini beradi.","a":true,"e":"Muammo bo‘lsa, qopqoqni qayta ochib o‘tirmasdan darhol tuzatasiz."}]
+  </script></div>
+
+  <h3>6-topshiriq. Belgidan sababga</h3>
+  <div class="w-match" data-title="Yig‘ishdan keyingi belgi → ehtimoliy sabab"><script type="application/json">
+  [["Hech narsa yonmaydi, ventilyator ham aylanmaydi","PSU tugmasi 0 da yoki PWR_SW ulanmagan"],["Ventilyatorlar aylanadi, tasvir yo‘q, DRAM indikatori yonadi","RAM oxirigacha o‘rnatilmagan"],["«CPU Fan Error» xabari","Kuler CPU_FAN ga ulanmagan"],["Monitorda «No signal», diskret karta bor","Monitor kabeli ona plata videochiqishiga ulangan"],["BIOS da disk ko‘rinmaydi","SATA ma’lumot yoki quvvat kabeli ulanmagan"],["Bir necha soniyada o‘zi o‘chib qoladi","Kuler noto‘g‘ri o‘rnatilgan — protsessor tez qizib himoya ishlaydi"]]
+  </script></div>
+
+  <h3>7-topshiriq. Haqiqiy blokda amaliy ish</h3>
+  <ul class="checklist">
+    <li data-pts="1">Xavfsizlik choralarini (tarmoqdan uzish, qoldiq zaryad, bilaguzuk) bajardim va o‘qituvchiga ko‘rsatdim</li>
+    <li data-pts="1">Barcha ulanishlarni ajratishdan oldin suratga oldim</li>
+    <li data-pts="1">Videokarta, RAM va kulerni to‘g‘ri tartibda chiqardim, vintlarni qism bo‘yicha ajratdim</li>
+    <li data-pts="1">Inspeksiya jurnalini to‘ldirdim (kamida 8 ta ob’ekt)</li>
+    <li data-pts="1">Profilaktik tozalashni bajardim (radiator, ventilyatorlar, filtrlar)</li>
+    <li data-pts="1">Blokni yig‘dim, POST o‘tdi, BIOS dagi komponentlar boshlang‘ich holatga mos</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kabel ulangan holda korpusni ochish (PSU tugmasi ham yoqiq)</td><td>Ona plata «kutish» kuchlanishi ostida; qism sug‘urilganda qisqa tutashuv</td><td>Tarmoqdan uzish + Power tugmasini bosib turish</td></tr>
+    <tr><td>Kulerni kuch bilan tortib olish</td><td>AM4 protsessori kuler bilan birga chiqib, oyoqchalari egiladi</td><td>Pastani isitish, kulerni yengil burab ajratish</td></tr>
+    <tr><td>Vintlarni aralashtirib yuborish</td><td>Uzun vint disk yoki platani teshib, shikastlashi mumkin</td><td>Har bir qism vintlari alohida idishda, yorliq bilan</td></tr>
+    <tr><td>Ulanishlarni suratga olmaslik</td><td>Front panel va fan ulagichlari noto‘g‘ri ulanadi</td><td>Ochishdan keyin birinchi ish — fotosurat</td></tr>
+    <tr><td>Tirgaksiz yoki ortiqcha tirgak bilan plata o‘rnatish</td><td>Plata korpusga yoki ortiqcha tirgakka tegib, qisqa tutashuv</td><td>Tirgaklar faqat plata teshiklari ro‘parasida</td></tr>
+    <tr><td>Videokartani slot qulfini ochmasdan sug‘urish</td><td>Slot yoki karta kontakti singan</td><td>Qulfni bosib, kartani teng tortish</td></tr>
+    <tr><td>Maishiy changyutgichni platalarga tekkizish</td><td>Statik zaryad, mayda detallar so‘rilib ketishi</td><td>Siqilgan havo va cho‘tka; changyutgich — faqat korpus tubi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Yig‘ildi, lekin ishlamayapti» — tashxis o‘yini</h3>
+    <p>Uch xil mijoz kompyuterni o‘zi tozalab, qayta yig‘gan va muammo bilan keldi. Har bir holatda <b>tekshiruvlar</b>ni tanlang (har biri vaqt oladi), so‘ng <b>tashxis</b> qo‘ying. Maqsad: to‘g‘ri tashxis va imkon qadar kam vaqt. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a02-boss">
+      <div class="a02-bh"></div>
+      <div class="a02-bc"></div>
+      <div class="a02-bo"></div>
+      <div class="a02-bd"></div>
+      <div class="fb a02-bfb"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm a02-bnext" type="button">Keyingi holat →</button></div>
+    </div>
+  </div>
+<style>
+#a02-sim .a02-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+#a02-sim .a02-svg{width:100%;height:auto;border-radius:12px}
+#a02-sim .a02-acts{display:flex;flex-direction:column;gap:6px}
+#a02-sim .a02-acts button{text-align:left;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+#a02-sim .a02-acts button:hover{border-color:var(--accent)}
+#a02-sim .a02-acts button.done{opacity:.45;text-decoration:line-through;cursor:default}
+#a02-sim .a02-stat{margin-top:8px;font:600 .88rem var(--f-mono);color:var(--text-2)}
+#a02-sim .a02-log{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;min-height:44px}
+#a02-sim .a02-log.bad{border:1px solid var(--bad)}
+#a02-sim .a02-log.ok{border:1px solid var(--ok)}
+#a02-sim svg g,#a02-sim svg rect{transition:opacity .35s}
+#a02-ins .a02-isvg{width:100%;height:auto}
+#a02-ins .a02-obj{cursor:pointer}
+#a02-ins .a02-obj>rect:first-child{stroke:transparent;stroke-width:3}
+#a02-ins .a02-obj.sel>rect:first-child{stroke:#FACC15}
+#a02-ins .a02-obj.hit>rect:first-child{stroke:#34D399}
+#a02-ins .a02-obj.miss>rect:first-child{stroke:#FB7185}
+#a02-boss .a02-bh{font:700 .95rem var(--f-mono);color:var(--accent)}
+#a02-boss .a02-bc{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+#a02-boss .a02-bo,#a02-boss .a02-bd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#a02-boss .a02-res{display:block;width:100%;font-size:.9rem;padding:4px 0 4px 10px;border-left:3px solid var(--accent);margin:3px 0}
+@media (max-width:640px){#a02-sim .a02-g{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  /* ---------- Ajratish simulyatori ---------- */
+  var A=[
+    {k:'os',t:"Windows orqali o‘chirish (Shut down)",need:[],hide:[],st:"o‘chirildi"},
+    {k:'ext',t:"Tashqi kabellarni uzish (monitor, USB, LAN)",need:['os'],hide:['a02-p-ext'],why:{os:"Kompyuter ishlab turibdi — avval OT orqali o‘chiring, aks holda ma’lumot yo‘qolishi va disk shikastlanishi mumkin."}},
+    {k:'psu',t:"PSU tugmasini 0 ga o‘tkazib, tarmoq kabelini uzish",need:['os'],hide:['a02-p-plug'],why:{os:"Ishlab turgan kompyuter tokini uzish — ma’lumot yo‘qolishi va fayl tizimi buzilishi xavfi."}},
+    {k:'dis',t:"Power tugmasini 5–10 s bosib turish (qoldiq zaryad)",need:['psu'],hide:[],why:{psu:"Avval tarmoqdan uzing — kabel ulanganda tugma kompyuterni qayta yoqadi."}},
+    {k:'band',t:"Antistatik bilaguzukni taqib, korpusga ulash",need:['psu'],show:['a02-p-band'],why:{psu:"Tarmoqqa ulangan kompyuter ichida ishlashga tayyorlanish xavfli — avval tokni uzing."}},
+    {k:'cov',t:"Yon qopqoqni olish",need:['psu','ext'],hide:['a02-p-cover'],why:{psu:"Korpus ichida «kutish» kuchlanishi bor — avval tarmoqdan uzing.",ext:"Tashqi kabellar ulangan holda blokni aylantirish va yotqizish — portlar sinishi mumkin."}},
+    {k:'foto',t:"Ulanishlarni telefonga suratga olish",need:['cov'],hide:[],why:{cov:"Qopqoq yopiq — hali hech narsani suratga ololmaysiz."}},
+    {k:'gpuw',t:"Videokarta quvvat kabelini uzish",need:['cov','band','dis'],hide:[],why:{cov:"Qopqoq hali olinmagan.",band:"ESD himoyasi yo‘q — avval bilaguzukni ulang.",dis:"Qoldiq zaryad tushirilmagan — Power tugmasini bosib turing."}},
+    {k:'gpu',t:"Videokarta vintini burab, slot qulfini bosib chiqarish",need:['gpuw'],hide:['a02-p-gpu'],why:{gpuw:"Karta hali quvvat kabeliga ulangan — kabelni avval uzing, aks holda ulagich sinadi."}},
+    {k:'ram',t:"RAM qulflarini ochib, modullarni chiqarish",need:['cov','band','dis'],hide:['a02-p-ram'],why:{cov:"Qopqoq hali olinmagan.",band:"ESD himoyasi yo‘q — RAM statik razryadga juda sezgir.",dis:"Qoldiq zaryad tushirilmagan."}},
+    {k:'fan',t:"Kuler kabelini CPU_FAN dan uzish",need:['cov','band'],hide:[],why:{cov:"Qopqoq hali olinmagan.",band:"ESD himoyasi yo‘q."}},
+    {k:'cool',t:"Kuler vintlarini diagonal bo‘shatib, kulerni olish",need:['fan'],hide:['a02-p-cool'],why:{fan:"Kuler hali CPU_FAN ga ulangan — sim uziladi yoki ulagich sinadi."}},
+    {k:'pwr',t:"24-pin ATX va 8-pin EPS kabellarini uzish",need:['cov','band','dis'],hide:['a02-p-atx','a02-p-eps'],why:{cov:"Qopqoq hali olinmagan.",band:"ESD himoyasi yo‘q.",dis:"Qoldiq zaryad tushirilmagan."}},
+    {k:'sig',t:"SATA va front panel kabellarini uzish",need:['foto'],hide:['a02-p-sata','a02-p-fp'],why:{foto:"Front panel va SATA ulanishlari suratga olinmagan — qayta yig‘ishda adashasiz."}},
+    {k:'mb',t:"Ona plata vintlarini burab, platani chiqarish",need:['gpu','cool','pwr','sig','ram'],hide:['a02-p-mb'],why:{gpu:"Videokarta platada turibdi — u platani chiqarishga xalaqit beradi.",cool:"Kuler hali o‘rnatilgan — og‘ir kuler bilan plata egilishi mumkin.",pwr:"Quvvat kabellari hali ulangan.",sig:"SATA/front panel simlari hali ulangan.",ram:"RAM modullari hali slotlarda — tashish paytida shikastlanishi mumkin."}}
+  ];
+  var sim=document.getElementById('a02-sim');
+  if(sim){
+    var acts=sim.querySelector('.a02-acts'), log=sim.querySelector('.a02-log'), stat=sim.querySelector('.a02-stat'), done={}, err=0, n=0, btns={};
+    function sh(id,v){ var e=document.getElementById(id); if(e) e.style.opacity=v; }
+    function upd(){ stat.textContent='Bajarildi: '+n+' / '+A.length+'   Xatolar: '+err; }
+    function reset(){ done={}; err=0; n=0; A.forEach(function(a){ (a.hide||[]).forEach(function(i){sh(i,1);}); (a.show||[]).forEach(function(i){sh(i,0);}); btns[a.k].classList.remove('done'); }); var st=document.getElementById('a02-st'); if(st) st.textContent='ishlayapti'; log.className='a02-log'; log.textContent='Birinchi amalni tanlang.'; upd(); }
+    var order=A.slice(); for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+    order.forEach(function(a){
+      var b=el('button','',a.t); b.type='button'; btns[a.k]=b; acts.appendChild(b);
+      b.addEventListener('click',function(){
+        if(done[a.k]) return;
+        var miss=a.need.filter(function(k){return !done[k];});
+        if(miss.length){ err++; log.className='a02-log bad'; log.innerHTML=':ik-xato: <b>Xato tartib.</b> '+a.why[miss[0]]; upd(); return; }
+        done[a.k]=1; n++; b.classList.add('done'); (a.hide||[]).forEach(function(i){sh(i,0.08);}); (a.show||[]).forEach(function(i){sh(i,1);});
+        if(a.k==='os'){ var st=document.getElementById('a02-st'); if(st) st.textContent='o‘chirilgan'; }
+        log.className='a02-log ok'; log.innerHTML=':ik-ok: '+a.t+' — bajarildi.'; upd();
+        if(n===A.length){ log.innerHTML=':ik-kubok: Blok to‘liq ajratildi! Xatolar soni: <b>'+err+'</b>. '+(err===0?'Mukammal — xuddi tajribali usta kabi.':'Xatolarni tahlil qilib, «↻ Qaytadan» bilan 0 xatoga erishing.'); score('a02-sim',Math.max(0,A.length-err),A.length,'Ajratish simulyatori'); }
+      });
+    });
+    sim.querySelector('.a02-rst').addEventListener('click',reset); upd();
+  }
+  /* ---------- Inspeksiya ---------- */
+  var BAD=[1,3,4,6,7], TXT=["C1–C3 kondensatorlar soz: ustki qismi tekis.","C5 kondensatori shishgan va tagidan elektrolit oqqan — ta’mir yoki almashtirish kerak.","VRM radiatori toza — qovurg‘alar ochiq.","Kuler radiatori chang «kigizi» bilan yopilgan — tozalash kerak.","Protsessor qopqog‘idagi termopasta qurib, ushalib ketgan — yangilash kerak.","24-pin ulagich soz: kontaktlar toza, plastmassa butun.","8-pin EPS ulagichida kuygan, qoraygan joy — yomon kontakt yoki ortiqcha yuklama; kabel va ulagich tekshiriladi.","Ventilyator parraklaridan biri singan — tebranish va shovqin manbai, almashtirish kerak.","RAM va CR2032 batareya tashqi ko‘rinishi soz (batareya kuchlanishini multimetr bilan o‘lchash kerak)."];
+  var ins=document.getElementById('a02-ins');
+  if(ins){
+    var objs=[].slice.call(ins.querySelectorAll('.a02-obj')), ifb=ins.querySelector('.a02-ifb');
+    objs.forEach(function(o){ o.addEventListener('click',function(){ o.classList.remove('hit','miss'); o.classList.toggle('sel'); }); o.setAttribute('tabindex','0'); o.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o.classList.toggle('sel'); } }); });
+    ins.querySelector('.a02-ichk').addEventListener('click',function(){
+      var g=0, msg=[];
+      objs.forEach(function(o){ var i=+o.dataset.i, b=BAD.indexOf(i)>=0, s=o.classList.contains('sel'); o.classList.remove('hit','miss'); if(b===s) g++; if(b){ o.classList.add(s?'hit':'miss'); msg.push((s?'✓ ':'✗ (o‘tkazib yuborildi) ')+TXT[i]); } else if(s){ o.classList.add('miss'); msg.push('✗ (soz ob’ekt belgilandi) '+TXT[i]); } });
+      ifb.className='fb a02-ifb show '+(g===objs.length?'ok':'no');
+      ifb.innerHTML='<b>'+(g===objs.length?':ik-ok: Inspeksiya aniq!':':ik-xato: To‘g‘ri baholangan: '+g+' / '+objs.length)+'</b><br>'+msg.join('<br>');
+      score('a02-ins',g,objs.length,'Inspeksiya: nosozliklarni topish');
+    });
+    ins.querySelector('.a02-irst').addEventListener('click',function(){ objs.forEach(function(o){o.classList.remove('sel','hit','miss');}); ifb.className='fb a02-ifb'; });
+  }
+  /* ---------- Boss: tashxis o‘yini ---------- */
+  var CASES=[
+    {s:"«Power tugmasini bosaman — hech narsa bo‘lmaydi. Ventilyator ham, chiroq ham yo‘q.» Tozalashda old panel simlarini uzib, keyin «taxminan» ulagan.",
+     c:[["Rozetka va kabel",2,"Kabel ulangan, rozetkada tok bor (boshqa qurilma ishlaydi)."],["PSU orqa tugmasi",1,"Tugma «I» holatida."],["Ona platadagi standby indikatori",1,"Platadagi kichik LED yonib turibdi — PSU kutish kuchlanishi bor."],["F_PANEL ulanishi (qo‘llanma bilan)",3,"PWR_SW simi bitta pin chapga siljib, RESET qatoriga ulangan."],["Protsessorni chiqarib ko‘rish",15,"Protsessor joyida, oyoqchalar soz. (Bu tekshiruv ortiqcha edi.)"]],
+     d:["PWR_SW noto‘g‘ri pinlarga ulangan","Quvvat manbai kuygan","Protsessor nosoz","RAM o‘rnatilmagan"],a:0},
+    {s:"«Kompyuter yonadi, ventilyatorlar aylanadi, lekin monitorda «No signal». Tozalashdan oldin hammasi ishlardi.»",
+     c:[["Monitor kabeli qayerga ulangan",1,"Kabel videokartaning HDMI portida — to‘g‘ri."],["Ona plata debug LED lari",1,"«DRAM» indikatori qizil yonib turibdi."],["RAM modullari holati",3,"Ikkinchi modulning bir qulfi yopilmagan, modul qiyshiq o‘tirgan."],["Videokartani boshqa slotga ko‘chirish",10,"Natija o‘zgarmadi. (Ortiqcha tekshiruv.)"],["PSU ni almashtirish",20,"Natija o‘zgarmadi. (Ortiqcha va qimmat tekshiruv.)"]],
+     d:["RAM moduli oxirigacha o‘rnatilmagan","Videokarta kuygan","Monitor nosoz","BIOS o‘chib ketgan"],a:0},
+    {s:"«Yoqilgach Windows logotipigacha boradi, 10–20 soniyada o‘zi o‘chib qoladi. Termopastani almashtirdim.»",
+     c:[["BIOS da CPU harorati",2,"Harorat bir necha soniyada 95 °C dan oshib bormoqda."],["Kuler ventilyatori aylanishi",1,"Ventilyator aylanyapti, CPU_FAN ga ulangan."],["Kuler o‘rnatilishi",5,"Kuler asosida zavod himoya plyonkasi qolib ketgan, bir vint bo‘sh."],["Diskni tekshirish",10,"Disk soz. (Ortiqcha tekshiruv.)"],["OT ni qayta o‘rnatish",40,"Muammo o‘zgarmadi — o‘chish OT gacha ham sodir bo‘ladi. (Ortiqcha.)"]],
+     d:["Kuler noto‘g‘ri o‘rnatilgan — haddan tashqari qizish himoyasi ishlayapti","Windows buzilgan","Disk nosoz","RAM chastotasi noto‘g‘ri"],a:0}
+  ];
+  var bw=document.getElementById('a02-boss');
+  if(bw){
+    var ci=0, t=0, total=0, okN=0, answered=[], hh=bw.querySelector('.a02-bh'), hc=bw.querySelector('.a02-bc'), ho=bw.querySelector('.a02-bo'), hd=bw.querySelector('.a02-bd'), bfb=bw.querySelector('.a02-bfb');
+    function load(){
+      var C=CASES[ci]; t=0; hh.textContent=(ci+1)+'-holat / '+CASES.length+'   Sarflangan vaqt: 0 daqiqa'; hc.innerHTML='<b>Shikoyat:</b> '+C.s; ho.innerHTML='<b style="width:100%">Tekshiruvlar:</b>'; hd.innerHTML='<b style="width:100%">Tashxis:</b>'; bfb.className='fb a02-bfb';
+      C.c.forEach(function(x){ var b=el('button','btn sm',x[0]+' ('+x[1]+' daq.)'); b.type='button'; b.addEventListener('click',function(){ if(b.disabled) return; b.disabled=true; t+=x[1]; hh.textContent=(ci+1)+'-holat / '+CASES.length+'   Sarflangan vaqt: '+t+' daqiqa'; ho.appendChild(el('span','a02-res','<b>'+x[0]+':</b> '+x[2])); }); ho.appendChild(b); });
+      var opts=C.d.map(function(d,i){return [d,i];}).sort(function(){return Math.random()-.5;});
+      opts.forEach(function(o){ var b=el('button','btn sm',o[0]); b.type='button'; b.addEventListener('click',function(){ if(answered[ci]!=null) return; var ok=o[1]===C.a; answered[ci]=ok; if(ok) okN++; total+=t;
+        bfb.className='fb a02-bfb show '+(ok?'ok':'no');
+        bfb.innerHTML=ok?(':ik-ok: To‘g‘ri tashxis! Sarflangan vaqt: '+t+' daqiqa. '+(t<=6?'Juda samarali — avval oddiy va tez tekshiruvlar.':'To‘g‘ri, lekin tezroq bo‘lishi mumkin edi: avval arzon va tez tekshiruvlarni bajaring.')):(':ik-xato: Noto‘g‘ri. To‘g‘ri tashxis: <b>'+C.d[C.a]+'</b>. Tekshiruv natijalarini qayta o‘qing.');
+        if(Object.keys(answered).length===CASES.length) score('a02-boss',okN,CASES.length,'Boss: tashxis o‘yini');
+      }); hd.appendChild(b); });
+    }
+    bw.querySelector('.a02-bnext').addEventListener('click',function(){ ci=(ci+1)%CASES.length; load(); });
+    load();
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Tarmoq kabeli uzilgach Power tugmasini bosib turishdan maqsad?","o":["Qoldiq zaryadni tushirish","BIOS ni tozalash","Ventilyatorlarni tekshirish","Diskni to‘xtatish"],"a":0,"e":"Kondensatorlarda qolgan energiya ona plata zanjirlari orqali sarflanadi."},
+   {"q":"Ajratishda ona plata nima uchun oxirida olinadi?","o":["Boshqa qismlar unga o‘rnatilgan yoki ulangan","U eng yengil","U eng arzon","Qoida yo‘q, xohlagan vaqtda"],"a":0,"e":"Videokarta, kuler, RAM va kabellar platada turadi."},
+   {"q":"Shishgan elektrolitik kondensatorning belgisi?","o":["Ustki qismi bo‘rtgan, tagidan suyuqlik oqqan","Rangi yashil","Yonida harf yozilgan","Uning issiq bo‘lishi"],"a":0,"e":"Bo‘rtgan «xoch» va oqqan elektrolit — aniq nosozlik."},
+   {"q":"Termopasta qancha miqdorda surtiladi (markazga bir tomchi usulida)?","o":["No‘xatdek","Butun qopqoqni qalin qoplab","Umuman kerak emas","Kuler asosining yarmicha"],"a":0,"e":"Kuler bosimi kichik miqdorni yupqa qatlamga yoyadi."},
+   {"q":"Qayta yig‘ishdan keyingi birinchi start qanday o‘tkaziladi?","o":["Qopqoqsiz, ventilyatorlar va POST ni kuzatib","Qopqoqni yopib, darhol o‘yin ishga tushirib","Monitorni ulamasdan","PSU tugmasini 0 da qoldirib"],"a":0,"e":"Muammo bo‘lsa, darhol ko‘rasiz va tuzatasiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Korpusni ochishdan oldin qanday elektr xavfsizligi choralari ko‘riladi?</summary><p>OT orqali o‘chirish, PSU tugmasini 0 ga o‘tkazish, tarmoq kabelini uzish, Power tugmasini 5–10 soniya bosib qoldiq zaryadni tushirish; ho‘l qo‘l va suyuqlikdan saqlanish.</p></details>
+    <details class="qa"><summary>ESD nima va undan qanday himoyalaniladi?</summary><p>Elektrostatik razryad — tanada to‘plangan zaryadning qurilmaga o‘tishi. Himoya: antistatik bilaguzuk va gilamcha, korpus metalliga tegish, platalarni chetidan ushlash, antistatik paketlar, sintetik kiyim va gilamdan qochish.</p></details>
+    <details class="qa"><summary>Nima uchun quvvat manbaini ochish taqiqlanadi?</summary><p>Ichidagi yuqori kuchlanishli kondensatorlar tarmoqdan uzilgandan keyin ham xavfli zaryadni saqlashi mumkin. PSU servis darajasida ta’mirlanmaydi — almashtiriladi.</p></details>
+    <details class="qa"><summary>Sistemali blokni ajratish ketma-ketligini ayting.</summary><p>O‘chirish va tarmoqdan uzish → qoldiq zaryad → ESD himoyasi → qopqoq → fotosurat → videokarta → RAM → kuler → quvvat va signal kabellari → (kerak bo‘lsa) ona plata.</p></details>
+    <details class="qa"><summary>Kulerni olishda qanday ehtiyot choralari kerak?</summary><p>Avval CPU_FAN kabeli uziladi, vintlar diagonal bo‘yicha bo‘shatiladi, yopishib qolgan kuler yengil buraladi; AM4 tizimlarida protsessor kuler bilan sug‘urilib chiqmasligi uchun kuch ishlatilmaydi.</p></details>
+    <details class="qa"><summary>Vizual inspeksiyada qaysi nosozlik belgilari izlanadi?</summary><p>Shishgan yoki oqqan kondensatorlar, kuygan va qoraygan joylar, chang bilan yopilgan radiatorlar, qurigan termopasta, singan yoki qiyin aylanadigan ventilyatorlar, shikastlangan kabellar, oksidlangan kontaktlar.</p></details>
+    <details class="qa"><summary>Profilaktik tozalash qanday tartibda bajariladi?</summary><p>Yuqoridan pastga: ventilyatorlar va radiatorlar (parrakni ushlab), videokarta, korpus tubi va filtrlar; siqilgan havo qisqa zarbalar bilan, ballon tik holatda; termopasta zarur bo‘lsa almashtiriladi.</p></details>
+    <details class="qa"><summary>Yig‘ishdan keyin kompyuter yonmasa, nimalarni birinchi tekshirasiz?</summary><p>Oddiydan murakkabga: rozetka va kabel, PSU tugmasi, plata standby indikatori, F_PANEL (PWR_SW) ulanishi, 24-pin va 8-pin EPS, RAM o‘rnatilishi, debug LED lar.</p></details>
+    <details class="qa"><summary>Ishni hujjatlashtirish nima uchun kerak?</summary><p>Fotosuratlar to‘g‘ri yig‘ishga yordam beradi; inspeksiya jurnali va hisobot mijozga bajarilgan ishni ko‘rsatadi, keyingi xizmat uchun tarix bo‘ladi va kafolat nizolarida dalil sifatida xizmat qiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Sistemali blokning ichki tuzilishi va asosiy komponentlari»</b> (4 soat). Variantingiz bo‘yicha 3–5 sahifalik tahliliy ish tayyorlang: sxema (o‘zingiz chizgan), komponentlar jadvali va texnik xizmat bo‘yicha tavsiyalar.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["ATX, Micro-ATX va Mini-ITX korpuslarining ichki tuzilishini solishtiring: komponentlar joylashuvi, havo oqimi, xizmat ko‘rsatish qulayligi.",
+   "Ofis kompyuteri (integratsiyalashgan grafika) va o‘yin kompyuteri (diskret videokarta) ichki tuzilishini solishtiring; har birining profilaktika rejasi.",
+   "Korpusdagi havo oqimi: kirish va chiqish ventilyatorlari, musbat va manfiy bosim; o‘z kompyuteringiz sxemasini chizing va baholang.",
+   "Quvvat manbaidan chiqadigan kabellar (24-pin, EPS, PCIe, SATA, Molex): har birining vazifasi, ulanish joyi va xavfsizlik talablari.",
+   "Front panel ulagichlari (PWR_SW, RESET_SW, PWR_LED, HDD_LED, USB, HD_AUDIO): ikki xil ishlab chiqaruvchi ona plata qo‘llanmasidagi sxemalarni solishtiring.",
+   "Sistemali blokdagi changning ta’siri: qaysi qismlarda ko‘p to‘planadi, qizishga ta’siri, profilaktika davriyligi bo‘yicha tavsiyalar (uy, ofis, ishlab chiqarish sexi).",
+   "ESD: statik zaryad qanday hosil bo‘ladi, servis xonasini ESD dan himoyalash vositalari (gilamcha, bilaguzuk, namlik, kiyim).",
+   "Noutbuk va sistemali blokni ajratishning farqlari: yashirin vintlar, plastik qulflar, shleyflar; noutbukka xizmat ko‘rsatishdagi asosiy xavflar.",
+   "Monoblok (all-in-one) kompyuterning ichki tuzilishi va unga xizmat ko‘rsatishning o‘ziga xosliklari.",
+   "Kompyuter xonasi (20–30 ta kompyuter) uchun yillik profilaktik xizmat rejasini tuzing: davriylik, ishlar ro‘yxati, kerakli materiallar.",
+   "Termopasta va termoprokladkalar: turlari, xususiyatlari, qachon va qanday almashtiriladi; videokartaga xizmat ko‘rsatishdagi ehtiyot choralari.",
+   "Sistemali blok uchun «inspeksiya jurnali» shablonini ishlab chiqing (kamida 12 ta ob’ekt, holat mezonlari) va uni bitta haqiqiy kompyuterda sinab ko‘ring."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va to‘g‘ri yoritilgan, o‘zi chizgan sxema mavjud</td><td>2</td></tr>
+    <tr><td>Komponentlar jadvali va texnik ma’lumotlar aniq</td><td>1</td></tr>
+    <tr><td>Xavfsizlik va texnik xizmat bo‘yicha asoslangan tavsiyalar</td><td>1</td></tr>
+    <tr><td>Manbalar ko‘rsatilgan, rasmiylashtirish talabga mos</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval tok</b>O‘chirish, PSU tugmasi 0, kabelni uzish, qoldiq zaryadni tushirish — keyin otvertka.</div>
+    <div><b>ESD — ko‘rinmas dushman</b>Bilaguzuk, gilamcha, platalarni chetidan ushlash, antistatik paket.</div>
+    <div><b>Bog‘liqlik tartibi</b>To‘sib turgan qism birinchi; ona plata — oxirida.</div>
+    <div><b>Fotosurat va yorliq</b>Har bir ulanish suratda, har bir qism vintlari alohida idishda.</div>
+    <div><b>Inspeksiya</b>Kondensatorlar, kuygan izlar, chang, termopasta, ventilyator, kabellar.</div>
+    <div><b>PSU ochilmaydi</b>Faqat tashqaridan tozalanadi; nosoz bo‘lsa — almashtiriladi.</div>
+    <div><b>Yig‘ish — teskari tartib</b>CPU_FAN, 8-pin EPS, RAM qulflari — eng ko‘p unutiladiganlar.</div>
+    <div><b>Birinchi start qopqoqsiz</b>POST, ventilyatorlar va BIOS dagi komponentlarni boshlang‘ich holat bilan solishtiring.</div>
+  </div>
+</section>

@@ -1,0 +1,466 @@
+<!--meta
+{
+  "lead": "Oldingi ishda platadagi ulagichlarni tanidik. Endi ularni <b>to‘ldiramiz</b>: ona platani korpusga o‘rnatamiz, protsessor, kuler, operativ xotira, M.2 SSD va kengaytirish kartalarini <b>to‘g‘ri slotlarga</b> qo‘yamiz. Bu yerda «sig‘di» degani «to‘g‘ri» degani emas: x16 shaklidagi slot x4 bo‘lishi, M.2 slot SATA portlarini o‘chirishi mumkin.",
+  "goals": [
+    "ona platani korpusga tirgaklar (standoff) va I/O plastina bilan to‘g‘ri o‘rnata olasiz",
+    "Intel LGA va AMD AM4/AM5 protsessorlarini kalit belgilari bo‘yicha xavfsiz o‘rnata olasiz",
+    "termopasta va kulerni to‘g‘ri o‘rnatib, ventilyatorni CPU_FAN ga ulay olasiz",
+    "RAM, M.2 SSD, videokarta va PCIe x1 kartani eng mos slotga o‘rnata olasiz",
+    "PCIe avlodi va liniyalar soni bo‘yicha o‘tkazuvchanlikni hisoblay olasiz",
+    "ona plata qo‘llanmasidagi slotlar va liniyalar taqsimoti (lane sharing) jadvalini o‘qib, konfiguratsiya rejasini tuza olasiz"
+  ],
+  "z": "Sig‘di — hali to‘g‘ri degani emas",
+  "pyto": "Protsessorni o‘rnatishning oltin qoidasi: <b>kuch ishlatilmaydi</b>. Protsessor uyaga o‘z og‘irligi bilan «tushib» o‘tirishi kerak. Biror joyi qarshilik qilsa — to‘xtang, uchburchak belgisini qayta tekshiring."
+}
+-->
+<div class="hook"><b class="q">Yangi NVMe SSD o‘rnatildi — va ikkita qattiq disk birdan «g‘oyib» bo‘ldi. Qanday qilib?</b><p>Talaba ona plataning ikkinchi M.2 slotiga SSD o‘rnatdi. Windows yangi diskni ko‘rdi, ammo SATA ga ulangan ikkita eski HDD yo‘qoldi. Sabab nosozlik emas: ko‘p ona platalarda M.2 va SATA portlari, ba’zan PCIe slotlari ham <b>umumiy liniyalarni</b> bo‘lishadi — biri band bo‘lsa, ikkinchisi o‘chadi. Bu haqda faqat bitta hujjat aytadi — <b>ona plata qo‘llanmasi</b>. Bugun komponentlarni nafaqat «sig‘adigan», balki <b>eng to‘g‘ri</b> slotga o‘rnatishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Kalit (key, notch)","d":"Ulagichdagi kesik yoki bo‘rtiq: komponentni faqat bitta to‘g‘ri holatda o‘rnatishga imkon beradi (RAM kesigi, M.2 kaliti, protsessor uchburchagi)."},
+   {"t":"LGA va PGA","d":"LGA — pinlar ona plata soketida (Intel LGA1700/LGA1851, AMD AM5). PGA — pinlar protsessorda (AMD AM4). Ikkalasida ham pinlarga tegish taqiqlanadi."},
+   {"t":"Richag va bosuvchi ramka","d":"LGA soketda protsessorni mahkamlovchi metall ramka (load plate) va uni bosuvchi richag (lever)."},
+   {"t":"PCIe liniyasi (lane)","d":"Ikki juft simdan iborat ketma-ket kanal. x1, x4, x8, x16 — liniyalar soni; ko‘p liniya — yuqori o‘tkazuvchanlik."},
+   {"t":"PCIe avlodi (Gen)","d":"Har bir avlod liniya tezligini taxminan ikki barobar oshiradi: Gen3 ≈ 1 GB/s, Gen4 ≈ 2 GB/s, Gen5 ≈ 4 GB/s (bir liniyada, bir yo‘nalishda)."},
+   {"t":"Elektr va mexanik kenglik","d":"Slot shakli x16 bo‘lsa ham, unga elektr jihatdan faqat 4 liniya ulangan bo‘lishi mumkin. Plata yozuvi: «PCIEX16_2 (x4 mode)»."},
+   {"t":"M.2 (M key, 2280)","d":"Kichik kengaytirish ulagichi. M kaliti — NVMe (PCIe x4) SSD lar; 2280 — 22 mm eni va 80 mm uzunligi."},
+   {"t":"Liniyalarni bo‘lishish (lane sharing)","d":"Bir nechta slot yoki port chipsetning umumiy liniyalaridan foydalanadi: biri band bo‘lsa, ikkinchisi o‘chadi yoki tezligi pasayadi."},
+   {"t":"Tirgak (standoff)","d":"Ona platani korpusdan ko‘tarib turuvchi vintli tirgak. Faqat plata teshiklari ro‘parasida bo‘lishi kerak."},
+   {"t":"I/O plastina","d":"Orqa panel portlari teshikli metall qopqoq. Ona platadan oldin korpusga ichkaridan o‘rnatiladi (agar platada oldindan o‘rnatilmagan bo‘lsa)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Ona platani korpusga o‘rnatish, protsessor, sovutish tizimi, operativ xotira, M.2 to‘plagich va kengaytirish kartalarini ona plata qo‘llanmasi talablariga muvofiq eng mos slotlarga xavfsiz o‘rnatish hamda slotlar va liniyalar taqsimotini hisobga olib konfiguratsiya rejasini tuzish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><ul class="clean" style="margin:0">
+      <li>o‘quv korpusi, ona plata va uning qo‘llanmasi (PDF), I/O plastina, tirgaklar;</li>
+      <li>protsessor va kuler (qutidagi yoki minorali), termopasta, izopropil spirt;</li>
+      <li>RAM modullari (2 ta), M.2 NVMe SSD, videokarta, PCIe x1 karta (masalan, Wi-Fi);</li>
+      <li>PH1/PH2 otvertkalar, M.2 vinti (ko‘pincha plata qutisida), antistatik bilaguzuk va gilamcha;</li>
+      <li>shu sahifadagi «Slotlarga o‘rnatish» simulyatori va PCIe kalkulyatori.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Xavfsizlik texnikasi: tok va ESD</span><p><b>1)</b> Barcha o‘rnatish ishlari tarmoqdan uzilgan kompyuterda, qoldiq zaryad tushirilgandan keyin bajariladi. <b>2)</b> Antistatik bilaguzuk — majburiy: protsessor, RAM va M.2 SSD statik razryadga juda sezgir. <b>3)</b> Komponentlarni o‘rnatishgacha antistatik paketida saqlang va faqat chetidan ushlang.</p></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi: mexanik shikast</span><p><b>1)</b> LGA soket pinlariga barmoq, mato, termopasta tegmasin — bitta egilgan pin platani ishdan chiqarishi mumkin. Plastik himoya qopqog‘ini saqlab qo‘ying (kafolat va tashish uchun). <b>2)</b> Protsessorni soket ustida tushirib yubormang — uni yon qirralaridan ushlab, to‘g‘ri pastga qo‘ying. <b>3)</b> AM4 (PGA) protsessorida oyoqchalar protsessorning o‘zida — ularni stolga qaratib qo‘ymang. <b>4)</b> Og‘ir videokarta slotni egmasligi uchun korpusga vint bilan mahkamlang, zarur bo‘lsa tayanch (GPU support) qo‘ying. <b>5)</b> M.2 vintini haddan ortiq tortmang.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Ona plata qo‘llanmasidan «Expansion slots», «M.2», «Memory» va «Storage» bo‘limlarini toping (10 daqiqa).</li>
+    <li>Simulyatorda barcha komponentlarni eng mos slotlarga joylashtiring (0 ta qo‘pol xato).</li>
+    <li>Haqiqiy stendda namunaviy topshiriqlar bo‘yicha: plata → protsessor → kuler → RAM → M.2 → kartalar.</li>
+    <li>PCIe kalkulyatori bilan o‘tkazuvchanlik topshiriqlarini bajaring.</li>
+    <li>Qo‘llanmadagi liniyalar taqsimoti bo‘yicha Boss level rejasini tuzing.</li>
+    <li>O‘qituvchi tekshiruvidan so‘ng tizimni yoqib, BIOS da barcha komponentlar tanilganini tasdiqlang. Hisobot.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; ona plata modeli va qo‘llanmadagi slotlar jadvali (screenshot yoki ko‘chirma)</li>
+    <li data-pts="1">O‘rnatish bosqichlari fotosuratlari: protsessor (richag yopilgan), termopasta, kuler, RAM, M.2, kartalar</li>
+    <li data-pts="1">Slotlar rejasi jadvali: komponent → slot → liniyalar/avlod → asos (qo‘llanma bandi)</li>
+    <li data-pts="1">PCIe o‘tkazuvchanlik hisob-kitoblari (kamida 3 ta)</li>
+    <li data-pts="1">BIOS dagi tekshiruv natijasi (protsessor, xotira hajmi va rejimi, M.2 va PCIe qurilmalar) va xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Ona platadagi har bir slot ikki savolga javob beradi: <b>nima sig‘adi</b> (mexanik moslik — shakl va kalit) va <b>qanday ishlaydi</b> (elektr moslik — liniyalar soni, avlod, kimga ulangan: protsessorgami yoki chipsetgami). Protsessorga to‘g‘ridan-to‘g‘ri ulangan slotlar eng tez; chipset slotlari esa protsessor bilan umumiy kanal (DMI yoki chipset havolasi) orqali bog‘lanadi va o‘tkazuvchanlikni boshqa qurilmalar bilan bo‘lishadi.</p>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Ona plata slotlari va ularga mos komponentlar</div>
+  <table><thead><tr><th>Slot</th><th>Komponent</th><th>Kimga ulangan (odatda)</th><th>O‘rnatishdagi asosiy qoida</th></tr></thead><tbody>
+    <tr><td>Protsessor soketi</td><td>CPU</td><td>—</td><td>Uchburchak belgisi va kesiklar mos; kuch ishlatilmaydi</td></tr>
+    <tr><td>DIMM (2/4 ta)</td><td>RAM</td><td>Protsessor (xotira kontrolleri)</td><td>Kesik mos; 2 modul — qo‘llanmadagi juft slotlar (ko‘pincha A2/B2)</td></tr>
+    <tr><td>M.2_1 (yuqori)</td><td>NVMe SSD (tizim diski)</td><td>Protsessor</td><td>Eng tez M.2 — tizim diski uchun</td></tr>
+    <tr><td>M.2_2, M.2_3</td><td>NVMe yoki SATA M.2 SSD</td><td>Chipset</td><td>SATA portlari yoki PCIe slot bilan liniyalarni bo‘lishishi mumkin</td></tr>
+    <tr><td>PCIEX16_1 (yuqori)</td><td>Videokarta</td><td>Protsessor, x16</td><td>Videokarta — doim shu slotga</td></tr>
+    <tr><td>PCIEX16_2 (pastki, x16 shakli)</td><td>x4 kartalar (tarmoq, video yozish)</td><td>Chipset, ko‘pincha x4</td><td>Videokartani bu yerga qo‘ysangiz — x4 da ishlaydi</td></tr>
+    <tr><td>PCIEX1</td><td>Wi-Fi, ovoz, tarmoq kartasi</td><td>Chipset, x1</td><td>x1 karta x4/x16 slotda ham ishlaydi</td></tr>
+    <tr><td>SATA</td><td>2,5″/3,5″ disklar</td><td>Chipset</td><td>Ba’zi portlar M.2 bilan bo‘lishiladi</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">4.2-jadval. PCIe o‘tkazuvchanligi (bir yo‘nalishda, taxminan)</div>
+  <table><thead><tr><th>Avlod</th><th>x1</th><th>x4</th><th>x8</th><th>x16</th></tr></thead><tbody>
+    <tr><td>PCIe 3.0</td><td>≈ 1 GB/s</td><td>≈ 3,9 GB/s</td><td>≈ 7,9 GB/s</td><td>≈ 15,8 GB/s</td></tr>
+    <tr><td>PCIe 4.0</td><td>≈ 2 GB/s</td><td>≈ 7,9 GB/s</td><td>≈ 15,8 GB/s</td><td>≈ 31,5 GB/s</td></tr>
+    <tr><td>PCIe 5.0</td><td>≈ 3,9 GB/s</td><td>≈ 15,8 GB/s</td><td>≈ 31,5 GB/s</td><td>≈ 63 GB/s</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Moslik qoidasi</span><p>PCIe qurilmalar avlodlar bo‘yicha orqaga mos: Gen4 SSD Gen3 slotda ishlaydi — lekin <b>Gen3 tezligida</b>. Ulanish tezligi har doim «sekinroq tomon» bilan belgilanadi: avlod ham, liniyalar soni ham.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"x1 Wi-Fi kartasini x16 shaklidagi slotga ham o‘rnatish mumkin.","a":true,"e":"Kichik karta kattaroq slotga sig‘adi va ishlaydi (karta faqat 1 liniyadan foydalanadi)."},
+   {"s":"Pastki x16 shaklidagi slot doim yuqoridagi bilan bir xil tezlikda ishlaydi.","a":false,"e":"Ko‘p platalarda pastki slot chipsetga ulangan va elektr jihatdan x4 (yoki undan kam)."},
+   {"s":"Protsessorni soketga joylashtirishda biroz bosish kerak bo‘ladi.","a":false,"e":"Protsessor o‘z og‘irligi bilan tushadi; mahkamlashni richag va ramka bajaradi."},
+   {"s":"PCIe 4.0 SSD ni PCIe 3.0 M.2 slotiga qo‘ysa, u ishlaydi.","a":true,"e":"Orqaga moslik bor, faqat tezlik Gen3 bilan cheklanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Slotlarga o‘rnatish" data-sub="4.1-mavzu">
+  <h2>Ona plata va ichki komponentlarni slotlarga o‘rnatish</h2>
+  <p class="lead-p">Tartib: avval stol ustida (ona plata qutisi ustida) protsessor, kuler, RAM va M.2 — qulay va xavfsiz; keyin platani korpusga; oxirida kengaytirish kartalari va kabellar. Ba’zi katta kulerlar korpusga o‘rnatilgandan keyin qo‘yiladi — kuler qo‘llanmasiga qarang.</p>
+
+  <h3>Namunaviy topshiriq 1. Protsessor va kuler</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Intel LGA (LGA1700)">
+      <ol class="steps">
+        <li><div class="st-title">Richagni ochish</div><p>Richagni biroz pastga bosib, ilgakdan chiqaring va yuqoriga ko‘taring. Bosuvchi ramka (load plate) ochiladi. Plastik himoya qopqog‘i hozircha ramkada qoladi.</p></li>
+        <li><div class="st-title">Yo‘nalishni topish</div><p>Protsessor burchagidagi <b>tilla uchburchak</b> soket yoki ramka burchagidagi uchburchak bilan mos kelsin. Protsessor chetidagi ikki <b>kesik</b> soketdagi bo‘rtiqlarga to‘g‘ri kelishi kerak.</p></li>
+        <li><div class="st-title">Joylashtirish</div><p>Protsessorni yon qirralaridan (bosh va ko‘rsatkich barmoq bilan) ushlab, <b>to‘g‘ri pastga</b> qo‘ying. Siljitmang, bosmang.</p></li>
+        <li><div class="st-title">Yopish</div><p>Ramkani tushiring, uning old qismi vint boshi ostiga kirsin. Richagni pastga tushirib ilgakka qo‘ying — bu biroz kuch talab qiladi, bu normal. Plastik qopqoq o‘zi chiqib ketadi: uni saqlab qo‘ying.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="AMD AM4 (PGA)">
+      <ol class="steps">
+        <li><div class="st-title">Richagni ko‘tarish</div><p>Soket yonidagi richagni yon tomonga chiqarib, 90° gacha ko‘taring (ZIF — nol kuch bilan o‘rnatish).</p></li>
+        <li><div class="st-title">Yo‘nalish</div><p>Protsessor burchagidagi <b>tilla uchburchak</b> soket burchagidagi uchburchakka to‘g‘ri kelsin. Oyoqchalar (pinlar) protsessor ostida — ularga tegmang.</p></li>
+        <li><div class="st-title">Tushirish</div><p>Protsessorni soket ustiga qo‘ying — u o‘zi teshiklarga «tushib» o‘tiradi. Agar tushmasa — uchburchakni qayta tekshiring, bosmang.</p></li>
+        <li><div class="st-title">Qulflash</div><p>Richagni tushirib, ilgakka qo‘ying. AM5 esa LGA turidagi soket — Intel’ga o‘xshash ramkali usulda o‘rnatiladi.</p></li>
+      </ol>
+    </div>
+    <div class="tab" data-label="Termopasta va kuler">
+      <ol class="steps">
+        <li><div class="st-title">Tayanch qism</div><p>Kuler qo‘llanmasiga ko‘ra plata orqasiga tayanch plastina (backplate) yoki ustunlarni o‘rnating. Qutidagi Intel kulerlari esa 4 ta «push-pin» bilan mahkamlanadi.</p></li>
+        <li><div class="st-title">Termopasta</div><p>Kuler asosida oldindan surtilgan pasta bo‘lsa — qo‘shimcha surtmang. Aks holda markazga no‘xatdek pasta qo‘ying. Kuler asosidagi <b>himoya plyonkasini olib tashlang</b>!</p></li>
+        <li><div class="st-title">Mahkamlash</div><p>Kulerni tekis qo‘yib, vintlarni diagonal bo‘yicha (X shaklida) bir oz-bir ozdan torting. Push-pin kulerda — diagonal bo‘yicha har birini «chiq» etguncha bosing va plata orqasidan to‘liq kirganini tekshiring.</p></li>
+        <li><div class="st-title">Ulash</div><p>Ventilyator kabelini <b>CPU_FAN</b> ga ulang. Kabel kuler parraklariga tegmasin.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Namunaviy topshiriq 2. RAM, M.2 va kengaytirish kartalari</h3>
+  <ol class="steps">
+    <li><div class="st-title">RAM</div><p>Qo‘llanmadagi «Memory configuration» jadvalidan ikki modul uchun slotlarni toping (ko‘pincha <b>A2 va B2</b> — protsessordan sanaganda 2- va 4-slot). Qulflarni oching, modul kesigini slotdagi bo‘rtiq bilan moslang, ikkala chetidan teng bosing — qulflar «chiq» etib yopilsin.</p></li>
+    <li><div class="st-title">M.2 SSD</div><p>Slotdagi radiator (heatsink) bo‘lsa — uni oling va <b>termoprokladka plyonkasini</b> olib tashlang. SSD ni ~30° burchak ostida ulagichga kiriting, pastga bosing va vint yoki qulf bilan mahkamlang. Radiatorni qaytaring.</p></li>
+    <li><div class="st-title">Ona platani korpusga</div><p>I/O plastinani o‘rnating (agar alohida bo‘lsa). Tirgaklar plata teshiklariga mosligini tekshiring. Platani I/O teshiklariga to‘g‘rilab qo‘ying va vintlarni avval yengil, so‘ng to‘liq torting.</p></li>
+    <li><div class="st-title">Videokarta</div><p>Korpusdagi PCIEX16_1 ro‘parasidagi 2 ta planka qopqog‘ini oling. Kartani slotga tekis kiriting — slot qulfi «chiq» etsin. Plankani vint bilan mahkamlang va qo‘shimcha quvvat kabelini to‘liq kiriting.</p></li>
+    <li><div class="st-title">PCIe x1 karta</div><p>Wi-Fi kartasini PCIEX1 slotiga o‘rnating, antennalarni orqa tomondan burab ulang. Ba’zi Wi-Fi kartalarda Bluetooth uchun qo‘shimcha USB 2.0 header kabeli bor.</p></li>
+  </ol>
+
+  <h3>Simulyator: slotlarga o‘rnatish</h3>
+  <p>Komponentni sudrab (yoki bosib tanlab, keyin slotni bosib) plataga joylashtiring. Mos kelmaydigan slotga qo‘yib bo‘lmaydi — simulyator sababini aytadi. Band slotni (komponent tanlanmagan holda) bosish — oxirgi qo‘yilgan komponentni qutiga qaytaradi. Hammasi joylashtirilgach, «Baholash» tugmasi har bir tanlovni <b>ideal / ishlaydi, lekin… / noto‘g‘ri</b> deb baholaydi.</p>
+  <div class="card" id="a04-dd">
+    <div class="a04-tray"></div>
+    <div class="a04-board">
+      <svg viewBox="0 0 400 420" class="a04-bg" aria-hidden="true">
+        <rect x="2" y="2" width="396" height="416" rx="10" fill="#14532D" stroke="#4ADE80"/>
+        <rect x="8" y="30" width="34" height="120" rx="3" fill="#0F172A" opacity=".6"/>
+        <text x="25" y="95" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#A7F3D0" transform="rotate(-90 25 95)">REAR I/O</text>
+        <rect x="350" y="70" width="30" height="110" rx="3" fill="#F5F5F4" opacity=".85"/>
+        <text x="365" y="200" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#A7F3D0">24-pin</text>
+        <rect x="300" y="330" width="80" height="12" rx="2" fill="#0F172A" opacity=".5"/>
+        <text x="200" y="412" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#A7F3D0">O‘quv platasi (ATX) — slotlar qo‘llanma bo‘yicha belgilangan</text>
+      </svg>
+      <div class="a04-zones"></div>
+    </div>
+    <div class="a04-log" aria-live="polite">Komponentni tanlang yoki sudrang.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a04-chk" type="button">:ik-tekshir: Baholash</button><button class="btn sm a04-rst" type="button">↻ Qaytadan</button></div>
+    <div class="fb a04-fb"></div>
+  </div>
+
+  <h3>PCIe o‘tkazuvchanlik kalkulyatori</h3>
+  <p>Avlod va liniyalar sonini tanlang — taxminiy o‘tkazuvchanlik (bir yo‘nalishda) chiqadi. Keyin pastdagi savollarga javob bering: qurilma va slot avlodlari, liniyalar soni har xil bo‘lsa — kichigi hisobga olinadi.</p>
+  <div class="card" id="a04-pc">
+    <div class="row"><label>Avlod <select class="a04-g"><option value="1">PCIe 1.x</option><option value="2">PCIe 2.0</option><option value="3" selected>PCIe 3.0</option><option value="4">PCIe 4.0</option><option value="5">PCIe 5.0</option></select></label>
+    <label>Liniyalar <select class="a04-l"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+    <b class="a04-out"></b></div>
+    <div class="a04-qs" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a04-pchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a04-pfb"></div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Slot tanlovining oqibatini ayting"><script type="application/json">
+  [{"t":"Videokarta pastki slotda","task":"<p>Talaba PCIe 4.0 x16 videokartani korpusda «qulayroq» bo‘lgani uchun pastki PCIEX16_2 ga qo‘ydi. Qo‘llanma: PCIEX16_2 — chipset, PCIe 3.0 x4.</p>","predict":{"q":"Karta qanday rejimda ishlaydi?","o":["PCIe 4.0 x16","PCIe 3.0 x4","Umuman ishlamaydi","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"Ulanish ikkala tomonning eng kichik imkoniyati bilan belgilanadi: avlod 3.0 (slot), liniyalar 4 (slot).","more":"CPU-Z → Mainboard → Graphic Interface: Current Link Width x4. Karta yuqori slotga ko‘chiriladi."},
+   {"t":"SATA M.2 va «faqat NVMe» slot","task":"<p>Mijoz M.2 SATA SSD (B+M kalitli) sotib olgan. Plata qo‘llanmasida: «M.2_1 supports PCIe 4.0 x4 mode only».</p>","predict":{"q":"Nima bo‘ladi?","o":["Ishlaydi, NVMe tezligida","Fizik sig‘adi, lekin disk tanilmaydi","Plata kuyadi","SATA tezligida ishlaydi"],"a":1},"result":"Disk tanilmaydi","why":"B+M kalitli SATA SSD M kalitli ulagichga sig‘adi, lekin bu slotda SATA kontrolleri ulanmagan.","more":"SATA M.2 uchun qo‘llanmada «SATA mode» ko‘rsatilgan slotni tanlang."},
+   {"t":"Ikkinchi M.2 va SATA portlar","task":"<p>Qo‘llanma: «M.2_2 SATA rejimida ishlatilganda SATA6G_2 o‘chadi». M.2_2 ga SATA M.2 SSD o‘rnatildi, SATA6G_2 da esa HDD bor edi.</p>","predict":{"q":"HDD bilan nima bo‘ladi?","o":["Ishlashda davom etadi","BIOS va Windows’da ko‘rinmay qoladi","Tezlashadi","Faqat o‘qish rejimiga o‘tadi"],"a":1},"result":"HDD «yo‘qoladi»","why":"Port va slot bitta SATA kanalini bo‘lishadi — bir vaqtda faqat biri ishlaydi.","more":"Yechim: HDD ni boshqa SATA portga ko‘chirish yoki SSD ni NVMe qilib boshqa slotga qo‘yish."},
+   {"t":"Bitta RAM moduli","task":"<p>4 slotli platada bitta 16 GB modul bor. Qo‘llanma: «1 DIMM: A2».</p>","predict":{"q":"Modulni A1 ga qo‘ysa nima bo‘lishi mumkin?","o":["Hech qachon ishlamaydi","Ko‘pincha ishlaydi, lekin ishlab chiqaruvchi tavsiyasiga zid; ba’zi platalarda POST o‘tmasligi mumkin","Xotira ikki barobar oshadi","Dual rejim yoqiladi"],"a":1},"result":"Tavsiya etilmagan slot","why":"Signal yo‘llari (trassalari) eng uzoq slot (A2) uchun optimallashtirilgan; boshqa slot ishlashi kafolatlanmaydi.","more":"Qo‘llanma jadvali — har doim birinchi manba."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: simulyator va kalkulyator (yuqorida) ham hisobga olinadi.</p>
+  <h3>1-topshiriq. Intel protsessorini o‘rnatish tartibi</h3>
+  <div class="w-order" data-title="LGA1700 ga o‘rnatish"><script type="application/json">
+  ["Tarmoqdan uzish, bilaguzukni ulash","Richagni ilgakdan chiqarib ko‘tarish, ramkani ochish","Uchburchak va kesiklarni moslab, protsessorni to‘g‘ri pastga qo‘yish","Ramkani tushirib, oldingi qismini vint boshi ostiga kiritish","Richagni tushirib ilgakka qo‘yish (plastik qopqoq chiqadi)","Termopasta qo‘yish va kulerni diagonal bo‘yicha mahkamlash","Kuler kabelini CPU_FAN ga ulash"]
+  </script></div>
+
+  <h3>2-topshiriq. M.2 SSD o‘rnatish tartibi</h3>
+  <div class="w-order" data-title="M.2 NVMe SSD"><script type="application/json">
+  ["Qo‘llanmadan mos M.2 slotni (protsessorga ulangan, NVMe) aniqlash","Slot radiatorini olish va termoprokladka plyonkasini olib tashlash","SSD ni ~30° burchak ostida ulagichga kiritish","SSD ni pastga bosib, vint yoki qulf bilan mahkamlash","Radiatorni qaytarib o‘rnatish","BIOS da yangi disk ko‘rinishini tekshirish"]
+  </script></div>
+
+  <h3>3-topshiriq. Komponent → eng mos slot</h3>
+  <div class="w-match" data-title="Moslashtiring"><script type="application/json">
+  [["Videokarta (PCIe 4.0 x16)","PCIEX16_1 — protsessorga ulangan"],["Tizim NVMe SSD (PCIe 4.0)","M.2_1 — protsessorga ulangan"],["Wi-Fi kartasi (x1)","PCIEX1"],["10 Gbit/s tarmoq kartasi (x4)","PCIEX16_2 (x4 rejim)"],["2 ta RAM moduli","A2 va B2"],["3,5″ HDD","SATA porti"]]
+  </script></div>
+
+  <h3>4-topshiriq. Vaziyatli savollar</h3>
+  <div class="w-quiz" data-title="5 ta vaziyat"><script type="application/json">
+  [{"q":"LGA soketdagi bir pin egilgan holda topildi. To‘g‘ri harakat?","o":["Platani tok berib sinamaslik; lupa ostida, qo‘llanma va tajribali usta bilan ehtiyotkorlik bilan to‘g‘rilash yoki servisga berish","Protsessorni kuch bilan bosib, pinni o‘z joyiga «qaytarish»","Termopasta bilan to‘ldirish","E’tibor bermaslik"],"a":0,"e":"Egilgan pin qisqa tutashuv yoki xotira kanallari ishlamasligiga olib keladi. Kuch ishlatish vaziyatni yomonlashtiradi."},
+   {"q":"Kuler asosidagi plyonka olinmay qoldi. Natija?","o":["Protsessor tez qizib, haroratdan himoya ishlaydi","Kompyuter tezlashadi","Hech narsa o‘zgarmaydi","Ventilyator ishlamaydi"],"a":0,"e":"Plyonka issiqlik o‘tkazishni keskin yomonlashtiradi."},
+   {"q":"RAM moduli slotga kirmayapti. Birinchi nimani tekshirasiz?","o":["Modul kesigi slot bo‘rtig‘iga mosligi va xotira turi (DDR4/DDR5)","Ko‘proq kuch bilan bosish","Slotni kengaytirish","Modulni teskari qo‘yish"],"a":0,"e":"DDR4 va DDR5 kesiklari har xil — ular bir-birining slotiga kirmaydi."},
+   {"q":"Videokarta slotga o‘rnatildi, lekin planka vinti burilmadi. Xavf?","o":["Karta og‘irligidan slot va karta ulagichi egilib, kontakt buzilishi","Hech qanday xavf yo‘q","Karta tezlashadi","Monitor o‘chadi"],"a":0,"e":"Vint kartani korpusga mahkamlab, slotdagi yuklamani kamaytiradi."},
+   {"q":"M.2 SSD tizim diski bo‘lsin. Qaysi slot afzal?","o":["Protsessorga ulangan M.2_1","Chipsetga ulangan pastki M.2","Istalgan SATA port","PCIe x1"],"a":0,"e":"Protsessor liniyalari — eng kam kechikish va to‘liq tezlik."}]
+  </script></div>
+
+  <h3>5-topshiriq. Haqiqiy stendda o‘rnatish</h3>
+  <ul class="checklist">
+    <li data-pts="1">Protsessorni kalit belgilari bo‘yicha o‘rnatdim, richag yopildi, plastik qopqoq saqlandi</li>
+    <li data-pts="1">Termopasta va kulerni to‘g‘ri o‘rnatdim, CPU_FAN ga uladim</li>
+    <li data-pts="1">RAM ni qo‘llanmadagi slotlarga o‘rnatdim (ikkala qulf yopiq)</li>
+    <li data-pts="1">M.2 SSD ni plyonkasi olingan radiator bilan o‘rnatdim</li>
+    <li data-pts="1">Videokarta va PCIe x1 kartani vint bilan mahkamladim, quvvat kabelini uladim</li>
+    <li data-pts="1">BIOS da barcha komponentlar tanilganini suratga oldim</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Protsessorni soketga siljitib qo‘yish yoki bosish</td><td>LGA pinlari egiladi / PGA oyoqchalari egiladi</td><td>To‘g‘ri pastga, kuchsiz, uchburchak bo‘yicha</td></tr>
+    <tr><td>Kuler plyonkasini olmaslik</td><td>Protsessor tez qizib, o‘chib qoladi</td><td>O‘rnatishdan oldin asosni tekshirish</td></tr>
+    <tr><td>Videokartani pastki x16 shaklli slotga qo‘yish</td><td>x4 rejim, unumdorlik pasayadi</td><td>PCIEX16_1 (protsessor)</td></tr>
+    <tr><td>M.2 radiatori termoprokladkasidagi plyonkani olmaslik</td><td>SSD qiziydi, tezlik pasayadi (throttling)</td><td>Plyonkani olib tashlash</td></tr>
+    <tr><td>Qo‘llanmadagi lane sharing jadvalini o‘qimaslik</td><td>SATA disklar yoki PCIe slot «yo‘qoladi»</td><td>Rejani qo‘llanma asosida tuzish</td></tr>
+    <tr><td>Ortiqcha tirgak (plata teshigi yo‘q joyda)</td><td>Plata orqasida qisqa tutashuv</td><td>Tirgaklar faqat teshiklar ro‘parasida</td></tr>
+    <tr><td>Push-pin kulerni plata orqasidan tekshirmaslik</td><td>Bir oyog‘i chiqmagan — kuler qiyshiq, harorat yuqori</td><td>Har to‘rtala pin plata orqasidan to‘liq chiqqanini ko‘rish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: qo‘llanma bo‘yicha konfiguratsiya rejasi</h3>
+    <p>Videomontaj studiyasi uchun kompyuter yig‘ilmoqda. Ona plata qo‘llanmasidan ko‘chirma quyida. Har bir qurilmani <b>barchasi bir vaqtda ishlaydigan</b> va eng tez bo‘ladigan qilib joylashtiring. <span class="xp">+50 XP</span></p>
+    <div class="table-wrap"><div class="cap">Qo‘llanmadan ko‘chirma (o‘quv platasi)</div>
+    <table><thead><tr><th>Slot</th><th>Ulangan</th><th>Rejim</th><th>Izoh (lane sharing)</th></tr></thead><tbody>
+      <tr><td>M.2_1</td><td>CPU</td><td>PCIe 4.0 x4 (faqat NVMe)</td><td>—</td></tr>
+      <tr><td>M.2_2</td><td>Chipset</td><td>PCIe 3.0 x4 yoki SATA</td><td>SATA rejimida SATA6G_2 o‘chadi</td></tr>
+      <tr><td>M.2_3</td><td>Chipset</td><td>PCIe 3.0 x4 (faqat NVMe)</td><td>Band bo‘lsa, PCIEX16_2 o‘chadi</td></tr>
+      <tr><td>PCIEX16_1</td><td>CPU</td><td>PCIe 4.0 x16</td><td>—</td></tr>
+      <tr><td>PCIEX16_2</td><td>Chipset</td><td>PCIe 3.0 x4</td><td>M.2_3 bilan liniyalar umumiy</td></tr>
+      <tr><td>PCIEX1_1</td><td>Chipset</td><td>PCIe 3.0 x1</td><td>—</td></tr>
+      <tr><td>SATA6G_1…4</td><td>Chipset</td><td>SATA 6 Gbit/s</td><td>SATA6G_2 — M.2_2 bilan umumiy</td></tr>
+    </tbody></table></div>
+    <div class="card" id="a04-boss">
+      <div class="a04-bl"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a04-bchk" type="button">:ik-tekshir: Rejani tekshirish</button></div>
+      <div class="fb a04-bfb"></div>
+    </div>
+  </div>
+<style>
+#a04-dd .a04-tray{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:38px}
+#a04-dd .a04-it{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .82rem var(--f-body);cursor:grab;touch-action:none;user-select:none}
+#a04-dd .a04-it.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4)}
+#a04-dd .a04-it i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#a04-dd .a04-board{position:relative;max-width:460px;margin:0 auto}
+#a04-dd .a04-bg{width:100%;height:auto;display:block}
+#a04-dd .a04-z{position:absolute;border:2px dashed rgba(255,255,255,.45);border-radius:6px;background:rgba(15,23,42,.55);color:#D1FAE5;font:600 9.5px/1.15 var(--f-mono);display:flex;align-items:center;justify-content:center;text-align:center;padding:1px;cursor:pointer;overflow:hidden}
+#a04-dd .a04-z.hov{border-color:#FACC15;background:rgba(250,204,21,.25)}
+#a04-dd .a04-z.full{border-style:solid;border-color:#4ADE80;background:rgba(74,222,128,.35);color:#fff}
+#a04-dd .a04-z.ide{border-color:#34D399} #a04-dd .a04-z.mid{border-color:#FBBF24} #a04-dd .a04-z.bad{border-color:#FB7185}
+#a04-dd .a04-z.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+#a04-dd .a04-log{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;min-height:44px}
+.a04-ghost{position:fixed;z-index:9999;pointer-events:none;padding:6px 10px;border-radius:10px;background:var(--accent);color:#07140E;font:700 .82rem var(--f-body);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#a04-pc label{display:flex;gap:6px;align-items:center;font-size:.9rem}
+#a04-pc select,#a04-pc input{padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .88rem var(--f-body)}
+#a04-pc .a04-out{font:700 1.05rem var(--f-mono);color:var(--accent)}
+#a04-pc .a04-q,#a04-boss .a04-q{display:grid;grid-template-columns:1fr 200px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+#a04-pc .a04-q input,#a04-boss select{width:100%}
+#a04-boss select{padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .88rem var(--f-body)}
+.a04-q.ok input,.a04-q.ok select{border-color:var(--ok)!important} .a04-q.no input,.a04-q.no select{border-color:var(--bad)!important}
+@media (max-width:560px){#a04-pc .a04-q,#a04-boss .a04-q{grid-template-columns:1fr}#a04-dd .a04-z{font-size:8px}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  /* ---------- Slotlarga o‘rnatish simulyatori ---------- */
+  var Z=[ // x,y,w,h — % (viewBox 400×420)
+    {k:'sock',n:'CPU soketi',t:'cpu',x:20,y:9,w:24,h:23},
+    {k:'A1',n:'A1',t:'ram',x:52,y:7,w:4,h:36,v:1},{k:'A2',n:'A2',t:'ram',x:57.5,y:7,w:4,h:36,v:1},{k:'B1',n:'B1',t:'ram',x:63,y:7,w:4,h:36,v:1},{k:'B2',n:'B2',t:'ram',x:68.5,y:7,w:4,h:36,v:1},
+    {k:'m21',n:'M.2_1 (CPU, 4.0 x4)',t:'m2',x:18,y:36,w:44,h:5},
+    {k:'x161',n:'PCIEX16_1 (CPU, 4.0 x16)',t:'pcie',x:12,y:45,w:62,h:5.5},
+    {k:'x11',n:'PCIEX1_1 (3.0 x1)',t:'pcie1',x:12,y:54,w:18,h:5},
+    {k:'m22',n:'M.2_2 (chipset, 3.0 x4)',t:'m2',x:18,y:62,w:44,h:5},
+    {k:'x162',n:'PCIEX16_2 (chipset, 3.0 x4)',t:'pcie',x:12,y:71,w:62,h:5.5},
+    {k:'sata',n:'SATA 1–4',t:'sata',x:78,y:62,w:17,h:16}
+  ];
+  var IT=[
+    {k:'cpu',n:'Protsessor (LGA1700)',c:'#9CA3AF',t:'cpu'},
+    {k:'paste',n:'Termopasta',c:'#E5E7EB',t:'paste'},
+    {k:'cool',n:'Kuler',c:'#64748B',t:'cool'},
+    {k:'r1',n:'RAM 16 GB (1)',c:'#60A5FA',t:'ram'},
+    {k:'r2',n:'RAM 16 GB (2)',c:'#60A5FA',t:'ram'},
+    {k:'nvme',n:'NVMe SSD Gen4 (tizim)',c:'#A78BFA',t:'m2'},
+    {k:'gpu',n:'Videokarta (4.0 x16)',c:'#7C3AED',t:'pcie'},
+    {k:'wifi',n:'Wi-Fi kartasi (x1)',c:'#22C55E',t:'pcie1'},
+    {k:'sata',n:'SATA kabel (HDD)',c:'#FACC15',t:'sata'}
+  ];
+  var dd=document.getElementById('a04-dd');
+  if(dd){
+    var tray=dd.querySelector('.a04-tray'), zw=dd.querySelector('.a04-zones'), log=dd.querySelector('.a04-log'), fb=dd.querySelector('.a04-fb'), sel=null, pos={}, zEl={}, iEl={}, ord={}, cnt=0;
+    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' slotdan olindi va qutiga qaytdi.'); } }); });
+    function say(h,c){ log.innerHTML=h; }
+    function zoneOf(k){ return Z.filter(function(z){return z.k===k;})[0]; }
+    function occupied(zk){ return Object.keys(pos).filter(function(i){return pos[i]===zk;}); }
+    function place(ik,zk){
+      var it=IT.filter(function(x){return x.k===ik;})[0], z=zoneOf(zk);
+      if(it.t==='paste'||it.t==='cool'){
+        if(zk!=='sock'){ say(':ik-xato: '+it.n+' faqat protsessor ustiga (soket) qo‘yiladi.'); return; }
+        if(pos.cpu!=='sock'){ say(':ik-xato: Avval protsessorni soketga o‘rnating.'); return; }
+        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Kulerdan oldin termopasta kerak (yoki kuler asosida oldindan surtilgan pasta bo‘lsa — u ham «pasta» qadami hisoblanadi).'); return; }
+        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: Kuler allaqachon o‘rnatilgan.'); return; }
+      } else {
+        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'RAM faqat DIMM slotiga kiradi (kesik va uzunlik boshqa).',m2:'M.2 SSD faqat M.2 ulagichiga o‘rnatiladi.',pcie:'Videokarta faqat PCIe x16 shaklidagi slotga sig‘adi.',pcie1:'Wi-Fi kartasi PCIe slotiga o‘rnatiladi.',cpu:'Protsessor faqat soketga.',sata:'SATA kabel faqat SATA portga ulanadi.'}; say(':ik-xato: Mos emas. '+why[it.t]); return; }
+        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' band.'); return; }
+        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 videokarta ostida qoldi — avval kartani olib (PCIEX16_1 ni bosing — karta qutiga qaytadi), keyin SSD ni o‘rnating. (Real hayotda ham shunday: M.2 ni kartadan oldin o‘rnatish qulay.)'); return; }
+        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: Soket kuler bilan yopilgan.'); return; }
+      }
+      pos[ik]=zk; ord[ik]=++cnt; var b=iEl[ik]; b.style.display='none'; if(sel===ik){ sel=null; }
+      refresh(); say(':ik-ok: '+it.n+' → '+z.n);
+    }
+    function refresh(){ Z.forEach(function(z){ var o=occupied(z.k); zEl[z.k].classList.toggle('full',o.length>0); zEl[z.k].classList.remove('ide','mid','bad'); zEl[z.k].textContent=o.length?o.map(function(i){return IT.filter(function(x){return x.k===i;})[0].n.split(' (')[0];}).join(' + '):z.n; }); }
+    function unsel(){ [].forEach.call(tray.children,function(x){x.classList.remove('sel');}); }
+    IT.forEach(function(it){
+      var b=el('div','a04-it','<i style="background:'+it.c+'"></i>'+it.n); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); iEl[it.k]=b; tray.appendChild(b);
+      var sx=0, sy=0, drag=false, ghost=null, hov=null;
+      function mv(e){ if(!drag&&Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6){ drag=true; ghost=el('div','a04-ghost',it.n); document.body.appendChild(ghost); }
+        if(drag){ e.preventDefault(); ghost.style.left=(e.clientX+8)+'px'; ghost.style.top=(e.clientY+8)+'px'; var t=document.elementFromPoint(e.clientX,e.clientY); var z=t&&t.closest?t.closest('.a04-z'):null; if(hov&&hov!==z) hov.classList.remove('hov'); if(z) z.classList.add('hov'); hov=z; } }
+      function up(e){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn);
+        if(drag){ if(ghost) ghost.remove(); ghost=null; if(hov){ hov.classList.remove('hov'); place(it.k,hov.dataset.k); } hov=null; drag=false; }
+        else { unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } }
+      function cn(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn); if(ghost) ghost.remove(); ghost=null; drag=false; if(hov) hov.classList.remove('hov'); hov=null; }
+      b.addEventListener('pointerdown',function(e){ if(e.button>0) return; sx=e.clientX; sy=e.clientY; drag=false; document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',cn); });
+      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } });
+    });
+    dd.querySelector('.a04-rst').addEventListener('click',function(){ pos={}; sel=null; IT.forEach(function(it){ iEl[it.k].style.display=''; }); unsel(); refresh(); fb.className='fb a04-fb'; say('Komponentni tanlang yoki sudrang.'); });
+    dd.querySelector('.a04-chk').addEventListener('click',function(){
+      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='Avval barcha '+IT.length+' ta komponentni joylashtiring (qoldi: '+(IT.length-Object.keys(pos).length)+').'; return; }
+      var g=0, m=[];
+      function mark(zk,c){ zEl[zk].classList.add(c); }
+      // RAM
+      var rs=[pos.r1,pos.r2].sort().join(',');
+      if(rs==='A2,B2'){ g+=2; m.push('✓ RAM: A2 + B2 — qo‘llanma tavsiyasi, Dual rejim.'); mark('A2','ide'); mark('B2','ide'); }
+      else if(rs==='A1,B1'){ g+=1; m.push('~ RAM: A1 + B1 — Dual rejim bo‘ladi, lekin qo‘llanma ikki modul uchun A2/B2 ni tavsiya qiladi.'); mark('A1','mid'); mark('B1','mid'); }
+      else { m.push('✗ RAM: '+rs+' — ikkala modul bitta kanalda (A1+A2 yoki B1+B2): Single rejim. To‘g‘risi — A2 + B2.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
+      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — protsessorga ulangan, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 — ishlaydi, lekin chipset orqali va PCIe 3.0 x4: Gen4 SSD tezligining yarmi. Tizim diski uchun M.2_1.'); mark('m22','mid'); }
+      if(pos.gpu==='x161'){ g++; m.push('✓ Videokarta: PCIEX16_1 — to‘liq x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Videokarta: PCIEX16_2 — faqat 3.0 x4 rejim, unumdorlik sezilarli pasayadi.'); mark('x162','bad'); }
+      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi: PCIEX1_1 — x1 karta uchun ideal, x4 slot bo‘sh qoladi.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 — ishlaydi, lekin x4 slotni band qiladi; PCIEX1_1 bo‘sh turibdi.'); mark('x162','mid'); } else { m.push('✗ Wi-Fi: PCIEX16_1 — videokarta slotini egalladi.'); mark('x161','bad'); }
+      g+=3; m.push('✓ Protsessor, termopasta va kuler to‘g‘ri tartibda o‘rnatildi; SATA kabel SATA portda.'); mark('sock','ide'); mark('sata','ide');
+      var T=8; fb.className='fb a04-fb show '+(g===T?'ok':'no');
+      fb.innerHTML=(g===T?':ik-kubok: Ideal konfiguratsiya! ':'<b>Natija: '+g+' / '+T+'</b><br>')+m.join('<br>');
+      score('a04-dd',g,T,'Slotlarga o‘rnatish simulyatori');
+    });
+    refresh();
+  }
+  /* ---------- PCIe kalkulyatori ---------- */
+  var RATE={1:0.25,2:0.5,3:0.985,4:1.969,5:3.938};
+  var pc=document.getElementById('a04-pc');
+  if(pc){
+    var gs=pc.querySelector('.a04-g'), ls=pc.querySelector('.a04-l'), out=pc.querySelector('.a04-out');
+    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' GB/s (bir yo‘nalishda)'; }
+    gs.addEventListener('change',calc); ls.addEventListener('change',calc); calc();
+    var Q=[
+      {q:"PCIe 4.0 x4 NVMe SSD — nazariy maksimum (GB/s, 1 xona aniqlikda)?",a:7.9,tol:0.25},
+      {q:"Shu SSD PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
+      {q:"PCIe 4.0 x16 videokarta PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
+      {q:"PCIe 5.0 x16 slot — maksimum (GB/s, butun son)?",a:63,tol:1.5},
+      {q:"PCIe 4.0 x8 da ishlovchi karta 4.0 x16 slotda. Maksimum (GB/s)?",a:15.8,tol:0.4}
+    ];
+    var qb=pc.querySelector('.a04-qs'), pfb=pc.querySelector('.a04-pfb'), rows=[];
+    Q.forEach(function(d,i){ var r=el('div','a04-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='GB/s'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); qb.appendChild(r); rows.push([r,inp,d]); });
+    pc.querySelector('.a04-pchk').addEventListener('click',function(){ var g=0; rows.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: Barchasi to‘g‘ri! Qoida: ulanish = min(avlodlar) × min(liniyalar).':':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. Eslatma: ikki tomonning kichik avlodi va kichik liniyalar soni olinadi; Gen3 ≈ 0,985, Gen4 ≈ 1,97, Gen5 ≈ 3,94 GB/s bir liniyaga.';
+      score('a04-pc',g,Q.length,'PCIe o‘tkazuvchanligi'); });
+  }
+  /* ---------- Boss ---------- */
+  var OPT=["— slot —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
+  var DV=[["Videokarta (PCIe 4.0 x16)",["PCIEX16_1"]],["Video yozish kartasi (PCIe x4)",["PCIEX16_2"]],["Wi-Fi kartasi (x1)",["PCIEX1_1"]],["Tizim NVMe SSD (PCIe 4.0)",["M.2_1"]],["Loyihalar uchun ikkinchi NVMe SSD (PCIe 3.0)",["M.2_2"]],["Arxiv HDD №1 (SATA)",["SATA6G_1","SATA6G_3"]],["Arxiv HDD №2 (SATA)",["SATA6G_1","SATA6G_3"]]];
+  var bw=document.getElementById('a04-boss');
+  if(bw){
+    var bl=bw.querySelector('.a04-bl'), bfb=bw.querySelector('.a04-bfb'), R=[];
+    DV.forEach(function(d){ var r=el('div','a04-q'); r.appendChild(el('div','',d[0])); var s=el('select'); s.setAttribute('aria-label',d[0]); OPT.forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); bl.appendChild(r); R.push([r,s,d]); });
+    bw.querySelector('.a04-bchk').addEventListener('click',function(){
+      var v=R.map(function(x){return x[1].value;}), g=0, msg=[], cnt={};
+      v.forEach(function(s){ if(s!==OPT[0]) cnt[s]=(cnt[s]||0)+1; });
+      R.forEach(function(x,i){ var s=v[i], ok=x[2][1].indexOf(s)>=0&&cnt[s]===1; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ M.2_3 band bo‘lsa PCIEX16_2 o‘chadi — video yozish kartasi ishlamaydi. Ikkinchi SSD — M.2_2 (NVMe rejimida SATA portlarga ta’sir qilmaydi).');
+      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' ga bir nechta qurilma tanlangan.'); });
+      if(v[0]!=='PCIEX16_1') msg.push('✗ Videokarta faqat PCIEX16_1 da to‘liq x16 ishlaydi.');
+      if(v[3]!=='M.2_1') msg.push('✗ Tizim diski (Gen4) — protsessorga ulangan M.2_1 da.');
+      bfb.className='fb a04-bfb show '+(g===DV.length?'ok':'no');
+      bfb.innerHTML=(g===DV.length?':ik-kubok: Reja mukammal: barcha qurilmalar bir vaqtda, eng yuqori tezlikda ishlaydi. HDD lar SATA6G_1 va 3 da — SATA6G_2 M.2_2 bilan umumiy, uni ehtiyot uchun bo‘sh qoldirdingiz.':':ik-xato: To‘g‘ri: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'Lane sharing izohlarini qayta o‘qing.'));
+      score('a04-boss',g,DV.length,'Boss: konfiguratsiya rejasi');
+    });
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Protsessorni soketga to‘g‘ri yo‘naltirishda nimaga qaraladi?","o":["Burchakdagi uchburchak belgisi va kesiklar","Protsessor yozuvining o‘qilishiga","Rangiga","Og‘irligiga"],"a":0,"e":"Uchburchak va kesiklar — mexanik kalit."},
+   {"q":"Videokarta uchun eng to‘g‘ri slot?","o":["Protsessorga ulangan PCIEX16_1","Chipsetga ulangan PCIEX16_2","PCIEX1","M.2_2"],"a":0,"e":"To‘liq x16 liniya va eng yuqori avlod."},
+   {"q":"PCIe 4.0 SSD PCIe 3.0 slotda qanday ishlaydi?","o":["PCIe 3.0 tezligida","Ishlamaydi","PCIe 4.0 tezligida","PCIe 5.0 tezligida"],"a":0,"e":"Orqaga moslik: sekinroq tomon tezligi."},
+   {"q":"M.2 radiatoridagi termoprokladka bilan nima qilinadi?","o":["Himoya plyonkasi olib tashlanadi","Butunlay olib tashlanadi","Ustidan termopasta surtiladi","Hech narsa"],"a":0,"e":"Plyonka qolsa, issiqlik SSD dan radiatorga o‘tmaydi."},
+   {"q":"Qo‘llanmada «M.2_2 SATA rejimida SATA6G_2 o‘chadi» deyilgan. Bu qanday hodisa?","o":["Liniyalarni bo‘lishish (lane sharing)","Nosozlik","Overklok","Dual Channel"],"a":0,"e":"Chipset resurslari slotlar o‘rtasida bo‘lishiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ona platani korpusga o‘rnatish tartibini ayting.</summary><p>I/O plastina → tirgaklarni plata teshiklariga moslash → platani I/O teshiklariga to‘g‘rilab qo‘yish → vintlarni avval yengil, keyin to‘liq tortish.</p></details>
+    <details class="qa"><summary>LGA va PGA soketlarining farqi nimada?</summary><p>LGA da pinlar plata soketida (Intel, AMD AM5), PGA da protsessorda (AMD AM4). LGA da protsessor ramka va richag bilan bosiladi, PGA da richag oyoqchalarni qisadi.</p></details>
+    <details class="qa"><summary>Termopasta va kulerni o‘rnatishda qaysi xatolar uchraydi?</summary><p>Plyonkani olmaslik, ortiqcha pasta, vintlarni diagonal tartibsiz tortish, push-pin oyoqlari to‘liq kirmasligi, ventilyatorni CPU_FAN ga ulamaslik.</p></details>
+    <details class="qa"><summary>Ikki RAM moduli qaysi slotlarga qo‘yiladi va nima uchun?</summary><p>Qo‘llanma ko‘rsatgan juft slotlarga (ko‘pincha A2/B2): har xil kanallarda bo‘lgani uchun Dual rejim ishlaydi, signal yo‘llari ular uchun optimallashtirilgan.</p></details>
+    <details class="qa"><summary>Slotning mexanik va elektr kengligi farqi nima?</summary><p>Mexanik — slot uzunligi (qaysi karta sig‘adi), elektr — haqiqatda ulangan liniyalar soni. x16 shaklli slot x4 bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>PCIe o‘tkazuvchanligi qanday hisoblanadi?</summary><p>Bir liniya tezligi (Gen3 ≈ 1, Gen4 ≈ 2, Gen5 ≈ 4 GB/s) × liniyalar soni; qurilma va slotdan kichik avlod va kichik kenglik olinadi.</p></details>
+    <details class="qa"><summary>Lane sharing nima va u qanday muammo tug‘diradi?</summary><p>Bir nechta slot va portlar chipsetning umumiy liniyalarini bo‘lishadi. Biri band bo‘lsa, boshqasi o‘chishi yoki sekinlashishi mumkin — masalan, SATA disk «yo‘qoladi».</p></details>
+    <details class="qa"><summary>M.2 SSD ni o‘rnatish ketma-ketligi qanday?</summary><p>Mos slotni aniqlash → radiatorni olish va plyonkani olib tashlash → ~30° da kiritish → bosib vint/qulf bilan mahkamlash → radiatorni qaytarish → BIOS da tekshirish.</p></details>
+    <details class="qa"><summary>O‘rnatishdan keyin nimalar tekshiriladi?</summary><p>BIOS/UEFI da protsessor, xotira hajmi va rejimi, M.2 va SATA disklar, PCIe qurilmalar; Windows’da CPU-Z (Graphic Interface link width) va Device Manager.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«PCI Express interfeysi va uning avlodlari»</b> (4 soat). Variantingiz bo‘yicha 3–4 sahifalik tahliliy ish, hisob-kitoblar va o‘z (yoki tanlangan) ona plata qo‘llanmasi asosidagi amaliy qism tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["PCIe 1.0 dan 5.0 gacha (va keyingi avlodlar): liniya tezligi, kodlash usuli, o‘tkazuvchanlik jadvali va xulosa.",
+   "PCIe liniyalari protsessor va chipset o‘rtasida qanday taqsimlanadi: bitta zamonaviy Intel va bitta AMD platformasi misolida sxema.",
+   "Mexanik va elektr kenglik: x1, x4, x8, x16 slotlar; ochiq uchli (open-ended) slotlar va riser kabellar.",
+   "Videokarta unumdorligiga PCIe avlodi va liniyalar sonining ta’siri: manbalar asosidagi tahlil (aniq raqamlarni manbasi bilan keltiring).",
+   "NVMe SSD va PCIe: M.2, U.2 va PCIe kartali SSD lar; tanlash mezonlari.",
+   "Lane sharing: tanlagan ona platangiz qo‘llanmasidagi barcha cheklovlar jadvali va eng samarali konfiguratsiya taklifi.",
+   "PCIe bifurkatsiya: bir x16 slotni x4/x4/x4/x4 ga bo‘lish, qo‘llanilishi va BIOS sozlamasi.",
+   "PCIe orqali tashqi qurilmalar: Thunderbolt va USB4 da PCIe tunellash, tashqi videokarta qutilari.",
+   "Server ona platalaridagi PCIe: ko‘p protsessorli tizimlar, ko‘p liniyalar, ularning texnik xizmatdagi o‘ziga xosligi.",
+   "PCIe kartani o‘rnatish va almashtirishdagi xavfsizlik: ESD, quvvat kabellari (6/8-pin, 12VHPWR), og‘ir kartalar tayanchi.",
+   "BIOS/UEFI dagi PCIe sozlamalari: slot avlodini qo‘lda tanlash, ASPM, Above 4G Decoding va Resizable BAR (tushunchalar va qachon kerak).",
+   "PCIe nosozliklari diagnostikasi: karta tanilmaydi, link width past, beqaror ishlash; tekshirish algoritmi va vositalar (CPU-Z, Device Manager, GPU-Z)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va texnik jihatdan to‘g‘ri yoritilgan</td><td>2</td></tr>
+    <tr><td>Hisob-kitoblar yoki jadvallar to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Haqiqiy ona plata qo‘llanmasi asosidagi amaliy qism</td><td>1</td></tr>
+    <tr><td>Manbalar ko‘rsatilgan, rasmiylashtirish talabga mos</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kuch ishlatilmaydi</b>Protsessor uchburchak bo‘yicha o‘z og‘irligi bilan tushadi; richag mahkamlaydi.</div>
+    <div><b>Plyonkalar</b>Kuler asosi va M.2 termoprokladkasi plyonkasini olib tashlang.</div>
+    <div><b>RAM — juftlik</b>Ikki modul qo‘llanmadagi slotlarga (ko‘pincha A2/B2).</div>
+    <div><b>Videokarta — yuqori slot</b>PCIEX16_1 — protsessor, to‘liq x16.</div>
+    <div><b>Tizim diski — M.2_1</b>Protsessorga ulangan, eng tez M.2.</div>
+    <div><b>Min qoidasi</b>Ulanish = kichik avlod × kichik liniyalar soni.</div>
+    <div><b>Lane sharing</b>Qo‘llanma jadvalini o‘qimasdan reja tuzmang.</div>
+    <div><b>Tekshiruv</b>BIOS va CPU-Z da hamma narsa tanilgani va to‘liq rejimda ishlashini tasdiqlang.</div>
+  </div>
+</section>

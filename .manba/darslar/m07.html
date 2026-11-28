@@ -1,0 +1,518 @@
+<!--meta
+{
+  "lead": "Protsessor — miya, ona plata — asab tizimi bo‘lsa, quvvat manbai (PSU) — kompyuterning <b>yuragi</b>. U devordagi 220 V o‘zgaruvchan tokni har bir komponent kutadigan aniq, «toza» o‘zgarmas kuchlanishlarga aylantiradi. Arzon yoki noto‘g‘ri tanlangan blok o‘yin o‘rtasida kompyuterni o‘chirib qo‘yadi, yomon holda esa disk va ona platani ham o‘zi bilan «olib ketadi». Bu darsda PSU ichida nima borligini, kabellarni xato qilmay ulashni, quvvatni hisoblashni va multimetr bilan tashxis qo‘yishni o‘rganasiz.",
+  "goals": [
+    "impulsli quvvat manbaining blok-sxemasini (filtr, to‘g‘rilagich, PFC, kalit, transformator, chiqish filtri) tushuntira olasiz",
+    "+12 V, +5 V, +3,3 V, +5VSB liniyalari qaysi komponentlarni ta’minlashini va PS_ON#, PWR_OK signallarining vazifasini ayta olasiz",
+    "24-pin ATX, EPS12V, PCIe, 12V-2x6, SATA va Molex ulagichlarini tanib, to‘g‘ri joyga ulay olasiz",
+    "komponentlar quvvatiga qarab PSU quvvati va 80 PLUS sinfini asosli tanlay olasiz, rozetkadan olinadigan quvvat va issiqlikni hisoblay olasiz",
+    "multimetr natijalarini ATX dopusklari bilan solishtirib, PSU nosozligini aniqlay olasiz",
+    "PSU va elektr ta’minotiga xizmat ko‘rsatishda xavfsizlik qoidalari va UPS turlarini qo‘llay olasiz"
+  ],
+  "z": "Kompyuterning yuragi",
+  "pyto": "Bugun ehtiyot bo‘ling :ik-ogoh:. PSU — ustaxonadagi yagona qism, uning ichini <b>ochmaymiz</b>: kondensatorlar vilka sug‘urilgandan keyin ham xavfli kuchlanishni ushlab turishi mumkin. Biz uni tashqaridan — simulyatorlar va multimetr bilan «tinglaymiz»."
+}
+-->
+<div class="hook"><b class="q">Yangi videokarta oldingiz, o‘yin boshlanishi bilan kompyuter «pat» etib o‘chadi. Videokarta buzuqmi?</b><p>Ko‘pincha yo‘q. Brauzer va Word’da kompyuter ming soat muammosiz ishlaydi, lekin o‘yin videokarta va protsessorni bir vaqtda to‘liq yuklaganda iste’mol bir necha barobar oshadi — eski, kuchsiz yoki eskirgan quvvat manbaining himoyasi ishga tushib, hammasini o‘chiradi. Ustaxonaga keladigan «tushunarsiz» nosozliklarning katta qismi aynan elektr ta’minotidan boshlanadi. Bugun yurak urishini o‘lchashni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"PSU (Power Supply Unit)","d":"Quvvat manbai, «blok pitaniya»: tarmoqdagi o‘zgaruvchan tokni (AC) kompyuter uchun o‘zgarmas tokka (DC) aylantiradi."},
+   {"t":"Impulsli manba (SMPS)","d":"Switched-Mode Power Supply: kuchlanishni yuqori chastotada «kalitlab» o‘zgartiradi. Kichik transformator, yuqori FIK — barcha zamonaviy PSU lar shunday."},
+   {"t":"Liniya (rail)","d":"PSU chiqishidagi alohida kuchlanish: +12 V, +5 V, +3,3 V, +5VSB, −12 V."},
+   {"t":"FIK (efficiency)","d":"Foydali ish koeffitsiyenti: chiqishdagi DC quvvatning rozetkadan olingan AC quvvatga nisbati. Yo‘qotilgan qismi issiqlikka aylanadi."},
+   {"t":"80 PLUS","d":"PSU larning energiya samaradorligi sertifikati: White, Bronze, Silver, Gold, Platinum, Titanium."},
+   {"t":"PFC (Power Factor Correction)","d":"Quvvat koeffitsiyentini to‘g‘rilash: blok tarmoqdan tokni «tekis», sinusoidaga yaqin oladi. Faol PFC deyarli barcha zamonaviy bloklarda bor."},
+   {"t":"PS_ON#","d":"Ona plataning PSU ga «yoqil» buyrug‘i: yashil sim (24-pin ulagichning 16-kontakti) yerga ulanganda blok ishga tushadi."},
+   {"t":"PWR_OK (Power Good)","d":"PSU ning ona plataga «kuchlanishlar barqaror» signali (kulrang sim). Usiz protsessor ishga tushmaydi."},
+   {"t":"+5VSB (standby)","d":"Navbatchi kuchlanish (binafsha sim): kompyuter «o‘chiq» bo‘lsa ham ishlaydi — tugma, Wake-on-LAN, USB zaryad uchun."},
+   {"t":"OCP / OVP / SCP","d":"Himoyalar: o‘ta tok (Over Current), o‘ta kuchlanish (Over Voltage), qisqa tutashuv (Short Circuit). Xavf bo‘lsa, blokni o‘chiradi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tuzilishi va tamoyili" data-sub="7.1-mavzu">
+  <h2>Quvvat manbaining tuzilishi, vazifalari va ishlash tamoyili</h2>
+  <p class="lead-p">PSU ning vazifasi uchta: <b>aylantirish</b> (220–230 V AC → 12/5/3,3 V DC), <b>barqarorlashtirish</b> (yuk qanday o‘zgarmasin, kuchlanish dopusk ichida qolsin) va <b>himoya qilish</b> (nosozlikda komponentlarni asrash). Bundan tashqari, korpus ichidan issiq havoni chiqarishda ham qatnashadi.</p>
+
+  <h3>Nega «impulsli»? Eski transformator bilan nima yomon edi?</h3>
+  <p>Oddiy (chiziqli) manbada 50 Hz tarmoq kuchlanishi katta temir transformatorda pasaytiriladi. 50 Hz da yuzlab vattlik transformator og‘ir va katta bo‘lardi, ortiqcha kuchlanish esa issiqlikka aylanardi. Impulsli manba avval kuchlanishni to‘g‘rilaydi, so‘ng uni tranzistor kalitlar bilan <b>o‘nlab–yuzlab kilogers</b> chastotada «kesib» transformatorga beradi. Chastota qancha yuqori bo‘lsa, transformator shuncha kichik bo‘ladi — shuning uchun 750 W lik zamonaviy blok qo‘lda ko‘tarsa bo‘ladigan quti ichiga sig‘adi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Impulsli quvvat manbaining blok-sxemasi">
+      <defs><marker id="m07ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ADE80"/></marker></defs>
+      <g font-family="Source Sans 3, sans-serif" font-size="12" text-anchor="middle">
+        <g id="m07b1"><rect x="8" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="52" y="64" fill="#E8F6EE">EMI filtr</text><text x="52" y="80" fill="#A7C7B5" font-size="10">shovqin, sakrash</text></g>
+        <rect x="112" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="156" y="64" fill="#E8F6EE">To‘g‘rilagich</text><text x="156" y="80" fill="#A7C7B5" font-size="10">diod ko‘prigi</text>
+        <rect x="216" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FACC15" stroke-width="2"/><text x="260" y="64" fill="#E8F6EE">Faol PFC</text><text x="260" y="80" fill="#A7C7B5" font-size="10">~380–400 V DC</text>
+        <rect x="320" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FB7185" stroke-width="2"/><text x="364" y="60" fill="#E8F6EE">Katta</text><text x="364" y="74" fill="#E8F6EE">kondensator</text><text x="364" y="88" fill="#FB7185" font-size="10">xavfli zaryad!</text>
+        <rect x="424" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FACC15" stroke-width="2"/><text x="468" y="60" fill="#E8F6EE">PWM kalitlar</text><text x="468" y="74" fill="#A7C7B5" font-size="10">MOSFET, o‘nlab–</text><text x="468" y="87" fill="#A7C7B5" font-size="10">yuzlab kHz</text>
+        <rect x="528" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="572" y="64" fill="#E8F6EE">Transformator</text><text x="572" y="80" fill="#A7C7B5" font-size="10">galvanik ajratish</text>
+        <rect x="528" y="140" width="88" height="56" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="572" y="160" fill="#E8F6EE">To‘g‘rilash +</text><text x="572" y="174" fill="#E8F6EE">filtr (drossel, C)</text><text x="572" y="188" fill="#A7C7B5" font-size="10">DC-DC: 5 V, 3,3 V</text>
+        <rect x="632" y="140" width="80" height="56" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="672" y="162" fill="#FACC15">+12 V</text><text x="672" y="176" fill="#F87171">+5 V</text><text x="672" y="190" fill="#FB923C">+3,3 V</text>
+        <rect x="320" y="150" width="150" height="40" rx="10" fill="#0C1E15" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5 4"/><text x="395" y="168" fill="#E8F6EE">Teskari aloqa</text><text x="395" y="182" fill="#A7C7B5" font-size="10">optojuftlik → PWM kontroller</text>
+        <text x="52" y="28" fill="#A7C7B5">220–230 V AC</text>
+      </g>
+      <g stroke="#4ADE80" stroke-width="2" fill="none" marker-end="url(#m07ar)">
+        <path d="M96 68H110"/><path d="M200 68H214"/><path d="M304 68H318"/><path d="M408 68H422"/><path d="M512 68H526"/><path d="M572 96V138"/><path d="M616 168H630"/>
+        <path d="M528 170H472" stroke="#A78BFA" stroke-dasharray="4 3"/><path d="M395 150V98" stroke="#A78BFA" stroke-dasharray="4 3"/>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Impulsli quvvat manbaining soddalashtirilgan blok-sxemasi. Ko‘k — kirish qismi, sariq — kuch o‘zgartirish, yashil — chiqish, binafsha — barqarorlashtirish halqasi.</figcaption>
+  </figure>
+  <ol class="num-list">
+    <li><b>EMI filtr</b> — tarmoqdagi shovqinni kompyuterga, kompyuter shovqinini tarmoqqa o‘tkazmaydi; ko‘p bloklarda kuchlanish sakrashiga qarshi varistor ham bor.</li>
+    <li><b>To‘g‘rilagich</b> (diod ko‘prigi) o‘zgaruvchan tokni pulsatsiyalanuvchi o‘zgarmas tokka aylantiradi.</li>
+    <li><b>Faol PFC</b> tokni tarmoqdan tekis oladi va kuchlanishni taxminan 380–400 V DC gacha ko‘taradi. Shu tufayli zamonaviy bloklar keng diapazonda (taxminan 100–240 V) o‘zi ishlay oladi — eski bloklardagi «115/230 V» qizil almashtirgich kerak emas.</li>
+    <li><b>Katta yuqori kuchlanishli kondensator</b> energiyani zaxiralaydi: tarmoq bir lahzaga uzilganda ham chiqish kuchlanishi bir necha o‘n millisekund saqlanadi (<b>hold-up time</b>).</li>
+    <li><b>PWM kalitlar</b> (MOSFET tranzistorlar) yuqori kuchlanishni yuqori chastotada uzib-ulaydi; <b>transformator</b> uni pasaytiradi va tarmoqdan galvanik ajratadi (xavfsizlik!).</li>
+    <li><b>Ikkilamchi to‘g‘rilash va filtr</b> (drossellar, kondensatorlar) toza +12 V hosil qiladi. Zamonaviy bloklarda +5 V va +3,3 V odatda +12 V dan alohida kichik <b>DC-DC</b> o‘zgartgichlar bilan olinadi.</li>
+    <li><b>Teskari aloqa</b>: chiqish kuchlanishi doimo o‘lchanadi va PWM kontrolleri kalitlarning ishlash ulushini to‘g‘rilab turadi — yuk ortsa, ko‘proq energiya uzatiladi.</li>
+  </ol>
+
+  <h3>Yoqilish ketma-ketligi: tugmani bosganda nima bo‘ladi?</h3>
+  <p>Kompyuter «o‘chiq» bo‘lsa ham, vilka rozetkada ekan, PSU ning kichik navbatchi qismi ishlab turadi va ona plataga <b>+5VSB</b> beradi. Simulyatorda qadamlarni birma-bir bosib, signallarni kuzating.</p>
+  <div class="card" id="m07-seq">
+    <style>
+      #m07-seq .m07-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:10px 0}
+      #m07-seq .m07-s{border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--surface-2);font-size:.82rem;opacity:.45;transition:.25s}
+      #m07-seq .m07-s b{display:block;font:700 .86rem var(--f-display);margin-bottom:3px}
+      #m07-seq .m07-s.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.25)}
+      #m07-seq .m07-sig{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+      #m07-seq .m07-led{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;border:1px solid var(--line-2);font:600 .8rem var(--f-mono)}
+      #m07-seq .m07-led i{width:11px;height:11px;border-radius:50%;background:#374151;display:inline-block}
+      #m07-seq .m07-led.on i{background:#4ADE80;box-shadow:0 0 8px #4ADE80}
+      #m07-seq .m07-txt{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:3em}
+    </style>
+    <h4 style="margin-top:0">:ik-qadam: PSU yoqilish ketma-ketligi</h4>
+    <div class="m07-sig"></div>
+    <div class="m07-st"></div>
+    <div class="m07-txt"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m07-prev" type="button">◀ Orqaga</button><button class="btn sm primary m07-next" type="button">Keyingi qadam ▶</button><button class="btn sm m07-rst" type="button">↻ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-seq'); if(!w) return;
+    var SIG=['AC tarmoq','+5VSB','PS_ON# (yashil)','+12/+5/+3,3 V','PWR_OK (kulrang)','CPU reset'];
+    var S=[{t:'Vilka rozetkada',s:[1,1,0,0,0,0],d:'Tarmoqdan 220–230 V keldi. PSU ning navbatchi qismi ishga tushib, ona plataga <b>+5VSB</b> (binafsha sim) beradi. Ona platadagi kichik LED yonishi mumkin — kompyuter «o‘chiq», lekin «uxlab yotgan» holatda.'},
+           {t:'Tugma bosildi',s:[1,1,1,0,0,0],d:'Korpusdagi Power tugmasi ona plataga signal beradi (PSU ga emas!). Ona plata <b>PS_ON#</b> simini yerga tortadi — bu PSU uchun «yoqil» buyrug‘i.'},
+           {t:'Asosiy liniyalar',s:[1,1,1,1,0,0],d:'PSU ishga tushadi: <b>+12 V, +5 V, +3,3 V</b> o‘sib boradi. Bu paytda kuchlanish hali barqaror emas — protsessorni ishga tushirish xavfli.'},
+           {t:'Power Good',s:[1,1,1,1,1,0],d:'PSU barcha chiqishlar dopusk ichiga kirganiga ishonch hosil qilgach (ATX bo‘yicha taxminan 100–500 ms dan keyin), <b>PWR_OK</b> (kulrang sim) signalini beradi.'},
+           {t:'Protsessor ishga tushadi',s:[1,1,1,1,1,1],d:'Ona plata protsessorni «reset» holatidan chiqaradi. CPU BIOS/UEFI kodini bajara boshlaydi → <b>POST</b> (10-ma’ruza). Ventilyatorlar aylanadi, ekranda logotip.'},
+           {t:'Nosozlik!',s:[1,1,1,1,0,0],d:':ik-xato: Agar liniyalardan biri dopuskdan chiqsa (masalan, +12 V yuk ostida 11 V gacha tushsa) yoki himoya ishlasa, PWR_OK yo‘qoladi va tizim darhol to‘xtaydi. «O‘yin paytida o‘chib qolish» simptomi aynan shu.'}];
+    var i=0, sg=w.querySelector('.m07-sig'), st=w.querySelector('.m07-st'), tx=w.querySelector('.m07-txt');
+    sg.innerHTML=SIG.map(function(s){return '<span class="m07-led"><i></i>'+s+'</span>';}).join('');
+    st.innerHTML=S.map(function(s,k){return '<div class="m07-s"><b>'+(k+1)+'. '+s.t+'</b></div>';}).join('');
+    function draw(){
+      w.querySelectorAll('.m07-led').forEach(function(l,k){l.className='m07-led'+(S[i].s[k]?' on':'');});
+      w.querySelectorAll('.m07-s').forEach(function(d,k){d.className='m07-s'+(k<=i?' on':'');});
+      tx.innerHTML=S[i].d;
+    }
+    w.querySelector('.m07-next').addEventListener('click',function(){if(i<S.length-1)i++;draw();});
+    w.querySelector('.m07-prev').addEventListener('click',function(){if(i>0)i--;draw();});
+    w.querySelector('.m07-rst').addEventListener('click',function(){i=0;draw();});
+    draw();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Shuning uchun ustalar PSU ni kompyutersiz tekshirish uchun «qisqich testi»ni (paperclip test) qo‘llaydi: vilka sug‘urilgan holda 24-pin ulagichdagi yashil sim (PS_ON#) bilan istalgan qora sim (yer) qisqa izolyatsiyalangan sim bilan ulanadi, so‘ng vilka ulanadi — blok ventilyatori aylanishi kerak. Bu faqat «yoqilyaptimi» degan savolga javob beradi; kuchlanish sifati va yuk ostidagi ishini ko‘rsatmaydi. Ba’zi bloklar yuksiz barqaror ishlamasligi ham mumkin.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.1-mavzu"><script type="application/json">
+  [{"s":"Korpusdagi Power tugmasi PSU ga to‘g‘ridan-to‘g‘ri ulanadi.","a":false,"e":"Tugma ona plataga ulanadi; ona plata PS_ON# orqali PSU ni yoqadi."},
+   {"s":"Impulsli manbada transformator kichik bo‘lishining sababi — yuqori ish chastotasi.","a":true,"e":"Chastota qancha yuqori bo‘lsa, bir xil quvvat uchun magnit o‘zak shuncha kichik bo‘ladi."},
+   {"s":"PWR_OK signali kelmaguncha protsessor ishga tushmaydi.","a":true,"e":"Ona plata kuchlanishlar barqarorligiga ishonch hosil qilmaguncha CPU ni reset holatida ushlab turadi."},
+   {"s":"Vilka sug‘urilgach, PSU ichidagi barcha qismlar darhol xavfsiz bo‘ladi.","a":false,"e":"Katta kondensator yuzlab volt zaryadni uzoq vaqt ushlab turishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektr ta’minoti tizimi" data-sub="7.2-mavzu">
+  <h2>Kompyuter komponentlarini elektr energiyasi bilan ta’minlash tizimi</h2>
+  <p class="lead-p">PSU chiqargan kuchlanish to‘g‘ridan-to‘g‘ri protsessorga bormaydi. Zamonaviy kompyuterda elektr ta’minoti <b>ikki pog‘onali</b>: PSU «xom» +12 V ni beradi, ona plata va videokartadagi <b>VRM</b> (Voltage Regulator Module) esa uni protsessor va grafik chip kutadigan taxminan 1 V atrofidagi past, lekin juda katta tokli kuchlanishga aylantiradi.</p>
+
+  <h3>Liniyalar va ularning iste’molchilari</h3>
+  <div class="table-wrap"><div class="cap">7.1-jadval. ATX liniyalari</div>
+  <table><thead><tr><th>Liniya</th><th>Sim rangi</th><th>Kim iste’mol qiladi</th><th>Dopusk (ATX)</th></tr></thead><tbody>
+    <tr><td><b>+12 V</b></td><td>sariq</td><td>protsessor VRM (EPS orqali), videokarta, ventilyatorlar, HDD motorlari — umumiy quvvatning asosiy qismi</td><td>±5% (11,40–12,60 V)</td></tr>
+    <tr><td><b>+5 V</b></td><td>qizil</td><td>USB portlar, SATA disk elektronikasi, ba’zi ona plata zanjirlari</td><td>±5% (4,75–5,25 V)</td></tr>
+    <tr><td><b>+3,3 V</b></td><td>to‘q sariq</td><td>ba’zi ona plata mikrosxemalari, M.2 va PCIe slotlarining bir qismi</td><td>±5% (3,135–3,465 V)</td></tr>
+    <tr><td><b>+5VSB</b></td><td>binafsha</td><td>navbatchi rejim: yoqish tugmasi, Wake-on-LAN, USB zaryad</td><td>±5%</td></tr>
+    <tr><td><b>−12 V</b></td><td>ko‘k</td><td>eski interfeyslar (RS-232); bugun juda kam ishlatiladi</td><td>±10%</td></tr>
+    <tr><td>GND (yer)</td><td>qora</td><td>barcha zanjirlarning umumiy nuqtasi</td><td>—</td></tr>
+  </tbody></table></div>
+  <p>Kulrang sim — <b>PWR_OK</b>, yashil — <b>PS_ON#</b>. Tarixan protsessorlar +5 V va +3,3 V dan ovqatlangan, shuning uchun eski bloklarda bu liniyalar kuchli edi. Bugun deyarli hamma narsa +12 V ga o‘tgan, shuning uchun PSU tanlashda eng muhim raqam — <b>+12 V liniyasining quvvati</b> (amper × 12). Yangi <b>ATX12VO</b> standartida esa PSU faqat +12 V beradi, qolganini ona plata o‘zi ishlab chiqaradi.</p>
+
+  <h3>Ulagichlar: har biri o‘z «kaliti» bilan</h3>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Asosiy quvvat ulagichlari</div>
+  <table><thead><tr><th>Ulagich</th><th>Kontaktlar</th><th>Qayerga</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td><b>ATX 24-pin</b> (20+4)</td><td>24</td><td>ona plata asosiy ulagichi</td><td>barcha liniyalar + PS_ON#, PWR_OK</td></tr>
+    <tr><td><b>EPS12V</b> (4+4 yoki 8)</td><td>4 / 8</td><td>ona plataning yuqori chap burchagi — protsessor VRM</td><td>kuchli platalarda 8+4 yoki 8+8; ulanmasa — kompyuter yoqilmaydi yoki CPU ishga tushmaydi</td></tr>
+    <tr><td><b>PCIe</b> 6-pin / 6+2-pin</td><td>6 / 8</td><td>videokarta</td><td>6-pin — 75 W, 8-pin — 150 W; slotning o‘zi ham 75 W gacha beradi</td></tr>
+    <tr><td><b>12VHPWR / 12V-2x6</b></td><td>12 + 4 signal</td><td>yuqori sinf videokartalar</td><td>600 W gacha; <b>oxirigacha</b> «chiq» etib kirishi va keskin bukilmasligi shart</td></tr>
+    <tr><td><b>SATA power</b></td><td>15</td><td>SATA HDD/SSD, optik disk</td><td>+3,3 / +5 / +12 V; yassi, L-shaklidagi kalit</td></tr>
+    <tr><td><b>Molex</b> (4-pin periferik)</td><td>4</td><td>eski disklar, ventilyatorlar, adapterlar</td><td>+12 V va +5 V</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: EPS va PCIe 8-pin</span><p>CPU uchun EPS 8-pin va videokarta uchun PCIe 8-pin tashqi ko‘rinishidan o‘xshash, lekin kontaktlari boshqacha joylashgan va kalitlari farq qiladi. Kuch bilan noto‘g‘ri joyga kiritish +12 V ni yerga qisqa tutashtirishi mumkin. Modulli bloklarda esa <b>boshqa blokning modul kabellarini ishlatmang</b> — PSU tomonidagi pinlar tartibi ishlab chiqaruvchilar orasida standartlashtirilmagan.</p></div>
+
+  <p>Endi o‘zingiz «ulab» ko‘ring. Har bir kabel uchun to‘g‘ri manzilni tanlang va tekshiring.</p>
+  <div class="card" id="m07-con">
+    <style>
+      #m07-con .m07-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
+      #m07-con .m07-c{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface-2)}
+      #m07-con .m07-c.ok{border-color:var(--ok);box-shadow:0 0 0 2px rgba(52,211,153,.25)}
+      #m07-con .m07-c.no{border-color:var(--bad);box-shadow:0 0 0 2px rgba(251,113,133,.2)}
+      #m07-con svg{width:100%;height:78px;display:block}
+      #m07-con .m07-n{font:700 .9rem var(--f-display);margin:4px 0}
+      #m07-con select{width:100%;padding:6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .86rem var(--f-body)}
+      #m07-con .m07-h{font-size:.8rem;color:var(--text-2);min-height:1.2em;margin-top:5px}
+      #m07-con .m07-r{margin-top:12px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">:ik-vilka: Kabelni o‘z joyiga ulang</h4>
+    <div class="m07-g"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary m07-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm m07-mix" type="button">↻ Aralashtirish</button></div>
+    <div class="m07-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-con'); if(!w) return;
+    function pins(r,c,col){var s='';for(var y=0;y<r;y++)for(var x=0;x<c;x++){s+='<rect x="'+(10+x*(160/c))+'" y="'+(16+y*24)+'" width="'+(160/c-3)+'" height="20" rx="3" fill="'+(col[(y*c+x)%col.length])+'" stroke="#0b0b0b"/>';}return '<rect x="6" y="10" width="168" height="'+(r*24+10)+'" rx="6" fill="#111827" stroke="#4ADE80"/>'+s;}
+    var K=[{k:'atx',n:'24-pin (20+4)',svg:pins(2,12,['#FB923C','#FB923C','#111','#F87171','#111','#F87171','#111','#9CA3AF','#A78BFA','#FACC15','#FACC15','#FB923C']),h:'ona plataning asosiy quvvati, PS_ON# va PWR_OK shu yerda'},
+           {k:'eps',n:'EPS12V 4+4-pin',svg:pins(2,4,['#FACC15','#FACC15','#FACC15','#FACC15','#111','#111','#111','#111']),h:'protsessor VRM i uchun +12 V'},
+           {k:'pcie',n:'PCIe 6+2-pin',svg:pins(2,4,['#111','#111','#111','#111','#FACC15','#FACC15','#FACC15','#111']),h:'videokarta, 8-pin — 150 W gacha'},
+           {k:'hp',n:'12V-2x6 (16-pin)',svg:pins(2,6,['#FACC15','#FACC15','#FACC15','#FACC15','#FACC15','#FACC15','#111','#111','#111','#111','#111','#111'])+'<g fill="#60A5FA">'+[0,1,2,3].map(function(i){return '<rect x="'+(40+i*26)+'" y="64" width="18" height="8" rx="2"/>';}).join('')+'</g>',h:'yuqori sinf videokarta, 600 W gacha, 4 ta signal kontakti'},
+           {k:'sata',n:'SATA power (15-pin)',svg:'<path d="M14 26H160V46H30L14 36Z" fill="#111827" stroke="#4ADE80"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function(i){return '<rect x="'+(26+i*8.6)+'" y="30" width="5" height="12" fill="#CA8A04"/>';}).join(''),h:'SATA disklar: 3,3 / 5 / 12 V'},
+           {k:'molex',n:'Molex 4-pin',svg:'<rect x="40" y="14" width="100" height="44" rx="10" fill="#E5E7EB" stroke="#4ADE80"/>'+['#FACC15','#111','#111','#F87171'].map(function(c,i){return '<circle cx="'+(56+i*23)+'" cy="36" r="8" fill="'+c+'" stroke="#374151"/>';}).join(''),h:'eski disklar, ventilyatorlar, adapterlar'}];
+    var DST={atx:'Ona plata — asosiy uzun ulagich',eps:'Ona plata — protsessor yonidagi (yuqori chap) ulagich',pcie:'O‘rta sinf videokarta',hp:'Yuqori sinf videokarta (yangi ulagich)',sata:'2,5″ SATA SSD',molex:'Eski IDE disk yoki ventilyator adapteri'};
+    var g=w.querySelector('.m07-g'), keys=K.map(function(x){return x.k;});
+    function draw(){
+      var k=K.slice(); for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}
+      var d=keys.slice(); for(var a=d.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var tt=d[a];d[a]=d[b];d[b]=tt;}
+      var opts='<option value="">— qayerga ulanadi? —</option>'+d.map(function(x){return '<option value="'+x+'">'+DST[x]+'</option>';}).join('');
+      g.innerHTML=k.map(function(x){return '<div class="m07-c" data-k="'+x.k+'"><svg viewBox="0 0 180 80" aria-hidden="true">'+x.svg+'</svg><div class="m07-n">'+x.n+'</div><select aria-label="Manzil">'+opts+'</select><div class="m07-h"></div></div>';}).join('');
+      w.querySelector('.m07-r').textContent='';
+    }
+    w.querySelector('.m07-chk').addEventListener('click',function(){
+      var ok=0, c=g.querySelectorAll('.m07-c');
+      c.forEach(function(d){var k=d.getAttribute('data-k'),v=d.querySelector('select').value,it=K.filter(function(x){return x.k===k;})[0];
+        d.className='m07-c '+(v===k?'ok':'no'); d.querySelector('.m07-h').textContent=v===k?'✓ '+it.h:(v?'✕ bu kabel u yerga mos emas':'tanlanmagan'); if(v===k)ok++;});
+      w.querySelector('.m07-r').innerHTML=ok+' / '+c.length+(ok===c.length?' — kompyuter yoqildi! :ik-tabrik:':' — qizil kartalarni qayta ko‘ring. Ustaxonada noto‘g‘ri ulash qimmatga tushadi.');
+    });
+    w.querySelector('.m07-mix').addEventListener('click',draw);
+    draw();
+  })();
+  </script>
+
+  <div class="w-match" data-title="Sim rangi va uning vazifasi"><script type="application/json">
+  [["Sariq","+12 V"],["Qizil","+5 V"],["To‘q sariq","+3,3 V"],["Binafsha","+5VSB (navbatchi)"],["Yashil","PS_ON# (yoqish buyrug‘i)"],["Kulrang","PWR_OK (Power Good)"],["Ko‘k","−12 V"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘rsatkichlar va diagnostika" data-sub="7.3-mavzu">
+  <h2>Quvvat manbalarining asosiy texnik ko‘rsatkichlari va nosozliklarini diagnostika qilish</h2>
+  <p class="lead-p">PSU yorlig‘idagi eng katta raqam (masalan, «650 W») — hammasi emas. Ustaxona ustasi yorliqni xuddi shifokor tahlil varag‘ini o‘qigandek o‘qiydi.</p>
+
+  <h3>Yorliqni o‘qish</h3>
+  <div class="table-wrap"><div class="cap">7.3-jadval. Asosiy texnik ko‘rsatkichlar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Ma’nosi</th><th>Nimaga e’tibor berish kerak</th></tr></thead><tbody>
+    <tr><td>Nominal quvvat (W)</td><td>uzoq muddat beriladigan jami DC quvvat</td><td>«cho‘qqi» (peak) emas, <b>uzluksiz</b> (continuous) quvvat bo‘lsin</td></tr>
+    <tr><td>+12 V tok (A)</td><td>asosiy liniyaning imkoniyati</td><td>12 × A jami quvvatga yaqin bo‘lishi yaxshi belgi (masalan, 650 W blokda ~54 A)</td></tr>
+    <tr><td>FIK va 80 PLUS</td><td>samaradorlik</td><td>Bronze va undan yuqori; Gold — sokinroq va kam qiziydi</td></tr>
+    <tr><td>Faol PFC</td><td>quvvat koeffitsiyenti ~0,9 dan yuqori</td><td>«Active PFC» yozuvi</td></tr>
+    <tr><td>Himoyalar</td><td>OCP, OVP, UVP, OPP, SCP, OTP</td><td>ro‘yxat qancha to‘liq bo‘lsa, shuncha yaxshi</td></tr>
+    <tr><td>Pulsatsiya (ripple)</td><td>DC dagi qoldiq «to‘lqin»</td><td>ATX chegarasi: +12 V — 120 mV, +5 V va +3,3 V — 50 mV (cho‘qqidan cho‘qqigacha)</td></tr>
+    <tr><td>Hold-up time</td><td>tarmoq uzilganda chiqishni ushlab turish vaqti</td><td>odatda kamida 16–17 ms</td></tr>
+    <tr><td>Form-faktor</td><td>ATX, SFX, TFX va boshq.</td><td>korpusga mos bo‘lishi; ATX 3.x — yangi videokartalarning qisqa quvvat sakrashlariga chidamli</td></tr>
+  </tbody></table></div>
+
+  <h3>80 PLUS sertifikati</h3>
+  <div class="table-wrap"><div class="cap">7.4-jadval. 80 PLUS darajalari bo‘yicha minimal FIK (115 V ichki tarmoq, yuklama ulushi bo‘yicha)</div>
+  <table><thead><tr><th>Daraja</th><th>10%</th><th>20%</th><th>50%</th><th>100%</th></tr></thead><tbody>
+    <tr><td>80 PLUS (White)</td><td>—</td><td>80%</td><td>80%</td><td>80%</td></tr>
+    <tr><td>Bronze</td><td>—</td><td>82%</td><td>85%</td><td>82%</td></tr>
+    <tr><td>Silver</td><td>—</td><td>85%</td><td>88%</td><td>85%</td></tr>
+    <tr><td>Gold</td><td>—</td><td>87%</td><td>90%</td><td>87%</td></tr>
+    <tr><td>Platinum</td><td>—</td><td>90%</td><td>92%</td><td>89%</td></tr>
+    <tr><td>Titanium</td><td>90%</td><td>92%</td><td>94%</td><td>90%</td></tr>
+  </tbody></table></div>
+  <p>Ikki muhim xulosa. Birinchidan, FIK <b>yuklamaning taxminan yarmida</b> eng yuqori bo‘ladi — shuning uchun blok odatdagi yuk ~50–60% ga to‘g‘ri keladigan qilib tanlanadi. Ikkinchidan, 80 PLUS — faqat <b>samaradorlik</b> sertifikati: u kuchlanish barqarorligi, pulsatsiya yoki komponentlar sifatini kafolatlamaydi. Bizdagi 230 V tarmoqda talablar va real FIK biroz yuqoriroq bo‘ladi. So‘nggi yillarda shovqin va FIK ni batafsilroq o‘lchaydigan <b>Cybenetics</b> (ETA, LAMBDA) reytinglari ham keng tarqalmoqda.</p>
+
+  <h3>Quvvat kalkulyatori: qaysi blok kerak va rozetkadan qancha olinadi?</h3>
+  <p>Komponentlarni tanlang. Kalkulyator yuk ostidagi taxminiy DC iste’molni, tavsiya etilgan blok quvvatini, tanlangan blok uchun yuklama foizini, FIK, rozetkadan olinadigan AC quvvatni va issiqlikni hisoblaydi. Pastda <b>+12 V liniyasini tekshirish</b> ham bor. Komponentlar iste’moli — sinf bo‘yicha o‘rtacha baholar; aniq qiymatni har doim ishlab chiqaruvchi spetsifikatsiyasidan oling.</p>
+  <div class="card" id="m07-calc">
+    <style>
+      #m07-calc .m07-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      #m07-calc label{font-size:.82rem;color:var(--text-2);display:block;margin-bottom:3px}
+      #m07-calc select,#m07-calc input{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-body)}
+      #m07-calc input{font-family:var(--f-mono)}
+      #m07-calc .m07-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+      #m07-calc .m07-k{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #m07-calc .m07-k small{display:block;color:var(--muted);font-size:.75rem}
+      #m07-calc .m07-k b{font:800 1.2rem var(--f-display)}
+      #m07-calc .m07-load{height:16px;border-radius:8px;background:var(--line);margin-top:12px;position:relative;overflow:hidden}
+      #m07-calc .m07-load i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+      #m07-calc .m07-load em{position:absolute;top:0;bottom:0;left:40%;width:30%;background:rgba(74,222,128,.25)}
+      #m07-calc .m07-msg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:.92rem}
+      #m07-calc hr{border:0;border-top:1px dashed var(--line-2);margin:16px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: PSU kalkulyatori</h4>
+    <div class="m07-f">
+      <div><label>Protsessor sinfi</label><select class="m07-cpu"><option value="65">Ofis / tejamkor (~65 W gacha)</option><option value="125" selected>O‘rta (~65–125 W)</option><option value="230">Yuqori, ko‘p yadroli (~125–250 W)</option></select></div>
+      <div><label>Videokarta</label><select class="m07-gpu"><option value="0">Integrallashgan grafika</option><option value="75">Boshlang‘ich (slotdan, ~75 W)</option><option value="200" selected>O‘rta (~150–220 W)</option><option value="350">Yuqori (~300–450 W)</option></select></div>
+      <div><label>SSD soni</label><input type="number" class="m07-ssd" value="1" min="0" max="8"></div>
+      <div><label>HDD soni</label><input type="number" class="m07-hdd" value="1" min="0" max="8"></div>
+      <div><label>Korpus ventilyatorlari</label><input type="number" class="m07-fan" value="3" min="0" max="12"></div>
+      <div><label>Tanlangan blok, W</label><select class="m07-psu"><option>450</option><option>550</option><option selected>650</option><option>750</option><option>850</option><option>1000</option><option>1200</option></select></div>
+      <div><label>80 PLUS darajasi</label><select class="m07-cert"><option value="w">White</option><option value="b" selected>Bronze</option><option value="s">Silver</option><option value="g">Gold</option><option value="p">Platinum</option><option value="t">Titanium</option></select></div>
+      <div><label>Kuniga ishlash (soat)</label><input type="number" class="m07-h" value="6" min="0" max="24"></div>
+      <div><label>Elektr tarifi, so‘m/kVt·soat (o‘zingiznikini kiriting)</label><input type="number" class="m07-tar" value="1000" min="0"></div>
+    </div>
+    <div class="m07-kp"></div>
+    <div class="m07-load"><em title="FIK eng yuqori zona"></em><i></i></div>
+    <div class="m07-msg m07-m1"></div>
+    <hr>
+    <h4 style="margin:0 0 6px">:ik-tekshir: +12 V liniyasini tekshirish</h4>
+    <div class="m07-f"><div><label>Blok yorlig‘idagi +12 V toki, A</label><input type="number" class="m07-a" value="54" min="1"></div></div>
+    <div class="m07-msg m07-m2"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-calc'); if(!w) return;
+    var E={w:[76,80,80,80],b:[78,82,85,82],s:[81,85,88,85],g:[83,87,90,87],p:[86,90,92,89],t:[90,92,94,90]};
+    function q(c){return w.querySelector('.'+c);}
+    function n(c){return parseFloat(q(c).value)||0;}
+    function eff(c,x){var e=E[c],P=[0.1,0.2,0.5,1.0];if(x<=0.1)return e[0]-Math.max(0,(0.1-x)*60);if(x>=1)return e[3]-Math.min(10,(x-1)*40);
+      for(var i=0;i<3;i++){if(x<=P[i+1]){var k=(x-P[i])/(P[i+1]-P[i]);return e[i]+k*(e[i+1]-e[i]);}}return e[3];}
+    function f(){
+      var cpu=n('m07-cpu'), gpu=n('m07-gpu'), ssd=n('m07-ssd'), hdd=n('m07-hdd'), fan=n('m07-fan'), psu=n('m07-psu'), c=q('m07-cert').value;
+      var base=45+ssd*5+hdd*8+fan*3+10, dc=cpu+gpu+base, p12=cpu+gpu+hdd*6+fan*3+20;
+      var rec=[450,550,650,750,850,1000,1200].filter(function(x){return x>=dc/0.65;})[0]||1200;
+      var x=dc/psu, e=eff(c,x), ac=dc/(e/100), heat=ac-dc, kwh=ac/1000*n('m07-h')*365, cost=kwh*n('m07-tar');
+      q('m07-kp').innerHTML=[['Yuk ostida DC iste’mol',Math.round(dc)+' W'],['Tavsiya etilgan blok','≥ '+rec+' W'],['Tanlangan blok yuklamasi',Math.round(x*100)+'%'],['Taxminiy FIK',e.toFixed(1)+'%'],['Rozetkadan (AC)',Math.round(ac)+' W'],['Issiqlikka',Math.round(heat)+' W'],['Yillik energiya',Math.round(kwh)+' kVt·soat'],['Yillik xarajat',Math.round(cost).toLocaleString('ru-RU')+' so‘m']].map(function(a){return '<div class="m07-k"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
+      var bar=q('m07-load').querySelector('i'); bar.style.width=Math.min(100,x*100)+'%'; bar.style.background=x>0.9?'#FB7185':(x>0.75?'#FACC15':'#4ADE80');
+      var m='';
+      if(x>0.9) m=':ik-xato: Blok chegarada ishlaydi ('+Math.round(x*100)+'%). O‘yin paytida himoya ishlab, kompyuter o‘chishi, blok qizib shovqin qilishi mumkin. Kamida <b>'+rec+' W</b> tanlang.';
+      else if(x>0.75) m=':ik-ogoh: Ishlaydi, lekin zaxira kam. Kelajakdagi yangilash va kondensatorlarning eskirishini hisobga olib, '+rec+' W ma’qulroq.';
+      else if(x<0.25) m=':ik-info: Blok bu tizim uchun juda katta: yuklama '+Math.round(x*100)+'% — FIK past zonada. Ortiqcha pul sarflanadi, foyda kam.';
+      else m=':ik-ok: Yaxshi tanlov: yuklama FIK eng yuqori bo‘ladigan zonaga yaqin, kengayish uchun zaxira bor.';
+      if(gpu>=350) m+='<br>:ik-info: Yuqori sinf videokartalar millisekundlik quvvat sakrashlari (transient spikes) beradi — ATX 3.x standartidagi blok va 12V-2x6 ulagichi afzal.';
+      q('m07-m1').innerHTML=m;
+      var need=p12/12, have=n('m07-a');
+      q('m07-m2').innerHTML='+12 V dagi taxminiy yuk: <b>'+Math.round(p12)+' W ≈ '+need.toFixed(1)+' A</b>. Blok beradi: <b>'+have+' A ≈ '+Math.round(have*12)+' W</b>.<br>'+(have*12>=p12/0.85?':ik-ok: +12 V liniyasida zaxira yetarli.':(have*12>=p12?':ik-ogoh: +12 V da zaxira juda kam — yuk sakrashida himoya ishlashi mumkin.':':ik-xato: +12 V liniyasi bu yukni ko‘tarolmaydi. Yorliqdagi umumiy vatt katta bo‘lsa ham, quvvatning katta qismi eskicha +5/+3,3 V ga «qamalgan» bo‘lishi mumkin.'));
+    }
+    w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
+    f();
+  })();
+  </script>
+
+  <h3>Nosozlik belgilari</h3>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Simptom → ehtimoliy sabab</div>
+  <table><thead><tr><th>Simptom</th><th>Ehtimoliy sabab</th><th>Tekshiruv</th></tr></thead><tbody>
+    <tr><td>Umuman yoqilmaydi, hech qanday chiroq yo‘q</td><td>rozetka, kabel, orqadagi kalit, saqlagich, PSU o‘zi</td><td>boshqa rozetka/kabel; qisqich testi; PSU tester</td></tr>
+    <tr><td>Ventilyatorlar bir lahza aylanib to‘xtaydi</td><td>qisqa tutashuv himoyasi (SCP) yoki EPS/24-pin noto‘g‘ri ulangan</td><td>ortiqcha komponentlarni uzib, minimal konfiguratsiyada sinash</td></tr>
+    <tr><td>Yuk ostida (o‘yin, render) o‘chib qoladi yoki qayta yuklanadi</td><td>quvvat yetmaydi, OCP/OPP ishlaydi, eskirgan kondensatorlar</td><td>OCCT power testi, kuchlanishlarni kuzatish, kuchliroq blok bilan almashtirish</td></tr>
+    <tr><td>Kuydirilgan hid, chirsillash, tutun</td><td>ichki komponent ishdan chiqqan</td><td><b>darhol</b> vilkani sug‘urish; blok faqat almashtiriladi</td></tr>
+    <tr><td>Yuqori chastotali «chiyillash» (coil whine)</td><td>drossellar titrashi</td><td>ko‘pincha zararsiz; kuchli bo‘lsa — kafolat</td></tr>
+    <tr><td>USB qurilmalar uziladi, disklar «yo‘qoladi»</td><td>+5 V liniyasi «cho‘kmoqda»</td><td>multimetr bilan yuk ostida +5 V o‘lchash</td></tr>
+  </tbody></table></div>
+
+  <h3>Multimetr bilan o‘lchash</h3>
+  <p>Eng ishonchli oddiy tekshiruv — <b>yuk ostida</b> kuchlanishni o‘lchash: multimetr DC rejimida (20 V diapazon), qora shchup — qora simga (GND), qizil — tekshiriladigan simga (masalan, Molex yoki SATA ulagichining orqasidan). Dasturlar (HWiNFO va boshqalar) ham kuchlanishni ko‘rsatadi, lekin ona plata datchiklari aniq emas — ularni faqat «yo‘nalish» sifatida qabul qiling. Pulsatsiyani esa multimetr ko‘rmaydi — buning uchun ossillograf kerak.</p>
+  <div class="card" id="m07-volt">
+    <style>
+      #m07-volt .m07-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+      #m07-volt label{font-size:.82rem;color:var(--text-2);display:block;margin-bottom:3px}
+      #m07-volt input{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono)}
+      #m07-volt .m07-o{margin-top:12px;display:grid;gap:6px}
+      #m07-volt .m07-o div{padding:8px 12px;border-radius:10px;background:var(--surface-2);border-left:4px solid var(--line-2);font-size:.9rem}
+      #m07-volt .m07-o div.ok{border-left-color:var(--ok)}
+      #m07-volt .m07-o div.no{border-left-color:var(--bad)}
+      #m07-volt .m07-o div.wr{border-left-color:var(--warn)}
+    </style>
+    <h4 style="margin-top:0">:ik-olcham: Multimetr natijalarini baholash</h4>
+    <div class="row" style="margin-bottom:10px"><button class="btn sm" type="button" data-p="0">Sog‘lom blok</button><button class="btn sm" type="button" data-p="1">O‘yinda o‘chadigan kompyuter</button><button class="btn sm" type="button" data-p="2">USB uzilib qoladi</button></div>
+    <div class="m07-f">
+      <div><label>+12 V (sariq)</label><input type="number" step="0.01" data-r="12" value="12.08"></div>
+      <div><label>+5 V (qizil)</label><input type="number" step="0.01" data-r="5" value="5.02"></div>
+      <div><label>+3,3 V (to‘q sariq)</label><input type="number" step="0.01" data-r="3.3" value="3.34"></div>
+      <div><label>+5VSB (binafsha)</label><input type="number" step="0.01" data-r="5.0" value="5.01"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m07-go" type="button">:ik-tekshir: Baholash</button></div>
+    <div class="m07-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-volt'); if(!w) return;
+    var P=[[12.08,5.02,3.34,5.01],[11.21,4.97,3.31,5.0],[12.02,4.62,3.30,4.98]];
+    var ins=w.querySelectorAll('input'), nm=['+12 V','+5 V','+3,3 V','+5VSB'];
+    w.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var p=P[+b.getAttribute('data-p')];ins.forEach(function(x,i){x.value=p[i];});go();});});
+    function go(){
+      var h='', bad=0;
+      ins.forEach(function(x,i){var r=parseFloat(x.getAttribute('data-r')), v=parseFloat(x.value), lo=r*0.95, hi=r*1.05, d=(v-r)/r*100, cls;
+        if(isNaN(v)){h+='<div>'+nm[i]+': qiymat kiriting</div>';return;}
+        if(v<lo||v>hi){cls='no';bad++;} else if(Math.abs(d)>3){cls='wr';} else cls='ok';
+        h+='<div class="'+cls+'"><b>'+nm[i]+'</b>: '+v.toFixed(2)+' V ('+(d>=0?'+':'')+d.toFixed(1)+'%), ruxsat: '+lo.toFixed(2)+'–'+hi.toFixed(2)+' V → '+(cls==='ok'?'✓ me’yorda':(cls==='wr'?'chegaraga yaqin, kuzating':'✕ dopuskdan tashqarida'))+'</div>';});
+      h+='<div class="'+(bad?'no':'ok')+'">'+(bad?':ik-xato: Kamida bitta liniya dopuskdan chiqqan. Agar o‘lchov yuk ostida to‘g‘ri bajarilgan bo‘lsa — blokni almashtirish kerak (PSU ta’mirlanmaydi, almashtiriladi).':':ik-ok: Barcha liniyalar ATX dopuski (±5%) ichida. Muammo saqlansa — boshqa komponentlarni tekshiring yoki OCCT bilan yuk ostidagi o‘zgarishni kuzating.')+'</div>';
+      w.querySelector('.m07-o').innerHTML=h;
+    }
+    w.querySelector('.m07-go').addEventListener('click',go);
+    go();
+  })();
+  </script>
+  <p>Yuk ostidagi xatti-harakatni dasturiy tekshirish uchun <b>OCCT</b> ning «Power» testi protsessor va videokartani bir vaqtda maksimal yuklaydi — kuchsiz blok shu testda o‘zini ko‘rsatadi. Bu 8-laboratoriya ishining asosiy vositasi. Test paytida harorat va kuchlanishlarni doimo kuzating va g‘ayritabiiy holatda testni to‘xtating.</p>
+</section>
+
+<section class="sec" data-toc="Xizmat va xavfsizlik" data-sub="7.4-mavzu">
+  <h2>Quvvat manbai va elektr ta’minoti tizimiga texnik xizmat ko‘rsatish hamda xavfsizlik talablari</h2>
+  <p class="lead-p">PSU ga xizmat ko‘rsatish — asosan <b>tozalik, havo oqimi, to‘g‘ri kabellash va tashqi elektr sifati</b>. Ichki ta’mir — faqat tegishli malakali mutaxassis ishi; ustaxonada blok odatda butunligicha almashtiriladi.</p>
+
+  <h3>Profilaktika</h3>
+  <ul class="checklist">
+    <li>Har 6–12 oyda (changli xonada tez-tez) blok panjarasi va ventilyatorini siqilgan havo bilan tashqaridan tozalash; ventilyatorni qo‘l bilan ushlab turish — aks holda u generator kabi kuchlanish hosil qilishi va podshipnik shikastlanishi mumkin.</li>
+    <li>PSU havo oladigan tomonni (ko‘pincha pastda) gilam yoki devorga tiqib qo‘ymaslik; korpus ostidagi chang filtrini tozalash.</li>
+    <li>Kabellarni tartibli joylash (cable management): havo oqimi yaxshilanadi, ulagichlar tortilib turmaydi.</li>
+    <li>12V-2x6 va PCIe ulagichlarining oxirigacha kirganini, kabel ulagich yonida keskin bukilmaganini tekshirish; erigan yoki qoraygan kontakt — darhol almashtirish.</li>
+    <li>Yorliqdagi ma’lumotlarni (quvvat, +12 V toki, sana) xizmat jurnaliga yozish; 5–7 yildan oshgan arzon bloklarni rejali almashtirish.</li>
+  </ul>
+
+  <h3>Tashqi elektr ta’minoti: UPS va stabilizator</h3>
+  <p>Kuchlanishning sakrashi, pasayishi va to‘satdan o‘chishi — disk va ona plata uchun xavfli, ishlayotgan hujjat uchun esa halokatli. Ustaxonada uch turdagi uzluksiz quvvat manbai (UPS) uchraydi:</p>
+  <div class="table-wrap"><div class="cap">7.6-jadval. UPS turlari</div>
+  <table><thead><tr><th>Tur</th><th>Qanday ishlaydi</th><th>Afzalligi</th><th>Qayerda</th></tr></thead><tbody>
+    <tr><td><b>Offline (standby)</b></td><td>odatda tarmoqdan to‘g‘ridan-to‘g‘ri; o‘chganda batareyaga o‘tadi</td><td>arzon</td><td>uy kompyuteri, router</td></tr>
+    <tr><td><b>Line-interactive</b></td><td>avtomatik kuchlanish rostlagichi (AVR) bilan; pasayishni batareyasiz to‘g‘rilaydi</td><td>narx/sifat muvozanati</td><td>ofis, kafedra kompyuterlari</td></tr>
+    <tr><td><b>Online (ikki marta o‘zgartirish)</b></td><td>doimo AC → DC → AC; yuk tarmoqdan to‘liq ajratilgan</td><td>eng toza kuchlanish, o‘tish vaqti yo‘q</td><td>server, tibbiy va muhim uskunalar</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>UPS quvvati VA va W da ko‘rsatiladi; kompyuterning <b>rozetkadan olayotgan</b> quvvatidan (yuqoridagi kalkulyatordagi AC qiymati) zaxira bilan katta bo‘lsin. Arzon UPS lar batareya rejimida pog‘onali «taxminiy sinusoida» beradi — ba’zi faol PFC li bloklar bunda barqaror ishlamasligi mumkin, shuning uchun muhim tizimlarga «toza sinusoida» (pure sine wave) chiqishli modelni tanlang. UPS batareyasi ham eskiradi: bir necha yilda almashtiriladi.</p></div>
+
+  <h3>Xavfsizlik talablari</h3>
+  <div class="callout bad"><span class="ct">Hayot uchun xavfli</span><p>PSU korpusini <b>ochmang</b>. Ichidagi yuqori kuchlanishli kondensator vilka sug‘urilgandan keyin ham yuzlab volt zaryadni ushlab turishi mumkin. «Kafolat muhri buzilsa yo‘qoladi» yozuvi faqat kafolat haqida emas — bu ogohlantirish.</p></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ To‘g‘ri</h4><ul style="margin:0">
+      <li>Ishdan oldin kompyuterni o‘chirish, orqa kalitni O ga qo‘yish va vilkani sug‘urish.</li>
+      <li>Yerga ulangan (uch kontaktli, «yevro») rozetkadan foydalanish.</li>
+      <li>Antistatik bilakuzuk bilan ishlash (9-ma’ruza).</li>
+      <li>Shikastlangan kabel yoki erigan ulagichni darhol almashtirish.</li>
+      <li>Bir xil quvvatli va sifatli blok bilan almashtirish, modul kabellarini aralashtirmaslik.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Noto‘g‘ri</h4><ul style="margin:0">
+      <li>Ho‘l qo‘l bilan yoki ho‘l stolda ishlash.</li>
+      <li>Ko‘p tarmoqli uzaytirgichlarni ketma-ket ulash («gulchambar»).</li>
+      <li>Kuchli isitgich, choynak va kompyuterni bitta arzon uzaytirgichga ulash.</li>
+      <li>Ulagichni «sig‘madi — kuch bilan» kiritish.</li>
+      <li>Nosoz blokni «bir-ikki kun ishlatib turaman» deb qoldirish.</li>
+    </ul></div>
+  </div>
+
+  <div class="w-order" data-title="Quvvat manbaini almashtirish tartibi" data-desc="Kafedra kompyuterida PSU almashtiriladi. Qadamlarni xavfsiz va to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kompyuterni o‘chirish, PSU orqasidagi kalitni O holatiga qo‘yish va vilkani rozetkadan sug‘urish","Quvvat tugmasini bir necha soniya bosib, qoldiq energiyani chiqarish, antistatik bilakuzuk taqish","Eski blokning barcha ulagichlarini (24-pin, EPS, PCIe, SATA) suratga olib, keyin uzish","Korpusdan blokni chiqarish va yangisini ventilyatori to‘g‘ri tomonga qaratib o‘rnatish","Kabellarni o‘z joylariga (24-pin, EPS, PCIe, SATA) to‘liq kiritib ulash va tartibli joylash","Vilkani ulab, kompyuterni yoqish va POST, haroratlar hamda kuchlanishlarni tekshirish","OCCT bilan qisqa yuklama sinovi va xizmat jurnaliga yozuv"]
+  </script></div>
+
+  <div class="boss">
+    <h3>Boss level: «Montaj stansiyasi o‘chib qoladi»</h3>
+    <p>Multimedia laboratoriyasidagi kompyuter: yuqori sinf protsessor, o‘rta sinf videokarta, 2 ta SSD, 2 ta HDD, 5 ta ventilyator; blok — 500 W, 80 PLUS White, yorlig‘ida +12 V = 30 A. 4K videoni eksport qilishda o‘chib qoladi. Kalkulyator yordamida: (1) yuk ostidagi DC iste’molni toping, (2) muammo umumiy vattdami yoki +12 V liniyasidami — asoslang, (3) yangi blok (quvvat, 80 PLUS, +12 V toki) taklif qiling va yangisi yiliga qancha elektr tejashini hisoblang (kuniga 8 soat). <span class="xp">+40 XP</span></p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Blokni faqat yorliqdagi katta «W» raqamiga qarab tanlash</td><td>arzon blok va’da qilingan quvvatni bermaydi, +12 V kuchsiz</td><td>+12 V toki, sertifikat, himoyalar, ishlab chiqaruvchi obro‘si</td></tr>
+    <tr><td>EPS12V (CPU) ulagichini ulashni unutish</td><td>kompyuter yoqilmaydi yoki ventilyatorlar aylanib, tasvir chiqmaydi</td><td>yig‘ishdan keyin barcha quvvat ulagichlarini ro‘yxat bo‘yicha tekshirish</td></tr>
+    <tr><td>Videokartaga bitta kabelning ikki «dumi»dan (daisy-chain) kuchli yuk berish</td><td>kabel qiziydi, beqarorlik</td><td>yuqori quvvatli kartaga har 8-pin uchun alohida kabel</td></tr>
+    <tr><td>Boshqa modulli blokning kabelini ulash</td><td>noto‘g‘ri kuchlanish — disk va ona plata kuyishi mumkin</td><td>faqat o‘z blokining kabellari</td></tr>
+    <tr><td>12V-2x6 ni to‘liq kiritmaslik, yonidan keskin bukish</td><td>kontakt qizib, ulagich erishi mumkin</td><td>«chiq» etib kirguncha, bukilishni ulagichdan uzoqroqda</td></tr>
+    <tr><td>Ona plata datchigidagi 11,7 V ni ko‘rib, blokni «nosoz» deb chiqarish</td><td>soz blok isrof</td><td>multimetr bilan yuk ostida o‘lchab tasdiqlash</td></tr>
+    <tr><td>PSU ni ochib, ichini tozalash yoki «ta’mirlash»</td><td>elektr toki urishi xavfi</td><td>faqat tashqaridan tozalash; nosoz — almashtirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>SMPS: filtr → to‘g‘rilagich → PFC → kondensator → PWM kalitlar → transformator → to‘g‘rilash/filtr; teskari aloqa barqarorlashtiradi.</li>
+    <li>Sariq +12 V, qizil +5 V, to‘q sariq +3,3 V, binafsha +5VSB, yashil PS_ON#, kulrang PWR_OK; dopusk ±5%.</li>
+    <li>Asosiy yuk +12 V da: CPU (EPS) va GPU (PCIe / 12V-2x6); VRM uni ~1 V ga tushiradi.</li>
+    <li>Blokni odatiy yuk ~50–60% bo‘ladigan qilib tanlang; 80 PLUS — faqat samaradorlik.</li>
+    <li>Tashxis: qisqich testi → multimetr yuk ostida → OCCT; PSU ochilmaydi, almashtiriladi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-oyin:</span><b>O‘yin kompyuteri</b>Yangi videokarta olishdan oldin blok yorlig‘idagi +12 V toki va PCIe ulagichlari sonini tekshiring.</div>
+    <div><span class="e">:ik-bino:</span><b>Kafedra kompyuter sinfi</b>Line-interactive UPS lar kuchlanish pasayganda kompyuterlarni o‘chib qolishdan saqlaydi.</div>
+    <div><span class="e">:ik-pul:</span><b>Elektr hisobi</b>24/7 ishlaydigan server uchun Gold blok bir necha yilda o‘z narx farqini qoplashi mumkin — kalkulyatorda tekshiring.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"80 PLUS Gold sertifikati blokning kuchlanishi barqaror va pulsatsiyasi past ekanini kafolatlaydi.","a":false,"e":"80 PLUS faqat FIK ni o‘lchaydi; barqarorlik va pulsatsiya — alohida sinovlar."},
+   {"s":"600 W iste’mol qiluvchi tizim uchun 650 W blok — ideal tanlov.","a":false,"e":"Yuklama ~92% — chegarada. 850 W atrofidagi blok FIK va ishonchlilik jihatidan yaxshiroq."},
+   {"s":"+5VSB kompyuter o‘chiq bo‘lsa ham, vilka rozetkada ekan, ishlab turadi.","a":true,"e":"Aynan u yoqish tugmasini, Wake-on-LAN va USB zaryadni ta’minlaydi."},
+   {"s":"Multimetr pulsatsiyani (ripple) aniq o‘lchaydi.","a":false,"e":"Multimetr o‘rtacha DC ni ko‘rsatadi; pulsatsiya uchun ossillograf kerak."},
+   {"s":"Online UPS da yuk tarmoqdan doimo ajratilgan — AC → DC → AC o‘zgartirish uzluksiz ishlaydi.","a":true,"e":"Shuning uchun o‘tish vaqti yo‘q va chiqish eng toza."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Impulsli quvvat manbaida transformator kichik bo‘lishining asosiy sababi?","o":["U yuqori chastotada ishlaydi","U alyuminiydan yasalgan","U faqat 12 V ni o‘zgartiradi","Unda kondensator yo‘q"],"a":0,"e":"Yuqori chastota — kichik magnit o‘zak."},
+   {"q":"24-pin ATX ulagichidagi yashil sim (PS_ON#) yerga ulansa nima bo‘ladi?","o":["PSU ishga tushadi","PSU o‘chadi","PWR_OK signali beriladi","Videokarta yoqiladi"],"a":0,"e":"Bu — ona plataning «yoqil» buyrug‘i."},
+   {"q":"Zamonaviy kompyuterda quvvatning asosiy qismi qaysi liniyadan olinadi?","o":["+12 V","+5 V","+3,3 V","−12 V"],"a":0,"e":"CPU va GPU VRM lari +12 V dan ishlaydi."},
+   {"q":"ATX bo‘yicha +12 V liniyasining ruxsat etilgan diapazoni?","o":["11,40–12,60 V","11,00–13,00 V","11,90–12,10 V","10,80–13,20 V"],"a":0,"e":"±5%."},
+   {"q":"PCIe 8-pin (6+2) ulagichi videokartaga rasmiy ravishda qancha quvvat beradi?","o":["150 W","75 W","300 W","600 W"],"a":0,"e":"6-pin — 75 W, 8-pin — 150 W; slot — 75 W."},
+   {"q":"Tizim yuk ostida 300 W DC iste’mol qiladi, FIK 87%. Rozetkadan qancha olinadi?","o":["≈ 345 W","≈ 261 W","300 W","≈ 387 W"],"a":0,"e":"300 / 0,87 ≈ 345 W; farq (~45 W) issiqlikka aylanadi."},
+   {"q":"Kompyuter faqat og‘ir o‘yinda o‘chib qoladi. Eng ehtimoliy sabab?","o":["Quvvat manbai yetmayapti yoki eskirgan, himoya ishlayapti","Monitor kabeli","Klaviatura drayveri","Wi-Fi adapteri"],"a":0,"e":"Yuk ostida iste’mol oshadi — kuchsiz blok OCP/OPP bilan o‘chadi."},
+   {"q":"PWR_OK signali nima uchun kerak?","o":["Kuchlanishlar barqaror bo‘lgach protsessorni ishga tushirishga ruxsat berish uchun","PSU ventilyatorini boshqarish uchun","Navbatchi rejimni yoqish uchun","Monitorni yoqish uchun"],"a":0,"e":"Usiz ona plata CPU ni reset holatida ushlab turadi."},
+   {"q":"Yuk tarmoqdan doimo ajratilgan, ikki marta o‘zgartirish bilan ishlaydigan UPS turi?","o":["Online","Offline (standby)","Line-interactive","Passiv PFC"],"a":0,"e":"AC→DC→AC uzluksiz."},
+   {"q":"Quyidagilardan qaysi biri xavfsizlik qoidasiga zid?","o":["Vilka sug‘urilgach PSU ni ochib, kondensatorlarni tozalash","Ishdan oldin vilkani sug‘urish","Yerga ulangan rozetkadan foydalanish","Antistatik bilakuzuk taqish"],"a":0,"e":"Kondensatorlar xavfli zaryadni saqlashi mumkin — PSU ochilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Quvvat manbaining uchta asosiy vazifasini ayting.</summary><p>AC ni kerakli DC kuchlanishlarga aylantirish, kuchlanishlarni yuk o‘zgarishida barqaror ushlab turish, nosozlikda komponentlarni himoya qilish (OCP, OVP, SCP va boshq.); qo‘shimcha — korpusdan issiq havo chiqarishda qatnashish.</p></details>
+    <details class="qa"><summary>Impulsli manbaning blok-sxemasini tushuntiring.</summary><p>EMI filtr → to‘g‘rilagich → faol PFC → yuqori kuchlanishli kondensator → PWM kalitlar → yuqori chastotali transformator → ikkilamchi to‘g‘rilash va filtr → chiqish; teskari aloqa (optojuftlik) PWM kontrollerini boshqaradi.</p></details>
+    <details class="qa"><summary>PS_ON#, PWR_OK va +5VSB signallarining vazifasi nima?</summary><p>+5VSB — navbatchi quvvat; PS_ON# — ona plataning yoqish buyrug‘i (yerga tortilganda PSU yoqiladi); PWR_OK — PSU ning «kuchlanishlar barqaror» signali, shundan keyin CPU ishga tushadi.</p></details>
+    <details class="qa"><summary>Nima uchun bugungi PSU tanlashda +12 V liniyasi eng muhim?</summary><p>CPU va GPU kabi asosiy iste’molchilar VRM orqali +12 V dan ovqatlanadi; +5 V va +3,3 V ga yuk kam.</p></details>
+    <details class="qa"><summary>Asosiy quvvat ulagichlarini va ularning vazifasini sanab bering.</summary><p>ATX 24-pin — ona plata; EPS12V 4+4/8 — CPU; PCIe 6/8-pin va 12V-2x6 — videokarta; SATA 15-pin — disklar; Molex 4-pin — eski qurilmalar va adapterlar.</p></details>
+    <details class="qa"><summary>80 PLUS sertifikati nimani bildiradi va nimani bildirmaydi?</summary><p>Belgilangan yuklamalarda minimal FIK ni bildiradi. Kuchlanish barqarorligi, pulsatsiya, himoyalar va komponentlar sifatini kafolatlamaydi.</p></details>
+    <details class="qa"><summary>PSU quvvati qanday hisoblanadi va tanlanadi?</summary><p>Komponentlarning yuk ostidagi iste’moli yig‘iladi; blok odatiy yuk nominalning ~50–60% bo‘ladigan qilib, kengayish uchun zaxira bilan tanlanadi; +12 V toki va kerakli ulagichlar tekshiriladi.</p></details>
+    <details class="qa"><summary>PSU nosozligining asosiy belgilari qanday?</summary><p>Yoqilmaslik, ventilyatorlarning bir lahza aylanib to‘xtashi, yuk ostida o‘chish yoki qayta yuklanish, kuyik hidi, chirsillash, USB va disklarning uzilishi.</p></details>
+    <details class="qa"><summary>Multimetr bilan kuchlanish qanday o‘lchanadi va natija qanday baholanadi?</summary><p>DC rejim, qora shchup — GND, qizil — tekshiriladigan liniya; yuk ostida o‘lchanadi. Natija ATX dopuski bilan (±5%) solishtiriladi.</p></details>
+    <details class="qa"><summary>UPS ning qanday turlari bor va ular qanday farqlanadi?</summary><p>Offline — tarmoq uzilganda batareyaga o‘tadi; line-interactive — AVR bilan kuchlanishni rostlaydi; online — doimiy ikki marta o‘zgartirish, eng toza chiqish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter quvvat manbai (PSU) va uning asosiy parametrlari»</b> (4 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringiz (yoki kafedra kompyuteri) PSU yorlig‘ini suratga oling va jadval tuzing: ishlab chiqaruvchi, nominal quvvat, har bir liniya toki (A), +12 V quvvati, 80 PLUS darajasi, PFC turi, himoyalar.</li>
+    <li>Variantingizdagi konfiguratsiya uchun quvvatni hisoblang (komponentlar iste’molini ishlab chiqaruvchi saytlaridan oling) va blokni tanlang: quvvat, +12 V toki, kerakli ulagichlar, 80 PLUS darajasi, UPS.</li>
+    <li>Ikki xil 80 PLUS darajali blok uchun yillik elektr xarajatini hisoblang va natijani izohlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Ofis kompyuteri: tejamkor protsessor, integrallashgan grafika, 1 ta SSD.","O‘quv sinfi uchun 15 ta bir xil ofis kompyuteri va umumiy UPS tanlash.","Video montaj stansiyasi: yuqori sinf protsessor, o‘rta sinf videokarta, 2 NVMe, 2 HDD.","O‘yin kompyuteri: o‘rta protsessor, yuqori sinf videokarta (12V-2x6).","Uy media-serveri: tejamkor protsessor, 6 ta HDD, 24/7 ishlash.","3D render stansiyasi: ko‘p yadroli protsessor, ikkita videokarta.","Mini-ITX ixcham kompyuter: SFX blok, o‘rta videokarta.","Kafedra serveri: online UPS, 24/7, 4 ta disk.","Grafik dizayner kompyuteri: o‘rta protsessor, boshlang‘ich videokarta, 2 monitor.","Eski kompyuterni yangilash: 400 W eski blok, yangi o‘rta sinf videokarta qo‘shilmoqda.","Internet-kafe o‘yin kompyuteri: kuniga 14 soat ishlaydi.","Striming kompyuteri: o‘rta protsessor, o‘rta videokarta, video tasvirga olish kartasi, 3 ventilyator, RGB."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>PSU yorlig‘i to‘g‘ri o‘qilgan va jadvalga kiritilgan</td><td>1</td></tr>
+    <tr><td>Quvvat hisobi to‘g‘ri, manbalari ko‘rsatilgan, zaxira hisobga olingan</td><td>2</td></tr>
+    <tr><td>Blok tanlovi +12 V, ulagichlar, sertifikat va UPS bo‘yicha asoslangan</td><td>1</td></tr>
+    <tr><td>Yillik elektr xarajati hisoblangan va xulosa chiqarilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Uch vazifa</b>Aylantirish, barqarorlashtirish, himoya qilish.</div>
+    <div><b>SMPS</b>Yuqori chastota — kichik transformator, yuqori FIK; teskari aloqa kuchlanishni ushlab turadi.</div>
+    <div><b>Yoqilish</b>+5VSB → tugma → PS_ON# → liniyalar → PWR_OK → CPU.</div>
+    <div><b>+12 V hukmron</b>CPU (EPS) va GPU (PCIe, 12V-2x6) asosiy iste’molchilar; VRM ~1 V ga tushiradi.</div>
+    <div><b>Ranglar</b>Sariq 12, qizil 5, to‘q sariq 3,3, binafsha 5VSB, yashil PS_ON#, kulrang PWR_OK.</div>
+    <div><b>Tanlov</b>Odatiy yuk ~50–60%, +12 V toki, ulagichlar, himoyalar; 80 PLUS — faqat FIK.</div>
+    <div><b>Tashxis</b>Qisqich testi, multimetr (±5%), OCCT; dasturiy datchiklar — taxminiy.</div>
+    <div><b>Xavfsizlik</b>PSU ochilmaydi; yerga ulangan rozetka, UPS, to‘liq kiritilgan ulagichlar.</div>
+  </div>
+</section>

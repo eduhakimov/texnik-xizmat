@@ -1,0 +1,529 @@
+<!--meta
+{
+  "lead": "Kompyuterning ichida nima borligini bilish uchun har safar korpusni ochish shart emas. Bugun servis ustasining birinchi «stetoskopi» — <b>CPU-Z</b> bilan ishlaymiz: protsessor, ona plata, operativ xotira va videokartani 5 daqiqada aniqlab, kompyuterning <b>texnik pasportini</b> tuzamiz va «sekin kompyuter» shikoyatining sababini topamiz.",
+  "goals": [
+    "CPU-Z dasturini rasmiy manbadan yuklab, o‘rnatib (yoki portativ holda) ishga tushira olasiz",
+    "CPU, Caches, Mainboard, Memory, SPD va Graphics yorliqlaridagi asosiy maydonlarni o‘qib, ma’nosini tushuntira olasiz",
+    "Core Speed = Multiplier × Bus Speed va DDR samarali chastotasi = DRAM Frequency × 2 munosabatlarini hisoblay olasiz",
+    "CPU-Z ma’lumotlarini msinfo32, Task Manager va PowerShell natijalari bilan solishtira olasiz",
+    "o‘lchangan qiymatlarni nominal qiymatlar bilan taqqoslab, kompyuterning texnik holatiga baho bera olasiz (XMP, kanal rejimi, PCIe kengligi)",
+    "kompyuterning texnik pasportini tuzib, hisobot sifatida rasmiylashtira olasiz"
+  ],
+  "z": "Avval aniqla, keyin ta’mirla",
+  "pyto": "Servis ustasining oltin qoidasi: <b>«Hech narsani taxmin qilma — o‘lcha»</b>. Mijoz «i7, 16 GB» desa ham, CPU-Z oynasiga qarab tasdiqlang. Qiymatni yozib olganingizdan keyingina xulosa chiqaring."
+}
+-->
+<div class="hook"><b class="q">OLX’da «Core i7, 16 GB, o‘yin uchun» deb sotilayotgan kompyuter — rostdan ham shundaymi?</b><p>Do‘stingiz ishlatilgan kompyuter sotib olmoqchi. Sotuvchi stiker va e’londagi so‘zlarga ishontiradi. Siz esa fleshkadan bitta kichik dasturni ishga tushirasiz — va bir daqiqada protsessor modeli, yadrolar soni, operativ xotiraning <b>haqiqiy</b> hajmi, chastotasi va hatto qaysi slotlarga qo‘yilgani ekranda paydo bo‘ladi. Bu dastur — <b>CPU-Z</b>. Servis markazlarida kompyuter qabul qilinganda birinchi ish aynan shu: <b>identifikatsiya</b> — «bemor» kimligini aniqlash.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Identifikatsiya","d":"Qurilmaning aniq modeli, ishlab chiqaruvchisi va asosiy parametrlarini aniqlash. Ta’mir, yangilash (upgrade) va drayver tanlash shundan boshlanadi."},
+   {"t":"CPU-Z","d":"CPUID kompaniyasining bepul diagnostika utilitasi: protsessor, kesh, ona plata, operativ xotira va videokarta haqida ma’lumot beradi. Rasmiy sayti — cpuid.com."},
+   {"t":"Soket (Socket / Package)","d":"Protsessor o‘rnatiladigan uya turi: masalan, LGA1700 (Intel), AM4 va AM5 (AMD). Protsessor va ona plata mosligi shu bilan belgilanadi."},
+   {"t":"Kod nomi (Code Name)","d":"Protsessor avlodi (mikroarxitektura)ning ichki nomi: Alder Lake, Raptor Lake, Vermeer, Raphael va h.k."},
+   {"t":"Multiplier va Bus Speed","d":"Yadro chastotasi = ko‘paytuvchi (multiplier) × tayanch shina chastotasi (Bus Speed, odatda ~100 MHz). Masalan, 40 × 100 MHz ≈ 4,0 GHz."},
+   {"t":"Kesh (L1, L2, L3)","d":"Protsessor ichidagi juda tez xotira pog‘onalari. L1 va L2 har bir yadroga alohida, L3 odatda barcha yadrolarga umumiy."},
+   {"t":"SPD (Serial Presence Detect)","d":"Operativ xotira modulidagi kichik mikrosxema: modul hajmi, ishlab chiqaruvchisi, standart (JEDEC) va XMP/EXPO profillari yozilgan bo‘ladi."},
+   {"t":"XMP / EXPO","d":"Xotiraning «tezlashtirilgan» zavod profili (Intel XMP, AMD EXPO). BIOS/UEFI da yoqilmasa, modul past standart chastotada ishlaydi."},
+   {"t":"Kanal rejimi (Single / Dual)","d":"Operativ xotira kontrolleri bilan modullar orasidagi parallel yo‘llar soni. Ikki kanal (Dual) — o‘tkazuvchanlik deyarli ikki barobar."},
+   {"t":"Texnik pasport","d":"Kompyuterning barcha asosiy komponentlari, ularning modeli va o‘lchangan parametrlari yozilgan hujjat. Servisda «bemor kartasi» vazifasini bajaradi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuter qurilmalarini korpusni ochmasdan, dasturiy vositalar (CPU-Z, msinfo32, Task Manager, PowerShell) yordamida identifikatsiya qilish, ularning ishchi parametrlarini nominal qiymatlar bilan solishtirish va kompyuterning texnik holatiga asoslangan baho berish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><ul class="clean" style="margin:0">
+      <li>Windows 10/11 o‘rnatilgan kompyuter yoki noutbuk (laboratoriya xonasi kompyuteri);</li>
+      <li><b>CPU-Z</b> — faqat rasmiy saytdan (cpuid.com): o‘rnatuvchi (setup) yoki portativ ZIP-arxiv;</li>
+      <li>Windows ichki vositalari: <code>msinfo32</code>, Task Manager (Ctrl+Shift+Esc), PowerShell;</li>
+      <li>shu sahifadagi <b>CPU-Z maketi</b> (uyda yoki dastur o‘rnatib bo‘lmaydigan kompyuterda ishlash uchun).</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p>Bu ishda korpus ochilmaydi, lekin servis odobi bugundan boshlanadi: <b>1)</b> dasturlarni faqat rasmiy saytdan yuklang — qidiruv natijalarida «CPU-Z download free» nomli soxta saytlar zararli dastur tarqatishi mumkin; <b>2)</b> laboratoriya kompyuterida BIOS/UEFI sozlamalarini o‘qituvchi ruxsatisiz o‘zgartirmang (XMP ni yoqish — keyingi ishlarda, nazorat ostida); <b>3)</b> mijoz kompyuterida o‘zingiz o‘rnatgan dasturni ish oxirida o‘chiring yoki portativ versiyadan foydalaning; <b>4)</b> elektr tarmog‘iga ulangan uzaytirgich va kabellar ustidan suyuqlik olib o‘tmang.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va nazariy eslatma bilan tanishing (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: CPU-Z ni yuklab oling, ishga tushiring va har bir yorliqni ko‘rib chiqing (haqiqiy kompyuterda yoki maketda).</li>
+    <li>Namunaviy topshiriq 2: CPU-Z ma’lumotlarini msinfo32, Task Manager va PowerShell bilan solishtiring.</li>
+    <li>CPU-Z maketi savollariga javob bering, sinov ishlarida natijani oldindan ayting.</li>
+    <li>Mustaqil topshiriqlarni (7 ta) bajaring, «Texnik pasport» generatorida o‘z kompyuteringiz pasportini tuzing.</li>
+    <li>Boss level: «sekin kompyuter» shikoyati bo‘yicha CPU-Z oynasidan uchta nosozlikni toping.</li>
+    <li>Hisobotni quyidagi shaklda tayyorlang va Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, laboratoriya ishi nomi, sana, tekshirilgan kompyuter (xona va inventar raqami yoki «uy kompyuteri»)</li>
+    <li data-pts="1">CPU, Mainboard, Memory, SPD va Graphics yorliqlarining ekran rasmlari (Win+Shift+S)</li>
+    <li data-pts="1">Texnik pasport jadvali: protsessor, soket, yadro/oqim, kesh, ona plata va chipset, BIOS, RAM (tur, hajm, chastota, kanal, slotlar), videokarta</li>
+    <li data-pts="1">CPU-Z, msinfo32 va PowerShell natijalarini solishtirish jadvali (kamida 5 ta parametr)</li>
+    <li data-pts="1">Texnik holat bo‘yicha xulosa: nominal va haqiqiy qiymatlar farqi, tavsiyalar (3–5 gap) va Boss level natijasi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Kompyuterni identifikatsiya qilishning ikki yo‘li bor: <b>jismoniy</b> (korpusni ochib, platalardagi yozuv va stikerlarni o‘qish) va <b>dasturiy</b> (qurilmalarning o‘zi «aytib beradigan» ma’lumotni o‘qish). Dasturiy usul tez, xavfsiz va kompyuter ishlab turgan paytdagi <b>haqiqiy rejimni</b> ko‘rsatadi: masalan, xotira modul ustida 3200 deb yozilgan bo‘lsa-yu, aslida 2133 da ishlayotganini faqat dastur ko‘rsatadi.</p>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Identifikatsiya vositalari va ular ko‘rsatadigan ma’lumotlar</div>
+  <table><thead><tr><th>Vosita</th><th>Qanday ochiladi</th><th>Nimani yaxshi ko‘rsatadi</th></tr></thead><tbody>
+    <tr><td><b>CPU-Z</b></td><td>cpuid.com dan yuklanadi</td><td>CPU (soket, yadro, kesh, chastota), ona plata va chipset, BIOS, RAM (chastota, taymingilar, kanal, SPD — har bir slot), videokarta va PCIe ulanishi</td></tr>
+    <tr><td><b>Tizim ma’lumotlari</b></td><td>Win+R → <code>msinfo32</code></td><td>OT versiyasi, protsessor nomi, BIOS rejimi (UEFI/Legacy), Secure Boot holati, umumiy RAM hajmi</td></tr>
+    <tr><td><b>Task Manager</b></td><td>Ctrl+Shift+Esc → Performance</td><td>CPU yuklamasi va chastotasi, yadro/mantiqiy protsessorlar, RAM tezligi, band slotlar soni (Slots used), disklar turi</td></tr>
+    <tr><td><b>Device Manager</b></td><td>Win+X → Device Manager</td><td>Barcha qurilmalar ro‘yxati, drayveri yo‘q qurilmalar (sariq belgi)</td></tr>
+    <tr><td><b>dxdiag</b></td><td>Win+R → <code>dxdiag</code></td><td>Videokarta, video xotira, DirectX versiyasi, ovoz qurilmalari</td></tr>
+    <tr><td><b>PowerShell</b></td><td><code>Get-CimInstance …</code></td><td>Matn ko‘rinishida, avtomatlashtirish va ko‘p kompyuterni inventarizatsiya qilish uchun qulay</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 250" role="img" aria-label="CPU-Z yorliqlari xaritasi">
+      <rect x="10" y="10" width="740" height="230" rx="14" class="svg-surface svg-stroke"/>
+      <g font-family="Fira Code,monospace" font-size="13">
+        <rect x="30" y="30" width="90" height="34" rx="8" fill="#4ADE80"/><text x="75" y="52" text-anchor="middle" fill="#07140E" font-weight="700">CPU</text>
+        <rect x="130" y="30" width="90" height="34" rx="8" class="svg-stroke" fill="none"/><text x="175" y="52" text-anchor="middle" class="svg-text">Caches</text>
+        <rect x="230" y="30" width="100" height="34" rx="8" class="svg-stroke" fill="none"/><text x="280" y="52" text-anchor="middle" class="svg-text">Mainboard</text>
+        <rect x="340" y="30" width="90" height="34" rx="8" class="svg-stroke" fill="none"/><text x="385" y="52" text-anchor="middle" class="svg-text">Memory</text>
+        <rect x="440" y="30" width="70" height="34" rx="8" class="svg-stroke" fill="none"/><text x="475" y="52" text-anchor="middle" class="svg-text">SPD</text>
+        <rect x="520" y="30" width="100" height="34" rx="8" class="svg-stroke" fill="none"/><text x="570" y="52" text-anchor="middle" class="svg-text">Graphics</text>
+        <rect x="630" y="30" width="100" height="34" rx="8" class="svg-stroke" fill="none"/><text x="680" y="52" text-anchor="middle" class="svg-text">Bench/About</text>
+      </g>
+      <g font-family="Source Sans 3,sans-serif" font-size="12.5" class="svg-text">
+        <text x="30" y="95">model, soket,</text><text x="30" y="112">yadro/oqim,</text><text x="30" y="129">chastota,</text><text x="30" y="146">kuchlanish</text>
+        <text x="130" y="95">L1, L2, L3</text><text x="130" y="112">hajmi va</text><text x="130" y="129">assotsiativligi</text>
+        <text x="230" y="95">ona plata,</text><text x="230" y="112">chipset, BIOS,</text><text x="230" y="129">PCIe ulanish</text><text x="230" y="146">kengligi</text>
+        <text x="340" y="95">tur, hajm,</text><text x="340" y="112">kanal rejimi,</text><text x="340" y="129">ishchi chastota,</text><text x="340" y="146">taymingilar</text>
+        <text x="440" y="95">har bir</text><text x="440" y="112">slotdagi</text><text x="440" y="129">modul, XMP</text>
+        <text x="520" y="95">GPU nomi,</text><text x="520" y="112">jarayon (nm),</text><text x="520" y="129">video xotira</text>
+        <text x="630" y="95">tezlik testi,</text><text x="630" y="112">hisobot (TXT/</text><text x="630" y="129">HTML), Validate</text>
+      </g>
+      <rect x="30" y="170" width="700" height="52" rx="10" fill="rgba(250,204,21,.12)" stroke="#FACC15"/>
+      <text x="380" y="192" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="13.5" class="svg-text">Diagnostik qoida: «Memory» yorlig‘i — HOZIRGI rejim, «SPD» yorlig‘i — modul NIMAGA QODIR.</text>
+      <text x="380" y="211" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="13.5" class="svg-text">Ular orasidagi farq — texnik holatni baholashning asosiy manbai.</text>
+    </svg>
+    <figcaption>1.1-rasm. CPU-Z yorliqlari va ularning vazifasi</figcaption>
+  </figure>
+
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"CPU-Z «Memory» yorlig‘ida DRAM Frequency 1600 MHz bo‘lsa, xotira DDR4-3200 rejimida ishlayapti.","a":true,"e":"DDR (Double Data Rate) — har taktda ikki marta uzatish. Samarali tezlik = 1600 × 2 = 3200 MT/s."},
+   {"s":"Protsessor ishlamay turganda (idle) CPU-Z da yadro chastotasining pasayib ketishi — nosozlik belgisi.","a":false,"e":"Bu energiya tejash (Intel SpeedStep / AMD Cool’n’Quiet) — normal holat. Yuklama berilganda chastota ko‘tariladi."},
+   {"s":"Task Manager’da «Slots used: 2 of 4» yozuvi qaysi slotlar bandligini aniq ko‘rsatadi.","a":false,"e":"Task Manager faqat sonini ko‘rsatadi. Qaysi slot bandligini CPU-Z ning SPD yorlig‘idagi Slot # ro‘yxatidan bilasiz."},
+   {"s":"Mainboard yorlig‘idagi «Chipset» va «Southbridge» maydonlari ona plata chipsetini aniqlashga yordam beradi.","a":true,"e":"Masalan, Intel tizimlarida Southbridge qatorida B660, Z790 kabi chipset nomi ko‘rinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="CPU-Z bilan identifikatsiya" data-sub="1.1-mavzu">
+  <h2>Kompyuter qurilmalarini identifikatsiya qilish va texnik holatini baholash. (CPU-Z dasturi misolida)</h2>
+  <p class="lead-p">Ish ikki bosqichdan iborat: avval «bemorni tanish» (identifikatsiya), so‘ng «tahlil topshirish» (texnik holatni baholash). Birinchi bosqichda qiymatlarni yozib olamiz, ikkinchisida ularni me’yor bilan taqqoslaymiz.</p>
+
+  <h3>Namunaviy topshiriq 1. CPU-Z ni ishga tushirish va yorliqlarni o‘qish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Rasmiy saytdan yuklash</div><p>Brauzerda <code>cpuid.com</code> saytini oching → <b>Softwares</b> bo‘limi → <b>CPU-Z</b>. Windows uchun ikki variant bor: <b>SETUP</b> (o‘rnatuvchi) va <b>ZIP</b> (portativ, o‘rnatishsiz). Laboratoriya va mijoz kompyuterlarida ZIP qulayroq: arxivni ochib, tizimingizga mos 64 bitli faylni ishga tushirasiz.</p></li>
+    <li><div class="st-title">Ishga tushirish</div><p>Dastur ochilishida bir necha soniya «Detecting…» — qurilmalarni so‘rab chiqadi. Windows foydalanuvchi hisobini boshqarish (UAC) oynasi chiqsa, «Ha» ni bosing: CPU-Z ba’zi ma’lumotlarni o‘qish uchun administrator huquqini talab qiladi.</p></li>
+    <li><div class="st-title">CPU yorlig‘i</div><p><b>Name</b> va <b>Specification</b> — protsessor modeli; <b>Code Name</b> — avlod; <b>Package</b> — soket; <b>Technology</b> — texnologik jarayon (nm); <b>Core Voltage</b> — yadro kuchlanishi. Pastda: <b>Clocks</b> (Core Speed, Multiplier, Bus Speed), <b>Cache</b> va <b>Cores / Threads</b>. Ko‘p protsessorli serverlarda <b>Selection</b> ro‘yxatidan Socket #1, #2 tanlanadi.</p></li>
+    <li><div class="st-title">Caches va Mainboard</div><p>Caches — kesh pog‘onalari. Mainboard: <b>Manufacturer / Model</b> (ona plata), <b>Chipset / Southbridge</b>, <b>BIOS</b> (brand, version, date) va <b>Graphic Interface</b> — videokarta qaysi PCIe avlodida va nechta liniyada (Link Width) ishlayotgani.</p></li>
+    <li><div class="st-title">Memory va SPD</div><p>Memory: <b>Type</b> (DDR4/DDR5), <b>Size</b>, <b>Channel #</b> (Single / Dual), <b>DRAM Frequency</b> va taymingilar (CL-tRCD-tRP-tRAS). SPD: <b>Memory Slot Selection</b> ro‘yxatida Slot #1…#4 ni birma-bir tanlang — bo‘sh slot uchun maydonlar bo‘sh qoladi. Bu yerda modul hajmi, ishlab chiqaruvchisi va <b>Timings Table</b> (JEDEC va XMP/EXPO profillari) ko‘rinadi.</p></li>
+    <li><div class="st-title">Graphics va hisobot</div><p>Graphics — GPU nomi, video xotira hajmi va turi. Natijani saqlash: <b>About</b> yorlig‘i → <b>Tools</b> → <b>Save Report (.TXT)</b> yoki <b>(.HTML)</b>. <b>Validate</b> tugmasi ma’lumotlarni CPU-Z onlayn bazasiga yuboradi — buni mijoz roziligisiz qilmang.</p></li>
+  </ol>
+
+  <h3>CPU-Z maketi: oynani o‘qing va savollarga javob bering</h3>
+  <p>Quyida laboratoriya xonasidagi kompyuterlardan birining CPU-Z oynasi <b>maketi</b> berilgan. Yorliqlarni almashtirib, kerakli qiymatlarni toping va javoblarni kiriting. Raqamli javoblarda faqat sonni yozing.</p>
+  <div class="callout note"><span class="ct">Maket haqida</span><p>Oyna soddalashtirilgan: haqiqiy dasturdagi ba’zi qatorlar (Family, Stepping, Revision va h.k.) olib tashlangan, ayrim qiymatlar (BIOS versiyasi, modul seriya raqami) o‘quv maqsadida yashirilgan. Maydon nomlari va joylashuvi haqiqiy CPU-Z ga mos.</p></div>
+
+  <div class="card a01-cz" id="a01-cz1"></div>
+
+  <div class="card" id="a01-q1">
+    <h4 style="margin-top:0">:ik-tekshir: Maket bo‘yicha 9 ta savol</h4>
+    <div class="a01-qs"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a01-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a01-rst" type="button">↻ Tozalash</button></div>
+    <div class="fb a01-fb"></div>
+  </div>
+
+  <h3>Namunaviy topshiriq 2. Natijani boshqa vositalar bilan solishtirish</h3>
+  <p>Bitta vositaga ko‘r-ko‘rona ishonish xato: dastur eskirgan bo‘lsa, yangi protsessorni noto‘g‘ri tanishi mumkin. Shuning uchun asosiy parametrlarni kamida ikki manbadan tasdiqlaymiz.</p>
+  <ol class="steps">
+    <li><div class="st-title">msinfo32</div><p>Win+R → <code>msinfo32</code> → <b>System Summary</b>: Processor, BIOS Version/Date, <b>BIOS Mode</b> (UEFI yoki Legacy), BaseBoard Manufacturer/Product, Installed Physical Memory (RAM).</p></li>
+    <li><div class="st-title">Task Manager</div><p>Ctrl+Shift+Esc → <b>Performance</b>. CPU sahifasida: Base speed, Sockets, Cores, Logical processors, L1/L2/L3 cache. Memory sahifasida: Speed, <b>Slots used</b>, Form factor (DIMM yoki SODIMM).</p></li>
+    <li><div class="st-title">PowerShell</div><p>Start → «PowerShell» → quyidagi buyruqlarni bering. Ular WMI/CIM orqali xuddi shu ma’lumotlarni matn ko‘rinishida chiqaradi — 30 ta kompyuterli xonani inventarizatsiya qilishda juda qulay.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS C:\&gt; Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed
+
+Name                                  NumberOfCores NumberOfLogicalProcessors MaxClockSpeed
+----                                  ------------- ------------------------- -------------
+12th Gen Intel(R) Core(TM) i5-12400               6                        12          2500
+
+PS C:\&gt; Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product
+PS C:\&gt; Get-CimInstance Win32_BIOS | Select-Object SMBIOSBIOSVersion, ReleaseDate
+PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, DeviceLocator, Capacity, Speed, ConfiguredClockSpeed</pre></div>
+  <div class="callout tip"><span class="ct">Speed va ConfiguredClockSpeed</span><p><code>Win32_PhysicalMemory</code> natijasida <b>Speed</b> — modul qo‘llab-quvvatlaydigan tezlik, <b>ConfiguredClockSpeed</b> — hozir sozlangan tezlik. Ikkalasi farq qilsa, xotira o‘z imkoniyatidan past ishlayapti. Bu — CPU-Z dagi «SPD va Memory farqi»ning PowerShell’dagi ko‘rinishi. <b>MaxClockSpeed</b> esa protsessorning bazaviy chastotasini (MHz) ko‘rsatadi, turbo chastotani emas.</p></div>
+
+  <h3>Texnik holatni baholash mezonlari</h3>
+  <p>Identifikatsiyadan keyin har bir qiymatni «me’yor» bilan solishtiramiz. Quyidagi jadval — servis ustasining tezkor nazorat varag‘i.</p>
+  <div class="table-wrap"><div class="cap">1.2-jadval. CPU-Z bo‘yicha texnik holat mezonlari</div>
+  <table><thead><tr><th>Nimani solishtiramiz</th><th>Qayerdan</th><th>Me’yor</th><th>Muammo belgisi va sabab</th></tr></thead><tbody>
+    <tr><td>Xotira chastotasi</td><td>Memory ↔ SPD (Timings Table)</td><td>DRAM Frequency × 2 ≈ XMP/EXPO profilidagi qiymat (agar yoqilgan bo‘lsa)</td><td>Past (masalan, 1066 MHz = 2133 MT/s) — XMP/EXPO o‘chiq yoki BIOS standart holatga qaytgan</td></tr>
+    <tr><td>Kanal rejimi</td><td>Memory → Channel #; SPD → Slot #</td><td>2 ta modulda Dual (2 × 64-bit)</td><td>Single — modullar bir kanal slotlariga qo‘yilgan yoki bittasi ishlamayapti</td></tr>
+    <tr><td>Umumiy hajm</td><td>Memory → Size; SPD → har bir slot</td><td>Slotlardagi modullar yig‘indisiga teng</td><td>Kam — modul tanilmagan, kontakt iflos yoki modul nosoz</td></tr>
+    <tr><td>Videokarta ulanishi</td><td>Mainboard → Graphic Interface</td><td>Current Link Width = Max. Supported (masalan, x16)</td><td>x4 yoki x8 — karta pastki (chipsetga ulangan) slotda yoki kontakt yomon</td></tr>
+    <tr><td>Protsessor chastotasi</td><td>CPU → Core Speed (yuklama ostida)</td><td>Yuklamada turbo chastotaga yaqin</td><td>Yuklamada ham past — qizib ketish (throttling), quvvat cheklovi yoki energiya rejimi</td></tr>
+    <tr><td>BIOS sanasi</td><td>Mainboard → BIOS → Date</td><td>Ishlab chiqaruvchi saytidagi so‘nggi versiyaga yaqin</td><td>Juda eski — yangi protsessor/xotira mosligi, xavfsizlik tuzatmalari yo‘q</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Videokarta bo‘sh turganda <b>Current Link Speed</b> (masalan, 16 GT/s o‘rniga 2.5 GT/s) pasayib ketadi — bu ham energiya tejash, nosozlik emas. Lekin <b>Link Width</b> (liniyalar soni) kamaymasligi kerak: x16 kartaning x4 da ishlashi — o‘rnatishdagi xato.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="CPU-Z qiymatlarini talqin qiling"><script type="application/json">
+  [{"t":"DDR chastotasi","task":"<p>CPU-Z → Memory: <code>DRAM Frequency: 1796.3 MHz</code>, Type: DDR4.</p>","predict":{"q":"Xotira qaysi rejimda ishlayapti?","o":["DDR4-1800","DDR4-3600","DDR4-7200","DDR4-900"],"a":1},"result":"<b>DDR4-3600</b> (≈ 3600 MT/s)","why":"DDR har takt chetida ikki marta ma’lumot uzatadi: 1796 × 2 ≈ 3593 → modul markirovkasidagi 3600 rejimi.","more":"Modul ustidagi «3600» — MT/s (millionlab uzatish soniyasiga), CPU-Z esa haqiqiy takt chastotasini (MHz) ko‘rsatadi."},
+   {"t":"Bo‘sh turgan protsessor","task":"<p>Kompyuter yangi yoqilgan, hech qanday dastur ishlamayapti. CPU-Z: <code>Core Speed: 798 MHz, Multiplier: x 8.0</code>. Protsessor turbo rejimda 4,4 GHz gacha chiqadi.</p>","predict":{"q":"Bu nimani bildiradi?","o":["Protsessor nosoz","Energiya tejash rejimi — normal","BIOS buzilgan","Protsessor soxta"],"a":1},"result":"Normal holat","why":"Yuklama bo‘lmaganda protsessor multiplikatorni pasaytirib, kuchlanish va issiqlikni kamaytiradi.","more":"Tekshirish uchun yuklama bering (masalan, CPU-Z → Bench → Stress CPU) — Core Speed darhol ko‘tariladi."},
+   {"t":"SPD dagi bo‘sh slot","task":"<p>SPD yorlig‘ida Slot #1 tanlanganda barcha maydonlar bo‘sh, Slot #2 da 8 GB DDR4 modul ko‘rinadi. Memory yorlig‘ida Size: 8 GBytes.</p>","predict":{"q":"Xulosa?","o":["Slot #1 nosoz","Kompyuterda bitta 8 GB modul, u 2-slotda","Ikkita modul bor, biri yashirin","CPU-Z xato ishlayapti"],"a":1},"result":"Bitta modul, 2-slotda","why":"Bo‘sh slotning SPD ma’lumoti bo‘lmaydi. Umumiy hajm ham 8 GB — demak, boshqa modul yo‘q.","more":"Ko‘pchilik ona platalar bitta modulni aynan 2-slotga (A2) qo‘yishni tavsiya qiladi — qo‘llanmaga qarang."},
+   {"t":"Hyper-Threading","task":"<p>CPU yorlig‘i: <code>Cores: 6, Threads: 12</code>. Task Manager → Performance → CPU.</p>","predict":{"q":"Task Manager’da «Logical processors» qatorida qancha bo‘ladi?","o":["6","12","24","1"],"a":1},"result":"<b>12</b>","why":"Har bir fizik yadro ikki oqimni bajaradi (Intel Hyper-Threading, AMD SMT). Windows ularni 12 ta mantiqiy protsessor deb ko‘radi.","more":"«Cores» — fizik yadrolar, «Logical processors» — Windows ko‘radigan oqimlar soni."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Har biri avtomatik tekshiriladi yoki hisobotga kiradi.</p>
+
+  <h3>1-topshiriq. Maydon va uning ma’nosi</h3>
+  <div class="w-match" data-title="CPU-Z maydonlarini moslang"><script type="application/json">
+  [["Package","Protsessor soketi (uya turi)"],["Code Name","Mikroarxitektura avlodining nomi"],["Technology","Texnologik jarayon (nm)"],["Channel #","Xotira kanal rejimi"],["Southbridge","Ona plata chipseti"],["Current Link Width","Videokartaga ajratilgan PCIe liniyalar soni"],["Timings Table","Modul SPD dagi JEDEC va XMP profillari"]]
+  </script></div>
+
+  <h3>2-topshiriq. Chastota hisob-kitobi</h3>
+  <p>Har bir qatorda yetishmayotgan qiymatni hisoblang. Natijani butun songa yaxlitlab yozing.</p>
+  <div class="card" id="a01-calc">
+    <div class="a01-cl"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a01-cchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a01-cfb"></div>
+  </div>
+
+  <h3>3-topshiriq. Identifikatsiya algoritmi</h3>
+  <div class="w-order" data-title="Servisda kompyuterni qabul qilish tartibi"><script type="application/json">
+  ["Mijoz shikoyatini va kompyuter ma’lumotlarini qabul varaqasiga yozish","CPU-Z ning portativ versiyasini rasmiy saytdan tayyorlab qo‘yish","CPU-Z ni ishga tushirib, CPU va Mainboard yorliqlarini yozib olish","Memory va SPD yorliqlarini solishtirish (chastota, kanal, slotlar)","Graphics va Graphic Interface (PCIe kengligi) ni tekshirish","Natijani msinfo32 yoki PowerShell bilan tasdiqlash","Hisobotni saqlash (Save Report) va texnik holat xulosasini yozish"]
+  </script></div>
+
+  <h3>4-topshiriq. Qaysi yorliqda qidirasiz?</h3>
+  <div class="w-quiz" data-title="5 ta vaziyat"><script type="application/json">
+  [{"q":"Mijoz «noutbukka yana bitta xotira modulini qo‘shmoqchiman» dedi. Hozirgi modul ishlab chiqaruvchisi va hajmini qayerdan bilasiz?","o":["SPD yorlig‘i","CPU yorlig‘i","Caches yorlig‘i","Bench yorlig‘i"],"a":0,"e":"SPD — har bir slotdagi modulning ishlab chiqaruvchisi, hajmi va profillari."},
+   {"q":"Yangi protsessor sotib olishdan oldin ona plata modelini bilish kerak.","o":["Mainboard → Manufacturer / Model","Memory → Size","Graphics → Name","CPU → Core Voltage"],"a":0,"e":"Ona plata modeli bo‘yicha ishlab chiqaruvchi saytidagi «CPU Support List» tekshiriladi."},
+   {"q":"Videokarta o‘yinlarda kutilganidan sekin. Uning qaysi PCIe rejimida ishlayotganini qayerdan ko‘rasiz?","o":["Mainboard → Graphic Interface","CPU → Instructions","Caches → Level 3","About → Tools"],"a":0,"e":"Graphic Interface: Bus, Current Link Width, Max. Supported, Current Link Speed."},
+   {"q":"Xotira 3200 MT/s deb sotib olingan. Hozir qaysi chastotada ishlayotganini qayerdan bilasiz?","o":["Memory → DRAM Frequency","SPD → Part Number","CPU → Bus Speed","Graphics → Memory Size"],"a":0,"e":"Memory — joriy rejim. DRAM Frequency × 2 = samarali tezlik."},
+   {"q":"Protsessor AVX2 buyruqlarini qo‘llab-quvvatlaydimi (ba’zi dasturlar talab qiladi)?","o":["CPU → Instructions","Mainboard → Chipset","Memory → Channel #","SPD → Week/Year"],"a":0,"e":"Instructions qatori: SSE4.2, AVX, AVX2, AES, SHA va boshqalar."}]
+  </script></div>
+
+  <h3>5-topshiriq. Shikoyat → CPU-Z dalili</h3>
+  <div class="w-match" data-title="Belgi va dalilni moslang"><script type="application/json">
+  [["«16 GB qo‘ydim, Windows 8 GB ko‘rsatyapti»","SPD da bitta slot bo‘sh, Memory → Size 8 GB"],["«Xotira 3600 edi, kompyuter sekin»","DRAM Frequency 1066 MHz, XMP profili mavjud"],["«O‘yinlarda FPS kutilganidan past, karta yangi»","Graphic Interface: Link Width x4 / Max x16"],["«Ikkita modul bor, lekin tezlik oshmadi»","Channel #: Single"],["«Yuklamada ham protsessor 800 MHz da»","Core Speed yuklama ostida oshmayapti"]]
+  </script></div>
+
+  <h3>6-topshiriq. O‘z kompyuteringiz: texnik pasport generatori</h3>
+  <p>Laboratoriya (yoki uy) kompyuteringizda CPU-Z ni ishga tushiring va qiymatlarni kiriting. Generator pasport matnini tayyorlaydi va <b>avtomatik tahlil</b> qiladi: xotira o‘z imkoniyatida ishlayaptimi, kanal rejimi va PCIe kengligi to‘g‘rimi. Matnni nusxalab, hisobotga qo‘shing.</p>
+  <div class="card" id="a01-pas">
+    <div class="a01-pg"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a01-pgo" type="button">:ik-hujjat: Pasportni tuzish</button><button class="btn sm a01-pcp" type="button">:ik-saqlash: Nusxalash</button></div>
+    <pre class="code a01-pout" style="white-space:pre-wrap;margin-top:10px">Qiymatlarni kiriting va «Pasportni tuzish» tugmasini bosing.</pre>
+  </div>
+
+  <h3>7-topshiriq. Laboratoriya xonasi bo‘yicha amaliy ish</h3>
+  <ul class="checklist">
+    <li data-pts="1">Kompyuterda CPU-Z ning portativ versiyasini ishga tushirdim (rasmiy saytdan)</li>
+    <li data-pts="1">CPU, Caches, Mainboard, Memory, SPD, Graphics yorliqlarini ekran rasmiga oldim</li>
+    <li data-pts="1">Barcha band slotlarni SPD da birma-bir tekshirdim va slot raqamlarini yozdim</li>
+    <li data-pts="1">PowerShell’da Win32_Processor va Win32_PhysicalMemory natijalarini oldim va CPU-Z bilan solishtirdim</li>
+    <li data-pts="1">About → Tools → Save Report (.TXT) orqali hisobot faylini saqladim</li>
+    <li data-pts="1">Qo‘shni kompyuter natijasi bilan solishtirib, farqlarni yozdim</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>DRAM Frequency’ni modul tezligi bilan to‘g‘ridan-to‘g‘ri solishtirish (1600 ≠ 3200 → «xotira sekin!»)</td><td>Soxta «nosozlik» topiladi</td><td>DDR uchun ×2: 1600 MHz = 3200 MT/s</td></tr>
+    <tr><td>Bo‘sh turgan kompyuterda Core Speed’ni o‘lchab, «protsessor sekin» xulosasi</td><td>Energiya tejash rejimi nosozlik deb baholanadi</td><td>Chastotani yuklama ostida (Bench → Stress CPU) tekshirish</td></tr>
+    <tr><td>Faqat Memory yorlig‘iga qarash, SPD ni ochmaslik</td><td>Modul imkoniyati va bo‘sh slotlar ko‘rinmaydi</td><td>Memory (hozir) ↔ SPD (imkoniyat) ni solishtirish</td></tr>
+    <tr><td>CPU-Z ni norasmiy saytdan yuklash</td><td>Reklama dasturi yoki troyan o‘rnatilishi mumkin</td><td>Faqat cpuid.com; imkon bo‘lsa — portativ ZIP</td></tr>
+    <tr><td>Mijoz kompyuteridan «Validate» ni ruxsatsiz bosish</td><td>Konfiguratsiya ma’lumotlari internetga yuboriladi</td><td>Hisobotni lokal saqlash (Save Report)</td></tr>
+    <tr><td>Graphic Interface’dagi past Link Speed’ni (2.5 GT/s) nosozlik deb hisoblash</td><td>Behuda videokarta qayta o‘rnatiladi</td><td>Speed idle’da pasayadi — Link Width ga qarang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Yangi kompyuter, lekin sekin» shikoyati</h3>
+    <p>Mijoz yaqinda o‘yin uchun kompyuter yig‘dirgan: Ryzen 5 5600, 2 × 8 GB DDR4-3600, GeForce RTX 3060. Shikoyat: «Do‘stimning xuddi shunday kompyuteri ancha tez». Quyidagi CPU-Z maketini barcha yorliqlari bo‘yicha tekshiring va <b>haqiqiy</b> nosozliklarni belgilang. Diqqat: ro‘yxatda chalg‘ituvchi variantlar ham bor. <span class="xp">+50 XP</span></p>
+    <div class="card a01-cz" id="a01-cz2"></div>
+    <div class="card" id="a01-boss">
+      <h4 style="margin-top:0">Topilgan nosozliklarni belgilang</h4>
+      <div class="a01-bl"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a01-bchk" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+      <div class="fb a01-bfb"></div>
+    </div>
+  </div>
+<style>
+.a01-cz{padding:12px}
+.a01-win{max-width:460px;margin:0 auto;border:1px solid #9AA4B2;border-radius:8px;background:#F0F0F0;color:#111;font:12.5px/1.35 "Segoe UI",Tahoma,sans-serif;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.a01-tb{display:flex;justify-content:space-between;align-items:center;background:#1F3B73;color:#fff;padding:5px 10px;font-weight:600}
+.a01-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:6px 6px 0;background:#F0F0F0;border-bottom:1px solid #A0A0A0}
+.a01-tabs button{border:1px solid #A0A0A0;border-bottom:0;background:#E2E2E2;color:#111;font:12px "Segoe UI",Tahoma,sans-serif;padding:4px 8px;border-radius:4px 4px 0 0;cursor:pointer}
+.a01-tabs button.on{background:#fff;font-weight:700}
+.a01-body{padding:8px;background:#fff;min-height:250px}
+.a01-gr{border:1px solid #B9B9B9;border-radius:4px;margin:4px 0 8px;padding:6px 8px 4px;position:relative}
+.a01-gr>b{position:absolute;top:-9px;left:8px;background:#fff;padding:0 4px;font-size:11.5px;color:#1F3B73}
+.a01-rw{display:grid;grid-template-columns:118px 1fr;gap:6px;align-items:center;margin:3px 0}
+.a01-rw span{color:#1F3B73;text-align:right}
+.a01-rw i{font-style:normal;background:#F7F7F7;border:1px solid #CFCFCF;border-radius:3px;padding:1px 6px;min-height:19px;word-break:break-word}
+.a01-sel{margin:2px 0 8px}
+.a01-sel select{font:12px "Segoe UI",sans-serif;padding:2px 4px}
+.a01-ft{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#F0F0F0;border-top:1px solid #C8C8C8;font-size:11.5px;color:#444}
+.a01-ft button{font:12px "Segoe UI",sans-serif;padding:2px 10px;border:1px solid #8C8C8C;background:#E6E6E6;border-radius:3px;cursor:pointer;color:#111}
+.a01-rep{margin-top:8px;max-height:160px;overflow:auto;background:#0B1020;color:#C9F7D8;font:11.5px var(--f-mono);padding:8px;border-radius:6px;white-space:pre-wrap;display:none}
+.a01-q{display:grid;grid-template-columns:1fr 190px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.a01-q input,.a01-q select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .9rem var(--f-body)}
+.a01-q.ok input,.a01-q.ok select{border-color:var(--ok)}
+.a01-q.no input,.a01-q.no select{border-color:var(--bad)}
+.a01-q small{display:block;color:var(--text-2);font-size:.82rem}
+.a01-bl label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:9px;cursor:pointer}
+.a01-bl label:hover{background:var(--surface-2)}
+.a01-bl label.ok{background:rgba(52,211,153,.12)}
+.a01-bl label.no{background:rgba(251,113,133,.12)}
+.a01-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.a01-pg label{display:flex;flex-direction:column;font-size:.84rem;color:var(--text-2);gap:3px}
+.a01-pg input,.a01-pg select{padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:.9rem var(--f-body)}
+@media (max-width:560px){.a01-q{grid-template-columns:1fr}.a01-rw{grid-template-columns:96px 1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  /* ---------- CPU-Z maketi ---------- */
+  var PC1={title:"CPU-Z — laboratoriya kompyuteri (maket)",
+    tabs:{
+      "CPU":[{g:"Processor",r:[["Name","Intel Core i5-12400"],["Code Name","Alder Lake"],["Max TDP","65.0 W"],["Package","Socket 1700 LGA"],["Technology","10 nm"],["Core Voltage","1.104 V"],["Specification","12th Gen Intel(R) Core(TM) i5-12400"],["Instructions","MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, EM64T, VT-x, AES, AVX, AVX2, FMA3, SHA"]]},
+             {g:"Clocks (Core #0)",r:[["Core Speed","3990.4 MHz"],["Multiplier","x 40.0 (4.0 - 44.0)"],["Bus Speed","99.76 MHz"]]},
+             {g:"Cache",r:[["L1 Data","6 x 48 KBytes"],["L1 Inst.","6 x 32 KBytes"],["Level 2","6 x 1.25 MBytes"],["Level 3","18 MBytes"]]},
+             {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
+      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 48 KBytes"],["Descriptor","12-way set associative, 64-byte line"]]},{g:"L1 I-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 1.25 MBytes"],["Descriptor","10-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","18 MBytes"],["Descriptor","12-way set associative, 64-byte line"]]}],
+      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","ASUSTeK COMPUTER INC."],["Model","PRIME B660M-A D4"],["Chipset","Intel Alder Lake"],["Southbridge","Intel B660"],["LPCIO","Nuvoton"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends Inc."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
+                   {g:"Graphic Interface",r:[["Bus","PCI-Express 4.0"],["Current Link Width","x16"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","16.0 GT/s"]]}],
+      "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Dual"],["Uncore Frequency","3591.4 MHz"]]},
+                {g:"Timings",r:[["DRAM Frequency","1596.2 MHz"],["CAS# Latency (CL)","16.0 clocks"],["RAS# to CAS# Delay (tRCD)","18 clocks"],["RAS# Precharge (tRP)","18 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","2T"]]}],
+      "SPD":{slots:{"Slot #1":null,"Slot #2":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2666 (1333 MHz)",m:"Kingston",x:"XMP 2.0",tt:"JEDEC #: 1333 MHz CL19-19-19-43 | XMP-3200: 1600 MHz CL16-18-18-36"},"Slot #3":null,"Slot #4":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2666 (1333 MHz)",m:"Kingston",x:"XMP 2.0",tt:"JEDEC #: 1333 MHz CL19-19-19-43 | XMP-3200: 1600 MHz CL16-18-18-36"}}},
+      "Graphics":[{g:"Display Device Selection",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
+      "About":"about"
+    }};
+  var PC2={title:"CPU-Z — mijoz kompyuteri (maket)",
+    tabs:{
+      "CPU":[{g:"Processor",r:[["Name","AMD Ryzen 5 5600"],["Code Name","Vermeer"],["Max TDP","65.0 W"],["Package","Socket AM4 (1331)"],["Technology","7 nm"],["Core Voltage","1.256 V"],["Specification","AMD Ryzen 5 5600 6-Core Processor"],["Instructions","MMX(+), SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, SSE4A, x86-64, AMD-V, AES, AVX, AVX2, FMA3, SHA"]]},
+             {g:"Clocks (Core #0)",r:[["Core Speed","4389.7 MHz"],["Multiplier","x 44.0"],["Bus Speed","99.77 MHz"]]},
+             {g:"Cache",r:[["L1 Data","6 x 32 KBytes"],["L1 Inst.","6 x 32 KBytes"],["Level 2","6 x 512 KBytes"],["Level 3","32 MBytes"]]},
+             {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
+      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 512 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","32 MBytes"],["Descriptor","16-way set associative, 64-byte line"]]}],
+      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","Micro-Star International Co. Ltd."],["Model","B550-A PRO"],["Chipset","AMD Ryzen SOC"],["Southbridge","AMD B550"],["LPCIO","Nuvoton"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends International LLC."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
+                   {g:"Graphic Interface",r:[["Bus","PCI-Express 3.0"],["Current Link Width","x4"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","8.0 GT/s"]]}],
+      "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Single"],["Uncore Frequency","1066.4 MHz"]]},
+                {g:"Timings",r:[["DRAM Frequency","1066.4 MHz"],["CAS# Latency (CL)","15.0 clocks"],["RAS# to CAS# Delay (tRCD)","15 clocks"],["RAS# Precharge (tRP)","15 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","1T"]]}],
+      "SPD":{slots:{"Slot #1":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2133 (1066 MHz)",m:"G.Skill",x:"XMP 2.0",tt:"JEDEC #: 1066 MHz CL15-15-15-36 | XMP-3600: 1800 MHz CL18-22-22-42"},"Slot #2":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2133 (1066 MHz)",m:"G.Skill",x:"XMP 2.0",tt:"JEDEC #: 1066 MHz CL15-15-15-36 | XMP-3600: 1800 MHz CL18-22-22-42"},"Slot #3":null,"Slot #4":null}},
+      "Graphics":[{g:"Display Device Selection",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
+      "About":"about"
+    }};
+  function grp(g){ var d=el('div','a01-gr'); d.appendChild(el('b','',g.g)); g.r.forEach(function(r){ var w=el('div','a01-rw'); w.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; w.appendChild(v); d.appendChild(w); }); return d; }
+  function report(D){ var s="CPU-Z TXT Report (o‘quv maketi)\n-------------------------------\n"; Object.keys(D.tabs).forEach(function(k){ var t=D.tabs[k]; if(Array.isArray(t)){ s+="\n["+k+"]\n"; t.forEach(function(g){ g.r.forEach(function(r){ s+=("  "+r[0]+"                          ").slice(0,28)+r[1]+"\n"; }); }); } else if(t.slots){ s+="\n[SPD]\n"; Object.keys(t.slots).forEach(function(sl){ var m=t.slots[sl]; s+="  "+sl+": "+(m?(m.t+", "+m.s+", "+m.m+", "+m.tt):"bo‘sh")+"\n"; }); } }); return s; }
+  function buildCZ(root,D){
+    if(!root) return; root.innerHTML='';
+    var w=el('div','a01-win'); w.appendChild(el('div','a01-tb','<span>'+D.title+'</span><span>— ▢ ✕</span>'));
+    var tabs=el('div','a01-tabs'), body=el('div','a01-body'); w.appendChild(tabs); w.appendChild(body);
+    var ft=el('div','a01-ft','<span>CPU-Z · maket</span>'); var vb=el('button','',"Validate"); vb.type='button'; ft.appendChild(vb); w.appendChild(ft);
+    var rep=el('pre','a01-rep'); root.appendChild(w); root.appendChild(rep);
+    vb.addEventListener('click',function(){ rep.style.display='block'; rep.textContent="Diqqat: haqiqiy CPU-Z da «Validate» ma’lumotlarni internetdagi bazaga yuboradi.\nMijoz kompyuterida buni faqat uning roziligi bilan qiling. Hisobot uchun About → Tools → Save Report dan foydalaning."; });
+    function show(k){
+      [].forEach.call(tabs.children,function(b){ b.classList.toggle('on',b.textContent===k); });
+      body.innerHTML=''; var t=D.tabs[k];
+      if(Array.isArray(t)){ t.forEach(function(g){ body.appendChild(grp(g)); }); }
+      else if(t&&t.slots){
+        var s=el('div','a01-sel','<b style="color:#1F3B73">Memory Slot Selection </b>'); var sel=el('select'); Object.keys(t.slots).forEach(function(n){ var o=el('option'); o.textContent=n; sel.appendChild(o); }); s.appendChild(sel); body.appendChild(s);
+        var box=el('div'); body.appendChild(box);
+        var upd=function(){ var m=t.slots[sel.value]; box.innerHTML=''; box.appendChild(grp({g:"Module",r:[["Type",m?m.t:""],["Module Size",m?m.s:""],["Max Bandwidth",m?m.bw:""],["Module Manuf.",m?m.m:""],["Part Number",m?"(o‘quv maketi)":""],["SPD Ext.",m?m.x:""]]})); box.appendChild(grp({g:"Timings Table",r:[["Profillar",m?m.tt:""]]})); };
+        sel.addEventListener('change',upd); upd();
+      } else {
+        body.appendChild(el('div','a01-gr','<b>About</b><p style="margin:6px 0">CPU-Z — CPUID kompaniyasining bepul diagnostika dasturi (cpuid.com). Haqiqiy dasturda bu yorliqda <b>Tools</b> menyusi joylashgan: <i style="font-style:normal">Save Report (.TXT)</i>, <i style="font-style:normal">Save Report (.HTML)</i>, <i style="font-style:normal">Clocks</i>, <i style="font-style:normal">Timers</i>.</p>'));
+        var b=el('button','',"Tools → Save Report (.TXT)"); b.type='button'; b.style.cssText='font:12px Segoe UI,sans-serif;padding:3px 10px;border:1px solid #8C8C8C;background:#E6E6E6;border-radius:3px;cursor:pointer;color:#111';
+        b.addEventListener('click',function(){ rep.style.display='block'; rep.textContent=report(D); }); body.appendChild(b);
+      }
+    }
+    Object.keys(D.tabs).forEach(function(k){ var b=el('button','',k); b.type='button'; b.addEventListener('click',function(){ show(k); }); tabs.appendChild(b); });
+    show('CPU');
+  }
+  buildCZ(document.getElementById('a01-cz1'),PC1);
+  buildCZ(document.getElementById('a01-cz2'),PC2);
+
+  /* ---------- Maket savollari ---------- */
+  function num(v){ return parseFloat(String(v).replace(',','.').replace(/[^0-9.\-]/g,'')); }
+  var Q=[
+    {q:"Protsessorda nechta fizik yadro bor?",h:"CPU → Selection",t:'n',ok:function(v){return num(v)===6;},a:"6"},
+    {q:"Nechta oqim (thread) bajariladi?",h:"CPU → Threads",t:'n',ok:function(v){return num(v)===12;},a:"12"},
+    {q:"Protsessor soketi qaysi?",h:"CPU → Package",t:'s',o:["— tanlang —","AM4","LGA1700","LGA1200","AM5"],ok:function(v){return v==="LGA1700";},a:"LGA1700"},
+    {q:"L3 kesh hajmi necha MB?",h:"CPU yoki Caches",t:'n',ok:function(v){return num(v)===18;},a:"18"},
+    {q:"Multiplikator (ko‘paytuvchi) hozir nechaga teng?",h:"Core Speed ÷ Bus Speed",t:'n',ok:function(v){return num(v)===40;},a:"40"},
+    {q:"Ona plata chipseti qaysi?",h:"Mainboard → Southbridge",t:'s',o:["— tanlang —","Z790","B660","H610","B550"],ok:function(v){return v==="B660";},a:"B660"},
+    {q:"Xotira samarali tezligi necha MT/s?",h:"DRAM Frequency × 2",t:'n',ok:function(v){var x=num(v);return x>=3180&&x<=3200;},a:"≈ 3200"},
+    {q:"Xotira modullari qaysi slotlarda?",h:"SPD → Slot #",t:'s',o:["— tanlang —","1 va 2","2 va 4","1 va 3","3 va 4"],ok:function(v){return v==="2 va 4";},a:"2 va 4"},
+    {q:"Xotira modullari XMP profilida ishlayaptimi?",h:"Memory ↔ SPD",t:'s',o:["— tanlang —","Ha, XMP-3200 da","Yo‘q, JEDEC 2666 da","Yo‘q, 2133 da"],ok:function(v){return v==="Ha, XMP-3200 da";},a:"Ha, XMP-3200 da"}
+  ];
+  var qw=document.getElementById('a01-q1');
+  if(qw){
+    var box=qw.querySelector('.a01-qs'), fb=qw.querySelector('.a01-fb'), rows=[];
+    Q.forEach(function(d,i){
+      var r=el('div','a01-q'); r.appendChild(el('div','', '<b>'+(i+1)+'.</b> '+d.q+'<small>Maslahat: '+d.h+'</small>'));
+      var inp; if(d.t==='s'){ inp=el('select'); d.o.forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='son'; }
+      inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]);
+    });
+    qw.querySelector('.a01-chk').addEventListener('click',function(){
+      var g=0, wrong=[]; rows.forEach(function(x,i){ var ok=x[2].ok(x[1].value); x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wrong.push((i+1)+'-savol: '+x[2].a); });
+      fb.className='fb show '+(g===Q.length?'ok':'no');
+      fb.innerHTML=(g===Q.length?':ik-ok: Ajoyib! Barcha '+g+' ta javob to‘g‘ri — siz CPU-Z oynasini servis ustasidek o‘qiyapsiz.':':ik-xato: To‘g‘ri: <b>'+g+' / '+Q.length+'</b>. Qayta qarang: '+wrong.join('; ')+'.');
+      score('a01-q1',g,Q.length,'CPU-Z maketi savollari');
+    });
+    qw.querySelector('.a01-rst').addEventListener('click',function(){ rows.forEach(function(x){ x[1].value=x[2].t==='s'?x[2].o[0]:''; x[0].classList.remove('ok','no'); }); fb.className='fb'; });
+  }
+
+  /* ---------- 2-topshiriq: hisob-kitob ---------- */
+  var C=[
+    {q:"Multiplier = 36, Bus Speed = 100 MHz. Core Speed (MHz) = ?",a:3600,tol:5},
+    {q:"Core Speed = 4700 MHz, Bus Speed = 100 MHz. Multiplier = ?",a:47,tol:0.2},
+    {q:"DDR4: DRAM Frequency = 1333 MHz. Samarali tezlik (MT/s) = ?",a:2666,tol:6},
+    {q:"DDR5: modul markirovkasi DDR5-6000. CPU-Z dagi DRAM Frequency (MHz) = ?",a:3000,tol:5},
+    {q:"Protsessorda 6 ta yadro, har biriga L2 = 1,25 MB. Jami L2 (MB, kasr bilan) = ?",a:7.5,tol:0.05}
+  ];
+  var cw=document.getElementById('a01-calc');
+  if(cw){
+    var cl=cw.querySelector('.a01-cl'), cfb=cw.querySelector('.a01-cfb'), cr=[];
+    C.forEach(function(d,i){ var r=el('div','a01-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); cl.appendChild(r); cr.push([r,inp,d]); });
+    cw.querySelector('.a01-cchk').addEventListener('click',function(){
+      var g=0; cr.forEach(function(x){ var v=num(x[1].value); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      cfb.className='fb show '+(g===C.length?'ok':'no');
+      cfb.innerHTML=g===C.length?':ik-ok: Hammasi to‘g‘ri! Formulalar: Core Speed = Multiplier × Bus; DDR samarali tezligi = DRAM Frequency × 2.':':ik-xato: To‘g‘ri: '+g+' / '+C.length+'. Eslatma: DDR uchun ×2 (yoki ÷2), L2 — har bir yadroga alohida, jami = yadrolar × hajm.';
+      score('a01-calc',g,C.length,'Chastota hisob-kitobi');
+    });
+  }
+
+  /* ---------- 6-topshiriq: texnik pasport ---------- */
+  var F=[["cpu","Protsessor (Name)","masalan, Intel Core i5-12400"],["sok","Soket (Package)","masalan, LGA1700"],["yo","Yadro / oqim","masalan, 6 / 12"],["mb","Ona plata (Model)","masalan, PRIME B660M-A D4"],["ch","Chipset (Southbridge)","masalan, B660"],["bd","BIOS sanasi","masalan, 2023"],["rt","RAM turi","DDR4"],["rs","RAM hajmi (GB)","16"],["rf","DRAM Frequency (MHz)","1596"],["rx","Modul imkoniyati (SPD, MT/s)","3200"],["kn","Kanal (Channel #)","Dual"],["sl","Band slotlar","2, 4"],["gp","Videokarta","masalan, RTX 3060 yoki Intel UHD"],["lw","PCIe kengligi (Current / Max)","x16 / x16"]];
+  var pw=document.getElementById('a01-pas');
+  if(pw){
+    var pg=pw.querySelector('.a01-pg'), out=pw.querySelector('.a01-pout'), I={};
+    F.forEach(function(f){ var l=el('label','',f[1]); var inp; if(f[0]==='kn'){ inp=el('select'); ['Dual','Single','Quad','—'].forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.placeholder=f[2]; }
+      l.appendChild(inp); pg.appendChild(l); I[f[0]]=inp; try{ var sv=localStorage.getItem('ktx26:a01-pas:'+f[0]); if(sv) inp.value=sv; }catch(e){}
+      inp.addEventListener('change',function(){ try{ localStorage.setItem('ktx26:a01-pas:'+f[0],inp.value); }catch(e){} }); });
+    pw.querySelector('.a01-pgo').addEventListener('click',function(){
+      var v=function(k){ return (I[k].value||'—').trim()||'—'; };
+      var s="TEXNIK PASPORT\n==============\n";
+      F.forEach(function(f){ s+=(f[1]+":                                   ").slice(0,32)+v(f[0])+"\n"; });
+      s+="\nAVTOMATIK TAHLIL\n----------------\n";
+      var rf=num(I.rf.value), rx=num(I.rx.value), n=0;
+      if(!isNaN(rf)&&!isNaN(rx)&&rx>0){ var eff=Math.round(rf*2); if(eff<rx*0.95){ s+="[!] Xotira "+eff+" MT/s da ishlayapti, imkoniyati "+rx+" MT/s. XMP/EXPO profilini yoqish tavsiya etiladi.\n"; n++; } else s+="[ok] Xotira o‘z imkoniyatida ishlayapti ("+eff+" MT/s).\n"; } else s+="[?] Xotira chastotasi tahlili uchun DRAM Frequency va SPD qiymatini kiriting.\n";
+      var sl=(I.sl.value.match(/\d/g)||[]).length;
+      if(I.kn.value==='Single'&&sl>=2){ s+="[!] "+sl+" ta modul bor, lekin rejim Single. Modullarni qo‘llanmadagi juft slotlarga (odatda A2 va B2) ko‘chiring.\n"; n++; }
+      else if(I.kn.value==='Single'&&sl===1){ s+="[i] Bitta modul — Single rejim tabiiy. Ikkinchi bir xil modul qo‘shilsa, Dual rejim o‘tkazuvchanlikni oshiradi.\n"; }
+      else if(I.kn.value==='Dual') s+="[ok] Ikki kanalli rejim.\n";
+      var lw=(I.lw.value.match(/x\s*(\d+)/gi)||[]).map(function(x){return parseInt(x.replace(/\D/g,''),10);});
+      if(lw.length===2){ if(lw[0]<lw[1]){ s+="[!] Videokarta x"+lw[0]+" da ishlayapti (imkoniyati x"+lw[1]+"). Kartani yuqori (CPU ga ulangan) x16 slotga ko‘chirish va kontaktlarni tekshirish kerak.\n"; n++; } else s+="[ok] PCIe kengligi to‘liq (x"+lw[0]+").\n"; }
+      s+="\nXulosa: "+(n?n+" ta kamchilik topildi — hisobotda tavsiya bering.":"jiddiy kamchilik topilmadi (kiritilgan ma’lumotlar bo‘yicha).")+"\n";
+      out.textContent=s;
+    });
+    pw.querySelector('.a01-pcp').addEventListener('click',function(){ var t=out.textContent; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('Pasport nusxalandi'); },function(){ if(window.KG) KG.toast('Brauzer nusxa olishga ruxsat bermadi — matnni qo‘lda belgilang'); }); }catch(e){} });
+  }
+
+  /* ---------- Boss ---------- */
+  var B=[
+    {t:"Xotira XMP-3600 o‘rniga standart 2133 MT/s da ishlayapti (XMP o‘chiq)",ok:true},
+    {t:"Ikki modul bitta kanal slotlarida — Single rejim",ok:true},
+    {t:"Videokarta x16 o‘rniga x4 rejimda (pastki slotda)",ok:true},
+    {t:"Protsessor yadrolari e’londagidan kam",ok:false},
+    {t:"L3 kesh 32 MB — bu protsessor uchun juda kam",ok:false},
+    {t:"Bus Speed 99.77 MHz — 100 MHz emas, shina nosoz",ok:false},
+    {t:"Current Link Speed 2.5 GT/s — videokarta buzilgan",ok:false}
+  ];
+  var bw=document.getElementById('a01-boss');
+  if(bw){
+    var bl=bw.querySelector('.a01-bl'), bfb=bw.querySelector('.a01-bfb'), cb=[];
+    B.forEach(function(d,i){ var l=el('label'); var c=el('input'); c.type='checkbox'; l.appendChild(c); l.appendChild(el('span','',d.t)); bl.appendChild(l); cb.push([l,c,d]); });
+    bw.querySelector('.a01-bchk').addEventListener('click',function(){
+      var g=0; cb.forEach(function(x){ var ok=x[1].checked===x[2].ok; x[0].classList.toggle('ok',ok&&x[2].ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      bfb.className='fb show '+(g===B.length?'ok':'no');
+      bfb.innerHTML=g===B.length?':ik-kubok: Tashxis aniq! Uchala nosozlik: <b>1)</b> BIOS da XMP/DOCP ni yoqish; <b>2)</b> modullarni A2 va B2 slotlarga (ona plata qo‘llanmasi bo‘yicha) ko‘chirish; <b>3)</b> videokartani yuqori PCIe x16 slotga o‘rnatish. Bus Speed’ning 99.77 bo‘lishi va idle’da past Link Speed — normal.':':ik-xato: '+g+' / '+B.length+' to‘g‘ri baholandi. Memory ↔ SPD ni, SPD dagi slot raqamlarini va Mainboard → Graphic Interface ni qayta solishtiring. Normal qiymatlarni nosozlik deb belgilamang.';
+      score('a01-boss',g,B.length,'Boss: sekin kompyuter tashxisi');
+    });
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"CPU-Z da Core Speed 4400 MHz, Bus Speed 100 MHz. Multiplier nechaga teng?","o":["44","4,4","440","22"],"a":0,"e":"Core Speed = Multiplier × Bus Speed → 4400 / 100 = 44."},
+   {"q":"Memory yorlig‘ida «Channel #: Single», SPD da Slot #1 va Slot #2 band. Eng ehtimolli sabab?","o":["Modullar bir kanal slotlariga qo‘yilgan","Protsessor nosoz","Videokarta drayveri eski","BIOS sanasi noto‘g‘ri"],"a":0,"e":"Ko‘p ona platalarda 1 va 2-slot bitta kanalga tegishli. Juftlik uchun odatda A2 va B2 (2 va 4) tavsiya etiladi."},
+   {"q":"Qaysi yorliq xotira modulining XMP profilini ko‘rsatadi?","o":["SPD","Memory","CPU","Graphics"],"a":0,"e":"SPD → Timings Table: JEDEC va XMP/EXPO profillari."},
+   {"q":"CPU-Z natijasini mijoz ma’lumotini internetga yubormasdan saqlashning to‘g‘ri yo‘li?","o":["About → Tools → Save Report (.TXT/.HTML)","Validate tugmasi","Bench → Submit","Ekranni telefonga suratga olish yetarli"],"a":0,"e":"Save Report fayl yaratadi; Validate esa ma’lumotni onlayn bazaga yuboradi."},
+   {"q":"PowerShell’da xotiraning hozir sozlangan tezligini qaysi xususiyat ko‘rsatadi?","o":["ConfiguredClockSpeed","Capacity","BankLabel","MaxClockSpeed"],"a":0,"e":"Win32_PhysicalMemory: Speed — modul imkoniyati, ConfiguredClockSpeed — joriy sozlama."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter qurilmalarini identifikatsiya qilish nima uchun kerak?</summary><p>To‘g‘ri drayver, mos ehtiyot qism yoki yangilash (upgrade) tanlash, kafolat va ta’mir hujjatlarini rasmiylashtirish, hamda e’lon qilingan konfiguratsiyani tekshirish uchun. Texnik holatni baholash ham aniq identifikatsiyadan boshlanadi.</p></details>
+    <details class="qa"><summary>CPU-Z ning asosiy yorliqlarini va har birining vazifasini ayting.</summary><p>CPU — protsessor; Caches — kesh pog‘onalari; Mainboard — ona plata, chipset, BIOS, PCIe; Memory — xotiraning joriy rejimi; SPD — har bir slotdagi modul va profillar; Graphics — videokarta; Bench — tezlik testi; About — hisobot va vositalar.</p></details>
+    <details class="qa"><summary>Core Speed, Multiplier va Bus Speed qanday bog‘langan?</summary><p>Core Speed = Multiplier × Bus Speed. Bus Speed odatda ~100 MHz, protsessor yuklamaga qarab multiplikatorni o‘zgartiradi.</p></details>
+    <details class="qa"><summary>Nega DRAM Frequency modul markirovkasidan ikki barobar kichik?</summary><p>DDR xotira har takt signalining ikkala chetida ma’lumot uzatadi. CPU-Z haqiqiy takt chastotasini (MHz), markirovka esa samarali tezlikni (MT/s) ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Memory va SPD yorliqlari orasidagi farq nima va undan qanday foydalaniladi?</summary><p>Memory — xotira hozir qanday ishlayapti, SPD — modul nimaga qodir. Joriy chastota SPD dagi XMP/EXPO profilidan sezilarli past bo‘lsa — profil o‘chiq.</p></details>
+    <details class="qa"><summary>Single va Dual kanal rejimining farqi nimada?</summary><p>Dual rejimda xotira kontrolleri ikki modul bilan parallel ishlaydi va o‘tkazuvchanlik deyarli ikki barobar oshadi. Modullar noto‘g‘ri slotlarda bo‘lsa, ular Single rejimda ishlashi mumkin.</p></details>
+    <details class="qa"><summary>Graphic Interface’dagi Current Link Width va Link Speed nimani bildiradi?</summary><p>Width — videokartaga ajratilgan PCIe liniyalar soni (x16, x8, x4), Speed — liniya tezligi (GT/s). Speed bo‘sh turganda pasayishi normal, Width esa maksimaldan kam bo‘lmasligi kerak.</p></details>
+    <details class="qa"><summary>CPU-Z ma’lumotlarini qaysi Windows vositalari bilan tasdiqlash mumkin?</summary><p>msinfo32 (System Summary), Task Manager (Performance), Device Manager, dxdiag va PowerShell’dagi <code>Get-CimInstance Win32_Processor / Win32_BaseBoard / Win32_BIOS / Win32_PhysicalMemory</code>.</p></details>
+    <details class="qa"><summary>Nima uchun diagnostika dasturlarini faqat rasmiy saytdan yuklash kerak?</summary><p>Mashhur utilitalar nomi ostida zararli yoki reklama dasturlari tarqatiladi. Rasmiy sayt (CPU-Z uchun cpuid.com) va portativ versiya mijoz tizimiga ortiqcha narsa qo‘shmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«CPU-Z dasturi va protsessor parametrlarini aniqlash»</b> (2 soat). Variantingiz bo‘yicha tadqiqot o‘tkazing: CPU-Z ekran rasmlari, texnik pasport va 1 sahifalik tahliliy xulosa tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uydagi kompyuter yoki noutbuk: to‘liq texnik pasport (CPU, Mainboard, Memory, SPD, Graphics) va xotira XMP holati bo‘yicha xulosa.",
+   "Ikki xil kompyuter (masalan, kafedra va uy) protsessorlarini CPU-Z bo‘yicha solishtiring: soket, yadro/oqim, kesh, texnologik jarayon, TDP.",
+   "CPU-Z → Bench yorlig‘ida Single Thread va Multi Thread natijalarini o‘lchang; nima uchun ko‘p oqimli natija yadrolar sonidan kamroq marta katta ekanini tushuntiring.",
+   "Bo‘sh turgan va yuklama ostidagi (Bench → Stress CPU) Core Speed, Multiplier va Core Voltage qiymatlarini 1 daqiqa davomida kuzating; jadval va xulosa.",
+   "Noutbukni elektr tarmog‘idan uzib (batareyada) va ulab CPU-Z dagi chastotalarni solishtiring; Windows energiya rejimi ta’sirini tushuntiring.",
+   "SPD yorlig‘i bo‘yicha xotira modullaringizning JEDEC va XMP/EXPO profillari jadvalini tuzing; taymingilar (CL-tRCD-tRP-tRAS) ma’nosini yozing.",
+   "Ona platangiz modelini aniqlab, ishlab chiqaruvchi saytidan qo‘llab-quvvatlanadigan protsessorlar ro‘yxati (CPU Support List) va eng so‘nggi BIOS sanasini toping; o‘zingizdagi BIOS bilan solishtiring.",
+   "PowerShell’da Win32_Processor, Win32_BaseBoard, Win32_BIOS, Win32_PhysicalMemory natijalarini oling va CPU-Z bilan solishtirish jadvalini tuzing (kamida 8 parametr).",
+   "Intel va AMD protsessorli ikki kompyuterning CPU yorlig‘idagi Instructions qatorini solishtiring; umumiy va farqli buyruqlar to‘plamlarini izohlang.",
+   "Kafedra kompyuter xonasidagi 5 ta kompyuter bo‘yicha qisqa inventarizatsiya jadvalini tuzing (CPU, RAM hajmi va rejimi, videokarta) va eng zaif kompyuterni aniqlang.",
+   "Mainboard → Graphic Interface qiymatlarini bo‘sh turganda va 3D yuklama (o‘yin yoki GPU testi) paytida yozib oling; Link Speed o‘zgarishini tushuntiring.",
+   "Telefon uchun CPU-Z (Android) ilovasi bilan smartfoningiz SoC, yadrolar va xotira ma’lumotlarini aniqlang; shaxsiy kompyuter bilan farqlarini yozing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>CPU-Z ekran rasmlari to‘liq va o‘qiladigan, variant talablari bajarilgan</td><td>2</td></tr>
+    <tr><td>Qiymatlar to‘g‘ri talqin qilingan (MHz/MT/s, kanal, kesh, PCIe)</td><td>1</td></tr>
+    <tr><td>Kamida ikki manba bilan solishtirish (msinfo32, Task Manager yoki PowerShell)</td><td>1</td></tr>
+    <tr><td>Texnik holat bo‘yicha asoslangan xulosa va tavsiyalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval identifikatsiya</b>Ta’mir, drayver va yangilash — bari aniq model va parametrlarni bilishdan boshlanadi.</div>
+    <div><b>CPU-Z — servis stetoskopi</b>CPU, kesh, ona plata, BIOS, xotira, SPD va videokarta bir oynada.</div>
+    <div><b>Ikki formula</b>Core Speed = Multiplier × Bus Speed; DDR tezligi = DRAM Frequency × 2.</div>
+    <div><b>Memory ↔ SPD</b>Joriy rejim va modul imkoniyati farqi — XMP/EXPO o‘chiqligining belgisi.</div>
+    <div><b>Kanal va slotlar</b>Ikki modul — Dual bo‘lishi kerak; qaysi slot bandligini SPD ko‘rsatadi.</div>
+    <div><b>PCIe kengligi</b>Videokarta Link Width maksimal bo‘lsin; Link Speed idle’da pasayishi normal.</div>
+    <div><b>Ikki manba qoidasi</b>Natijani msinfo32, Task Manager yoki PowerShell bilan tasdiqlang.</div>
+    <div><b>Servis odobi</b>Rasmiy sayt, portativ versiya, mijoz roziligisiz Validate yo‘q.</div>
+  </div>
+</section>

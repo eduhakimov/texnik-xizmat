@@ -1,0 +1,475 @@
+<!--meta
+{
+  "lead": "Windows o‘rnatildi, lekin Internet yo‘q, ovoz chiqmaydi, ekran «xira» — Device Manager’da sariq uchburchaklar. Bugun drayver nima ekanini, qurilmani <b>Hardware ID (VEN/DEV)</b> bo‘yicha aniqlashni, xato kodlarini (10, 22, 28, 43…) o‘qishni, drayverni o‘rnatish, yangilash va orqaga qaytarishni, <b>pnputil</b> bilan zaxira qilishni va universal paketlardan xavfsiz foydalanishni o‘rganasiz.",
+  "goals": [
+    "Device Manager’da muammoli qurilmalarni topib, xato kodlari bo‘yicha sababini aniqlay olasiz",
+    "qurilmani Hardware ID (VEN/DEV) bo‘yicha aniqlab, to‘g‘ri drayverni tanlay olasiz",
+    "drayverni turli usullarda o‘rnata, yangilay, orqaga qaytara va o‘chira olasiz",
+    "pnputil va DISM yordamida drayverlarni eksport qilib, qayta o‘rnatishdan keyin tiklay olasiz",
+    "universal drayver paketlaridan xavfsiz foydalanish qoidalarini qo‘llay olasiz",
+    "Device Manager simulyatorida 6 xil nosozlikni to‘g‘ri usul bilan bartaraf eta olasiz"
+  ],
+  "z": "Avval ID, keyin drayver",
+  "pyto": "Drayverni nom bo‘yicha emas, <b>Hardware ID</b> bo‘yicha qidiring. «Ethernet Controller» degan nom hech narsa demaydi, <code>PCI\\VEN_10EC&amp;DEV_8168</code> esa aniq chip va aniq drayverni ko‘rsatadi."
+}
+-->
+<div class="hook"><b class="q">Internetsiz qolgan kompyuterga Internet drayverini qanday yuklab olasiz?</b><p>Toza o‘rnatishdan keyin kompyuterda tarmoq kartasi drayveri yo‘q: Wi-Fi ham, kabel ham ishlamaydi. Drayverni yuklab olish uchun esa Internet kerak — «tovuq va tuxum» muammosi. Tajribali usta buni oldindan biladi: qayta o‘rnatishdan <b>oldin</b> drayverlarni <code>pnputil /export-driver</code> bilan fleshkaga saqlaydi yoki telefonni USB orqali «modem» qilib ulaydi. Bugun ana shunday professional odatlarni shakllantiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Drayver (driver)","d":"Operatsion tizim va qurilma orasidagi «tarjimon» dastur. Usiz Windows qurilmani taniydi-yu, u bilan ishlay olmaydi."},
+   {"t":"Device Manager (devmgmt.msc)","d":"Windows’dagi qurilmalar va ularning drayverlarini boshqarish vositasi. Win+X → Device Manager."},
+   {"t":"Hardware ID","d":"Qurilmaning identifikatori: PCI\\VEN_10EC&DEV_8168&SUBSYS_…&REV_… — VEN (ishlab chiqaruvchi) va DEV (qurilma) kodlari drayverni aniq tanlashga imkon beradi."},
+   {"t":"INF fayl","d":"Drayver paketining «pasporti»: qaysi Hardware ID’larga mo‘ljallangani, qaysi fayllarni qayerga nusxalashi yozilgan matnli fayl."},
+   {"t":"Driver Store","d":"Windows’ning ishonchli drayverlar ombori. pnputil drayverlarni shu yerga qo‘shadi, eksport qiladi va o‘chiradi."},
+   {"t":"Code 28","d":"«The drivers for this device are not installed» — drayver o‘rnatilmagan. Ko‘pincha «Other devices» ro‘yxatida."},
+   {"t":"Code 43","d":"«Windows has stopped this device because it has reported problems» — qurilma yoki drayver xato haqida xabar bergan. Videokarta va USB’da ko‘p uchraydi."},
+   {"t":"Roll Back Driver","d":"Drayverni oldingi versiyasiga qaytarish. Yangilanishdan keyin muammo paydo bo‘lsa — birinchi davo."},
+   {"t":"Raqamli imzo","d":"Drayverning ishlab chiqaruvchidan kelgani va o‘zgartirilmaganini tasdiqlovchi imzo. 64-bit Windows yadro drayverlari imzolangan bo‘lishi shart."},
+   {"t":"Universal drayver paketi","d":"Ko‘p qurilmalar uchun drayverlar to‘plami va o‘rnatuvchi (masalan, ochiq kodli Snappy Driver Installer Origin). Qulay, lekin ehtiyotkorlik talab qiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Qurilma drayverlarini Device Manager, Windows Update, ishlab chiqaruvchi paketlari, pnputil va universal paketlar yordamida o‘rnatish, yangilash, orqaga qaytarish va zaxiralash; drayver bilan bog‘liq nosozliklarni xato kodlari va Hardware ID asosida aniqlab bartaraf etish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter yoki VM; Device Manager, Windows Update, PowerShell / buyruq satri (administrator): <code>pnputil</code>, <code>DISM</code>; ishlab chiqaruvchilarning drayver paketlari; ixtiyoriy — Snappy Driver Installer Origin (ochiq kodli, oflayn paketlar bilan); USB fleshka (drayverlar zaxirasi uchun).</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> Drayverlarni o‘zgartirishdan oldin <b>tiklash nuqtasi</b> yarating. <b>2.</b> Drayverlarni faqat ishlab chiqaruvchi (noutbuk yoki anakart, chip ishlab chiqaruvchisi) saytidan yoki Windows Update’dan oling. <b>3.</b> «Barcha drayverlaringizni bir bosishda yangilaydi» degan noma’lum dasturlarni o‘rnatmang — ular ko‘pincha reklama yoki zararli dastur tarqatadi. <b>4.</b> Universal paketlarda faqat kerakli qurilmalarni belgilang, qo‘shimcha dastur takliflarini rad eting. <b>5.</b> BIOS/UEFI yoki firmware yangilanishlarini drayver bilan adashtirmang — ular alohida, ehtiyotkorlik bilan bajariladi.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Xato kodlari jadvali va Hardware ID tuzilishi bilan tanishing (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: haqiqiy kompyuterda Device Manager’ni tahlil qiling, yashirin qurilmalarni ko‘rsating, bitta qurilmaning Hardware ID sini yozib oling.</li>
+    <li>Namunaviy topshiriq 2: drayverlarni zaxiralang (pnputil yoki DISM) va o‘rnatish usullarini sinang.</li>
+    <li>Device Manager simulyatorida 6 ta nosozlikni bartaraf eting.</li>
+    <li>Mustaqil topshiriqlar (7 ta) va Boss level.</li>
+    <li>Hisobotni tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; Device Manager’ning boshlang‘ich holati (ekran rasmi, muammoli qurilmalar va kodlari)</li>
+    <li data-pts="1">Kamida 3 ta qurilmaning Hardware ID si va VEN/DEV bo‘yicha aniqlangan ishlab chiqaruvchisi</li>
+    <li data-pts="1">Drayverlar zaxirasi: ishlatilgan buyruq va natija (papka tarkibi)</li>
+    <li data-pts="1">Simulyatordagi 6 ta nosozlik: har biri uchun kod, sabab va qo‘llangan usul</li>
+    <li data-pts="1">Xulosa: «Search automatically» nima uchun har doim ham yordam bermaydi (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Device Manager’dagi asosiy xato kodlari</div>
+  <table><thead><tr><th>Kod</th><th>Xabar (qisqa)</th><th>Odatiy sabab</th><th>Birinchi harakat</th></tr></thead><tbody>
+    <tr><td>10</td><td>This device cannot start</td><td>drayver buzilgan yoki mos emas, qurilma ishga tushmadi</td><td>drayverni yangilash yoki o‘chirib qayta o‘rnatish</td></tr>
+    <tr><td>22</td><td>This device is disabled</td><td>qurilma qo‘lda o‘chirilgan</td><td>Enable device</td></tr>
+    <tr><td>28</td><td>The drivers for this device are not installed</td><td>drayver yo‘q</td><td>Hardware ID bo‘yicha drayver topib o‘rnatish</td></tr>
+    <tr><td>31</td><td>This device is not working properly…</td><td>drayver yuklanmadi</td><td>drayverni qayta o‘rnatish</td></tr>
+    <tr><td>39</td><td>Windows cannot load the device driver…</td><td>drayver fayli buzilgan yoki yo‘q</td><td>o‘chirib, qayta o‘rnatish</td></tr>
+    <tr><td>43</td><td>Windows has stopped this device…</td><td>qurilma xato haqida xabar bergan: nosoz drayver yangilanishi, apparat yoki ulanish</td><td>Roll Back; USB’da — qayta ulash, boshqa port</td></tr>
+    <tr><td>45</td><td>Currently, this hardware device is not connected</td><td>qurilma hozir ulanmagan (yashirin ro‘yxat)</td><td>odatda harakat shart emas</td></tr>
+    <tr><td>52</td><td>Windows cannot verify the digital signature…</td><td>imzosiz yoki buzilgan drayver</td><td>imzolangan rasmiy drayver o‘rnatish</td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 660 130" role="img" aria-label="Hardware ID tuzilishi">
+      <text x="330" y="40" text-anchor="middle" font-family="Fira Code, monospace" font-size="17" fill="#E8F6EE">PCI\<tspan fill="#FACC15">VEN_10EC</tspan>&amp;<tspan fill="#4ADE80">DEV_8168</tspan>&amp;<tspan fill="#60A5FA">SUBSYS_86771043</tspan>&amp;<tspan fill="#FB923C">REV_15</tspan></text>
+      <g font-size="11.5" text-anchor="middle">
+        <text x="160" y="80" fill="#FACC15">VEN — ishlab chiqaruvchi</text><text x="160" y="96" fill="#A7C7B5">10EC = Realtek</text>
+        <text x="300" y="80" fill="#4ADE80">DEV — chip modeli</text><text x="300" y="96" fill="#A7C7B5">8168 = Gigabit Ethernet</text>
+        <text x="450" y="80" fill="#60A5FA">SUBSYS — plata/OEM</text><text x="450" y="96" fill="#A7C7B5">qaysi plataga o‘rnatilgan</text>
+        <text x="580" y="80" fill="#FB923C">REV — reviziya</text><text x="580" y="96" fill="#A7C7B5">chip versiyasi</text>
+      </g>
+    </svg>
+    <figcaption>13.1-rasm. Hardware ID: drayver qidirishda eng muhimi — VEN va DEV juftligi. USB qurilmalarda shunga o‘xshash VID va PID ishlatiladi.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"«The best drivers for your device are already installed» xabari drayver albatta eng yangi va to‘g‘ri ekanini bildiradi.","a":false,"e":"Bu faqat Windows o‘zi biladigan manbalarda (Driver Store, Windows Update) yaxshirog‘i yo‘qligini bildiradi. Ishlab chiqaruvchi saytida yangisi bo‘lishi mumkin."},
+   {"s":"Code 22 qurilmasini tuzatish uchun drayverni qayta o‘rnatish shart.","a":false,"e":"Code 22 — qurilma o‘chirilgan. «Enable device» yetarli."},
+   {"s":"VEN_8086 — Intel kompaniyasining PCI ishlab chiqaruvchi kodi.","a":true,"e":"Boshqa misollar: 10DE — NVIDIA, 1002 — AMD/ATI grafika, 10EC — Realtek."},
+   {"s":"pnputil /export-driver * D:\\Drv buyrug‘i barcha uchinchi tomon drayverlarini D:\\Drv ga nusxalaydi.","a":true,"e":"Qayta o‘rnatishdan keyin pnputil /add-driver D:\\Drv\\*.inf /subdirs /install bilan tiklanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Drayverlar bilan ishlash" data-sub="13.1-mavzu">
+  <h2>Qurilma drayverlarini o‘rnatish, yangilash va muammolarini bartaraf etish. (Device Manager va universal paketlar misolida)</h2>
+  <p class="lead-p">Avval Device Manager’ni «o‘qish», keyin drayver o‘rnatishning beshta usuli va zaxira. So‘ng simulyatorda olti xil nosozlik.</p>
+
+  <h3>Namunaviy topshiriq 1. Device Manager’ni tahlil qilish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Oching</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager yoki <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>. Muammoli qurilmalar avtomatik ochilgan toifada sariq uchburchak (!) bilan; o‘chirilgan qurilmalar — pastga qaragan strelka bilan. Drayveri yo‘q qurilmalar ko‘pincha <b>Other devices</b> ichida.</p></li>
+    <li><div class="st-title">Yashirin qurilmalarni ko‘rsating</div><p>View → <b>Show hidden devices</b>. Hozir ulanmagan (Code 45) va eski qurilmalar xira ko‘rinadi — ular orasida eski, keraksiz drayverlar ham bo‘ladi.</p></li>
+    <li><div class="st-title">Holat kodini o‘qing</div><p>Qurilmani ikki marta bosing → General → <b>Device status</b>: xabar va kod (masalan, «(Code 28)»). Kod — tashxisning kaliti.</p></li>
+    <li><div class="st-title">Hardware ID ni oling</div><p>Details → Property: <b>Hardware Ids</b>. Eng uzun qatorni o‘ng tugma → Copy. VEN va DEV kodlari bo‘yicha ishlab chiqaruvchi saytidan drayver qidiring.</p></li>
+    <li><div class="st-title">Drayver ma’lumoti</div><p>Driver varag‘i: Driver Provider, Driver Date, Driver Version, Digital Signer va tugmalar: <b>Update Driver</b>, <b>Roll Back Driver</b> (faqat oldingi versiya saqlangan bo‘lsa faol), <b>Disable Device</b>, <b>Uninstall Device</b>.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt — buyruq satridan tahlil</span></div><pre>C:\&gt; pnputil /enum-devices /problem
+C:\&gt; pnputil /enum-drivers
+C:\&gt; powershell -command "Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'"</pre></div>
+
+  <h3>Namunaviy topshiriq 2. O‘rnatish usullari va zaxira</h3>
+  <div class="tabs">
+    <div class="tab" data-label="1. Windows Update">
+      <p>Sozlamalar → Windows Update → Kengaytirilgan parametrlar → <b>Ixtiyoriy yangilanishlar</b> → Drayver yangilanishlari. Microsoft tomonidan sinovdan o‘tgan, xavfsiz manba. Yangi chiqqan qurilmalar uchun eng so‘nggi versiya bo‘lmasligi mumkin.</p>
+    </div>
+    <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
+      <p>Noutbuk yoki anakart modeli bo‘yicha ishlab chiqaruvchining «Support / Drivers» sahifasidan OT versiyangizga mos paket (setup.exe). Tartib: avval <b>chipset</b>, keyin grafika, tarmoq, audio va qolganlari. Videokarta drayverlari — chip ishlab chiqaruvchisi saytidan.</p>
+    </div>
+    <div class="tab" data-label="3. INF papkadan">
+      <p>Device Manager → qurilma → Update driver → <b>Browse my computer for drivers</b> → INF fayllar joylashgan papka, «Include subfolders». Windows Hardware ID’ga mos INF ni o‘zi topadi. Mos INF bo‘lmasa: «Windows could not find drivers for your device».</p>
+    </div>
+    <div class="tab" data-label="4. pnputil">
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>rem Qayta o‘rnatishdan OLDIN: uchinchi tomon drayverlarini zaxiralash
+C:\&gt; pnputil /export-driver * D:\DriversBackup
+
+rem yoki DISM bilan:
+C:\&gt; dism /online /export-driver /destination:D:\DriversBackup
+
+rem Qayta o‘rnatishdan KEYIN: papkadagi barcha drayverlarni qo‘shish va o‘rnatish
+C:\&gt; pnputil /add-driver D:\DriversBackup\*.inf /subdirs /install
+
+rem Keraksiz drayverni ombordan o‘chirish (nomini /enum-drivers dan oling)
+C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
+    </div>
+    <div class="tab" data-label="5. Universal paket">
+      <p><b>Snappy Driver Installer Origin</b> — ochiq kodli, oflayn drayver paketlari bilan ishlaydi (Internetsiz kompyuter uchun qulay). Qoidalar: rasmiy saytidan yuklash; ishga tushgach <b>tiklash nuqtasi</b> belgisini yoqish; faqat «not installed» yoki «newer available» qurilmalarni belgilash; o‘rnatilgandan keyin Device Manager’da tekshirish. Ba’zi boshqa universal paketlar o‘rnatish paytida qo‘shimcha (reklama) dasturlarni taklif qiladi — har bir belgini o‘qing va keraksizini olib tashlang.</p>
+    </div>
+  </div>
+
+  <h3>Laboratoriya: Device Manager simulyatori</h3>
+  <p>Talabalar turar joyidagi kompyuterda 6 ta muammo. Daraxtdan qurilmani tanlang, holatini va Hardware ID sini o‘qing, so‘ng to‘g‘ri amalni bajaring. Ta’mirlash fleshkasida drayver papkalari bor: <code>D:\Drivers\Audio</code>, <code>Chipset</code>, <code>GPU</code>, <code>LAN</code>, <code>WiFi</code>. Kompyuterda Internet yo‘q (LAN drayveri o‘rnatilmagan). Noto‘g‘ri amal ham natija beradi — xabarlarni diqqat bilan o‘qing.</p>
+  <div class="card" id="a13-dm">
+    <style>
+      #a13-dm .a13-win{border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--text);overflow:hidden}
+      #a13-dm .a13-tb{display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+      #a13-dm .a13-tb button{font:12px "Segoe UI",system-ui,sans-serif;padding:4px 8px;border-radius:5px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);cursor:pointer}
+      #a13-dm .a13-tb button:disabled{opacity:.4;cursor:default}
+      #a13-dm .a13-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+      @media (max-width:720px){#a13-dm .a13-g{grid-template-columns:minmax(0,1fr)}}
+      #a13-dm .a13-tree{padding:8px;max-height:380px;overflow:auto;border-right:1px solid var(--line)}
+      #a13-dm .a13-cat{font-weight:600;margin-top:4px}
+      #a13-dm .a13-dev{padding:2px 6px 2px 22px;border-radius:4px;cursor:pointer;display:flex;gap:6px;align-items:center}
+      #a13-dm .a13-dev:hover{background:rgba(255,255,255,.06)}
+      #a13-dm .a13-dev.sel{background:rgba(96,165,250,.25)}
+      #a13-dm .a13-ic{display:inline-flex;width:15px;height:15px;border-radius:3px;align-items:center;justify-content:center;font:700 11px var(--f-mono);flex:none}
+      #a13-dm .a13-ic.w{background:#FACC15;color:#111;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:3px}
+      #a13-dm .a13-ic.d{background:#94A3B8;color:#111}
+      #a13-dm .a13-ic.o{background:rgba(74,222,128,.25);color:var(--ok)}
+      #a13-dm .a13-pr{padding:10px 12px;min-width:0}
+      #a13-dm .a13-pr code{word-break:break-all}
+      #a13-dm .a13-st{padding:8px 10px;border-radius:8px;background:var(--surface-2);margin:6px 0;font-size:12.5px}
+      #a13-dm .a13-dlg{margin-top:8px;padding:10px;border:1px solid var(--info);border-radius:8px;display:none}
+      #a13-dm .a13-dlg.on{display:block}
+      #a13-dm .a13-dlg button{margin:3px 4px 3px 0}
+      #a13-dm .a13-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);display:none;line-height:1.5}
+      #a13-dm .a13-msg.on{display:block}
+      #a13-dm .a13-task{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #a13-dm .a13-task ul{margin:6px 0 0;padding:0}
+      #a13-dm .a13-task li{list-style:none;margin:3px 0}
+      #a13-dm .a13-task li:before{content:"○ "}
+      #a13-dm .a13-task li.ok{color:var(--ok)}
+      #a13-dm .a13-task li.ok:before{content:"✓ "}
+      #a13-dm select{font:inherit;padding:4px 6px;border-radius:5px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);max-width:100%}
+    </style>
+    <div class="a13-win">
+      <div class="a13-tb">
+        <button type="button" data-a="upd">Update driver</button>
+        <button type="button" data-a="rb">Roll Back</button>
+        <button type="button" data-a="en">Enable</button>
+        <button type="button" data-a="dis">Disable</button>
+        <button type="button" data-a="un">Uninstall device</button>
+        <button type="button" data-a="scan">Scan for hardware changes</button>
+        <button type="button" data-a="phys">Fizik: qayta ulash</button>
+      </div>
+      <div class="a13-g"><div class="a13-tree"></div><div class="a13-pr">Qurilmani tanlang.</div></div>
+    </div>
+    <div class="a13-msg"></div>
+    <div class="a13-task"><b>Tuzatilgan qurilmalar</b> <span class="a13-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span><ul class="a13-tl"></ul></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-dm'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var D, sel=null, pending=null;
+    function init(){
+      D=[
+        {id:'lan',cat:'Other devices',name:'Ethernet Controller',fix:'Realtek PCIe GbE Family Controller',fcat:'Network adapters',code:28,hw:'PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15',folder:'LAN',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'me',cat:'Other devices',name:'PCI Simple Communications Controller',fix:'Intel(R) Management Engine Interface',fcat:'System devices',code:28,hw:'PCI\\VEN_8086&DEV_7AE8&SUBSYS_86941043&REV_11',folder:'Chipset',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'wifi',cat:'Network adapters',name:'Wireless LAN Adapter',code:22,hw:'PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A',drv:'Intel · imzolangan',st:'This device is disabled. (Code 22)'},
+        {id:'gpu',cat:'Display adapters',name:'NVIDIA GeForce (namuna)',code:43,hw:'PCI\\VEN_10DE&DEV_2487&SUBSYS_87A01043&REV_A1',drv:'Yangi versiya (kecha yangilangan); oldingi versiya saqlangan',rb:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'aud',cat:'Sound, video and game controllers',name:'High Definition Audio Device',code:10,hw:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438694',drv:'Buzilgan fayl (oxirgi o‘rnatish uzilib qolgan)',st:'This device cannot start. (Code 10)'},
+        {id:'usb',cat:'Universal Serial Bus controllers',name:'Unknown USB Device (Device Descriptor Request Failed)',code:43,hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',drv:'—',phys:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'kb',cat:'Keyboards',name:'HID Keyboard Device',code:0,hw:'HID\\VID_046D&PID_C31C',drv:'Microsoft · imzolangan',st:'This device is working properly.'},
+        {id:'dsk',cat:'Disk drives',name:'NVMe SSD 512 GB',code:0,hw:'SCSI\\DiskNVMe____SSD_512GB',drv:'Microsoft · imzolangan',st:'This device is working properly.'}
+      ];
+      D.forEach(function(d){ d.ok=d.code===0; d.unin=false; });
+      sel=null; pending=null; $('.a13-msg').className='a13-msg'; draw();
+    }
+    var NAMES={lan:'Ethernet Controller (Code 28)',me:'PCI Simple Communications Controller (Code 28)',wifi:'Wireless LAN Adapter (Code 22)',gpu:'Videokarta (Code 43)',aud:'Audio qurilma (Code 10)',usb:'Unknown USB Device (Code 43)'};
+    function dev(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; return null; }
+    function msg(cls,h){ var m=$('.a13-msg'); m.className='a13-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=h; }
+    function solve(d,name,cat){ d.code=0; d.ok=true; if(name) d.name=name; if(cat) d.cat=cat; d.st='This device is working properly.'; }
+    function draw(){
+      var cats={}; D.forEach(function(d){ if(d.unin) return; (cats[d.cat]=cats[d.cat]||[]).push(d); });
+      var h='<div class="a13-cat">:ik-kompyuter: DESKTOP-TX07</div>';
+      Object.keys(cats).sort().forEach(function(c){ h+='<div class="a13-cat">▾ '+c+'</div>'; cats[c].forEach(function(d){
+        var ic=d.code===22?'<span class="a13-ic d">↓</span>':(d.code?'<span class="a13-ic w">!</span>':'<span class="a13-ic o">✓</span>');
+        h+='<div class="a13-dev'+(sel===d.id?' sel':'')+'" data-id="'+d.id+'">'+ic+'<span>'+d.name+'</span></div>'; }); });
+      $('.a13-tree').innerHTML=h;
+      var d=sel?dev(sel):null, pr=$('.a13-pr');
+      if(!d||d.unin){ pr.innerHTML='Qurilmani tanlang.'; }
+      else pr.innerHTML='<b>'+d.name+'</b><div class="a13-st"><b>Device status:</b> '+d.st+'</div><div><small>Hardware Ids:</small><br><code>'+d.hw+'</code></div><div style="margin-top:6px"><small>Driver:</small> '+d.drv+'</div><div class="a13-dlg"></div>';
+      var n=0, li=''; Object.keys(NAMES).forEach(function(k){ var x=dev(k), ok=x&&x.ok&&!x.unin; if(ok) n++; li+='<li class="'+(ok?'ok':'')+'">'+NAMES[k]+'</li>'; });
+      $('.a13-tl').innerHTML=li; $('.a13-sc').textContent=n+' / 6'+(n===6?' ✓':'');
+      var tb=w.querySelectorAll('.a13-tb button'); tb.forEach(function(b){ var a=b.getAttribute('data-a'); b.disabled=(a!=='scan'&&!d)||(a==='rb'&&d&&!d.rb); });
+    }
+    function dialog(h){ var g=w.querySelector('.a13-dlg'); if(!g) return; g.className='a13-dlg on'; g.innerHTML=h; }
+    $('.a13-tree').addEventListener('click',function(e){ var r=e.target.closest('.a13-dev'); if(!r) return; sel=r.getAttribute('data-id'); draw(); });
+    w.querySelector('.a13-tb').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b||b.disabled) return; var a=b.getAttribute('data-a'), d=sel?dev(sel):null;
+      if(a==='scan'){ var any=false; D.forEach(function(x){ if(x.unin){ x.unin=false; any=true; if(x.id==='aud'&&x.purge){ solve(x,'Realtek High Definition Audio'); x.drv='Toza o‘rnatilgan · imzolangan'; msg('ok',':ik-ok: Audio qurilma qayta topildi va drayver Driver Store’dagi toza nusxadan o‘rnatildi. Code 10 yo‘qoldi.'); } else if(x.id==='aud'){ x.code=10; x.st='This device cannot start. (Code 10)'; msg('warn','Qurilma qayta topildi, lekin <b>xuddi o‘sha buzilgan drayver</b> qayta ulandi. Uninstall oynasida «Attempt to remove the driver for this device» belgisini qo‘yish kerak edi.'); } else { msg('info','Qurilma qayta topildi, holati o‘zgarmadi.'); } } }); if(!any) msg('info','Apparat o‘zgarishlari topilmadi.'); draw(); return; }
+      if(!d) return;
+      if(a==='en'){ if(d.code===22){ solve(d); d.drv='Intel · imzolangan'; msg('ok',':ik-ok: Wi-Fi adapteri yoqildi. Code 22 — faqat «o‘chirilgan» degani edi, drayverga tegish shart emas edi.'); } else msg('info','Qurilma allaqachon yoqilgan.'); draw(); return; }
+      if(a==='dis'){ if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan qurilmani o‘chirish — yangi muammo yaratish. Simulyator buni qilmaydi.'); return; } d.code=22; d.ok=false; d.st='This device is disabled. (Code 22)'; msg('info','Qurilma o‘chirildi (Code 22).'); draw(); return; }
+      if(a==='rb'){ if(d.id==='gpu'){ solve(d); d.rb=false; d.drv='Oldingi barqaror versiya'; msg('ok',':ik-ok: Roll Back bajarildi: videokarta oldingi drayver bilan ishlayapti. Keyingi yangilanishni ishlab chiqaruvchi saytidan, toza o‘rnatish bilan qilib ko‘ring.'); } draw(); return; }
+      if(a==='phys'){ if(d.phys){ solve(d,'USB Mass Storage Device','Universal Serial Bus controllers'); d.hw='USB\\VID_0781&PID_5583&REV_0100'; d.drv='Microsoft · imzolangan'; msg('ok',':ik-ok: Fleshka orqa paneldagi portga ulanganda o‘zini to‘g‘ri tanishtirdi. Muammo drayverda emas, old panel ulanishida edi (9-laboratoriyani eslang).'); } else msg('info','Bu qurilmani fizik qayta ulash holatini o‘zgartirmadi.'); draw(); return; }
+      if(a==='un'){ dialog('<b>Uninstall Device</b><br><label><input type="checkbox" class="a13-pg"> Attempt to remove the driver for this device</label><br><button type="button" class="btn sm primary a13-uok">Uninstall</button><button type="button" class="btn sm a13-ucn">Cancel</button>');
+        w.querySelector('.a13-ucn').onclick=function(){ draw(); };
+        w.querySelector('.a13-uok').onclick=function(){ var pg=w.querySelector('.a13-pg').checked; if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan tizim diski yoki klaviaturani o‘chirish — xavfli tajriba. Bu simulyatorda bekor qilindi.'); draw(); return; }
+          d.unin=true; d.purge=pg; sel=null; msg('info','Qurilma ro‘yxatdan olib tashlandi'+(pg?' va drayver ombordan o‘chirildi':'')+'. Endi «Scan for hardware changes».'); draw(); };
+        return; }
+      if(a==='upd'){
+        dialog('<b>How do you want to search for drivers?</b><br><button type="button" class="btn sm a13-auto">Search automatically for drivers</button><button type="button" class="btn sm a13-br">Browse my computer for drivers</button>');
+        w.querySelector('.a13-auto').onclick=function(){
+          if(d.code===0) msg('info','The best drivers for your device are already installed.');
+          else if(d.id==='gpu') msg('warn','<b>The best drivers for your device are already installed.</b> — lekin qurilma baribir Code 43! Bu xabar faqat Windows bilgan manbalarda yangisi yo‘qligini bildiradi. Muammo yangi drayverda — orqaga qaytaring.');
+          else if(d.id==='lan'||d.id==='me') msg('warn','<b>Windows could not find drivers for your device.</b> Internet yo‘q (LAN drayveri ham yo‘q!), Driver Store’da mos drayver topilmadi. Fleshkadagi papkadan o‘rnating.');
+          else if(d.id==='usb') msg('warn','Drayver topilmadi: qurilma o‘zini tanishtira olmagan (Device Descriptor Request Failed). Bu drayver muammosi emas.');
+          else if(d.id==='aud') msg('warn','The best drivers for your device are already installed. — lekin fayl buzilgan, Code 10 qoldi. Drayverni o‘chirib, qayta o‘rnating.');
+          else if(d.code===22) msg('warn','Drayver joyida. Qurilma shunchaki o‘chirilgan (Code 22).');
+          draw(); };
+        w.querySelector('.a13-br').onclick=function(){
+          dialog('<b>Browse for drivers on your computer</b><br><select class="a13-fd"><option>D:\\Drivers\\Audio</option><option>D:\\Drivers\\Chipset</option><option>D:\\Drivers\\GPU</option><option>D:\\Drivers\\LAN</option><option>D:\\Drivers\\WiFi</option></select> <label><input type="checkbox" checked> Include subfolders</label><br><button type="button" class="btn sm primary a13-go">Next</button>');
+          w.querySelector('.a13-go').onclick=function(){ var f=w.querySelector('.a13-fd').value.split('\\').pop();
+            if(d.folder&&f===d.folder&&d.code){ solve(d,d.fix,d.fcat); d.drv=(d.id==='lan'?'Realtek':'Intel')+' · imzolangan (INF: '+f+')'; msg('ok',':ik-ok: Windows has successfully updated your drivers. INF fayldagi Hardware ID qurilmaga mos keldi.'+(d.id==='lan'?' Endi kompyuterda Internet bor!':'')); }
+            else if(d.id==='aud'&&f==='Audio'){ msg('warn','Drayver qayta yozildi, lekin buzilgan fayl qoldiqlari tufayli Code 10 saqlandi. To‘liq yo‘l: Uninstall device + «Attempt to remove the driver» → Scan for hardware changes.'); }
+            else if(d.code===0) msg('info','The best drivers for your device are already installed.');
+            else msg('bad','<b>Windows could not find drivers for your device.</b> Bu papkadagi INF fayllar ushbu Hardware ID’ga mos emas. VEN/DEV ni qayta o‘qing.');
+            draw(); };
+        };
+      }
+    });
+    init();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Avtomatik qidiruv va Code 43","task":"<p>Simulyatorda videokartani tanlab, Update driver → Search automatically.</p>","predict":{"q":"Natija?","o":["Yangi drayver o‘rnatiladi va muammo yo‘qoladi","«The best drivers… already installed», muammo qoladi","Videokarta o‘chiriladi","Kompyuter qayta yuklanadi"],"a":1},"result":"Xabar ijobiy ko‘rinadi, lekin Code 43 saqlanadi.","why":"Windows o‘z manbalarida yangisi yo‘qligini aytadi; muammoli versiya aynan eng yangisi.","more":"To‘g‘ri yo‘l — Roll Back Driver."},
+   {"t":"Uninstall belgisiz","task":"<p>Audio qurilmani «Attempt to remove the driver» belgisiz o‘chiring va Scan for hardware changes bosing.</p>","predict":{"q":"Nima bo‘ladi?","o":["Muammo hal bo‘ladi","Qurilma qaytadi, xuddi o‘sha buzilgan drayver bilan — Code 10","Qurilma butunlay yo‘qoladi","Ovoz kartasi kuyadi"],"a":1},"result":"Code 10 qaytdi.","why":"Drayver paketi omborda qolgan — Windows uni qayta ulaydi.","more":"Belgi qo‘yilsa, toza nusxa o‘rnatiladi."},
+   {"t":"Noto‘g‘ri papka","task":"<p>Ethernet Controller uchun Browse → D:\\Drivers\\WiFi.</p>","predict":{"q":"Natija?","o":["Drayver o‘rnatiladi","Windows could not find drivers for your device","Wi-Fi drayveri Ethernet’ga o‘rnatiladi","Ko‘k ekran"],"a":1},"result":"Mos INF topilmadi.","why":"Windows INF ichidagi Hardware ID ro‘yxatini qurilma ID si bilan solishtiradi; mos kelmasa o‘rnatmaydi.","more":"Hardware ID’dagi VEN_10EC (Realtek) va DEV_8168 — LAN papkasi."},
+   {"t":"Unknown USB Device","task":"<p>«Unknown USB Device (Device Descriptor Request Failed)» uchun drayver qidirish.</p>","predict":{"q":"Yordam beradimi?","o":["Ha, maxsus USB drayveri topiladi","Yo‘q — qurilma o‘zini tanishtira olmagan, sabab ulanish yoki apparatda","Ha, universal paket yordam beradi","Faqat BIOS yangilash yordam beradi"],"a":1},"result":"Drayver topilmaydi.","why":"Hardware ID ham yo‘q (DEVICE_DESCRIPTOR_FAILURE) — Windows qurilma kimligini bilmaydi.","more":"Boshqa port, boshqa kabel, boshqa kompyuter — 9-laboratoriyadagi tashxis zanjiri."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Simulyator va kod topshiriqlari avtomatik tekshiriladi.</p>
+
+  <div class="card"><h4 style="margin-top:0">1. Device Manager simulyatori: 6 / 6</h4><p style="margin:0">Barcha 6 ta muammoni to‘g‘ri usul bilan tuzating (hisoblagich <b>6 / 6 ✓</b>). Hisobotda har biri uchun «kod → sabab → amal» jadvalini tuzing.</p></div>
+
+  <div class="w-match" data-title="2. Kod ↔ birinchi harakat" data-desc="Device Manager xato kodini birinchi navbatdagi to‘g‘ri harakat bilan moslang."><script type="application/json">
+  [["Code 22","Enable device"],["Code 28","Hardware ID bo‘yicha drayver o‘rnatish"],["Code 43 (yangilanishdan keyin)","Roll Back Driver"],["Code 10 (buzilgan drayver)","Uninstall + drayverni o‘chirish, keyin qayta o‘rnatish"],["Code 45","Qurilma ulanmagan — odatda harakat kerak emas"],["Code 52","Imzolangan rasmiy drayver o‘rnatish"]]
+  </script></div>
+
+  <div class="w-match" data-title="3. VEN kodi ↔ ishlab chiqaruvchi" data-desc="PCI Hardware ID’dagi VEN kodini ishlab chiqaruvchi bilan moslang."><script type="application/json">
+  [["VEN_8086","Intel"],["VEN_10DE","NVIDIA"],["VEN_1002","AMD (ATI) grafika"],["VEN_10EC","Realtek"],["VEN_14E4","Broadcom"],["VEN_144D","Samsung"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. Drayverlarni saqlab, qayta o‘rnatish" data-desc="Windows’ni qayta o‘rnatishda drayverlarni saqlab qolish tartibini tuzing."><script type="application/json">
+  ["Administrator buyruq satrini ochish","pnputil /export-driver * D:\\DriversBackup bilan drayverlarni fleshkaga eksport qilish","Windows’ni qayta o‘rnatish","pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install buyrug‘ini bajarish","Device Manager’da sariq belgili qurilma qolmaganini tekshirish","Windows Update’dan qolgan yangilanishlarni o‘rnatish"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Hardware ID tahlilchisi" data-desc="Bitta qator — Hardware ID (masalan, PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15). VEN va DEV qiymatlarini katta harflarda ajrating. Ma’lumotnoma: 8086 — Intel, 10DE — NVIDIA, 1002 — AMD, 10EC — Realtek, 14E4 — Broadcom, 144D — Samsung. Chiqish: «Ishlab chiqaruvchi: …» (noma’lum bo‘lsa «noma’lum»), «VEN: …», «DEV: …». VEN yoki DEV bo‘lmasa — faqat «Xato: VEN/DEV topilmadi»." data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
+  <script type="text/plain" class="kod">
+hwid = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15","out":"Ishlab chiqaruvchi: Realtek\nVEN: 10EC\nDEV: 8168"},{"in":"PCI\\VEN_10de&DEV_2487&SUBSYS_87A01043&REV_A1","out":"Ishlab chiqaruvchi: NVIDIA\nVEN: 10DE\nDEV: 2487","nom":"kichik harflar"},{"in":"PCI\\VEN_1B21&DEV_1242","out":"Ishlab chiqaruvchi: noma’lum\nVEN: 1B21\nDEV: 1242"},{"in":"USB\\DEVICE_DESCRIPTOR_FAILURE","out":"Xato: VEN/DEV topilmadi"},{"in":"PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A","out":"Ishlab chiqaruvchi: Intel\nVEN: 8086\nDEV: 2725"}]</script>
+  <script type="text/plain" class="yechim">
+hwid = input().strip().upper()
+royxat = {"8086": "Intel", "10DE": "NVIDIA", "1002": "AMD", "10EC": "Realtek", "14E4": "Broadcom", "144D": "Samsung"}
+ven = dev = None
+for qism in hwid.replace("\\", "&").split("&"):
+    if qism.startswith("VEN_"):
+        ven = qism[4:]
+    elif qism.startswith("DEV_"):
+        dev = qism[4:]
+if ven is None or dev is None:
+    print("Xato: VEN/DEV topilmadi")
+else:
+    print("Ishlab chiqaruvchi: " + royxat.get(ven, "noma’lum"))
+    print("VEN: " + ven)
+    print("DEV: " + dev)
+  </script></div>
+
+  <div class="w-py" data-title="6. Muammolar hisoboti" data-desc="Birinchi qatorda N, keyin N qator «qurilma kod» (qurilma nomida probel yo‘q). Kod 0 — muammo yo‘q, chiqarilmaydi. Qolganlari uchun kiritish tartibida «qurilma: amal». Amallar: 22 → «Enable device», 28 → «drayver o‘rnatish», 43 → «Roll Back yoki ulanishni tekshirish», 10 → «drayverni qayta o‘rnatish», 45 → «ulanmagan», boshqa kod → «kodni hujjatdan tekshirish». Oxirida «Muammoli: K ta» (45 ham hisoblanadi)." data-stdin="5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45","out":"LAN: drayver o‘rnatish\nWiFi: Enable device\nGPU: Roll Back yoki ulanishni tekshirish\nPrinter: ulanmagan\nMuammoli: 4 ta"},{"in":"2\nSSD 0\nKlaviatura 0","out":"Muammoli: 0 ta"},{"in":"3\nAudio 10\nKamera 52\nBT 31","out":"Audio: drayverni qayta o‘rnatish\nKamera: kodni hujjatdan tekshirish\nBT: kodni hujjatdan tekshirish\nMuammoli: 3 ta"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+amal = {22: "Enable device", 28: "drayver o‘rnatish", 43: "Roll Back yoki ulanishni tekshirish", 10: "drayverni qayta o‘rnatish", 45: "ulanmagan"}
+k = 0
+for _ in range(n):
+    nom, kod = input().split()
+    kod = int(kod)
+    if kod == 0:
+        continue
+    k += 1
+    print(f"{nom}: {amal.get(kod, 'kodni hujjatdan tekshirish')}")
+print(f"Muammoli: {k} ta")
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. Haqiqiy kompyuterda</h4>
+  <ul class="checklist">
+    <li data-pts="1">Tiklash nuqtasi yaratildi</li>
+    <li data-pts="1">pnputil /export-driver yoki DISM bilan drayverlar zaxirasi olindi, papka tarkibi tekshirildi</li>
+    <li data-pts="1">View → Show hidden devices yoqilib, ulanmagan qurilmalar ko‘rib chiqildi</li>
+    <li data-pts="1">Kamida 3 ta qurilmaning Driver Provider, Date, Version va Hardware ID si yozib olindi</li>
+    <li data-pts="1">Windows Update → Ixtiyoriy yangilanishlar bo‘limidagi drayverlar ko‘rib chiqildi</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Drayverni qurilma nomi bo‘yicha qidirish</td><td>noto‘g‘ri yoki soxta drayver yuklanadi</td><td>Hardware ID (VEN/DEV) bo‘yicha, rasmiy saytdan</td></tr>
+    <tr><td>«Already installed» xabarini «muammo yo‘q» deb tushunish</td><td>asl sabab qoladi</td><td>holat kodiga qarash; kerak bo‘lsa Roll Back yoki rasmiy paket</td></tr>
+    <tr><td>Noma’lum «driver updater» dasturlari</td><td>reklama, zararli dastur, mos bo‘lmagan drayverlar</td><td>Windows Update, ishlab chiqaruvchi, ochiq kodli SDI Origin</td></tr>
+    <tr><td>Universal paketda «hammasini belgilash»</td><td>ishlayotgan drayverlar almashib, yangi muammolar</td><td>faqat kerakli qurilmalarni, tiklash nuqtasi bilan</td></tr>
+    <tr><td>Qayta o‘rnatishdan oldin drayverlarni saqlamaslik</td><td>tarmoqsiz qolish</td><td>pnputil /export-driver yoki DISM /export-driver</td></tr>
+    <tr><td>USB Code 43 ni faqat dastur bilan davolash</td><td>vaqt behuda</td><td>avval port, kabel, quvvat — fizik tekshiruv</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: yangi kompyuter sinfi uchun drayver rejasi</h3>
+    <p>Kafedraga bir xil kompyuterlar keldi, Windows o‘rnatilgan, lekin Internet yo‘q. Fleshkada drayver papkalari bor. Skript yozing. Kiritish: birinchi qatorda papkalar soni <code>M</code>, keyin <code>M</code> qator «<code>papka VEN_xxxx&amp;DEV_yyyy,VEN_…&amp;DEV_…</code>» (papka qaysi qurilmalarni qo‘llashi). Keyin <code>N</code> va <code>N</code> qator «<code>nom HardwareID kod</code>». Har bir muammoli qurilma (kod ≠ 0) uchun kiritish tartibida:</p>
+    <ul>
+      <li>kod 22 → «<code>nom: Enable device</code>»; kod 45 → «<code>nom: ulanmagan</code>»;</li>
+      <li>boshqa kodlar: Hardware ID dan «<code>VEN_xxxx&amp;DEV_yyyy</code>» kalitini (katta harflarda) oling; u biror papkada bo‘lsa → «<code>nom: pnputil /add-driver D:\Drivers\papka\*.inf /install</code>», bo‘lmasa → «<code>nom: drayver yo‘q (VEN_xxxx&amp;DEV_yyyy)</code>»; Hardware ID da VEN/DEV bo‘lmasa → «<code>nom: fizik tekshiruv</code>».</li>
+    </ul>
+    <p>Oxirida «<code>Muammoli: K ta</code>». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Drayver rejasi" data-stdin="2\nLAN VEN_10EC&amp;DEV_8168,VEN_10EC&amp;DEV_8125\nChipset VEN_8086&amp;DEV_7AE8\n5\nEthernet PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15 28\nWiFi PCI\VEN_8086&amp;DEV_2725&amp;SUBSYS_00248086 22\nGPU PCI\VEN_10DE&amp;DEV_2487&amp;REV_A1 28\nUSBdisk USB\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\VID_046D&amp;PID_C31C 0" data-rows="20">
+    <script type="text/plain" class="kod">
+m = int(input())
+# papkalarni o‘qing, keyin qurilmalarni tahlil qiling
+    </script>
+    <script type="application/json" class="testlar">[{"in":"2\nLAN VEN_10EC&DEV_8168,VEN_10EC&DEV_8125\nChipset VEN_8086&DEV_7AE8\n5\nEthernet PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15 28\nWiFi PCI\\VEN_8086&DEV_2725&SUBSYS_00248086 22\nGPU PCI\\VEN_10DE&DEV_2487&REV_A1 28\nUSBdisk USB\\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\\VID_046D&PID_C31C 0","out":"Ethernet: pnputil /add-driver D:\\Drivers\\LAN\\*.inf /install\nWiFi: Enable device\nGPU: drayver yo‘q (VEN_10DE&DEV_2487)\nUSBdisk: fizik tekshiruv\nMuammoli: 4 ta"},{"in":"1\nChipset VEN_8086&DEV_7AE8\n2\nME PCI\\ven_8086&dev_7ae8&rev_11 28\nPrinter USB\\VID_03F0&PID_2B17 45","out":"ME: pnputil /add-driver D:\\Drivers\\Chipset\\*.inf /install\nPrinter: ulanmagan\nMuammoli: 2 ta","nom":"kichik harfli ID"},{"in":"1\nAudio VEN_10EC&DEV_0897\n1\nSSD SCSI\\DiskNVMe 0","out":"Muammoli: 0 ta"}]</script>
+    <script type="text/plain" class="yechim">
+m = int(input())
+baza = {}
+for _ in range(m):
+    papka, idlar = input().split()
+    for k in idlar.upper().split(","):
+        baza[k] = papka
+n = int(input())
+soni = 0
+for _ in range(n):
+    nom, hwid, kod = input().split()
+    kod = int(kod)
+    if kod == 0:
+        continue
+    soni += 1
+    if kod == 22:
+        print(f"{nom}: Enable device")
+        continue
+    if kod == 45:
+        print(f"{nom}: ulanmagan")
+        continue
+    ven = dev = None
+    for q in hwid.upper().replace("\\", "&").split("&"):
+        if q.startswith("VEN_"):
+            ven = q
+        elif q.startswith("DEV_"):
+            dev = q
+    if ven is None or dev is None:
+        print(f"{nom}: fizik tekshiruv")
+        continue
+    kalit = ven + "&" + dev
+    if kalit in baza:
+        print(f"{nom}: pnputil /add-driver D:\\Drivers\\{baza[kalit]}\\*.inf /install")
+    else:
+        print(f"{nom}: drayver yo‘q ({kalit})")
+print(f"Muammoli: {soni} ta")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Code 28 nimani bildiradi?","o":["Qurilma uchun drayver o‘rnatilmagan","Qurilma o‘chirilgan","Qurilma ulanmagan","Drayver imzosiz"],"a":0,"e":"The drivers for this device are not installed."},
+   {"q":"Videokarta drayveri yangilangandan keyin Code 43 paydo bo‘ldi. Birinchi harakat?","o":["Roll Back Driver","Search automatically","Videokartani almashtirish","Windows’ni qayta o‘rnatish"],"a":0,"e":"Muammo yangilanish bilan boshlangan — oldingi versiyaga qaytish eng tez tashxis va davo."},
+   {"q":"Qayta o‘rnatishdan oldin drayverlarni zaxiralaydigan buyruq?","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"Yoki dism /online /export-driver /destination:D:\\DriversBackup."},
+   {"q":"Hardware ID’dagi VEN qismi nimani bildiradi?","o":["Ishlab chiqaruvchi kodini","Drayver versiyasini","Qurilma seriya raqamini","Port raqamini"],"a":0,"e":"VEN — vendor; DEV — chip modeli."},
+   {"q":"Audio qurilma Code 10. Uninstall qilib Scan bosildi, lekin Code 10 qaytdi. Nima o‘tkazib yuborilgan?","o":["«Attempt to remove the driver for this device» belgisi","Disable device","Roll Back","Show hidden devices"],"a":0,"e":"Belgi qo‘yilmasa, buzilgan drayver paketi omborda qoladi va qayta ulanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Drayver nima va u nima uchun kerak?</summary><p>OT va qurilma orasidagi dastur: OT buyruqlarini qurilma tushunadigan amallarga aylantiradi. Usiz qurilma tanilsa ham ishlamaydi.</p></details>
+    <details class="qa"><summary>Device Manager’da muammoli qurilmani qanday topasiz va tashxis qo‘yasiz?</summary><p>Sariq uchburchak yoki strelka belgilari, Other devices toifasi; Properties → Device status’dagi kod; Details → Hardware Ids.</p></details>
+    <details class="qa"><summary>Hardware ID tuzilishini tushuntiring.</summary><p>Avtobus turi (PCI, USB, HDAUDIO), VEN/VID — ishlab chiqaruvchi, DEV/PID — qurilma, SUBSYS — plata/OEM, REV — reviziya.</p></details>
+    <details class="qa"><summary>Drayver o‘rnatishning qanday usullari bor?</summary><p>Windows Update (ixtiyoriy yangilanishlar), ishlab chiqaruvchi paketi, Device Manager orqali INF papkadan, pnputil /add-driver, universal paketlar.</p></details>
+    <details class="qa"><summary>Roll Back Driver qachon ishlatiladi va qachon faol bo‘lmaydi?</summary><p>Yangilanishdan keyin muammo paydo bo‘lganda. Oldingi versiya saqlanmagan bo‘lsa (birinchi o‘rnatish) tugma faol emas.</p></details>
+    <details class="qa"><summary>«The best drivers for your device are already installed» xabari nimani anglatadi?</summary><p>Windows o‘zi biladigan manbalarda (Driver Store, Windows Update) yaxshiroq drayver topmagani. Ishlab chiqaruvchida yangisi bo‘lishi yoki joriy drayver muammoli bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Universal drayver paketlaridan xavfsiz foydalanish qoidalari?</summary><p>Ishonchli (masalan, ochiq kodli) paket, rasmiy sayt, tiklash nuqtasi, faqat kerakli qurilmalarni belgilash, qo‘shimcha dastur takliflarini rad etish, natijani Device Manager’da tekshirish.</p></details>
+    <details class="qa"><summary>Drayverlarni qanday zaxiralash va tiklash mumkin?</summary><p><code>pnputil /export-driver * papka</code> yoki <code>dism /online /export-driver /destination:papka</code>; tiklash — <code>pnputil /add-driver papka\*.inf /subdirs /install</code>.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«PCI Express interfeysi va uning avlodlari»</b> (4 soat). Drayverlar bilan ishlaganda ko‘rgan <code>PCI\VEN_…&amp;DEV_…</code> identifikatorlari aynan PCI/PCI Express qurilmalariga tegishli. Variantingizdagi mavzu bo‘yicha tahlil yozing va o‘z kompyuteringizdagi PCIe qurilmalar ro‘yxatini (Device Manager yoki HWiNFO) ilova qiling: qaysi qurilma qaysi avlod va nechta liniyada ishlayapti.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["PCIe avlodlari: har bir avlodda bir liniyaning o‘tkazuvchanligi qanday o‘zgargan (jadval va grafik).",
+   "PCIe liniyalari (x1, x4, x8, x16): slot o‘lchami va elektr liniyalar soni farqi.",
+   "Protsessor va chipset PCIe liniyalari: qaysi qurilmalar qayerga ulanadi.",
+   "NVMe SSD va PCIe: M.2 slotdagi liniyalar va avlod tezlikka qanday ta’sir qiladi.",
+   "Videokarta va PCIe: avlod pasaytirilganda unumdorlik qanchalik o‘zgaradi.",
+   "PCI Hardware ID tizimi: VEN, DEV, SUBSYS, REV va ularning ma’lumotnomalari.",
+   "PCIe orqaga moslik: yangi karta eski slotda va aksincha.",
+   "PCIe bifurkatsiyasi va kengaytirish kartalari (bir nechta NVMe adapterlari).",
+   "PCIe qurilmalarida energiya tejash (ASPM) va u bilan bog‘liq muammolar.",
+   "Tarmoq kartalari va PCIe: 1, 2.5 va 10 Gbit/s adapterlar uchun yetarli liniyalar.",
+   "Tashqi PCIe: Thunderbolt va USB4 orqali tashqi videokarta va disklar.",
+   "PCIe qurilmasining joriy avlod va liniyalarini aniqlash usullari (GPU-Z, HWiNFO, Device Manager)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘g‘ri va aniq yoritilgan, ishonchli manbalar</td><td>2</td></tr>
+    <tr><td>O‘z kompyuteringizdagi PCIe qurilmalar ro‘yxati (avlod, liniyalar, Hardware ID)</td><td>1</td></tr>
+    <tr><td>Jadval yoki sxema bilan tushuntirish</td><td>1</td></tr>
+    <tr><td>Servis amaliyoti uchun xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kod — kalit</b>22 — yoqish, 28 — drayver yo‘q, 43 — qurilma xato bergan, 10 — ishga tushmadi.</div>
+    <div><b>Hardware ID</b>VEN/DEV bo‘yicha qidiring: 8086 Intel, 10DE NVIDIA, 1002 AMD, 10EC Realtek.</div>
+    <div><b>Besh usul</b>Windows Update, ishlab chiqaruvchi paketi, INF papka, pnputil, universal paket.</div>
+    <div><b>Roll Back</b>Yangilanishdan keyingi muammoga birinchi davo.</div>
+    <div><b>Toza qayta o‘rnatish</b>Uninstall + «Attempt to remove the driver» → Scan for hardware changes.</div>
+    <div><b>Zaxira</b>Qayta o‘rnatishdan oldin pnputil /export-driver — Internetsiz qolmaslik uchun.</div>
+    <div><b>Xavfsizlik</b>Tiklash nuqtasi, rasmiy manbalar, noma’lum «updater»larsiz.</div>
+  </div>
+</section>

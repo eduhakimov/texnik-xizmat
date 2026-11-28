@@ -1,0 +1,426 @@
+<!--meta
+{
+  "lead": "Agar kompyuter shahar bo‘lsa, ona plata — uning yo‘llari, elektr tarmog‘i va hokimiyati bir joyda. Protsessor, xotira, disklar, videokarta, portlar — hammasi unga ulanadi va undan quvvat oladi. Bu darsda ona plataning tuzilishi va form-faktorlarini, chipset, protsessor uyasi, xotira va kengaytirish slotlarini, ichki va tashqi interfeyslarini o‘rganasiz, interaktiv plata xaritasida har bir qismni topishni mashq qilasiz hamda platani diagnostika qilish va unga xizmat ko‘rsatish qoidalarini bilib olasiz.",
+  "goals": [
+    "ona plataning vazifalarini va ATX, Micro-ATX, Mini-ITX form-faktorlarining farqini tushuntira olasiz",
+    "chipset, protsessor uyasi, VRM, xotira va kengaytirish slotlarini plata ustida aniq topa olasiz",
+    "PCIe, M.2, SATA va DIMM slotlarining vazifasini hamda o‘zaro mosligini baholay olasiz",
+    "orqa panel portlari va ichki ulagichlarni (header) farqlab, to‘g‘ri ulay olasiz",
+    "ona plataning texnik holatini vizual ko‘rik, POST va minimal konfiguratsiya bilan tekshira olasiz",
+    "CMOS ni tozalash, BIOS yangilash va platani tozalashni xavfsiz bajarish qoidalarini qo‘llay olasiz"
+  ],
+  "z": "Hamma yo‘llar plataga olib boradi",
+  "pyto": "Plata xaritasida avval «Tanishuv» rejimida har bir qismni bosib o‘qing, keyin «Topish» rejimiga o‘ting. Real platada ham shunday ishlang: avval qo‘llanmadagi sxemani ko‘ring, keyin qo‘lingizni uzating."
+}
+-->
+<style>
+  .m04-svg text{font-family:var(--f-body)} .m04-svg .t{fill:var(--text)} .m04-svg .m{fill:var(--muted)}
+  #m04-mb .m04-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+  @media (max-width:760px){#m04-mb .m04-wrap{grid-template-columns:1fr}}
+  #m04-mb svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+  #m04-mb .m04-pcb{fill:#0d3b25;stroke:#1f6b44;stroke-width:2}
+  #m04-mb .m04-tr{stroke:rgba(250,204,21,.18);stroke-width:1.2;fill:none}
+  #m04-mb .m04-p{cursor:pointer}
+  #m04-mb .m04-p>*:first-child{transition:.2s;stroke-width:1.6}
+  #m04-mb .m04-p:hover>*:first-child{stroke:#FACC15;stroke-width:2.6}
+  #m04-mb .m04-p.on>*:first-child{stroke:#FACC15;stroke-width:3.2;filter:drop-shadow(0 0 6px rgba(250,204,21,.8))}
+  #m04-mb .m04-p.ok>*:first-child{stroke:#34D399;stroke-width:3.4;filter:drop-shadow(0 0 6px rgba(52,211,153,.9))}
+  #m04-mb .m04-p.no>*:first-child{stroke:#FB7185;stroke-width:3.4}
+  #m04-mb .m04-lb{font:600 10px var(--f-mono);fill:#d9f99d;pointer-events:none}
+  #m04-mb.quiz .m04-lb{display:none}
+  .m04-box{padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:90px}
+  .m04-box p{margin:.35rem 0 0}
+  .m04-tag{display:inline-block;font:600 .75rem var(--f-mono);padding:2px 8px;border-radius:8px;margin-left:6px;background:rgba(var(--accent-rgb),.18);color:var(--accent)}
+  #m04-ff .m04-btns{display:flex;flex-wrap:wrap;gap:8px}
+  #m04-ff .m04-btns .btn.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+  #m04-ff svg{width:100%;height:auto;display:block;max-width:560px;margin:10px auto 0}
+  #m04-ff select{padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+</style>
+
+<div class="hook"><b class="q">Nega bir xil protsessorli ikki kompyuterdan biri 4 ta disk va 2 ta videokarta «ko‘taradi», ikkinchisi esa yo‘q?</b><p>Javob — ona platada. Protsessor qancha kuchli bo‘lmasin, unga nechta qurilma ulanishi, qaysi xotira ishlatilishi, qaysi tezlikdagi portlar bo‘lishi, hatto keyinchalik yangilash mumkinligi — hammasini plata belgilaydi. Usta uchun esa plata yana bir ma’noda markaziy: yoqilmaslik, portlar ishlamasligi, «sirli» qotishlarning ko‘pchiligi aynan shu yerda izlanadi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ona plata (motherboard, mainboard, anakart)","d":"Kompyuterning barcha asosiy komponentlarini mexanik, elektr va mantiqiy jihatdan bog‘lovchi ko‘p qatlamli bosma plata."},
+   {"t":"Form-faktor","d":"Plataning standart o‘lchamlari, mahkamlash teshiklari va orqa panel joylashuvi: ATX, Micro-ATX, Mini-ITX, E-ATX."},
+   {"t":"Protsessor uyasi (socket)","d":"Protsessor o‘rnatiladigan ulagich. Har bir uya faqat o‘z protsessor oilasiga mos: masalan, Intel LGA1700, AMD AM5."},
+   {"t":"Chipset (PCH)","d":"Plataning kiritish-chiqarish imkoniyatlarini belgilovchi mikrosxema: qo‘shimcha PCIe liniyalari, SATA, USB, ba’zan overklok imkoniyati."},
+   {"t":"VRM (Voltage Regulator Module)","d":"Protsessor atrofidagi kuchlanish regulyatori: PSU dan kelgan +12 V ni protsessor uchun kerakli past kuchlanishga aylantiradi."},
+   {"t":"DIMM sloti","d":"Operativ xotira modullari uchun uzun slot. DDR4 va DDR5 modullari kalit kesigi (key notch) joylashuvi bilan farq qiladi va o‘zaro mos emas."},
+   {"t":"PCI Express (PCIe)","d":"Kengaytirish platalari uchun ketma-ket yuqori tezlikli interfeys; liniyalar soni x1, x4, x8, x16 bilan belgilanadi."},
+   {"t":"M.2","d":"Ixcham kengaytirish razyomi; asosan SSD (SATA yoki NVMe) va Wi-Fi modullari uchun."},
+   {"t":"Header (ichki ulagich)","d":"Plata ustidagi pinli ulagichlar: old panel (F_PANEL), USB, audio, ventilyator, RGB."},
+   {"t":"CMOS va batareya","d":"BIOS/UEFI sozlamalari va soat saqlanadigan xotira hamda uni elektr o‘chganda quvvatlovchi tabletka batareya (odatda CR2032)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tuzilishi va vazifasi" data-sub="4.1-mavzu">
+  <h2>Ona plataning tuzilishi va kompyuter tizimidagi vazifasi</h2>
+  <p class="lead-p">Plataga yaqindan qarang: yashil yoki qora «non» ustida yuzlab mayda yo‘lchalar. Ular — mis o‘tkazgichlar. Zamonaviy plata bir necha qatlamdan iborat: ichki qatlamlarda ham o‘tkazgichlar, «yer» va quvvat qatlamlari bor. Shuning uchun bitta chuqur tirnalish yoki egilish ham ko‘zga ko‘rinmas qatlamdagi yo‘lni uzib qo‘yishi mumkin.</p>
+
+  <h3>Ona plataning asosiy vazifalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Bog‘lash</h4><p>Barcha komponentlarni ma’lumot shinalari (xotira kanallari, PCIe, SATA, USB) orqali bir tizimga birlashtiradi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Quvvat taqsimlash</h4><p>PSU dan kelgan kuchlanishni qabul qiladi, VRM orqali protsessor va xotiraga kerakli kuchlanishni beradi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Boshqaruv</h4><p>BIOS/UEFI mikrodasturi orqali ishga tushirish, sozlash, ventilyatorlarni boshqarish va monitoring.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Kiritish-chiqarish</h4><p>Orqa panel va ichki ulagichlar orqali tashqi qurilmalar, tarmoq va audio bilan aloqa.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Integrallashgan qurilmalar</h4><p>Tarmoq kartasi, audio kodek, ko‘pincha Wi-Fi/Bluetooth moduli — alohida plata kerak emas.</p></div>
+    <div class="feature"><div class="ic">6</div><h4>Mexanik asos</h4><p>Komponentlarni mahkamlaydi; korpusga tayanch ustunchalar (standoff) orqali o‘rnatiladi.</p></div>
+  </div>
+
+  <h3>Form-faktorlar</h3>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Asosiy form-faktorlar (o‘lchamlar standart bo‘yicha, slotlar soni — odatiy)</div>
+  <table><thead><tr><th>Form-faktor</th><th>O‘lchami</th><th>Kengaytirish slotlari</th><th>RAM slotlari (odatda)</th><th>Qo‘llanish</th></tr></thead><tbody>
+    <tr><td><b>E-ATX</b></td><td>305 × 330 mm atrofida (ishlab chiqaruvchiga qarab farq qiladi)</td><td>7 tagacha</td><td>4–8</td><td>Ishchi stansiyalar, ixlosmand kompyuterlar</td></tr>
+    <tr><td><b>ATX</b></td><td>305 × 244 mm</td><td>7 tagacha</td><td>4</td><td>Universal stol kompyuteri, montaj stansiyasi</td></tr>
+    <tr><td><b>Micro-ATX</b></td><td>244 × 244 mm</td><td>4 tagacha</td><td>2–4</td><td>Ofis, uy, byudjet yig‘malari</td></tr>
+    <tr><td><b>Mini-ITX</b></td><td>170 × 170 mm</td><td>1</td><td>2</td><td>Ixcham kompyuterlar, media-markaz, kichik korpuslar</td></tr>
+  </tbody></table></div>
+  <p>Kichikroq plata ATX korpusga sig‘adi (mahkamlash teshiklari mos), lekin aksincha emas. Ixcham plata kam slot, odatda tor sovutish va kam kengaytirish imkoniyati degani.</p>
+
+  <div class="card" id="m04-ff">
+    <h4 style="margin-top:0">:ik-olcham: Form-faktor solishtirgich</h4>
+    <div class="m04-btns"></div>
+    <svg viewBox="0 0 560 400" aria-label="Form-faktorlar masshtabda"></svg>
+    <div class="row" style="margin-top:8px"><label for="m04-case"><b>Korpus turi:</b></label>
+      <select id="m04-case"><option value="full">Full Tower</option><option value="mid" selected>Mid Tower</option><option value="mini">Mini Tower (Micro-ATX)</option><option value="itx">Mini-ITX korpus</option></select></div>
+    <div class="m04-box" style="margin-top:10px"><b class="m04-ft"></b><p class="m04-fd"></p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-ff'); if(!w) return;
+    var NS='http://www.w3.org/2000/svg',S=1.05;
+    var F={eatx:['E-ATX',305,330,'#A78BFA',7,'ko‘p xotira va kengaytirish kerak bo‘lgan ishchi stansiyalar'],atx:['ATX',305,244,'#4ADE80',7,'universal: ko‘p slot, yaxshi sovutish, kelajakda kengaytirish'],matx:['Micro-ATX',244,244,'#FACC15',4,'arzon va yetarli: ofis, uy, o‘quv sinfi'],itx:['Mini-ITX',170,170,'#60A5FA',1,'ixcham: kichik korpus, media-markaz, lekin cheklangan kengaytirish va tor sovutish']};
+    var C={full:['eatx','atx','matx','itx'],mid:['atx','matx','itx'],mini:['matx','itx'],itx:['itx']};
+    var CN={full:'Full Tower',mid:'Mid Tower',mini:'Mini Tower',itx:'Mini-ITX korpus'};
+    var sel='atx',svg=w.querySelector('svg'),bt=w.querySelector('.m04-btns'),cs=document.getElementById('m04-case');
+    Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=F[k][0];b.setAttribute('data-k',k);b.addEventListener('click',function(){sel=k;draw();});bt.appendChild(b);});
+    function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+    function draw(){ svg.innerHTML='';
+      [].forEach.call(bt.children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===sel);});
+      ['eatx','atx','matx','itx'].forEach(function(k){var f=F[k],on=k===sel;
+        svg.appendChild(el('rect',{x:20,y:20,width:f[2]*S,height:f[1]*S,rx:6,fill:on?f[3]:'none','fill-opacity':on?0.22:0,stroke:f[3],'stroke-width':on?3:1.4,'stroke-dasharray':on?'':'6 4'}));
+        var t=el('text',{x:20+f[2]*S-6,y:20+f[1]*S-8,'text-anchor':'end',fill:f[3],'font-size':13,'font-weight':700});t.textContent=f[0];svg.appendChild(t);});
+      var f=F[sel];
+      for(var i=0;i<f[4];i++){svg.appendChild(el('rect',{x:32,y:20+f[1]*S*0.45+i*16,width:Math.min(f[2]*S-60,220),height:7,rx:2,fill:'#FACC15','fill-opacity':0.75}));}
+      var ok=C[cs.value].indexOf(sel)>=0;
+      w.querySelector('.m04-ft').innerHTML=f[0]+' — '+f[1]+' × '+f[2]+' mm'+(sel==='eatx'?' (taxminan)':'')+'<span class="m04-tag">'+f[4]+' tagacha slot</span>';
+      w.querySelector('.m04-fd').innerHTML='Qo‘llanishi: '+f[5]+'.<br>'+(ok?':ik-ok: <b>'+CN[cs.value]+'</b> korpusiga odatda mos keladi.':':ik-yoq: <b>'+CN[cs.value]+'</b> korpusiga odatda sig‘maydi — kattaroq korpus kerak.')+' <span class="muted">(Aniq moslikni korpus xususiyatlaridan tekshiring.)</span>';
+    }
+    cs.addEventListener('change',draw); draw();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>ATX standarti 1990-yillar o‘rtasida Intel tomonidan taklif qilingan va hanuzgacha stol kompyuterlarining asosiy standarti bo‘lib qolmoqda: orqa panel joylashuvi, mahkamlash teshiklari va quvvat ulagichlari aynan shu standart bilan muvofiqlashtirilgan. Shu tufayli turli ishlab chiqaruvchilarning plata, korpus va PSU lari bir-biriga mos keladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Chipset, uya va slotlar" data-sub="4.2-mavzu">
+  <h2>Ona plataning chipseti, protsessor uyasi, tezkor xotira slotlari va kengaytirish slotlari</h2>
+  <p class="lead-p">Plata tanlash ham, uni ta’mirlash ham to‘rtta savoldan boshlanadi: qaysi <b>uya</b>? qaysi <b>chipset</b>? qaysi <b>xotira</b>? qanday <b>slotlar</b>? Bu to‘rtlik plataning «pasporti».</p>
+
+  <h3>Protsessor uyasi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">LGA (Land Grid Array)</h4><p style="margin:0">Pinlar (prujinali kontaktlar) <b>platada</b>, protsessorda esa tekis kontakt maydonchalari. Intel’ning zamonaviy stol protsessorlari va AMD’ning AM5 uyasi shu turda. Xavf: uyadagi nozik pinlarni egib qo‘yish.</p></div>
+    <div class="card"><h4 style="margin-top:0">PGA (Pin Grid Array)</h4><p style="margin:0">Pinlar <b>protsessorning o‘zida</b>, platada esa teshikchali uya. AMD’ning AM4 uyasi misolida. Xavf: protsessor oyoqchalarini egib qo‘yish yoki kuler bilan birga sug‘urib olish.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Moslik</span><p>Uya bir xil bo‘lishi hali moslik kafolati emas: protsessor plataning <b>BIOS versiyasi</b> va chipseti tomonidan ham qo‘llab-quvvatlanishi kerak. Har doim ishlab chiqaruvchining protsessorlar mosligi ro‘yxatini (CPU support list) tekshiring.</p></div>
+
+  <h3>VRM — protsessorning «oshxonasi»</h3>
+  <p>Protsessor PSU dan to‘g‘ridan-to‘g‘ri quvvat olmaydi. Uya atrofidagi <b>VRM</b> — fazalar (drossel, tranzistorlar, kondensatorlar) — +12 V ni protsessor uchun kerakli past kuchlanishga aylantiradi. Kuchli protsessor uzoq yuklamada ishlaganda VRM ham qiziydi, shuning uchun ustiga radiator qo‘yiladi. Zaif VRM li arzon platada kuchli protsessor yuklama ostida chastotasini pasaytirishi mumkin.</p>
+
+  <h3>Chipset</h3>
+  <p>Chipset (Intel’da PCH — Platform Controller Hub) protsessor bilan maxsus shina orqali bog‘langan va qo‘shimcha imkoniyatlarni beradi: SATA portlari, ko‘plab USB, qo‘shimcha PCIe liniyalari va M.2 slotlari, tarmoq va audio. Ikkala yirik ishlab chiqaruvchi chipsetlarni seriyalarga ajratadi: Intel’da <b>H</b>, <b>B</b>, <b>Z</b> seriyalari, AMD’da <b>A</b>, <b>B</b>, <b>X</b> seriyalari — odatda harf «yuqoriroq» bo‘lgani sari portlar, liniyalar va sozlash (masalan, overklok) imkoniyatlari ko‘proq.</p>
+
+  <h3>Xotira slotlari</h3>
+  <p>DIMM slotlari protsessor yonida joylashadi va <b>kanallarga</b> bo‘lingan (odatda 2 kanal: A va B). Ikki modul turli kanallarga qo‘yilsa, ikki kanalli (dual-channel) rejim ishlaydi va xotira o‘tkazuvchanligi oshadi. Batafsil — 5-ma’ruzada (slotlarni to‘g‘ri tanlash pazli bilan).</p>
+
+  <h3>Kengaytirish slotlari: PCIe va M.2</h3>
+  <div class="table-wrap"><div class="cap">4.2-jadval. PCIe avlodlari: bitta liniyaning bir yo‘nalishdagi taxminiy o‘tkazuvchanligi</div>
+  <table><thead><tr><th>Avlod</th><th>x1 liniya</th><th>x4 (masalan, NVMe SSD)</th><th>x16 (videokarta)</th></tr></thead><tbody>
+    <tr><td>PCIe 3.0</td><td>≈ 1 GB/s</td><td>≈ 4 GB/s</td><td>≈ 16 GB/s</td></tr>
+    <tr><td>PCIe 4.0</td><td>≈ 2 GB/s</td><td>≈ 8 GB/s</td><td>≈ 32 GB/s</td></tr>
+    <tr><td>PCIe 5.0</td><td>≈ 4 GB/s</td><td>≈ 16 GB/s</td><td>≈ 64 GB/s</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>Orqaga moslik:</b> PCIe 4.0 karta 3.0 slotda ishlaydi (3.0 tezligida) va aksincha.</li>
+    <li><b>Fizik va elektr kenglik:</b> uzun x16 slot elektr jihatdan x4 bo‘lishi mumkin — plata qo‘llanmasida yozilgan.</li>
+    <li><b>Liniyalarni bo‘lishish:</b> ba’zi platalarda M.2 slot band qilinsa, ayrim SATA portlari yoki PCIe slot o‘chadi. «Disk ko‘rinmayapti» shikoyatida buni eslang!</li>
+    <li><b>M.2:</b> bir xil ko‘rinishdagi slot SATA yoki NVMe (PCIe) protokolini qo‘llab-quvvatlashi mumkin; SSD va slot protokoli mos kelishi kerak.</li>
+  </ul>
+
+  <h3>Interaktiv: ona plata xaritasi</h3>
+  <p>Pastdagi ATX plata sxemasida har bir elementni bosing. Keyin <b>«Topish» rejimi</b>da 10 ta topshiriq bo‘yicha elementlarni yorliqlarsiz toping.</p>
+  <div class="card" id="m04-mb">
+    <div class="m04-wrap">
+      <svg viewBox="0 0 520 640" aria-label="ATX ona plata sxemasi">
+        <rect class="m04-pcb" x="10" y="10" width="500" height="620" rx="10"/>
+        <path class="m04-tr" d="M150 240 L150 300 M200 240 L200 300 M280 160 L320 160 M280 190 L320 190 M240 330 L240 380 L330 400 M300 330 L330 380 M410 420 L450 420 M410 440 L450 440 M200 470 L250 490"/>
+        <g class="m04-p" data-k="io"><rect x="14" y="36" width="56" height="230" rx="4" fill="#2b2f36" stroke="#8b93a1"/><text class="m04-lb" x="42" y="150" text-anchor="middle" transform="rotate(-90 42 150)">ORQA PANEL I/O</text></g>
+        <g class="m04-p" data-k="vrm"><path d="M84 28 h188 v40 h-148 v190 h-40 z" fill="#3a3f47" stroke="#9aa3b1"/><text class="m04-lb" x="180" y="52" text-anchor="middle">VRM radiatori</text></g>
+        <g class="m04-p" data-k="eps"><rect x="286" y="20" width="58" height="26" rx="3" fill="#111" stroke="#bbb"/><text class="m04-lb" x="315" y="37" text-anchor="middle">8-pin</text></g>
+        <g class="m04-p" data-k="cpu"><rect x="134" y="82" width="146" height="146" rx="6" fill="#c9ccd1" fill-opacity=".25" stroke="#d6d9de"/><text class="m04-lb" x="207" y="160" text-anchor="middle">PROTSESSOR UYASI</text></g>
+        <g class="m04-p" data-k="fan"><rect x="290" y="60" width="28" height="12" rx="2" fill="#f5f5f5" fill-opacity=".85" stroke="#999"/><text class="m04-lb" x="304" y="88" text-anchor="middle">CPU_FAN</text></g>
+        <g class="m04-p" data-k="dimm"><rect x="330" y="56" width="78" height="250" rx="3" fill="#1b1f27" stroke="#9aa3b1"/><text class="m04-lb" x="369" y="185" text-anchor="middle" transform="rotate(-90 369 185)">DIMM × 4</text></g>
+        <path d="M349 60 v242 M368 60 v242 M387 60 v242" stroke="#9aa3b1" stroke-width="1" opacity=".6" pointer-events="none"/>
+        <g class="m04-p" data-k="atx24"><rect x="452" y="84" width="40" height="132" rx="3" fill="#111" stroke="#bbb"/><text class="m04-lb" x="472" y="150" text-anchor="middle" transform="rotate(-90 472 150)">24-pin ATX</text></g>
+        <g class="m04-p" data-k="usb3"><rect x="456" y="236" width="34" height="56" rx="3" fill="#1d4ed8" fill-opacity=".55" stroke="#93c5fd"/><text class="m04-lb" x="473" y="268" text-anchor="middle" transform="rotate(-90 473 264)">USB3</text></g>
+        <g class="m04-p" data-k="m2"><rect x="120" y="262" width="210" height="24" rx="3" fill="#3a3f47" stroke="#9aa3b1"/><text class="m04-lb" x="225" y="278" text-anchor="middle">M.2 (radiator ostida)</text></g>
+        <g class="m04-p" data-k="x16"><rect x="70" y="312" width="320" height="20" rx="3" fill="#cbd5e1" fill-opacity=".35" stroke="#e2e8f0"/><text class="m04-lb" x="230" y="326" text-anchor="middle">PCIe x16</text></g>
+        <g class="m04-p" data-k="x1"><rect x="70" y="358" width="96" height="16" rx="3" fill="#cbd5e1" fill-opacity=".25" stroke="#e2e8f0"/><text class="m04-lb" x="118" y="370" text-anchor="middle">PCIe x1</text></g>
+        <g class="m04-p" data-k="x16b"><rect x="70" y="400" width="320" height="18" rx="3" fill="#cbd5e1" fill-opacity=".2" stroke="#e2e8f0"/><text class="m04-lb" x="230" y="413" text-anchor="middle">PCIe x16 (elektr x4)</text></g>
+        <g class="m04-p" data-k="pch"><rect x="330" y="440" width="84" height="84" rx="6" fill="#3a3f47" stroke="#9aa3b1"/><text class="m04-lb" x="372" y="486" text-anchor="middle">CHIPSET</text></g>
+        <g class="m04-p" data-k="sata"><rect x="448" y="420" width="44" height="120" rx="3" fill="#111" stroke="#bbb"/><text class="m04-lb" x="470" y="482" text-anchor="middle" transform="rotate(-90 470 480)">SATA × 4</text></g>
+        <g class="m04-p" data-k="bat"><circle cx="200" cy="470" r="26" fill="#d4d4d8" fill-opacity=".6" stroke="#f4f4f5"/><text class="m04-lb" x="200" y="474" text-anchor="middle">CMOS</text></g>
+        <g class="m04-p" data-k="bios"><rect x="252" y="494" width="44" height="26" rx="3" fill="#111" stroke="#bbb"/><text class="m04-lb" x="274" y="511" text-anchor="middle">BIOS</text></g>
+        <g class="m04-p" data-k="clr"><rect x="104" y="510" width="40" height="14" rx="2" fill="#fde68a" fill-opacity=".7" stroke="#fcd34d"/><text class="m04-lb" x="124" y="540" text-anchor="middle">CLR_CMOS</text></g>
+        <g class="m04-p" data-k="aud"><rect x="22" y="596" width="60" height="18" rx="2" fill="#111" stroke="#bbb"/><text class="m04-lb" x="52" y="590" text-anchor="middle">HD_AUDIO</text></g>
+        <g class="m04-p" data-k="sysfan"><rect x="150" y="598" width="28" height="14" rx="2" fill="#f5f5f5" fill-opacity=".85" stroke="#999"/><text class="m04-lb" x="164" y="590" text-anchor="middle">SYS_FAN</text></g>
+        <g class="m04-p" data-k="usb2"><rect x="250" y="596" width="54" height="18" rx="2" fill="#111" stroke="#bbb"/><text class="m04-lb" x="277" y="590" text-anchor="middle">USB 2.0</text></g>
+        <g class="m04-p" data-k="fp"><rect x="384" y="596" width="84" height="18" rx="2" fill="#111" stroke="#bbb"/><text class="m04-lb" x="426" y="590" text-anchor="middle">F_PANEL</text></g>
+      </svg>
+      <div>
+        <div class="row"><button class="btn sm on m04-ex" type="button">:ik-koz: Tanishuv</button><button class="btn sm primary m04-qz" type="button">:ik-qidiruv: Topish rejimi</button><span class="m04-tag m04-sc" style="margin-left:auto"></span></div>
+        <div class="m04-box" style="margin-top:10px"><b class="m04-t">Elementni bosing</b><span class="m04-tag m04-g"></span><p class="m04-d">Plata sxemasidagi istalgan qismni tanlang.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-mb'); if(!w) return;
+    var D={
+      io:['Orqa panel (I/O shield)','tashqi interfeyslar','USB, video chiqishlar, LAN (RJ-45), audio uyalari, ba’zan Wi-Fi antennasi va BIOS Flashback tugmasi. Korpusning orqa tomonidan ko‘rinadi.'],
+      vrm:['VRM va uning radiatori','quvvat','PSU dagi +12 V ni protsessor uchun kerakli past kuchlanishga aylantiruvchi fazalar. Yuklamada qiziydi — radiator va havo oqimi kerak. Qizib ketsa protsessor chastotasi tushadi.'],
+      eps:['8 pinli EPS (CPU) quvvat ulagichi','quvvat','Protsessor (VRM) uchun alohida +12 V. Ulanmasa — ventilyatorlar aylanadi, lekin POST bo‘lmaydi (CPU chirog‘i). Kuchli platalarda 8+4 yoki 8+8 bo‘lishi mumkin.'],
+      cpu:['Protsessor uyasi (socket)','uya','Protsessor o‘rnatiladigan joy. LGA da pinlar platada — juda nozik! Protsessorsiz plata himoya qopqoqchasi bilan saqlanadi.'],
+      fan:['CPU_FAN ulagichi','header','Protsessor kuleri uchun 4 pinli (PWM) ulagich. Ko‘p platalar bu yerda ventilyator aylanmasa ogohlantiradi yoki yuklanishni to‘xtatadi.'],
+      dimm:['DIMM slotlari (RAM)','xotira','Odatda 4 ta slot, 2 kanal (A va B). Ikki modul uchun qo‘llanmada ko‘rsatilgan slotlar (ko‘pincha A2 va B2) tavsiya etiladi. DDR4 va DDR5 o‘zaro mos emas.'],
+      atx24:['24 pinli ATX quvvat ulagichi','quvvat','Plataning asosiy quvvati: +3,3 V, +5 V, +12 V va boshqa signallar (jumladan PS_ON va Power Good). Yarim ulangan razyom — «sirli» o‘chishlar sababi.'],
+      usb3:['Ichki USB 3.x header (19/20 pin)','header','Korpus old panelidagi USB 3.x portlari uchun. Pinlari nozik va zich — kuch ishlatmasdan, kalitiga qarab ulang.'],
+      m2:['M.2 sloti','saqlash','NVMe yoki SATA M.2 SSD uchun; ko‘pincha radiator ostida. Mahkamlash vinti yoki tutqichi bilan qotiriladi. Ba’zi platalarda band qilinsa, ayrim SATA portlar o‘chadi.'],
+      x16:['PCIe x16 sloti (asosiy)','kengaytirish','Videokarta uchun asosiy slot; odatda protsessorning PCIe liniyalariga ulangan. Tutqich (latch) bilan mahkamlanadi.'],
+      x1:['PCIe x1 sloti','kengaytirish','Tarmoq, audio, capture, USB kengaytirish kabi kichik platalar uchun.'],
+      x16b:['Ikkinchi PCIe x16 (elektr jihatdan x4)','kengaytirish','Fizik uzun, ammo elektr jihatdan kamroq liniyali slot; odatda chipsetga ulangan. Ikkinchi videokarta shu yerda to‘liq tezlikda ishlamaydi.'],
+      pch:['Chipset (PCH)','boshqaruv','SATA, USB, qo‘shimcha PCIe va M.2, tarmoq va audioni protsessor bilan bog‘laydi. Ustida radiator bo‘ladi; qizishi me’yoriy, lekin juda qizib ketsa havo oqimini tekshiring.'],
+      sata:['SATA portlari','saqlash','2,5″ SSD, HDD va optik yurituvchilar uchun. Kabel ulagichidagi qulf (latch) va portning sinmaganini tekshiring.'],
+      bat:['CMOS batareyasi (CR2032)','BIOS','Elektr o‘chganda soat va sozlamalarni saqlaydi. Tugasa — har yoqishda sana tushib ketadi, sozlamalar «reset» bo‘ladi.'],
+      bios:['BIOS/UEFI flesh-mikrosxemasi','BIOS','Plataning mikrodasturi shu yerda saqlanadi. Yangilash buzilsa plata yuklanmay qolishi mumkin; ba’zi platalarda zaxira (Dual BIOS) yoki Flashback bor.'],
+      clr:['CLR_CMOS jamperi','BIOS','BIOS sozlamalarini zavod holatiga qaytarish uchun. Faqat kompyuter tarmoqdan uzilganda, qo‘llanma bo‘yicha qisqa tutashtiriladi.'],
+      aud:['HD_AUDIO header','header','Korpus old panelidagi naushnik va mikrofon uyalari uchun.'],
+      sysfan:['SYS_FAN (CHA_FAN) ulagichi','header','Korpus ventilyatorlari uchun; BIOS/UEFI orqali aylanish egri chizig‘ini sozlash mumkin.'],
+      usb2:['USB 2.0 header (9 pin)','header','Old panel USB 2.0 portlari, kartrider yoki ichki qurilmalar uchun.'],
+      fp:['F_PANEL (old panel) header','header','Quvvat tugmasi (PWR_SW), qayta yuklash (RESET), quvvat va disk chiroqlari (LED). Noto‘g‘ri ulansa — tugma bosilganda kompyuter yoqilmaydi.']
+    };
+    var Q=[['Videokarta o‘rnatiladigan asosiy slotni toping','x16'],['Protsessorni quvvatlovchi 8 pinli ulagichni toping','eps'],['Quvvat tugmasi kabeli ulanadigan joyni toping','fp'],['BIOS sozlamalari va soatni saqlovchi batareyani toping','bat'],['Protsessor uchun kuchlanishni tayyorlovchi VRM ni toping','vrm'],['NVMe SSD o‘rnatiladigan slotni toping','m2'],['SATA disk ulanadigan portlarni toping','sata'],['Plataning asosiy 24 pinli quvvat ulagichini toping','atx24'],['Protsessor kuleri ulanadigan headerni toping','fan'],['Kiritish-chiqarish markazi — chipsetni toping','pch'],['Operativ xotira slotlarini toping','dimm'],['BIOS sozlamalarini tiklash jamperini toping','clr']];
+    var P=[].slice.call(w.querySelectorAll('.m04-p')),T=w.querySelector('.m04-t'),G=w.querySelector('.m04-g'),Dd=w.querySelector('.m04-d'),SC=w.querySelector('.m04-sc'),ex=w.querySelector('.m04-ex'),qz=w.querySelector('.m04-qz');
+    var quiz=null;
+    function clr(){P.forEach(function(p){p.classList.remove('on','ok','no');});}
+    function info(k){var d=D[k];T.textContent=d[0];G.textContent=d[1];Dd.textContent=d[2];}
+    function ask(){ if(quiz.i>=quiz.o.length){ T.textContent='Natija: '+quiz.g+' / '+quiz.o.length; G.textContent=''; Dd.innerHTML=quiz.g>=8?':ik-kubok: Zo‘r! Plata xaritasini real ustadek o‘qiysiz.':':ik-takror: Tanishuv rejimida yana ko‘rib chiqing va qaytadan urinib ko‘ring.'; SC.textContent=''; if(window.KG) window.KG.setScore('m04-mb',quiz.g,quiz.o.length,'Ona plata xaritasi'); quiz=null; w.classList.remove('quiz'); return; }
+      T.textContent=(quiz.i+1)+'/'+quiz.o.length+': '+quiz.o[quiz.i][0]; G.textContent='topish'; Dd.textContent='Plata ustidagi elementni bosing.'; SC.textContent=quiz.g+' ball'; quiz.lock=false; }
+    P.forEach(function(p){p.addEventListener('click',function(){ var k=p.getAttribute('data-k'); clr();
+      if(!quiz){p.classList.add('on');info(k);return;}
+      if(quiz.lock) return; quiz.lock=true; var r=quiz.o[quiz.i][1];
+      if(k===r){quiz.g++;p.classList.add('ok');Dd.innerHTML=':ik-ok: To‘g‘ri! '+D[r][2];}
+      else{p.classList.add('no');var rp=w.querySelector('.m04-p[data-k="'+r+'"]');if(rp)rp.classList.add('ok');Dd.innerHTML=':ik-yoq: Bu — '+D[k][0]+'. To‘g‘risi yashil bilan ko‘rsatildi: <b>'+D[r][0]+'</b>.';}
+      SC.textContent=quiz.g+' ball'; quiz.i++;
+      setTimeout(function(){ if(quiz){clr();ask();} },2300); });});
+    qz.addEventListener('click',function(){ var o=Q.slice().sort(function(){return Math.random()-.5;}).slice(0,10); quiz={o:o,i:0,g:0,lock:false}; w.classList.add('quiz'); ex.classList.remove('on'); clr(); ask(); });
+    ex.addEventListener('click',function(){ quiz=null; w.classList.remove('quiz'); ex.classList.add('on'); clr(); SC.textContent=''; T.textContent='Elementni bosing'; G.textContent=''; Dd.textContent='Plata sxemasidagi istalgan qismni tanlang.'; });
+  })();
+  </script>
+  <div class="w-quiz" data-title="Tez tekshiruv: 4.2-mavzu"><script type="application/json">
+  [{"q":"LGA uyasida pinlar qayerda joylashgan?","o":["Ona platadagi uyada","Protsessorning o‘zida","Kulerda","Chipsetda"],"a":0,"e":"Land Grid Array — protsessorda tekis maydonchalar, pinlar platada."},
+   {"q":"PCIe 4.0 x4 NVMe SSD ni PCIe 3.0 slotga qo‘ysa nima bo‘ladi?","o":["Ishlaydi, lekin PCIe 3.0 tezligida","Umuman ishlamaydi","Plata kuyadi","Faqat SATA rejimida ishlaydi"],"a":0,"e":"PCIe orqaga mos: past avlod tezligida ishlaydi."},
+   {"q":"Bir xil uya bo‘lsa ham protsessor ishlamasligining ehtimoliy sababi:","o":["BIOS versiyasi bu protsessorni qo‘llab-quvvatlamaydi","Monitor eski","Klaviatura simsiz","Disk to‘lgan"],"a":0,"e":"Ishlab chiqaruvchining CPU support list va BIOS versiyasini tekshirish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Interfeyslar va ulanish" data-sub="4.3-mavzu">
+  <h2>Ona plata interfeyslari va tashqi qurilmalarni ulash imkoniyatlari</h2>
+  <p class="lead-p">Montaj qiluvchi talabaning savoli: «Nega yangi monitorim 144 Gs da emas, 60 Gs da ishlayapti?» Javob ko‘pincha port tanlovida: kabel noto‘g‘ri chiqishga yoki eski standart portga ulangan. Interfeyslarni bilish — bu nafaqat ulash, balki <b>imkoniyatdan to‘liq foydalanish</b>.</p>
+
+  <h3>Orqa panel portlari</h3>
+  <div class="table-wrap"><div class="cap">4.3-jadval. Orqa paneldagi asosiy portlar</div>
+  <table><thead><tr><th>Port</th><th>Vazifasi</th><th>Usta uchun eslatma</th></tr></thead><tbody>
+    <tr><td>USB 2.0 (Type-A)</td><td>Klaviatura, sichqoncha, printer; 480 Mbit/s gacha</td><td>Ichi ko‘pincha qora rangli; BIOS ni USB dan yangilash uchun ba’zan aynan shu port tavsiya qilinadi</td></tr>
+    <tr><td>USB 3.x (Type-A / Type-C)</td><td>Tashqi disklar, fleshkalar; 5, 10 yoki 20 Gbit/s (versiyaga qarab)</td><td>Ichi ko‘pincha ko‘k yoki qizil; Type-C — ikki tomonlama ulanadigan shakl, tezlik esa standartga bog‘liq</td></tr>
+    <tr><td>HDMI, DisplayPort</td><td>Integrallashgan grafikadan tasvir chiqarish</td><td>Diskret videokarta o‘rnatilgan bo‘lsa, monitorni karta portiga ulang</td></tr>
+    <tr><td>LAN (RJ-45)</td><td>Simli tarmoq, odatda 1 yoki 2,5 Gbit/s</td><td>Port yonidagi chiroqlar ulanish va faollikni ko‘rsatadi (14-ma’ruza)</td></tr>
+    <tr><td>Audio uyalari (3,5 mm)</td><td>Yashil — chiqish (karnay/naushnik), pushti — mikrofon, ko‘k — chiziqli kirish</td><td>«Ovoz yo‘q» — ko‘pincha noto‘g‘ri uya yoki ovoz qurilmasi tanlanmagan</td></tr>
+    <tr><td>Wi-Fi antenna ulagichlari</td><td>Integrallashgan simsiz modul uchun</td><td>Antennasiz Wi-Fi signali juda zaif bo‘ladi</td></tr>
+    <tr><td>PS/2 (ba’zi platalarda)</td><td>Eski klaviatura/sichqoncha</td><td>Kompyuter yoqilgan holatda ulash tavsiya etilmaydi</td></tr>
+    <tr><td>BIOS Flashback / Clear CMOS tugmasi</td><td>Protsessorsiz BIOS yangilash yoki sozlamalarni tiklash</td><td>Faqat qo‘llanmada ko‘rsatilgan tartibda</td></tr>
+  </tbody></table></div>
+
+  <h3>Ichki ulagichlar (header)</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">F_PANEL</h4><p style="margin:0">Quvvat va qayta yuklash tugmalari, chiroqlar. LED larda <b>qutblilik</b> (+/−) bor; tugmalarda yo‘q. Joylashuv plata modeliga qarab farq qiladi — faqat qo‘llanma bo‘yicha.</p></div>
+    <div class="card"><h4 style="margin-top:0">Ventilyator ulagichlari</h4><p style="margin:0">3 pinli (kuchlanish bilan boshqarish) va 4 pinli (PWM). 3 pinli ventilyator 4 pinli ulagichga mos ravishda ulanadi — kalitiga qarang.</p></div>
+    <div class="card"><h4 style="margin-top:0">USB va audio headerlari</h4><p style="margin:0">Old panel portlari uchun. USB 2.0 (9 pin) va USB 3.x (19/20 pin) — shakli turlicha; kuch ishlatmasdan ulanadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">RGB headerlari</h4><p style="margin:0"><b>12 V RGB</b> (4 pin) va <b>5 V ARGB</b> (3 pin) — o‘zaro mos emas! 5 V lentani 12 V ulagichga ulash uni ishdan chiqarishi mumkin.</p></div>
+  </div>
+  <div class="w-match" data-title="Port yoki ulagich — vazifasi"><script type="application/json">
+  [["Pushti 3,5 mm uya","Mikrofon kirishi"],["RJ-45","Simli Ethernet tarmog‘i"],["DisplayPort (plata panelida)","Integrallashgan grafikadan monitor"],["F_PANEL","Quvvat tugmasi va chiroqlar"],["4 pinli CPU_FAN","Protsessor kuleri (PWM)"],["3 pinli 5 V ARGB","Manzilli RGB yoritgich"]]
+  </script></div>
+  <div class="w-trials" data-title="Bashorat qiling: ulanish muammolari"><script type="application/json">
+  [{"t":"Yangi monitor, kam chastota","task":"<p>Kompyuterda diskret videokarta bor. Monitor HDMI kabel bilan ona plata panelidagi HDMI ga ulangan.</p>","predict":{"q":"Nima bo‘ladi?","o":["Tasvir videokartadan yuqori chastotada chiqadi","Ko‘pincha tasvir chiqmaydi yoki integrallashgan grafika ishlatiladi","Monitor kuyadi","Kompyuter yoqilmaydi"],"a":1},"result":"Ko‘p tizimlarda diskret karta o‘rnatilganda integrallashgan chiqish o‘chadi — «No signal». Ba’zan esa integrallashgan grafika ishlab, unumdorlik past bo‘ladi.","why":"Monitor kabeli doimo diskret videokartaning portiga ulanadi."},
+   {"t":"Old paneldagi naushnik jim","task":"<p>Yig‘ilgan kompyuterda orqa paneldagi ovoz ishlaydi, old paneldagi naushnik uyasi — yo‘q.</p>","predict":{"q":"Eng ehtimoliy sabab?","o":["Audio kodek kuygan","HD_AUDIO kabeli plataga ulanmagan","Naushnik bluetooth bo‘lishi kerak","Protsessor kuchsiz"],"a":1},"result":"Korpusdan kelgan HD_AUDIO kabeli plataga ulanmay qolgan ekan.","why":"Old panel portlari faqat ichki headerlar orqali ishlaydi — yig‘ishda tez-tez unutiladi."},
+   {"t":"M.2 va yo‘qolgan disk","task":"<p>Ikkinchi M.2 SSD o‘rnatilgandan keyin SATA HDD «yo‘qolib» qoldi.</p>","predict":{"q":"Sababi nima bo‘lishi mumkin?","o":["HDD o‘sha zahoti buzildi","Plata liniyalarni bo‘lishadi: shu M.2 band bo‘lsa, ayrim SATA portlar o‘chadi","Windows HDD ni o‘chirib qo‘ydi","SSD HDD ni formatladi"],"a":1},"result":"Qo‘llanmada: «M.2_2 ishlatilsa, SATA_5/6 o‘chiriladi». HDD boshqa portga o‘tkazildi — ishladi.","why":"Chipset liniyalari cheklangan; platalar ularni M.2 va SATA o‘rtasida bo‘lishadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Diagnostika va xizmat" data-sub="4.4-mavzu">
+  <h2>Ona plataning texnik holatini diagnostika qilish va unga texnik xizmat ko‘rsatish</h2>
+  <p class="lead-p">Ona plata kamdan-kam «birdaniga» buziladi — odatda unga nimadir «yordam beradi»: kuchlanish sakrashi, korpusga qisqa tutashuv, chang va namlik, noto‘g‘ri ulangan kabel yoki shoshilinch BIOS yangilash. Diagnostika va xizmat aynan shu omillarga qaratiladi.</p>
+
+  <h3>Vizual ko‘rik: nimaga qarash kerak?</h3>
+  <div class="table-wrap"><div class="cap">4.4-jadval. Ko‘rik nazorat ro‘yxati</div>
+  <table><thead><tr><th>Belgi</th><th>Nima bildiradi</th></tr></thead><tbody>
+    <tr><td>Shishgan yoki oqqan elektrolit kondensatorlar (ustki qismi bo‘rtgan)</td><td>Kondensator eskirgan yoki nosoz — beqarorlik, yoqilmaslik</td></tr>
+    <tr><td>Qoraygan, kuygan joy, erigan plastik</td><td>Qisqa tutashuv yoki haddan ortiq tok — jiddiy nosozlik</td></tr>
+    <tr><td>Uyadagi egilgan pinlar (LGA) yoki protsessor oyoqchalari (PGA)</td><td>Xotira kanali yoki protsessor ishlamasligi, POST to‘xtashi</td></tr>
+    <tr><td>Yashil yoki oq g‘ubor (korroziya)</td><td>Namlik yoki suyuqlik tushgan</td></tr>
+    <tr><td>Siniq slot qulfi, qiyshaygan port</td><td>Mexanik shikast — kontakt yomon</td></tr>
+    <tr><td>Qalin chang qatlami, ayniqsa VRM va chipset radiatorlarida</td><td>Qizish xavfi, namlikda tok o‘tkazuvchi «ko‘prik»</td></tr>
+  </tbody></table></div>
+
+  <h3>Platani diagnostika qilish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Quvvat zanjiri</div>24 pinli va 8 pinli ulagichlar to‘liq kirganmi; PSU soz ekani (tester yoki zaxira PSU).</li>
+    <li><div class="st-title">POST ko‘rsatkichlari</div>Debug LED, POST kodi yoki signallar — qaysi bosqichda to‘xtayapti (3-ma’ruza).</li>
+    <li><div class="st-title">CMOS ni tozalash</div>Noto‘g‘ri BIOS sozlamasi (masalan, xotira overkloki) ham «yoqilmaydi» belgisini beradi.</li>
+    <li><div class="st-title">Minimal konfiguratsiya, korpusdan tashqarida</div>Platani antistatik yuzaga qo‘yib (karton quti, maxsus gilamcha) faqat CPU, kuler, 1 RAM bilan sinash — korpusga qisqa tutashuvni istisno qiladi.</li>
+    <li><div class="st-title">Ishlab turgan tizimda</div>VRM va chipset harorati (HWiNFO), portlarni birma-bir tekshirish, hodisalar jurnalida «Kernel-Power» kabi takroriy yozuvlar.</li>
+  </ol>
+
+  <h3>CMOS ni tozalash: uch usul</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">Jamper</h4><p style="margin:0">Kompyuter tarmoqdan uzilgan holda <b>CLR_CMOS</b> pinlarini qo‘llanmadagi vaqt davomida tutashtirish.</p></div>
+    <div class="card"><h4 style="margin-top:0">Tugma</h4><p style="margin:0">Ko‘p zamonaviy platalarda orqa panelda Clear CMOS tugmasi bor — qo‘llanma bo‘yicha.</p></div>
+    <div class="card"><h4 style="margin-top:0">Batareya</h4><p style="margin:0">Tarmoqdan uzib, batareyani bir necha daqiqaga chiqarish. Ayni paytda batareya kuchlanishini ham tekshirish mumkin.</p></div>
+  </div>
+
+  <h3>BIOS/UEFI yangilash xavfsizligi</h3>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>BIOS ni faqat <b>zarur bo‘lganda</b> yangilang (yangi protsessorni qo‘llab-quvvatlash, ma’lum xato yoki xavfsizlik tuzatmasi). Fayl — faqat ishlab chiqaruvchi saytidan va aynan shu plata modeli uchun. Jarayonda elektr uzilmasligi kerak (imkon bo‘lsa UPS). Yangilash paytida kompyuterni o‘chirish platani yuklanmaydigan holatga keltirishi mumkin. Batafsil — 10-ma’ruza.</p></div>
+
+  <h3>Profilaktik xizmat</h3>
+  <div class="table-wrap"><div class="cap">4.5-jadval. Ona plataga xizmat</div>
+  <table><thead><tr><th>Ish</th><th>Qanday bajariladi</th></tr></thead><tbody>
+    <tr><td>Changdan tozalash</td><td>Siqilgan havo yoki yumshoq antistatik cho‘tka; radiatorlar orasini ehtiyotkorlik bilan. Changyutgich bilan to‘g‘ridan-to‘g‘ri platani tortmaslik (statik zaryad va mayda qismlarni uzib olish xavfi).</td></tr>
+    <tr><td>Kontaktlarni tozalash</td><td>Qattiq ifloslanganda — izopropil spirti (yuqori konsentratsiyali) va yumshoq cho‘tka, so‘ng to‘liq quritish.</td></tr>
+    <tr><td>Ulagichlarni tekshirish</td><td>24/8 pinli, SATA, ventilyator ulagichlari mahkam o‘tirganmi, kabellar tortilmaganmi.</td></tr>
+    <tr><td>Harorat monitoringi</td><td>VRM va chipset harorati, korpus havo oqimi.</td></tr>
+    <tr><td>CMOS batareyasi</td><td>Sana tushib ketsa yoki kuchlanish pasaygan bo‘lsa — almashtirish.</td></tr>
+    <tr><td>Mikrodastur</td><td>Muhim xavfsizlik yoki moslik yangilanishlari chiqqanini kuzatish.</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="Yoqilmaydigan platani tekshirish" data-desc="Yangi yig‘ilgan kompyuter yoqilmayapti (ventilyator ham aylanmaydi). Ustaning harakatlarini mantiqiy tartibga keltiring."><script type="application/json">
+  ["Rozetka, PSU kaliti va tarmoq kabelini tekshirish","24 pinli va 8 pinli quvvat ulagichlari to‘liq ulanganini tekshirish","F_PANEL dagi quvvat tugmasi kabeli to‘g‘ri pinlarga ulanganini qo‘llanma bo‘yicha tekshirish","PSU ni tester yoki ma’lum soz PSU bilan sinash","Platani korpusdan chiqarib, minimal konfiguratsiyada antistatik yuzada sinash","Vizual ko‘rik natijalari bilan birga servisga yoki kafolatga topshirish qarori"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Korpusga ortiqcha tayanch ustuncha (standoff) qoldirish</td><td>Plata orqa tomoni korpusga tutashadi — yoqilmaslik yoki shikast</td><td>Ustunchalar faqat plata teshiklari ro‘parasida</td></tr>
+    <tr><td>8 pinli EPS kabelini ulamaslik</td><td>Ventilyatorlar aylanadi, POST yo‘q</td><td>24 pin + 8 pin (va kerak bo‘lsa qo‘shimcha 4/8 pin)</td></tr>
+    <tr><td>PCIe 8 pinli kabelni EPS ulagichiga majburlab ulash</td><td>Ular o‘xshash, lekin pinlar boshqacha — jiddiy shikast xavfi</td><td>PSU kabelidagi yozuvga qarang: «CPU» va «PCIe» alohida</td></tr>
+    <tr><td>LGA uyasiga protsessorni qiyshiq tushirish</td><td>Pinlar egiladi — xotira kanali yoki plata ishlamaydi</td><td>Kalit kesiklariga moslab, tik tushirish; kuch ishlatmaslik</td></tr>
+    <tr><td>5 V ARGB ni 12 V RGB ga ulash</td><td>Yoritgich kuyadi</td><td>Header turini qo‘llanmadan tekshirish</td></tr>
+    <tr><td>Elektr beqaror paytda BIOS yangilash</td><td>Plata yuklanmaydigan holatga tushishi mumkin</td><td>UPS, rasmiy fayl, zarurat bo‘lsagina</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Plata vazifalari: bog‘lash, quvvat taqsimlash, boshqaruv, kiritish-chiqarish, integrallashgan qurilmalar, mexanik asos.</li>
+    <li>Form-faktorlar: ATX 305×244, Micro-ATX 244×244, Mini-ITX 170×170 mm.</li>
+    <li>Pasport to‘rtligi: uya (LGA/PGA), chipset, xotira turi (DDR4/DDR5), slotlar (PCIe, M.2, SATA).</li>
+    <li>PCIe orqaga mos; fizik x16 elektr jihatdan x4 bo‘lishi mumkin; M.2 va SATA liniyalarni bo‘lishishi mumkin.</li>
+    <li>Headerlar: F_PANEL, USB, HD_AUDIO, FAN (3/4 pin), RGB (12 V va 5 V mos emas).</li>
+    <li>Diagnostika: quvvat → POST → CMOS → minimal konfiguratsiya korpusdan tashqarida → harorat va jurnal.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-video:</span><b>Montaj stansiyasi</b>Ikki NVMe disk va capture karta kerakmi? ATX plata va uning liniyalar sxemasini qo‘llanmadan oldindan tekshirish shart.</div>
+    <div><span class="e">:ik-uy:</span><b>Uy media-markazi</b>Mini-ITX plata — televizor yonidagi kichik korpus uchun ideal, lekin sovutishga e’tibor kerak.</div>
+    <div><span class="e">:ik-talaba:</span><b>Kompyuter sinfi</b>Micro-ATX — arzon, yetarli va xizmat ko‘rsatishga qulay; ko‘plab ofis kompyuterlari aynan shu formatda.</div>
+    <div><span class="e">:ik-ogoh:</span><b>Bozordagi «arzon» plata</b>Shishgan kondensatorlar va egilgan pinlarni sotib olishdan oldin tekshiring — vizual ko‘rik 1 daqiqa, zarar esa katta.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Mini-ITX plata ATX korpusga o‘rnatilishi mumkin.","a":true,"e":"Kichik plata katta korpusdagi mos teshiklarga mahkamlanadi."},
+   {"s":"DDR4 modulini DDR5 slotiga majburlab qo‘ysa ishlaydi.","a":false,"e":"Kalit kesigi boshqa joyda — o‘zaro mos emas; kuch ishlatish slot va modulni buzadi."},
+   {"s":"VRM protsessor uchun kerakli past kuchlanishni tayyorlaydi.","a":true,"e":"+12 V ni protsessor kuchlanishiga aylantiradi."},
+   {"s":"Uzun PCIe x16 slot har doim elektr jihatdan ham x16.","a":false,"e":"Ikkinchi va keyingi uzun slotlar ko‘pincha x4 yoki x8."},
+   {"s":"Platani korpusdan tashqarida sinash qisqa tutashuvni istisno qilishga yordam beradi.","a":true,"e":"Ortiqcha standoff yoki korpusga tegib turgan joy muammosini ajratadi."},
+   {"s":"BIOS ni har oy, hech qanday sababsiz yangilab turish eng xavfsiz amaliyot.","a":false,"e":"Faqat zarurat bo‘lganda; har bir yangilash ma’lum xavf bilan bog‘liq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"ATX form-faktorining standart o‘lchami:","o":["305 × 244 mm","170 × 170 mm","244 × 244 mm","400 × 400 mm"],"a":0,"e":"Micro-ATX — 244×244, Mini-ITX — 170×170 mm."},
+   {"q":"Chipsetning asosiy vazifasi:","o":["SATA, USB, qo‘shimcha PCIe kabi kiritish-chiqarishni protsessor bilan bog‘lash","Protsessorni sovutish","Tasvirni monitorga chizish","Elektr tarmog‘idagi 220 V ni o‘zgartirish"],"a":0,"e":"Chipset — kiritish-chiqarish markazi."},
+   {"q":"VRM qayerda joylashadi va nima qiladi?","o":["Protsessor uyasi atrofida; protsessor uchun kuchlanish tayyorlaydi","PSU ichida; 220 V ni o‘zgartiradi","Videokartada; tasvirni hisoblaydi","Diskda; ma’lumotni saqlaydi"],"a":0,"e":"Voltage Regulator Module."},
+   {"q":"AMD AM4 uyasida pinlar qayerda?","o":["Protsessorda (PGA)","Platada (LGA)","Kulerda","Pinlar yo‘q"],"a":0,"e":"AM4 — PGA; AM5 — LGA."},
+   {"q":"PCIe 4.0 x16 videokarta PCIe 3.0 x16 slotda:","o":["Ishlaydi, 3.0 tezligida","Ishlamaydi","Faqat x1 rejimida","Plata kuyadi"],"a":0,"e":"Orqaga moslik."},
+   {"q":"Old panel quvvat tugmasi kabeli qaysi headerga ulanadi?","o":["F_PANEL","HD_AUDIO","CPU_FAN","USB 3.x"],"a":0,"e":"PWR_SW pinlari F_PANEL tarkibida."},
+   {"q":"Kompyuter yoqilganda ventilyatorlar aylanadi, lekin POST yo‘q va CPU chirog‘i yonadi. Birinchi tekshiruv:","o":["8 pinli EPS protsessor quvvat kabeli","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"EPS ulanmasa, protsessor quvvat olmaydi."},
+   {"q":"Ona platadagi shishgan kondensator nimadan dalolat beradi?","o":["Kondensator eskirgan yoki nosoz — beqarorlik xavfi","Normal holat","Yangi texnologiya","Batareya to‘lgan"],"a":0,"e":"Bo‘rtgan yoki oqqan kondensator — nosozlik belgisi."},
+   {"q":"CMOS ni tozalash qachon foydali?","o":["Noto‘g‘ri BIOS sozlamasidan keyin kompyuter ishga tushmasa","Disk to‘lganda","Internet sekin bo‘lsa","Printer qog‘oz tiqsa"],"a":0,"e":"Sozlamalar zavod holatiga qaytadi."},
+   {"q":"Ikkinchi M.2 SSD o‘rnatilgach SATA disk ko‘rinmay qoldi. Eng ehtimoliy sabab:","o":["Plata M.2 va SATA liniyalarini bo‘lishadi","SSD HDD ni o‘chirib qo‘ydi","BIOS batareyasi tugadi","Monitor mos emas"],"a":0,"e":"Qo‘llanmadagi liniyalar taqsimoti jadvalini tekshiring."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ona plata qanday vazifalarni bajaradi?</summary><p>Komponentlarni bog‘laydi, quvvatni taqsimlaydi (VRM), BIOS/UEFI orqali boshqaradi, tashqi qurilmalar bilan aloqani ta’minlaydi, integrallashgan qurilmalarni saqlaydi, mexanik asos bo‘ladi.</p></details>
+    <details class="qa"><summary>ATX, Micro-ATX va Mini-ITX ni o‘lcham va imkoniyat bo‘yicha taqqoslang.</summary><p>ATX 305×244 mm, 7 tagacha slot; Micro-ATX 244×244 mm, 4 tagacha; Mini-ITX 170×170 mm, 1 slot. Kichiklashgan sari kengaytirish va sovutish imkoniyati kamayadi.</p></details>
+    <details class="qa"><summary>LGA va PGA uyalarining farqi va xavflari nimada?</summary><p>LGA — pinlar platada (uyani egib qo‘yish xavfi), PGA — pinlar protsessorda (oyoqchalarni egish xavfi).</p></details>
+    <details class="qa"><summary>Chipset va VRM ning vazifalarini tushuntiring.</summary><p>Chipset — SATA, USB, qo‘shimcha PCIe va boshqa kiritish-chiqarishni protsessor bilan bog‘laydi. VRM — +12 V ni protsessor uchun kerakli past kuchlanishga aylantiradi.</p></details>
+    <details class="qa"><summary>PCIe avlodlari va liniyalar soni o‘tkazuvchanlikka qanday ta’sir qiladi?</summary><p>Har bir yangi avlod bitta liniya tezligini taxminan ikki baravar oshiradi; liniyalar soni (x1…x16) ko‘paygan sari umumiy tezlik ortadi. Orqaga moslik saqlanadi.</p></details>
+    <details class="qa"><summary>M.2 slot va SSD mosligida nimaga e’tibor berish kerak?</summary><p>Slot qo‘llab-quvvatlaydigan protokol (SATA yoki NVMe), uzunlik o‘lchami va liniyalarning SATA portlar bilan bo‘lishilishi.</p></details>
+    <details class="qa"><summary>Orqa paneldagi asosiy portlarni va ularning vazifasini ayting.</summary><p>USB 2.0/3.x, HDMI/DisplayPort, RJ-45, audio uyalari, Wi-Fi antennasi, ba’zan PS/2 va BIOS Flashback.</p></details>
+    <details class="qa"><summary>F_PANEL, FAN va RGB headerlarini ulashda qanday xatolar uchraydi?</summary><p>F_PANEL ni qo‘llanmasiz ulash, LED qutbliligini adashtirish; 3/4 pinli fanlarni noto‘g‘ri kalit bilan; 5 V ARGB ni 12 V RGB ga ulash.</p></details>
+    <details class="qa"><summary>Ona plata diagnostikasi qanday tartibda olib boriladi?</summary><p>Quvvat zanjiri → POST ko‘rsatkichlari → CMOS ni tozalash → korpusdan tashqarida minimal konfiguratsiya → harorat va hodisalar jurnali.</p></details>
+    <details class="qa"><summary>Ona plataga profilaktik xizmat nimalardan iborat?</summary><p>Changdan tozalash, kontaktlar va ulagichlarni tekshirish, VRM/chipset harorati monitoringi, CMOS batareyasini nazorat qilish, zarur mikrodastur yangilanishlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«Anakart va uning asosiy qismlari»</b> (2 soat), <b>«Anakartlarning turlari va form-faktorlari»</b> (4 soat) va <b>«Anakart chipsetlari va ularning vazifalari»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>Bitta real ona plata modelini tanlang (o‘z kompyuteringiz yoki ishlab chiqaruvchi saytidan) va uning qo‘llanmasini (manual) yuklab oling.</li>
+    <li>Qo‘llanmadagi sxema asosida plataning barcha asosiy qismlarini belgilang: uya, VRM, DIMM, PCIe, M.2, SATA, headerlar, chipset.</li>
+    <li>Variantingiz bo‘yicha tahliliy ishni bajaring (jadval va sxema bilan).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["ATX, Micro-ATX va Mini-ITX: o‘lcham, slotlar, RAM, sovutish va narx toifasi bo‘yicha qiyosiy jadval.","Tanlangan plata qo‘llanmasidan PCIe va M.2 liniyalar taqsimoti (qaysi slot nimaga ulangan, nima o‘chadi) sxemasi.","Intel chipset seriyalari (H, B, Z): imkoniyatlari bo‘yicha umumiy taqqoslash va har biri kim uchun.","AMD chipset seriyalari (A, B, X): imkoniyatlari bo‘yicha umumiy taqqoslash va har biri kim uchun.","LGA va PGA uyalari: tuzilishi, afzallik va kamchiliklari, o‘rnatishdagi xavflar.","Ona plata orqa paneli: tanlangan model portlarining to‘liq ro‘yxati va har birining vazifasi.","Ichki headerlar: F_PANEL, USB 2.0/3.x, HD_AUDIO, FAN, RGB — ulash sxemalari va xatolar.","Videomontaj stansiyasi uchun ona plata tanlash mezonlari (2 ta NVMe, capture karta, 64 GB+ RAM).","Ofis kompyuterlari uchun arzon va ishonchli plata tanlash mezonlari.","Ona plata diagnostikasi: vizual ko‘rik nazorat ro‘yxati va minimal konfiguratsiya yo‘riqnomasi.","CMOS ni tozalashning uch usuli va BIOS ni xavfsiz yangilash tartibi.","VRM: tuzilishi, fazalar tushunchasi va qizish muammolari (umumiy tahlil)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ma’lumotlar to‘g‘ri, manba (qo‘llanma, rasmiy sayt) ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Sxema yoki jadval aniq va tushunarli</td><td>1</td></tr>
+    <tr><td>Moslik va texnik xizmat jihatlari tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Mustaqil xulosa va tavsiyalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Markaziy plata</b>Bog‘lash, quvvat, boshqaruv, kiritish-chiqarish — hammasi ona platada.</div>
+    <div><b>Form-faktor</b>ATX, Micro-ATX, Mini-ITX: o‘lcham, slotlar, korpusga moslik.</div>
+    <div><b>Pasport to‘rtligi</b>Uya, chipset, xotira turi, slotlar — moslikning asosi.</div>
+    <div><b>Uya va VRM</b>LGA/PGA xavflari; VRM protsessor quvvatini tayyorlaydi va qiziydi.</div>
+    <div><b>Slotlar</b>PCIe avlodlari va liniyalari, M.2 protokoli, liniyalarni bo‘lishish.</div>
+    <div><b>Interfeyslar</b>Orqa panel portlari va ichki headerlar — to‘g‘ri ulash qo‘llanma bo‘yicha.</div>
+    <div><b>Diagnostika</b>Quvvat → POST → CMOS → minimal konfiguratsiya → harorat va jurnal.</div>
+    <div><b>Xizmat</b>Tozalash, ulagichlar, harorat, batareya, ehtiyotkor BIOS yangilash.</div>
+  </div>
+</section>

@@ -1,0 +1,438 @@
+<!--meta
+{
+  "lead": "Tugmani bosganingizdan Windows logotipi paydo bo‘lguncha bir necha soniya o‘tadi. Shu soniyalarda kompyuterda hech kim ko‘rmaydigan, lekin eng muhim dastur ishlaydi — <b>BIOS/UEFI</b>. U qurilmalarni tekshiradi, xotirani sozlaydi va qaysi diskdan yuklanishni hal qiladi. «Fleshkani ko‘rmayapti», «Windows 11 o‘rnatilmaydi, TPM yo‘q deydi», «No bootable device» — bu murojaatlarning hammasi aynan shu yerda hal qilinadi. Bu darsda BIOS/UEFI ni simulyatorda sozlaysiz va yuklanish muammolarini bosqichma-bosqich aniqlashni o‘rganasiz.",
+  "goals": [
+    "BIOS va UEFI ning vazifalari, saqlanish joyi (flesh-xotira, NVRAM, CMOS batareya) va farqlarini tushuntira olasiz",
+    "UEFI sozlamalariga kirib, yuklanish tartibi, CSM, Secure Boot, TPM, XMP/EXPO va virtualizatsiya parametrlarini boshqara olasiz",
+    "Legacy BIOS (MBR) va UEFI (GPT) yuklanish zanjirini bosqichma-bosqich tushuntira olasiz",
+    "yuklanish muammosining belgisiga qarab, u zanjirning qaysi bosqichida yuz berganini aniqlay olasiz",
+    "CMOS ni tozalash, BIOS ni yangilash, yuklovchini tiklash (bootrec, bcdboot) usullarini xavfsiz qo‘llay olasiz"
+  ],
+  "z": "Kompyuterning uyg‘onish soati",
+  "pyto": "BIOS/UEFI — kompyuterning «boshqaruv xonasi» :ik-sozlama:. Bu yerda bitta noto‘g‘ri belgi tizimni yuklanmaydigan qilib qo‘yishi mumkin. Shuning uchun qoidamiz: <b>o‘zgartirishdan oldin suratga oling, bittadan o‘zgartiring, saqlab chiqib tekshiring</b>."
+}
+-->
+<div class="hook"><b class="q">Fleshkaga Windows yozdingiz, kompyuterga ulandingiz, qayta yukladingiz — lekin kompyuter odatdagidek eski Windows’ni ochaverdi. Nega?</b><p>Chunki kompyuter qaysi qurilmadan yuklanishni o‘zi hal qilmaydi — buni BIOS/UEFI dagi <b>yuklanish tartibi</b> (boot order) belgilaydi. Fleshka ro‘yxatda diskdan keyin turgan bo‘lsa, unga navbat kelmaydi. Ba’zan esa fleshka umuman ro‘yxatda ko‘rinmaydi: u eski «Legacy» rejimda yozilgan, kompyuter esa faqat UEFI da ishlaydi. Bugun shu «boshqaruv xonasi»ga kiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"BIOS (Basic Input/Output System)","d":"Ona platadagi flesh-xotirada saqlanadigan, kompyuter yoqilganda birinchi ishlaydigan dastur (firmware). Klassik BIOS 1980-yillardan kelgan."},
+   {"t":"UEFI (Unified Extensible Firmware Interface)","d":"BIOS o‘rnini egallagan zamonaviy firmware standarti: GPT disklar, Secure Boot, grafik interfeys, tezroq yuklanish."},
+   {"t":"Firmware","d":"Qurilmaning «ichiga tikilgan» dasturi: ona plata, SSD, printer, router — hammasida bor."},
+   {"t":"CMOS va RTC batareya","d":"Ona platadagi tangasimon batareya (odatda CR2032): kompyuter o‘chiq bo‘lsa ham soatni va ba’zi sozlamalarni saqlaydi."},
+   {"t":"POST","d":"Power-On Self-Test — yoqilgandagi o‘z-o‘zini tekshirish: protsessor, xotira, videokarta, klaviatura."},
+   {"t":"Yuklanish tartibi (boot order)","d":"Firmware yuklovchini qidiradigan qurilmalar ketma-ketligi: disk, fleshka, tarmoq."},
+   {"t":"MBR va GPT","d":"Diskni bo‘limlarga ajratish sxemalari. MBR — eski (512 baytli sektorlarda 2 TiB gacha, 4 asosiy bo‘lim), GPT — zamonaviy, UEFI bilan ishlaydi."},
+   {"t":"ESP (EFI System Partition)","d":"GPT diskdagi kichik FAT32 bo‘lim: UEFI yuklovchilari (.efi fayllar) shu yerda saqlanadi."},
+   {"t":"Secure Boot","d":"UEFI funksiyasi: faqat ishonchli kalit bilan imzolangan yuklovchilarni ishga tushiradi — yuklanish bosqichidagi zararli dasturlardan himoya."},
+   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni xavfsiz saqlovchi modul (alohida chip yoki protsessor ichida: AMD fTPM, Intel PTT). Windows 11 uchun TPM 2.0 talab qilinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="BIOS/UEFI tushunchasi" data-sub="10.1-mavzu">
+  <h2>BIOS/UEFI tushunchasi, vazifalari va kompyuter tizimidagi o‘rni</h2>
+  <p class="lead-p">Operatsion tizim diskda yotadi. Lekin diskni o‘qish uchun ham qandaydir dastur kerak. Bu «tovuq va tuxum» muammosini ona plata ichidagi doimiy dastur — <b>firmware</b> hal qiladi: u kompyuter yoqilishi bilan ishga tushadi va OT ni yuklab, boshqaruvni unga topshiradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>BIOS/UEFI</strong> — ona plataning flesh-xotirasida saqlanadigan, apparat ta’minotini ishga tushiruvchi, tekshiruvchi, sozlovchi va operatsion tizimni yuklovchi tizim dasturi (firmware). U apparat ta’minoti va OT o‘rtasidagi birinchi «ko‘prik».</p></div>
+
+  <h3>To‘rt asosiy vazifa</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">:ik-tekshir:</div><h4>1. Tekshirish (POST)</h4><p>Protsessor, xotira, videokarta va boshqa qurilmalar ishga yaroqlimi? Xato bo‘lsa — signal yoki Debug LED/POST-kod.</p></div>
+    <div class="feature"><div class="ic">:ik-sozlama:</div><h4>2. Ishga tushirish va sozlash</h4><p>Xotira kontrolleri va chastotalarni sozlash (xotira treningi), PCIe qurilmalarini aniqlash, ventilyatorlarni boshqarish.</p></div>
+    <div class="feature"><div class="ic">:ik-raketa:</div><h4>3. Yuklovchini topish</h4><p>Yuklanish tartibi bo‘yicha qurilmalarni ko‘rib, OT yuklovchisini topadi va unga boshqaruvni beradi.</p></div>
+    <div class="feature"><div class="ic">:ik-klaviatura:</div><h4>4. Sozlash interfeysi</h4><p>Foydalanuvchiga (Setup Utility) va OT ga (UEFI xizmatlari, ACPI jadvallari) sozlamalarni taqdim etadi.</p></div>
+  </div>
+
+  <h3>U qayerda yashaydi?</h3>
+  <p>Firmware kodi ona platadagi kichik <b>SPI flesh-mikrosxemada</b> saqlanadi — tok yo‘qligida ham o‘chmaydi va maxsus dastur bilan qayta yoziladi («BIOS ni yangilash»). Siz o‘zgartirgan sozlamalar UEFI o‘zgaruvchilari sifatida <b>NVRAM</b> da (odatda o‘sha flesh-xotiraning bir qismida) saqlanadi. Eski kompyuterlarda sozlamalar kichik <b>CMOS</b> xotirasida turgan va uni ona platadagi <b>tangasimon batareya</b> ta’minlagan; bugun ham shu batareya real vaqt soatini (RTC) yurgizadi. Batareya o‘tirsa — sana va vaqt har safar «qaytib ketadi».</p>
+
+  <h3>BIOS dan UEFI ga</h3>
+  <p>Klassik BIOS 1981-yilgi IBM PC bilan paydo bo‘lgan va o‘nlab yillar davomida 16 bitli «real rejim» cheklovlari bilan yashadi. 1990-yillar oxirida Intel yangi interfeys — EFI ni ishlab chiqdi, 2005-yildan uni sanoat konsorsiumi — <b>UEFI Forum</b> rivojlantiradi. Bugun deyarli barcha kompyuterlar UEFI bilan chiqadi, lekin odatga ko‘ra uni hamon «BIOS» deb atashadi.</p>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Legacy BIOS va UEFI</div>
+  <table><thead><tr><th>Mezon</th><th>Legacy BIOS</th><th>UEFI</th></tr></thead><tbody>
+    <tr><td>Ishlash rejimi</td><td>16 bitli real rejim</td><td>32/64 bitli rejim</td></tr>
+    <tr><td>Disk sxemasi</td><td>MBR: 512 baytli sektorlarda 2 TiB gacha, 4 asosiy bo‘lim</td><td>GPT: juda katta disklar, Windows’da 128 tagacha bo‘lim</td></tr>
+    <tr><td>Yuklovchi</td><td>diskning birinchi sektoridagi 446 baytlik kod</td><td>ESP bo‘limidagi .efi fayl, NVRAM dagi yuklanish yozuvlari</td></tr>
+    <tr><td>Xavfsizlik</td><td>yuklovchi tekshirilmaydi</td><td>Secure Boot — raqamli imzo tekshiruvi</td></tr>
+    <tr><td>Interfeys</td><td>matnli, faqat klaviatura</td><td>grafik, sichqoncha, ko‘p tilli</td></tr>
+    <tr><td>Imkoniyatlar</td><td>cheklangan</td><td>tarmoq steki, UEFI Shell, tezroq yuklanish, kengaytiriladigan drayverlar</td></tr>
+  </tbody></table></div>
+  <p>UEFI kompyuterlarida eski tizimlar bilan moslik uchun <b>CSM</b> (Compatibility Support Module) bo‘lishi mumkin — u Legacy BIOS ni emulyatsiya qiladi. Yangi platformalarda CSM tobora olib tashlanmoqda, Windows 11 esa umuman <b>UEFI + Secure Boot qo‘llashi + TPM 2.0</b> ni talab qiladi.</p>
+
+  <div class="term"><span class="tc"># Kompyuter qaysi rejimda yuklangan? (Win+R → msinfo32)</span>
+BIOS Mode ...................... UEFI
+Secure Boot State .............. On
+<span class="tc"># TPM holati: Win+R → tpm.msc  (Specification Version: 2.0)</span>
+<span class="tc"># Windows’dan to‘g‘ridan-to‘g‘ri UEFI sozlamalariga qayta yuklanish (cmd, administrator):</span>
+C:\&gt; shutdown /r /fw /t 0</div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 10.1-mavzu"><script type="application/json">
+  [{"s":"BIOS/UEFI kodi qattiq diskda saqlanadi.","a":false,"e":"Ona platadagi SPI flesh-mikrosxemada; disk bo‘lmasa ham BIOS ishlaydi."},
+   {"s":"Ona platadagi batareya o‘tirsa, sana va vaqt har yoqilganda qayta tiklanib ketishi mumkin.","a":true,"e":"Batareya RTC ni va eski platalarda CMOS sozlamalarini ta’minlaydi."},
+   {"s":"MBR sxemasidagi disk 512 baytli sektorlarda 2 TiB dan katta hajmni to‘liq ishlata olmaydi.","a":true,"e":"MBR 32 bitli sektor manzillaridan foydalanadi: 2³² × 512 bayt = 2 TiB."},
+   {"s":"Windows 11 ni rasmiy talablar bo‘yicha o‘rnatish uchun TPM 2.0 kerak.","a":true,"e":"UEFI, Secure Boot qo‘llashi va TPM 2.0 — rasmiy talablar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sozlamalar va yuklanish" data-sub="10.2-mavzu">
+  <h2>BIOS/UEFI asosiy sozlamalari va yuklanish parametrlarini boshqarish</h2>
+  <p class="lead-p">UEFI ga kirish uchun kompyuter yoqilishi bilan <b>Del</b> yoki <b>F2</b> tugmasini bosib turasiz (noutbuklarda boshqa tugmalar ham bo‘ladi). Bir martalik yuklanish menyusi (Boot Menu) — ishlab chiqaruvchiga qarab <b>F8, F11, F12</b> yoki <b>Esc</b>. Fast Boot yoqilgan bo‘lsa, tugmaga ulgurish qiyin — unda Windows’dan «Maxsus yuklanish → UEFI Firmware Settings» orqali kiring.</p>
+
+  <div class="table-wrap"><div class="cap">10.2-jadval. UEFI ning asosiy bo‘limlari (nomlari ishlab chiqaruvchiga qarab biroz farqlanadi)</div>
+  <table><thead><tr><th>Bo‘lim</th><th>Asosiy sozlamalar</th><th>Qachon kerak</th></tr></thead><tbody>
+    <tr><td><b>Main</b></td><td>sana va vaqt, BIOS versiyasi, protsessor, xotira hajmi</td><td>tizim haqida ma’lumot, birinchi tekshiruv</td></tr>
+    <tr><td><b>Advanced</b></td><td>protsessor: virtualizatsiya (Intel VT-x, AMD SVM); SATA rejimi (AHCI/RAID); USB; ichki qurilmalar (audio, tarmoq)</td><td>virtual mashinalar, disk kontrolleri, qurilmani yoqish/o‘chirish</td></tr>
+    <tr><td><b>Ai Tweaker / OC</b></td><td>XMP/EXPO, chastotalar, kuchlanishlar</td><td>xotirani pasport tezligida ishlatish</td></tr>
+    <tr><td><b>Monitor / Hardware</b></td><td>haroratlar, ventilyator tezliklari, egri chiziqlar</td><td>sovutishni tekshirish va sozlash</td></tr>
+    <tr><td><b>Boot</b></td><td>yuklanish tartibi, Fast Boot, CSM, yuklanish yozuvlari</td><td>OT o‘rnatish, fleshkadan yuklash</td></tr>
+    <tr><td><b>Security</b></td><td>administrator/foydalanuvchi parollari, Secure Boot, TPM (fTPM/PTT)</td><td>Windows 11, himoya</td></tr>
+    <tr><td><b>Save &amp; Exit</b></td><td>saqlab chiqish (odatda F10), o‘zgarishsiz chiqish, optimal standart sozlamalar (Load Optimized Defaults)</td><td>har safar ishni yakunlashda</td></tr>
+  </tbody></table></div>
+
+  <h3>UEFI simulyatori: to‘rt topshiriq</h3>
+  <p>Quyida soddalashtirilgan UEFI Setup oynasi. Yuqoridagi topshiriqlardan birini tanlang, kerakli bo‘limga o‘tib sozlamani o‘zgartiring va <b>Save &amp; Exit</b> bo‘limida saqlang — simulyator natijani tekshiradi. Ehtiyot bo‘ling: ba’zi o‘zgarishlar haqiqiy kompyuterdagi kabi oqibatlarga olib keladi.</p>
+  <div class="card" id="m10-bios">
+    <style>
+      #m10-bios .m10-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px}
+      #m10-bios .m10-m{padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:.86rem;cursor:pointer;text-align:left;color:var(--text)}
+      #m10-bios .m10-m.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.25)}
+      #m10-bios .m10-m.done{border-color:var(--ok)}
+      #m10-bios .m10-m b{display:block;font-family:var(--f-display)}
+      #m10-bios .m10-scr{border-radius:14px;overflow:hidden;border:2px solid #1E3A8A;background:#0A1230;color:#DCE6FF;font-family:var(--f-mono);font-size:.88rem}
+      #m10-bios .m10-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#132056;color:#FACC15;font-weight:700}
+      #m10-bios .m10-tabs{display:flex;flex-wrap:wrap;background:#0E1A47}
+      #m10-bios .m10-tabs button{background:none;border:0;color:#9FB2E8;padding:8px 12px;font:600 .84rem var(--f-mono);cursor:pointer}
+      #m10-bios .m10-tabs button.on{background:#DCE6FF;color:#0A1230}
+      #m10-bios .m10-body{padding:12px;min-height:220px}
+      #m10-bios .m10-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px dashed rgba(220,230,255,.15);flex-wrap:wrap}
+      #m10-bios .m10-row span{color:#9FB2E8}
+      #m10-bios .m10-val{background:#132056;border:1px solid #3B5BDB;color:#FACC15;border-radius:6px;padding:4px 10px;font:600 .84rem var(--f-mono);cursor:pointer}
+      #m10-bios .m10-bo{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;margin:4px 0;background:#132056}
+      #m10-bios .m10-bo b{color:#FACC15;min-width:5.5em}
+      #m10-bios .m10-bo .m10-n{flex:1}
+      #m10-bios .m10-bo button{background:#0E1A47;border:1px solid #3B5BDB;color:#DCE6FF;border-radius:6px;padding:2px 8px;cursor:pointer}
+      #m10-bios .m10-help{padding:8px 12px;background:#0E1A47;color:#9FB2E8;font-size:.78rem}
+      #m10-bios .m10-res{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:.92rem}
+    </style>
+    <div class="m10-ms"></div>
+    <div class="m10-scr">
+      <div class="m10-top"><span>UEFI BIOS Utility — Advanced Mode</span><span class="m10-clock"></span></div>
+      <div class="m10-tabs"></div>
+      <div class="m10-body"></div>
+      <div class="m10-help">Qiymatni o‘zgartirish uchun sariq tugmani bosing · ↑↓ — yuklanish tartibi · Save &amp; Exit — saqlash</div>
+    </div>
+    <div class="m10-res">Topshiriqni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-bios'); if(!w) return;
+    var D0={boot:['win','hdd','usb','pxe'],csm:1,sb:0,tpm:0,xmp:0,vt:0,sata:'AHCI',fast:1};
+    var S=JSON.parse(JSON.stringify(D0)), saved=JSON.parse(JSON.stringify(D0)), tab='Main', mis=0, done={};
+    var BN={win:'Windows Boot Manager (NVMe SSD)',hdd:'SATA HDD (ma’lumotlar diski)',usb:'UEFI: USB Flash 16GB',pxe:'Network PXE (tarmoqdan)'};
+    var M=[{t:'1. Fleshkadan o‘rnatish',d:'Windows o‘rnatish fleshkasidan yuklanish uchun uni yuklanish tartibida birinchi qo‘ying.',ok:function(s){return s.boot[0]==='usb';}},
+           {t:'2. Windows 11 talablari',d:'Sof UEFI rejimi (CSM o‘chiq), Secure Boot va TPM yoqilgan bo‘lsin.',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
+           {t:'3. Xotira tezligi',d:'DDR5-6000 modullar 4800 MT/s da ishlayapti. Pasport tezligini yoqing.',ok:function(s){return s.xmp===1;}},
+           {t:'4. Virtual mashinalar',d:'VirtualBox «VT-x/AMD-V o‘chirilgan» deyapti. Virtualizatsiyani yoqing.',ok:function(s){return s.vt===1;}}];
+    var TABS=['Main','Advanced','Ai Tweaker','Boot','Security','Save & Exit'];
+    var ms=w.querySelector('.m10-ms'), tb=w.querySelector('.m10-tabs'), body=w.querySelector('.m10-body'), res=w.querySelector('.m10-res');
+    function drawM(){ms.innerHTML=M.map(function(m,i){return '<button type="button" class="m10-m'+(i===mis?' on':'')+(done[i]?' done':'')+'" data-i="'+i+'"><b>'+(done[i]?'✓ ':'')+m.t+'</b>'+m.d+'</button>';}).join('');
+      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Topshiriq: '+M[mis].d;});});}
+    function drawT(){tb.innerHTML=TABS.map(function(t){return '<button type="button" class="'+(t===tab?'on':'')+'">'+t+'</button>';}).join('');
+      tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tab=b.textContent;drawT();drawB();});});}
+    function row(l,v,k){return '<div class="m10-row"><span>'+l+'</span>'+(k?'<button type="button" class="m10-val" data-k="'+k+'">'+v+'</button>':'<b>'+v+'</b>')+'</div>';}
+    function onoff(x){return x?'[Enabled]':'[Disabled]';}
+    function drawB(){
+      var h='';
+      if(tab==='Main') h=row('BIOS Version','2.10')+row('Processor','6-Core Processor @ 4.7 GHz')+row('Total Memory','32768 MB')+row('Memory Speed',(S.xmp?'6000':'4800')+' MT/s')+row('System Date / Time','<span class="m10-clock2"></span>');
+      if(tab==='Advanced') h=row('SVM Mode / Intel VT-x (virtualizatsiya)',onoff(S.vt),'vt')+row('SATA Mode',S.sata,'sata')+row('USB Legacy Support','[Enabled]')+row('HD Audio Controller','[Enabled]');
+      if(tab==='Ai Tweaker') h=row('Memory Profile (XMP / EXPO)',S.xmp?'[Profile 1: DDR5-6000]':'[Disabled / Auto 4800]','xmp')+row('CPU Core Ratio','[Auto]')+row('DRAM Voltage',S.xmp?'1.35 V':'1.10 V');
+      if(tab==='Boot'){ h=row('Fast Boot',onoff(S.fast),'fast')+row('CSM (Compatibility Support Module)',onoff(S.csm),'csm')+'<div style="margin:10px 0 4px;color:#FACC15">Boot Option Priorities</div>'+S.boot.map(function(b,i){return '<div class="m10-bo"><b>#'+(i+1)+'</b><span class="m10-n">'+BN[b]+'</span><button type="button" data-u="'+i+'" aria-label="Yuqoriga">↑</button><button type="button" data-d="'+i+'" aria-label="Pastga">↓</button></div>';}).join(''); }
+      if(tab==='Security') h=row('Secure Boot',onoff(S.sb),'sb')+row('Secure Boot Mode','[Standard]')+row('Firmware TPM (fTPM / PTT)',onoff(S.tpm),'tpm')+row('Administrator Password','Not Installed');
+      if(tab==='Save & Exit') h='<div class="m10-row"><span>Save Changes and Reset (F10)</span><button type="button" class="m10-val m10-save">Saqlash</button></div><div class="m10-row"><span>Discard Changes and Exit</span><button type="button" class="m10-val m10-disc">Bekor qilish</button></div><div class="m10-row"><span>Load Optimized Defaults</span><button type="button" class="m10-val m10-def">Standart</button></div><div class="m10-row"><span>Saqlanmagan o‘zgarishlar</span><b>'+diff().length+' ta</b></div>';
+      body.innerHTML=h; tick();
+      body.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){tog(b.getAttribute('data-k'));});});
+      body.querySelectorAll('[data-u]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-u');if(i>0){var t=S.boot[i];S.boot[i]=S.boot[i-1];S.boot[i-1]=t;drawB();}});});
+      body.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-d');if(i<3){var t=S.boot[i];S.boot[i]=S.boot[i+1];S.boot[i+1]=t;drawB();}});});
+      var sv=body.querySelector('.m10-save'); if(sv) sv.addEventListener('click',save);
+      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: O‘zgarishlar bekor qilindi.';drawB();});
+      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Optimal standart sozlamalar yuklandi (hali saqlanmadi). Diqqat: haqiqiy kompyuterda bu XMP, yuklanish tartibi va boshqa qo‘lda sozlangan narsalarni ham qaytaradi.';drawB();});
+    }
+    function tog(k){
+      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot yoqilmaydi: CSM (Legacy moslik) yoqilgan. Avval Boot bo‘limida CSM ni o‘chiring — Secure Boot faqat sof UEFI rejimida ishlaydi.';return;} S.sb=S.sb?0:1; }
+      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: CSM yoqilgani uchun Secure Boot avtomatik o‘chirildi.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM o‘chirildi. Eslatma: agar Windows eski MBR diskda Legacy rejimda o‘rnatilgan bo‘lsa, endi u yuklanmaydi — avval diskni GPT ga o‘tkazish kerak (mbr2gpt). Bu simulyatorda Windows GPT diskda.'; }
+      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA rejimi RAID ga o‘zgardi. Agar Windows AHCI da o‘rnatilgan bo‘lsa, saqlagandan keyin <b>INACCESSIBLE_BOOT_DEVICE</b> ko‘k ekrani chiqishi mumkin — kerakli drayver yuklanmaydi.':'SATA rejimi AHCI ga qaytarildi.'; }
+      else S[k]=S[k]?0:1;
+      drawB();
+    }
+    function diff(){var d=[];['csm','sb','tpm','xmp','vt','fast','sata'].forEach(function(k){if(S[k]!==saved[k])d.push(k);});if(S.boot.join()!==saved.boot.join())d.push('boot');return d;}
+    function save(){
+      var d=diff(); saved=JSON.parse(JSON.stringify(S));
+      var msg=':ik-saqlash: Saqlandi, qayta yuklanmoqda… ('+d.length+' ta o‘zgarish)<br>';
+      M.forEach(function(m,i){if(m.ok(S))done[i]=1;});
+      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — bajarildi!';
+      else msg+=':ik-xato: <b>'+M[mis].t+'</b> — hali bajarilmadi. Topshiriq shartini qayta o‘qing.';
+      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Yuklanish: Windows logosi → INACCESSIBLE_BOOT_DEVICE. SATA ni AHCI ga qaytaring!';
+      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: Kompyuter avval tarmoqdan yuklanishga urinadi («PXE-E61…») — sekin yuklanish.';
+      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: Birinchi qurilma — ma’lumotlar diski, unda yuklovchi yo‘q: firmware keyingisiga o‘tadi yoki «Reboot and Select proper Boot device» deydi.';
+      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Fleshkadan yuklanish boshlandi: «Press any key to boot from USB…». O‘rnatib bo‘lgach, tartibni qaytarishni yoki fleshkani sug‘urishni unutmang!';
+      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: Barcha 4 topshiriq bajarildi — siz UEFI ustasisiz!';
+      res.innerHTML=msg; drawM(); drawB();
+    }
+    function tick(){var d=new Date(),t=d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU').slice(0,5);var a=w.querySelector('.m10-clock');if(a)a.textContent=t;var b=w.querySelector('.m10-clock2');if(b)b.textContent=t;}
+    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Topshiriq: '+M[0].d;
+  })();
+  </script>
+
+  <h3>Ehtiyotkorlik bilan o‘zgartiriladigan sozlamalar</h3>
+  <div class="table-wrap"><div class="cap">10.3-jadval. «Xavfli» sozlamalar</div>
+  <table><thead><tr><th>Sozlama</th><th>Nima bo‘lishi mumkin</th><th>Qoida</th></tr></thead><tbody>
+    <tr><td>SATA rejimi (AHCI ↔ RAID/IDE)</td><td>o‘rnatilgan Windows yuklanmaydi (INACCESSIBLE_BOOT_DEVICE)</td><td>OT o‘rnatishdan oldin tanlang, keyin o‘zgartirmang</td></tr>
+    <tr><td>CSM / Legacy ↔ UEFI</td><td>boshqa rejimda o‘rnatilgan OT yuklanmaydi</td><td>disk sxemasi (MBR/GPT) bilan mos bo‘lsin</td></tr>
+    <tr><td>Secure Boot</td><td>imzolanmagan yuklovchilar (ba’zi Linux distributivlari, eski vositalar) ishga tushmaydi</td><td>yoqishdan oldin yuklovchi imzolanganiga ishonch hosil qiling</td></tr>
+    <tr><td>TPM ni o‘chirish yoki tozalash</td><td>BitLocker tiklash kaliti so‘raladi; TPM dagi kalitlar yo‘qoladi</td><td>tiklash kalitini oldindan saqlang</td></tr>
+    <tr><td>XMP/EXPO, kuchlanishlar</td><td>beqarorlik, POST dan o‘tmaslik</td><td>faqat pasport profili; barqarorlikni MemTest86 bilan tekshiring</td></tr>
+    <tr><td>Administrator paroli</td><td>parolni unutsangiz — sozlamalarga kira olmaysiz</td><td>parolni xizmat hujjatlarida xavfsiz saqlang</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Yuklanish jarayoni" data-sub="10.3-mavzu">
+  <h2>Kompyuterning yuklanish jarayoni va yuklanish bilan bog‘liq muammolar</h2>
+  <p class="lead-p">Yuklanish — estafeta yugurishi: har bir bosqich tayoqchani keyingisiga uzatadi. Muammo bo‘lsa, eng muhim savol — <b>tayoqcha qayerda tushib qoldi?</b> Belgilar (ekrandagi xabar, signal, Debug LED) aynan shu joyni ko‘rsatadi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Legacy va UEFI yuklanish zanjirlari">
+      <defs><marker id="m10ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ADE80"/></marker></defs>
+      <g font-family="Source Sans 3, sans-serif" font-size="12" text-anchor="middle">
+        <text x="12" y="40" text-anchor="start" fill="#FACC15" font-size="13" font-weight="700">Legacy BIOS + MBR</text>
+        <rect x="10" y="52" width="104" height="48" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="62" y="73" fill="#E8F6EE">Quvvat, POST</text><text x="62" y="89" fill="#A7C7B5" font-size="10">BIOS</text>
+        <rect x="130" y="52" width="104" height="48" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="182" y="73" fill="#E8F6EE">MBR kodi</text><text x="182" y="89" fill="#A7C7B5" font-size="10">0-sektor, 446 bayt</text>
+        <rect x="250" y="52" width="104" height="48" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="302" y="73" fill="#E8F6EE">Faol bo‘lim</text><text x="302" y="89" fill="#A7C7B5" font-size="10">boot sektori (VBR)</text>
+        <rect x="370" y="52" width="104" height="48" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="422" y="73" fill="#E8F6EE">bootmgr + BCD</text><text x="422" y="89" fill="#A7C7B5" font-size="10">yuklanish menejeri</text>
+        <rect x="490" y="52" width="104" height="48" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="542" y="73" fill="#E8F6EE">winload.exe</text><text x="542" y="89" fill="#A7C7B5" font-size="10">OT yuklovchisi</text>
+        <rect x="610" y="52" width="100" height="48" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="660" y="73" fill="#E8F6EE">ntoskrnl.exe</text><text x="660" y="89" fill="#A7C7B5" font-size="10">yadro, drayverlar</text>
+        <text x="12" y="150" text-anchor="start" fill="#FACC15" font-size="13" font-weight="700">UEFI + GPT</text>
+        <rect x="10" y="162" width="104" height="48" rx="10" fill="#0C1E15" stroke="#A78BFA" stroke-width="2"/><text x="62" y="183" fill="#E8F6EE">Quvvat, POST</text><text x="62" y="199" fill="#A7C7B5" font-size="10">UEFI</text>
+        <rect x="130" y="162" width="104" height="48" rx="10" fill="#0C1E15" stroke="#A78BFA" stroke-width="2"/><text x="182" y="183" fill="#E8F6EE">NVRAM yozuvi</text><text x="182" y="199" fill="#A7C7B5" font-size="10">Boot#### tartibi</text>
+        <rect x="250" y="162" width="104" height="48" rx="10" fill="#0C1E15" stroke="#A78BFA" stroke-width="2"/><text x="302" y="183" fill="#E8F6EE">ESP (FAT32)</text><text x="302" y="199" fill="#A7C7B5" font-size="10">bootmgfw.efi</text>
+        <rect x="370" y="162" width="104" height="48" rx="10" fill="#0C1E15" stroke="#FB7185" stroke-width="2"/><text x="422" y="183" fill="#E8F6EE">Secure Boot</text><text x="422" y="199" fill="#A7C7B5" font-size="10">imzo tekshiruvi</text>
+        <rect x="490" y="162" width="104" height="48" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="542" y="183" fill="#E8F6EE">winload.efi</text><text x="542" y="199" fill="#A7C7B5" font-size="10">BCD bo‘yicha</text>
+        <rect x="610" y="162" width="100" height="48" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="660" y="183" fill="#E8F6EE">ntoskrnl.exe</text><text x="660" y="199" fill="#A7C7B5" font-size="10">→ kirish oynasi</text>
+      </g>
+      <g stroke="#4ADE80" stroke-width="2" fill="none" marker-end="url(#m10ar)">
+        <path d="M114 76H128"/><path d="M234 76H248"/><path d="M354 76H368"/><path d="M474 76H488"/><path d="M594 76H608"/>
+        <path d="M114 186H128"/><path d="M234 186H248"/><path d="M354 186H368"/><path d="M474 186H488"/><path d="M594 186H608"/>
+      </g>
+    </svg>
+    <figcaption><b>10.1-rasm.</b> Windows yuklanish zanjiri: Legacy BIOS/MBR va UEFI/GPT. Secure Boot faqat UEFI zanjirida ishlaydi.</figcaption>
+  </figure>
+  <p>UEFI da yuklovchi diskning birinchi sektorida emas, balki <b>ESP</b> bo‘limidagi oddiy fayl: <code>\EFI\Microsoft\Boot\bootmgfw.efi</code>. Qaysi faylni ishga tushirish NVRAM dagi yuklanish yozuvlarida yoziladi. Fleshka kabi olinadigan qurilmalar uchun standart zaxira yo‘l — <code>\EFI\BOOT\BOOTX64.EFI</code>. Yuklovchi <b>BCD</b> (Boot Configuration Data) do‘konidan sozlamalarni o‘qib, <code>winload.efi</code> ni ishga tushiradi, u esa yadro va zarur drayverlarni yuklaydi.</p>
+
+  <h3>Yuklanish muammolari xaritasi</h3>
+  <p>Belgini tanlang — simulyator zanjirning qaysi bosqichi «tushib qolgani»ni ko‘rsatadi va tekshirish rejasini beradi.</p>
+  <div class="card" id="m10-flow">
+    <style>
+      #m10-flow select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .92rem var(--f-body)}
+      #m10-flow .m10-ch{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0;align-items:stretch}
+      @media (max-width:640px){#m10-flow .m10-ch{grid-template-columns:repeat(3,1fr)}}
+      #m10-flow .m10-st{padding:9px 6px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);text-align:center;font-size:.8rem;transition:.25s}
+      #m10-flow .m10-st b{display:block;font:700 .86rem var(--f-display)}
+      #m10-flow .m10-st.ok{border-color:var(--ok);background:rgba(52,211,153,.08)}
+      #m10-flow .m10-st.bad{border-color:var(--bad);background:rgba(251,113,133,.14);transform:scale(1.04)}
+      #m10-flow .m10-st.no{opacity:.4}
+      #m10-flow .m10-o{padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--bad);font-size:.92rem}
+      #m10-flow .m10-o ol{margin:6px 0 0;padding-left:20px}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: Yuklanish zanjiri tashxisi</h4>
+    <select class="m10-sel" aria-label="Belgini tanlang"></select>
+    <div class="m10-ch"></div>
+    <div class="m10-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m10-flow'); if(!w) return;
+    var ST=[['Quvvat','PSU, tugma'],['POST','CPU, RAM, GPU'],['Firmware','qurilma tanlash'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Kirish','profil, xizmatlar']];
+    var P=[{s:'Tugma bosilganda hech narsa bo‘lmaydi — chiroq ham, ventilyator ham yo‘q',k:0,c:['Rozetka, uzaytirgich va blok orqasidagi kalit','24-pin ulagich va PWR_SW old panel ulanishi','PSU qisqich testi yoki PSU tester (7-ma’ruza)']},
+           {s:'Ventilyatorlar aylanadi, ekran qora; signal kodlari yoki Debug LED (CPU/DRAM/VGA) yonib turadi',k:1,c:['Signal yoki LED ma’nosini plata qo‘llanmasidan aniqlang','DRAM — modullarni qayta o‘rnating, bittadan sinang; VGA — videokarta va monitor kabeli','CPU — EPS12V kabeli; yangi protsessor bo‘lsa — BIOS versiyasi','Yaqinda XMP/kuchlanish o‘zgartirilgan bo‘lsa — CMOS ni tozalang']},
+           {s:'«CMOS checksum error», sana va vaqt har safar eski holatga qaytadi',k:1,c:['Ona plata batareyasi (odatda CR2032) o‘tirgan — almashtiring','Keyin sanani, vaqtni va kerakli sozlamalarni qayta o‘rnating','Muammo saqlansa — CMOS ni tozalab, optimal standartlarni yuklang']},
+           {s:'«Reboot and Select proper Boot device» yoki «No bootable device»',k:2,c:['UEFI da disk umuman ko‘rinayaptimi? Ko‘rinmasa — kabel, M.2 o‘rnatilishi, disk nosozligi (6-ma’ruza)','Yuklanish tartibida to‘g‘ri disk (Windows Boot Manager) birinchimi?','CSM/Legacy va UEFI rejimi diskdagi OT rejimiga mosmi (MBR — Legacy, GPT — UEFI)?','Fleshka ulangan bo‘lsa, ba’zan u birinchi turib qoladi — sug‘urib ko‘ring']},
+           {s:'«Secure Boot Violation» yoki «Invalid signature detected»',k:2,c:['Yuklanayotgan yuklovchi imzolanmagan yoki kalit bazasida yo‘q','Ishonchli manbadan olingan, imzolangan o‘rnatish vositasini ishlating','Zarurat bo‘lsa va xavfsiz ekaniga ishonch bo‘lsa — Secure Boot ni vaqtincha o‘chirish; keyin qayta yoqish','Kalitlar buzilgan bo‘lsa — Security bo‘limida standart kalitlarni tiklash']},
+           {s:'«BOOTMGR is missing», «An operating system wasn’t found» yoki BCD xatosi (0xc000000f)',k:3,c:['Windows o‘rnatish fleshkasidan yuklanib, «Kompyuterni tiklash» → Startup Repair','Buyruqlar satri: bootrec /scanos, bootrec /rebuildbcd','UEFI da ESP ni qayta yaratish: bcdboot C:\\Windows /f UEFI','Legacy da: bootrec /fixmbr va /fixboot']},
+           {s:'Windows logosidan keyin ko‘k ekran INACCESSIBLE_BOOT_DEVICE',k:4,c:['Yaqinda UEFI da SATA rejimi (AHCI ↔ RAID) o‘zgartirilganmi? Qaytaring','Disk kontrolleri drayveri yoki yangilanish muammosi — Safe Mode, tizimni tiklash nuqtasi','Diskning S.M.A.R.T. holatini tekshiring']},
+           {s:'Cheksiz «Automatic Repair» / «Preparing Automatic Repair» sikli',k:4,c:['Kengaytirilgan sozlamalar → Startup Repair, keyin Safe Mode','Oxirgi yangilanish yoki drayverni olib tashlash, tizimni tiklash nuqtasi','Buyruqlar satri: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','Disk sog‘lig‘ini tekshirish (6-ma’ruza)']},
+           {s:'Windows yuklanadi, lekin kirishdan keyin qora ekran yoki profil xatosi',k:5,c:['Bu firmware muammosi emas — OT darajasi (11- va 12-ma’ruzalar)','Safe Mode, videodrayverni qayta o‘rnatish, yangi foydalanuvchi profili','Zararli dasturlarni tekshirish (16-laboratoriya ishi)']}];
+    var sel=w.querySelector('.m10-sel'), ch=w.querySelector('.m10-ch'), o=w.querySelector('.m10-o');
+    sel.innerHTML='<option value="">— belgini tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
+    ch.innerHTML=ST.map(function(s,i){return '<div class="m10-st"><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'</div>';}).join('');
+    function f(){
+      var v=sel.value, sts=ch.querySelectorAll('.m10-st');
+      if(v===''){sts.forEach(function(d){d.className='m10-st';});o.innerHTML='Belgini tanlang: zanjirning muvaffaqiyatli o‘tgan bosqichlari yashil, «tushib qolgan» bosqich qizil bo‘ladi.';return;}
+      var p=P[+v];
+      sts.forEach(function(d,i){d.className='m10-st '+(i<p.k?'ok':(i===p.k?'bad':'no'));});
+      o.innerHTML='<b>:ik-qidiruv: Muammo bosqichi: '+ST[p.k][0]+'</b> — undan oldingi bosqichlar muvaffaqiyatli o‘tgan, demak ularni tekshirish shart emas.<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
+    }
+    sel.addEventListener('change',f); f();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Signal kodlari haqida</span><p>Ko‘p tizimlarda POST muvaffaqiyatli o‘tganda bitta qisqa signal eshitiladi. Xato signallari (masalan, uzun va qisqa signallar kombinatsiyasi) firmware ishlab chiqaruvchisiga (AMI, Phoenix/Award, brend kompyuterlar) qarab turlicha ma’noga ega — ularni yodlamang, aniq plata qo‘llanmasidan qarang. Ko‘p zamonaviy korpuslarda dinamik umuman yo‘q, shuning uchun Debug LED va POST-kod displeylari asosiy vositaga aylangan.</p></div>
+</section>
+
+<section class="sec" data-toc="Muammolarni bartaraf etish" data-sub="10.4-mavzu">
+  <h2>BIOS/UEFI sozlamalari orqali yuklanish muammolarini aniqlash va bartaraf etish</h2>
+  <p class="lead-p">Firmware bilan bog‘liq «davolash» vositalari to‘rtta: <b>sozlamalarni tekshirish va to‘g‘rilash</b>, <b>CMOS ni tozalash</b>, <b>firmware ni yangilash</b> va <b>yuklovchini tiklash</b>. Ular xavf darajasi bo‘yicha shu tartibda qo‘llanadi — eng oddiydan boshlang.</p>
+
+  <h3>1. Sozlamalarni tekshirish</h3>
+  <p>UEFI ga kirib: disk ko‘rinadimi (Main/Storage), yuklanish tartibi, CSM/UEFI rejimi, SATA rejimi, Secure Boot holati. Ko‘p muammolar bitta noto‘g‘ri belgidan kelib chiqadi — ayniqsa boshqa usta yoki foydalanuvchi «nimadir o‘zgartirgan» bo‘lsa.</p>
+
+  <h3>2. CMOS ni tozalash</h3>
+  <p>Noto‘g‘ri XMP yoki kuchlanish tufayli kompyuter POST dan o‘tmasa, yoki administrator paroli unutilgan bo‘lsa (ko‘p stol kompyuterlarida), sozlamalarni zavod holatiga qaytarish kerak:</p>
+  <ol class="steps">
+    <li><span class="st-title">Quvvatni to‘liq uzish</span>Kompyuterni o‘chirish, blok kalitini O ga qo‘yish, vilkani sug‘urish, antistatik bilakuzuk.</li>
+    <li><span class="st-title">Usulni tanlash</span>Platada <b>CLR_CMOS</b> tugmasi bo‘lsa (ko‘pincha orqa panelda) — bosish; bo‘lmasa, <b>CLRTC/CLR_CMOS</b> jumperining ikki kontaktini qo‘llanmada aytilgan vaqt davomida tutashtirish; yoki batareyani bir necha daqiqaga chiqarib qo‘yish.</li>
+    <li><span class="st-title">Qayta yoqish</span>Birinchi yoqish uzoqroq bo‘lishi mumkin (xotira treningi). UEFI ga kirib, sana/vaqt, yuklanish tartibi va kerakli sozlamalarni qayta o‘rnatish, saqlash.</li>
+  </ol>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Noutbuklarda va ba’zi brend kompyuterlarda parol alohida xavfsiz xotirada saqlanadi va CMOS ni tozalash bilan o‘chmaydi — bu o‘g‘irlikdan himoya. Bunday hollarda faqat egasining hujjatlari bilan rasmiy servis orqali.</p></div>
+
+  <h3>3. BIOS/UEFI ni yangilash</h3>
+  <p>Yangilash yangi protsessorlar va xotira modullarini qo‘llash, xatolar va xavfsizlik zaifliklarini tuzatish uchun chiqariladi. Lekin bu — xavfli operatsiya: jarayon uzilsa, plata «g‘isht»ga aylanishi mumkin.</p>
+  <ul class="checklist">
+    <li>Yangilash sababini aniqlash (yangi protsessor, ma’lum xato tuzatilgan, xavfsizlik) — «shunchaki» yangilamaslik.</li>
+    <li>Faylni faqat ishlab chiqaruvchining rasmiy saytidan, aniq plata modeli va reviziyasi uchun yuklab olish; o‘zgarishlar ro‘yxatini (release notes) o‘qish.</li>
+    <li>Quvvat barqarorligini ta’minlash (UPS), noutbukda — zaryadlovchi ulangan.</li>
+    <li>Plataning o‘z vositasi (UEFI ichidagi «EZ Flash», «M-Flash», «Q-Flash» kabi) orqali FAT32 fleshkadan yangilash; ba’zi platalarda protsessorsiz yangilash tugmasi (BIOS Flashback) bor.</li>
+    <li>Jarayon paytida hech narsani bosmaslik va o‘chirmaslik; tugagach optimal standartlarni yuklab, sozlamalarni qayta o‘rnatish.</li>
+    <li>BitLocker yoqilgan bo‘lsa — yangilashdan oldin uni to‘xtatib turish (suspend) yoki tiklash kalitini tayyorlab qo‘yish.</li>
+  </ul>
+
+  <h3>4. Yuklovchini tiklash</h3>
+  <p>Agar firmware diskni ko‘rsa-yu, Windows yuklovchisi buzilgan bo‘lsa (10.3 dagi «Yuklovchi» bosqichi), Windows o‘rnatish fleshkasidan yuklanib, <b>Kompyuterni tiklash → Muammolarni bartaraf etish → Buyruqlar satri</b> ga o‘tiladi:</p>
+  <div class="term"><span class="tc"># Avval avtomatik tiklash (Startup Repair) ni sinab ko‘ring. Bo‘lmasa:</span>
+X:\&gt; bootrec /scanos          <span class="tc">rem diskdagi Windows o‘rnatmalarini qidirish</span>
+X:\&gt; bootrec /rebuildbcd      <span class="tc">rem BCD ni qayta tuzish</span>
+<span class="tc"># UEFI tizimida ESP dagi yuklovchi fayllarini qayta yozish:</span>
+X:\&gt; bcdboot C:\Windows /f UEFI
+<span class="tc"># Legacy (MBR) tizimida:</span>
+X:\&gt; bootrec /fixmbr
+X:\&gt; bootrec /fixboot
+<span class="tc"># Windows ni ma’lumotlarni saqlagan holda MBR → GPT ga o‘tkazish (keyin UEFI rejimini yoqish):</span>
+X:\&gt; mbr2gpt /validate /disk:0
+X:\&gt; mbr2gpt /convert /disk:0</div>
+  <p>Diqqat: tiklash muhitida disk harflari boshqacha bo‘lishi mumkin — Windows papkasi qaysi diskda ekanini <code>dir C:\</code>, <code>dir D:\</code> bilan tekshiring. <code>mbr2gpt</code> dan oldin zaxira nusxa oling va BitLocker ni to‘xtatib turing.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling: usta nima qiladi?"><script type="application/json">
+  [{"t":"XMP dan keyin qora ekran","task":"<p>Foydalanuvchi UEFI da XMP ni yoqib, kuchlanishni ham «biroz» oshirdi. Endi kompyuter yoqiladi, lekin tasvir yo‘q, Debug LED DRAM da.</p>","predict":{"q":"Eng tez va xavfsiz yechim?","o":["Ona platani almashtirish","CMOS ni tozalash va standart sozlamalar bilan qayta yoqish","Windows ni qayta o‘rnatish","Videokartani almashtirish"],"a":1},"result":"CMOS tozalandi, kompyuter standart chastotada yuklandi. Keyin faqat XMP (kuchlanishsiz) yoqildi va MemTest86 bilan tekshirildi.","why":"Noto‘g‘ri xotira sozlamalari POST ni to‘xtatadi; CMOS ni tozalash ularni zavod holatiga qaytaradi."},
+   {"t":"Eski Windows 10, Windows 11 ga o‘tish","task":"<p>Kompyuter «Legacy» rejimda, disk MBR, Windows 10 o‘rnatilgan. Windows 11 «Secure Boot yo‘q» deyapti. CSM ni o‘chirib, Secure Boot ni yoqishdi — endi «No bootable device».</p>","predict":{"q":"To‘g‘ri tartib qanday bo‘lishi kerak edi?","o":["Avval mbr2gpt bilan diskni GPT ga o‘tkazish, keyin CSM ni o‘chirib, Secure Boot ni yoqish","Diskni formatlash","TPM ni o‘chirish","BIOS ni eski versiyaga qaytarish"],"a":0},"result":"CSM qayta yoqildi, Windows yuklandi; zaxira olindi, mbr2gpt /convert bajarildi, so‘ng CSM o‘chirildi va Secure Boot yoqildi — Windows UEFI rejimida yuklandi.","why":"UEFI rejimi GPT diskdagi ESP dan yuklanadi. MBR diskda ESP yo‘q — shuning uchun firmware yuklovchini topmadi."},
+   {"t":"Har kuni 2009-yil","task":"<p>Kafedradagi eski kompyuter har yoqilganda sanani 2009-yil deb ko‘rsatadi, brauzer saytlarni «xavfsiz emas» deb ochmaydi.</p>","predict":{"q":"Sabab va yechim?","o":["Virus — antivirus o‘rnatish","Ona plata batareyasi o‘tirgan — CR2032 ni almashtirish","Internet sekin — provayderga qo‘ng‘iroq","Monitor eskirgan"],"a":1},"result":"Batareya almashtirildi, vaqt to‘g‘rilandi, saytlar ochildi.","why":"Noto‘g‘ri sana sertifikatlarni «muddati o‘tmagan/boshlanmagan» qilib ko‘rsatadi — HTTPS ishlamaydi. Ildizi — RTC batareyasi."}]
+  </script></div>
+
+  <div class="w-order" data-title="«No bootable device» — tekshirish tartibi" data-desc="Eng oddiy va xavfsizdan murakkabga qarab tartiblang."><script type="application/json">
+  ["Ulangan fleshka va tashqi disklarni sug‘urib, qayta yuklash","UEFI ga kirib, disk umuman ko‘rinayotganini tekshirish","Yuklanish tartibida Windows Boot Manager birinchi ekanini tekshirish","CSM/UEFI va SATA rejimlari OT o‘rnatilgan rejimga mosligini tekshirish","O‘rnatish fleshkasidan Startup Repair ni ishga tushirish","Buyruqlar satrida bootrec /rebuildbcd yoki bcdboot bilan yuklovchini tiklash"]
+  </script></div>
+
+  <div class="boss">
+    <h3>Boss level: «Windows 11 ga tayyorlang»</h3>
+    <p>Kafedra 10 ta kompyuterni Windows 11 ga o‘tkazmoqchi. Ularning holati: Legacy rejim, MBR disk, TPM o‘chirilgan, XMP o‘chiq, ba’zilarida sana noto‘g‘ri. (1) UEFI simulyatorida 2-topshiriqni bajaring va qaysi tartibda nima qilinishini yozing; (2) har bir kompyuter uchun xavfsiz ish rejasi tuzing: zaxira → tekshirish (msinfo32, tpm.msc) → mbr2gpt → UEFI sozlamalari → tekshiruv; (3) qaysi bosqichda nima noto‘g‘ri ketishi mumkinligini va «orqaga qaytish» rejasini yozing. <span class="xp">+40 XP</span></p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>OT o‘rnatilgandan keyin SATA rejimini AHCI ↔ RAID almashtirish</td><td>INACCESSIBLE_BOOT_DEVICE</td><td>rejimni OT o‘rnatishdan oldin tanlash</td></tr>
+    <tr><td>MBR diskda CSM ni o‘chirib, UEFI ga o‘tish</td><td>«No bootable device»</td><td>avval mbr2gpt, keyin UEFI</td></tr>
+    <tr><td>Fleshkaga Legacy rejimda yozib, CSM siz kompyuterda yuklashga urinish</td><td>fleshka yuklanish ro‘yxatida yo‘q</td><td>o‘rnatish vositasini GPT/UEFI rejimida tayyorlash</td></tr>
+    <tr><td>BIOS ni «shunchaki» yoki noto‘g‘ri model fayli bilan yangilash</td><td>plata ishdan chiqishi</td><td>sabab bilan, aniq model va reviziya, UPS bilan</td></tr>
+    <tr><td>TPM ni tozalash yoki BitLocker’ni to‘xtatmasdan firmware yangilash</td><td>BitLocker tiklash kaliti so‘raladi</td><td>kalitni oldindan saqlash, BitLocker’ni suspend qilish</td></tr>
+    <tr><td>Bir vaqtda o‘nlab sozlamani o‘zgartirish</td><td>qaysi biri muammo berganini bilib bo‘lmaydi</td><td>bittadan o‘zgartirish, suratga olish, saqlab tekshirish</td></tr>
+    <tr><td>Sana-vaqt xatosini e’tiborsiz qoldirish</td><td>HTTPS saytlar, litsenziyalar, yangilanishlar ishlamaydi</td><td>RTC batareyasini almashtirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>BIOS/UEFI — SPI flesh-xotiradagi firmware: POST, sozlash, yuklovchini topish, Setup interfeysi; sozlamalar NVRAM da, soat — batareyada.</li>
+    <li>Legacy: MBR, 2 TiB, 4 bo‘lim; UEFI: GPT, ESP, Secure Boot. CSM — Legacy emulyatsiyasi.</li>
+    <li>Kirish: Del/F2; Boot Menu: F8/F11/F12/Esc; Windows’dan: shutdown /r /fw /t 0.</li>
+    <li>Zanjir: quvvat → POST → firmware → yuklovchi (bootmgfw.efi, BCD) → winload → yadro → kirish.</li>
+    <li>Davolash tartibi: sozlamalar → CMOS tozalash → yuklovchini tiklash (bootrec, bcdboot) → firmware yangilash (sabab bilan).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-noutbuk:</span><b>Talabaning noutbuki</b>Fleshkadan Windows o‘rnatish uchun F12 → Boot Menu: yuklanish tartibini doimiy o‘zgartirishga hojat yo‘q.</div>
+    <div><span class="e">:ik-bino:</span><b>Kafedraning kompyuter sinfi</b>Administrator paroli talabalarga yuklanish tartibini o‘zgartirish va fleshkadan begona tizim yuklashga yo‘l qo‘ymaydi.</div>
+    <div><span class="e">:ik-qulf:</span><b>Bank va davlat idoralari</b>Secure Boot + TPM + BitLocker — o‘g‘irlangan noutbukdagi ma’lumot ham himoyada.</div>
+  </div>
+  <div class="w-match" data-title="Xabar → zanjirdagi bosqich"><script type="application/json">
+  [["Hech qanday reaksiya yo‘q","Quvvat"],["DRAM Debug LED yonib qoldi","POST"],["Reboot and Select proper Boot device","Firmware: qurilma tanlash"],["BOOTMGR is missing","Yuklovchi"],["INACCESSIBLE_BOOT_DEVICE","OT yadrosi va drayverlar"],["CMOS checksum error","Batareya, firmware sozlamalari"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="10-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"BIOS/UEFI kodi qayerda saqlanadi?","o":["Ona platadagi SPI flesh-mikrosxemada","Qattiq diskning birinchi sektorida","Operativ xotirada","Protsessor keshida"],"a":0,"e":"Flesh-xotira tok yo‘qligida ham saqlaydi va qayta yoziladi."},
+   {"q":"Ona platadagi tangasimon batareyaning asosiy vazifasi?","o":["Real vaqt soatini va ba’zi sozlamalarni saqlash","Protsessorni ta’minlash","Tok o‘chganda kompyuterni ishlatish","USB qurilmalarni zaryadlash"],"a":0,"e":"RTC va (eski platalarda) CMOS sozlamalari."},
+   {"q":"MBR sxemasining cheklovi (512 baytli sektorlarda)?","o":["2 TiB va 4 ta asosiy bo‘lim","128 GB va 2 bo‘lim","16 TiB va 128 bo‘lim","Cheklovi yo‘q"],"a":0,"e":"32 bitli sektor manzili: 2³² × 512 bayt."},
+   {"q":"UEFI tizimida Windows yuklovchisi qayerda joylashgan?","o":["ESP bo‘limidagi \\EFI\\Microsoft\\Boot\\bootmgfw.efi","Diskning 0-sektoridagi 446 baytda","C:\\Windows\\System32 da","NVRAM ichida"],"a":0,"e":"NVRAM da faqat yuklanish yozuvi (qaysi faylni ishga tushirish) saqlanadi."},
+   {"q":"Secure Boot nimani tekshiradi?","o":["Yuklovchi va firmware drayverlarining raqamli imzosini","Disk hajmini","Xotira chastotasini","Internet ulanishini"],"a":0,"e":"Faqat ishonchli kalit bilan imzolanganlar ishga tushadi."},
+   {"q":"Nima uchun CSM yoqilgan holatda Secure Boot ni odatda yoqib bo‘lmaydi?","o":["Secure Boot faqat sof UEFI rejimida ishlaydi","CSM TPM ni o‘chiradi","CSM xotirani band qiladi","Bu ikkisi bir xil narsa"],"a":0,"e":"Legacy emulyatsiyasi imzo tekshiruvini chetlab o‘tadi."},
+   {"q":"Windows o‘rnatilgandan keyin SATA rejimi AHCI dan RAID ga o‘zgartirildi. Ehtimoliy natija?","o":["INACCESSIBLE_BOOT_DEVICE ko‘k ekrani","Tezlik ikki baravar oshadi","Hech narsa o‘zgarmaydi","Monitor o‘chadi"],"a":0,"e":"Windows yangi kontroller uchun drayverni yuklamaydi."},
+   {"q":"Noto‘g‘ri XMP sozlamasidan keyin POST yo‘q. Eng xavfsiz birinchi qadam?","o":["CMOS ni tozalash","BIOS ni yangilash","Diskni formatlash","Protsessorni almashtirish"],"a":0,"e":"Sozlamalar zavod holatiga qaytadi."},
+   {"q":"UEFI tizimida buzilgan yuklovchi fayllarini ESP ga qayta yozuvchi buyruq?","o":["bcdboot C:\\Windows /f UEFI","bootrec /fixmbr","chkdsk /r","ipconfig /renew"],"a":0,"e":"bcdboot yuklovchi fayllarini Windows papkasidan nusxalaydi va BCD yaratadi."},
+   {"q":"BIOS ni yangilashda qaysi harakat taqiqlanadi?","o":["Jarayon paytida kompyuterni o‘chirish","Rasmiy saytdan aniq model faylini olish","UPS dan foydalanish","Release notes ni o‘qish"],"a":0,"e":"Uzilish platani ishdan chiqarishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>BIOS/UEFI ning asosiy vazifalari qanday?</summary><p>POST (o‘z-o‘zini tekshirish), apparatni ishga tushirish va sozlash, yuklanish tartibi bo‘yicha yuklovchini topib boshqaruvni berish, sozlash interfeysi va OT uchun xizmatlar (ACPI, UEFI runtime).</p></details>
+    <details class="qa"><summary>Firmware kodi, sozlamalar va soat qayerda saqlanadi?</summary><p>Kod — SPI flesh-mikrosxemada; sozlamalar — NVRAM da (eski platalarda batareyali CMOS da); soat — batareya ta’minlaydigan RTC da.</p></details>
+    <details class="qa"><summary>Legacy BIOS va UEFI ning asosiy farqlari?</summary><p>16 bit va 32/64 bit; MBR va GPT; diskning 0-sektoridagi kod va ESP dagi .efi fayl; Secure Boot yo‘q va bor; matnli va grafik interfeys.</p></details>
+    <details class="qa"><summary>CSM nima va u nima uchun kerak bo‘lgan?</summary><p>UEFI ichidagi Legacy BIOS emulyatsiyasi; eski OT va MBR disklardan yuklanish uchun. Secure Boot bilan birga ishlamaydi, yangi platformalarda olib tashlanmoqda.</p></details>
+    <details class="qa"><summary>Yuklanish tartibi qanday o‘zgartiriladi va bir martalik yuklanish qanday tanlanadi?</summary><p>UEFI → Boot → Boot Option Priorities; bir martalik — yoqilishda Boot Menu tugmasi (F8/F11/F12/Esc) yoki Windows’dagi maxsus yuklanish.</p></details>
+    <details class="qa"><summary>UEFI tizimida Windows yuklanish zanjirini ayting.</summary><p>Quvvat → POST → NVRAM yozuvi → ESP dagi bootmgfw.efi (Secure Boot tekshiruvi) → BCD → winload.efi → ntoskrnl.exe va drayverlar → kirish oynasi.</p></details>
+    <details class="qa"><summary>«No bootable device» xabarida nima tekshiriladi?</summary><p>Ulangan fleshkalar, disk UEFI da ko‘rinishi, yuklanish tartibi, CSM/UEFI va SATA rejimlari mosligi, keyin Startup Repair va yuklovchini tiklash.</p></details>
+    <details class="qa"><summary>CMOS ni tozalashning qanday usullari bor va qachon qo‘llanadi?</summary><p>CLR_CMOS tugmasi, jumperni tutashtirish yoki batareyani chiqarish (quvvat to‘liq uzilgan holda). Noto‘g‘ri sozlamalar tufayli POST yo‘q bo‘lsa yoki sozlamalarni zavod holatiga qaytarish kerak bo‘lsa.</p></details>
+    <details class="qa"><summary>BIOS ni yangilashda qanday xavfsizlik qoidalari bor?</summary><p>Sabab bo‘lsin; rasmiy fayl, aniq model va reviziya; UPS yoki zaryadlovchi; jarayonni uzmaslik; BitLocker ni suspend qilish; keyin standartlarni yuklab, sozlamalarni tiklash.</p></details>
+    <details class="qa"><summary>bootrec va bcdboot buyruqlari nima uchun ishlatiladi?</summary><p>bootrec — MBR/boot sektorini tiklash (/fixmbr, /fixboot), Windows o‘rnatmalarini qidirish va BCD ni qayta tuzish (/scanos, /rebuildbcd); bcdboot — yuklovchi fayllarini ESP ga yozish va BCD yaratish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«BIOS va UEFI texnologiyalarining rivojlanishi»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringizda <code>msinfo32</code> va <code>tpm.msc</code> orqali BIOS rejimi, versiyasi, Secure Boot va TPM holatini aniqlang; ekran rasmlari bilan jadval tuzing.</li>
+    <li>BIOS dan UEFI ga rivojlanish tarixi bo‘yicha qisqa referat (2–3 bet) yozing: IBM PC BIOS, EFI, UEFI Forum, Secure Boot, CSM ning bosqichma-bosqich olib tashlanishi. Manbalarni ko‘rsating.</li>
+    <li>Variantingizdagi vaziyat uchun UEFI da bajariladigan harakatlar ketma-ketligini va ehtimoliy xavflarni yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Fleshkadan Windows 11 o‘rnatish uchun UEFI ni tayyorlash.","Legacy/MBR dagi Windows 10 ni UEFI/GPT ga ma’lumotni yo‘qotmasdan o‘tkazish.","VirtualBox uchun virtualizatsiyani yoqish va tekshirish.","DDR5 xotirani XMP/EXPO bilan pasport tezligida ishlatish va barqarorlikni tekshirish.","Kompyuter sinfida BIOS parolini o‘rnatish va fleshkadan yuklashni cheklash.","Yangi protsessor uchun ona plata BIOS ini xavfsiz yangilash.","«CMOS checksum error» va noto‘g‘ri sana muammosini bartaraf etish.","«No bootable device» xabari chiqqan kompyuterni tiklash.","Secure Boot yoqilgan kompyuterda imzolangan Linux distributivini yuklash.","INACCESSIBLE_BOOT_DEVICE: SATA rejimi o‘zgartirilgan kompyuterni tiklash.","Tarmoqdan (PXE) yuklanish orqali ko‘plab kompyuterlarga OT o‘rnatish tamoyili.","BitLocker yoqilgan noutbukda firmware yangilash va TPM bilan ishlash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kompyuter holati (rejim, versiya, Secure Boot, TPM) to‘g‘ri aniqlangan, ekran rasmlari bor</td><td>1</td></tr>
+    <tr><td>Referat to‘liq, faktlarga asoslangan, manbalar ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Variant bo‘yicha harakatlar ketma-ketligi to‘g‘ri va xavfsiz</td><td>1</td></tr>
+    <tr><td>Xavflar va «orqaga qaytish» rejasi keltirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Firmware</b>BIOS/UEFI — flesh-xotiradagi birinchi dastur: POST, sozlash, yuklash, Setup.</div>
+    <div><b>Saqlanish</b>Kod — SPI flesh, sozlamalar — NVRAM, soat — batareyali RTC.</div>
+    <div><b>BIOS → UEFI</b>MBR (2 TiB, 4 bo‘lim) → GPT va ESP; Secure Boot; CSM — moslik uchun.</div>
+    <div><b>Sozlamalar</b>Boot tartibi, CSM, SATA rejimi, Secure Boot, TPM, XMP/EXPO, virtualizatsiya.</div>
+    <div><b>Yuklanish zanjiri</b>Quvvat → POST → firmware → yuklovchi → yadro → kirish.</div>
+    <div><b>Tashxis</b>Belgi bosqichni ko‘rsatadi; undan oldingilar soz — vaqtni tejang.</div>
+    <div><b>Davolash</b>Sozlamalar → CMOS tozalash → bootrec/bcdboot → firmware yangilash.</div>
+    <div><b>Oltin qoida</b>Suratga oling, bittadan o‘zgartiring, saqlab tekshiring.</div>
+  </div>
+</section>

@@ -1,0 +1,484 @@
+<!--meta
+{
+  "lead": "«Ovoz yo‘q», «Wi-Fi ko‘rinmayapti», «kompyuter yoqilishiga 3 daqiqa ketadi» — servisga keladigan shikoyatlarning katta qismi apparat emas, dasturiy ta’minot muammosi. Bu darsda drayverlar OT bilan qanday ishlashini, Device Manager xato kodlarini «o‘qish»ni, avtoyuklanishni tozalab yuklanish vaqtini qisqartirishni va unumdorlikni Task Manager bilan tahlil qilishni o‘rganasiz.",
+  "goals": [
+    "drayverning vazifasi, drayverlar steki va Plug and Play mexanizmini tushuntira olasiz",
+    "drayverni to‘g‘ri manbadan o‘rnatish, yangilash, orqaga qaytarish va o‘chirishni bilasiz",
+    "Device Manager’dagi xato kodlarini (Code 10, 28, 43 va boshqalar) izohlab, yechim tanlay olasiz",
+    "avtoyuklanish, fon dasturlari, disk optimallashtirish va quvvat sxemasi orqali tizimni optimallashtira olasiz",
+    "Task Manager va Resource Monitor bilan «tor joy»ni (CPU, RAM, disk) aniqlay olasiz",
+    "toza yuklanish (clean boot) va xavfsiz rejim yordamida dasturiy nosozliklarni ajrata olasiz"
+  ],
+  "z": "Tezlik — tartibdan",
+  "pyto": "Drayver — bu tarjimon :ik-chat:. Videokarta «o‘z tilida», Windows esa «o‘z tilida» gapiradi. Tarjimon noto‘g‘ri bo‘lsa — ekran past aniqlikda, ovoz yo‘q yoki ko‘k ekran. Bugun tarjimonlarni tekshirish va tizimni yengillatishni o‘rganamiz!"
+}
+-->
+<div class="hook"><b class="q">Nega yangi o‘rnatilgan Windows 20 soniyada yuklanadi, bir yildan keyin esa 2 daqiqada?</b><p>Har bir o‘rnatilgan dastur «men ham kompyuter bilan birga ishga tushay» deydi: Telegram, Steam, Discord, torrent-klient, printerning «yordamchisi», yangilovchilar… Bir yilda ular o‘nlab bo‘ladi. Qo‘shimcha ravishda eski yoki noto‘g‘ri drayver qurilmani sekinlashtiradi. Yaxshi xabar: bu muammolarning ko‘pi <b>bepul, yangi detal sotib olmasdan</b> tuzatiladi. Bugun shuni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Qurilma drayveri (device driver)","d":"OT va aniq bir qurilma o‘rtasida buyruqlarni «tarjima» qiluvchi dastur moduli."},
+   {"t":"Plug and Play (PnP)","d":"Qurilma ulanganda OT uni avtomatik aniqlab, mos drayverni topib o‘rnatadigan mexanizm."},
+   {"t":"Hardware ID","d":"Qurilmaning identifikatori, masalan <code>PCI\\VEN_8086&amp;DEV_…</code>: VEN — ishlab chiqaruvchi, DEV — qurilma kodi. Drayver aynan shu bo‘yicha tanlanadi."},
+   {"t":"INF fayl","d":"Drayver paketining «yo‘riqnomasi»: qaysi qurilmalar uchun, qaysi fayllar qayerga nusxalanishini ko‘rsatadi."},
+   {"t":"Raqamli imzo (digital signature)","d":"Drayver kimdan kelgani va o‘zgartirilmaganini tasdiqlovchi imzo. 64 bitli Windows imzosiz yadro drayverlarini odatda yuklamaydi."},
+   {"t":"Device Manager","d":"Qurilmalar dispetcheri (devmgmt.msc): qurilmalar ro‘yxati, holati, xato kodlari va drayver amallari."},
+   {"t":"Avtoyuklanish (startup)","d":"Tizim yoki foydalanuvchi kirgach avtomatik ishga tushadigan dasturlar ro‘yxati."},
+   {"t":"Xizmat (service)","d":"Foydalanuvchi oynasisiz fonda ishlaydigan dastur: yangilanish, chop etish navbati, tarmoq."},
+   {"t":"Tor joy (bottleneck)","d":"Butun tizim tezligini cheklayotgan eng sekin resurs: band protsessor, to‘lib ketgan RAM yoki 100% band disk."},
+   {"t":"Toza yuklanish (clean boot)","d":"Windows’ni faqat Microsoft xizmatlari va minimal avtoyuklanish bilan ishga tushirish — muammoni keltirib chiqargan dasturni topish uchun."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Drayverlar vazifasi" data-sub="12.1-mavzu">
+  <h2>Qurilma drayverlarining vazifalari va operatsion tizim bilan o‘zaro ishlashi</h2>
+  <p class="lead-p">Windows yuzlab ishlab chiqaruvchining minglab qurilmasi bilan ishlaydi. U har bir printer yoki videokartaning ichki tuzilishini bilishi shart emas: qurilma bilan «gaplashish»ni drayver o‘z zimmasiga oladi. OT faqat standart buyruq beradi — «shu sahifani chop et», «bu kadrni ekranga chiqar».</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Qurilma drayveri</strong> — OTning standart so‘rovlarini aniq qurilma tushunadigan buyruqlarga o‘giruvchi va qurilmadan kelgan signallarni (uzilishlarni) OTga yetkazuvchi dastur moduli. Ko‘pchilik apparat drayverlari <b>yadro rejimida</b> (kernel mode) ishlaydi — shuning uchun xato drayver butun tizimni ko‘k ekranga tushirishi mumkin.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Dasturdan qurilmagacha so‘rov yo‘li">
+      <g font-family="Source Sans 3, sans-serif" font-size="13">
+        <rect x="20" y="20" width="150" height="44" rx="10" fill="#4ADE80" fill-opacity=".18" stroke="#4ADE80"/><text x="95" y="47" text-anchor="middle" class="svg-text">Dastur (Word)</text>
+        <rect x="20" y="96" width="150" height="44" rx="10" fill="#FACC15" fill-opacity=".16" stroke="#FACC15"/><text x="95" y="116" text-anchor="middle" class="svg-text">OT API</text><text x="95" y="132" text-anchor="middle" class="svg-muted" font-size="11">«chop et» so‘rovi</text>
+        <rect x="245" y="20" width="160" height="40" rx="10" fill="#60A5FA" fill-opacity=".16" stroke="#60A5FA"/><text x="325" y="45" text-anchor="middle" class="svg-text">Filtr drayver</text>
+        <rect x="245" y="70" width="160" height="40" rx="10" fill="#60A5FA" fill-opacity=".24" stroke="#60A5FA"/><text x="325" y="95" text-anchor="middle" class="svg-text">Funksional drayver</text>
+        <rect x="245" y="120" width="160" height="40" rx="10" fill="#60A5FA" fill-opacity=".32" stroke="#60A5FA"/><text x="325" y="145" text-anchor="middle" class="svg-text">Shina drayveri (USB, PCIe)</text>
+        <text x="325" y="182" text-anchor="middle" class="svg-muted">drayverlar steki (yadro rejimi)</text>
+        <rect x="480" y="70" width="140" height="90" rx="12" fill="#FB923C" fill-opacity=".18" stroke="#FB923C"/><text x="550" y="110" text-anchor="middle" class="svg-text" font-weight="700">Qurilma</text><text x="550" y="130" text-anchor="middle" class="svg-muted">printer</text>
+        <path d="M95 64 V96" stroke="#A7C7B5" stroke-width="2" marker-end="url(#m12-ar)"/>
+        <path d="M170 118 H245" stroke="#A7C7B5" stroke-width="2" marker-end="url(#m12-ar)"/>
+        <path d="M405 140 H480" stroke="#A7C7B5" stroke-width="2" marker-end="url(#m12-ar)"/>
+        <path d="M480 100 C440 80 430 60 405 45" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#m12-ar2)"/>
+        <text x="455" y="58" class="svg-muted" font-size="11">uzilish (IRQ)</text>
+        <text x="20" y="222" class="svg-muted">So‘rov yuqoridan pastga, qurilma javobi va uzilishlar — pastdan yuqoriga</text>
+        <defs><marker id="m12-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#A7C7B5"/></marker><marker id="m12-ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#FB7185"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Dastur so‘rovi drayverlar steki orqali qurilmaga yetib boradi</figcaption>
+  </figure>
+
+  <h3>Plug and Play: qurilma ulanganda nima bo‘ladi?</h3>
+  <ol class="steps">
+    <li><span class="st-title">Aniqlash</span> Shina (USB, PCIe) yangi qurilma paydo bo‘lganini OTga xabar qiladi.</li>
+    <li><span class="st-title">Identifikatsiya</span> OT qurilmadan <b>Hardware ID</b> ni so‘raydi, masalan <code>USB\VID_046D&amp;PID_C52B</code> (VID/VEN — ishlab chiqaruvchi, PID/DEV — mahsulot).</li>
+    <li><span class="st-title">Drayver qidirish</span> Avval kompyuterdagi drayverlar omborida (Driver Store), keyin Windows Update’da mos INF fayl qidiriladi.</li>
+    <li><span class="st-title">O‘rnatish va resurslar</span> Drayver yuklanadi, qurilmaga resurslar (xotira manzillari, uzilishlar) ajratiladi.</li>
+    <li><span class="st-title">Tayyor</span> Device Manager’da qurilma belgisiz (xatosiz) ko‘rinadi.</li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">12.1-jadval. Drayver turlari va manbalari</div>
+  <table><thead><tr><th>Turi</th><th>Misol</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td><b>Sinf (umumiy) drayveri</b></td><td>USB fleshka, klaviatura, sichqoncha (HID)</td><td>Windows ichida tayyor; ko‘p qurilmalar qo‘shimcha drayversiz ishlaydi</td></tr>
+    <tr><td><b>Ishlab chiqaruvchi drayveri</b></td><td>Videokarta, Wi-Fi adapter, audio kodek</td><td>To‘liq imkoniyat va unumdorlik faqat shu bilan</td></tr>
+    <tr><td><b>Chipset drayveri</b></td><td>Intel/AMD chipset, quvvat boshqaruvi</td><td>Anakart komponentlarining to‘g‘ri ishlashi va quvvat tejash uchun</td></tr>
+    <tr><td><b>Foydalanuvchi rejimidagi drayver</b></td><td>Ba’zi printer va skaner drayverlari</td><td>Xato qilsa, odatda faqat o‘sha xizmat to‘xtaydi, tizim emas</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Device Manager’da qurilma «Unknown device» bo‘lsa ham, uning <b>Hardware ID</b> si ma’lum: qurilma xossalari → «Details» → «Hardware Ids». VEN/VID kodi orqali ishlab chiqaruvchini aniqlab, uning rasmiy saytidan drayver topiladi. Bu — ustaning eng foydali «detektiv» usuli.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 12.1-mavzu"><script type="application/json">
+  [{"s":"Ko‘pchilik apparat drayverlari yadro rejimida ishlaydi, shuning uchun xato drayver ko‘k ekranga olib kelishi mumkin.","a":true,"e":"Yadro rejimidagi kod butun tizim xotirasiga kira oladi — undagi xato butun OTni to‘xtatadi."},
+   {"s":"USB fleshka uchun har doim ishlab chiqaruvchi saytidan drayver yuklash kerak.","a":false,"e":"Saqlash qurilmalari uchun Windows’da umumiy (sinf) drayveri bor."},
+   {"s":"Hardware ID dagi VEN/VID qismi ishlab chiqaruvchini bildiradi.","a":true,"e":"VEN (PCI) yoki VID (USB) — vendor kodi; DEV/PID — qurilma kodi."},
+   {"s":"INF fayl — drayverning o‘rnatish yo‘riqnomasi.","a":true,"e":"Unda qaysi qurilmalar qo‘llab-quvvatlanishi va qaysi fayllar qayerga yozilishi ko‘rsatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="O‘rnatish va nazorat" data-sub="12.2-mavzu">
+  <h2>Drayverlarni o‘rnatish, yangilash va texnik holatini nazorat qilish</h2>
+  <p class="lead-p">Drayverni qayerdan olish uning versiyasidan ham muhimroq. To‘g‘ri tartib: <b>Windows Update → noutbuk/anakart ishlab chiqaruvchisi sayti → komponent ishlab chiqaruvchisi sayti</b> (Intel, AMD, NVIDIA, Realtek). «Barcha drayverlar bir paketda» deb reklama qilinadigan noma’lum dasturlar ko‘pincha keraksiz dastur va reklama qo‘shadi.</p>
+
+  <h3>Device Manager amallari</h3>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Qurilma ustida bajariladigan amallar</div>
+  <table><thead><tr><th>Amal</th><th>Qachon</th><th>Natija</th></tr></thead><tbody>
+    <tr><td><b>Update driver</b></td><td>Qurilma ishlamaydi yoki yangi versiya kerak</td><td>Avtomatik qidirish yoki papkadan (INF) o‘rnatish</td></tr>
+    <tr><td><b>Roll Back Driver</b></td><td>Yangilanishdan keyin muammo boshlandi</td><td>Oldingi drayver versiyasiga qaytadi (agar saqlangan bo‘lsa)</td></tr>
+    <tr><td><b>Disable device</b></td><td>Qurilma vaqtincha kerak emas yoki tizimga xalaqit beradi</td><td>Qurilma o‘chadi (Code 22), drayver o‘chirilmaydi</td></tr>
+    <tr><td><b>Uninstall device</b></td><td>Drayver buzilgan, toza qayta o‘rnatish kerak</td><td>Qurilma ro‘yxatdan o‘chadi; belgilansa, drayver paketi ham o‘chadi</td></tr>
+    <tr><td><b>Scan for hardware changes</b></td><td>Qurilma qayta aniqlanishi kerak</td><td>PnP qayta ishga tushadi</td></tr>
+  </tbody></table></div>
+
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: PowerShell — drayverlarni buyruq satridan nazorat qilish</span></div><pre>PS C:\&gt; driverquery /v | more              # yuklangan drayverlar ro‘yxati
+PS C:\&gt; pnputil /enum-drivers              # drayverlar omboridagi paketlar (oem##.inf)
+PS C:\&gt; pnputil /add-driver D:\drv\*.inf /install    # papkadagi INF larni o‘rnatish
+PS C:\&gt; pnputil /enum-devices /problem      # muammoli qurilmalar (yangi Windows versiyalarida)</pre></div>
+
+  <h3>Device Manager xato kodlari</h3>
+  <p>Qurilma ustida sariq undov yoki pastga qaragan strelka bo‘lsa, uning xossalarida <b>«Device status»</b> maydonida kod yoziladi. Kodni bilgan usta sababni tez topadi. Quyidagi dekoder eng ko‘p uchraydigan kodlarni izohlaydi.</p>
+
+  <div class="card" id="m12-dec">
+    <style>
+      #m12-dec .m12-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+      #m12-dec input,#m12-dec select{padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m12-dec select option{background:var(--bg-2);color:var(--text)}
+      #m12-dec input{width:90px}
+      #m12-dec .m12-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+      #m12-dec .m12-chips button{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:99px;padding:4px 11px;font:600 .8rem var(--f-mono);cursor:pointer}
+      #m12-dec .m12-chips button:hover{border-color:var(--accent)}
+      #m12-dec .m12-out{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2);margin-top:8px}
+      #m12-dec .m12-out h5{margin:0 0 6px;font:700 1rem var(--f-display);color:var(--accent)}
+      #m12-dec .m12-out .msg{font:500 .84rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
+      #m12-dec .m12-q{margin-top:14px;border-top:1px dashed var(--line-2);padding-top:12px}
+      #m12-dec .m12-opts{display:grid;gap:6px;margin-top:8px}
+      #m12-dec .m12-opts button{text-align:left;border:1px solid var(--line-2);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px;font:500 .88rem var(--f-body);cursor:pointer}
+      #m12-dec .m12-opts button.ok{border-color:var(--ok);color:var(--ok)}
+      #m12-dec .m12-opts button.no{border-color:var(--bad);color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Device Manager xato kodlari dekoderi</h4>
+    <div class="m12-in"><label for="m12-code">Code</label><input id="m12-code" type="number" min="1" max="60" value="43"><button class="btn sm primary m12-go" type="button">:ik-qidiruv: Izohlash</button></div>
+    <div class="m12-chips"></div>
+    <div class="m12-out" aria-live="polite"></div>
+    <div class="m12-q">
+      <b>:ik-oyin: Usta mashqi:</b> <span class="m12-qt"></span>
+      <div class="m12-opts"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm m12-next" type="button">:ik-oldinga: Keyingi holat</button><span class="m12-sc" style="font-weight:600"></span></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-dec'); if(!w) return;
+    var D={
+      1:['This device is not configured correctly.','Qurilma noto‘g‘ri sozlangan — odatda mos drayver yo‘q yoki noto‘g‘ri.','Update driver → ishlab chiqaruvchi drayverini o‘rnating.'],
+      3:['The driver for this device might be corrupted, or your system may be running low on memory or other resources.','Drayver shikastlangan yoki tizimda resurs (xotira) yetmaydi.','Ochiq dasturlarni yoping, qurilmani o‘chirib (Uninstall) qayta o‘rnating; kerak bo‘lsa RAM ni tekshiring.'],
+      10:['This device cannot start.','Qurilma ishga tusha olmadi: drayver mos emas, eski yoki qurilma o‘zi nosoz.','Drayverni yangilang yoki orqaga qaytaring; boshqa portga ulang; qurilmani boshqa kompyuterda sinang.'],
+      12:['This device cannot find enough free resources that it can use.','Ikki qurilma bir xil resursga da’vo qilmoqda yoki BIOS resurs ajratmagan.','BIOS/UEFI ni yangilang yoki standart sozlamalarga qaytaring; qo‘shimcha kartalarni boshqa slotga o‘tkazing.'],
+      14:['This device cannot work properly until you restart your computer.','O‘zgarishlar kuchga kirishi uchun qayta yuklash kerak.','Kompyuterni qayta yuklang.'],
+      18:['Reinstall the drivers for this device.','Drayver qayta o‘rnatilishi kerak.','Uninstall device → Scan for hardware changes yoki drayverni qayta o‘rnating.'],
+      19:['Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.','Ro‘yxatga olish kitobidagi qurilma yozuvi buzilgan (ko‘pincha CD/DVD, USB filtr drayverlari).','Qurilmani o‘chirib qayta aniqlating; muammoli dasturni olib tashlang; tiklash nuqtasidan foydalaning.'],
+      21:['Windows is removing this device.','Qurilma o‘chirilmoqda.','Bir necha soniya kuting, F5 bilan yangilang; saqlanib qolsa — qayta yuklang.'],
+      22:['This device is disabled.','Qurilma qo‘lda o‘chirilgan (Disable).','Qurilma ustida «Enable device» ni bosing.'],
+      24:['This device is not present, is not working properly, or does not have all its drivers installed.','Qurilma ulanmagan yoki tayyorlanayotgan holatda, drayverlar to‘liq emas.','Ulanishni tekshiring, drayverni yangilang; qurilma uzilgan bo‘lsa — ro‘yxatdan o‘chiring.'],
+      28:['The drivers for this device are not installed.','Drayver umuman o‘rnatilmagan (ko‘pincha toza o‘rnatishdan keyin).','Hardware ID bo‘yicha ishlab chiqaruvchini aniqlang va rasmiy drayverni o‘rnating.'],
+      29:['This device is disabled because the firmware of the device did not give it the required resources.','Qurilma BIOS/UEFI darajasida o‘chirilgan (masalan, o‘rnatilgan audio yoki tarmoq).','UEFI sozlamalarida qurilmani yoqing (Onboard Audio/LAN → Enabled).'],
+      31:['This device is not working properly because Windows cannot load the drivers required for this device.','Windows kerakli drayverni yuklay olmadi.','Drayverni o‘chirib, qayta o‘rnating; boshqa versiyani sinang.'],
+      39:['Windows cannot load the device driver for this hardware. The driver may be corrupted or missing.','Drayver fayli shikastlangan yoki yo‘q.','Drayverni qayta o‘rnating; sfc /scannow bilan tizim fayllarini tekshiring.'],
+      43:['Windows has stopped this device because it has reported problems.','Qurilma (yoki uning drayveri) xato haqida xabar berdi. USB va videokartalarda ko‘p uchraydi — apparat nosozligi ham bo‘lishi mumkin.','Drayverni qayta o‘rnating/orqaga qaytaring; boshqa port va kabelni sinang; videokartada quvvat ulanishi va haroratni tekshiring.'],
+      45:['Currently, this hardware device is not connected to the computer.','Qurilma ilgari ulangan, hozir ulanmagan (yashirin qurilmalar ro‘yxatida).','Qurilmani ulang; kerak bo‘lmasa — ro‘yxatdan o‘chiring.'],
+      48:['The software for this device has been blocked from starting because it is known to have problems with Windows.','Drayver mos kelmasligi ma’lum bo‘lgani uchun bloklangan.','Ishlab chiqaruvchidan yangi, mos versiyani o‘rnating.'],
+      52:['Windows cannot verify the digital signature for the drivers required for this device.','Drayverning raqamli imzosi tasdiqlanmadi (imzosiz yoki o‘zgartirilgan).','Rasmiy imzolangan drayver o‘rnating; noma’lum manbalardan olingan drayverdan voz keching.']
+    };
+    var out=w.querySelector('.m12-out'), inp=w.querySelector('#m12-code');
+    function show(c){
+      c=parseInt(c,10); var d=D[c];
+      if(!d){out.innerHTML='<h5>Code '+(isNaN(c)?'?':c)+'</h5>Bu kod dekoder ro‘yxatida yo‘q. Eng ko‘p uchraydiganlari: '+Object.keys(D).join(', ')+'. Microsoft hujjatlarida barcha kodlar ro‘yxati bor.';return;}
+      out.innerHTML='<h5>Code '+c+'</h5><div class="msg">«'+d[0]+'»</div><p style="margin:4px 0"><b>Ma’nosi:</b> '+d[1]+'</p><p style="margin:4px 0"><b>Usta nima qiladi:</b> '+d[2]+'</p>';
+    }
+    w.querySelector('.m12-chips').innerHTML=Object.keys(D).map(function(k){return '<button type="button" data-c="'+k+'">Code '+k+'</button>';}).join('');
+    w.querySelectorAll('.m12-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-c');show(inp.value);});});
+    w.querySelector('.m12-go').addEventListener('click',function(){show(inp.value);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')show(inp.value);});
+    show(43);
+    var Q=[
+      ['Windows qayta o‘rnatildi. Wi-Fi adapter «Network Controller» deb ko‘rinadi, holati: Code 28.',['Ishlab chiqaruvchi saytidan Wi-Fi drayverini (Hardware ID bo‘yicha) o‘rnatish','Kompyuterni qayta yuklash','Adapterni almashtirish'],0],
+      ['O‘rnatilgan ovoz kartasi ro‘yxatda bor, holati: Code 22. Ovoz yo‘q.',['Qurilmani Enable qilish','BIOS’ni yangilash','Drayverni o‘chirish'],0],
+      ['Yangi videodrayverdan keyin GPU: Code 43, ekran past aniqlikda. Kecha hammasi ishlagan.',['Roll Back Driver — oldingi versiyaga qaytish','Code 43 da hech narsa qilib bo‘lmaydi','Monitor kabelini almashtirish'],0],
+      ['O‘rnatilgan tarmoq kartasi: Code 29.',['UEFI sozlamalarida Onboard LAN ni yoqish','Windows’ni qayta o‘rnatish','Drayverni orqaga qaytarish'],0],
+      ['Internetdan olingan «universal» drayverdan keyin skaner: Code 52.',['Rasmiy imzolangan drayverni o‘rnatish','Imzo tekshiruvini butunlay o‘chirib qo‘yish','Qurilmani Disable qilish'],0],
+      ['Drayver yangilandi, holat: Code 14.',['Kompyuterni qayta yuklash','Drayverni o‘chirish','Qurilmani boshqa slotga ko‘chirish'],0]
+    ];
+    var qi=-1, sc=0, tot=0, done=false;
+    function nextQ(){
+      qi=(qi+1)%Q.length; done=false; var q=Q[qi];
+      w.querySelector('.m12-qt').textContent=q[0];
+      var idx=[0,1,2].sort(function(){return Math.random()-.5;});
+      var box=w.querySelector('.m12-opts'); box.innerHTML='';
+      idx.forEach(function(i){var b=document.createElement('button');b.type='button';b.textContent=q[1][i];b.addEventListener('click',function(){
+        if(done) return; done=true; tot++;
+        if(i===q[2]){sc++;b.className='ok';b.textContent='✓ '+b.textContent;} else {b.className='no';b.textContent='✕ '+b.textContent;box.querySelectorAll('button')[idx.indexOf(q[2])].className='ok';}
+        w.querySelector('.m12-sc').textContent='Natija: '+sc+' / '+tot;
+      });box.appendChild(b);});
+    }
+    w.querySelector('.m12-next').addEventListener('click',nextQ);
+    nextQ();
+  })();
+  </script>
+
+  <h3>Drayverlar holatini nazorat qilish</h3>
+  <ul>
+    <li><b>Device Manager → View → Show hidden devices</b> — ilgari ulangan, hozir yo‘q qurilmalar ko‘rinadi (Code 45). Eski «arvoh» tarmoq adapterlari ba’zan tarmoq muammolarini keltirib chiqaradi.</li>
+    <li><b>Qurilma xossalari → Driver</b> — versiya, sana, raqamli imzo egasi.</li>
+    <li><b>Windows Update → Optional updates</b> — ishlab chiqaruvchilar taqdim etgan qo‘shimcha drayverlar.</li>
+    <li><b>Hodisalar jurnali</b> — «Kernel-PnP» va qurilma xatolari yozuvlari.</li>
+  </ul>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>«Ishlab turgan drayverni tegmang» qoidasi ham bor. Agar tizim barqaror ishlasa va yangi versiya muhim tuzatish yoki xavfsizlik yamog‘i bermasa, har oy videodrayverdan boshqa drayverlarni «yangilab turish» shart emas. Istisno — xavfsizlik yangilanishlari va ma’lum muammoni tuzatuvchi versiyalar.</p></div>
+</section>
+
+<section class="sec" data-toc="Optimallashtirish usullari" data-sub="12.3-mavzu">
+  <h2>Kompyuter dasturiy ta’minotini optimallashtirish usullari</h2>
+  <p class="lead-p">Optimallashtirish — «tezlatuvchi» dastur o‘rnatish emas. U tizimda <b>keraksiz ish</b>ni kamaytirish: kerak bo‘lmagan avtoyuklanishlar, fon jarayonlari, keraksiz dasturlar va to‘lib ketgan diskni tartibga keltirish.</p>
+
+  <div class="table-wrap"><div class="cap">12.3-jadval. Asosiy optimallashtirish usullari</div>
+  <table><thead><tr><th>Usul</th><th>Qayerda</th><th>Ta’siri</th></tr></thead><tbody>
+    <tr><td>Avtoyuklanishni tozalash</td><td>Task Manager → Startup apps; Sozlamalar → Apps → Startup</td><td>Yuklanish tezlashadi, bo‘sh RAM ko‘payadi</td></tr>
+    <tr><td>Keraksiz dasturlarni o‘chirish</td><td>Sozlamalar → Apps → Installed apps</td><td>Fon xizmatlari, yangilovchilar va disk joyi kamayadi</td></tr>
+    <tr><td>Diskni tozalash</td><td>Storage Sense, <code>cleanmgr</code></td><td>Vaqtinchalik fayllar o‘chadi; tizim diskida 15–20% bo‘sh joy qolishi kerak</td></tr>
+    <tr><td>Disklarni optimallashtirish</td><td>«Defragment and Optimize Drives» (<code>dfrgui</code>)</td><td>HDD — defragmentatsiya, SSD — TRIM buyrug‘i; Windows diskni turiga qarab o‘zi to‘g‘ri amalni tanlaydi</td></tr>
+    <tr><td>Quvvat sxemasi</td><td><code>powercfg.cpl</code></td><td>Statsionar kompyuterda unumdorlik oshadi; noutbukda batareya bilan muvozanat</td></tr>
+    <tr><td>Vizual effektlar</td><td><code>sysdm.cpl</code> → Advanced → Performance</td><td>Kuchsiz videotizimli eski kompyuterlarda interfeys tezlashadi</td></tr>
+    <tr><td>Brauzer «parhezi»</td><td>Kengaytmalar ro‘yxati, ochiq varaqlar</td><td>Ko‘p varaqli brauzer RAM ning katta qismini egallaydi</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><span class="ct">Xato tushuncha</span><p>«SSD ni ham har hafta defragmentatsiya qilish kerak» — noto‘g‘ri. SSD da defragmentatsiya tezlik bermaydi va keraksiz yozuvlar qo‘shadi. Windows SSD uchun «Optimize» bosilganda TRIM yuboradi — bu to‘g‘ri amal. «Registr tozalovchi» dasturlar ham sezilarli tezlik bermaydi, aksincha, tizimni buzish xavfi bor.</p></div>
+
+  <h3>Simulyator: avtoyuklanish optimizatori</h3>
+  <p>Quyida talabaning noutbukidagi avtoyuklanish ro‘yxati. Har bir dasturni yoqing yoki o‘chiring va <b>taxminiy yuklanish vaqti</b> hamda bo‘sh RAM qanday o‘zgarishini kuzating. Keyin «Usta bahosi» tugmasini bosing: keraksiz dasturlarni o‘chirdingizmi va muhimlarini qoldirdingizmi?</p>
+  <div class="card" id="m12-st">
+    <style>
+      #m12-st .m12-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+      #m12-st select{padding:6px 8px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-body)}
+      #m12-st select option{background:var(--bg-2);color:var(--text)}
+      #m12-st .m12-tb{width:100%;border-collapse:collapse;font-size:.88rem}
+      #m12-st .m12-tb td,#m12-st .m12-tb th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+      #m12-st .m12-tb th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase}
+      #m12-st .imp{font:600 .74rem var(--f-mono);padding:2px 7px;border-radius:99px;border:1px solid var(--line-2)}
+      #m12-st .imp.h{color:var(--bad);border-color:var(--bad)} #m12-st .imp.m{color:var(--warn);border-color:var(--warn)} #m12-st .imp.l{color:var(--ok);border-color:var(--ok)}
+      #m12-st .sw{position:relative;width:44px;height:24px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface-2);cursor:pointer}
+      #m12-st .sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}
+      #m12-st .sw.on{background:rgba(var(--accent-rgb),.3);border-color:var(--accent)} #m12-st .sw.on:after{left:23px;background:var(--accent)}
+      #m12-st .m12-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+      #m12-st .g{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2)}
+      #m12-st .g b{display:block;font:800 1.5rem var(--f-display);color:var(--accent)}
+      #m12-st .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+      #m12-st .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+      #m12-st .m12-res{margin-top:10px;white-space:pre-line}
+      #m12-st .tw{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Startup apps — Task Manager modeli</h4>
+    <div class="m12-top"><label>Tizim diski: <select class="m12-disk"><option value="ssd">NVMe/SATA SSD</option><option value="hdd">HDD (5400 rpm)</option></select></label><label>RAM: <select class="m12-ram"><option value="8">8 GB</option><option value="16">16 GB</option><option value="4">4 GB</option></select></label></div>
+    <div class="tw"><table class="m12-tb"><thead><tr><th>Dastur</th><th>Nashriyotchi / vazifa</th><th>Ta’sir</th><th>Holat</th></tr></thead><tbody class="m12-body"></tbody></table></div>
+    <div class="m12-gauges">
+      <div class="g">Taxminiy yuklanish vaqti<b class="m12-t">—</b><div class="bar"><i class="m12-tb1"></i></div></div>
+      <div class="g">Kirishdan keyin bo‘sh RAM<b class="m12-r">—</b><div class="bar"><i class="m12-rb"></i></div></div>
+      <div class="g">Avtoyuklanishdagi dasturlar<b class="m12-n">—</b></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m12-eval" type="button">:ik-tekshir: Usta bahosi</button><button class="btn sm m12-reset" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="m12-res" aria-live="polite"></div>
+    <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Model o‘quv maqsadida soddalashtirilgan: haqiqiy soniyalar va megabaytlar kompyuterga qarab farq qiladi, lekin nisbat va tendensiya to‘g‘ri.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-st'); if(!w) return;
+    // [nom, vazifa, ta'sir(h/m/l), sekund(SSD), MB, kerakmi: 2=muhim,1=ixtiyoriy,0=keraksiz]
+    var A=[
+      ['Windows Security notification','Microsoft — himoya belgisi','l',0.3,10,2],
+      ['Realtek Audio Console','Realtek — ovoz drayveri paneli','l',0.6,25,2],
+      ['Touchpad / klaviatura utilitasi','Noutbuk ishlab chiqaruvchisi','l',0.5,20,2],
+      ['OneDrive','Microsoft — bulutli zaxira','m',1.5,120,1],
+      ['Telegram Desktop','Messenjer','l',0.8,150,1],
+      ['Steam','O‘yin platformasi','h',3.0,250,0],
+      ['Discord','Ovozli chat','h',3.2,300,0],
+      ['Spotify','Musiqa','m',1.8,180,0],
+      ['Torrent-klient','Fayl almashish','m',1.6,90,0],
+      ['Adobe / ofis yangilovchisi','Yangilanish tekshiruvchi','m',1.2,60,0],
+      ['Zoom','Video konferensiya','m',1.4,130,0],
+      ['Printer «yordamchisi»','Printer ishlab chiqaruvchisi','l',0.9,70,0]
+    ];
+    var on=A.map(function(){return true;});
+    var body=w.querySelector('.m12-body');
+    var IMP={h:'Yuqori',m:'O‘rta',l:'Past'};
+    function draw(){
+      body.innerHTML=A.map(function(a,i){return '<tr><td><b>'+a[0]+'</b></td><td style="color:var(--text-2)">'+a[1]+'</td><td><span class="imp '+a[2]+'">'+IMP[a[2]]+'</span></td><td><button type="button" class="sw'+(on[i]?' on':'')+'" data-i="'+i+'" aria-label="'+a[0]+' avtoyuklanishini almashtirish" aria-pressed="'+on[i]+'"></button></td></tr>';}).join('');
+      body.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');on[i]=!on[i];draw();});});
+      calc();
+    }
+    function calc(){
+      var hdd=w.querySelector('.m12-disk').value==='hdd', ram=+w.querySelector('.m12-ram').value*1024;
+      var base=hdd?32:11, k=hdd?3.2:1, t=base, mb=hdd?2600:2300, n=0;
+      A.forEach(function(a,i){if(on[i]){t+=a[3]*k;mb+=a[4];n++;}});
+      var free=Math.max(ram-mb,150);
+      w.querySelector('.m12-t').textContent='≈ '+Math.round(t)+' s';
+      w.querySelector('.m12-tb1').style.width=Math.min(100,t/(hdd?90:35)*100)+'%';
+      w.querySelector('.m12-r').textContent='≈ '+(free/1024).toFixed(1)+' GB';
+      w.querySelector('.m12-rb').style.width=Math.max(3,free/ram*100)+'%';
+      w.querySelector('.m12-n').textContent=n+' / '+A.length;
+    }
+    w.querySelector('.m12-disk').addEventListener('change',calc);
+    w.querySelector('.m12-ram').addEventListener('change',calc);
+    w.querySelector('.m12-reset').addEventListener('click',function(){on=A.map(function(){return true;});w.querySelector('.m12-res').textContent='';draw();});
+    w.querySelector('.m12-eval').addEventListener('click',function(){
+      var bad=[],left=[],s=0;
+      A.forEach(function(a,i){
+        if(a[5]===2&&!on[i]) bad.push(a[0]);
+        if(a[5]===0&&on[i]) left.push(a[0]);
+        if((a[5]===2&&on[i])||(a[5]===0&&!on[i])||a[5]===1) s++;
+      });
+      var r=':ik-kubok: Ball: '+s+' / '+A.length+'\n';
+      if(bad.length) r+=':ik-xato: Muhim dasturni o‘chirdingiz: '+bad.join(', ')+'. Himoya belgisi va drayver panellari tizim ishlashi uchun kerak.\n';
+      if(left.length) r+=':ik-ogoh: Hali yoqilgan keraksizlar: '+left.join(', ')+'. Ular kerak bo‘lganda qo‘lda ochiladi.\n';
+      if(!bad.length&&!left.length) r+=':ik-ok: A’lo! Muhimlari qoldi, keraksizlari o‘chdi. OneDrive va Telegram — foydalanuvchi xohishiga ko‘ra (ixtiyoriy).\n';
+      r+='Eslatma: avtoyuklanishdan o‘chirish dasturni o‘chirmaydi — u Start menyusidan odatdagidek ochiladi.';
+      w.querySelector('.m12-res').textContent=r;
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Xizmatlar va fon dasturlari</h3>
+  <p><code>services.msc</code> da yuzlab xizmat bor. Ularning ko‘pchiligini o‘chirish tavsiya etilmaydi: «optimallashtirish» maqolalaridagi «shu 30 ta xizmatni o‘chiring» ro‘yxatlari ko‘pincha Wi-Fi, chop etish yoki yangilanish ishlamay qolishiga sabab bo‘ladi. Xizmatni o‘zgartirishdan oldin uning vazifasini aniq biling va faqat uchinchi tomon dasturlarining keraksiz xizmatlarini (masalan, olib tashlangan dasturdan qolgan yangilovchi) to‘xtating.</p>
+  <div class="w-match" data-title="Muammo — optimallashtirish usuli"><script type="application/json">
+  [["Yuklanish 2 daqiqa davom etadi, tepada 20 ta belgi","Avtoyuklanishni tozalash"],["C: diskida 2 GB bo‘sh joy qoldi","Storage Sense / diskni tozalash"],["HDD li eski kompyuterda fayllar sekin ochiladi","HDD defragmentatsiyasi"],["Noutbuk zaryadlovchida ham sekin, «Battery saver» yoqilgan","Quvvat rejimini o‘zgartirish"],["Brauzerda 40 ta varaq va 12 ta kengaytma","Brauzer kengaytmalari va varaqlarini kamaytirish"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Unumdorlik va nosozliklar" data-sub="12.4-mavzu">
+  <h2>Tizim unumdorligini oshirish va dasturiy nosozliklarni bartaraf etish</h2>
+  <p class="lead-p">«Kompyuter sekin» — tashxis emas, simptom. Usta avval <b>qaysi resurs</b> to‘lib ketganini o‘lchaydi, keyin davolaydi. Asosiy asbob — Task Manager (Ctrl+Shift+Esc) va undan chuqurroq Resource Monitor (<code>resmon</code>).</p>
+
+  <div class="table-wrap"><div class="cap">12.4-jadval. Task Manager ko‘rsatkichlarini o‘qish</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Uzoq vaqt yuqori bo‘lsa</th><th>Ehtimoliy sabab</th><th>Yechim</th></tr></thead><tbody>
+    <tr><td><b>CPU</b> 90–100%</td><td>Fan shovqini, qotish</td><td>Og‘ir jarayon, yangilanish, zararli dastur (yashirin «mayner»)</td><td>Jarayonni aniqlash, antivirus tekshiruvi, harorat va sovitishni tekshirish</td></tr>
+    <tr><td><b>Memory</b> 90%+</td><td>Dasturlar almashganda sekinlik</td><td>RAM kam, ko‘p varaqli brauzer, xotira «oqishi»</td><td>Avtoyuklanishni tozalash, dasturni qayta ishga tushirish, RAM qo‘shish</td></tr>
+    <tr><td><b>Disk</b> 100%, javob vaqti katta</td><td>Hamma narsa «o‘ylab» ochiladi</td><td>HDD, fon indeksatsiyasi/yangilanish, nosoz disk</td><td>S.M.A.R.T. tekshiruvi, SSD ga o‘tish</td></tr>
+    <tr><td><b>GPU</b> 100%</td><td>O‘yinda kadr tushishi</td><td>Grafika sozlamalari yuqori, eski drayver</td><td>Drayverni yangilash, sozlamalarni pasaytirish</td></tr>
+    <tr><td><b>Network</b> band</td><td>Internet «sekin»</td><td>Fonda yuklab olish, bulutli sinxronlash, yangilanish</td><td>Jarayonni topish, sinxronlashni vaqtincha to‘xtatish</td></tr>
+  </tbody></table></div>
+
+  <h3>Dasturiy nosozlikni ajratish: toza yuklanish va xavfsiz rejim</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Xavfsiz rejim (Safe Mode)</h4><p>Windows minimal drayverlar va xizmatlar bilan yuklanadi. Agar xavfsiz rejimda muammo yo‘q bo‘lsa — sabab qandaydir drayver yoki dasturda. Kirish: Sozlamalar → System → Recovery → Advanced startup, yoki Shift + «Qayta yuklash».</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-pazl: Toza yuklanish (clean boot)</h4><p><code>msconfig</code> → Services → «Hide all Microsoft services» → Disable all; Task Manager’da avtoyuklanishni o‘chirish. Keyin xizmatlarni guruh-guruh yoqib, «aybdor»ni yarim bo‘lish usulida topasiz.</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Yarim bo‘lish usuli bilan aybdor xizmatni topish">
+      <g font-family="Source Sans 3, sans-serif" font-size="13">
+        <text x="20" y="22" class="svg-text" font-weight="700">16 ta uchinchi tomon xizmati — qaysi biri aybdor?</text>
+        <g>
+          <rect x="20" y="34" width="600" height="26" rx="6" fill="#94A3B8" fill-opacity=".2" stroke="#94A3B8"/><text x="320" y="52" text-anchor="middle" class="svg-text">1-qadam: 8 tasini yoqamiz → muammo bor</text>
+          <rect x="20" y="70" width="300" height="26" rx="6" fill="#FB7185" fill-opacity=".2" stroke="#FB7185"/><text x="170" y="88" text-anchor="middle" class="svg-text">2-qadam: shu 8 tadan 4 tasi → bor</text>
+          <rect x="20" y="106" width="150" height="26" rx="6" fill="#FACC15" fill-opacity=".22" stroke="#FACC15"/><text x="95" y="124" text-anchor="middle" class="svg-text">3: 2 tasi → yo‘q</text>
+          <rect x="170" y="106" width="150" height="26" rx="6" fill="#FB7185" fill-opacity=".22" stroke="#FB7185"/><text x="245" y="124" text-anchor="middle" class="svg-text">→ qolgan 2 tasi</text>
+          <text x="20" y="156" class="svg-muted">Har qadamda gumonlilar ikki baravar kamayadi: 16 → 8 → 4 → 2 → 1 (4–5 ta qayta yuklash)</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>12.2-rasm.</b> Toza yuklanishda yarim bo‘lish (binar qidiruv) usuli</figcaption>
+  </figure>
+
+  <div class="w-trials" data-title="Bashorat qiling: tor joy qayerda?"><script type="application/json">
+  [{"t":"100% disk","task":"<p>HDD li noutbuk yoqilgandan keyin 10 daqiqa davomida Task Manager’da Disk 100%, CPU 15%, Memory 55%.</p>","predict":{"q":"Tor joy qaysi?","o":["Disk","CPU","RAM","Tarmoq"],"a":0},"result":"Disk — HDD yuklanishdagi ko‘plab o‘qish-yozishga ulgurmayapti.","why":"Eng samarali modernizatsiya — SSD ga o‘tish (15-ma’ruza); vaqtincha — avtoyuklanishni kamaytirish va S.M.A.R.T. holatini tekshirish."},
+   {"t":"Brauzer «yeydi»","task":"<p>8 GB RAM li kompyuterda brauzerda 35 ta varaq ochiq. Memory 94%, Disk ham tez-tez faol.</p>","predict":{"q":"Nega disk ham faol?","o":["RAM to‘lgani uchun tizim sahifalash fayliga (diskka) yozmoqda","Disk nosoz","Brauzer virus","Monitor sozlanmagan"],"a":0},"result":"RAM yetmaganda OT kam ishlatilgan ma’lumotni sahifalash fayliga chiqaradi — disk faolligi oshadi, hamma narsa sekinlashadi.","why":"Yechim: varaqlarni kamaytirish, avtoyuklanishni tozalash yoki RAM hajmini oshirish."},
+   {"t":"Toza yuklanishda yo‘qoladi","task":"<p>Kompyuter har 20 daqiqada qotib qoladi. Toza yuklanishda (barcha uchinchi tomon xizmatlari o‘chiq) muammo yo‘q.</p>","predict":{"q":"Bu nimani bildiradi?","o":["Sabab uchinchi tomon dasturi yoki xizmatida","Sabab protsessorda","Sabab monitorda","Windows’ni darhol qayta o‘rnatish kerak"],"a":0},"result":"Apparat va Windows yadrosi «oqlandi»: aybdor o‘chirilgan dasturlardan biri.","why":"Endi xizmatlarni yarim bo‘lish usulida yoqib, aniq dasturni topamiz va uni yangilaymiz yoki o‘chiramiz."}]
+  </script></div>
+
+  <h3>Dasturiy nosozliklarni bartaraf etish algoritmi</h3>
+  <ol class="steps">
+    <li><span class="st-title">Simptomni aniqlang</span> Nima, qachondan, qaysi harakatdan keyin? Xato matnini so‘zma-so‘z yozib oling.</li>
+    <li><span class="st-title">Oxirgi o‘zgarishni toping</span> Yangi dastur, drayver, yangilanish? Bekor qilib ko‘ring (Roll Back, tiklash nuqtasi).</li>
+    <li><span class="st-title">O‘lchang</span> Task Manager, Resource Monitor, hodisalar jurnali, ishonchlilik monitori.</li>
+    <li><span class="st-title">Ajrating</span> Xavfsiz rejim, toza yuklanish, boshqa foydalanuvchi hisobi.</li>
+    <li><span class="st-title">Tuzating</span> Dasturni yangilash/qayta o‘rnatish, drayver, sfc/DISM, antivirus tekshiruvi.</li>
+    <li><span class="st-title">Tekshiring va hujjatlang</span> Muammo qaytmasligini sinang, nima qilinganini servis jurnaliga yozing.</li>
+  </ol>
+
+  <div class="boss">
+    <h3>Boss level: «Ovoz yo‘q va kompyuter sekin»</h3>
+    <p>Mijoz noutbuki Windows qayta o‘rnatilgandan keyin keldi: ovoz yo‘q, Device Manager’da «Multimedia Audio Controller» — Code 28; yuklanish 70 soniya; avtoyuklanishda 12 ta dastur; disk HDD. Yuqoridagi ikki simulyatordan foydalanib, <b>ish rejasini 5 qadamda</b> yozing va avtoyuklanish modelida yuklanish vaqtini HDD rejimida <b>60 soniyadan kam</b> qiling, muhim dasturlarni o‘chirmasdan. <span class="xp">+40 XP</span></p>
+    <details class="qa"><summary>Namunaviy yechim</summary><p>1) Hardware ID (VEN_…) bo‘yicha audio kodek ishlab chiqaruvchisini aniqlash, noutbuk ishlab chiqaruvchisi saytidan drayver o‘rnatish (Code 28 yo‘qoladi). 2) Chipset drayverini o‘rnatish. 3) Avtoyuklanishdan Steam, Discord, Spotify, torrent, yangilovchilar, Zoom, printer yordamchisini o‘chirish. 4) Disk S.M.A.R.T. holatini tekshirish. 5) Mijozga SSD ga o‘tishni tavsiya qilish — eng katta tezlik shundan.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>Noma’lum «driver updater» dasturlari</td><td>Noto‘g‘ri drayver, reklama, keraksiz dasturlar</td><td>Windows Update va rasmiy ishlab chiqaruvchi saytlari</td></tr>
+    <tr><td>Drayver imzosi tekshiruvini butunlay o‘chirish</td><td>Tizim xavfsizligi pasayadi</td><td>Imzolangan drayver topish</td></tr>
+    <tr><td>«Barcha xizmatlarni o‘chiring» maslahatlari</td><td>Wi-Fi, chop etish, yangilanish ishlamaydi</td><td>Faqat vazifasi aniq, uchinchi tomon xizmatlarini</td></tr>
+    <tr><td>SSD ni defragmentatsiya qilish</td><td>Foydasiz yozuvlar</td><td>Windows «Optimize» (TRIM) ga ishoning</td></tr>
+    <tr><td>Registr tozalovchilar va «tezlatgichlar»</td><td>Sezilarli foyda yo‘q, buzish xavfi</td><td>Avtoyuklanish, keraksiz dasturlar, disk joyi</td></tr>
+    <tr><td>Muammoni o‘lchamasdan «davolash»</td><td>Vaqt va pul behuda ketadi</td><td>Avval Task Manager / jurnal, keyin qaror</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Drayver — OT va qurilma orasidagi tarjimon; ko‘pi yadro rejimida ishlaydi.</li>
+    <li>PnP: aniqlash → Hardware ID → INF qidirish → o‘rnatish → resurslar.</li>
+    <li>Manba tartibi: Windows Update → kompyuter/anakart ishlab chiqaruvchisi → komponent ishlab chiqaruvchisi.</li>
+    <li>Kodlar: 28 — drayver yo‘q, 22 — o‘chirilgan, 43 — qurilma xato bildirdi, 10 — ishga tushmadi, 52 — imzo.</li>
+    <li>Optimallashtirish: avtoyuklanish, keraksiz dasturlar, disk joyi, to‘g‘ri disk optimallashtirish, quvvat rejimi.</li>
+    <li>Sekinlik: avval o‘lchash (Task Manager), keyin ajratish (Safe Mode, clean boot), keyin davolash.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-oyin:</span><b>Geymer</b>Yangi o‘yin chiqdi — videodrayver yangilanishi unumdorlikni oshirishi mumkin; muammo bo‘lsa — Roll Back.</div>
+    <div><span class="e">:ik-talaba:</span><b>Talaba noutbuki</b>Avtoyuklanishdagi 10 ta dastur o‘chirildi — yuklanish va batareya vaqti sezilarli yaxshilandi.</div>
+    <div><span class="e">:ik-bino:</span><b>Ofis printeri</b>Yangi kompyuterda printer ishlamaydi — Code 28: rasmiy drayver o‘rnatildi, muammo hal.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Code 22 qurilma qo‘lda o‘chirilganini bildiradi.","a":true,"e":"Yechim — Enable device."},
+   {"s":"Avtoyuklanishdan o‘chirilgan dastur kompyuterdan butunlay o‘chib ketadi.","a":false,"e":"U faqat avtomatik ishga tushmaydi; Start menyusidan odatdagidek ochiladi."},
+   {"s":"RAM to‘lganda disk faolligi oshishi mumkin.","a":true,"e":"OT ma’lumotni sahifalash fayliga chiqaradi."},
+   {"s":"Xavfsiz rejimda muammo yo‘qolsa, sabab ko‘pincha drayver yoki uchinchi tomon dasturida.","a":true,"e":"Xavfsiz rejim minimal drayver va xizmatlar bilan ishlaydi."},
+   {"s":"Windows SSD uchun ham klassik defragmentatsiya bajaradi va bu tezlikni oshiradi.","a":false,"e":"SSD uchun Windows asosan TRIM yuboradi; klassik defragmentatsiya SSD ga foyda bermaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="12-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Qurilma drayveri nima?","o":["OT so‘rovlarini qurilma buyruqlariga o‘giruvchi dastur moduli","Qurilmaning kabeli","BIOS sozlamasi","Antivirus turi"],"a":0,"e":"Drayver — OT va qurilma orasidagi tarjimon."},
+   {"q":"Toza o‘rnatishdan keyin Wi-Fi adapter Code 28 bilan turibdi. Bu nimani bildiradi?","o":["Drayver o‘rnatilmagan","Qurilma o‘chirilgan","Qayta yuklash kerak","Imzo tasdiqlanmagan"],"a":0,"e":"Code 28 — The drivers for this device are not installed."},
+   {"q":"Hardware ID dagi VEN_10EC qismi nimani bildiradi?","o":["Ishlab chiqaruvchi (vendor) kodini","Drayver versiyasini","Port raqamini","Windows nashrini"],"a":0,"e":"VEN — vendor; masalan, 10EC Realtek’ga tegishli kod."},
+   {"q":"Yangi drayverdan keyin muammo boshlandi. Device Manager’dagi qaysi amal mos?","o":["Roll Back Driver","Disable device","Scan for hardware changes","Properties → Events"],"a":0,"e":"Roll Back oldingi saqlangan drayverga qaytaradi."},
+   {"q":"Code 43 haqida qaysi fikr to‘g‘ri?","o":["Qurilma xato haqida xabar bergani uchun to‘xtatilgan; drayver yoki apparat sabab bo‘lishi mumkin","Faqat qayta yuklash kerak","Qurilma qo‘lda o‘chirilgan","Imzo xatosi"],"a":0,"e":"Code 43 — Windows has stopped this device because it has reported problems."},
+   {"q":"SSD uchun Windows «Optimize Drives» nima qiladi?","o":["TRIM buyrug‘ini yuboradi","Klassik defragmentatsiya qiladi","Diskni formatlaydi","Hech narsa"],"a":0,"e":"Windows disk turini aniqlab, SSD uchun TRIM bajaradi."},
+   {"q":"Task Manager’da Disk 100%, CPU va RAM past. Tor joy?","o":["Disk","Protsessor","Tarmoq","Videokarta"],"a":0,"e":"Eng band resurs — disk."},
+   {"q":"Toza yuklanish (clean boot) nima uchun kerak?","o":["Muammoni keltirib chiqargan uchinchi tomon dasturi/xizmatini topish uchun","Windows’ni qayta o‘rnatish uchun","Diskni tozalash uchun","BIOS’ni yangilash uchun"],"a":0,"e":"Microsoft xizmatlaridan boshqasi o‘chiriladi va aybdor guruhlab topiladi."},
+   {"q":"Drayver olish uchun eng ishonchli manbalar?","o":["Windows Update va ishlab chiqaruvchining rasmiy sayti","Noma’lum forumdagi arxiv","Reklama qilinadigan «driver updater»","Ixtiyoriy torrent"],"a":0,"e":"Rasmiy manbalar imzolangan va mos drayver beradi."},
+   {"q":"16 ta gumondor xizmatdan aybdorni yarim bo‘lish usulida topish uchun taxminan nechta tekshiruv kerak?","o":["4–5 ta","16 ta","1 ta","32 ta"],"a":0,"e":"16 → 8 → 4 → 2 → 1: log₂16 = 4 qadam (+ tasdiqlash)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Qurilma drayveri qanday vazifani bajaradi va nega uning xatosi ko‘k ekranga olib keladi?</summary><p>OT so‘rovlarini qurilma buyruqlariga o‘giradi va qurilma uzilishlarini OTga yetkazadi. Ko‘p drayverlar yadro rejimida ishlaydi, shuning uchun ulardagi xato butun tizimni to‘xtatishi mumkin.</p></details>
+    <details class="qa"><summary>Plug and Play mexanizmi qanday ishlaydi?</summary><p>Shina yangi qurilmani aniqlaydi, OT Hardware ID ni o‘qiydi, drayverlar omborida va Windows Update’da mos INF qidiradi, drayverni o‘rnatib, resurslar ajratadi.</p></details>
+    <details class="qa"><summary>Drayverlarni qaysi manbalardan va qanday tartibda olish kerak?</summary><p>Windows Update, kompyuter yoki anakart ishlab chiqaruvchisi sayti, so‘ng komponent ishlab chiqaruvchisi sayti. Noma’lum «universal» paketlardan saqlanish kerak.</p></details>
+    <details class="qa"><summary>Update, Roll Back, Disable va Uninstall amallarining farqi nimada?</summary><p>Update — yangi drayver o‘rnatadi; Roll Back — oldingi versiyaga qaytaradi; Disable — qurilmani vaqtincha o‘chiradi; Uninstall — qurilmani ro‘yxatdan va kerak bo‘lsa drayver paketini o‘chiradi.</p></details>
+    <details class="qa"><summary>Code 10, 22, 28, 43 va 52 xatolarini izohlang.</summary><p>10 — qurilma ishga tushmadi; 22 — qurilma o‘chirilgan; 28 — drayver o‘rnatilmagan; 43 — qurilma muammo haqida xabar bergani uchun to‘xtatilgan; 52 — drayver raqamli imzosi tasdiqlanmagan.</p></details>
+    <details class="qa"><summary>Dasturiy ta’minotni optimallashtirishning asosiy usullarini sanang.</summary><p>Avtoyuklanishni tozalash, keraksiz dasturlarni o‘chirish, diskni tozalash, disklarni to‘g‘ri optimallashtirish (HDD — defragmentatsiya, SSD — TRIM), quvvat rejimi, vizual effektlar, brauzer kengaytmalarini kamaytirish.</p></details>
+    <details class="qa"><summary>Nima uchun SSD ni defragmentatsiya qilish tavsiya etilmaydi?</summary><p>SSD da ma’lumotga kirish vaqti joylashuvga deyarli bog‘liq emas, shuning uchun foyda yo‘q, lekin qo‘shimcha yozuvlar resursni sarflaydi. Buning o‘rniga TRIM ishlatiladi.</p></details>
+    <details class="qa"><summary>Task Manager yordamida tor joy qanday aniqlanadi?</summary><p>CPU, Memory, Disk, GPU, Network ko‘rsatkichlari va ularni eng ko‘p ishlatayotgan jarayonlar ko‘riladi; uzoq vaqt 90–100% bo‘lgan resurs — tor joy.</p></details>
+    <details class="qa"><summary>Xavfsiz rejim va toza yuklanishning farqi nimada?</summary><p>Xavfsiz rejim Windows’ni minimal drayverlar bilan yuklaydi; toza yuklanish oddiy drayverlar bilan, lekin uchinchi tomon xizmatlari va avtoyuklanishsiz yuklaydi. Ikkalasi muammo manbasini ajratishga xizmat qiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«HWiNFO dasturi va apparat monitoringi»</b> (2 soat). Monitoring — optimallashtirishning asosi: o‘lchamagan narsangizni yaxshilay olmaysiz.</p>
+  <ol class="num-list">
+    <li>HWiNFO dasturini rasmiy saytidan yuklab, «Sensors-only» rejimida ishga tushiring. CPU yuklamasi, harorati, RAM ishlatilishi va disk faolligini <b>bo‘sh holatda</b> va <b>yuklama ostida</b> (masalan, video ochiq) yozib oling.</li>
+    <li>Device Manager’da barcha qurilmalarni ko‘rib chiqing, yashirin qurilmalarni ko‘rsating. Xato kodli qurilma bo‘lsa — kodini va yechimini yozing.</li>
+    <li>Task Manager → Startup apps ro‘yxatini ekran rasmiga oling, har bir dastur uchun «kerak / ixtiyoriy / keraksiz» bahosini bering.</li>
+    <li>Variant bo‘yicha hisobot tayyorlang: muammo, o‘lchov natijalari (HWiNFO, Task Manager), qilingan amallar, oldin/keyin taqqoslash.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Yuklanish vaqtini o‘lchang (sekundomer bilan), avtoyuklanishni tozalang va qayta o‘lchang — oldin/keyin jadvali.","HWiNFO’da CPU haroratini bo‘sh holatda va 10 daqiqalik yuklamada kuzating, grafik tuzing.","Device Manager’dagi barcha qurilmalarning Hardware ID sidan 5 tasini olib, VEN/DEV bo‘yicha ishlab chiqaruvchilarni aniqlang.","Brauzerda 5, 15 va 30 ta varaq ochib, RAM ishlatilishini HWiNFO/Task Manager bilan o‘lchang.","Videodrayver versiyasini aniqlang, ishlab chiqaruvchi saytidagi eng yangi versiya bilan solishtiring va yangilash kerakmi — asoslang.","Resource Monitor’da diskdan eng ko‘p o‘qiydigan/yozadigan 5 ta jarayonni aniqlang va tahlil qiling.","Toza yuklanish rejimini sozlang, tizim xatti-harakatini oddiy rejim bilan solishtiring, so‘ng sozlamalarni qaytaring.","Quvvat rejimlarini (tejamkor, muvozanatli, yuqori unumdor) almashtirib, CPU chastotasini HWiNFO’da kuzating.","Storage Sense/Disk Cleanup bilan qancha joy bo‘shatish mumkinligini aniqlang (tozalashdan oldin ro‘yxatni tahlil qiling).","pnputil /enum-drivers natijasidan uchinchi tomon drayverlari ro‘yxatini tuzing va ularning vazifasini aniqlang.","Ishonchlilik monitoridagi oxirgi 30 kunlik xatolarni tahlil qilib, eng ko‘p xato beradigan dasturni aniqlang.","HWiNFO’da disk (S.M.A.R.T.) va RAM ko‘rsatkichlarini o‘qib, kompyuter holati bo‘yicha qisqa xulosa yozing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>O‘lchovlar HWiNFO / Task Manager ekran rasmlari bilan tasdiqlangan</td><td>1</td></tr>
+    <tr><td>Natijalar jadval yoki grafikda to‘g‘ri taqdim etilgan</td><td>1</td></tr>
+    <tr><td>Drayver/avtoyuklanish bo‘yicha qarorlar asoslangan</td><td>1</td></tr>
+    <tr><td>Oldin/keyin taqqoslash va aniq xulosa bor</td><td>1</td></tr>
+    <tr><td>Xavfsizlik qoidalariga rioya qilingan (rasmiy manbalar, tiklash nuqtasi)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Drayver</b>OT va qurilma orasidagi tarjimon; xatosi butun tizimni to‘xtatishi mumkin.</div>
+    <div><b>PnP</b>Hardware ID → INF → o‘rnatish → resurslar; noma’lum qurilma ID orqali topiladi.</div>
+    <div><b>Rasmiy manba</b>Windows Update va ishlab chiqaruvchi sayti; «universal» paketlarga ehtiyot.</div>
+    <div><b>Xato kodlari</b>28 — yo‘q, 22 — o‘chiq, 43 — xato bildirdi, 10 — ishga tushmadi, 52 — imzo.</div>
+    <div><b>Avtoyuklanish</b>Keraksizlarini o‘chirish — eng arzon tezlashtirish.</div>
+    <div><b>Disk</b>HDD — defragmentatsiya, SSD — TRIM; 15–20% bo‘sh joy.</div>
+    <div><b>O‘lchab davolang</b>Task Manager, resmon, jurnallar — tor joyni toping.</div>
+    <div><b>Ajratish</b>Safe Mode va clean boot + yarim bo‘lish usuli.</div>
+  </div>
+</section>

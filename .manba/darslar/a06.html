@@ -1,0 +1,460 @@
+<!--meta
+{
+  "lead": "«Kompyuterni tezlashtiring» — servisdagi eng ko‘p uchraydigan buyurtma. Ko‘pincha uning javobi ikki ish: <b>operativ xotira qo‘shish</b> va <b>HDD o‘rniga SSD o‘rnatish</b>. Bugun DDR4/DDR5 va SO-DIMM modullarini, 2,5″/3,5″ disklarni va M.2 SSD ni o‘rnatamiz, so‘ng yangi diskni Windows’da <b>ishga tayyorlaymiz</b> — ishga tushirish (initialize), bo‘lim yaratish va formatlash.",
+  "goals": [
+    "DDR3, DDR4, DDR5 va SO-DIMM modullarini kesik, kontaktlar soni va yozuvlari bo‘yicha farqlay olasiz",
+    "operativ xotirani stol kompyuteri va noutbukka to‘g‘ri slot va tartibda o‘rnata olasiz",
+    "2,5″ SSD, 3,5″ HDD (SATA ma’lumot + SATA quvvat) va M.2 SSD ni o‘rnata olasiz",
+    "o‘rnatilgan qurilmalarni BIOS/UEFI, Task Manager va Disk Management orqali tekshira olasiz",
+    "yangi diskni Disk Management’da GPT bilan ishga tushirib, NTFS bo‘lim yarata olasiz",
+    "diskning «yo‘qolgan» hajmini (GB va GiB farqi) hisoblab, tushuntira olasiz"
+  ],
+  "z": "Kesik mos — klik eshitildi",
+  "pyto": "RAM qo‘shishdan oldin <b>CPU-Z → SPD</b> yorlig‘ini oching: mavjud modulning turi, hajmi, chastotasi va qaysi slotda turgani — xarid ro‘yxatining yarmi shu yerda. Yangi modul imkon qadar mavjudiga <b>bir xil</b> bo‘lsin."
+}
+-->
+<div class="hook"><b class="q">1 TB disk sotib oldingiz, Windows esa 931 GB deyapti. Do‘kon aldadimi?</b><p>Yo‘q. Ishlab chiqaruvchi «1 TB» ni o‘nlik tizimda yozadi: 1 000 000 000 000 bayt. Windows esa ikkilik birliklarda hisoblaydi (1 GiB = 1 073 741 824 bayt) va natijani «GB» deb ko‘rsatadi: 10¹² / 2³⁰ ≈ 931,3. Bu kabi «sirlar» bilan servis ustasi har kuni uchrashadi: yangi SSD Explorer’da ko‘rinmaydi (ishga tushirilmagan), qo‘shilgan RAM tezlikni oshirmadi (bitta kanalda), noutbuk moduli «kirmayapti» (DDR4 o‘rniga DDR5). Bugun ularning barchasini qo‘lda bajarib ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"DIMM va SO-DIMM","d":"DIMM — stol kompyuteri moduli (uzun). SO-DIMM — noutbuk va mini-kompyuter moduli (qisqa). Ular bir-birining slotiga kirmaydi."},
+   {"t":"Kontaktlar soni","d":"DIMM: DDR3 — 240, DDR4 — 288, DDR5 — 288. SO-DIMM: DDR3 — 204, DDR4 — 260, DDR5 — 262. DDR4 va DDR5 kontaktlar soni bir xil, lekin kesik joyi har xil."},
+   {"t":"Kesik (notch)","d":"Modul kontaktlar qatoridagi o‘yiq. Har avlodda boshqa joyda — noto‘g‘ri tur slotga jismonan kirmaydi."},
+   {"t":"PMIC","d":"DDR5 modulidagi quvvat boshqaruvi mikrosxemasi: kuchlanishni modulning o‘zi stabillaydi (DDR4 da bu ona plata vazifasi edi)."},
+   {"t":"SATA ma’lumot va SATA quvvat","d":"Disk ikki kabel bilan ulanadi: 7-pin ma’lumot kabeli (ona plataga) va 15-pin quvvat kabeli (quvvat manbaidan). Ikkalasi «L» shaklli kalitga ega."},
+   {"t":"M.2 kalitlari","d":"M kaliti — NVMe (PCIe x4) va ba’zi SATA SSD lar; B+M kaliti — odatda SATA M.2 SSD. Slot qo‘llab-quvvatlaydigan protokolni qo‘llanmadan tekshiring."},
+   {"t":"Form-faktor 2280","d":"M.2 o‘lchami: eni 22 mm, uzunligi 80 mm. Boshqalari: 2230, 2242, 22110."},
+   {"t":"Diskni ishga tushirish (Initialize)","d":"Yangi diskka bo‘limlar jadvali yozish. Usiz disk Disk Management’da «Not Initialized», Explorer’da esa umuman ko‘rinmaydi."},
+   {"t":"GPT va MBR","d":"Bo‘limlar jadvali turlari. GPT — zamonaviy (UEFI, 2 TiB dan katta disklar, ko‘p bo‘lim). MBR — eski (Legacy BIOS, 2 TiB gacha)."},
+   {"t":"GB va GiB","d":"GB = 10⁹ bayt (ishlab chiqaruvchi), GiB = 2³⁰ bayt (Windows hisobi). Shuning uchun 1 TB disk Windows’da ~931 «GB» bo‘lib ko‘rinadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Operativ xotira modullari va ma’lumotlarni saqlash qurilmalarini (HDD, SATA SSD, M.2 SSD) turini aniqlash, ularni moslik talablariga rioya qilgan holda stol kompyuteri va noutbukka xavfsiz o‘rnatish, o‘rnatilganini BIOS/UEFI va Windows vositalarida tekshirish hamda yangi diskni foydalanishga tayyorlash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><ul class="clean" style="margin:0">
+      <li>o‘quv sistemali bloki va (imkon bo‘lsa) noutbuk;</li>
+      <li>RAM modullari: DDR4 DIMM, DDR4/DDR5 SO-DIMM (namoyish uchun DDR3 ham);</li>
+      <li>2,5″ SATA SSD, 3,5″ HDD, M.2 NVMe SSD; SATA ma’lumot kabeli; 2,5″ → 3,5″ adapter salazkasi;</li>
+      <li>PH0/PH1 (noutbuk uchun) va PH2 otvertkalar, plastik ochgich (spudger), antistatik bilaguzuk;</li>
+      <li>Windows: <code>diskmgmt.msc</code> (Disk Management), Task Manager, CPU-Z;</li>
+      <li>shu sahifadagi «Moslik tekshiruvchi» va «Disk Management» simulyatorlari.</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Xavfsizlik texnikasi: tok</span><p><b>1)</b> Modul va disklar faqat <b>o‘chirilgan va tarmoqdan uzilgan</b> kompyuterga o‘rnatiladi; qoldiq zaryadni tushiring. <b>2)</b> Noutbukda ishni boshlashdan oldin uni o‘chiring, zaryadlovchini uzing va imkon bo‘lsa <b>batareya kabelini ona platadan uzing</b> (servis qo‘llanmasi bo‘yicha). Shishgan batareyani bosmang, teshmang — darhol o‘qituvchiga xabar bering. <b>3)</b> Sifatsiz «Molex → SATA» quyma adapterlaridan foydalanmang: ular qisqa tutashuv va kuyish xavfini tug‘dirishi mumkin; PSU ning o‘z SATA quvvat kabelidan foydalaning.</p></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi: ESD, mexanik zarba va ma’lumotlar</span><p><b>1)</b> Antistatik bilaguzuk — majburiy; modulni chetidan ushlang, kontaktlarga va mikrosxemalarga tegmang. <b>2)</b> HDD zarbadan qo‘rqadi — ayniqsa ishlab turganda: uni tushirmang, stolga «taqillatib» qo‘ymang. <b>3)</b> Diskni formatlashdan oldin unda ma’lumot yo‘qligiga <b>ishonch hosil qiling</b>: Disk Management’da disk raqami, hajmi va modelini tekshiring; tizim diskiga (odatda Disk 0) tegmang. <b>4)</b> M.2 vintini haddan ortiq tortmang — plata va SSD egilishi mumkin.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>CPU-Z (SPD) va Task Manager orqali mavjud xotira va disklar holatini yozib oling — «oldingi holat».</li>
+    <li>«Moslik tekshiruvchi» simulyatorida modul va slotlarni moslashtiring.</li>
+    <li>Stol kompyuteriga RAM, 2,5″ SSD (yoki 3,5″ HDD) va M.2 SSD o‘rnating (namunaviy topshiriq 1–2).</li>
+    <li>Noutbukda SO-DIMM modulni almashtiring (o‘qituvchi ko‘rsatmasi bilan, namunaviy topshiriq 3).</li>
+    <li>BIOS/UEFI va Windows’da tekshiring; yangi diskni «Disk Management» simulyatorida, so‘ng haqiqiy kompyuterda tayyorlang (namunaviy topshiriq 4).</li>
+    <li>Mustaqil topshiriqlar va Boss level («Upgrade loyihasi»), hisobot.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; «oldingi holat»: RAM (tur, hajm, chastota, slotlar, kanal) va disklar ro‘yxati</li>
+    <li data-pts="1">O‘rnatish fotosuratlari: RAM qulflari yopilgan, SATA ikkala kabel, M.2 mahkamlangan, noutbuk SO-DIMM</li>
+    <li data-pts="1">«Keyingi holat»: BIOS, Task Manager (Memory: Speed, Slots used; Disk) va CPU-Z ekran rasmlari</li>
+    <li data-pts="1">Disk Management: yangi diskni GPT bilan ishga tushirish va NTFS bo‘lim yaratish bosqichlari (ekran rasmlari)</li>
+    <li data-pts="1">Xulosa: unumdorlik o‘zgarishi (yuklanish vaqti yoki CrystalDiskMark kabi test — ixtiyoriy), GB/GiB hisob-kitobi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Operativ xotira avlodlari (asosiy farqlar)</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>DDR3</th><th>DDR4</th><th>DDR5</th></tr></thead><tbody>
+    <tr><td>Kontaktlar: DIMM / SO-DIMM</td><td>240 / 204</td><td>288 / 260</td><td>288 / 262</td></tr>
+    <tr><td>Standart kuchlanish</td><td>1,5 V (DDR3L — 1,35 V)</td><td>1,2 V</td><td>1,1 V</td></tr>
+    <tr><td>Kuchlanish boshqaruvi</td><td>ona platada</td><td>ona platada</td><td>modulning o‘zida (PMIC)</td></tr>
+    <tr><td>Tashqi farq</td><td>tekis kontakt qirrasi</td><td>kontakt qirrasi o‘rtada biroz bo‘rtgan</td><td>kesik boshqa joyda, ko‘pincha PMIC ko‘rinadi</td></tr>
+    <tr><td>Moslik</td><td colspan="3">Avlodlar bir-biriga mos emas: kesik boshqa joyda — modul boshqa avlod slotiga kirmaydi. Ona plata va protsessor bitta avlodni qo‘llab-quvvatlaydi.</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">6.2-jadval. Ma’lumotlarni saqlash qurilmalari: o‘rnatish nuqtai nazaridan</div>
+  <table><thead><tr><th>Qurilma</th><th>Joyi</th><th>Ulanishi</th><th>Mahkamlanishi</th></tr></thead><tbody>
+    <tr><td>3,5″ HDD</td><td>korpus savati (3,5″ bay)</td><td>SATA ma’lumot + SATA quvvat</td><td>4 ta vint yoki vintsiz salazka; tebranishni kamaytiruvchi rezinalar</td></tr>
+    <tr><td>2,5″ SATA SSD / HDD</td><td>2,5″ joy yoki 3,5″ joyga adapter bilan</td><td>SATA ma’lumot + SATA quvvat</td><td>pastki yoki yon tomondagi 4 ta vint</td></tr>
+    <tr><td>M.2 SATA SSD (B+M)</td><td>SATA ni qo‘llab-quvvatlaydigan M.2 slot</td><td>slotning o‘zi</td><td>vint yoki qulf</td></tr>
+    <tr><td>M.2 NVMe SSD (M)</td><td>NVMe M.2 slot</td><td>slotning o‘zi (PCIe x4)</td><td>vint yoki qulf, ko‘pincha radiator ostida</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Noutbuklarning bir qismida operativ xotira ona plataga <b>kavsharlangan</b> (soldered) va almashtirib bo‘lmaydi; ba’zilarida bitta slot bo‘sh qoladi. Upgrade’dan oldin noutbuk modelining servis qo‘llanmasini yoki texnik xususiyatlarini tekshiring.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"DDR4 va DDR5 DIMM modullarida kontaktlar soni bir xil, shuning uchun ular almashtirib ishlatiladi.","a":false,"e":"Kontaktlar soni bir xil (288), lekin kesik joyi va elektr talablari boshqa — DDR5 modul DDR4 slotiga kirmaydi."},
+   {"s":"SATA disk ishlashi uchun ikkita kabel kerak: ma’lumot va quvvat.","a":true,"e":"Ma’lumot — ona plataga, quvvat — PSU ga."},
+   {"s":"Yangi o‘rnatilgan SSD Explorer’da ko‘rinmasa, u albatta nosoz.","a":false,"e":"Ko‘pincha disk hali ishga tushirilmagan va bo‘limi yo‘q. Disk Management’da tekshiring."},
+   {"s":"Turli chastotali ikki modul o‘rnatilsa, ular odatda sekinrog‘ining chastotasida ishlaydi.","a":true,"e":"Xotira kontrolleri barcha modullar uchun bitta rejimni tanlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="RAM va disklarni o‘rnatish" data-sub="6.1-mavzu">
+  <h2>Operativ xotira va saqlash qurilmalarini o‘rnatish</h2>
+  <p class="lead-p">To‘rt bosqich: RAM (stol kompyuteri) → disklar (SATA va M.2) → noutbuk → tekshirish va diskni tayyorlash.</p>
+
+  <h3>Namunaviy topshiriq 1. Stol kompyuteriga RAM o‘rnatish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Moslikni tekshirish</div><p>Ona plata qo‘llanmasidan qo‘llab-quvvatlanadigan xotira turi (DDR4 yoki DDR5), maksimal hajm va tavsiya etilgan slotlar jadvalini toping. Mavjud modul bilan bir xil turdagi, imkon bo‘lsa bir xil chastota va taymingli modul tanlang.</p></li>
+    <li><div class="st-title">Slot tanlash</div><p>Ikki modul — odatda <b>A2 va B2</b>, to‘rt modul — barcha slotlar. Kuler yoki videokarta xalaqit bersa, avval ularni emas, qulfni ochish usulini o‘ylang (ba’zi slotlarda qulf faqat bir tomonda).</p></li>
+    <li><div class="st-title">O‘rnatish</div><p>Slot qulflarini oching. Modul kesigini slotdagi bo‘rtiq bilan moslang. Modulni tik holatda, ikkala chetidan bir xil kuch bilan bosing — qulflar «chiq» etib yopilsin. Kesik mos kelmasa — <b>kuch ishlatmang</b>, modulni aylantiring yoki turini tekshiring.</p></li>
+    <li><div class="st-title">Birinchi ishga tushirish</div><p>DDR4/DDR5 da yangi xotira bilan birinchi yuklanish odatdagidan uzoqroq bo‘lishi mumkin (xotira «o‘rgatilishi» — training): monitor biroz qorong‘i turadi — sabr qiling, o‘chirib-yoqmang.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. SATA disk va M.2 SSD o‘rnatish</h3>
+  <ol class="steps">
+    <li><div class="st-title">2,5″ SSD / 3,5″ HDD</div><p>Diskni savat yoki salazkaga qo‘ying (2,5″ uchun kerak bo‘lsa adapter), 4 ta vint bilan mahkamlang. HDD vintlari va 2,5″ SSD vintlari har xil bo‘lishi mumkin — to‘plamdagisini ishlating.</p></li>
+    <li><div class="st-title">Ikki kabel</div><p><b>SATA ma’lumot</b> kabelini disk va ona platadagi SATA portga ulang (qo‘llanma bo‘yicha M.2 bilan umumiy bo‘lmagan port). <b>SATA quvvat</b> kabelini PSU dan diskka ulang. Ikkala ulagich «L» shaklli — teskari kirmaydi; qulfli kabel bo‘lsa «chiq» etsin.</p></li>
+    <li><div class="st-title">M.2 SSD</div><p>Mos slot (NVMe yoki SATA) — qo‘llanma bo‘yicha. Radiator plyonkasini oling, SSD ni ~30° da kiritib, bosib mahkamlang (4-ishdagi tartib).</p></li>
+    <li><div class="st-title">BIOS da tekshirish</div><p>BIOS/UEFI → Storage yoki Boot bo‘limida yangi disk modeli ko‘rinishi kerak. Ko‘rinmasa: kabellar, slot rejimi (SATA/NVMe), lane sharing’ni tekshiring.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Noutbukda SO-DIMM almashtirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tayyorgarlik</div><p>Noutbukni o‘chiring (uyqu rejimi emas!), zaryadlovchini uzing. Pastki qopqoq vintlarini burang (turli uzunlikdagi vintlar joyini belgilab qo‘ying), plastik ochgich bilan qopqoqni chetidan ochib oling. Servis qo‘llanmasida ko‘rsatilgan bo‘lsa, <b>batareya ulagichini</b> uzing.</p></li>
+    <li><div class="st-title">Eski modulni chiqarish</div><p>Modul ikki yonidagi metall qisqichlarni bir vaqtda tashqariga suring — modul ~30° ga ko‘tariladi. Uni shu burchakda tortib chiqaring.</p></li>
+    <li><div class="st-title">Yangi modul</div><p>Kesikni moslab, ~30–45° burchak ostida slotga oxirigacha kiriting (oltin kontaktlar deyarli ko‘rinmasin), so‘ng pastga bosing — qisqichlar «chiq» etib modulni ushlaydi.</p></li>
+    <li><div class="st-title">Yopish va tekshirish</div><p>Batareyani qayta ulang, qopqoqni yoping. Yoqing: Task Manager → Performance → Memory → <b>Speed</b>, <b>Slots used</b>, <b>Form factor: SODIMM</b>.</p></li>
+  </ol>
+
+  <h3>Moslik tekshiruvchi</h3>
+  <p>Ona plata (slot) va modulni tanlang — sxematik rasmda kesiklar ustma-ust tushadimi, ko‘rasiz va hukm chiqadi. Keyin pastdagi 6 ta savolga javob bering.</p>
+  <div class="card" id="a06-fit">
+    <div class="row">
+      <label>Slot: <select class="a06-s"><option value="d4">Stol kompyuteri — DDR4 DIMM</option><option value="d5">Stol kompyuteri — DDR5 DIMM</option><option value="s4">Noutbuk — DDR4 SO-DIMM</option><option value="s5">Noutbuk — DDR5 SO-DIMM</option></select></label>
+      <label>Modul: <select class="a06-m"><option value="d3">DDR3 DIMM (240 pin)</option><option value="d4" selected>DDR4 DIMM (288 pin)</option><option value="d5">DDR5 DIMM (288 pin)</option><option value="s4">DDR4 SO-DIMM (260 pin)</option><option value="s5">DDR5 SO-DIMM (262 pin)</option></select></label>
+    </div>
+    <svg viewBox="0 0 520 170" class="a06-svg" role="img" aria-label="Modul va slot kesiklari sxemasi">
+      <g class="a06-mod"></g>
+      <g class="a06-slot"></g>
+      <text x="260" y="164" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#A7C7B5">Sxematik tasvir: kesiklar joylashuvi taxminiy, masshtabsiz</text>
+    </svg>
+    <div class="a06-ver">—</div>
+    <div class="a06-qs" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a06-fchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a06-ffb"></div>
+  </div>
+
+  <h3>Namunaviy topshiriq 4. Yangi diskni Windows’da tayyorlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Disk Management’ni ochish</div><p>Win+X → <b>Disk Management</b> (yoki Win+R → <code>diskmgmt.msc</code>). Yangi disk ochilishi bilan «Initialize Disk» oynasi chiqishi mumkin.</p></li>
+    <li><div class="st-title">To‘g‘ri diskni tanlash</div><p>Pastki ro‘yxatda yangi disk: <b>Disk 1</b> (yoki boshqa raqam), «Unknown», «Not Initialized», hajmi — «Unallocated». Tizim diski (C:) bor disk — odatda Disk 0, unga tegmang.</p></li>
+    <li><div class="st-title">Ishga tushirish</div><p>Disk nomi ustida o‘ng tugma → <b>Initialize Disk</b> → <b>GPT (GUID Partition Table)</b> → OK. Disk «Basic, Online» bo‘ladi.</p></li>
+    <li><div class="st-title">Bo‘lim yaratish</div><p>«Unallocated» maydonida o‘ng tugma → <b>New Simple Volume</b> → hajm (maksimal) → harf (masalan, D:) → fayl tizimi <b>NTFS</b>, nom (Volume label), <b>Perform a quick format</b> → Finish.</p></li>
+    <li><div class="st-title">Tekshirish</div><p>Explorer’da yangi disk paydo bo‘ldi. Hajmini qayd eting va ishlab chiqaruvchi hajmi bilan solishtiring (GB → GiB).</p></li>
+  </ol>
+
+  <h3>«Disk Management» simulyatori</h3>
+  <p>Kompyuterga 1 TB SSD o‘rnatildi. Uni ishga tayyorlang. Diqqat: noto‘g‘ri disk yoki noto‘g‘ri tartib — xato hisoblanadi. Disk ustidagi amallarni ochish uchun disk yoki maydon nomini bosing.</p>
+  <div class="card" id="a06-dm">
+    <div class="a06-win">
+      <div class="a06-tb">Disk Management (maket)</div>
+      <div class="a06-vol"></div>
+      <div class="a06-disks"></div>
+      <div class="a06-menu"></div>
+    </div>
+    <div class="a06-log" aria-live="polite">Diskni tanlang.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a06-drst" type="button">↻ Qaytadan</button><span class="a06-dst"></span></div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="O‘rnatish natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Ikki xil chastota","task":"<p>Kompyuterda 8 GB DDR4-3200 bor. Qo‘shimcha 8 GB DDR4-2666 o‘rnatildi (B2 ga).</p>","predict":{"q":"Natija?","o":["Ikkalasi 3200 da","Ikkalasi odatda 2666 da (yoki undan past) ishlaydi","Kompyuter yonmaydi","Faqat 8 GB ko‘rinadi"],"a":1},"result":"Umumiy chastota — sekinrog‘iniki","why":"Kontroller barcha modullar uchun bitta rejimni tanlaydi — eng «zaif» modulga moslashadi.","more":"Shuning uchun upgrade’da mavjud modulga mos (yoki bir xil to‘plam) olish tavsiya etiladi."},
+   {"t":"Yangi SSD ko‘rinmaydi","task":"<p>M.2 SSD o‘rnatildi, BIOS uni ko‘rsatadi, Explorer’da esa yangi disk yo‘q.</p>","predict":{"q":"Nima qilish kerak?","o":["SSD ni qaytarish","Disk Management’da ishga tushirish (GPT) va bo‘lim yaratish","BIOS ni yangilash","Drayverni o‘chirish"],"a":1},"result":"Diskni tayyorlash kerak","why":"Yangi diskda bo‘limlar jadvali va fayl tizimi yo‘q — Explorer faqat harf berilgan bo‘limlarni ko‘rsatadi.","more":"BIOS ko‘rsatyapti — demak, apparat jihatdan ulanish to‘g‘ri."},
+   {"t":"Quvvat kabelisiz HDD","task":"<p>3,5″ HDD ga faqat SATA ma’lumot kabeli ulandi.</p>","predict":{"q":"BIOS da disk ko‘rinadimi?","o":["Ha, ma’lumot kabeli yetarli","Yo‘q — disk quvvatsiz, aylanmaydi","Ha, lekin sekin","Faqat Windows’da"],"a":1},"result":"Ko‘rinmaydi","why":"SATA ma’lumot kabeli quvvat uzatmaydi; disk elektronikasi va dvigateli PSU dan quvvat oladi.","more":"Ikkala kabel — majburiy."},
+   {"t":"1 TB = ?","task":"<p>Ishlab chiqaruvchi: 1 TB (10¹² bayt). Windows hajmni 2³⁰ ga bo‘lib, «GB» deb ko‘rsatadi.</p>","predict":{"q":"Explorer qancha ko‘rsatadi (taxminan)?","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"Hajm yo‘qolmagan — faqat o‘lchov birligi boshqa."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Moslik tekshiruvchi va Disk Management simulyatori (yuqorida) — 1 va 2-topshiriqlar. Qo‘shimcha 6 ta topshiriq quyida.</p>
+  <h3>3-topshiriq. GB → GiB kalkulyatori</h3>
+  <div class="card" id="a06-gib">
+    <div class="a06-gq"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a06-gchk" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="fb a06-gfb"></div>
+  </div>
+
+  <h3>4-topshiriq. Noutbukda SO-DIMM almashtirish tartibi</h3>
+  <div class="w-order" data-title="To‘g‘ri tartib"><script type="application/json">
+  ["Noutbukni to‘liq o‘chirish va zaryadlovchini uzish","Pastki qopqoq vintlarini burab, plastik ochgich bilan qopqoqni ochish","Batareya ulagichini uzish (servis qo‘llanmasi bo‘yicha)","Qisqichlarni yon tomonga surib, eski modulni chiqarish","Yangi modulni kesik bo‘yicha 30–45° da kiritib, qisqichlar «chiq» etguncha bosish","Batareyani ulash va qopqoqni yopish","Yoqib, Task Manager’da hajm, tezlik va SODIMM ni tekshirish"]
+  </script></div>
+
+  <h3>5-topshiriq. 2,5″ SSD o‘rnatish tartibi</h3>
+  <div class="w-order" data-title="Stol kompyuteri"><script type="application/json">
+  ["Kompyuterni o‘chirib, tarmoqdan uzish va bilaguzukni taqish","SSD ni 2,5″ joyga (yoki adapter salazkasiga) 4 ta vint bilan mahkamlash","SATA ma’lumot kabelini SSD va ona plata SATA portiga ulash","PSU dan SATA quvvat kabelini SSD ga ulash","Kompyuterni yoqib, BIOS da diskni tekshirish","Windows’da Disk Management orqali GPT va NTFS bo‘lim yaratish"]
+  </script></div>
+
+  <h3>6-topshiriq. Ulagich va vazifa</h3>
+  <div class="w-match" data-title="Moslang"><script type="application/json">
+  [["SATA 7-pin","Disk ma’lumot kabeli — ona plataga"],["SATA 15-pin","Disk quvvat kabeli — PSU dan"],["M.2 M kaliti","NVMe SSD (PCIe x4)"],["M.2 B+M kaliti","Odatda SATA M.2 SSD"],["SO-DIMM 262-pin","Noutbuk DDR5 moduli"],["DIMM 288-pin, PMIC bilan","Stol kompyuteri DDR5 moduli"]]
+  </script></div>
+
+  <h3>7-topshiriq. Vaziyatlar</h3>
+  <div class="w-quiz" data-title="5 ta vaziyat"><script type="application/json">
+  [{"q":"Yangi RAM qo‘yilgach monitor 30–60 soniya qorong‘i, keyin hammasi normal yuklandi. Bu nima?","o":["Xotira «training» (birinchi moslashuv) — normal","Videokarta kuygan","BIOS buzildi","Disk nosoz"],"a":0,"e":"DDR4/DDR5 tizimlarida yangi konfiguratsiyada birinchi start uzoqroq bo‘lishi mumkin."},
+   {"q":"Task Manager: «Slots used: 1 of 2», lekin ikkita modul o‘rnatilgan. Sabab?","o":["Bitta modul oxirigacha o‘rnatilmagan yoki nosoz","Windows litsenziyasi","Videokarta xotirasi","Disk to‘lgan"],"a":0,"e":"Modulni qayta o‘rnating; muammo qolsa — modulni alohida sinang."},
+   {"q":"3 TB HDD uchun qaysi bo‘limlar jadvali?","o":["GPT","MBR","Farqi yo‘q","FAT32"],"a":0,"e":"MBR 2 TiB dan katta hajmni to‘liq ishlata olmaydi."},
+   {"q":"Disk Management’da ikkita «Unallocated» disk bor: Disk 0 (C: bor) va Disk 1 (yangi). Qaysi biri formatlanadi?","o":["Faqat yangi Disk 1, modeli va hajmini tekshirib","Disk 0","Ikkalasi","Hech biri"],"a":0,"e":"Tizim diski va ma’lumotli disklarga tegilmaydi."},
+   {"q":"Noutbuk slotiga DDR4 SO-DIMM kirmayapti, eski modul DDR5 SO-DIMM edi. Nima qilasiz?","o":["DDR5 SO-DIMM sotib olish","Kuch bilan bosish","Kesikni egovlash","Slotni kesish"],"a":0,"e":"Avlodlar mos emas — kesik boshqa joyda."}]
+  </script></div>
+
+  <h3>8-topshiriq. Haqiqiy stendda ish</h3>
+  <ul class="checklist">
+    <li data-pts="1">RAM ni qo‘llanmadagi slotlarga o‘rnatdim, Task Manager’da Slots used va Speed ni tekshirdim</li>
+    <li data-pts="1">2,5″ SSD yoki 3,5″ HDD ni ikkala kabel bilan uladim</li>
+    <li data-pts="1">M.2 SSD ni plyonkasi olingan radiator bilan o‘rnatdim</li>
+    <li data-pts="1">BIOS da barcha disklar ko‘rinishini suratga oldim</li>
+    <li data-pts="1">Disk Management’da yangi diskni GPT bilan ishga tushirib, NTFS bo‘lim yaratdim</li>
+    <li data-pts="1">Noutbukda SO-DIMM ni xavfsiz almashtirdim (o‘qituvchi nazoratida)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kesik mos kelmasa ham kuch bilan bosish</td><td>Slot yoki modul sinadi</td><td>Turini va yo‘nalishini tekshirish</td></tr>
+    <tr><td>Bitta qulf yopiq, ikkinchisi ochiq</td><td>Modul tanilmaydi, POST o‘tmaydi</td><td>Ikkala chetdan teng bosish</td></tr>
+    <tr><td>SATA quvvat kabelini unutish</td><td>Disk BIOS da ko‘rinmaydi</td><td>Ikki kabel qoidasi</td></tr>
+    <tr><td>Noutbukni uyqu rejimida ochish</td><td>Tok ostidagi platada ishlash, ma’lumot yo‘qolishi</td><td>To‘liq o‘chirish va batareyani uzish</td></tr>
+    <tr><td>Noto‘g‘ri diskni formatlash</td><td>Ma’lumotlar yo‘qoladi</td><td>Disk raqami, hajmi, modelini tekshirish</td></tr>
+    <tr><td>Katta diskni MBR bilan ishga tushirish</td><td>2 TiB dan ortig‘i ishlatilmaydi</td><td>GPT</td></tr>
+    <tr><td>Har xil chastota va hajmli modullarni aralashtirish</td><td>Sekinlashish yoki beqarorlik</td><td>Bir xil modullar (to‘plam)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Upgrade loyihasi»</h3>
+    <p>Mijozning stol kompyuteri: ona plata — 4 ta DDR4 DIMM slot, 1 ta M.2 (M kaliti, faqat NVMe PCIe 3.0 x4), 4 ta SATA. CPU-Z (SPD): <b>Slot #2</b> — 8 GB DDR4-3200 CL16, qolgan slotlar bo‘sh; Memory: Single. Tizim — eski 1 TB HDD da, kompyuter 2 daqiqada yuklanadi. Mijoz talabi: 16 GB ikki kanalli xotira va tez tizim diski; eski HDD ma’lumotlar uchun qolsin. Har bir qarorni tanlang. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a06-boss">
+      <div class="a06-bq"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm primary a06-bchk" type="button">:ik-tekshir: Loyihani tekshirish</button></div>
+      <div class="fb a06-bfb"></div>
+    </div>
+  </div>
+<style>
+#a06-fit label{display:flex;gap:6px;align-items:center;font-size:.9rem}
+#a06-fit select,.a06-q input,.a06-q select{padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body);max-width:100%}
+#a06-fit .a06-svg{width:100%;height:auto;margin-top:8px;background:#0B1020;border-radius:12px}
+#a06-fit .a06-ver{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-weight:600}
+.a06-q{display:grid;grid-template-columns:1fr 230px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.a06-q input,.a06-q select{width:100%}
+.a06-q.ok input,.a06-q.ok select{border-color:var(--ok)!important}.a06-q.no input,.a06-q.no select{border-color:var(--bad)!important}
+#a06-dm .a06-win{border:1px solid #9CA3AF;border-radius:8px;overflow:hidden;background:#fff;color:#111;font:12.5px/1.35 "Segoe UI",Tahoma,sans-serif;position:relative}
+#a06-dm .a06-tb{background:#1F3B73;color:#fff;font-weight:600;padding:5px 10px}
+#a06-dm .a06-vol{padding:6px 8px;border-bottom:1px solid #D1D5DB;font-family:var(--f-mono);font-size:11.5px;white-space:pre-wrap;overflow-x:auto}
+#a06-dm .a06-disk{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid #D1D5DB;min-height:64px}
+#a06-dm .a06-dl{padding:6px 8px;background:#F3F4F6;border-right:1px solid #D1D5DB;cursor:pointer}
+#a06-dm .a06-dl:hover,#a06-dm .a06-pt:hover{outline:2px solid #2563EB;outline-offset:-2px}
+#a06-dm .a06-parts{display:flex}
+#a06-dm .a06-pt{padding:6px 8px;border-top:6px solid #1D4ED8;cursor:pointer;flex:1;min-width:0}
+#a06-dm .a06-pt.un{border-top-color:#111827;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#F3F4F6 6px,#F3F4F6 12px)}
+#a06-dm .a06-pt.sys{flex:0 0 18%;border-top-color:#1D4ED8;font-size:11px}
+#a06-dm .a06-menu{display:none;padding:8px;border-top:1px solid #D1D5DB;background:#F9FAFB}
+#a06-dm .a06-menu.on{display:block}
+#a06-dm .a06-menu button{margin:3px 4px 3px 0;padding:5px 10px;border:1px solid #9CA3AF;border-radius:4px;background:#fff;cursor:pointer;font:12px "Segoe UI",sans-serif;color:#111}
+#a06-dm .a06-menu button:hover{background:#DBEAFE}
+#a06-dm .a06-menu label{display:inline-flex;gap:4px;align-items:center;margin:3px 8px 3px 0}
+#a06-dm .a06-menu select,#a06-dm .a06-menu input{font:12px "Segoe UI",sans-serif;padding:2px 4px}
+#a06-dm .a06-log{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;min-height:44px}
+#a06-dm .a06-dst{font:600 .86rem var(--f-mono);color:var(--text-2)}
+@media (max-width:560px){.a06-q{grid-template-columns:1fr}#a06-dm .a06-disk{grid-template-columns:110px 1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  var NS='http://www.w3.org/2000/svg';
+  function sv(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  /* ---------- Moslik tekshiruvchi ---------- */
+  // kesik joyi (uzunlikka nisbatan, sxematik), uzunlik (px)
+  var MOD={d3:{n:"DDR3 DIMM",len:440,k:0.56,c:'#16A34A'},d4:{n:"DDR4 DIMM",len:440,k:0.52,c:'#2563EB',curve:1},d5:{n:"DDR5 DIMM",len:440,k:0.47,c:'#7C3AED',pmic:1},s4:{n:"DDR4 SO-DIMM",len:250,k:0.37,c:'#0EA5E9'},s5:{n:"DDR5 SO-DIMM",len:250,k:0.45,c:'#A855F7',pmic:1}};
+  var fit=document.getElementById('a06-fit');
+  if(fit){
+    var ss=fit.querySelector('.a06-s'), ms=fit.querySelector('.a06-m'), gm=fit.querySelector('.a06-mod'), gs=fit.querySelector('.a06-slot'), ver=fit.querySelector('.a06-ver');
+    function draw(){
+      var S=MOD[ss.value], M=MOD[ms.value]; gm.innerHTML=''; gs.innerHTML='';
+      var x0=(520-M.len)/2; gm.appendChild(sv('rect',{x:x0,y:14,width:M.len,height:62,rx:4,fill:M.c}));
+      for(var i=0;i<6;i++) gm.appendChild(sv('rect',{x:x0+20+i*(M.len-40)/6,y:24,width:(M.len-40)/6-10,height:24,rx:2,fill:'#111827'}));
+      if(M.pmic) gm.appendChild(sv('rect',{x:x0+M.len/2-14,y:52,width:28,height:14,rx:2,fill:'#F59E0B'}));
+      gm.appendChild(sv('rect',{x:x0+4,y:70,width:M.len-8,height:10,fill:'#FACC15'}));
+      var kx=x0+M.len*M.k; gm.appendChild(sv('rect',{x:kx-4,y:68,width:8,height:14,fill:'#0B1020'}));
+      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='Modul: '+M.n+(M.pmic?' (PMIC — sariq)':''); gm.appendChild(t);
+      var sx0=(520-S.len)/2; gs.appendChild(sv('rect',{x:sx0-8,y:96,width:S.len+16,height:34,rx:4,fill:'#1F2937',stroke:'#9CA3AF'}));
+      gs.appendChild(sv('rect',{x:sx0,y:100,width:S.len,height:10,fill:'#374151'}));
+      var bx=sx0+S.len*S.k; gs.appendChild(sv('rect',{x:bx-3,y:96,width:6,height:16,fill:'#F87171'}));
+      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (bo‘rtiq — qizil)'; gs.appendChild(t2);
+      var same=ss.value===ms.value, sizeOk=(S.len===M.len);
+      ver.innerHTML=same?':ik-ok: Mos keladi: kesik bo‘rtiq ustiga tushadi, uzunlik bir xil. Ikkala chetidan bosing — qulflar yopiladi.':(!sizeOk?':ik-xato: Mos emas: uzunligi boshqa ('+(M.len>S.len?'DIMM noutbuk slotiga':'SO-DIMM stol kompyuteri slotiga')+' to‘g‘ri kelmaydi).':':ik-xato: Mos emas: kesik bo‘rtiqqa to‘g‘ri kelmaydi — boshqa avlod. Kuch ishlatmang!');
+    }
+    ss.addEventListener('change',draw); ms.addEventListener('change',draw); draw();
+    var FQ=[
+      {q:"DDR5 DIMM → DDR4 slotli ona plata",o:["Mos","Mos emas"],a:"Mos emas"},
+      {q:"DDR4 SO-DIMM → DDR4 SO-DIMM slotli noutbuk",o:["Mos","Mos emas"],a:"Mos"},
+      {q:"DDR3 DIMM → DDR4 slot",o:["Mos","Mos emas"],a:"Mos emas"},
+      {q:"DDR5 SO-DIMM ning kontaktlar soni",o:["204","260","262","288"],a:"262"},
+      {q:"Qaysi avlodda kuchlanish boshqaruvi (PMIC) modulning o‘zida?",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
+      {q:"DDR4 standart kuchlanishi",o:["1,5 V","1,35 V","1,2 V","1,1 V"],a:"1,2 V"}
+    ];
+    var fq=fit.querySelector('.a06-qs'), ffb=fit.querySelector('.a06-ffb'), fr=[];
+    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
+    fit.querySelector('.a06-fchk').addEventListener('click',function(){ var g=0; fr.forEach(function(x){ var ok=x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: Hammasi to‘g‘ri!':':ik-xato: To‘g‘ri: '+g+' / '+FQ.length+'. 6.1-jadvalga qarang.'; score('a06-fit',g,FQ.length,'Xotira mosligi'); });
+  }
+  /* ---------- Disk Management simulyatori ---------- */
+  var dm=document.getElementById('a06-dm');
+  if(dm){
+    var vol=dm.querySelector('.a06-vol'), dk=dm.querySelector('.a06-disks'), menu=dm.querySelector('.a06-menu'), log=dm.querySelector('.a06-log'), dst=dm.querySelector('.a06-dst');
+    var st, err;
+    function reset(){ st={init:null,vol:false,letter:null,fs:null,label:''}; err=0; render(); log.innerHTML='Diskni tanlang.'; menu.className='a06-menu'; }
+    function upd(){ dst.textContent='Xatolar: '+err; }
+    function bad(m){ err++; upd(); log.innerHTML=':ik-xato: '+m; }
+    function render(){
+      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'Yangi tom')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Basic Data Partition)':'');
+      dk.innerHTML='';
+      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Disk 0</b><br>Basic<br>476,92 GB<br>Online</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB<br>EFI</div><div class="a06-pt" data-d="0c"><b>(C:)</b><br>476,82 GB NTFS<br>Healthy (Boot)</div></div>');
+      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'Yangi tom')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
+      dk.appendChild(d0); dk.appendChild(d1);
+      [].forEach.call(dk.querySelectorAll('[data-d]'),function(x){ x.addEventListener('click',function(){ open(x.dataset.d); }); });
+      upd();
+    }
+    function btn(t,f){ var b=el('button','',t); b.type='button'; b.addEventListener('click',f); menu.appendChild(b); return b; }
+    function open(d){
+      menu.innerHTML=''; menu.className='a06-menu on';
+      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Disk 0</b> — tizim diski (C:)')); btn('Format…',function(){ bad('Bu — <b>tizim diski</b> (C:, Boot). Uni formatlash Windows va barcha ma’lumotlarni o‘chiradi! Yangi disk — Disk 1 (931,51 GB, Not Initialized).'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('Tizim bo‘limini o‘chirish mumkin emas va xavfli. Disk 1 bilan ishlang.'); menu.className='a06-menu'; }); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1'){
+        menu.appendChild(el('div','','<b>Disk 1</b>'));
+        if(!st.init){ var lb=el('label','','Bo‘limlar jadvali: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
+          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: Disk MBR bilan ishga tushirildi. 1 TB uchun ishlaydi, lekin zamonaviy UEFI tizimlarda <b>GPT</b> tavsiya etiladi (bu xato hisoblanadi). «↻ Qaytadan» bilan GPT ni sinang.'; err++; } else log.innerHTML=':ik-ok: Disk 1 GPT bilan ishga tushirildi: endi «Basic, Online». Keyingi qadam — «Unallocated» maydonida yangi tom.'; menu.className='a06-menu'; render(); }); }
+        else btn('Properties',function(){ log.innerHTML='Disk 1: Basic, '+st.init+', 931,51 GB.'; menu.className='a06-menu'; });
+        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1u'){
+        menu.appendChild(el('div','','<b>Unallocated, 931,51 GB</b>'));
+        btn('New Simple Volume…',function(){
+          if(!st.init){ bad('Disk hali ishga tushirilmagan — avval Disk 1 nomini bosib, <b>Initialize Disk</b> ni bajaring.'); menu.className='a06-menu'; return; }
+          menu.innerHTML='<div><b>New Simple Volume Wizard</b></div>';
+          var a=el('label','','Hajm (MB): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
+          var b=el('label','','Harf: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
+          var c=el('label','','Fayl tizimi: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
+          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Malumotlar'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
+          var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' Perform a quick format')); menu.appendChild(f);
+          menu.appendChild(el('br'));
+          btn('Finish',function(){
+            if(lt.value==='C'){ bad('C: harfi tizim bo‘limida band — boshqa harf tanlang.'); return; }
+            if(fs.value==='FAT32'){ bad('FAT32 bitta faylni 4 GB dan katta saqlay olmaydi va Windows Disk Management uni 32 GB dan katta tomlar uchun taklif qilmaydi. Ichki disk uchun — <b>NTFS</b>.'); return; }
+            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT — fleshka va tashqi disklar uchun qulay, lekin ichki Windows diskida ruxsatlar va jurnal yo‘q. NTFS tanlang.'; err++; upd(); return; }
+            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Diskning bir qismi «Unallocated» qolardi. Mijoz bitta to‘liq bo‘lim so‘ragan — maksimal hajmni qoldiring.'; err++; upd(); return; }
+            st.vol=true; st.letter=lt.value; st.fs=fs.value; st.label=nm.value; render(); menu.className='a06-menu';
+            log.innerHTML=':ik-kubok: Tayyor! ('+st.letter+':) NTFS, 931,51 GB — Explorer’da ko‘rinadi. Xatolar: <b>'+err+'</b>.'+(q.checked?'':' (To‘liq formatlash uzoq davom etardi; yangi SSD uchun tezkor formatlash yetarli.)');
+            score('a06-dm',Math.max(0,4-err),4,'Disk Management simulyatori');
+          });
+          btn('Bekor qilish',function(){ menu.className='a06-menu'; });
+        });
+        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — tayyor tom')); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='0p'||d==='0c'){ open('0'); }
+    }
+    dm.querySelector('.a06-drst').addEventListener('click',reset); reset();
+  }
+  /* ---------- GiB kalkulyatori ---------- */
+  var gw=document.getElementById('a06-gib');
+  if(gw){
+    var GQ=[{q:"480 GB SSD Windows’da necha «GB»? (1 xona aniqlikda)",a:447.0,tol:0.15},{q:"2 TB HDD Windows’da necha «GB»? (butun son)",a:1863,tol:1},{q:"Windows’da 238,47 GB ko‘ringan SSD ishlab chiqaruvchi bo‘yicha necha GB? (butun son)",a:256,tol:1},{q:"1 TB diskda necha foiz «yo‘qolgandek» ko‘rinadi? (1 xona)",a:6.9,tol:0.15}];
+    var gq=gw.querySelector('.a06-gq'), gfb=gw.querySelector('.a06-gfb'), gr=[];
+    gq.appendChild(el('p','','Formula: <code>GiB = bayt / 1 073 741 824</code>, ishlab chiqaruvchi <code>GB = 10⁹ bayt</code>. Ya’ni GiB ≈ GB × 0,9313.'));
+    GQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); gq.appendChild(r); gr.push([r,inp,d]); });
+    gw.querySelector('.a06-gchk').addEventListener('click',function(){ var g=0; gr.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
+      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: To‘g‘ri! 480 GB → 447,0; 2 TB → 1862,6; 256 GB → 238,4; farq ≈ 6,9%.':':ik-xato: To‘g‘ri: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB va GiB'); });
+  }
+  /* ---------- Boss ---------- */
+  var BQ=[
+    {q:"Qaysi xotira modulini sotib olasiz?",o:["8 GB DDR4-3200 CL16 (mavjudiga bir xil)","8 GB DDR5-5600","8 GB DDR4-2666","8 GB DDR4 SO-DIMM 3200"],a:0,e:"Bir xil tur va parametrlar — Dual rejim va 3200 saqlanadi."},
+    {q:"Yangi modul qaysi slotga?",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","Slot #2 bilan almashtirib"],a:0,e:"Mavjud modul A2 da — juftligi B2."},
+    {q:"Tizim diski uchun qaysi SSD?",o:["M.2 NVMe 2280 (PCIe 3.0 yoki 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","Ikkinchi HDD"],a:0,e:"Slot faqat NVMe — SATA M.2 tanilmaydi; NVMe eng tez. Gen4 SSD ham ishlaydi, faqat Gen3 tezligida."},
+    {q:"Yangi diskda bo‘limlar jadvali?",o:["GPT","MBR"],a:0,e:"UEFI tizimi va zamonaviy disklar uchun."},
+    {q:"Ishdan keyin qaysi tekshiruv majburiy?",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 MHz; BIOS va Disk Management’da SSD","Faqat kompyuter yonganini ko‘rish","Faqat Windows yangilanishi","Faqat HDD ni formatlash"],a:0,e:"Natijani o‘lchab tasdiqlash — servis qoidasi."}
+  ];
+  var bw=document.getElementById('a06-boss');
+  if(bw){
+    var bq=bw.querySelector('.a06-bq'), bfb=bw.querySelector('.a06-bfb'), br=[];
+    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— tanlang —'; op0.value=''; s.appendChild(op0);
+      d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; s.appendChild(op); }); r.appendChild(s); bq.appendChild(r); br.push([r,s,d]); });
+    bw.querySelector('.a06-bchk').addEventListener('click',function(){ var g=0, m=[]; br.forEach(function(x,i){ var ok=x[1].value!==''&&+x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else m.push((i+1)+') '+x[2].o[x[2].a]+' — '+x[2].e); });
+      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: Loyiha mukammal: 16 GB Dual, NVMe tizim diski, eski HDD — arxiv. Mijoz kompyuteri soniyalarda yuklanadi.':':ik-xato: To‘g‘ri: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'Boss: upgrade loyihasi'); });
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Noutbuk xotira moduli qanday ataladi?","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM — qisqa modul."},
+   {"q":"SATA diskka nechta kabel ulanadi?","o":["2 ta: ma’lumot va quvvat","1 ta","3 ta","Kabelsiz"],"a":0,"e":"7-pin ma’lumot + 15-pin quvvat."},
+   {"q":"Yangi disk Disk Management’da «Not Initialized». Birinchi amal?","o":["Initialize Disk (GPT)","Format","Delete Volume","Change Drive Letter"],"a":0,"e":"Avval bo‘limlar jadvali, keyin tom."},
+   {"q":"Ikki modul uchun tavsiya etilgan slotlar (ko‘p platalarda)?","o":["A2 va B2","A1 va A2","B1 va B2","Istalgan ikkitasi"],"a":0,"e":"Turli kanallarda — Dual rejim."},
+   {"q":"2 TB disk Windows’da taxminan qancha ko‘rinadi?","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>DDR3, DDR4 va DDR5 modullarini qanday farqlaysiz?</summary><p>Yozuv (yorliq), kontaktlar soni, kesik joyi, kontakt qirrasi shakli va DDR5 dagi PMIC mikrosxemasi bo‘yicha. Avlodlar bir-birining slotiga kirmaydi.</p></details>
+    <details class="qa"><summary>Stol kompyuteriga RAM o‘rnatish tartibini ayting.</summary><p>O‘chirish va uzish, ESD himoyasi, qo‘llanmadan slotlarni aniqlash, qulflarni ochish, kesikni moslash, ikkala chetdan bosish, qulflar yopilganini tekshirish, yoqib tekshirish.</p></details>
+    <details class="qa"><summary>Noutbukda SO-DIMM qanday almashtiriladi?</summary><p>To‘liq o‘chirish, zaryadlovchini va (qo‘llanma bo‘yicha) batareyani uzish, qisqichlarni surib eski modulni chiqarish, yangisini 30–45° da kiritib bosish, yopib tekshirish.</p></details>
+    <details class="qa"><summary>SATA disk qanday ulanadi va qaysi xatolar uchraydi?</summary><p>SATA ma’lumot (ona plataga) va SATA quvvat (PSU dan) kabellari. Xatolar: quvvat kabelini unutish, M.2 bilan umumiy portga ulash, sifatsiz adapterlar.</p></details>
+    <details class="qa"><summary>M.2 SATA va M.2 NVMe SSD ning farqi nimada?</summary><p>Protokol: SATA (≈ 600 MB/s chegarasi) va NVMe (PCIe x4, bir necha GB/s). Kalit: odatda B+M va M. Slot qaysi protokolni qo‘llab-quvvatlashi qo‘llanmada yoziladi.</p></details>
+    <details class="qa"><summary>Yangi disk Explorer’da ko‘rinmasa nima qilasiz?</summary><p>BIOS da ko‘rinishini tekshirish, so‘ng Disk Management’da ishga tushirish (GPT), yangi tom yaratish, harf berish va NTFS bilan formatlash.</p></details>
+    <details class="qa"><summary>GPT va MBR farqi nima?</summary><p>GPT — UEFI, 2 TiB dan katta disklar, ko‘p bo‘lim, zaxira sarlavha; MBR — eski, 2 TiB gacha, 4 ta asosiy bo‘lim.</p></details>
+    <details class="qa"><summary>Nima uchun 1 TB disk Windows’da 931 GB ko‘rinadi?</summary><p>Ishlab chiqaruvchi o‘nlik GB (10⁹), Windows ikkilik GiB (2³⁰) da hisoblaydi: 10¹² / 2³⁰ ≈ 931,3.</p></details>
+    <details class="qa"><summary>O‘rnatishdan keyin xotira to‘g‘ri ishlayotganini qanday tasdiqlaysiz?</summary><p>Task Manager (hajm, Speed, Slots used), CPU-Z (Channel # Dual, DRAM Frequency, SPD), zarur bo‘lsa MemTest86 kabi xotira testi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«RAM turlari: DDR3, DDR4 va DDR5»</b> (2 soat) va <b>«M.2 interfeysi va NVMe texnologiyasi»</b> (2 soat). Variantingiz bo‘yicha 3–4 sahifalik tahliliy ish, solishtirma jadval va amaliy qism tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["DDR3, DDR4, DDR5: kuchlanish, chastota, kontaktlar, kesik, PMIC — solishtirma jadval va moslik bo‘yicha xulosa.",
+   "Noutbuklarda xotira: SO-DIMM, kavsharlangan (soldered) xotira, LPDDR — upgrade imkoniyatlari; 3 ta noutbuk modeli misolida.",
+   "XMP va EXPO profillari: nima, qanday yoqiladi, xavflari va barqarorlikni tekshirish usullari.",
+   "Xotira kanallari: Single, Dual, Quad; to‘g‘ri slotlarni tanlash, aralash hajmli modullar (flex rejim — ishlab chiqaruvchi hujjatlari asosida).",
+   "M.2 form-faktorlari va kalitlari (B, M, B+M; 2230, 2242, 2280): qaysi qurilmalarda qaysi biri ishlatiladi.",
+   "NVMe protokoli: AHCI bilan farqi, navbatlar (queues), kechikish; nima uchun SSD lar uchun yaratilgan.",
+   "PCIe 3.0, 4.0 va 5.0 NVMe SSD lar: o‘tkazuvchanlik chegaralari, qizish va radiator zarurati.",
+   "SATA SSD va NVMe SSD: real foydalanishdagi farq (yuklanish, fayl nusxalash) — o‘z kompyuteringizda o‘lchov (ixtiyoriy test dasturi bilan).",
+   "Noutbukka ikkinchi disk qo‘shish: M.2 slot, 2,5″ joy yoki optik diskovod o‘rniga adapter — variantlar tahlili.",
+   "Disk Management va diskpart: yangi diskni tayyorlash, harf o‘zgartirish, bo‘limni kengaytirish — buyruqlar bilan yo‘riqnoma (faqat sinov diskida!).",
+   "HDD dan SSD ga tizimni ko‘chirish (klonlash): tayyorgarlik, xavflar, GPT/UEFI masalalari — bosqichma-bosqich reja.",
+   "Xotira nosozliklari: belgilar (BSOD, qotish), MemTest86 va Windows Memory Diagnostic bilan tekshirish tartibi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va texnik jihatdan to‘g‘ri yoritilgan</td><td>2</td></tr>
+    <tr><td>Solishtirma jadval yoki sxema mavjud</td><td>1</td></tr>
+    <tr><td>Amaliy qism (o‘z kompyuteri, CPU-Z/Task Manager/Disk Management ekran rasmlari)</td><td>1</td></tr>
+    <tr><td>Manbalar va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avlodlar mos emas</b>DDR3/DDR4/DDR5 va DIMM/SO-DIMM — kesik va uzunlik farq qiladi.</div>
+    <div><b>Juftlik</b>Ikki bir xil modul — qo‘llanmadagi slotlarga (ko‘pincha A2/B2).</div>
+    <div><b>Ikki kabel</b>SATA disk: ma’lumot + quvvat.</div>
+    <div><b>M.2 — protokolni tekshir</b>NVMe yoki SATA — slot qo‘llab-quvvatlashi kerak.</div>
+    <div><b>Noutbuk</b>To‘liq o‘chirish, batareyani uzish, 30–45° da kiritish.</div>
+    <div><b>Yangi disk</b>Initialize (GPT) → New Simple Volume → NTFS → harf.</div>
+    <div><b>Formatlashdan oldin</b>Disk raqami, hajmi, modelini tekshir — tizim diskiga tegma.</div>
+    <div><b>GB ≠ GiB</b>1 TB ≈ 931 GiB — hajm yo‘qolmagan.</div>
+  </div>
+</section>

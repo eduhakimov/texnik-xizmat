@@ -1,0 +1,445 @@
+<!--meta
+{
+  "lead": "Yangi noutbuk olindi, eski kompyuter «qotib» qoldi yoki virus tizimni buzdi — usta birinchi navbatda nima qiladi? To‘g‘ri: operatsion tizimni toza o‘rnatadi yoki tiklaydi. Bu darsda OT ichida nimalar borligini, o‘rnatishga qanday tayyorlanishni (UEFI yoki BIOS, GPT yoki MBR, qaysi bo‘limlar), o‘rnatishdan keyin nimani sozlashni va tizimni yillar davomida barqaror ushlab turishni ustaxona simulyatorida mashq qilasiz.",
+  "goals": [
+    "operatsion tizimning vazifalari va asosiy komponentlarini (yadro, drayverlar, fayl tizimi, qobiq, xizmatlar) tushuntira olasiz",
+    "o‘rnatishdan oldin apparat talablarini, ma’lumotlar zaxirasini va yuklovchi fleshkani tayyorlay olasiz",
+    "UEFI/GPT va Legacy BIOS/MBR mosligini aniqlab, disk bo‘limlarini to‘g‘ri rejalashtira olasiz",
+    "o‘rnatishdan keyingi asosiy sozlamalarni (hisob, yangilanish, drayverlar, quvvat, xavfsizlik) bajarish tartibini bilasiz",
+    "sfc, DISM, chkdsk, tizimni tiklash va hodisalar jurnalidan foydalanib OT barqarorligini ta’minlay olasiz",
+    "o‘rnatish paytida chiqadigan tipik xato xabarlarini «o‘qib», sababini topa olasiz"
+  ],
+  "z": "Toza tizim — tinch usta",
+  "pyto": "Men — ustaxona yordamchisiman :ik-asbob:. Bugun «qayta o‘rnatib beraymi?» degan eng mashhur xizmatni o‘rganamiz. Esda tuting: haqiqiy usta diskni formatlashdan <b>oldin</b> zaxira nusxa oladi va UEFI/GPT mosligini tekshiradi!"
+}
+-->
+<div class="hook"><b class="q">Nega bir xil fleshka bitta kompyuterda Windows o‘rnatadi, ikkinchisida «Windows cannot be installed to this disk» deydi?</b><p>Andijondagi kompyuter servisiga kuniga bir necha marta «Windows qo‘yib bering» degan buyurtma keladi. Tajribasiz usta fleshkani suqadi, «Next» bosadi — va xato oynasiga duch keladi. Tajribali usta esa avval uchta savolga javob beradi: kompyuter <b>UEFI</b>mi yoki eski <b>BIOS</b>? Disk <b>GPT</b>mi yoki <b>MBR</b>? Mijozning fayllari <b>zaxiralanganmi</b>? Bugun aynan shu «uch savol» ortidagi mantiqni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Operatsion tizim (OT, operating system)","d":"Apparat resurslarini boshqaradigan va dasturlar ishlashi uchun muhit yaratadigan asosiy dasturiy ta’minot: Windows, Linux, macOS, Android."},
+   {"t":"Yadro (kernel)","d":"OTning markaziy qismi: jarayonlar, xotira, qurilmalar va fayllarga murojaatni boshqaradi. Imtiyozli rejimda ishlaydi."},
+   {"t":"Drayver (driver)","d":"OT bilan aniq bir qurilma (videokarta, tarmoq adapteri, printer) o‘rtasidagi «tarjimon» dastur."},
+   {"t":"Fayl tizimi (file system)","d":"Diskda ma’lumotlarni fayl va papkalar ko‘rinishida tashkil etish usuli: NTFS, FAT32, exFAT, ext4."},
+   {"t":"UEFI","d":"Unified Extensible Firmware Interface — eski BIOS o‘rnini egallagan zamonaviy mikrodastur interfeysi. GPT diskdan yuklanadi, Secure Boot’ni qo‘llaydi."},
+   {"t":"GPT / MBR","d":"Diskdagi bo‘limlar jadvali formatlari. MBR — eski (4 ta asosiy bo‘lim, 512 baytli sektorda ~2 TiB chegarasi), GPT — zamonaviy (Windows’da 128 tagacha bo‘lim, juda katta disklar)."},
+   {"t":"EFI tizim bo‘limi (ESP)","d":"UEFI yuklovchi fayllari saqlanadigan kichik FAT32 bo‘lim (odatda taxminan 100 MB). Usiz UEFI tizimi Windows’ni yuklay olmaydi."},
+   {"t":"Yuklovchi fleshka (bootable USB)","d":"Ichida OT o‘rnatish fayllari va yuklovchi yozilgan USB flesh-xotira. Media Creation Tool yoki Rufus bilan tayyorlanadi."},
+   {"t":"TPM 2.0","d":"Trusted Platform Module — kalitlar va xavfsizlik ma’lumotlarini saqlovchi kriptografik modul. Windows 11 uchun majburiy talab."},
+   {"t":"Toza o‘rnatish (clean install)","d":"Diskdagi eski tizimni o‘chirib, OTni noldan o‘rnatish. Yangilash (upgrade, in-place) esa fayl va dasturlarni saqlab qoladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="OT va komponentlari" data-sub="11.1-mavzu">
+  <h2>Operatsion tizim tushunchasi, vazifalari va asosiy komponentlari</h2>
+  <p class="lead-p">10-ma’ruzada kompyuter yoqilgach BIOS/UEFI apparatni tekshirib, yuklovchini topishini ko‘rdik. Yuklovchi esa boshqaruvni <b>operatsion tizimga</b> topshiradi. Shu daqiqadan boshlab protsessor vaqtini kim oladi, xotiraning qaysi qismi kimga tegishli, faylni diskning qayeriga yozish — hammasini OT hal qiladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Operatsion tizim</strong> — kompyuter apparatini boshqaradigan, foydalanuvchi va amaliy dasturlarga qulay interfeys beradigan hamda resurslarni (protsessor, xotira, disk, qurilmalar) dasturlar o‘rtasida taqsimlaydigan tizim dasturlari majmuasi.</p></div>
+
+  <p>OTni restoran ma’muriga o‘xshatish mumkin: oshxona (apparat) bitta, mijozlar (dasturlar) ko‘p. Ma’mur kimga qaysi stol, qaysi oshpaz va qancha vaqt ajratishni belgilaydi, navbatni boshqaradi, birovning buyurtmasi boshqasiga aralashib ketmasligini kuzatadi. Telegram, brauzer va Excel bir vaqtda ochiq tursa-da, bir-biriga xalaqit bermasligi — OTning xizmati.</p>
+
+  <h3>OTning asosiy vazifalari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Jarayonlarni boshqarish</h4><p>Dasturlarni ishga tushirish, to‘xtatish, protsessor vaqtini navbat bilan taqsimlash (planlashtirish).</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Xotirani boshqarish</h4><p>Har bir dasturga RAM ajratish, virtual xotira (sahifalash fayli) va himoya.</p></div>
+    <div class="feature"><div class="ic">:ik-papka:</div><h4>Fayllarni boshqarish</h4><p>Fayl tizimi orqali ma’lumotni yozish, o‘qish, ruxsatlar (kim o‘qiy oladi, kim o‘zgartira oladi).</p></div>
+    <div class="feature"><div class="ic">:ik-vilka:</div><h4>Qurilmalarni boshqarish</h4><p>Drayverlar orqali klaviatura, disk, tarmoq, printer bilan ishlash, uzilishlarga javob berish.</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Xavfsizlik</h4><p>Foydalanuvchi hisoblari, parollar, ruxsatlar, himoya vositalari (Defender, xavfsizlik devori).</p></div>
+    <div class="feature"><div class="ic">:ik-kompyuter:</div><h4>Interfeys</h4><p>Grafik (GUI) yoki buyruq satri (CLI) orqali inson bilan muloqot.</p></div>
+  </div>
+
+  <h3>OTning tarkibi: qatlamlar</h3>
+  <p>Zamonaviy OT bir nechta qatlamdan iborat. Pastki qatlam apparatga eng yaqin, yuqorisi foydalanuvchiga. Texnik xizmat ko‘rsatuvchi uchun bu sxema muhim: muammo <b>qaysi qatlamda</b> ekanini aniqlash — tashxisning yarmi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Operatsion tizim qatlamlari">
+      <g font-family="Source Sans 3, sans-serif" font-size="14">
+        <rect x="40" y="14" width="560" height="38" rx="9" fill="#4ADE80" fill-opacity=".16" stroke="#4ADE80"/>
+        <text x="320" y="38" text-anchor="middle" class="svg-text" font-weight="700">Foydalanuvchi dasturlari: brauzer, Word, Telegram, o‘yinlar</text>
+        <rect x="40" y="60" width="560" height="38" rx="9" fill="#FACC15" fill-opacity=".14" stroke="#FACC15"/>
+        <text x="320" y="84" text-anchor="middle" class="svg-text">Qobiq (shell) va utilitalar: Explorer, Sozlamalar, cmd/PowerShell, Task Manager</text>
+        <rect x="40" y="106" width="560" height="38" rx="9" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/>
+        <text x="320" y="130" text-anchor="middle" class="svg-text">Tizim kutubxonalari va API, xizmatlar (services)</text>
+        <rect x="40" y="152" width="270" height="38" rx="9" fill="#F472B6" fill-opacity=".14" stroke="#F472B6"/>
+        <text x="175" y="176" text-anchor="middle" class="svg-text">Yadro (kernel) + fayl tizimi</text>
+        <rect x="330" y="152" width="270" height="38" rx="9" fill="#FB923C" fill-opacity=".14" stroke="#FB923C"/>
+        <text x="465" y="176" text-anchor="middle" class="svg-text">Qurilma drayverlari</text>
+        <rect x="40" y="198" width="560" height="44" rx="9" fill="#94A3B8" fill-opacity=".14" stroke="#94A3B8"/>
+        <text x="320" y="225" text-anchor="middle" class="svg-text" font-weight="700">Apparat: CPU, RAM, disk, videokarta, tarmoq adapteri + UEFI/BIOS</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Operatsion tizim qatlamlari: har bir qatlam faqat qo‘shnisi bilan «gaplashadi»</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">11.1-jadval. OT komponentlari va servis ustasi uchun ahamiyati</div>
+  <table><thead><tr><th>Komponent</th><th>Vazifasi</th><th>Ishdan chiqsa — belgisi</th></tr></thead><tbody>
+    <tr><td><b>Yuklovchi</b> (Windows Boot Manager, GRUB)</td><td>OT yadrosini xotiraga yuklaydi</td><td>«No bootable device», «BOOTMGR is missing», qora ekran</td></tr>
+    <tr><td><b>Yadro</b></td><td>Jarayon, xotira, uzilishlarni boshqaradi</td><td>Ko‘k ekran (BSOD) — «STOP» kodi bilan</td></tr>
+    <tr><td><b>Drayverlar</b></td><td>Qurilmalar bilan ishlash</td><td>Qurilma ishlamaydi, ekran past aniqlikda, BSOD</td></tr>
+    <tr><td><b>Fayl tizimi</b></td><td>Fayllarni tartiblab saqlash</td><td>Fayllar ochilmaydi, «disk o‘qilmaydi», chkdsk so‘raydi</td></tr>
+    <tr><td><b>Xizmatlar</b> (services)</td><td>Fon jarayonlari: yangilanish, tarmoq, chop etish</td><td>Wi-Fi yo‘q, printer navbati to‘xtaydi, yangilanish ishlamaydi</td></tr>
+    <tr><td><b>Ro‘yxatga olish kitobi</b> (Registry)</td><td>Windows va dasturlar sozlamalari bazasi</td><td>Dasturlar ishga tushmaydi, sozlamalar saqlanmaydi</td></tr>
+    <tr><td><b>Qobiq</b> (Explorer)</td><td>Ish stoli, Start, oynalar</td><td>Ish stoli bo‘sh, panel «qotgan»</td></tr>
+  </tbody></table></div>
+
+  <h3>Mashhur OT oilalari</h3>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Shaxsiy kompyuter va qurilmalardagi OTlar</div>
+  <table><thead><tr><th>OT</th><th>Asosiy fayl tizimi</th><th>Qayerda ko‘p</th><th>Xususiyati</th></tr></thead><tbody>
+    <tr><td>Windows 10 / 11</td><td>NTFS</td><td>Ofis, uy, o‘quv sinflari</td><td>Dasturlar va o‘yinlar eng ko‘p; Windows 10 ning rasmiy qo‘llab-quvvatlanishi 2025-yil oktabrda tugagan</td></tr>
+    <tr><td>Linux (Ubuntu, Debian, Fedora…)</td><td>ext4, Btrfs</td><td>Serverlar, dasturchilar, eski kompyuterlar</td><td>Bepul, ochiq kodli, resursga kamtar</td></tr>
+    <tr><td>macOS</td><td>APFS</td><td>Apple kompyuterlari</td><td>Faqat Apple apparatida rasmiy ishlaydi</td></tr>
+    <tr><td>Android / iOS</td><td>ext4 / APFS</td><td>Smartfon, planshet</td><td>Mobil OTlar, yangilanishni ishlab chiqaruvchi beradi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-match" data-title="Komponentni vazifasi bilan bog‘lang"><script type="application/json">
+  [["Yadro","Protsessor vaqti va xotirani dasturlar orasida taqsimlaydi"],["Drayver","Aniq qurilma bilan OT orasida tarjimon"],["Fayl tizimi","Diskda fayl va papkalarni tartiblaydi"],["Yuklovchi","Yadroni xotiraga yuklab, ishga tushiradi"],["Qobiq","Ish stoli, Start menyusi, oynalar"],["Xizmat (service)","Fonda ishlaydigan tizim jarayoni"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="O‘rnatishga tayyorlov" data-sub="11.2-mavzu">
+  <h2>Operatsion tizimni o‘rnatishga tayyorgarlik va o‘rnatish jarayoni</h2>
+  <p class="lead-p">O‘rnatishning 80 foizi — tayyorgarlik. Fleshkani to‘g‘ri yozish, talablarni tekshirish va zaxira olish 15 daqiqa vaqt oladi, lekin bunga e’tibor bermagan usta mijozning yillik fotosuratlarini yo‘qotishi mumkin.</p>
+
+  <h3>1-qadam. Apparat talablarini tekshirish</h3>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Windows 11 ning minimal apparat talablari (Microsoft rasmiy ro‘yxati bo‘yicha)</div>
+  <table><thead><tr><th>Komponent</th><th>Minimal talab</th><th>Amalda tavsiya</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>1 GHz+, kamida 2 yadroli, 64 bitli, mos keluvchi protsessorlar ro‘yxatida</td><td>So‘nggi avlodlarga yaqin ko‘p yadroli CPU</td></tr>
+    <tr><td>Operativ xotira</td><td>4 GB</td><td>8–16 GB (brauzer + ofis bemalol)</td></tr>
+    <tr><td>Disk</td><td>64 GB</td><td>SSD, 256 GB va undan ko‘p</td></tr>
+    <tr><td>Mikrodastur</td><td>UEFI, Secure Boot qo‘llab-quvvatlanadi</td><td>UEFI rejim, Secure Boot yoqilgan</td></tr>
+    <tr><td>TPM</td><td>TPM 2.0</td><td>Anakartda yoki protsessorda (fTPM / PTT) yoqilgan</td></tr>
+    <tr><td>Videoadapter</td><td>DirectX 12 / WDDM 2.0 mos</td><td>Ishlab chiqaruvchining yangi drayveri bilan</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ko‘p kompyuterlarda TPM bor, lekin BIOS/UEFI sozlamalarida o‘chirilgan bo‘ladi. Intel platformalarida u ko‘pincha <b>PTT</b>, AMD’da <b>fTPM</b> deb ataladi. Windows ichida holatini <code>tpm.msc</code> buyrug‘i ko‘rsatadi. Shuning uchun «Windows 11 o‘rnatilmayapti» shikoyatida avval UEFI sozlamalariga qarang.</p></div>
+
+  <h3>2-qadam. Ma’lumotlarni zaxiralash</h3>
+  <p>Toza o‘rnatish diskdagi bo‘limni o‘chiradi. Mijozning <b>Ish stoli, Hujjatlar, Rasmlar, Yuklanmalar</b> papkalari, brauzer xatcho‘plari, Telegram Desktop’dagi saqlangan fayllar, litsenziya kalitlari — hammasi tashqi diskka yoki bulutga ko‘chirilishi kerak (13-ma’ruzada batafsil). Qoida oddiy: <b>«Zaxira yo‘q — formatlash yo‘q»</b>.</p>
+
+  <h3>3-qadam. Yuklovchi fleshka tayyorlash</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: Media Creation Tool</h4><p>Microsoft’ning rasmiy dasturi: rasmiy saytdan Windows tasvirini yuklab, kamida 8 GB fleshkaga yozadi. Eng xavfsiz yo‘l — fayllar asl manbadan.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-asbob: Rufus</h4><p>Bepul ochiq kodli utilita: tayyor ISO fayldan fleshka yozadi. Bo‘limlar sxemasini (<b>GPT</b> — UEFI uchun, <b>MBR</b> — BIOS/CSM uchun) o‘zingiz tanlaysiz.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>OT tasvirini faqat rasmiy manbadan oling. «Tayyor yig‘ilgan», «aktivatsiyasi ichida» deb tarqatiladigan tasvirlarda zararli dastur bo‘lishi ehtimoli yuqori — servis ustasi mijozga bunday tizim o‘rnatib, uning xavfsizligini xavf ostiga qo‘ymasligi kerak.</p></div>
+
+  <h3>4-qadam. Yuklanish rejimi va disk sxemasi — eng muhim moslik</h3>
+  <p>Kompyuter fleshkadan qaysi rejimda yuklansa, Windows diskni ham shu rejimga mos sxemada xohlaydi. Bu qoidani bir marta tushunib olsangiz, «Windows cannot be installed to this disk» xatosi sizni hech qachon qo‘rqitmaydi.</p>
+  <div class="table-wrap"><div class="cap">11.4-jadval. Yuklanish rejimi va bo‘limlar jadvali</div>
+  <table><thead><tr><th></th><th>UEFI rejimi</th><th>Legacy BIOS (CSM) rejimi</th></tr></thead><tbody>
+    <tr><td>Disk sxemasi</td><td><b>GPT</b></td><td><b>MBR</b></td></tr>
+    <tr><td>Yuklovchi qayerda</td><td>EFI tizim bo‘limida (FAT32)</td><td>Diskning birinchi sektorida (MBR) va faol bo‘limda</td></tr>
+    <tr><td>Bo‘limlar soni</td><td>Windows’da 128 tagacha</td><td>4 ta asosiy (yoki 3 asosiy + kengaytirilgan)</td></tr>
+    <tr><td>Disk hajmi</td><td>Amalda cheklovsiz</td><td>512 baytli sektorda ~2 TiB gacha</td></tr>
+    <tr><td>Secure Boot</td><td>Bor</td><td>Yo‘q</td></tr>
+    <tr><td>Windows 11</td><td>Rasmiy qo‘llab-quvvatlanadi</td><td>Rasmiy talablarga javob bermaydi</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 200" role="img" aria-label="UEFI GPT diskdagi standart Windows bo‘limlari">
+      <g font-family="Source Sans 3, sans-serif" font-size="13">
+        <text x="20" y="24" class="svg-text" font-weight="700">UEFI + GPT (Windows o‘rnatuvchisi avtomatik yaratadi)</text>
+        <rect x="20" y="36" width="70" height="46" fill="#FACC15" fill-opacity=".3" stroke="#FACC15"/><text x="55" y="56" text-anchor="middle" class="svg-text">EFI</text><text x="55" y="73" text-anchor="middle" class="svg-muted" font-size="11">~100 MB</text>
+        <rect x="90" y="36" width="50" height="46" fill="#94A3B8" fill-opacity=".3" stroke="#94A3B8"/><text x="115" y="56" text-anchor="middle" class="svg-text">MSR</text><text x="115" y="73" text-anchor="middle" class="svg-muted" font-size="11">16 MB</text>
+        <rect x="140" y="36" width="400" height="46" fill="#4ADE80" fill-opacity=".25" stroke="#4ADE80"/><text x="340" y="56" text-anchor="middle" class="svg-text">C: Windows (NTFS)</text><text x="340" y="73" text-anchor="middle" class="svg-muted" font-size="11">qolgan joy</text>
+        <rect x="540" y="36" width="80" height="46" fill="#60A5FA" fill-opacity=".3" stroke="#60A5FA"/><text x="580" y="56" text-anchor="middle" class="svg-text">Recovery</text><text x="580" y="73" text-anchor="middle" class="svg-muted" font-size="11">WinRE</text>
+        <text x="20" y="122" class="svg-text" font-weight="700">Legacy BIOS + MBR</text>
+        <rect x="20" y="134" width="90" height="46" fill="#FB923C" fill-opacity=".3" stroke="#FB923C"/><text x="65" y="154" text-anchor="middle" class="svg-text">System</text><text x="65" y="171" text-anchor="middle" class="svg-muted" font-size="11">Reserved</text>
+        <rect x="110" y="134" width="430" height="46" fill="#4ADE80" fill-opacity=".25" stroke="#4ADE80"/><text x="325" y="161" text-anchor="middle" class="svg-text">C: Windows (NTFS) — faol bo‘lim emas, yuklovchi System Reserved’da</text>
+        <rect x="540" y="134" width="80" height="46" fill="#60A5FA" fill-opacity=".3" stroke="#60A5FA"/><text x="580" y="161" text-anchor="middle" class="svg-text">Recovery</text>
+      </g>
+    </svg>
+    <figcaption><b>11.2-rasm.</b> Windows o‘rnatuvchisi ajratilmagan diskda o‘zi yaratadigan bo‘limlar (hajmlar taxminiy, versiyaga qarab farq qiladi)</figcaption>
+  </figure>
+
+  <h3>Simulyator: o‘rnatish ustasi (Setup)</h3>
+  <p>Quyida soddalashtirilgan o‘rnatish ustasi. Kompyuter va disk parametrlarini tanlang, «O‘rnatishni boshlash» tugmasini bosing va jurnalni o‘qing. Vazifa: <b>har bir xato xabarini kamida bir marta chiqarib</b>, keyin sozlamalarni tuzatib, muvaffaqiyatli o‘rnatishga erishing.</p>
+  <div class="card" id="m11-wiz">
+    <style>
+      #m11-wiz .m11-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+      #m11-wiz label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--text-2)}
+      #m11-wiz select{padding:7px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .9rem var(--f-body)}
+      #m11-wiz select option{background:var(--bg-2);color:var(--text)}
+      #m11-wiz .m11-log{background:#06100B;color:#B7F7CF;font:500 .82rem/1.55 var(--f-mono);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:120px;white-space:pre-wrap;word-break:break-word;margin-top:10px}
+      #m11-wiz .m11-map{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);margin-top:10px}
+      #m11-wiz .m11-map div{display:flex;align-items:center;justify-content:center;font:600 .72rem var(--f-body);color:#0B0D14;overflow:hidden;white-space:nowrap;padding:0 3px}
+      #m11-wiz .m11-ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #m11-wiz .m11-ach span{font-size:.76rem;padding:4px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted)}
+      #m11-wiz .m11-ach span.on{border-color:var(--ok);color:var(--ok)}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Windows Setup simulyatori</h4>
+    <div class="m11-grid">
+      <label>OT nashri<select class="m11-os"><option value="w11">Windows 11 (64-bit)</option><option value="w10">Windows 10 (64-bit)</option></select></label>
+      <label>Fleshkadan yuklanish rejimi<select class="m11-fw"><option value="uefi">UEFI</option><option value="bios">Legacy BIOS (CSM)</option></select></label>
+      <label>Secure Boot imkoniyati<select class="m11-sb"><option value="1">bor</option><option value="0">yo‘q</option></select></label>
+      <label>TPM 2.0<select class="m11-tpm"><option value="1">yoqilgan</option><option value="0">o‘chirilgan / yo‘q</option></select></label>
+      <label>RAM<select class="m11-ram"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
+      <label>Disk hajmi<select class="m11-disk"><option value="32">32 GB eMMC</option><option value="64">64 GB</option><option value="256" selected>256 GB SSD</option><option value="1000">1 TB HDD</option><option value="3000">3 TB HDD</option></select></label>
+      <label>Diskdagi bo‘limlar jadvali<select class="m11-pt"><option value="none">ajratilmagan (bo‘sh)</option><option value="mbr">MBR (eski bo‘limlar bor)</option><option value="gpt">GPT (eski bo‘limlar bor)</option></select></label>
+      <label>Usta harakati<select class="m11-act"><option value="keep">tanlangan bo‘limga o‘rnatish</option><option value="del">barcha bo‘limlarni o‘chirib, ajratilmagan joyga</option></select></label>
+    </div>
+    <div class="row"><button class="btn sm primary m11-go" type="button">:ik-ijro: O‘rnatishni boshlash</button><button class="btn sm m11-rst" type="button">:ik-takror: Tozalash</button></div>
+    <div class="m11-map" aria-label="Disk xaritasi"></div>
+    <div class="m11-log" aria-live="polite">Parametrlarni tanlang va o‘rnatishni boshlang…</div>
+    <div class="m11-ach"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-wiz'); if(!w) return;
+    function v(c){return w.querySelector('.'+c).value;}
+    var ACH=[['tpm','TPM xatosi'],['ram','RAM yetmaydi'],['disk','Disk kichik'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','2 TiB chegarasi'],['ok','Muvaffaqiyatli o‘rnatish']];
+    var got={};
+    function ach(){w.querySelector('.m11-ach').innerHTML=ACH.map(function(a){return '<span class="'+(got[a[0]]?'on':'')+'">'+(got[a[0]]?'✓ ':'')+a[1]+'</span>';}).join('');}
+    function map(parts){
+      var m=w.querySelector('.m11-map');
+      m.innerHTML=parts.map(function(p){return '<div style="flex:'+p[1]+';background:'+p[2]+'" title="'+p[0]+'">'+p[0]+'</div>';}).join('');
+    }
+    function run(){
+      var os=v('m11-os'),fw=v('m11-fw'),sb=v('m11-sb')==='1',tpm=v('m11-tpm')==='1',ram=+v('m11-ram'),disk=+v('m11-disk'),pt=v('m11-pt'),act=v('m11-act');
+      var L=['> Fleshkadan yuklandi: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' rejimi','> Windows Setup ishga tushdi, til va klaviatura tanlandi','> Apparat talablari tekshirilmoqda…'];
+      var need=os==='w11'?{ram:4,disk:64}:{ram:2,disk:32};
+      var out=function(t,cls){w.querySelector('.m11-log').textContent=L.concat(t).join('\n');ach();};
+      if(os==='w11'&&(!tpm||!sb||fw==='bios')){
+        if(!tpm)got.tpm=true; map([['tekshiruvdan o‘tmadi',1,'#FB7185']]);
+        return out(['','[XATO] This PC can’t run Windows 11','Sabab: '+(!tpm?'TPM 2.0 topilmadi. ':'')+(!sb?'Secure Boot qo‘llab-quvvatlanmaydi. ':'')+(fw==='bios'?'Kompyuter Legacy BIOS (CSM) rejimida yuklangan, Windows 11 UEFI talab qiladi. ':''),'Yechim: UEFI sozlamalarida CSM ni o‘chiring, Secure Boot va TPM (PTT/fTPM) ni yoqing; fleshkani GPT sxemasida qayta yozing.']);
+      }
+      if(ram<need.ram){got.ram=true;map([['RAM yetmaydi',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','Yechim: RAM modulini qo‘shing yoki talabi pastroq OT tanlang.']);}
+      if(disk<need.disk){got.disk=true;map([['joy yetmaydi',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','Yechim: kattaroq disk (SSD) o‘rnating.']);}
+      L.push('  ✓ talablar bajarildi');
+      var table=pt;
+      if(act==='del'){L.push('> Barcha bo‘limlar o‘chirildi → «Drive 0 Unallocated Space»');table='none';}
+      if(table==='mbr'&&fw==='uefi'){got.mbr=true;map([['MBR: eski bo‘limlar',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk has an MBR partition table. On EFI systems, Windows can only be installed to GPT disks.','Yechim: ma’lumot zaxiralangan bo‘lsa — bo‘limlarni o‘chiring (Setup o‘zi GPT yaratadi) yoki Shift+F10 → diskpart → clean → convert gpt. Ma’lumotni saqlab o‘tkazish uchun Windows ichidagi MBR2GPT vositasi bor.']);}
+      if(table==='gpt'&&fw==='bios'){got.gpt=true;map([['GPT: eski bo‘limlar',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk is of the GPT partition style.','Yechim: fleshkadan UEFI rejimida yuklaning (boot menyusida «UEFI: …» bandi) — bu eng to‘g‘ri yo‘l. Eski BIOS bo‘lsa — diskni MBR ga o‘tkazish kerak (ma’lumot o‘chadi).']);}
+      var scheme=(table==='none')?(fw==='uefi'?'gpt':'mbr'):table;
+      var usable=disk;
+      if(scheme==='mbr'&&disk>2199){got.big=true;usable=2048;L.push('','[OGOHLANTIRISH] MBR sxemasida '+disk+' GB diskning faqat ~2 TiB qismi ishlatiladi, qolgani «ko‘rinmaydi».','Maslahat: UEFI + GPT dan foydalaning.');}
+      if(table==='none') L.push('> Ajratilmagan joy tanlandi → Setup '+scheme.toUpperCase()+' jadvali va xizmat bo‘limlarini avtomatik yaratdi');
+      else L.push('> Mavjud '+scheme.toUpperCase()+' diskdagi bo‘lim formatlanmoqda (NTFS)');
+      L.push('> Fayllar nusxalanmoqda… 100%','> Komponentlar o‘rnatilmoqda… 100%','> Qayta yuklash → OOBE: hudud, klaviatura, tarmoq, hisob','  ✓ Windows muvaffaqiyatli o‘rnatildi ('+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
+      if(os==='w10') L.push('[ESLATMA] Windows 10 ning rasmiy qo‘llab-quvvatlanishi 2025-yil oktabrda tugagan — xavfsizlik yangilanishlari uchun Windows 11 yoki boshqa qo‘llab-quvvatlanadigan OT tavsiya etiladi.');
+      got.ok=true;
+      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ko‘rinmaydi',20,'#475569']]:[]));
+      else map([['System Reserved',6,'#FB923C'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ishlatilmaydi',40,'#475569']]:[]));
+      out([]);
+    }
+    w.querySelector('.m11-go').addEventListener('click',run);
+    w.querySelector('.m11-rst').addEventListener('click',function(){got={};ach();w.querySelector('.m11-map').innerHTML='';w.querySelector('.m11-log').textContent='Parametrlarni tanlang va o‘rnatishni boshlang…';});
+    ach();
+  })();
+  </script>
+
+  <h3>O‘rnatish jarayoni qadamlari</h3>
+  <ol class="steps">
+    <li><span class="st-title">Yuklash qurilmasini tanlash</span> Kompyuter yoqilishi bilan boot menyu tugmasini bosing (ishlab chiqaruvchiga qarab F8, F11, F12 yoki Esc) va «UEFI: USB …» bandini tanlang.</li>
+    <li><span class="st-title">Til va mintaqa</span> O‘rnatish tili, vaqt formati, klaviatura tartibi tanlanadi.</li>
+    <li><span class="st-title">Litsenziya va nashr</span> Mahsulot kaliti kiritiladi yoki «kalitim yo‘q» tanlanadi (raqamli litsenziya bo‘lsa, Internetga ulanganda faollashadi); nashr (Home/Pro) tanlanadi.</li>
+    <li><span class="st-title">O‘rnatish turi</span> «Custom» — toza o‘rnatish; yangilash (upgrade) esa Windows ichidan ishga tushiriladi.</li>
+    <li><span class="st-title">Diskni tanlash</span> Kerakli bo‘limni o‘chirish/yaratish. Bir nechta disk bo‘lsa, <b>o‘lchamiga qarab</b> to‘g‘ri diskni aniqlang — mijozning arxiv diskini o‘chirib yubormang!</li>
+    <li><span class="st-title">Fayllarni nusxalash</span> Setup fayllarni yozadi va bir necha marta qayta yuklaydi. Bu paytda fleshkadan qayta yuklanmasligi uchun boot tartibiga e’tibor bering.</li>
+    <li><span class="st-title">OOBE</span> «Out-of-box experience»: mintaqa, tarmoq, hisob, maxfiylik sozlamalari.</li>
+  </ol>
+  <div class="w-order" data-title="O‘rnatish bosqichlarini tartiblang" data-desc="Servis ustasi ishini to‘g‘ri tartibda joylashtiring."><script type="application/json">
+  ["Mijoz ma’lumotlarini tashqi diskka zaxiralash","Apparat talablari va UEFI/TPM sozlamalarini tekshirish","Rasmiy tasvirdan yuklovchi fleshka yozish","Fleshkadan UEFI rejimida yuklanish","Diskni tanlash va bo‘limlarni rejalashtirish","Fayllarni nusxalash va qayta yuklashlar","OOBE: hisob va dastlabki sozlamalar","Drayverlar va yangilanishlarni o‘rnatish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dastlabki sozlamalar" data-sub="11.3-mavzu">
+  <h2>Operatsion tizimning asosiy sozlamalari va foydalanuvchi muhitini konfiguratsiya qilish</h2>
+  <p class="lead-p">Windows o‘rnatildi, ish stoli chiqdi — lekin ish endi boshlandi. Mijoz kompyuterni olib ketganda u <b>tez</b>, <b>xavfsiz</b> va <b>qulay</b> bo‘lishi kerak. Buning uchun usta o‘rnatishdan keyingi ro‘yxat bo‘yicha ishlaydi.</p>
+
+  <h3>Foydalanuvchi hisoblari</h3>
+  <div class="table-wrap"><div class="cap">11.5-jadval. Hisob turlari</div>
+  <table><thead><tr><th>Hisob</th><th>Imkoniyatlari</th><th>Qachon kerak</th></tr></thead><tbody>
+    <tr><td><b>Administrator</b></td><td>Dastur o‘rnatish, tizim sozlamalarini o‘zgartirish</td><td>Usta va kompyuter egasi uchun bittadan</td></tr>
+    <tr><td><b>Standart foydalanuvchi</b></td><td>Kundalik ish, tizim sozlamalariga ruxsat so‘raydi</td><td>O‘quv sinfi, ofis xodimlari, bolalar</td></tr>
+    <tr><td><b>Microsoft hisobi</b></td><td>OneDrive, sozlamalarni sinxronlash, qurilmani topish</td><td>Shaxsiy noutbuk</td></tr>
+    <tr><td><b>Lokal hisob</b></td><td>Faqat shu kompyuterda; Internetga bog‘lanmaydi</td><td>Korxona va o‘quv kompyuterlari (domen yoki lokal boshqaruv)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>UAC (User Account Control — foydalanuvchi hisoblarini nazorat qilish) oynasini o‘chirmang. U «bu dastur tizimni o‘zgartirmoqchi, ruxsat berasizmi?» deb so‘raydi va zararli dasturlar uchun qo‘shimcha to‘siq bo‘ladi.</p></div>
+
+  <h3>O‘rnatishdan keyingi asosiy ro‘yxat</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Yangilanishlar</h4><p>Windows Update orqali barcha xavfsizlik yangilanishlarini o‘rnating va qayta yuklang. Odatda bir necha aylanish kerak bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-vilka: Drayverlar</h4><p>Chipset, video, tarmoq, audio drayverlari — ishlab chiqaruvchi saytidan (12-ma’ruzada batafsil). Device Manager’da «sariq undov» qolmasin.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Xavfsizlik</h4><p>Microsoft Defender yoqilgan, xavfsizlik devori (firewall) ishlayapti, BitLocker/qurilma shifrlash holati tekshirilgan.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tez: Quvvat rejimi</h4><p>Statsionar kompyuterda — «Balanced» yoki yuqori unumdorlik; noutbukda — batareyani tejash rejimlari.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Mintaqa va til</h4><p>Vaqt zonasi (Toshkent, UTC+5), sana formati, o‘zbek/rus klaviatura tartiblari va almashish tugmalari.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-saqlash: Zaxira va tiklash nuqtasi</h4><p>Hammasi sozlangach — tizimni tiklash nuqtasini yarating. Bu «hamma narsa ishlagan» holatning surati.</p></div>
+  </div>
+
+  <h3>Foydalanuvchi muhitini sozlash</h3>
+  <p>Foydalanuvchi muhiti — bu ish stoli, Start menyusi, standart dasturlar (qaysi brauzer, qaysi PDF o‘quvchi), papkalar joylashuvi va qulaylik sozlamalari. Masalan, buxgalter uchun <b>Hujjatlar</b> papkasini alohida D: bo‘limiga ko‘chirish (papka xossalari → «Joylashuv») tizim qayta o‘rnatilganda ham fayllar saqlanib qolishiga yordam beradi. Talabalar uchun sinf kompyuterida esa standart foydalanuvchi va «toza» ish stoli qulay.</p>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Ishga tushirish (Win+R) — foydali tezkor buyruqlar</span></div><pre>ms-settings:windowsupdate   → Windows Update sahifasi
+devmgmt.msc                 → Qurilmalar dispetcheri (Device Manager)
+diskmgmt.msc                → Disklarni boshqarish
+control userpasswords2      → Foydalanuvchi hisoblari
+sysdm.cpl                   → Tizim xossalari (tiklash nuqtalari, virtual xotira)
+powercfg.cpl                → Quvvat sozlamalari
+msinfo32                    → Tizim ma’lumotlari (BIOS rejimi: UEFI yoki Legacy)
+winver                      → Windows versiyasi va yig‘ma raqami</pre></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p><code>msinfo32</code> oynasidagi «BIOS Mode» qatori tizim UEFI yoki Legacy rejimda o‘rnatilganini ko‘rsatadi, «Secure Boot State» esa Secure Boot holatini. Mijoz «Windows 11 ga yangilanmayapti» desa, birinchi shu oynaga qarang.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.3-mavzu"><script type="application/json">
+  [{"s":"O‘quv sinfidagi kompyuterlarda talabalar uchun administrator hisobi berish tavsiya etiladi.","a":false,"e":"Standart foydalanuvchi hisobi xavfsizroq: talabalar tizim sozlamalarini o‘zgartira olmaydi."},
+   {"s":"Drayverlar o‘rnatilgach Device Manager’da sariq undov belgili qurilmalar qolmasligi kerak.","a":true,"e":"Sariq undov — drayver yo‘q yoki qurilma xato bilan ishlayapti degani."},
+   {"s":"UAC oynasi foydasiz, uni o‘chirib qo‘yish usta uchun yaxshi amaliyot.","a":false,"e":"UAC tizimni o‘zgartirishdan oldin ruxsat so‘raydi va zararli dasturlarga qo‘shimcha to‘siq bo‘ladi."},
+   {"s":"Hamma sozlamalar tugagach tiklash nuqtasi yaratish keyingi muammolarda vaqtni tejaydi.","a":true,"e":"Tiklash nuqtasi tizim fayllari va sozlamalarning «ishlagan» holatini saqlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="OTga xizmat ko‘rsatish" data-sub="11.4-mavzu">
+  <h2>Operatsion tizimga texnik xizmat ko‘rsatish, yangilash va tizim barqarorligini ta’minlash</h2>
+  <p class="lead-p">Avtomobil moy almashtirishsiz yurmaydi — OT ham. Vaqt o‘tishi bilan vaqtinchalik fayllar to‘planadi, yangilanishlar kutib qoladi, tizim fayllari shikastlanishi mumkin. Profilaktik xizmat bu muammolarni mijoz sezmasidan oldin bartaraf etadi.</p>
+
+  <h3>Yangilanishlar: nima uchun va qanday</h3>
+  <p>Windows yangilanishlari asosan ikki xil bo‘ladi: <b>sifat (xavfsizlik) yangilanishlari</b> — har oy chiqadi (odatda oyning ikkinchi seshanbasida, «Patch Tuesday»), va <b>funksional yangilanishlar</b> — yangi imkoniyatlar bilan yiliga taxminan bir marta. Xavfsizlik yangilanishini o‘tkazib yuborish — eshikni ochiq qoldirish bilan barobar: ko‘p zararli dasturlar aynan eski, yamoq qo‘yilmagan zaifliklardan foydalanadi.</p>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Yangilanish paytida kompyuterni majburan o‘chirmang (ayniqsa «Do not turn off your computer» yozuvi chiqqanda). Noutbukni zaryadlovchiga ulab qo‘ying. Uzilgan yangilanish tizimni yuklanmaydigan holatga keltirishi mumkin.</p></div>
+
+  <h3>Tizimni tiklash va tekshirish vositalari</h3>
+  <div class="table-wrap"><div class="cap">11.6-jadval. Windows’ning o‘rnatilgan xizmat vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Buyruq</th><th>Nimani qiladi</th></tr></thead><tbody>
+    <tr><td>System File Checker</td><td><code>sfc /scannow</code></td><td>Himoyalangan tizim fayllarini tekshiradi va shikastlanganlarini zaxira nusxadan tiklaydi</td></tr>
+    <tr><td>DISM</td><td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td><td>Windows tasviri (komponentlar ombori)ni tiklaydi; sfc yordam bermasa, avval DISM, keyin yana sfc</td></tr>
+    <tr><td>Check Disk</td><td><code>chkdsk C: /f</code></td><td>Fayl tizimi xatolarini tuzatadi (tizim diskida keyingi qayta yuklashda bajariladi)</td></tr>
+    <tr><td>Tizimni tiklash</td><td><code>rstrui</code></td><td>Tizim fayllari va sozlamalarni tiklash nuqtasidagi holatga qaytaradi (shaxsiy fayllarga tegmaydi)</td></tr>
+    <tr><td>Hodisalar jurnali</td><td><code>eventvwr.msc</code></td><td>Xatolar, ogohlantirishlar va kutilmagan o‘chishlar tarixi</td></tr>
+    <tr><td>Ishonchlilik monitori</td><td><code>perfmon /rel</code></td><td>Kunlar bo‘yicha ishdan chiqishlar grafigi — «qachondan boshlandi?» savoliga javob</td></tr>
+    <tr><td>Diskni tozalash</td><td><code>cleanmgr</code>, Storage Sense</td><td>Vaqtinchalik fayllar, eski yangilanish qoldiqlarini o‘chiradi</td></tr>
+    <tr><td>Tiklash muhiti</td><td>WinRE (Shift + «Qayta yuklash»)</td><td>Yuklanmaydigan tizimni tiklash, buyruq satri, yuklanishni tuzatish</td></tr>
+  </tbody></table></div>
+
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt — tipik tiklash ketma-ketligi</span></div><pre>C:\Windows\system32&gt; DISM /Online /Cleanup-Image /RestoreHealth
+[==========================100.0%==========================]
+The restore operation completed successfully.
+
+C:\Windows\system32&gt; sfc /scannow
+Verification 100% complete.
+Windows Resource Protection found corrupt files and successfully repaired them.</pre></div>
+
+  <h3>Barqarorlikni ta’minlash: profilaktika jadvali</h3>
+  <div class="table-wrap"><div class="cap">11.7-jadval. OTga profilaktik xizmat ko‘rsatish davriyligi (tavsiya)</div>
+  <table><thead><tr><th>Davriylik</th><th>Ish</th></tr></thead><tbody>
+    <tr><td>Har hafta (avtomatik)</td><td>Antivirus bazasi, Windows Update holati, zaxira nusxa muvaffaqiyatli bo‘lganini tekshirish</td></tr>
+    <tr><td>Har oy</td><td>Yangilanishlarni o‘rnatish va qayta yuklash, disk bo‘sh joyini nazorat qilish (kamida 15–20% bo‘sh), keraksiz dasturlarni o‘chirish</td></tr>
+    <tr><td>Har chorak</td><td>Hodisalar jurnali va ishonchlilik monitorini ko‘rib chiqish, drayverlarni yangilash, ishga tushish ro‘yxatini tozalash</td></tr>
+    <tr><td>Har yarim yil / yil</td><td>Zaxiradan tiklashni sinab ko‘rish, funksional yangilanish, apparat tozaligi va diskning S.M.A.R.T. holati</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: qaysi vosita?"><script type="application/json">
+  [{"t":"Tizim fayllari shikastlangan","task":"<p>Mijoz kompyuterida «Sozlamalar» oynasi ochilmaydi, ba’zi tizim dasturlari xato beradi. Disk sog‘lom.</p>","predict":{"q":"Birinchi nima qilasiz?","o":["Darhol Windows’ni qayta o‘rnataman","Administrator sifatida DISM, keyin sfc /scannow","BIOS’ni yangilayman","Diskni formatlayman"],"a":1},"result":"DISM komponentlar omborini, sfc esa tizim fayllarini tiklaydi — ko‘p hollarda qayta o‘rnatish shart emas.","why":"Eng kam «xarajatli» usuldan boshlash — servis ishining oltin qoidasi: avval tiklash vositalari, oxirida qayta o‘rnatish."},
+   {"t":"Drayverdan keyin ko‘k ekran","task":"<p>Kecha yangi videodrayver o‘rnatildi, bugun tizim tez-tez ko‘k ekran (BSOD) beradi.</p>","predict":{"q":"Eng tez yechim?","o":["Tizimni kechagi tiklash nuqtasiga qaytarish yoki drayverni orqaga qaytarish (Roll Back)","Yangi videokarta sotib olish","chkdsk /f","RAM ni almashtirish"],"a":0},"result":"Muammo aniq o‘zgarishdan keyin boshlangan — o‘sha o‘zgarishni bekor qilish kerak.","why":"«Oxirgi o‘zgarish» tamoyili: muammo boshlanishidan oldin nima o‘zgardi? Shu o‘zgarishni qaytarish — eng ehtimoliy davo."},
+   {"t":"Qachondan buzildi?","task":"<p>Foydalanuvchi «kompyuter ba’zan o‘zi o‘chib qoladi» deydi, lekin qachondan ekanini eslamaydi.</p>","predict":{"q":"Qaysi vosita vaqt bo‘yicha tarixni ko‘rsatadi?","o":["Ishonchlilik monitori (perfmon /rel) va hodisalar jurnali","Diskni tozalash","Kalkulyator","winver"],"a":0},"result":"Ishonchlilik monitori har kunning xatolarini grafikda ko‘rsatadi; hodisalar jurnalida «Kernel-Power» kabi yozuvlar kutilmagan o‘chishni bildiradi.","why":"Jurnallar — kompyuterning «tibbiy kartasi». Ular gumonni dalilga aylantiradi."}]
+  </script></div>
+
+  <div class="boss">
+    <h3>Boss level: ustaxona buyurtmasi</h3>
+    <p>Mijoz 3 TB HDD li kompyuter olib keldi: «Windows 11 o‘rnating, eski fayllar kerak emas». Kompyuter boot menyusida fleshka ikki marta ko‘rinadi: «USB Flash» va «UEFI: USB Flash». TPM BIOS’da o‘chirilgan. Yuqoridagi simulyatorda shu buyurtmani <b>xatosiz</b> bajaring: qaysi parametrlarni tanlaysiz va nima uchun? Natijada disk xaritasida «ko‘rinmaydi» bo‘lagi bo‘lmasligi kerak. <span class="xp">+40 XP</span></p>
+    <details class="qa"><summary>Yechimni tekshirish</summary><p>UEFI sozlamalarida TPM (PTT/fTPM) va Secure Boot yoqiladi, boot menyusidan <b>«UEFI: USB Flash»</b> tanlanadi, eski bo‘limlar o‘chiriladi (ma’lumot kerak emasligi yozma tasdiqlangan). Setup ajratilmagan joyga GPT yaratadi va 3 TB ning hammasi ishlatiladi. «USB Flash» (Legacy) tanlansa — MBR bilan ~2 TiB chegarasi va Windows 11 talablari buziladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>Zaxirasiz formatlash</td><td>Mijoz fayllari qaytarib bo‘lmas yo‘qoladi</td><td>Avval zaxira, mijozdan yozma tasdiq</td></tr>
+    <tr><td>Noto‘g‘ri diskni o‘chirish (ikki disk bor)</td><td>Arxiv diski bo‘shab qoladi</td><td>Diskni hajmi va modeli bo‘yicha aniqlang, keraksiz diskni vaqtincha uzib qo‘ying</td></tr>
+    <tr><td>Fleshkadan Legacy rejimda yuklanish</td><td>MBR/GPT xatosi, Windows 11 talablari bajarilmaydi</td><td>Boot menyusida «UEFI: …» bandini tanlang</td></tr>
+    <tr><td>Norasmiy «yig‘ma» tasvir</td><td>Zararli dastur, yangilanishlar ishlamasligi</td><td>Faqat rasmiy tasvir (Media Creation Tool, rasmiy ISO)</td></tr>
+    <tr><td>Drayverlarni «universal paket»dan ko‘r-ko‘rona o‘rnatish</td><td>Mos kelmaydigan drayver, ko‘k ekran</td><td>Ishlab chiqaruvchi sayti yoki Windows Update</td></tr>
+    <tr><td>Yangilanish paytida majburan o‘chirish</td><td>Tizim yuklanmay qolishi</td><td>Zaryadlovchiga ulang, kuting</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>OT — resurslar «ma’muri»: jarayonlar, xotira, fayllar, qurilmalar, xavfsizlik, interfeys.</li>
+    <li>Tayyorgarlik: talablar → zaxira → rasmiy fleshka → to‘g‘ri yuklanish rejimi.</li>
+    <li><b>UEFI ↔ GPT</b>, <b>Legacy BIOS ↔ MBR</b>. MBR — 4 asosiy bo‘lim va ~2 TiB.</li>
+    <li>Windows 11: UEFI + Secure Boot + TPM 2.0 + 4 GB RAM + 64 GB disk.</li>
+    <li>O‘rnatgandan keyin: yangilanish, drayver, xavfsizlik, hisoblar, tiklash nuqtasi.</li>
+    <li>Ta’mir zinapoyasi: tiklash nuqtasi / DISM + sfc / chkdsk → oxirida qayta o‘rnatish.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-talaba:</span><b>Universitet kompyuter sinfi</b>20 ta kompyuterga bitta tayyorlangan tasvir yoyiladi, talabalar standart hisobda ishlaydi — tizim kun bo‘yi «toza» qoladi.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank filiali</b>Yangilanishlar markazlashgan holda, sinovdan o‘tgach o‘rnatiladi — kassa dasturi to‘xtab qolmasligi uchun.</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Talabaning noutbuki</b>Microsoft hisobi va OneDrive bilan: noutbuk o‘g‘irlansa ham kurs ishi bulutda saqlanib qoladi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"UEFI rejimida Windows faqat GPT diskka o‘rnatiladi.","a":true,"e":"Setup aynan shunday xabar beradi: «On EFI systems, Windows can only be installed to GPT disks»."},
+   {"s":"MBR disk 8 tagacha asosiy bo‘limni qo‘llaydi.","a":false,"e":"MBR — 4 ta asosiy bo‘lim (yoki 3 asosiy + kengaytirilgan bo‘lim ichida mantiqiy disklar)."},
+   {"s":"sfc /scannow shaxsiy fotosuratlarni tiklaydi.","a":false,"e":"sfc faqat himoyalangan tizim fayllarini tekshiradi; shaxsiy fayllar zaxiradan tiklanadi."},
+   {"s":"Tizimni tiklash (rstrui) odatda shaxsiy hujjatlarga tegmaydi.","a":true,"e":"U tizim fayllari, dasturlar va sozlamalarni qaytaradi; hujjatlar o‘zgarmaydi (lekin zaxirani bu o‘rnini bosmaydi)."},
+   {"s":"Windows 11 talablariga ko‘ra kamida 4 GB RAM va 64 GB disk kerak.","a":true,"e":"Bu rasmiy minimal talab; amalda 8 GB RAM va SSD qulayroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"OTning qaysi qismi protsessor vaqtini dasturlar orasida taqsimlaydi?","o":["Yadro (kernel)","Qobiq (shell)","Drayver","Fayl tizimi"],"a":0,"e":"Jarayonlarni planlashtirish — yadroning asosiy vazifasi."},
+   {"q":"UEFI tizimida «The selected disk has an MBR partition table» xatosi chiqdi. Ma’lumot kerak emas. Eng sodda yechim?","o":["Bo‘limlarni o‘chirib, ajratilmagan joyga o‘rnatish","RAM qo‘shish","Fleshkani formatlash","TPM ni o‘chirish"],"a":0,"e":"Setup ajratilmagan joyda o‘zi GPT jadvali va kerakli bo‘limlarni yaratadi."},
+   {"q":"Legacy BIOS + MBR sxemasida 3 TB diskdan qancha qismi ishlatiladi (512 baytli sektor)?","o":["Taxminan 2 TiB","Hammasi","1 TB","64 GB"],"a":0,"e":"MBR 32 bitli sektor manzillari tufayli ~2 TiB bilan cheklangan."},
+   {"q":"Windows 11 uchun qaysi biri majburiy talab EMAS?","o":["Diskret videokarta","TPM 2.0","UEFI va Secure Boot imkoniyati","64 GB disk"],"a":0,"e":"DirectX 12 mos videoadapter kerak, u protsessorga o‘rnatilgan grafika ham bo‘lishi mumkin."},
+   {"q":"EFI tizim bo‘limi qaysi fayl tizimida bo‘ladi?","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"UEFI mikrodasturi FAT oilasidagi bo‘limni o‘qiydi; ESP odatda FAT32."},
+   {"q":"Tizim fayllari shikastlanganda sfc yordam bermadi. Keyingi qadam?","o":["DISM /Online /Cleanup-Image /RestoreHealth, keyin yana sfc","Diskni formatlash","BIOS’ni tiklash","Antivirusni o‘chirish"],"a":0,"e":"DISM komponentlar omborini tiklaydi, shundan keyin sfc to‘g‘ri nusxadan foydalana oladi."},
+   {"q":"Kompyuter qaysi rejimda o‘rnatilganini (UEFI/Legacy) qayerdan ko‘rish mumkin?","o":["msinfo32 → BIOS Mode","winver","Kalkulyator","cleanmgr"],"a":0,"e":"Tizim ma’lumotlari oynasida «BIOS Mode» va «Secure Boot State» qatorlari bor."},
+   {"q":"O‘quv sinfi kompyuterlarida talabalarga qaysi hisob turi tavsiya etiladi?","o":["Standart foydalanuvchi","Administrator","Mehmon hisobi o‘chirilgan administrator","Parolsiz administrator"],"a":0,"e":"Standart hisob tizim sozlamalarini o‘zgartirishga ruxsat bermaydi."},
+   {"q":"Windows xavfsizlik yangilanishlari odatda qanday davriylikda chiqadi?","o":["Har oy","Har 5 yilda","Faqat yangi versiya bilan","Hech qachon"],"a":0,"e":"Har oy (odatda ikkinchi seshanba), shoshilinch hollarda — navbatdan tashqari."},
+   {"q":"Yangi drayverdan keyin ko‘k ekran boshlandi. Eng mantiqiy birinchi qadam?","o":["Drayverni orqaga qaytarish yoki tiklash nuqtasiga qaytish","Windows’ni qayta o‘rnatish","Diskni almashtirish","Monitorni almashtirish"],"a":0,"e":"Muammo aniq o‘zgarishdan keyin boshlangan — o‘sha o‘zgarishni bekor qilamiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Operatsion tizim nima va uning asosiy vazifalari qaysilar?</summary><p>Apparatni boshqaruvchi va dasturlarga muhit yaratuvchi tizim dasturlari majmuasi. Vazifalari: jarayonlar, xotira, fayllar va qurilmalarni boshqarish, xavfsizlik, foydalanuvchi interfeysi.</p></details>
+    <details class="qa"><summary>OTning asosiy komponentlarini sanab, har birining vazifasini ayting.</summary><p>Yuklovchi (yadroni yuklaydi), yadro (resurslarni boshqaradi), drayverlar (qurilmalar bilan ishlaydi), fayl tizimi (fayllarni tashkil etadi), xizmatlar (fon jarayonlari), ro‘yxatga olish kitobi (sozlamalar), qobiq (interfeys).</p></details>
+    <details class="qa"><summary>OT o‘rnatishga tayyorgarlik qanday bosqichlardan iborat?</summary><p>Apparat talablarini tekshirish, ma’lumotlarni zaxiralash, rasmiy tasvirdan yuklovchi fleshka tayyorlash, UEFI sozlamalarini (TPM, Secure Boot, yuklanish tartibi) tekshirish, disk bo‘limlarini rejalashtirish.</p></details>
+    <details class="qa"><summary>GPT va MBR ning asosiy farqlari nimada?</summary><p>MBR — eski, 4 asosiy bo‘lim va ~2 TiB chegarasi, Legacy BIOS bilan ishlaydi. GPT — zamonaviy, Windows’da 128 tagacha bo‘lim, juda katta disklar, zaxira sarlavha, UEFI bilan ishlaydi.</p></details>
+    <details class="qa"><summary>«Windows can only be installed to GPT disks» xatosi qachon chiqadi va qanday tuzatiladi?</summary><p>Kompyuter UEFI rejimida yuklanib, disk MBR bo‘lsa. Bo‘limlarni o‘chirib ajratilmagan joyga o‘rnatish, diskpart’da convert gpt yoki ma’lumotni saqlab MBR2GPT vositasi bilan o‘tkazish orqali.</p></details>
+    <details class="qa"><summary>Windows 11 ning minimal apparat talablarini ayting.</summary><p>1 GHz+, 2+ yadroli 64 bitli mos protsessor, 4 GB RAM, 64 GB disk, UEFI va Secure Boot, TPM 2.0, DirectX 12/WDDM 2.0 mos grafika.</p></details>
+    <details class="qa"><summary>O‘rnatishdan keyin qanday sozlamalar bajariladi?</summary><p>Hisoblar (administrator va standart), Windows Update, drayverlar, antivirus va firewall, quvvat rejimi, mintaqa/til, standart dasturlar, tiklash nuqtasi yaratish.</p></details>
+    <details class="qa"><summary>sfc va DISM ning farqi nimada?</summary><p>sfc himoyalangan tizim fayllarini komponentlar omboridagi nusxadan tiklaydi; DISM esa shu omborning o‘zini (Windows tasvirini) tiklaydi. Shuning uchun sfc yordam bermasa, avval DISM bajariladi.</p></details>
+    <details class="qa"><summary>Tizim barqarorligini ta’minlash uchun qanday profilaktik ishlar bajariladi?</summary><p>Muntazam yangilanishlar, disk bo‘sh joyini nazorat qilish, keraksiz dasturlarni o‘chirish, jurnallarni ko‘rib chiqish, drayverlarni yangilash, zaxira nusxa va uni tiklashni sinash.</p></details>
+    <details class="qa"><summary>Nega ta’mirni qayta o‘rnatishdan emas, tiklash vositalaridan boshlash kerak?</summary><p>Tiklash vositalari tez, mijoz dasturlari va sozlamalarini saqlaydi. Qayta o‘rnatish ko‘p vaqt oladi va barcha dasturlarni qayta sozlashni talab qiladi — u oxirgi chora.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuterga kompleks texnik xizmat ko‘rsatish: apparat diagnostikasi, tozalash, BIOS/UEFI, drayverlar, disklar va operatsion tizimga xizmat ko‘rsatish»</b> (4 soat). Ushbu darsda mavzuning <b>operatsion tizimga xizmat ko‘rsatish</b> qismini bajarasiz.</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringizda <code>msinfo32</code> ni oching: OT versiyasi, BIOS Mode, Secure Boot State, RAM hajmini yozib oling. <code>diskmgmt.msc</code> da disk GPT yoki MBR ekanini aniqlang (disk → Xossalar → Volumes).</li>
+    <li>Windows 11 talablari bo‘yicha kompyuteringizni tekshiring va jadval tuzing: talab — sizda — mos/mos emas.</li>
+    <li>Administrator buyruq satrida <code>sfc /scannow</code> ni bajaring, natijasini ekran rasmi bilan saqlang. Ishonchlilik monitorini ochib, oxirgi oydagi xatolarni tahlil qiling.</li>
+    <li>Quyidagi variant bo‘yicha o‘rnatish rejasi (2–3 bet) tuzing: tayyorgarlik, yuklanish rejimi, bo‘limlar sxemasi, o‘rnatishdan keyingi ro‘yxat.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: o‘rnatish rejasi"><script type="application/json">
+  ["Talabalar sinfi: 15 ta kompyuter, UEFI, 256 GB SSD — Windows 11, standart hisoblar, umumiy tasvir.","Buxgalteriya kompyuteri: 2 ta disk (SSD + 1 TB HDD arxiv) — arxivga tegmasdan Windows 11 o‘rnatish.","Eski ofis kompyuteri: Legacy BIOS, TPM yo‘q, 4 GB RAM — qanday OT va qanday sxema tanlaysiz? Asoslang.","Videomontajchi noutbuki: 1 TB NVMe — tizim va loyihalar uchun bo‘limlarni rejalashtirish.","Kutubxona kompyuteri: faqat brauzer va elektron katalog — cheklangan foydalanuvchi muhiti.","3 TB HDD li uy kompyuteri: MBR’da o‘rnatilgan eski tizim — GPT ga o‘tish rejasi.","Linux (Ubuntu) va Windows ikki tizimli o‘rnatish (dual boot) — bo‘limlar va yuklovchi.","Do‘kon kassasi kompyuteri: yangilanishlar ish vaqtida to‘xtatmasligi uchun sozlash rejasi.","O‘g‘irlanish xavfi bor noutbuk: qurilma shifrlash, hisoblar va tiklash kaliti saqlash rejasi.","Virusdan keyin buzilgan tizim: qayta o‘rnatishdan oldingi tiklash zinapoyasi (DISM, sfc, tiklash nuqtasi).","Maktab o‘qituvchisi uchun Windows 11: til, klaviatura, ofis dasturlari va zaxira sozlamalari.","Kichik ofisda 5 ta kompyuter: yangilanish va tiklash nuqtalari bo‘yicha profilaktika jadvali."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Apparat talablari va yuklanish rejimi to‘g‘ri tahlil qilingan (msinfo32 dalillari bilan)</td><td>1</td></tr>
+    <tr><td>Bo‘limlar sxemasi (GPT/MBR, bo‘limlar ro‘yxati) to‘g‘ri va asoslangan</td><td>1</td></tr>
+    <tr><td>Zaxiralash va xavfsizlik choralari ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>O‘rnatishdan keyingi sozlash va profilaktika ro‘yxati to‘liq</td><td>1</td></tr>
+    <tr><td>Ekran rasmlari, xulosa va hisobot rasmiylashtirilishi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>OT — ma’mur</b>Jarayon, xotira, fayl, qurilma, xavfsizlik va interfeysni boshqaradi.</div>
+    <div><b>Qatlamlar</b>Apparat → drayverlar/yadro → xizmatlar/API → qobiq → dasturlar.</div>
+    <div><b>Tayyorgarlik</b>Talablar, zaxira, rasmiy tasvir, to‘g‘ri yuklanish rejimi.</div>
+    <div><b>UEFI ↔ GPT</b>Legacy ↔ MBR; MBR — 4 bo‘lim va ~2 TiB chegarasi.</div>
+    <div><b>Windows 11</b>UEFI + Secure Boot + TPM 2.0 + 4 GB RAM + 64 GB.</div>
+    <div><b>Keyingi sozlash</b>Yangilanish, drayver, xavfsizlik, hisoblar, tiklash nuqtasi.</div>
+    <div><b>Xizmat vositalari</b>DISM → sfc, chkdsk, rstrui, eventvwr, perfmon /rel.</div>
+    <div><b>Ta’mir zinapoyasi</b>Avval tiklash, oxirida qayta o‘rnatish.</div>
+  </div>
+</section>

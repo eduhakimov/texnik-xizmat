@@ -1,0 +1,465 @@
+<!--meta
+{
+  "lead": "Kompyuter yoqilganda «pip-pip-pip» deb chinqirdi, ekran esa qora. Bu tasodifiy shovqin emas — ona plata sizga <b>tashxis</b> aytyapti. Bu darsda shaxsiy kompyuter apparat ta’minotining tarkibini, har bir komponent holatini aniqlash usullarini, diagnostika asboblari va dasturlarini o‘rganasiz, POST signallarini «tarjima» qilasiz va diagnostika natijalariga qarab to‘g‘ri qaror qabul qilishni mashq qilasiz.",
+  "goals": [
+    "shaxsiy kompyuter apparat ta’minotini guruhlarga ajratib, konfiguratsiyani korpusni ochmasdan aniqlay olasiz",
+    "protsessor, RAM, disk, quvvat manbai, videokarta va ona plata holatini aniqlash usullarini tanlay olasiz",
+    "POST jarayoni, signal kodlari va Debug LED ko‘rsatkichlarini talqin qila olasiz",
+    "multimetr, PSU tester, POST-karta va CPU-Z, HWiNFO, CrystalDiskInfo, MemTest86, OCCT kabi dasturlarning vazifasini farqlay olasiz",
+    "diagnostika natijalarini me’yor bilan solishtirib, ildiz sababni aniqlay olasiz",
+    "«ta’mirlash yoki almashtirish» qarorini asoslab, diagnostika hisobotini rasmiylashtira olasiz"
+  ],
+  "z": "Belgidan — sababga",
+  "pyto": "Diagnostika — detektiv ish. Bitta «dalil»ga (masalan, bitta sensor raqamiga) ishonmang: kamida ikki manba bilan tasdiqlang. Bugungi signal dekoderida ovozni ham eshitib ko‘ring — real ustaxonada quloq ham asbob."
+}
+-->
+<style>
+  .m03-svg text{font-family:var(--f-body)} .m03-svg .t{fill:var(--text)} .m03-svg .m{fill:var(--muted)}
+  .m03-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:60px}
+  .m03-box p{margin:.35rem 0 0}
+  #m03-bp .m03-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  #m03-bp .m03-tabs .btn.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+  #m03-bp .m03-pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  #m03-bp .m03-pat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;text-align:left;color:var(--text);font:600 .85rem var(--f-body)}
+  #m03-bp .m03-pat:hover,#m03-bp .m03-pat.on{border-color:var(--accent-2)}
+  .m03-dots{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-height:14px}
+  .m03-dots i{display:inline-block;height:10px;border-radius:5px;background:var(--accent)}
+  .m03-dots i.s{width:10px} .m03-dots i.l{width:28px;background:var(--accent-2)} .m03-dots i.h{width:10px;background:var(--bad)}
+  .m03-dots i.play{box-shadow:0 0 0 3px rgba(250,204,21,.6)}
+  #m03-bp .m03-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+  #m03-led .m03-board{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:16px;border-radius:14px;background:linear-gradient(135deg,#0c3b22,#08261a);border:1px solid rgba(74,222,128,.35)}
+  #m03-led .m03-l{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:none;border:0;color:#d9f99d;font:700 .8rem var(--f-mono)}
+  #m03-led .m03-l b{width:26px;height:14px;border-radius:4px;background:#3b1d1d;border:1px solid #6b2b2b;transition:.2s}
+  #m03-led .m03-l.on b{background:#ff3b3b;box-shadow:0 0 14px #ff3b3b}
+  #m03-tr .m03-q{font-weight:700;font-size:1.02rem}
+  #m03-tr .m03-opts{display:grid;gap:8px;margin-top:10px}
+  #m03-tr .m03-opts .btn{justify-content:flex-start;text-align:left;white-space:normal}
+  #m03-tr .m03-path{font:600 .78rem var(--f-mono);color:var(--muted);margin-bottom:6px;word-break:break-word}
+</style>
+
+<div class="hook"><b class="q">Kompyuter qanday qilib «qayerim og‘riyapti» deydi?</b><p>U yoqilgan zahoti o‘zini tekshiradi (POST — Power-On Self-Test). Muammo topsa, ekran ishlamayotgan bo‘lishi mumkinligini hisobga olib, ovozli signal yoki platadagi chiroq bilan xabar beradi. Operatsion tizim yuklangandan keyin esa sensorlar, SMART yozuvlari va hodisalar jurnali «gapira» boshlaydi. Usta bu «tillarning» barchasini tushunishi kerak.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"POST (Power-On Self-Test)","d":"Yoqilgandan keyin BIOS/UEFI bajaradigan o‘z-o‘zini tekshirish: protsessor, xotira, video, asosiy kontrollerlar. Xato bo‘lsa — signal, LED yoki ekrandagi xabar."},
+   {"t":"Signal kodi (beep code)","d":"POST xatosini bildiruvchi qisqa va uzun tovush signallari ketma-ketligi. Ma’nosi BIOS ishlab chiqaruvchisi va plata modeliga bog‘liq."},
+   {"t":"Debug LED / Q-LED","d":"Ko‘plab zamonaviy platalardagi CPU, DRAM, VGA, BOOT chiroqlari: POST qaysi bosqichda to‘xtasa, o‘sha chiroq yonib qoladi."},
+   {"t":"POST-karta (POST code reader)","d":"Slotga yoki maxsus razyomga ulanadigan, POST bosqich kodini ikki xonali o‘n oltilik raqam bilan ko‘rsatuvchi diagnostika platasi."},
+   {"t":"Sensor (datchik)","d":"Harorat, kuchlanish, ventilyator aylanishini o‘lchovchi element. Ma’lumotini HWiNFO kabi dasturlar o‘qiydi."},
+   {"t":"SMART","d":"Self-Monitoring, Analysis and Reporting Technology — disklarning o‘z holatini kuzatish va xabar berish texnologiyasi."},
+   {"t":"Stress-test","d":"Komponentni uzoq vaqt maksimal yuklab, barqarorlik, harorat va xatolarni tekshirish (masalan, OCCT)."},
+   {"t":"Multimetr","d":"Kuchlanish, tok, qarshilik va uzilishni (prozvonka) o‘lchovchi universal elektr o‘lchov asbobi."},
+   {"t":"Ildiz sabab (root cause)","d":"Nosozlikning asl sababi. Belgi — «kompyuter o‘chyapti», ildiz sabab — «kuler radiatori chang bilan to‘lgan»."},
+   {"t":"Diagnostika hisoboti","d":"Qurilma, belgilar, bajarilgan testlar va natijalari, xulosa, tavsiya va bajarilgan ishlarni qayd etuvchi hujjat."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Apparat ta’minoti tarkibi" data-sub="3.1-mavzu">
+  <h2>Shaxsiy kompyuterlarning apparat ta’minoti va uning tarkibiy qismlari</h2>
+  <p class="lead-p">Kompyuter do‘konidagi narx yorlig‘ini o‘qiganmisiz: «i5 / 16 GB / 512 SSD / RTX…». Bu — apparat ta’minotining qisqa «pasporti». Usta esa undan ko‘proq narsani biladi: qaysi qism qaysi guruhga kiradi, qaysi biri eng ko‘p buziladi va konfiguratsiyani qanday tez aniqlash mumkin.</p>
+
+  <h3>Apparat ta’minotining guruhlari</h3>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Shaxsiy kompyuter apparat ta’minoti</div>
+  <table><thead><tr><th>Guruh</th><th>Tarkibi</th><th>Diagnostikadagi ahamiyati</th></tr></thead><tbody>
+    <tr><td>Hisoblash yadrosi</td><td>Protsessor, ona plata (chipset, VRM, BIOS), operativ xotira</td><td>POST shu guruhni birinchi tekshiradi; nosozligi «umuman ishga tushmaslik»ga olib keladi</td></tr>
+    <tr><td>Saqlash qurilmalari</td><td>HDD, SATA SSD, M.2 NVMe SSD, optik disk yurituvchi</td><td>Ma’lumot yo‘qolish xavfi — eng birinchi zaxira nusxa</td></tr>
+    <tr><td>Grafika va kengaytirish platalari</td><td>Diskret videokarta, tarmoq, audio, video ushlash (capture) platalari</td><td>Slot va qo‘shimcha quvvat razyomlari — tipik nosozlik nuqtalari</td></tr>
+    <tr><td>Elektr ta’minoti</td><td>Quvvat manbai (PSU), kabellar, UPS, himoyalangan uzaytirgich</td><td>Barcha qismlarga ta’sir qiladi; «sirli» nosozliklarning ko‘p uchraydigan sababi</td></tr>
+    <tr><td>Sovutish</td><td>Protsessor kuleri, korpus ventilyatorlari, radiatorlar, suyuqlik bilan sovutish (AIO)</td><td>Qizish → throttling, o‘chish, komponent umrining qisqarishi</td></tr>
+    <tr><td>Kiritish-chiqarish va periferiya</td><td>Portlar (USB, HDMI, DisplayPort, audio, LAN), klaviatura, sichqoncha, monitor, printer</td><td>Eng ko‘p jismoniy shikastlanadigan qism (ulagichlar, kabellar)</td></tr>
+    <tr><td>Korpus</td><td>Shassi, old panel tugma va portlari, filtrlar</td><td>Old panel kabeli noto‘g‘ri ulangani — «tugma bosilsa yoqilmaydi» sababi bo‘lishi mumkin</td></tr>
+  </tbody></table></div>
+
+  <h3>Kompyuter turlari va texnik xizmatdagi farqi</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">Stol kompyuteri</h4><p style="margin:0">Modulli: deyarli har bir qismni almashtirish mumkin. Diagnostikada almashtirish usuli qulay.</p></div>
+    <div class="card"><h4 style="margin-top:0">Noutbuk</h4><p style="margin:0">Ixcham, ko‘p qismlar platada kavsharlangan (ba’zan RAM ham). Sovutish tizimi tor, chang tez yig‘iladi. Akkumulyator — alohida diagnostika obyekti.</p></div>
+    <div class="card"><h4 style="margin-top:0">Monoblok va mini-PK</h4><p style="margin:0">Ichiga kirish qiyinroq; ko‘pincha noutbuk komponentlari ishlatiladi. Ishlab chiqaruvchi qo‘llanmasi zarur.</p></div>
+  </div>
+
+  <h3>Konfiguratsiyani korpusni ochmasdan aniqlash</h3>
+  <p>Ko‘p hollarda diagnostika «nima o‘rnatilgan?» degan savoldan boshlanadi. Windows’ning o‘zida bunga bir nechta vosita bor:</p>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Windows’ning ichki axborot vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Qanday ochiladi</th><th>Nima ko‘rsatadi</th></tr></thead><tbody>
+    <tr><td>Tizim ma’lumotlari</td><td><code>msinfo32</code></td><td>Protsessor, ona plata, BIOS versiyasi va rejimi (UEFI/Legacy), RAM hajmi, komponentlar</td></tr>
+    <tr><td>Qurilmalar dispetcheri (Device Manager)</td><td><code>devmgmt.msc</code></td><td>Barcha qurilmalar, drayver holati, undov belgisi bilan muammoli qurilmalar</td></tr>
+    <tr><td>DirectX diagnostikasi</td><td><code>dxdiag</code></td><td>Videokarta, displey, audio, drayverlar</td></tr>
+    <tr><td>Vazifalar menejeri (Task Manager)</td><td><code>Ctrl+Shift+Esc</code> → Unumdorlik</td><td>CPU, RAM (chastota, slotlar soni), disklar, GPU yuklamasi</td></tr>
+    <tr><td>Buyruq qatori</td><td><code>systeminfo</code></td><td>OT versiyasi, o‘rnatilgan sana, RAM, yangilanishlar</td></tr>
+  </tbody></table></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell — konfiguratsiya</span></div><pre># protsessor, ona plata va disklar haqida qisqa ma’lumot
+PS&gt; Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores
+PS&gt; Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product
+PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</pre></div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Uchinchi tomon dasturlaridan <b>CPU-Z</b> (protsessor, plata, xotira, SPD — modul ma’lumotlari) va <b>HWiNFO</b> (to‘liq konfiguratsiya + sensorlar) eng ko‘p ishlatiladi. Ularni faqat ishlab chiqaruvchining rasmiy saytidan yuklang — «crack» qilingan nusxalar o‘zi zararli dastur manbai bo‘lishi mumkin. 1-laboratoriya ishida CPU-Z bilan amalda ishlaysiz.</p></div>
+  <div class="w-match" data-title="Komponent va uning guruhi"><script type="application/json">
+  [["VRM (kuchlanish regulyatori)","Hisoblash yadrosi (ona plata)"],["M.2 NVMe SSD","Saqlash qurilmalari"],["AIO suyuq sovutish","Sovutish"],["UPS","Elektr ta’minoti"],["Video ushlash (capture) platasi","Kengaytirish platalari"],["Old panel USB porti","Kiritish-chiqarish / korpus"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Holatni aniqlash usullari" data-sub="3.2-mavzu">
+  <h2>Kompyuter komponentlarining texnik holatini aniqlash usullari</h2>
+  <p class="lead-p">Har bir komponentning o‘z «tahlili» bor: protsessorni harorat va stress bilan, xotirani maxsus test bilan, diskni SMART bilan, quvvat manbaini kuchlanish bilan tekshiramiz. Lekin hammasidan oldin kompyuterning o‘zi bajaradigan tekshiruv — POST turadi.</p>
+
+  <h3>POST: kompyuterning birinchi tekshiruvi</h3>
+  <figure class="fig">
+    <svg class="m03-svg" viewBox="0 0 720 150" role="img" aria-label="Yuklanish bosqichlari">
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="10" y="40" width="120" height="60" rx="10" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text class="t" x="70" y="66" font-weight="700">Quvvat</text><text class="m" x="70" y="84" font-size="11">PSU «Power Good»</text>
+        <rect x="150" y="40" width="120" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="210" y="66" font-weight="700">CPU</text><text class="m" x="210" y="84" font-size="11">BIOS kodini bajaradi</text>
+        <rect x="290" y="40" width="120" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="350" y="66" font-weight="700">DRAM</text><text class="m" x="350" y="84" font-size="11">xotira tekshiruvi</text>
+        <rect x="430" y="40" width="120" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="490" y="66" font-weight="700">VGA</text><text class="m" x="490" y="84" font-size="11">video ishga tushadi</text>
+        <rect x="570" y="40" width="140" height="60" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="640" y="66" font-weight="700">BOOT</text><text class="m" x="640" y="84" font-size="11">OT yuklovchisi</text>
+        <text class="m" x="360" y="130" font-size="12">POST qaysi bosqichda to‘xtasa — nosozlik o‘sha yerda yoki undan oldingi zanjirda</text>
+      </g>
+      <g stroke="#4ADE80" stroke-width="3"><path d="M130 70 L150 70 M270 70 L290 70 M410 70 L430 70 M550 70 L570 70"/></g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Yoqilishdan OT yuklanishigacha bo‘lgan asosiy bosqichlar (soddalashtirilgan)</figcaption>
+  </figure>
+  <p>POST xatosi uch yo‘l bilan bildiriladi: <b>ekranda xabar</b> (agar video ishlasa), <b>ovozli signallar</b> (plataga dinamik — speaker — ulangan bo‘lsa; ko‘p zamonaviy korpus va platalarda u alohida va ba’zan umuman yo‘q) va <b>platadagi indikatorlar</b> (Debug LED yoki ikki xonali POST kod displeyi).</p>
+  <div class="callout warn"><span class="ct">Muhim</span><p>Signal kodlarining ma’nosi <b>BIOS ishlab chiqaruvchisi, versiyasi va plata modeliga</b> qarab farq qiladi. Quyidagi simulyatorda klassik AMI va Award BIOS’lar uchun eng ko‘p keltiriladigan talqinlar berilgan. Real ishda har doim o‘sha ona plataning qo‘llanmasidagi jadvalni tekshiring.</p></div>
+
+  <h3>Simulyator: POST signal dekoderi</h3>
+  <p>BIOS turini tanlang va signal namunasini bosing — ovozini eshitasiz va talqinini o‘qiysiz. So‘ng <b>«Tashxis mashqi»</b>ga o‘ting: dastur signal chaladi, siz esa ma’nosini topasiz.</p>
+  <div class="card" id="m03-bp">
+    <h4 style="margin-top:0">:ik-karnay: POST signal dekoderi</h4>
+    <div class="m03-tabs"><button class="btn sm on" type="button" data-b="ami">AMI (klassik)</button><button class="btn sm" type="button" data-b="award">Award (klassik)</button><button class="btn sm primary m03-train" type="button">:ik-oyin: Tashxis mashqi</button></div>
+    <div class="m03-pats"></div>
+    <div class="m03-box"><b class="m03-t">Signalni tanlang</b><div class="m03-dots m03-cur" style="margin-top:6px"></div><p class="m03-d">Tovush brauzeringizda chalinadi (ovoz o‘chiq bo‘lsa, faqat vizual ko‘rinadi).</p><div class="m03-ans"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-bp'); if(!w) return;
+    var B={
+      ami:[
+        ['1 qisqa','s','Xotirani yangilash (DRAM refresh) xatosi — klassik AMI talqini. Zamonaviy AMI UEFI platalarida bitta qisqa signal ko‘pincha <b>muvaffaqiyatli POST</b> ni bildiradi — tasvir va yuklanish bo‘lsa, hammasi joyida.','RAM'],
+        ['2 qisqa','ss','Xotira juftlik (parity) xatosi — RAM modullarini qayta o‘rnating, birma-bir sinang.','RAM'],
+        ['3 qisqa','sss','Asosiy xotirani o‘qish/yozish testi xatosi — RAM moduli yoki sloti.','RAM'],
+        ['4 qisqa','ssss','Plata taymeri ishlamayapti — ona plata nosozligi ehtimoli.','Ona plata'],
+        ['5 qisqa','sssss','Protsessor xatosi — protsessor, uning o‘rnatilishi yoki uyasi.','Protsessor'],
+        ['6 qisqa','ssssss','Klaviatura kontrolleri (8042) / Gate A20 xatosi — ona plata.','Ona plata'],
+        ['7 qisqa','sssssss','Protsessor istisno (exception) xatosi — protsessor yoki plata.','Protsessor'],
+        ['8 qisqa','ssssssss','Video xotira xatosi — videokarta yoki uning o‘rnatilishi.','Video'],
+        ['9 qisqa','sssssssss','BIOS ROM nazorat yig‘indisi (checksum) xatosi — BIOS mikrodasturi buzilgan.','BIOS'],
+        ['10 qisqa','ssssssssss','CMOS shutdown registrini o‘qish/yozish xatosi — ona plata.','Ona plata'],
+        ['11 qisqa','sssssssssss','Kesh xotira testi xatosi — protsessor yoki plata.','Protsessor']
+      ],
+      award:[
+        ['1 qisqa','s','Muvaffaqiyatli POST — tizim normal yuklanmoqda.','Normal'],
+        ['2 qisqa','ss','Jiddiy bo‘lmagan xato (ko‘pincha CMOS sozlamalari) — ekrandagi xabarni o‘qing, BIOS sozlamalarini tekshiring.','BIOS'],
+        ['1 uzun + 2 qisqa','lss','Video adapter xatosi — videokarta o‘rnatilishi, quvvati yoki o‘zi.','Video'],
+        ['Takroriy uzun','llll','Xotira topilmadi yoki nosoz — RAM modullarini tekshiring, qayta o‘rnating.','RAM'],
+        ['Baland–past (sirena)','hshs','Protsessor muammosi yoki qizib ketish — kuler va protsessorni tekshiring.','Protsessor'],
+        ['Takroriy qisqa','ssssss','Elektr ta’minoti muammosi — quvvat manbai va ulanishlarini tekshiring.','Quvvat']
+      ]
+    };
+    var cur='ami',pats=w.querySelector('.m03-pats'),T=w.querySelector('.m03-t'),D=w.querySelector('.m03-d'),CU=w.querySelector('.m03-cur'),AN=w.querySelector('.m03-ans'),ctx=null,train=null;
+    function dots(p,el){el.innerHTML='';p.split('').forEach(function(c){var i=document.createElement('i');i.className=c==='l'?'l':(c==='h'?'h':'s');el.appendChild(i);});}
+    function play(p){ try{ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ctx=null;}
+      var t=0,ds=[].slice.call(CU.children);
+      p.split('').forEach(function(c,k){ var d=c==='l'?0.6:0.15, f=c==='h'?1400:(p.indexOf('h')>=0?700:900);
+        (function(k,t0){setTimeout(function(){ds.forEach(function(x){x.classList.remove('play');}); if(ds[k]) ds[k].classList.add('play');},t0*1000);})(k,t);
+        if(ctx){ var o=ctx.createOscillator(),g=ctx.createGain(); o.type='square'; o.frequency.value=f; g.gain.value=0.04; o.connect(g); g.connect(ctx.destination); var st=ctx.currentTime+t+0.02; o.start(st); o.stop(st+d); }
+        t+=d+0.18; });
+      setTimeout(function(){ds.forEach(function(x){x.classList.remove('play');});},t*1000+100); }
+    function list(){ pats.innerHTML=''; B[cur].forEach(function(x,i){ var b=document.createElement('button');b.type='button';b.className='m03-pat';
+        var dv=document.createElement('div');dv.className='m03-dots';dots(x[1],dv);b.appendChild(dv);b.appendChild(document.createTextNode(x[0]));
+        b.addEventListener('click',function(){ train=null;AN.innerHTML='';[].forEach.call(pats.children,function(y){y.classList.remove('on');});b.classList.add('on');
+          T.textContent=x[0]+' — '+x[3]; dots(x[1],CU); D.innerHTML=x[2]; play(x[1]); });
+        pats.appendChild(b); }); }
+    [].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-b');[].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(x){x.classList.toggle('on',x===b);});train=null;AN.innerHTML='';T.textContent='Signalni tanlang';CU.innerHTML='';D.textContent='Tovush brauzeringizda chalinadi (ovoz o‘chiq bo‘lsa, faqat vizual ko‘rinadi).';list();});});
+    function round(){ if(train.i>=5){ T.textContent='Mashq yakunlandi: '+train.got+' / 5'; CU.innerHTML=''; AN.innerHTML=''; D.innerHTML=train.got>=4?':ik-kubok: Siz signal kodlarini ishonchli o‘qiysiz.':':ik-takror: Jadvalni yana ko‘zdan kechirib, mashqni qaytaring.'; if(window.KG) window.KG.setScore('m03-bp',train.got,5,'POST signal mashqi'); train=null; return; }
+      var all=B[cur],x=all[Math.floor(Math.random()*all.length)]; train.x=x;
+      T.textContent='Mashq '+(train.i+1)+'/5 ('+(cur==='ami'?'AMI':'Award')+'): signal nimani bildiradi?'; dots(x[1],CU); D.innerHTML='Signalni tinglang va komponentni tanlang. <button class="btn sm m03-rep" type="button">:ik-takror: Qayta eshitish</button>';
+      D.querySelector('.m03-rep').addEventListener('click',function(){play(x[1]);});
+      var opts=[];all.forEach(function(y){if(opts.indexOf(y[3])<0)opts.push(y[3]);});
+      AN.innerHTML=''; opts.forEach(function(o){ var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=o;
+        b.addEventListener('click',function(){ if(!train||train.done) return; train.done=true; var ok=o===x[3]; if(ok) train.got++;
+          b.style.borderColor=ok?'var(--ok)':'var(--bad)'; D.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-yoq: Javob: <b>'+x[3]+'</b>. ')+x[0]+' — '+x[2];
+          setTimeout(function(){ if(train){train.i++;train.done=false;round();} },2600); });
+        AN.appendChild(b); });
+      play(x[1]); }
+    w.querySelector('.m03-train').addEventListener('click',function(){ train={i:0,got:0,done:false}; round(); });
+    list();
+  })();
+  </script>
+
+  <h3>Debug LED: tovushsiz signal</h3>
+  <p>Ko‘plab zamonaviy platalarda dinamik o‘rniga to‘rtta chiroq bor. POST bosqichma-bosqich o‘tadi va qayerda «tiqilib» qolsa, o‘sha chiroq <b>yonib qoladi</b>. Platadagi qaysi chiroq yonib qolganini bosing:</p>
+  <div class="card" id="m03-led">
+    <div class="m03-board">
+      <button class="m03-l" type="button" data-l="cpu"><b></b>CPU</button>
+      <button class="m03-l" type="button" data-l="dram"><b></b>DRAM</button>
+      <button class="m03-l" type="button" data-l="vga"><b></b>VGA</button>
+      <button class="m03-l" type="button" data-l="boot"><b></b>BOOT</button>
+    </div>
+    <div class="m03-box"><b class="m03-lt">Chiroqni tanlang</b><p class="m03-ld">Har bir indikator qaysi bosqichni bildirishini o‘qing.</p></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-led'); if(!w) return;
+    var L={cpu:['CPU chirog‘i yonib qoldi','Protsessor aniqlanmadi yoki ishga tushmadi. Tekshiring: 8 pinli (EPS) protsessor quvvat kabeli ulanganmi, protsessor to‘g‘ri o‘rnatilganmi, uyada egilgan kontaktlar yo‘qmi, BIOS shu protsessorni qo‘llab-quvvatlaydimi.'],
+      dram:['DRAM chirog‘i yonib qoldi','Xotira testdan o‘tmadi. Modullarni chiqarib, kontaktlarni tekshirib qayta o‘rnating; avval bitta modul bilan, qo‘llanmada tavsiya etilgan slotda sinang; mosligini (DDR4/DDR5) tekshiring.'],
+      vga:['VGA chirog‘i yonib qoldi','Video chiqish ishga tushmadi. Videokarta to‘liq o‘rnatilganmi, qo‘shimcha quvvat kabellari ulanganmi, monitor kabeli videokartagami yoki plataga ulangan — tekshiring. Integrallashgan grafika bo‘lsa, kartasiz sinab ko‘ring.'],
+      boot:['BOOT chirog‘i yonib qoldi','Apparat POST dan o‘tdi, lekin yuklanadigan qurilma topilmadi yoki yuklovchi ishlamadi. Disk ulanishi, BIOS dagi yuklanish tartibi, UEFI/Legacy rejimi va OT yuklovchisini tekshiring (10-ma’ruza).']};
+    [].forEach.call(w.querySelectorAll('.m03-l'),function(b){b.addEventListener('click',function(){[].forEach.call(w.querySelectorAll('.m03-l'),function(x){x.classList.toggle('on',x===b);});var d=L[b.getAttribute('data-l')];w.querySelector('.m03-lt').textContent=d[0];w.querySelector('.m03-ld').textContent=d[1];});});
+  })();
+  </script>
+
+  <h3>Komponentlar bo‘yicha holatni aniqlash usullari</h3>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Komponent — usul — belgi</div>
+  <table><thead><tr><th>Komponent</th><th>Holatni aniqlash usuli</th><th>Nosozlik belgisi</th></tr></thead><tbody>
+    <tr><td>Protsessor</td><td>Harorat monitoringi (bo‘sh/yuklamada), stress-test, chastotani kuzatish</td><td>Yuklamada harorat chegaraga yaqinlashadi, chastota pasayadi, stress-testda xato yoki o‘chish</td></tr>
+    <tr><td>Operativ xotira</td><td>MemTest86 yoki Windows xotira diagnostikasi (<code>mdsched</code>), modullarni birma-bir sinash</td><td>Test xatolari, BSOD, tasodifiy qotishlar, fayllar buzilishi</td></tr>
+    <tr><td>HDD / SSD</td><td>SMART (CrystalDiskInfo), fayl tizimini tekshirish (<code>chkdsk</code>), tezlik testi</td><td>Qayta tayinlangan/beqaror sektorlar, «Caution/Bad» holat, keskin sekinlashish</td></tr>
+    <tr><td>Quvvat manbai</td><td>Ko‘rish va hid, multimetr yoki PSU tester bilan kuchlanish, yuklama testi</td><td>Kuchlanish ±5 % dan tashqarida, yuklamada o‘chish, shovqin, kuyish hidi</td></tr>
+    <tr><td>Videokarta</td><td>Grafik stress-test, harorat, boshqa kompyuterda sinash</td><td>Artefaktlar, drayver «qayta tiklandi» xabari, o‘yinda o‘chish</td></tr>
+    <tr><td>Ona plata</td><td>Vizual ko‘rik (kondensatorlar, kuygan iz, egilgan kontakt), POST/Debug LED, minimal konfiguratsiya</td><td>POST o‘tmaydi, portlar ishlamaydi, shishgan kondensatorlar</td></tr>
+    <tr><td>Sovutish</td><td>Ventilyator aylanishi, chang darajasi, harorat dinamikasi</td><td>Shovqin, aylanish yo‘q, harorat tez ko‘tariladi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Minimal konfiguratsiya usuli</span><p>Kompyuter POST dan o‘tmasa, hamma ortiqcha narsani uzing: faqat protsessor + kuler, bitta RAM moduli, (integrallashgan grafika bo‘lsa) videokartasiz, disklarsiz, periferiyasiz. Ishga tushsa — qismlarni birma-bir qaytaring. Aybdor qism ulanganda muammo qaytadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Diagnostika vositalari" data-sub="3.3-mavzu">
+  <h2>Apparatura nosozliklarini aniqlashda diagnostika vositalari va dasturlaridan foydalanish</h2>
+  <p class="lead-p">Ustaxona stoli ikki qismdan iborat: bir tomonda <b>asboblar</b> (multimetr, tester, otvertkalar), ikkinchi tomonda <b>fleshkadagi dasturlar to‘plami</b>. Biri «tashqaridan», ikkinchisi «ichkaridan» o‘lchaydi.</p>
+
+  <h3>Apparat diagnostika asboblari</h3>
+  <div class="table-wrap"><div class="cap">3.4-jadval. Ustaxona asboblari</div>
+  <table><thead><tr><th>Asbob</th><th>Vazifasi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td>Multimetr</td><td>Kuchlanish, qarshilik, uzilishni o‘lchash</td><td>PSU chiqish kuchlanishlari, kabel uzilishi, CMOS batareyasi (odatda yangi CR2032 ≈ 3 V)</td></tr>
+    <tr><td>PSU tester</td><td>Quvvat manbai liniyalarini tez tekshirish</td><td>«Kompyuter yoqilmaydi» holatida PSU ni platadan alohida tekshirish</td></tr>
+    <tr><td>POST-karta</td><td>POST bosqich kodini ko‘rsatish</td><td>Platada Debug LED/displey yo‘q va tasvir chiqmaganda</td></tr>
+    <tr><td>Tarmoq kabeli testeri</td><td>Juftliklar to‘g‘ri ulanganini tekshirish</td><td>Ethernet ulanishi yo‘q yoki beqaror</td></tr>
+    <tr><td>Pirometr / termokamera</td><td>Sirt haroratini kontaktsiz o‘lchash</td><td>Qizib ketayotgan VRM, chipset, disk joyini topish</td></tr>
+    <tr><td>ESD to‘plami</td><td>Bilaguzuk, gilamcha</td><td>Korpus ichidagi har qanday ish</td></tr>
+    <tr><td>Ma’lum soz zaxira qismlar</td><td>RAM, PSU, kabel, videokarta</td><td>Almashtirish usuli bilan tekshirish</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik</span><p>Multimetr bilan faqat quvvat manbaining <b>chiqish razyomlaridagi past kuchlanishni</b> o‘lchang. PSU korpusini ochib, ichidagi qismlarga tegish — hayot uchun xavfli: katta kondensatorlarda tarmoqdan uzilgandan keyin ham zaryad saqlanishi mumkin.</p></div>
+
+  <h3>Diagnostika dasturlari</h3>
+  <div class="table-wrap"><div class="cap">3.5-jadval. Keng tarqalgan diagnostika dasturlari</div>
+  <table><thead><tr><th>Dastur</th><th>Asosiy vazifasi</th><th>Kursdagi o‘rni</th></tr></thead><tbody>
+    <tr><td>CPU-Z</td><td>Protsessor, ona plata, xotira (SPD), grafika haqida ma’lumot</td><td>1-laboratoriya</td></tr>
+    <tr><td>HWiNFO</td><td>To‘liq konfiguratsiya va barcha sensorlar (harorat, kuchlanish, aylanish), jurnal yozish</td><td>5-, 20-, 21-laboratoriyalar</td></tr>
+    <tr><td>AIDA64</td><td>Konfiguratsiya, sensorlar, benchmark va barqarorlik testi (pullik, sinov versiyasi bor)</td><td>Mustaqil ta’lim</td></tr>
+    <tr><td>Core Temp</td><td>Protsessor yadrolari harorati</td><td>5-laboratoriya</td></tr>
+    <tr><td>CrystalDiskInfo / CrystalDiskMark</td><td>Disk SMART holati / disk tezligi</td><td>7-laboratoriya</td></tr>
+    <tr><td>MemTest86</td><td>Operativ xotirani OT dan tashqarida (fleshkadan yuklab) tekshirish</td><td>Mustaqil ta’lim</td></tr>
+    <tr><td>OCCT</td><td>CPU, RAM, GPU va quvvat manbaini stress-test qilish, xatolarni aniqlash</td><td>8-, 21-laboratoriyalar</td></tr>
+    <tr><td>Windows vositalari</td><td>Hodisalar jurnali (<code>eventvwr</code>), Ishonchlilik monitori (<code>perfmon /rel</code>), Resurslar monitori, <code>mdsched</code>, <code>chkdsk</code></td><td>11–12-ma’ruzalar</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Vazifa va vosita"><script type="application/json">
+  [["Disk SMART holatini ko‘rish","CrystalDiskInfo"],["RAM ni OT yuklanmasdan tekshirish","MemTest86"],["Quvvat manbai va CPU ni bir vaqtda yuklab, barqarorlikni sinash","OCCT"],["Protsessor modeli, yadrolari va xotira SPD ma’lumotini ko‘rish","CPU-Z"],["Barcha sensorlarni bir oynada kuzatish va jurnalga yozish","HWiNFO"],["PSU chiqishidagi +12 V ni o‘lchash","Multimetr"],["Tasvir chiqmagan platada POST kodini o‘qish","POST-karta"]]
+  </script></div>
+  <div class="w-trials" data-title="Bashorat qiling: qaysi vosita birinchi?"><script type="application/json">
+  [{"t":"Tasodifiy BSOD lar","task":"<p>Kompyuter turli dasturlarda, tasodifiy vaqtda ko‘k ekran beradi. Yaqinda RAM qo‘shilgan.</p>","predict":{"q":"Birinchi navbatda qaysi tekshiruv mantiqiy?","o":["Diskni defragmentatsiya qilish","MemTest86 bilan xotira testi","Monitorni almashtirish","Printer drayverini yangilash"],"a":1},"result":"MemTest86 birinchi o‘tishdayoq xatolar ko‘rsatdi. Yangi modul olib tashlanganda xatolar yo‘qoldi.","why":"Yangi qo‘shilgan RAM va tasodifiy BSOD — klassik bog‘lanish. Modul nosoz yoki mavjud modullar bilan mos emas."},
+   {"t":"Render paytida o‘chish","task":"<p>Kompyuter oddiy ishda barqaror, lekin 3D renderda 10–15 daqiqada o‘chib qoladi.</p>","predict":{"q":"Qaysi vosita eng ko‘p ma’lumot beradi?","o":["HWiNFO bilan haroratlarni jurnalga yozib, stress-test qilish","Brauzer keshini tozalash","Klaviatura testi","Ekran o‘lchamini o‘zgartirish"],"a":0},"result":"Jurnalda protsessor harorati o‘chishdan oldin keskin ko‘tarilgani ko‘rindi; radiator chang bilan to‘lgan ekan.","why":"Yuklamaga bog‘liq o‘chishning ikki asosiy gumondori — qizish va quvvat manbai. Sensor jurnali ularni farqlashga yordam beradi."},
+   {"t":"Sekin va «g‘ichirlagan» disk","task":"<p>Fayllar juda sekin ochiladi, sistema blokidan vaqti-vaqti bilan taqillash eshitiladi.</p>","predict":{"q":"Birinchi qadam?","o":["Darhol diskni formatlash","Muhim ma’lumotlarni zaxiralash, so‘ng CrystalDiskInfo bilan SMART","Antivirus tekshiruvi 5 marta","BIOS ni yangilash"],"a":1},"result":"SMART da qayta tayinlangan va kutilayotgan sektorlar ko‘p: holat «Caution». Ma’lumot saqlanib qoldi, disk almashtirildi.","why":"Mexanik nosozlik belgisi bor diskka har qanday ortiqcha yuklama (formatlash, uzoq testlar) uni tezroq ishdan chiqarishi mumkin. Avval ma’lumot!"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni tahlil qilish" data-sub="3.4-mavzu">
+  <h2>Diagnostika natijalarini tahlil qilish va aniqlangan nosozliklarni bartaraf etish</h2>
+  <p class="lead-p">Test natijasi — bu hali xulosa emas. «CPU 92 °C» degan raqam: kuler buzilganmi? Termopasta qurigan? Korpusda havo aylanmayaptimi? Yoki shunchaki xonada +38 °C issiqmi? Tahlil — raqamlarni ildiz sababga aylantirish san’ati.</p>
+
+  <h3>Tahlil qilish tartibi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Me’yor bilan solishtirish</div>Natijani ishlab chiqaruvchi hujjatidagi yoki shu modelga xos odatiy qiymatlar bilan taqqoslang.</li>
+    <li><div class="st-title">Bir necha manba bilan tasdiqlash</div>Bitta sensor xato qilishi mumkin: ikkinchi dastur yoki asbob bilan tekshiring.</li>
+    <li><div class="st-title">Belgini takrorlash</div>Nosozlikni ataylab qayta yuzaga keltiring (masalan, yuklama berib). Takrorlanmasa — jurnal yozib kuzating.</li>
+    <li><div class="st-title">Sabab-oqibat zanjirini tuzish</div>«Nima uchun?» savolini bir necha marta bering: o‘chdi → qizidi → kuler sekin → chang → oxirgi tozalash 3 yil oldin.</li>
+    <li><div class="st-title">Ildiz sababni bartaraf etish</div>Belgini emas, sababni tuzating: tozalash + termopasta, nosoz qismni almashtirish, drayverni qaytarish.</li>
+    <li><div class="st-title">Natijani qayta o‘lchash va hujjatlash</div>Xuddi o‘sha test bilan «oldin / keyin» ni solishtiring va hisobotga yozing.</li>
+  </ol>
+
+  <h3>Ta’mirlash yoki almashtirish?</h3>
+  <div class="table-wrap"><div class="cap">3.6-jadval. Qaror mezonlari</div>
+  <table><thead><tr><th>Omil</th><th>Ta’mir foydasiga</th><th>Almashtirish foydasiga</th></tr></thead><tbody>
+    <tr><td>Narx</td><td>Ta’mir yangisidan ancha arzon</td><td>Ta’mir narxi yangisiga yaqin yoki undan qimmat</td></tr>
+    <tr><td>Qism turi</td><td>Kabel, kuler, termopasta, CMOS batareya, ulagich</td><td>Diskdagi mexanik nosozlik, kuygan PSU, nosoz RAM moduli</td></tr>
+    <tr><td>Ishonchlilik</td><td>Ta’mirdan keyin to‘liq tiklanadi</td><td>Ta’mirlangan qism yana buzilish xavfi yuqori (masalan, sektorlari ko‘paygan disk)</td></tr>
+    <tr><td>Xavfsizlik</td><td>Xavf yo‘q</td><td>PSU ichki ta’miri — malakasiz bajarilsa xavfli</td></tr>
+    <tr><td>Kafolat</td><td>Kafolat tugagan</td><td>Kafolat amalda — servis markaziga topshirish, plombani buzmaslik</td></tr>
+    <tr><td>Kelajak</td><td>Kompyuter hali vazifalariga yetarli</td><td>Bir vaqtning o‘zida modernizatsiya ham kerak (15-ma’ruza)</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «Kompyuter ishga tushmayapti» diagnostika daraxti</h3>
+  <p>Eng ko‘p uchraydigan shikoyat bo‘yicha qadam-baqadam tashxis qo‘ying. Har bir savolga kuzatganingizga mos javobni tanlang — daraxt sizni ehtimoliy sabab va harakatga olib boradi.</p>
+  <div class="card" id="m03-tr">
+    <h4 style="margin-top:0">:ik-kompas: Diagnostika daraxti</h4>
+    <div class="m03-path"></div>
+    <div class="m03-q"></div>
+    <div class="m03-opts"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m03-back" type="button">◀ Orqaga</button><button class="btn sm m03-home" type="button">:ik-takror: Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-tr'); if(!w) return;
+    var N={
+      a:['Quvvat tugmasini bosdingiz. Nima kuzatilyapti?',[['Hech narsa: chiroq ham, ventilyator ham yo‘q','b'],['Ventilyatorlar aylanadi, lekin tasvir yo‘q','e'],['Tasvir bor, lekin OT yuklanmaydi','h'],['OT yuklanadi, lekin ishlash paytida o‘chib qoladi','k']]],
+      b:['Rozetka, uzaytirgich va PSU orqasidagi kalit (I/O) tekshirildi. Boshqa qurilma shu rozetkada ishlaydimi?',[['Yo‘q, rozetka/uzaytirgich ishlamayapti','r1'],['Ha, rozetka soz','c']]],
+      c:['PSU tester yoki ma’lum soz PSU bilan tekshirildi. Natija?',[['PSU ishlamaydi / kuchlanishlar yo‘q','r2'],['PSU soz','d']]],
+      d:['Korpus old panelidagi quvvat tugmasi kabeli platadagi to‘g‘ri pinlarga ulanganmi? (Pinlarni otvertka bilan qisqa tutashtirib yoqib ko‘rish — faqat qo‘llanmaga ko‘ra, ehtiyotkorlik bilan)',[['Kabel noto‘g‘ri ulangan / tugma nosoz','r3'],['Hammasi to‘g‘ri, baribir yoqilmaydi','r4']]],
+      e:['Platada Debug LED yoki signal bormi?',[['DRAM chirog‘i / xotira signali','r5'],['VGA chirog‘i / video signali','f'],['CPU chirog‘i','r6'],['Hech qanday indikator yo‘q','g']]],
+      f:['Monitor kabeli qayerga ulangan?',[['Ona plataning video chiqishiga, lekin diskret videokarta o‘rnatilgan','r7'],['Videokartaga, kabel va monitor kirishi tekshirilgan','r8']]],
+      g:['Minimal konfiguratsiya (CPU, kuler, 1 ta RAM, diskret kartasiz) bilan sinab ko‘rildi. Natija?',[['Ishga tushdi','r9'],['Baribir tasvir yo‘q','r10']]],
+      h:['Ekranda qanday xabar bor?',[['«No bootable device» / «Boot device not found»','i'],['Windows logotipida qotadi yoki qayta-qayta yuklanadi','r12']]],
+      i:['BIOS/UEFI da disk ko‘rinyaptimi?',[['Yo‘q, disk ro‘yxatda yo‘q','r13'],['Ha, disk bor','r14']]],
+      k:['O‘chish qachon yuz beradi?',[['Faqat yuklama ostida (o‘yin, render) va bir necha daqiqadan keyin','l'],['Tasodifiy, yuklamaga bog‘liq emas','r16']]],
+      l:['HWiNFO jurnalida o‘chishdan oldin protsessor/GPU harorati qanday edi?',[['Juda yuqori, chegaraga yaqin','r15'],['Me’yorda edi','r17']]]
+    };
+    var R={
+      r1:['Elektr tarmog‘i muammosi','Rozetka yoki uzaytirgich nosoz. Boshqa rozetkaga ulang, himoyalangan uzaytirgich yoki UPS ni tekshiring. Kompyuterning o‘zi soz bo‘lishi mumkin.'],
+      r2:['Quvvat manbai nosoz','PSU ni ma’lum soz va yetarli quvvatli PSU bilan almashtiring. PSU ni ochib ta’mirlamang — xavfli.'],
+      r3:['Old panel ulanishi','Plata qo‘llanmasidagi sxema bo‘yicha Power SW kabelini to‘g‘ri pinlarga ulang yoki nosoz tugmani almashtiring.'],
+      r4:['Ona plata nosozligi ehtimoli','Vizual ko‘rik (kuygan iz, shishgan kondensator), 24 va 8 pinli kabellar to‘liq ulanganini tekshiring. Davomi — servis yoki platani almashtirish.'],
+      r5:['Operativ xotira','Modullarni chiqarib kontaktlarni tozalang, qo‘llanmadagi tavsiya etilgan slotda bitta modul bilan sinang. Modullarni birma-bir sinab nosozini aniqlang.'],
+      r6:['Protsessor yoki uning quvvati','8 pinli EPS kabeli, protsessorning o‘rnatilishi va uyadagi kontaktlar, BIOS ning protsessorni qo‘llab-quvvatlashini tekshiring.'],
+      r7:['Noto‘g‘ri video chiqish','Diskret videokarta o‘rnatilganda tasvir odatda shu kartadan chiqadi. Kabelni videokarta portiga ulang.'],
+      r8:['Videokarta','Kartani qayta o‘rnating, qo‘shimcha quvvat kabellarini tekshiring, boshqa kartada yoki integrallashgan grafikada sinang.'],
+      r9:['Qo‘shimcha qismlardan biri aybdor','Qismlarni birma-bir qaytaring: qaysi biri ulanganda muammo qaytsa — o‘sha nosoz (yoki PSU quvvati yetmayapti).'],
+      r10:['Asosiy uchlikdan biri','Protsessor, ona plata yoki qolgan RAM moduli. Almashtirish usuli va POST-karta bilan davom eting; bu bosqichda servis muhandisiga murojaat oqilona.'],
+      r12:['Dasturiy muammo','OT yuklovchisi yoki tizim fayllari shikastlangan, yangilanish/drayver muammosi. Tiklash muhiti, xavfsiz rejim, tizim tiklash nuqtasi (11–12-ma’ruzalar). Avval ma’lumotni saqlang.'],
+      r13:['Disk yoki uning ulanishi','SATA/quvvat kabelini, M.2 mahkamlanishini tekshiring; boshqa portda sinang. Disk umuman aniqlanmasa — disk nosoz bo‘lishi mumkin (ma’lumotni tiklash masalasi!).'],
+      r14:['Yuklanish sozlamalari yoki yuklovchi','BIOS dagi yuklanish tartibi va UEFI/Legacy rejimini tekshiring; OT yuklovchisini tiklang (10-ma’ruza).'],
+      r15:['Qizib ketish','Changdan tozalash, termopastani yangilash, kulerlar ishlashini va korpus havo oqimini tekshiring (5-ma’ruza).'],
+      r16:['Quvvat manbai yoki elektr tarmog‘i / RAM','Kuchlanish sakrashi, PSU ning eskirishi yoki RAM xatolari. OCCT bilan quvvat testi, MemTest86, hodisalar jurnali.'],
+      r17:['Quvvat manbai quvvati yoki sifati','Harorat me’yorda bo‘lsa, yuklama ostida o‘chishning asosiy gumondori — PSU. Uning quvvati va holatini tekshiring (7-ma’ruza).']
+    };
+    var hist=['a'],P=w.querySelector('.m03-path'),Q=w.querySelector('.m03-q'),O=w.querySelector('.m03-opts');
+    function show(){ var k=hist[hist.length-1]; P.textContent='Yo‘l: '+hist.length+'-qadam'; O.innerHTML='';
+      if(R[k]){ Q.innerHTML=':ik-maqsad: Xulosa: '+R[k][0]; var p=document.createElement('div');p.className='m03-box';p.textContent=R[k][1];O.appendChild(p); return; }
+      Q.textContent=N[k][0];
+      N[k][1].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=o[0];b.addEventListener('click',function(){hist.push(o[1]);show();});O.appendChild(b);}); }
+    w.querySelector('.m03-back').addEventListener('click',function(){ if(hist.length>1){hist.pop();show();} });
+    w.querySelector('.m03-home').addEventListener('click',function(){hist=['a'];show();});
+    show();
+  })();
+  </script>
+
+  <h3>Diagnostika hisoboti</h3>
+  <p>Har bir diagnostika yozma hisobot bilan yakunlanadi. Bu ham mijoz uchun (nima qilindi, nima uchun pul to‘ladi), ham servis uchun (statistika, kafolat) muhim.</p>
+  <pre class="code"><span class="code-cap">namuna</span>DIAGNOSTIKA HISOBOTI № 0347          Sana: 14.03
+Qurilma: PC-07 (3-xona), inv. № 1024
+Shikoyat: renderda 10–15 daqiqada o‘chib qoladi
+Bajarilgan testlar:
+  - Vizual ko‘rik: CPU radiatori chang bilan to‘lgan
+  - HWiNFO + OCCT CPU testi: 8-daqiqada CPU 99 °C, so‘ng o‘chish
+  - +12 V (multimetr, yuklamada): 12,02 V — me’yorda
+Xulosa (ildiz sabab): sovutish samaradorligi pasaygan (chang, qurigan termopasta)
+Bajarilgan ishlar: tozalash, termopasta yangilandi
+Qayta test: OCCT 30 daqiqa, CPU maks. 74 °C, xato yo‘q
+Tavsiya: har semestrda tozalash; keyingi tekshiruv — sentabr
+Bajardi: ______________</pre>
+  <div class="w-order" data-title="Tahlil bosqichlarini tartiblang" data-desc="Disk SMART da «Caution» holati topildi. Ustaning to‘g‘ri harakatlar ketma-ketligi?"><script type="application/json">
+  ["Natijani me’yor bilan solishtirish: qayta tayinlangan sektorlar soni noldan katta","Ikkinchi manba bilan tasdiqlash (boshqa SMART dasturi yoki ishlab chiqaruvchi utilitasi)","Foydalanuvchi ma’lumotlarining zaxira nusxasini olish","Diskni yangisiga almashtirish va ma’lumotlarni ko‘chirish","Yangi diskni SMART va tezlik testi bilan tekshirish","Hisobotga yozish va eski diskni hisobdan chiqarish tartibini boshlash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Signal kodlarini internetdagi «universal» jadval bo‘yicha talqin qilish</td><td>Noto‘g‘ri qism almashtiriladi</td><td>Aynan shu plata/BIOS qo‘llanmasidagi jadval</td></tr>
+    <tr><td>Nosozligi gumon qilingan diskka uzoq sirt testi o‘tkazish</td><td>Ma’lumot butunlay yo‘qolishi mumkin</td><td>Avval zaxira nusxa yoki ma’lumotni ko‘chirish</td></tr>
+    <tr><td>Stress-testni harorat kuzatuvisiz ishga tushirish</td><td>Kuchli qizish, avariyali o‘chish</td><td>Test davomida sensorlarni kuzatish, chegaradan oshsa to‘xtatish</td></tr>
+    <tr><td>Bitta sensor ko‘rsatkichi asosida xulosa</td><td>Noto‘g‘ri tashxis</td><td>Kamida ikki manba (dastur + asbob)</td></tr>
+    <tr><td>Dasturlarni norasmiy saytlardan yuklash</td><td>Zararli dastur yuqishi</td><td>Faqat ishlab chiqaruvchining rasmiy sayti</td></tr>
+    <tr><td>Natijani qayta o‘lchamasdan ishni «tugatish»</td><td>Muammo qaytadi, mijoz qaytib keladi</td><td>«Oldin / keyin» testi va hisobot</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Apparat guruhlari: hisoblash yadrosi, saqlash, kengaytirish, elektr, sovutish, kiritish-chiqarish, korpus.</li>
+    <li>POST xabari: ekran, signal, Debug LED / POST kodi. Ma’nosi — plata qo‘llanmasida.</li>
+    <li>Usullar: harorat va stress (CPU), MemTest86 (RAM), SMART (disk), multimetr/tester (PSU), minimal konfiguratsiya.</li>
+    <li>Asboblar: multimetr, PSU tester, POST-karta, kabel testeri, ESD to‘plami, soz zaxira qismlar.</li>
+    <li>Dasturlar: CPU-Z, HWiNFO, AIDA64, Core Temp, CrystalDiskInfo, MemTest86, OCCT, Windows vositalari.</li>
+    <li>Tahlil: me’yor → ikkinchi manba → takrorlash → «nima uchun?» zanjiri → sababni tuzatish → qayta test va hisobot.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-yurak:</span><b>Poliklinika</b>Shifokor avval tinglaydi, so‘ng analiz buyuradi, natijani me’yor bilan solishtiradi — kompyuter diagnostikasi ham aynan shu mantiqda.</div>
+    <div><span class="e">:ik-mashina:</span><b>Avtomobil diagnostikasi</b>Servisda OBD skaner xato kodini o‘qiydi — kompyuterdagi POST kodi va SMART ham xuddi shunday «xato kodlari».</div>
+    <div><span class="e">:ik-talaba:</span><b>Talabalar turar joyi</b>«Noutbuk o‘chib qolyapti» — eng ko‘p sabab: chang va qurigan termopasta. Tozalash ko‘pincha yangi noutbukdan ancha arzon.</div>
+    <div><span class="e">:ik-video:</span><b>Montaj studiyasi</b>Har bir yangi stansiya topshirilishidan oldin stress-test va disk testidan o‘tkaziladi — «erta nosozliklar» shu yerda ushlanadi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Signal kodlarining ma’nosi barcha ona platalarda bir xil.","a":false,"e":"BIOS ishlab chiqaruvchisi, versiya va plata modeliga bog‘liq."},
+   {"s":"BOOT chirog‘i yonib qolsa, apparat POST dan o‘tgan, lekin yuklanadigan qurilma topilmagan bo‘lishi mumkin.","a":true,"e":"BOOT — oxirgi bosqich: disk, yuklanish tartibi, yuklovchi."},
+   {"s":"MemTest86 Windows ichida ishga tushadigan oddiy dastur.","a":false,"e":"U fleshkadan yuklanib, OT dan tashqarida ishlaydi — xotiraning deyarli to‘liq qismini tekshira oladi."},
+   {"s":"Minimal konfiguratsiya usulida ortiqcha qurilmalar uzilib, birma-bir qaytariladi.","a":true,"e":"Aybdor qism ulanganda muammo qaytadi."},
+   {"s":"Diagnostika hisoboti faqat katta servis markazlarida kerak.","a":false,"e":"Har qanday ishda: kim, nima, qanday test, qanday natija — statistika va kafolat uchun asos."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"POST nima?","o":["Yoqilgandan keyin BIOS/UEFI bajaradigan o‘z-o‘zini tekshirish","Operatsion tizimni o‘rnatish dasturi","Disk tezligi testi","Tarmoq protokoli"],"a":0,"e":"Power-On Self-Test."},
+   {"q":"Award BIOS’da takroriy uzun signallar odatda nimani bildiradi?","o":["Xotira topilmadi yoki nosoz","Muvaffaqiyatli yuklanish","Klaviatura tili noto‘g‘ri","Disk to‘lib qolgan"],"a":0,"e":"Klassik Award talqini — xotira muammosi."},
+   {"q":"Platadagi DRAM chirog‘i yonib qoldi. Birinchi harakat?","o":["RAM modullarini qayta o‘rnatib, bitta modul bilan sinash","Windows ni qayta o‘rnatish","Monitorni almashtirish","Printer kabelini uzish"],"a":0,"e":"POST xotira bosqichida to‘xtagan."},
+   {"q":"Disk SMART holatini ko‘rish uchun qaysi dastur?","o":["CrystalDiskInfo","CPU-Z","Core Temp","Paint"],"a":0,"e":"CrystalDiskInfo SMART atributlarini va umumiy holatni ko‘rsatadi."},
+   {"q":"Quvvat manbaining chiqish kuchlanishini aniq o‘lchash uchun asbob:","o":["Multimetr","Pirometr","Kabel testeri","ESD bilaguzuk"],"a":0,"e":"Multimetr kuchlanishni o‘lchaydi."},
+   {"q":"«Minimal konfiguratsiya» usulining maqsadi:","o":["Aybdor qismni ortiqcha qurilmalarni uzib, birma-bir qaytarish orqali topish","Kompyuterni tezlashtirish","Elektr energiyasini tejash","Ma’lumotlarni zaxiralash"],"a":0,"e":"Qismlarni ketma-ket qaytarib, muammo qaytgan paytni ushlash."},
+   {"q":"Gumonli HDD bilan ishlashda birinchi navbatda nima qilinadi?","o":["Ma’lumotlarning zaxira nusxasi olinadi","Diskka uzoq sirt testi o‘tkaziladi","Disk formatlanadi","Disk defragmentatsiya qilinadi"],"a":0,"e":"Nosoz diskka har qanday ortiqcha yuklama ma’lumotni yo‘qotishi mumkin."},
+   {"q":"Diskret videokarta bor, monitor kabeli ona plataga ulangan, tasvir yo‘q. Eng ehtimoliy sabab:","o":["Kabel noto‘g‘ri chiqishga ulangan","RAM nosoz","PSU kuygan","Klaviatura uzilgan"],"a":0,"e":"Diskret karta o‘rnatilganda tasvir odatda karta chiqishidan beriladi."},
+   {"q":"Yuklama ostida o‘chishda harorat me’yorda bo‘lsa, keyingi asosiy gumondor:","o":["Quvvat manbai","Sichqoncha","Monitor sozlamasi","Brauzer"],"a":0,"e":"Yuklama ostida o‘chishning ikki asosiy sababi — qizish va PSU."},
+   {"q":"Diagnostika tahlilida «ikkinchi manba» tamoyili nimani anglatadi?","o":["Natijani boshqa dastur yoki asbob bilan tasdiqlash","Ikki marta to‘lov olish","Ikkita usta chaqirish","Ikkinchi diskka nusxa olish"],"a":0,"e":"Sensorlar xato qilishi mumkin — mustaqil tasdiq kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Shaxsiy kompyuter apparat ta’minoti qanday guruhlarga bo‘linadi?</summary><p>Hisoblash yadrosi (CPU, ona plata, RAM), saqlash qurilmalari, grafika va kengaytirish platalari, elektr ta’minoti, sovutish, kiritish-chiqarish va periferiya, korpus.</p></details>
+    <details class="qa"><summary>Konfiguratsiyani korpusni ochmasdan qanday aniqlash mumkin?</summary><p>msinfo32, Device Manager, dxdiag, Task Manager, systeminfo, PowerShell buyruqlari, CPU-Z va HWiNFO dasturlari.</p></details>
+    <details class="qa"><summary>POST jarayoni va uning xatolarini bildirish usullarini tushuntiring.</summary><p>Yoqilganda BIOS/UEFI protsessor, xotira, video va kontrollerlarni tekshiradi. Xato — ekranda xabar, ovozli signal yoki Debug LED/POST kodi orqali bildiriladi.</p></details>
+    <details class="qa"><summary>Nima uchun signal kodlarini plata qo‘llanmasi bo‘yicha talqin qilish kerak?</summary><p>Ma’nosi BIOS ishlab chiqaruvchisi, versiyasi va plata modeliga qarab farq qiladi.</p></details>
+    <details class="qa"><summary>CPU, DRAM, VGA, BOOT indikatorlarining har biri nimani bildiradi?</summary><p>POST to‘xtagan bosqich: protsessor ishga tushmadi; xotira testdan o‘tmadi; video ishga tushmadi; yuklanadigan qurilma/yuklovchi topilmadi.</p></details>
+    <details class="qa"><summary>RAM va disk holatini aniqlash usullarini ayting.</summary><p>RAM — MemTest86, mdsched, modullarni birma-bir sinash. Disk — SMART (CrystalDiskInfo), chkdsk, tezlik testi, eshitish (HDD).</p></details>
+    <details class="qa"><summary>Ustaxonadagi asosiy diagnostika asboblarini sanab, vazifasini ayting.</summary><p>Multimetr, PSU tester, POST-karta, kabel testeri, pirometr/termokamera, ESD to‘plami, ma’lum soz zaxira qismlar.</p></details>
+    <details class="qa"><summary>HWiNFO, OCCT va CPU-Z ning farqi nimada?</summary><p>CPU-Z — asosiy komponentlar haqida ma’lumot; HWiNFO — to‘liq konfiguratsiya va sensorlar monitoringi; OCCT — stress-test va barqarorlik tekshiruvi.</p></details>
+    <details class="qa"><summary>Diagnostika natijalarini tahlil qilish tartibini ayting.</summary><p>Me’yor bilan solishtirish → ikkinchi manba → belgini takrorlash → sabab-oqibat zanjiri → ildiz sababni bartaraf etish → qayta test va hujjatlash.</p></details>
+    <details class="qa"><summary>Qanday hollarda qismni ta’mirlash emas, almashtirish ma’qul?</summary><p>Ta’mir qimmat yoki ishonchsiz bo‘lsa (diskning mexanik nosozligi, kuygan PSU, nosoz RAM), xavfli bo‘lsa yoki kafolat amalda bo‘lsa.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter diagnostikasida HWiNFO, AIDA64, CPU-Z va boshqa utilitalardan foydalanish»</b> (2 soat).</p>
+  <ol class="num-list">
+    <li>O‘z kompyuteringizda (yoki kompyuter sinfida) CPU-Z va HWiNFO ni rasmiy saytdan o‘rnating; protsessor, plata, RAM, disk va videokarta ma’lumotlarini ekran rasmlari bilan qayd eting.</li>
+    <li>HWiNFO sensorlar oynasida bo‘sh holat va 10 daqiqalik yuklama (masalan, video eksport) paytidagi haroratlarni solishtiring.</li>
+    <li>Variantingiz bo‘yicha diagnostika hisobotini 3.4-mavzudagi namuna shaklida tuzing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["CPU-Z: protsessor va xotira (SPD) yorliqlaridagi barcha asosiy maydonlarni tushuntirib, o‘z kompyuteringiz uchun jadval tuzing.","HWiNFO: sensorlar oynasidagi 10 ta ko‘rsatkichni tanlab, har biri uchun me’yor va o‘lchangan qiymatni yozing.","AIDA64 (sinov versiyasi): «Kompyuter → Umumiy ma’lumot» bo‘limi asosida konfiguratsiya pasporti.","CrystalDiskInfo: diskingiz SMART atributlarini tahlil qiling — qaysi 5 tasi eng muhim va nima uchun?","Windows Ishonchlilik monitori (perfmon /rel): oxirgi oydagi hodisalarni tahlil qilib, eng ko‘p takrorlangan muammoni aniqlang.","POST signal kodlari: o‘z ona platangiz (yoki tanlangan model) qo‘llanmasidagi jadvalni topib, klassik AMI/Award jadvali bilan solishtiring.","Debug LED va POST kod displeyi: turli ishlab chiqaruvchilar platalaridagi yechimlarni umumiy tarzda taqqoslang.","Minimal konfiguratsiya usuli bo‘yicha qadam-baqadam yo‘riqnoma yozing (rasm yoki sxema bilan).","Multimetr bilan ishlash: PSU razyomlaridagi asosiy kuchlanishlarni xavfsiz o‘lchash tartibi va me’yorlari.","«Kompyuter yoqilmaydi» holati uchun o‘z diagnostika daraxtingizni chizing (kamida 10 tugun).","Videomontaj kompyuteri uchun diagnostika dasturlari to‘plami (fleshka) tarkibini asoslang.","Uchta servis holatini o‘ylab topib, har biri uchun to‘liq diagnostika hisobotini tuzing."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dasturlar/usullar to‘g‘ri qo‘llangan, natijalar ekran rasmi yoki jadval bilan tasdiqlangan</td><td>2</td></tr>
+    <tr><td>Natijalar me’yor bilan solishtirilib, to‘g‘ri talqin qilingan</td><td>1</td></tr>
+    <tr><td>Hisobot namunaga mos rasmiylashtirilgan</td><td>1</td></tr>
+    <tr><td>Asoslangan xulosa va tavsiyalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Apparat tarkibi</b>Yetti guruh: yadro, saqlash, kengaytirish, elektr, sovutish, kiritish-chiqarish, korpus.</div>
+    <div><b>Konfiguratsiya</b>msinfo32, Device Manager, dxdiag, CPU-Z, HWiNFO — korpusni ochmasdan.</div>
+    <div><b>POST</b>Ekran, signal, Debug LED — kompyuterning birinchi tashxisi; talqini plata qo‘llanmasida.</div>
+    <div><b>Usullar</b>Har bir komponentga o‘z testi: harorat/stress, MemTest86, SMART, multimetr, minimal konfiguratsiya.</div>
+    <div><b>Vositalar</b>Asboblar tashqaridan, dasturlar ichkaridan o‘lchaydi — ikkalasi bir-birini tasdiqlaydi.</div>
+    <div><b>Tahlil</b>Raqam — xulosa emas: me’yor, ikkinchi manba, «nima uchun?» zanjiri, ildiz sabab.</div>
+    <div><b>Qaror va hisobot</b>Ta’mir yoki almashtirish — narx, ishonchlilik, xavfsizlik, kafolat; natija hisobotda.</div>
+    <div><b>Keyingi dars</b>Ona plata: tuzilishi, chipset, slotlar, interfeyslar va unga texnik xizmat.</div>
+  </div>
+</section>

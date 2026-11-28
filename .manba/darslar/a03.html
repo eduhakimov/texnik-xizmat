@@ -1,0 +1,498 @@
+<!--meta
+{
+  "lead": "Ona plata — kompyuterning «vokzali»: barcha yo‘llar shu yerda uchrashadi. Bugun uning <b>orqa paneli</b>dagi tashqi portlarni va plata yuzasidagi <b>ichki ulagichlarni</b> (header) ko‘rib turib aniqlashni, har birining tezligi va vazifasini bilishni, qurilmani <b>eng mos</b> portga ulashni o‘rganamiz.",
+  "goals": [
+    "ona plata orqa panelidagi portlarni (USB-A/USB-C, HDMI, DisplayPort, RJ-45, audio, S/PDIF, PS/2, antenna, xizmat tugmalari) tashqi ko‘rinishidan aniqlay olasiz",
+    "USB versiyalari (2.0, 3.2 Gen 1, Gen 2, Gen 2x2, USB4) va video interfeyslarining imkoniyatlarini solishtira olasiz",
+    "ichki ulagichlarni (24-pin, EPS, CPU_FAN, SYS_FAN, USB header’lar, HD_AUDIO, F_PANEL, SATA, M.2, RGB/ARGB) plata ustida topa olasiz",
+    "front panel simlarini qo‘llanma sxemasi bo‘yicha to‘g‘ri ulay olasiz",
+    "monitor, tashqi disk, audio va tarmoq qurilmalarini eng mos portga ulash bo‘yicha qaror qabul qila olasiz",
+    "port va ulagichlardagi tipik nosozliklarni (bo‘sh kontakt, egilgan pin, noto‘g‘ri port) aniqlay olasiz"
+  ],
+  "z": "Har bir rozetkaning o‘z vilkasi bor",
+  "pyto": "Plata ustidagi har bir ulagich yonida kichik oq yozuv (silkscreen) bor: <b>CPU_FAN, F_PANEL, USB3_1, JAUD1</b>… Telefon chirog‘ini yoqing va yaqindan o‘qing — eng ishonchli qo‘llanma plataning o‘zida yozilgan."
+}
+-->
+<div class="hook"><b class="q">Yangi videokarta qo‘ydingiz, monitor esa «No signal» deyapti. Kompyuter nosozmi?</b><p>Servis markazlariga keladigan «nosozliklar»ning katta qismi aslida <b>noto‘g‘ri portga</b> ulangan kabel: monitor ona plataning HDMI’siga ulangan (videokarta esa boshqa joyda), tezkor tashqi SSD qora USB 2.0 portda «sudralyapti», mikrofon ko‘k rozetkaga tiqilgan. Ona plata orqa panelidagi 15–20 ta port va plata ustidagi o‘nlab ulagichlarni bir qarashda taniy olish — servis ustasining «alifbosi». Bugun shu alifboni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Port","d":"Tashqi qurilma kabeli ulanadigan uya. Ona plataning orqa panelidagi (rear I/O) portlar korpus orqasidan ko‘rinadi."},
+   {"t":"Header (ichki ulagich)","d":"Plata yuzasidagi pinlar to‘plami: korpusning old paneli, ventilyatorlar, yoritish va boshqa ichki qurilmalar shu yerga ulanadi."},
+   {"t":"USB 3.2 Gen 1 / Gen 2 / Gen 2x2","d":"USB tezlik avlodlari: 5, 10 va 20 Gbit/s. USB 2.0 — 480 Mbit/s. USB4 — 40 Gbit/s gacha (yangi versiyalari undan ham yuqori)."},
+   {"t":"USB-C","d":"Simmetrik (ikki tomondan ham kiradigan) ulagich shakli. Shakl tezlikni bildirmaydi: USB-C ortida USB 2.0 ham, USB4 ham bo‘lishi mumkin."},
+   {"t":"HDMI va DisplayPort","d":"Raqamli video (va audio) interfeyslari. Ona platadagi video chiqishlar faqat protsessorda integratsiyalashgan grafika bo‘lsa ishlaydi."},
+   {"t":"RJ-45","d":"Simli Ethernet tarmoq porti. Yonidagi indikatorlar ulanish va faollikni ko‘rsatadi; tezligi 1, 2.5 yoki 10 Gbit/s bo‘lishi mumkin."},
+   {"t":"S/PDIF (optik)","d":"Raqamli audio chiqish: yorug‘lik orqali ovozni kuchaytirgich yoki saundbarga uzatadi. Yopiq holatda kichik qopqoqcha bilan berkitilgan."},
+   {"t":"F_PANEL (JFP1)","d":"Old panel header’i: Power va Reset tugmalari, quvvat va disk indikatorlari simlari ulanadi."},
+   {"t":"PWM fan (4-pin)","d":"Ventilyator ulagichi: 12 V, GND, tezlik signali (tach) va PWM boshqaruv. 3-pin ventilyator ham ulanadi — tezlik kuchlanish orqali boshqariladi."},
+   {"t":"RGB va ARGB","d":"Yoritish header’lari: 4-pin 12 V RGB (butun lenta bir rangda) va 3-pin 5 V ARGB (har bir LED alohida). Ularni almashtirib ulash qurilmani kuydirishi mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Ona plataning tashqi portlari va ichki ulagichlarini tashqi ko‘rinishi, rang kodlari va plata yozuvlari bo‘yicha aniqlash, ularning texnik imkoniyatlarini baholash hamda periferik va ichki qurilmalarni eng mos portlarga to‘g‘ri ulash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><ul class="clean" style="margin:0">
+      <li>o‘quv ona platasi (yoki ochiq sistemali blok) va uning qo‘llanmasi (PDF);</li>
+      <li>turli kabellar: USB-A, USB-C, HDMI, DisplayPort, Ethernet (patch-kord), 3,5 mm audio;</li>
+      <li>qo‘l chirog‘i, lupa, antistatik bilaguzuk;</li>
+      <li>Windows: Device Manager, <code>Settings → Bluetooth &amp; devices</code>, USB qurilmalar uchun <code>USBView</code> (ixtiyoriy, Microsoft Windows SDK tarkibida);</li>
+      <li>shu sahifadagi orqa panel va ichki ulagichlar simulyatorlari.</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1)</b> Ichki ulagichlar bilan ishlashda kompyuter <b>tarmoqdan uzilgan</b>, qoldiq zaryad tushirilgan, antistatik bilaguzuk taqilgan bo‘lsin. <b>2)</b> Tashqi portlarga (USB, HDMI, audio) qurilma ishlab turgan kompyuterga ham ulanadi (hot-plug), lekin <b>ichki header’lar hech qachon tok ostida ulanmaydi</b>. <b>3)</b> Header pinlari ingichka — ulagichni qiyshaytirib tiqmang, kalitini (yo‘q pin yoki ajratgich) moslang; egilgan pinni pinset bilan ehtiyotkorlik bilan to‘g‘rilang. <b>4)</b> 5 V ARGB qurilmani 12 V RGB header’ga ulamang. <b>5)</b> Kabelni portdan uning <b>ulagichidan</b> tortib chiqaring; USB-C va HDMI ni qiyshaytirib tortish portni bo‘shatib qo‘yadi.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va 3.1–3.3-jadvallarni o‘rganing (10 daqiqa).</li>
+    <li>«Orqa panel» simulyatorida «O‘rganish» rejimida barcha portlarni ko‘rib chiqing, so‘ng «Sinov» rejimida 15 ta portni toping.</li>
+    <li>«Ichki ulagichlar» simulyatorida plata header’larini toping; haqiqiy platada ularning yozuvlarini (silkscreen) o‘qing.</li>
+    <li>F_PANEL simulyatorida old panel simlarini ulang; haqiqiy platada qo‘llanmadagi sxemani toping.</li>
+    <li>Laboratoriya kompyuterining port pasportini tuzing (mustaqil topshiriqlar).</li>
+    <li>Boss level: mijoz qurilmalarini eng mos portlarga taqsimlang. Hisobotni topshiring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul va tekshirilgan ona plata modeli (CPU-Z yoki plata yozuvi bo‘yicha)</li>
+    <li data-pts="1">Orqa panel fotosurati va har bir port belgilangan sxema (raqam → nomi → tezlik/vazifa)</li>
+    <li data-pts="1">Ichki ulagichlar jadvali: plata yozuvi (masalan, CPU_FAN1, JFP1), turi, nimaga ulanadi</li>
+    <li data-pts="1">Qo‘llanmadan olingan F_PANEL sxemasi va old panel simlarining ulanish surati</li>
+    <li data-pts="1">Simulyatorlar natijalari (ekran rasmi) va Boss level javoblari bilan qisqa xulosa</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Ona plata portlari ikki guruhga bo‘linadi: <b>tashqi</b> (orqa panel — foydalanuvchi har kuni ko‘radi) va <b>ichki</b> (plata yuzasida — usta yig‘ishda ishlatadi). Ularni aniqlashda uchta «kalit» bor: <b>shakl</b> (ulagich geometriyasi), <b>rang</b> (ko‘pincha, lekin har doim emas) va <b>yozuv</b> (panel ustidagi belgi yoki plata silkscreen’i). Rang — maslahat, yozuv va qo‘llanma — dalil.</p>
+  <div class="table-wrap"><div class="cap">3.1-jadval. USB versiyalari: nomlar va tezliklar</div>
+  <table><thead><tr><th>Avlod (rasmiy nom)</th><th>Eski nomlari</th><th>Maksimal tezlik</th><th>Ulagich</th><th>Tipik rang (A-tipda)</th></tr></thead><tbody>
+    <tr><td>USB 2.0 (Hi-Speed)</td><td>—</td><td>480 Mbit/s</td><td>A, B, mini, micro, C</td><td>qora yoki oq</td></tr>
+    <tr><td>USB 3.2 Gen 1</td><td>USB 3.0, USB 3.1 Gen 1</td><td>5 Gbit/s</td><td>A, C, micro-B (SuperSpeed)</td><td>ko‘k</td></tr>
+    <tr><td>USB 3.2 Gen 2</td><td>USB 3.1 Gen 2</td><td>10 Gbit/s</td><td>A, C</td><td>ko‘pincha qizil yoki moviy (ishlab chiqaruvchiga bog‘liq)</td></tr>
+    <tr><td>USB 3.2 Gen 2x2</td><td>—</td><td>20 Gbit/s</td><td>faqat C</td><td>—</td></tr>
+    <tr><td>USB4</td><td>—</td><td>40 Gbit/s (USB4 Version 2.0 — undan yuqori)</td><td>faqat C</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>USB nomlari bir necha marta qayta nomlangan, shuning uchun bitta port turli manbalarda «USB 3.0», «USB 3.1 Gen 1» va «USB 3.2 Gen 1» deb atalishi mumkin — barchasi 5 Gbit/s. Haqiqiy tezlikni ona plata qo‘llanmasidagi «Rear I/O» jadvalidan tekshiring: rang standart emas, ishlab chiqaruvchiga bog‘liq.</p></div>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Orqa paneldagi boshqa portlar</div>
+  <table><thead><tr><th>Port</th><th>Tashqi ko‘rinish</th><th>Vazifasi</th><th>Servis eslatmasi</th></tr></thead><tbody>
+    <tr><td>HDMI</td><td>Trapetsiya shakli, 19 kontakt</td><td>Monitor/televizor (video + audio)</td><td>Faqat integratsiyalashgan grafika bo‘lsa ishlaydi</td></tr>
+    <tr><td>DisplayPort</td><td>Bir burchagi qiyshiq kesilgan, qulfli bo‘lishi mumkin</td><td>Monitor (yuqori chastotali o‘yin monitorlari)</td><td>Kabelni qulf tugmasini bosib chiqaring</td></tr>
+    <tr><td>RJ-45 (LAN)</td><td>Kvadrat uya, 8 kontakt, ikkita indikator</td><td>Simli Internet/lokal tarmoq</td><td>Indikator yonmasa — kabel yoki kommutator porti</td></tr>
+    <tr><td>Audio 3,5 mm</td><td>Rangli dumaloq uyalar (3 yoki 5–6 ta)</td><td>Karnay, quloqchin, mikrofon</td><td>Rang kodi: 3.3-jadval</td></tr>
+    <tr><td>S/PDIF optik</td><td>Kvadrat uya, qopqoqcha bilan</td><td>Raqamli audio (kuchaytirgich, saundbar)</td><td>Yonganda ichida qizil nur ko‘rinadi</td></tr>
+    <tr><td>PS/2</td><td>Dumaloq, 6 pin, binafsha/yashil</td><td>Eski klaviatura yoki sichqoncha</td><td>Hot-plug emas — kompyuter o‘chiq holda ulanadi</td></tr>
+    <tr><td>Wi-Fi antenna ulagichlari</td><td>Ikki tilla rang rezbali ulagich</td><td>Tashqi antenna</td><td>Antennasiz Wi-Fi signali juda zaif</td></tr>
+    <tr><td>BIOS Flashback / Clear CMOS tugmasi</td><td>Kichik tugmalar, yozuvli</td><td>BIOS ni fleshkadan yangilash / sozlamalarni tiklash</td><td>Faqat qo‘llanma bo‘yicha va o‘chiq kompyuterda</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">3.3-jadval. Audio uyalar rang kodi (PC 99 standarti)</div>
+  <table><thead><tr><th>Rang</th><th>Vazifa</th><th>Rang</th><th>Vazifa</th></tr></thead><tbody>
+    <tr><td><span style="color:#4ADE80">●</span> Yashil</td><td>Line Out — old karnaylar / quloqchin</td><td><span style="color:#FB923C">●</span> To‘q sariq</td><td>Markaziy karnay / sabvufer</td></tr>
+    <tr><td><span style="color:#F472B6">●</span> Pushti</td><td>Mic In — mikrofon</td><td>● Qora</td><td>Orqa karnaylar</td></tr>
+    <tr><td><span style="color:#60A5FA">●</span> Ko‘k</td><td>Line In — tashqi manbadan kirish</td><td><span style="color:#9CA3AF">●</span> Kulrang</td><td>Yon karnaylar (7.1)</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"USB-C ulagichi bo‘lsa, port albatta 10 Gbit/s yoki undan tez.","a":false,"e":"USB-C — faqat shakl. Ba’zi USB-C portlar USB 2.0 tezligida ishlaydi; tezlik qo‘llanma va yozuvdan aniqlanadi."},
+   {"s":"Diskret videokarta o‘rnatilgan kompyuterda monitor odatda videokarta portiga ulanadi.","a":true,"e":"Ona plata video chiqishlari integratsiyalashgan grafika uchun; ko‘p tizimlarda karta o‘rnatilgach ular o‘chadi yoki ishlatilmaydi."},
+   {"s":"Pushti rangli 3,5 mm uya — mikrofon kirishi.","a":true,"e":"PC 99 rang kodi: pushti — Mic In, yashil — Line Out, ko‘k — Line In."},
+   {"s":"PS/2 klaviaturani ishlab turgan kompyuterga ulab-uzish tavsiya etiladi.","a":false,"e":"PS/2 hot-plug interfeys emas: kompyuter o‘chiq holda ulanadi, aks holda qurilma tanilmasligi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Orqa panel va ichki ulagichlar" data-sub="3.1-mavzu">
+  <h2>Anakart (Motherboard) da joylashgan PORTlar</h2>
+  <p class="lead-p">Avval tashqi portlar (orqa panel), keyin ichki ulagichlar (header’lar). Har birida: shakl → nom → tezlik/vazifa → servis eslatmasi.</p>
+
+  <h3>Namunaviy topshiriq 1. Orqa panel portlarini aniqlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Plata modelini aniqlang</div><p>CPU-Z → Mainboard yoki plata ustidagi yozuv bo‘yicha modelni toping va ishlab chiqaruvchi saytidan qo‘llanmani (Manual, PDF) yuklab oling. Qo‘llanmadagi <b>«Rear I/O Panel»</b> bo‘limida har bir port raqam bilan izohlangan.</p></li>
+    <li><div class="st-title">Chapdan o‘ngga, guruhlab</div><p>Panelni chapdan o‘ngga «o‘qing»: xizmat tugmalari → PS/2 → USB 2.0 → video chiqishlar → USB 3.x va USB-C → LAN → antenna → audio. Ko‘p platalarda tartib shunga o‘xshash, lekin bir xil emas.</p></li>
+    <li><div class="st-title">Tezlikni tasdiqlang</div><p>Rang bo‘yicha taxmin qiling, qo‘llanma bo‘yicha tasdiqlang. Windows’da: tashqi SSD ni ulab, Device Manager → <b>Universal Serial Bus controllers</b> yoki ishlab chiqaruvchi utilitasida ulanish rejimini ko‘ring.</p></li>
+    <li><div class="st-title">Hujjatlashtiring</div><p>Panelni suratga oling va har bir portga raqam qo‘yib, jadval tuzing: raqam, nomi, tezligi, nimaga mos.</p></li>
+  </ol>
+
+  <h3>Orqa panel simulyatori</h3>
+  <p><b>O‘rganish</b> rejimida portni bosing — nomi va tavsifi chiqadi. <b>Sinov</b> rejimida dastur port nomini aytadi, siz uni panelda topasiz. Natija: birinchi urinishdagi to‘g‘ri javoblar soni.</p>
+  <div class="card a03-f" id="a03-rear">
+    <div class="row a03-modes"><button class="btn sm primary" type="button" data-m="l">:ik-kitob: O‘rganish</button><button class="btn sm" type="button" data-m="t">:ik-maqsad: Sinov</button><span class="a03-sc"></span></div>
+    <div class="a03-prompt">Portni bosing.</div>
+    <svg viewBox="0 0 660 130" class="a03-svg" role="img" aria-label="Ona plata orqa paneli maketi">
+      <rect x="2" y="2" width="656" height="126" rx="8" fill="#9CA3AF"/>
+      <rect x="6" y="6" width="648" height="118" rx="6" fill="#4B5563"/>
+      <g class="a03-t" data-k="fb"><rect x="16" y="24" width="30" height="18" rx="4" fill="#111827" stroke="#E5E7EB"/><circle cx="31" cy="33" r="5" fill="#E5E7EB"/></g>
+      <g class="a03-t" data-k="cmos"><rect x="16" y="74" width="30" height="18" rx="4" fill="#111827" stroke="#FCA5A5"/><circle cx="31" cy="83" r="5" fill="#FCA5A5"/></g>
+      <g class="a03-t" data-k="ps2"><circle cx="82" cy="40" r="17" fill="#7C3AED"/><path d="M82 23 A17 17 0 0 1 82 57 Z" fill="#16A34A"/><circle cx="82" cy="40" r="11" fill="#1F2937"/><g fill="#D1D5DB"><circle cx="76" cy="36" r="1.6"/><circle cx="88" cy="36" r="1.6"/><circle cx="74" cy="42" r="1.6"/><circle cx="90" cy="42" r="1.6"/><circle cx="79" cy="46" r="1.6"/><circle cx="85" cy="46" r="1.6"/></g></g>
+      <g class="a03-t" data-k="usb2"><rect x="64" y="74" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="67" y="77" width="30" height="8" fill="#111827"/><rect x="67" y="77" width="30" height="3.5" fill="#F9FAFB"/></g>
+      <g class="a03-t" data-k="usb2"><rect x="64" y="96" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="67" y="99" width="30" height="8" fill="#111827"/><rect x="67" y="99" width="30" height="3.5" fill="#F9FAFB"/></g>
+      <g class="a03-t" data-k="hdmi"><path d="M120 26 H176 V38 L170 44 H126 L120 38 Z" fill="#D1D5DB"/><path d="M124 29 H172 V37 L168 41 H128 L124 37 Z" fill="#111827"/><rect x="130" y="31" width="36" height="3" fill="#F59E0B"/></g>
+      <g class="a03-t" data-k="dp"><path d="M120 66 H176 V84 H128 L120 76 Z" fill="#D1D5DB"/><path d="M124 69 H172 V81 H130 L124 75 Z" fill="#111827"/><rect x="132" y="73" width="34" height="3" fill="#F59E0B"/></g>
+      <g class="a03-t" data-k="usb5"><rect x="196" y="24" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="199" y="27" width="30" height="8" fill="#111827"/><rect x="199" y="27" width="30" height="3.5" fill="#2563EB"/></g>
+      <g class="a03-t" data-k="usb5"><rect x="196" y="46" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="199" y="49" width="30" height="8" fill="#111827"/><rect x="199" y="49" width="30" height="3.5" fill="#2563EB"/></g>
+      <g class="a03-t" data-k="usb5"><rect x="196" y="74" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="199" y="77" width="30" height="8" fill="#111827"/><rect x="199" y="77" width="30" height="3.5" fill="#2563EB"/></g>
+      <g class="a03-t" data-k="usb5"><rect x="196" y="96" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="199" y="99" width="30" height="8" fill="#111827"/><rect x="199" y="99" width="30" height="3.5" fill="#2563EB"/></g>
+      <g class="a03-t" data-k="usb10"><rect x="252" y="24" width="36" height="14" rx="1.5" fill="#D1D5DB"/><rect x="255" y="27" width="30" height="8" fill="#111827"/><rect x="255" y="27" width="30" height="3.5" fill="#DC2626"/></g>
+      <g class="a03-t" data-k="usbc"><rect x="254" y="50" width="32" height="12" rx="6" fill="#D1D5DB"/><rect x="258" y="53" width="24" height="6" rx="3" fill="#111827"/><rect x="262" y="55" width="16" height="2" fill="#E5E7EB"/></g>
+      <g class="a03-t" data-k="lan"><rect x="306" y="22" width="50" height="44" rx="3" fill="#D1D5DB"/><rect x="311" y="27" width="40" height="34" fill="#111827"/><path d="M322 61 V54 H340 V61" fill="#374151"/><rect x="309" y="24" width="8" height="5" fill="#22C55E"/><rect x="345" y="24" width="8" height="5" fill="#F59E0B"/><g fill="#F59E0B"><rect x="316" y="30" width="2" height="6"/><rect x="320" y="30" width="2" height="6"/><rect x="324" y="30" width="2" height="6"/><rect x="328" y="30" width="2" height="6"/><rect x="332" y="30" width="2" height="6"/><rect x="336" y="30" width="2" height="6"/><rect x="340" y="30" width="2" height="6"/><rect x="344" y="30" width="2" height="6"/></g></g>
+      <g class="a03-t" data-k="wifi"><circle cx="384" cy="38" r="11" fill="#CA8A04"/><circle cx="384" cy="38" r="5" fill="#FDE68A"/><circle cx="384" cy="38" r="1.8" fill="#111827"/></g>
+      <g class="a03-t" data-k="wifi"><circle cx="384" cy="86" r="11" fill="#CA8A04"/><circle cx="384" cy="86" r="5" fill="#FDE68A"/><circle cx="384" cy="86" r="1.8" fill="#111827"/></g>
+      <g class="a03-t" data-k="spdif"><rect x="420" y="26" width="24" height="22" rx="3" fill="#111827" stroke="#D1D5DB"/><rect x="427" y="32" width="10" height="10" fill="#7F1D1D"/></g>
+      <g class="a03-t" data-k="center"><circle cx="476" cy="30" r="11" fill="#F97316"/><circle cx="476" cy="30" r="4" fill="#111827"/></g>
+      <g class="a03-t" data-k="rear"><circle cx="506" cy="30" r="11" fill="#1F2937" stroke="#D1D5DB"/><circle cx="506" cy="30" r="4" fill="#000"/></g>
+      <g class="a03-t" data-k="linein"><circle cx="476" cy="62" r="11" fill="#3B82F6"/><circle cx="476" cy="62" r="4" fill="#111827"/></g>
+      <g class="a03-t" data-k="side"><circle cx="506" cy="62" r="11" fill="#9CA3AF"/><circle cx="506" cy="62" r="4" fill="#111827"/></g>
+      <g class="a03-t" data-k="lineout"><circle cx="476" cy="94" r="11" fill="#22C55E"/><circle cx="476" cy="94" r="4" fill="#111827"/></g>
+      <g class="a03-t" data-k="mic"><circle cx="506" cy="94" r="11" fill="#EC4899"/><circle cx="506" cy="94" r="4" fill="#111827"/></g>
+      <g class="a03-t" data-k="usb20c"><rect x="560" y="30" width="32" height="12" rx="6" fill="#D1D5DB"/><rect x="564" y="33" width="24" height="6" rx="3" fill="#111827"/><rect x="568" y="35" width="16" height="2" fill="#E5E7EB"/></g>
+      <text x="566" y="100" font-family="Fira Code,monospace" font-size="9" fill="#E5E7EB">Rear I/O</text>
+    </svg>
+    <div class="a03-info">Port tanlanmagan.</div>
+  </div>
+
+  <h3>Namunaviy topshiriq 2. Ichki ulagichlarni aniqlash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Xavfsiz tayyorgarlik</div><p>Kompyuter tarmoqdan uzilgan, qoldiq zaryad tushirilgan, bilaguzuk taqilgan. Qopqoqni olib, plata yuzasini qo‘l chirog‘i bilan yoriting.</p></li>
+    <li><div class="st-title">Quvvat ulagichlari</div><p><b>24-pin ATX</b> — odatda RAM slotlari yonida, plata o‘ng chetida; <b>EPS 8-pin (4+4)</b> — yuqori chap burchakda, protsessor yonida (kuchli platalarda ikkita: 8+4 yoki 8+8).</p></li>
+    <li><div class="st-title">Ventilyator va yoritish</div><p><b>CPU_FAN</b> (4-pin) — soket yaqinida; <b>CPU_OPT / AIO_PUMP</b> — qo‘shimcha; <b>SYS_FAN / CHA_FAN</b> — plata chetlarida. Yoritish: <b>RGB</b> (4-pin, 12V G R B) va <b>ARGB / ADD_GEN2 / JRAINBOW</b> (3-pin, 5V D G) — yozuvni albatta o‘qing.</p></li>
+    <li><div class="st-title">Old panel guruhi</div><p>Plataning pastki chetida: <b>HD_AUDIO / JAUD1</b> (old audio), <b>USB 2.0</b> header’lari (9-pin), <b>F_PANEL / JFP1</b> (tugmalar va indikatorlar). <b>USB 3.x</b> header (19-pin, keng, ko‘pincha ko‘k) — o‘ng chetda; <b>USB-C</b> old panel header’i — kichik to‘rtburchak ulagich.</p></li>
+    <li><div class="st-title">Saqlash qurilmalari va boshqalar</div><p><b>SATA</b> (7-pin «L» shaklli) — o‘ng pastda, ko‘pincha yon tomonga qaragan; <b>M.2</b> — uzun tor slot, yonida mahkamlash vinti yoki qulf; <b>CLR_CMOS / JBAT1</b> — ikki pinli jumper; <b>CR2032</b> batareyasi.</p></li>
+  </ol>
+
+  <h3>Ichki ulagichlar simulyatori</h3>
+  <p>Ona plataning soddalashtirilgan ko‘rinishi. Yozuvlar ataylab olib tashlangan — header’ni <b>shakli va joylashuvi</b> bo‘yicha toping.</p>
+  <div class="card a03-f" id="a03-int">
+    <div class="row a03-modes"><button class="btn sm primary" type="button" data-m="l">:ik-kitob: O‘rganish</button><button class="btn sm" type="button" data-m="t">:ik-maqsad: Sinov</button><span class="a03-sc"></span></div>
+    <div class="a03-prompt">Ulagichni bosing.</div>
+    <svg viewBox="0 0 420 470" class="a03-svg a03-mb" role="img" aria-label="Ona plata ichki ulagichlari maketi">
+      <rect x="4" y="4" width="412" height="462" rx="10" fill="#14532D" stroke="#4ADE80"/>
+      <g class="a03-t" data-k="eps"><rect x="40" y="14" width="46" height="24" rx="3" fill="#F5F5F4"/><g fill="#44403C"><rect x="45" y="18" width="7" height="7"/><rect x="55" y="18" width="7" height="7"/><rect x="65" y="18" width="7" height="7"/><rect x="75" y="18" width="7" height="7"/><rect x="45" y="27" width="7" height="7"/><rect x="55" y="27" width="7" height="7"/><rect x="65" y="27" width="7" height="7"/><rect x="75" y="27" width="7" height="7"/></g></g>
+      <g class="a03-t" data-k="cpufan"><rect x="200" y="16" width="34" height="12" rx="2" fill="#E5E7EB"/><g fill="#CA8A04"><circle cx="206" cy="22" r="2"/><circle cx="214" cy="22" r="2"/><circle cx="222" cy="22" r="2"/><circle cx="230" cy="22" r="2"/></g></g>
+      <g class="a03-t" data-k="socket"><rect x="70" y="60" width="130" height="130" rx="6" fill="#374151" stroke="#9CA3AF"/><rect x="88" y="78" width="94" height="94" fill="#6B7280"/><path d="M70 190 L88 172" stroke="#FACC15" stroke-width="3"/></g>
+      <g class="a03-t" data-k="dimm"><rect x="250" y="50" width="10" height="170" rx="2" fill="#1F2937"/><rect x="266" y="50" width="10" height="170" rx="2" fill="#64748B"/><rect x="282" y="50" width="10" height="170" rx="2" fill="#1F2937"/><rect x="298" y="50" width="10" height="170" rx="2" fill="#64748B"/></g>
+      <g class="a03-t" data-k="atx24"><rect x="338" y="80" width="30" height="120" rx="3" fill="#F5F5F4"/><g fill="#44403C"><rect x="342" y="84" width="8" height="8"/><rect x="342" y="94" width="8" height="8"/><rect x="342" y="104" width="8" height="8"/><rect x="342" y="114" width="8" height="8"/><rect x="342" y="124" width="8" height="8"/><rect x="342" y="134" width="8" height="8"/><rect x="342" y="144" width="8" height="8"/><rect x="342" y="154" width="8" height="8"/><rect x="342" y="164" width="8" height="8"/><rect x="342" y="174" width="8" height="8"/><rect x="342" y="184" width="8" height="8"/><rect x="356" y="84" width="8" height="8"/><rect x="356" y="94" width="8" height="8"/><rect x="356" y="104" width="8" height="8"/><rect x="356" y="114" width="8" height="8"/><rect x="356" y="124" width="8" height="8"/><rect x="356" y="134" width="8" height="8"/><rect x="356" y="144" width="8" height="8"/><rect x="356" y="154" width="8" height="8"/><rect x="356" y="164" width="8" height="8"/><rect x="356" y="174" width="8" height="8"/><rect x="356" y="184" width="8" height="8"/></g></g>
+      <g class="a03-t" data-k="usb3h"><rect x="378" y="220" width="26" height="72" rx="3" fill="#1D4ED8"/><g fill="#E5E7EB"><circle cx="386" cy="228" r="1.8"/><circle cx="386" cy="235" r="1.8"/><circle cx="386" cy="242" r="1.8"/><circle cx="386" cy="249" r="1.8"/><circle cx="386" cy="256" r="1.8"/><circle cx="386" cy="263" r="1.8"/><circle cx="386" cy="270" r="1.8"/><circle cx="386" cy="277" r="1.8"/><circle cx="386" cy="284" r="1.8"/><circle cx="396" cy="235" r="1.8"/><circle cx="396" cy="242" r="1.8"/><circle cx="396" cy="249" r="1.8"/><circle cx="396" cy="256" r="1.8"/><circle cx="396" cy="263" r="1.8"/><circle cx="396" cy="270" r="1.8"/><circle cx="396" cy="277" r="1.8"/><circle cx="396" cy="284" r="1.8"/><circle cx="396" cy="228" r="1.8"/></g><rect x="374" y="250" width="4" height="12" fill="#1D4ED8"/></g>
+      <g class="a03-t" data-k="pcie"><rect x="30" y="232" width="250" height="16" rx="3" fill="#0F172A" stroke="#94A3B8"/><rect x="200" y="232" width="4" height="16" fill="#14532D"/><rect x="270" y="228" width="10" height="24" rx="2" fill="#94A3B8"/></g>
+      <g class="a03-t" data-k="m2"><rect x="60" y="282" width="190" height="20" rx="3" fill="#1F2937" stroke="#9CA3AF"/><rect x="60" y="282" width="22" height="20" rx="2" fill="#111827"/><circle cx="246" cy="292" r="6" fill="#D1D5DB"/><circle cx="246" cy="292" r="2" fill="#4B5563"/></g>
+      <g class="a03-t" data-k="pciex1"><rect x="30" y="322" width="60" height="14" rx="3" fill="#0F172A" stroke="#94A3B8"/><rect x="52" y="322" width="3" height="14" fill="#14532D"/></g>
+      <g class="a03-t" data-k="bat"><circle cx="190" cy="350" r="20" fill="#D1D5DB" stroke="#6B7280"/><text x="190" y="354" text-anchor="middle" font-size="8" font-family="Fira Code,monospace" fill="#111">+ 3V</text></g>
+      <g class="a03-t" data-k="clr"><rect x="232" y="344" width="16" height="10" rx="2" fill="#111827"/><circle cx="237" cy="349" r="1.8" fill="#CA8A04"/><circle cx="243" cy="349" r="1.8" fill="#CA8A04"/></g>
+      <g class="a03-t" data-k="sata"><g fill="#111827" stroke="#9CA3AF"><path d="M330 320 h50 v12 h-40 v6 h-10 z"/><path d="M330 344 h50 v12 h-40 v6 h-10 z"/><path d="M330 368 h50 v12 h-40 v6 h-10 z"/><path d="M330 392 h50 v12 h-40 v6 h-10 z"/></g></g>
+      <g class="a03-t" data-k="sysfan"><rect x="370" y="20" width="34" height="12" rx="2" fill="#E5E7EB"/><g fill="#CA8A04"><circle cx="376" cy="26" r="2"/><circle cx="384" cy="26" r="2"/><circle cx="392" cy="26" r="2"/><circle cx="400" cy="26" r="2"/></g></g>
+      <g class="a03-t" data-k="hdaudio"><rect x="20" y="430" width="44" height="22" rx="2" fill="#111827"/><g fill="#CA8A04"><circle cx="27" cy="436" r="1.8"/><circle cx="35" cy="436" r="1.8"/><circle cx="43" cy="436" r="1.8"/><circle cx="51" cy="436" r="1.8"/><circle cx="59" cy="436" r="1.8"/><circle cx="27" cy="446" r="1.8"/><circle cx="43" cy="446" r="1.8"/><circle cx="51" cy="446" r="1.8"/><circle cx="59" cy="446" r="1.8"/></g></g>
+      <g class="a03-t" data-k="argb"><rect x="84" y="434" width="28" height="12" rx="2" fill="#E5E7EB"/><g fill="#CA8A04"><circle cx="91" cy="440" r="2"/><circle cx="98" cy="440" r="2"/><circle cx="105" cy="440" r="2"/></g><rect x="84" y="430" width="6" height="4" fill="#E5E7EB"/></g>
+      <g class="a03-t" data-k="rgb"><rect x="124" y="434" width="34" height="12" rx="2" fill="#E5E7EB"/><g fill="#CA8A04"><circle cx="130" cy="440" r="2"/><circle cx="137" cy="440" r="2"/><circle cx="144" cy="440" r="2"/><circle cx="151" cy="440" r="2"/></g></g>
+      <g class="a03-t" data-k="usb2h"><rect x="200" y="430" width="44" height="22" rx="2" fill="#111827"/><g fill="#CA8A04"><circle cx="207" cy="436" r="1.8"/><circle cx="215" cy="436" r="1.8"/><circle cx="223" cy="436" r="1.8"/><circle cx="231" cy="436" r="1.8"/><circle cx="239" cy="436" r="1.8"/><circle cx="207" cy="446" r="1.8"/><circle cx="215" cy="446" r="1.8"/><circle cx="223" cy="446" r="1.8"/><circle cx="231" cy="446" r="1.8"/></g></g>
+      <g class="a03-t" data-k="fpanel"><rect x="300" y="430" width="44" height="22" rx="2" fill="#111827"/><g fill="#CA8A04"><circle cx="307" cy="436" r="1.8"/><circle cx="315" cy="436" r="1.8"/><circle cx="323" cy="436" r="1.8"/><circle cx="331" cy="436" r="1.8"/><circle cx="307" cy="446" r="1.8"/><circle cx="315" cy="446" r="1.8"/><circle cx="323" cy="446" r="1.8"/><circle cx="331" cy="446" r="1.8"/><circle cx="339" cy="446" r="1.8"/></g><rect x="296" y="430" width="4" height="22" fill="#FACC15"/></g>
+    </svg>
+    <div class="a03-info">Ulagich tanlanmagan.</div>
+  </div>
+
+  <h3>Namunaviy topshiriq 3. Old panel (F_PANEL) simlarini ulash</h3>
+  <p>Korpus old panelidan 4 juft sim keladi: <b>POWER SW</b>, <b>RESET SW</b>, <b>POWER LED +/−</b>, <b>HDD LED +/−</b>. Ko‘p platalarda (Intel old panel standartiga yaqin sxema) pinlar quyidagicha joylashgan, lekin <b>sizning platangiz farq qilishi mumkin — albatta qo‘llanmaga qarang</b>. Simni tanlang, so‘ng uning pinlarini bosing.</p>
+  <div class="card" id="a03-fp">
+    <div class="a03-fpg">
+      <div>
+        <div class="a03-wires"></div>
+        <p class="a03-fhint">Qoida: LED simlarida <b>rangli sim — «+»</b>, oq yoki qora — «−». Tugmalar (SW) da qutb yo‘q.</p>
+      </div>
+      <svg viewBox="0 0 260 150" class="a03-fsvg" role="img" aria-label="F_PANEL pinlari">
+        <rect x="10" y="10" width="240" height="130" rx="10" fill="#14532D" stroke="#4ADE80"/>
+        <text x="130" y="30" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" fill="#A7F3D0">F_PANEL (yuqori qator — juft pinlar)</text>
+        <g class="a03-pins"></g>
+        <text x="130" y="132" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" fill="#A7F3D0">pastki qator — toq pinlar</text>
+      </svg>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a03-fchk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a03-frst" type="button">↻ Qaytadan</button></div>
+    <div class="fb a03-ffb"></div>
+  </div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Port tanlovining oqibatini ayting"><script type="application/json">
+  [{"t":"F protsessor va ona plata HDMI’si","task":"<p>Kompyuterda Intel Core i5-12400F va diskret videokarta. Mijoz videokartani vaqtincha olib qo‘ydi va monitorni ona plataning HDMI portiga uladi.</p>","predict":{"q":"Tasvir chiqadimi?","o":["Ha, darhol","Yo‘q — «F» modellarida integratsiyalashgan grafika yo‘q","Faqat BIOS ekrani chiqadi","Faqat ovoz chiqadi"],"a":1},"result":"Tasvir yo‘q","why":"Ona plata video portlari protsessordagi grafika yadrosiga ulangan. Intel’ning «F» bilan tugaydigan modellarida u o‘chirilgan; AMD’ning ko‘p AM4 protsessorlarida (G seriyasidan tashqari) umuman yo‘q.","more":"Bunday tizimda tasvir faqat diskret videokarta orqali."},
+   {"t":"Tezkor SSD va qora port","task":"<p>10 Gbit/s ni qo‘llab-quvvatlaydigan tashqi SSD qora rangli USB-A portga ulandi (qo‘llanma: USB 2.0).</p>","predict":{"q":"Nima bo‘ladi?","o":["Ishlamaydi","Ishlaydi, lekin USB 2.0 tezligida (480 Mbit/s, amalda ~30–40 MB/s)","10 Gbit/s da ishlaydi","Port kuyadi"],"a":1},"result":"USB 2.0 tezligida ishlaydi","why":"USB orqaga mos: qurilma va port eng tez umumiy rejimda kelishadi. 480 Mbit/s amalda bir necha o‘n MB/s beradi.","more":"Qizil (Gen 2) yoki USB-C (qo‘llanmada 10 Gbit/s) portga ulash kerak."},
+   {"t":"5 V ARGB va 12 V header","task":"<p>Ventilyatorning 3-pin 5 V ARGB ulagichi kuch bilan 4-pin 12 V RGB header’ga «moslab» tiqildi.</p>","predict":{"q":"Eng ehtimolli oqibat?","o":["Ranglar chiroyliroq bo‘ladi","LED lar shikastlanishi (kuyishi) mumkin","Hech narsa bo‘lmaydi","Kompyuter tezlashadi"],"a":1},"result":"LED kuyishi xavfi","why":"5 V uchun mo‘ljallangan mikrosxemali LED larga 12 V berilsa, ular ishdan chiqishi mumkin. Ulagichlar ataylab har xil kalitli qilingan.","more":"Plata yozuvi: ARGB / ADD_GEN2 / JRAINBOW — 5 V; RGB / JRGB — 12 V."},
+   {"t":"Mikrofon ko‘k uyada","task":"<p>Talaba onlayn darsga mikrofonni ko‘k (Line In) uyaga uladi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Mikrofon juda baland eshitiladi","Ovoz juda past yoki umuman yo‘q (Line In mikrofon kuchaytirgichisiz)","Karnaylar o‘chadi","Kompyuter qayta yuklanadi"],"a":1},"result":"Ovoz juda past yoki yo‘q","why":"Line In yuqori darajali signal uchun; mikrofon esa kuchsiz signal beradi va pushti Mic In dagi kuchaytirgichga muhtoj.","more":"Ko‘p audio drayverlar uyani qayta tayinlash imkonini beradi, lekin to‘g‘risi — pushti uya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. Simulyatorlarning «Sinov» rejimlari ham baholanadi (1 va 2-topshiriq).</p>
+  <h3>1–2-topshiriq. Simulyatorlarda sinov</h3>
+  <p>Yuqoridagi <b>Orqa panel</b> va <b>Ichki ulagichlar</b> simulyatorlarida «Sinov» rejimini oxirigacha bajaring. Maqsad — birinchi urinishda kamida 80%.</p>
+
+  <h3>3-topshiriq. Port va uning imkoniyati</h3>
+  <div class="w-match" data-title="Portni maksimal tezligi bilan moslang"><script type="application/json">
+  [["USB 2.0","480 Mbit/s"],["USB 3.2 Gen 1","5 Gbit/s"],["USB 3.2 Gen 2","10 Gbit/s"],["USB 3.2 Gen 2x2 (faqat USB-C)","20 Gbit/s"],["USB4","40 Gbit/s"],["SATA III","6 Gbit/s"]]
+  </script></div>
+
+  <h3>4-topshiriq. Audio rang kodi</h3>
+  <div class="w-match" data-title="Uya rangi → vazifa"><script type="application/json">
+  [["Yashil","Line Out — karnay yoki quloqchin"],["Pushti","Mic In — mikrofon"],["Ko‘k","Line In — tashqi manbadan kirish"],["To‘q sariq","Markaziy karnay / sabvufer"],["Qora","Orqa karnaylar"],["Kulrang","Yon karnaylar"]]
+  </script></div>
+
+  <h3>5-topshiriq. Header → nima ulanadi</h3>
+  <div class="w-match" data-title="Ichki ulagichni qurilma bilan moslang"><script type="application/json">
+  [["EPS 8-pin (CPU_PWR)","Protsessor quvvati (PSU dan)"],["CPU_FAN","Protsessor kuleri ventilyatori"],["USB 3.x header (19-pin)","Korpus old panelidagi ko‘k USB-A portlar"],["HD_AUDIO","Old paneldagi quloqchin va mikrofon uyalari"],["F_PANEL","Power/Reset tugmalari va indikatorlar"],["SATA","2,5″ SSD yoki 3,5″ HDD ma’lumot kabeli"],["ARGB (3-pin, 5 V)","Manzilli yoritiladigan ventilyator yoki lenta"]]
+  </script></div>
+
+  <h3>6-topshiriq. Vaziyatli savollar</h3>
+  <div class="w-quiz" data-title="Qaysi portga ulaysiz?"><script type="application/json">
+  [{"q":"144 Hz o‘yin monitori va diskret videokarta. Monitor qayerga ulanadi?","o":["Videokartaning DisplayPort (yoki mos HDMI) chiqishiga","Ona plataning HDMI portiga","Ona plataning USB-C portiga","S/PDIF ga"],"a":0,"e":"Diskret karta bo‘lsa — monitor karta chiqishiga. DisplayPort yuqori chastotalarni keng qo‘llab-quvvatlaydi."},
+   {"q":"Klaviatura va sichqoncha (USB 2.0 qurilmalari) uchun eng oqilona port?","o":["Qora USB 2.0 portlar","Eng tez USB-C port","S/PDIF","RJ-45"],"a":0,"e":"Tez portlarni tezkor qurilmalar (SSD, kamera) uchun bo‘sh qoldiring."},
+   {"q":"Wi-Fi’li ona platada Internet juda sekin, signal kuchsiz. Birinchi navbatda nimani tekshirasiz?","o":["Antennalar orqa paneldagi ulagichlarga burab ulanganini","BIOS batareyasini","USB 2.0 portlarni","Audio drayverni"],"a":0,"e":"Antennasiz Wi-Fi modul juda zaif signal oladi."},
+   {"q":"Saundbar optik kabel bilan ulanadi. Qaysi port?","o":["S/PDIF optik chiqish","Pushti audio uya","PS/2","DisplayPort"],"a":0,"e":"Optik S/PDIF — raqamli audio chiqish."},
+   {"q":"Korpus old panelidagi ko‘k USB portlar ishlamayapti, qora old portlar ishlaydi. Ehtimoliy sabab?","o":["USB 3.x header (19-pin) kabeli platadagi header’ga ulanmagan","USB 2.0 drayveri yo‘q","Videokarta nosoz","RAM kam"],"a":0,"e":"Old ko‘k portlar alohida 19-pin kabel bilan plataga ulanadi."}]
+  </script></div>
+
+  <h3>7-topshiriq. Laboratoriya kompyuterining port pasporti</h3>
+  <ul class="checklist">
+    <li data-pts="1">Orqa panelni suratga oldim va har bir portni raqamladim</li>
+    <li data-pts="1">Qo‘llanmadagi «Rear I/O» jadvali bilan har bir portning tezligini tasdiqladim</li>
+    <li data-pts="1">Ichki header’larni plata yozuvlari bo‘yicha topib, jadvalga yozdim (kamida 10 ta)</li>
+    <li data-pts="1">F_PANEL sxemasini qo‘llanmadan topib, simlar to‘g‘ri ulanganini tekshirdim</li>
+    <li data-pts="1">Bo‘sh header’lar (ishlatilmagan) ro‘yxatini tuzdim — kelajakdagi kengaytirish uchun</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Monitorni ona plataga ulash (diskret karta bor)</td><td>«No signal» yoki karta ishlatilmaydi</td><td>Monitor — videokarta chiqishiga</td></tr>
+    <tr><td>Portning tezligini faqat rangiga qarab aniqlash</td><td>Noto‘g‘ri xulosa, tezkor qurilma sekin portda</td><td>Qo‘llanmadagi Rear I/O jadvali</td></tr>
+    <tr><td>USB 3.x header’ni qiyshiq tiqish</td><td>Egilgan pinlar, old portlar ishlamaydi</td><td>Kalitni moslab, tekis bosish</td></tr>
+    <tr><td>ARGB va RGB ni almashtirish</td><td>LED kuyishi</td><td>5 V / 12 V ni plata yozuvidan tekshirish</td></tr>
+    <tr><td>F_PANEL simlarini «taxminan» ulash</td><td>Kompyuter yonmaydi yoki indikator ishlamaydi</td><td>Qo‘llanma sxemasi, LED larda «+» ni moslash</td></tr>
+    <tr><td>Clear CMOS ni ishlab turgan kompyuterda bosish</td><td>Kutilmagan qayta yuklanish, sozlamalar yo‘qoladi</td><td>Faqat o‘chiq kompyuterda va qo‘llanma bo‘yicha</td></tr>
+    <tr><td>Kabelni qiyshaytirib, simidan tortib chiqarish</td><td>Port bo‘shaydi, kontakt uziladi</td><td>Ulagichidan, to‘g‘ri chiziq bo‘yicha</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: mijozning ish stoli — har bir qurilmani eng mos portga</h3>
+    <p>Mijoz — videomontajchi. Kompyuterida diskret videokarta bor (2 × DisplayPort, 1 × HDMI). Ona plata orqa paneli — yuqoridagi simulyatordagi panel. Har bir qurilma uchun <b>eng mos</b> portni tanlang. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a03-boss">
+      <div class="a03-bl"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a03-bchk" type="button">:ik-tekshir: Rejani tekshirish</button></div>
+      <div class="fb a03-bfb"></div>
+    </div>
+  </div>
+<style>
+.a03-f .a03-modes{margin-bottom:8px}
+.a03-f .a03-sc{font:600 .86rem var(--f-mono);color:var(--text-2);margin-left:auto}
+.a03-f .a03-prompt{font:700 1rem var(--f-display);color:var(--accent);margin:4px 0 8px;min-height:1.4em}
+.a03-f .a03-svg{width:100%;height:auto;display:block;border-radius:10px}
+.a03-f .a03-mb{max-width:440px;margin:0 auto}
+.a03-f .a03-t{cursor:pointer;outline:none}
+.a03-f .a03-t:hover>*:first-child,.a03-f .a03-t:focus>*:first-child{filter:brightness(1.35)}
+.a03-f .a03-t.on>*{stroke:#FACC15;stroke-width:2.5}
+.a03-f .a03-t.ok>*:first-child{stroke:#34D399;stroke-width:3}
+.a03-f .a03-t.no>*:first-child{stroke:#FB7185;stroke-width:3}
+.a03-f .a03-info{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.93rem;min-height:48px}
+#a03-fp .a03-fpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center}
+#a03-fp .a03-wires{display:flex;flex-direction:column;gap:6px}
+#a03-fp .a03-wires button{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer;text-align:left}
+#a03-fp .a03-wires button.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.35)}
+#a03-fp .a03-wires i{display:inline-block;width:22px;height:8px;border-radius:4px}
+#a03-fp .a03-fhint{font-size:.85rem;color:var(--text-2);margin:8px 0 0}
+#a03-fp .a03-fsvg{width:100%;height:auto}
+#a03-fp .a03-pin{cursor:pointer}
+#a03-boss .a03-br{display:grid;grid-template-columns:1fr 230px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+#a03-boss select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .88rem var(--f-body)}
+#a03-boss .a03-br.ok select{border-color:var(--ok)} #a03-boss .a03-br.no select{border-color:var(--bad)}
+@media (max-width:640px){#a03-fp .a03-fpg{grid-template-columns:1fr}#a03-boss .a03-br{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var REAR={
+    fb:["BIOS Flashback tugmasi","BIOS ni maxsus USB portdagi fleshkadan, hatto protsessor va RAM siz ham yangilash imkonini beradi (barcha platalarda emas). Faqat qo‘llanma bo‘yicha!"],
+    cmos:["Clear CMOS tugmasi","BIOS/UEFI sozlamalarini zavod holatiga qaytaradi (masalan, muvaffaqiyatsiz overklokdan keyin). Kompyuter o‘chiq bo‘lishi kerak."],
+    ps2:["PS/2 kombinatsiyalangan port","Eski klaviatura (binafsha) yoki sichqoncha (yashil) uchun. Hot-plug emas."],
+    usb2:["USB 2.0 (Type-A, qora)","480 Mbit/s. Klaviatura, sichqoncha, printer, BIOS Flashback fleshkasi uchun."],
+    hdmi:["HDMI chiqishi","Integratsiyalashgan grafika videochiqishi (video + audio). Diskret karta bo‘lsa — monitor kartaga ulanadi."],
+    dp:["DisplayPort chiqishi","Integratsiyalashgan grafika uchun; qiyshiq kesilgan burchak, ko‘pincha qulfli kabel."],
+    usb5:["USB 3.2 Gen 1 (Type-A, ko‘k)","5 Gbit/s. Fleshka, tashqi HDD, veb-kamera."],
+    usb10:["USB 3.2 Gen 2 (Type-A, qizil)","10 Gbit/s. Tashqi SSD uchun mos. Rang ishlab chiqaruvchiga bog‘liq — qo‘llanma bilan tasdiqlang."],
+    usbc:["USB-C (USB 3.2 Gen 2x2, 20 Gbit/s — qo‘llanma bo‘yicha)","Eng tezkor tashqi SSD lar uchun. Shakl tezlikni bildirmaydi — bu panelda qo‘llanma 20 Gbit/s deb ko‘rsatgan."],
+    usb20c:["USB-C (USB 2.0 tezligida — qo‘llanma bo‘yicha)","Ba’zi platalarda USB-C port faqat 480 Mbit/s beradi: telefonni zaryadlash yoki oddiy qurilmalar uchun."],
+    lan:["RJ-45 (Ethernet, 2.5 Gbit/s)","Simli tarmoq. Yashil va sariq indikatorlar ulanish/faollikni ko‘rsatadi."],
+    wifi:["Wi-Fi/Bluetooth antenna ulagichlari","Tashqi antennalar burab ulanadi; antennasiz signal juda zaif."],
+    spdif:["S/PDIF optik chiqish","Raqamli audio kuchaytirgich yoki saundbar uchun."],
+    center:["Audio: markaziy / sabvufer (to‘q sariq)","5.1 va 7.1 tizimlarda."],
+    rear:["Audio: orqa karnaylar (qora)","5.1 va 7.1 tizimlarda."],
+    linein:["Audio: Line In (ko‘k)","Tashqi manbadan (pleer, mikser) kirish."],
+    side:["Audio: yon karnaylar (kulrang)","7.1 tizimlarda."],
+    lineout:["Audio: Line Out (yashil)","Asosiy karnay yoki quloqchin."],
+    mic:["Audio: Mic In (pushti)","Mikrofon kirishi."]
+  };
+  var INT={
+    eps:["EPS 12 V (8-pin, CPU_PWR / ATX12V)","Protsessor quvvati. Ulanmasa — tizim ishga tushmaydi."],
+    cpufan:["CPU_FAN (4-pin PWM)","Protsessor kuleri ventilyatori. BIOS shu ulagichdagi aylanishni nazorat qiladi."],
+    socket:["Protsessor soketi","LGA (pinlar platada) yoki PGA (pinlar protsessorda). Burchakdagi uchburchak — kalit belgisi."],
+    dimm:["DIMM slotlari (RAM)","Odatda 2 yoki 4 ta. Ikki modul uchun qo‘llanma tavsiya etgan slotlar (ko‘pincha A2/B2)."],
+    atx24:["24-pin ATX quvvat ulagichi","Ona plataning asosiy quvvati. Qulfi «chiq» etib yopilishi kerak."],
+    usb3h:["USB 3.x header (19-pin, ko‘k)","Korpus old panelidagi 5 Gbit/s USB-A portlar uchun. Kalit — o‘rtadagi bo‘rtiq."],
+    pcie:["PCIe x16 slot","Videokarta uchun. Yuqoridagisi odatda protsessorga ulangan to‘liq x16."],
+    m2:["M.2 slot","NVMe (yoki SATA) M.2 SSD uchun. Uchida mahkamlash vinti yoki qulf."],
+    pciex1:["PCIe x1 slot","Wi-Fi, tarmoq, ovoz kartalari kabi kichik kengaytirish platalari uchun."],
+    bat:["CMOS batareyasi (CR2032)","BIOS sozlamalari va soatni saqlaydi. Nominal 3 V."],
+    clr:["CLR_CMOS / JBAT1 jumper","Ikki pinni qisqa tutashtirib, BIOS sozlamalarini tiklash. Faqat o‘chiq kompyuterda."],
+    sata:["SATA portlari (7-pin)","2,5″/3,5″ disklar va optik diskovodlar ma’lumot kabeli uchun. «L» shakli — kalit."],
+    sysfan:["SYS_FAN / CHA_FAN (4-pin)","Korpus ventilyatorlari uchun."],
+    hdaudio:["HD_AUDIO / JAUD1","Old panel audio uyalari (quloqchin, mikrofon) kabeli. Bitta pin yo‘q — kalit."],
+    argb:["ARGB (3-pin, 5 V)","Manzilli yoritish: 5V, D (ma’lumot), bo‘sh, G. 12 V RGB bilan adashtirmang!"],
+    rgb:["RGB (4-pin, 12 V)","Oddiy RGB lenta: 12V, G, R, B."],
+    usb2h:["USB 2.0 header (9-pin)","Old panel qora USB portlari yoki ichki qurilmalar (masalan, AIO kuler, kartrider). Bitta pin yo‘q — kalit."],
+    fpanel:["F_PANEL / JFP1 (front panel)","Power va Reset tugmalari, quvvat va disk indikatorlari simlari."]
+  };
+  function finder(rootId, DB, id, label){
+    var root=document.getElementById(rootId); if(!root) return;
+    var ts=[].slice.call(root.querySelectorAll('.a03-t')), info=root.querySelector('.a03-info'), pr=root.querySelector('.a03-prompt'), sc=root.querySelector('.a03-sc'), mb=root.querySelectorAll('.a03-modes button');
+    var mode='l', q=[], qi=0, first=true, got=0;
+    ts.forEach(function(t){ t.setAttribute('tabindex','0'); t.setAttribute('role','button'); t.setAttribute('aria-label','ulagich'); });
+    function clear(){ ts.forEach(function(t){ t.classList.remove('on','ok','no'); }); }
+    function ask(){ if(qi>=q.length){ pr.innerHTML=':ik-kubok: Sinov tugadi: birinchi urinishda '+got+' / '+q.length+'.'; sc.textContent=got+' / '+q.length; score(id,got,q.length,label); return; } first=true; pr.innerHTML='Toping: <b>'+DB[q[qi]][0]+'</b>'; sc.textContent=(qi+1)+' / '+q.length+' · to‘g‘ri: '+got; }
+    function setMode(m){ mode=m; clear(); [].forEach.call(mb,function(b){ b.classList.toggle('primary',b.dataset.m===m); });
+      if(m==='l'){ pr.textContent='Portni bosing — nomi va vazifasi chiqadi.'; sc.textContent=''; info.textContent='Ulagich tanlanmagan.'; }
+      else { q=shuffle(Object.keys(DB)); qi=0; got=0; info.textContent='Toping va bosing. Xato bossangiz — bosgan ulagichingiz nomi ko‘rsatiladi.'; ask(); } }
+    function hit(t){ var k=t.dataset.k;
+      if(mode==='l'){ clear(); ts.forEach(function(x){ if(x.dataset.k===k) x.classList.add('on'); }); info.innerHTML='<b>'+DB[k][0]+'</b><br>'+DB[k][1]; return; }
+      if(qi>=q.length) return;
+      if(k===q[qi]){ ts.forEach(function(x){ if(x.dataset.k===k){ x.classList.remove('no'); x.classList.add('ok'); } }); if(first) got++; info.innerHTML=':ik-ok: To‘g‘ri — <b>'+DB[k][0]+'</b>. '+DB[k][1]; qi++; setTimeout(function(){ clear(); ask(); },650); }
+      else { first=false; t.classList.add('no'); info.innerHTML=':ik-xato: Bu — <b>'+DB[k][0]+'</b>. Yana urinib ko‘ring.'; setTimeout(function(){ t.classList.remove('no'); },700); }
+    }
+    ts.forEach(function(t){ t.addEventListener('click',function(){ hit(t); }); t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hit(t); } }); });
+    [].forEach.call(mb,function(b){ b.addEventListener('click',function(){ setMode(b.dataset.m); }); });
+    setMode('l');
+  }
+  finder('a03-rear',REAR,'a03-rear','Orqa panel portlari');
+  finder('a03-int',INT,'a03-int','Ichki ulagichlar');
+
+  /* ---------- F_PANEL ---------- */
+  var fp=document.getElementById('a03-fp');
+  if(fp){
+    var W=[{k:'hdd',t:'HDD LED (+ / −)',c:'#F59E0B',pins:[1,3]},{k:'pled',t:'POWER LED (+ / −)',c:'#22C55E',pins:[2,4]},{k:'rst',t:'RESET SW',c:'#60A5FA',pins:[5,7]},{k:'pwr',t:'POWER SW',c:'#F472B6',pins:[6,8]}];
+    var g=fp.querySelector('.a03-pins'), wires=fp.querySelector('.a03-wires'), ffb=fp.querySelector('.a03-ffb'), cur=null, asg={}, pinEl={};
+    var NS='http://www.w3.org/2000/svg';
+    for(var p=1;p<=10;p++){ var even=p%2===0, col=Math.ceil(p/2)-1, x=50+col*40, y=even?55:95;
+      var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',p===10?6:9); c.setAttribute('fill',p===10?'#14532D':'#CA8A04'); c.setAttribute('stroke',p===10?'#4ADE80':'#FDE68A'); c.setAttribute('stroke-dasharray',p===10?'3 3':'0');
+      var tx=document.createElementNS(NS,'text'); tx.setAttribute('x',x); tx.setAttribute('y',even?y-14:y+22); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('font-family','Fira Code,monospace'); tx.setAttribute('fill','#D1FAE5'); tx.textContent=p===10?'—':String(p);
+      g.appendChild(c); g.appendChild(tx);
+      if(p!==10&&p!==9){ c.setAttribute('class','a03-pin'); c.dataset.p=p; pinEl[p]=c; (function(pp,cc){ cc.addEventListener('click',function(){ pin(pp); }); })(p,c); }
+      else if(p===9){ c.setAttribute('fill','#57534E'); }
+    }
+    function paint(){ Object.keys(pinEl).forEach(function(p){ var w=asg[p]; pinEl[p].setAttribute('fill',w?W.filter(function(x){return x.k===w;})[0].c:'#CA8A04'); }); }
+    function pin(p){ if(!cur){ ffb.className='fb a03-ffb show no'; ffb.innerHTML='Avval chapdan simni tanlang.'; return; }
+      var mine=Object.keys(asg).filter(function(k){return asg[k]===cur;});
+      if(asg[p]===cur){ delete asg[p]; } else { if(mine.length>=2) delete asg[mine[0]]; asg[p]=cur; }
+      paint(); ffb.className='fb a03-ffb'; }
+    W.forEach(function(w){ var b=el('button','','<i style="background:'+w.c+'"></i>'+w.t); b.type='button'; b.addEventListener('click',function(){ cur=w.k; [].forEach.call(wires.children,function(x){x.classList.remove('on');}); b.classList.add('on'); }); wires.appendChild(b); });
+    fp.querySelector('.a03-fchk').addEventListener('click',function(){
+      var ok=0; W.forEach(function(w){ var mine=Object.keys(asg).filter(function(k){return asg[k]===w.k;}).map(Number).sort(); if(mine.length===2&&mine[0]===w.pins[0]&&mine[1]===w.pins[1]) ok++; });
+      ffb.className='fb a03-ffb show '+(ok===4?'ok':'no');
+      ffb.innerHTML=ok===4?':ik-ok: Hammasi to‘g‘ri! HDD LED — 1(+)/3(−), POWER LED — 2(+)/4(−), RESET — 5/7, POWER SW — 6/8. 9-pin (+5 V) bo‘sh qoladi, 10-pin — kalit (yo‘q).':':ik-xato: To‘g‘ri ulangan simlar: '+ok+' / 4. Eslatma: LED lar — chap ustunlarda, «+» birinchi pinda; tugmalar — o‘rta ustunlarda (5/7 va 6/8).';
+      score('a03-fp',ok,4,'F_PANEL ulanishi');
+    });
+    fp.querySelector('.a03-frst').addEventListener('click',function(){ asg={}; paint(); ffb.className='fb a03-ffb'; });
+  }
+
+  /* ---------- Boss ---------- */
+  var OPTS=["— port tanlang —","Videokarta DisplayPort","Ona plata HDMI","USB 2.0 (qora)","USB 3.2 Gen 1 (ko‘k)","USB 3.2 Gen 2 (qizil)","USB-C 20 Gbit/s","USB-C (USB 2.0)","RJ-45","Audio: yashil","Audio: pushti","Audio: ko‘k","S/PDIF optik"];
+  var DEV=[
+    ["Asosiy 4K monitor (DisplayPort kabeli)","Videokarta DisplayPort","Monitor — diskret karta chiqishiga."],
+    ["Tashqi NVMe SSD qutisi (USB-C, 20 Gbit/s)","USB-C 20 Gbit/s","Eng tez port — eng tez qurilmaga."],
+    ["Montaj uchun tashqi SATA SSD (USB-A, 10 Gbit/s)","USB 3.2 Gen 2 (qizil)","10 Gbit/s qurilma — 10 Gbit/s portga."],
+    ["Simli Internet (provayderdan patch-kord)","RJ-45","Simli tarmoq — RJ-45."],
+    ["Studiya mikrofoni (3,5 mm)","Audio: pushti","Mikrofon — Mic In."],
+    ["Monitor karnaylari / quloqchin (3,5 mm)","Audio: yashil","Line Out — yashil."],
+    ["Saundbar (optik kabel)","S/PDIF optik","Raqamli optik audio."],
+    ["Simli klaviatura","USB 2.0 (qora)","Sekin qurilma — tez portlarni band qilmaydi."]
+  ];
+  var bw=document.getElementById('a03-boss');
+  if(bw){
+    var bl=bw.querySelector('.a03-bl'), bfb=bw.querySelector('.a03-bfb'), rows=[];
+    DEV.forEach(function(d){ var r=el('div','a03-br'); r.appendChild(el('div','',d[0])); var s=el('select'); s.setAttribute('aria-label',d[0]); OPTS.forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); bl.appendChild(r); rows.push([r,s,d]); });
+    bw.querySelector('.a03-bchk').addEventListener('click',function(){
+      var g=0, used={}, dup=false, msg=[];
+      rows.forEach(function(x){ var v=x[1].value; if(v!==OPTS[0]){ if(used[v]&&v!=="USB 2.0 (qora)") dup=true; used[v]=1; } var ok=v===x[2][1]; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else msg.push(x[2][0]+' → '+x[2][1]+' ('+x[2][2]+')'); });
+      bfb.className='fb a03-bfb show '+(g===DEV.length?'ok':'no');
+      bfb.innerHTML=(g===DEV.length?':ik-kubok: Ideal reja! Har bir qurilma o‘z tezligi va vazifasiga mos portda.':':ik-xato: To‘g‘ri: '+g+' / '+DEV.length+'.<br>'+msg.join('<br>'))+(dup?'<br>:ik-ogoh: Bitta portga ikki qurilma tanlangan — jismonan mumkin emas.':'');
+      score('a03-boss',g,DEV.length,'Boss: portlar rejasi');
+    });
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"USB 3.2 Gen 1 portining maksimal tezligi?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","20 Gbit/s"],"a":0,"e":"Gen 1 = 5 Gbit/s (eski nomi USB 3.0)."},
+   {"q":"Qaysi ichki ulagich protsessorni quvvat bilan ta’minlaydi?","o":["EPS 8-pin (CPU_PWR)","SATA","HD_AUDIO","F_PANEL"],"a":0,"e":"EPS 12 V — protsessor VRM i uchun."},
+   {"q":"F_PANEL da qaysi simlar uchun qutb (+/−) muhim?","o":["PWR_LED va HDD_LED","PWR_SW va RESET_SW","Hammasi uchun","Hech biri uchun"],"a":0,"e":"LED — diod, bir yo‘nalishda o‘tkazadi; tugmalar esa oddiy kontakt."},
+   {"q":"Ona plata HDMI porti ishlashi uchun nima kerak?","o":["Protsessorda integratsiyalashgan grafika bo‘lishi","Diskret videokarta","Wi-Fi moduli","USB 3.x header"],"a":0,"e":"Plata video chiqishlari protsessorning grafika yadrosidan signal oladi."},
+   {"q":"3-pin header yonida «5V D G» yozuvi bor. Bu nima?","o":["ARGB (manzilli yoritish) header’i","Ventilyator header’i","12 V RGB header","CMOS jumper"],"a":0,"e":"5V, Data, Ground — manzilli RGB."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ona plata orqa panelida qanday portlar bo‘ladi?</summary><p>USB-A va USB-C (turli avlodlar), HDMI/DisplayPort, RJ-45, audio uyalar va S/PDIF, ba’zan PS/2, Wi-Fi antenna ulagichlari, BIOS Flashback va Clear CMOS tugmalari.</p></details>
+    <details class="qa"><summary>USB avlodlarini va tezliklarini ayting.</summary><p>USB 2.0 — 480 Mbit/s; USB 3.2 Gen 1 — 5 Gbit/s; Gen 2 — 10 Gbit/s; Gen 2x2 — 20 Gbit/s (faqat USB-C); USB4 — 40 Gbit/s.</p></details>
+    <details class="qa"><summary>Nima uchun port tezligini faqat rangiga qarab aniqlash yetarli emas?</summary><p>Ranglar standart emas va ishlab chiqaruvchiga bog‘liq; USB-C shakli tezlikni bildirmaydi. Aniq ma’lumot — qo‘llanmaning Rear I/O jadvali va panel yozuvlari.</p></details>
+    <details class="qa"><summary>Ona plata video chiqishlari qachon ishlamaydi?</summary><p>Protsessorda integratsiyalashgan grafika bo‘lmasa (masalan, Intel F modellari, ko‘p AM4 Ryzen’lar) yoki diskret karta o‘rnatilib, BIOS da integratsiyalashgan grafika o‘chirilgan bo‘lsa.</p></details>
+    <details class="qa"><summary>Audio uyalar rang kodini ayting.</summary><p>Yashil — Line Out, pushti — mikrofon, ko‘k — Line In, to‘q sariq — markaz/sabvufer, qora — orqa, kulrang — yon karnaylar.</p></details>
+    <details class="qa"><summary>Asosiy ichki header’larni sanab, vazifasini ayting.</summary><p>24-pin ATX va EPS — quvvat; CPU_FAN, SYS_FAN — ventilyatorlar; USB 2.0/3.x/USB-C header’lar — old panel portlari; HD_AUDIO — old audio; F_PANEL — tugmalar va LED lar; SATA, M.2 — disklar; RGB/ARGB — yoritish; CLR_CMOS — sozlamalarni tiklash.</p></details>
+    <details class="qa"><summary>RGB va ARGB header’lari farqi va xavfi nimada?</summary><p>RGB — 4-pin, 12 V, butun lenta bir rangda; ARGB — 3-pin, 5 V, har bir LED alohida boshqariladi. 5 V qurilmani 12 V ga ulash uni kuydirishi mumkin.</p></details>
+    <details class="qa"><summary>Front panel simlarini qanday to‘g‘ri ulaysiz?</summary><p>Qo‘llanmadagi F_PANEL/JFP1 sxemasi bo‘yicha: tugmalar (PWR_SW, RESET_SW) qutbsiz, LED larda rangli sim — «+». Kompyuter tarmoqdan uzilgan holda ulanadi.</p></details>
+    <details class="qa"><summary>Port nosozligini qanday aniqlaysiz?</summary><p>Boshqa qurilma va kabel bilan sinash, Device Manager’da xato belgilari, port ichini chiroq bilan ko‘rish (egilgan kontakt, chang), boshqa portda shu qurilmani tekshirish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«USB interfeysi va USB qurilmalarining rivojlanishi»</b> (2 soat) va <b>«HDMI, DisplayPort va boshqa video interfeyslar»</b> (4 soat). Variantingiz bo‘yicha 3–4 sahifalik tahliliy ish, solishtirish jadvali va o‘z kompyuteringiz misolida amaliy qism tayyorlang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["USB 1.1 dan USB4 gacha: avlodlar, tezliklar va nomlanish chalkashligi (USB 3.0 → 3.1 Gen 1 → 3.2 Gen 1); jadval va xulosa.",
+   "USB ulagich shakllari (A, B, mini, micro, C): tarixi, afzalliklari, mexanik chidamliligi; uyingizdagi qurilmalar inventari.",
+   "USB Power Delivery: USB-C orqali quvvat uzatish, zaryadlovchi va kabel tanlash qoidalari.",
+   "HDMI avlodlari: o‘tkazuvchanlik, qo‘llab-quvvatlanadigan ruxsat va chastotalar, ARC/eARC; televizor va monitor misolida.",
+   "DisplayPort: avlodlari, MST (bir kabeldan bir nechta monitor), qulfli ulagich; o‘yin monitorlari uchun ahamiyati.",
+   "VGA va DVI: analog va raqamli signal farqi, adapterlar (DVI-D → HDMI, DP → VGA) va ularning cheklovlari.",
+   "USB-C orqali video (DisplayPort Alt Mode) va Thunderbolt: noutbukni bitta kabel bilan monitorga ulash.",
+   "Ona plata orqa panelini tanlash mezonlari: videomontajchi, geymer va ofis xodimi uchun uchta plata solishtiruvi.",
+   "Audio interfeyslar: 3,5 mm analog, S/PDIF optik va koaksial, HDMI orqali audio; uy kinoteatrini kompyuterga ulash sxemasi.",
+   "Ethernet portlari: 1G, 2.5G va 10G; kabel kategoriyalari (Cat5e, Cat6, Cat6a) va port indikatorlari ma’nosi.",
+   "Ichki USB header’lar (USB 2.0, USB 3.x 19-pin, USB-C Key-A): korpus va plata mosligini tekshirish, adapterlar.",
+   "Portlar nosozliklari: bo‘shagan USB/HDMI, egilgan pin, oksidlanish; diagnostika va ta’mirlash usullari bo‘yicha qo‘llanma."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq yoritilgan, texnik ma’lumotlar to‘g‘ri</td><td>2</td></tr>
+    <tr><td>Solishtirish jadvali (avlod, tezlik, ulagich, qo‘llanish)</td><td>1</td></tr>
+    <tr><td>O‘z kompyuteri yoki uy qurilmalari misolidagi amaliy qism (surat bilan)</td><td>1</td></tr>
+    <tr><td>Manbalar (rasmiy spetsifikatsiya yoki ishlab chiqaruvchi qo‘llanmasi) ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Shakl, rang, yozuv</b>Rang — maslahat, yozuv va qo‘llanma — dalil.</div>
+    <div><b>USB tezliklari</b>480 Mbit/s → 5 → 10 → 20 → 40 Gbit/s; USB-C — shakl, tezlik emas.</div>
+    <div><b>Video qayerga?</b>Diskret karta bo‘lsa — monitor kartaga. Plata video chiqishlari integratsiyalashgan grafika uchun.</div>
+    <div><b>Audio rang kodi</b>Yashil — chiqish, pushti — mikrofon, ko‘k — kirish.</div>
+    <div><b>Ichki header’lar</b>24-pin, EPS, CPU_FAN, USB, HD_AUDIO, F_PANEL, SATA, M.2 — plata yozuvi bo‘yicha.</div>
+    <div><b>5 V ≠ 12 V</b>ARGB va RGB ni adashtirmang.</div>
+    <div><b>F_PANEL</b>Tugmalar qutbsiz, LED larda «+» muhim; sxema — qo‘llanmada.</div>
+    <div><b>Eng mos port</b>Tez qurilma — tez portga, sekin qurilma — USB 2.0 ga.</div>
+  </div>
+</section>

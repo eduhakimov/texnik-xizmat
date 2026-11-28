@@ -1,0 +1,419 @@
+<!--meta
+{
+  "lead": "Windows o‘rnatildi, drayverlar joyida — endi kompyuter «ishchi» bo‘lishi uchun dasturlar kerak: arxivator, media pleyer, ekran yozish, audio va grafik muharrirlar, diagnostika utilitalari. Bugun dasturni <b>xavfsiz manbadan</b> olish, uning butunligini <b>SHA-256</b> bilan tekshirish, jim (silent) o‘rnatish kalitlari va <b>winget</b> paket menejeri yordamida butun laboratoriyani bitta skript bilan jihozlashni o‘rganasiz.",
+  "goals": [
+    "dasturiy ta’minot litsenziya turlarini (freeware, open source, trial, tijoriy) farqlab, qonuniy manbani tanlay olasiz",
+    "o‘rnatuvchi faylning raqamli imzosi va SHA-256 xeshini tekshira olasiz",
+    "o‘rnatuvchi turiga (MSI, Inno Setup, NSIS, MSIX) qarab jim o‘rnatish kalitini tanlay olasiz",
+    "winget bilan dastur qidirish, o‘rnatish, yangilash, o‘chirish, eksport va import qila olasiz",
+    "o‘rnatilgan dasturlarni sozlay olasiz: standart ilovalar, avtoyuklash, yangilanishlar",
+    "laboratoriya uchun dasturlar to‘plamini avtomatik o‘rnatish skriptini tuza olasiz"
+  ],
+  "z": "Bitta skript — yigirma kompyuter",
+  "pyto": "Dasturni hech qachon «qidiruvdagi birinchi havola»dan yuklamang. Ishonchli yo‘llar: ishlab chiquvchining rasmiy sayti, Microsoft Store yoki <b>winget</b> (paket manifestida rasmiy havola va xesh yozilgan)."
+}
+-->
+<div class="hook"><b class="q">20 ta kompyuterga 8 ta dasturni o‘rnatish qancha vaqt oladi?</b><p>Kafedra multimedia laboratoriyasiga 20 ta yangi kompyuter keldi. Har biriga arxivator, VLC, OBS Studio, Audacity, Krita, Blender, HandBrake va HWiNFO kerak. Qo‘lda: saytga kirish, yuklash, «Next-Next-Finish», reklama belgilarini olib tashlash… — har bir dastur uchun 3–5 daqiqa, jami bir necha ish kuni. <b>winget</b> bilan esa bitta skript har bir kompyuterda o‘zi ishlaydi, usta faqat natijani tekshiradi. Ustiga-ustak, «crack» qilingan nusxalar orqali kiradigan zararli dasturlar xavfi ham yo‘qoladi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="10 ta atama"><script type="application/json">
+  [
+   {"t":"Freeware va open source","d":"Freeware — bepul, lekin kodi yopiq bo‘lishi mumkin. Open source — ochiq kodli, litsenziyasi (GPL, MIT va h.k.) foydalanish va tarqatish shartlarini belgilaydi."},
+   {"t":"Trial va tijoriy litsenziya","d":"Trial — vaqt yoki imkoniyat bilan cheklangan sinov nusxasi. Tijoriy — sotib olinadigan yoki obuna asosidagi litsenziya."},
+   {"t":"O‘rnatuvchi (installer)","d":"Dastur fayllarini nusxalab, reestr, yorliqlar va xizmatlarni sozlovchi dastur: MSI, EXE (Inno Setup, NSIS, InstallShield), MSIX."},
+   {"t":"Jim o‘rnatish (silent install)","d":"Hech qanday oyna va savolsiz, buyruq kalitlari bilan o‘rnatish: msiexec /qn, /VERYSILENT, /S. Ommaviy o‘rnatishning asosi."},
+   {"t":"Portable dastur","d":"O‘rnatishsiz ishlaydigan dastur: papkadan yoki fleshkadan ishga tushadi, tizimda iz qoldirmaydi (yoki kam qoldiradi)."},
+   {"t":"winget","d":"Windows Paket Menejeri: dasturlarni buyruq satridan qidirish, o‘rnatish, yangilash va o‘chirish. App Installer tarkibida keladi."},
+   {"t":"Paket ID","d":"winget’dagi dasturning noyob nomi: masalan, VideoLAN.VLC, 7zip.7zip. -e (--exact) kaliti aynan shu ID ni tanlaydi."},
+   {"t":"SHA-256 xesh","d":"Faylning 64 belgili «barmoq izi». Bitta bayt o‘zgarsa ham xesh butunlay o‘zgaradi — yuklangan fayl buzilmagan va almashtirilmaganini tekshirish usuli."},
+   {"t":"Raqamli imzo","d":"Faylni kim chiqargani va o‘zgartirilmaganini tasdiqlovchi sertifikat imzosi. Fayl → Properties → Digital Signatures."},
+   {"t":"Scope: user / machine","d":"O‘rnatish doirasi: faqat joriy foydalanuvchi uchun yoki kompyuterdagi barcha foydalanuvchilar uchun (administrator huquqi kerak)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ish tartibi" data-sub="Laboratoriya">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Qo‘shimcha dasturiy ta’minotni qonuniy va xavfsiz manbalardan tanlash, butunligini tekshirish, qo‘lda va avtomatik (jim, winget) usullarda o‘rnatish, yangilash, o‘chirish hamda foydalanuvchi ehtiyojiga mos sozlash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 kompyuter yoki VM; App Installer (winget), Microsoft Store; PowerShell (administrator); o‘rnatiladigan dasturlar: 7-Zip, VLC, OBS Studio, Audacity, Krita, Blender, HandBrake, HWiNFO (barchasi bepul); tiklash nuqtasi uchun tizim himoyasi yoqilgan bo‘lsin.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Xavfsizlik texnikasi</span><p><b>1.</b> Faqat rasmiy manbalar: ishlab chiquvchi sayti, Microsoft Store, winget. «Crack», «keygen», «aktivator» — qonunga zid va zararli dasturlarning asosiy tarqalish yo‘li. <b>2.</b> O‘rnatishdan oldin raqamli imzo va (sayt e’lon qilgan bo‘lsa) SHA-256 xeshni tekshiring. <b>3.</b> O‘rnatuvchida «Custom / Advanced» ni tanlab, qo‘shimcha taklif qilingan dasturlar (brauzer paneli, «optimizator») belgisini olib tashlang. <b>4.</b> Ko‘p dastur o‘rnatishdan oldin tiklash nuqtasi yarating. <b>5.</b> Administrator huquqini faqat kerak bo‘lganda bering — UAC oynasida dastur nomi va nashriyotchisini o‘qing.</p></div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Litsenziya turlari va o‘rnatuvchi turlari jadvalini o‘rganing (10 daqiqa).</li>
+    <li>Namunaviy topshiriq 1: bitta dasturni qo‘lda, imzo va xesh tekshiruvi bilan o‘rnating.</li>
+    <li>Namunaviy topshiriq 2: winget bilan dasturlarni qidiring, o‘rnating, yangilang; eksport faylini yarating.</li>
+    <li>Namunaviy topshiriq 3: o‘rnatilgan dasturlarni sozlang (standart ilovalar, avtoyuklash).</li>
+    <li>winget buyruq quruvchisida 4 ta topshiriqni bajaring; mustaqil topshiriqlar (7 ta) va Boss level.</li>
+    <li>Hisobotni tayyorlab, Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul; o‘rnatilgan dasturlar jadvali: nomi, litsenziya turi, manba, o‘rnatish usuli</li>
+    <li data-pts="1">Bitta dastur uchun Get-FileHash natijasi va rasmiy xesh bilan solishtirish; raqamli imzo ekran rasmi</li>
+    <li data-pts="1">winget buyruqlari va natijalari (install, list, upgrade, export) — ekran rasmlari</li>
+    <li data-pts="1">Laboratoriya to‘plamini o‘rnatish skripti (.ps1 yoki .cmd) va eksport JSON fayli</li>
+    <li data-pts="1">Sozlash: standart ilovalar va avtoyuklash o‘zgarishlari; xulosa (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">14.1-jadval. O‘rnatuvchi turlari va jim o‘rnatish kalitlari</div>
+  <table><thead><tr><th>O‘rnatuvchi turi</th><th>Qanday tanish mumkin</th><th>Jim o‘rnatish</th></tr></thead><tbody>
+    <tr><td>MSI (Windows Installer)</td><td>.msi kengaytma</td><td><code>msiexec /i dastur.msi /qn /norestart</code></td></tr>
+    <tr><td>Inno Setup</td><td>.exe; oynada «Inno Setup» uslubi, <code>/?</code> bilan yordam</td><td><code>setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code></td></tr>
+    <tr><td>NSIS (Nullsoft)</td><td>.exe; ko‘p ochiq kodli dasturlar</td><td><code>setup.exe /S</code> (katta S harfi!)</td></tr>
+    <tr><td>InstallShield</td><td>.exe; korporativ dasturlarda</td><td><code>setup.exe /s</code> (MSI asosida bo‘lsa: <code>/s /v"/qn"</code>)</td></tr>
+    <tr><td>MSIX / APPX</td><td>.msix, .appx</td><td><code>Add-AppxPackage .\ilova.msix</code></td></tr>
+    <tr><td>Portable</td><td>.zip yoki bitta .exe</td><td>papkaga ochish, yorliq yaratish</td></tr>
+  </tbody></table></div>
+  <p>Kalitlar ishlab chiquvchiga qarab farq qilishi mumkin, shuning uchun har doim dastur hujjatini yoki <code>setup.exe /?</code> yordamini tekshiring. <b>winget</b> esa bu ishni o‘zi bajaradi: paket manifestida o‘rnatuvchi turi, jim kalitlari, rasmiy yuklash havolasi va SHA-256 xeshi yozilgan — winget faylni yuklab, xeshini tekshiradi va mos kalit bilan o‘rnatadi.</p>
+  <div class="table-wrap"><div class="cap">14.2-jadval. winget’ning asosiy buyruqlari</div>
+  <table><thead><tr><th>Vazifa</th><th>Buyruq</th></tr></thead><tbody>
+    <tr><td>Qidirish</td><td><code>winget search vlc</code></td></tr>
+    <tr><td>Paket haqida ma’lumot</td><td><code>winget show --id VideoLAN.VLC</code></td></tr>
+    <tr><td>Aniq ID bilan jim o‘rnatish</td><td><code>winget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements</code></td></tr>
+    <tr><td>O‘rnatilganlar ro‘yxati</td><td><code>winget list</code></td></tr>
+    <tr><td>Yangilanishi bor dasturlar / hammasini yangilash</td><td><code>winget upgrade</code> / <code>winget upgrade --all --silent</code></td></tr>
+    <tr><td>O‘chirish</td><td><code>winget uninstall --id VideoLAN.VLC -e</code></td></tr>
+    <tr><td>To‘plamni faylga eksport / fayldan import</td><td><code>winget export -o lab.json</code> / <code>winget import -i lab.json</code></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"NSIS o‘rnatuvchisi uchun jim kalit /s (kichik harf) ham ishlaydi.","a":false,"e":"NSIS’da kalit katta harfda: /S. Kichik /s e’tiborsiz qoldiriladi va oynalar chiqadi."},
+   {"s":"winget o‘rnatishdan oldin yuklangan faylning xeshini manifestdagi bilan solishtiradi.","a":true,"e":"Xesh mos kelmasa, o‘rnatish to‘xtatiladi — bu almashtirilgan fayllardan himoya."},
+   {"s":"Freeware dastur har doim ochiq kodli bo‘ladi.","a":false,"e":"Bepul bo‘lish va ochiq kodli bo‘lish — turli tushunchalar."},
+   {"s":"winget install da -e kaliti ID ning aniq mos kelishini talab qiladi.","a":true,"e":"Aks holda nomi o‘xshash boshqa paket tanlanishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Dasturlarni o‘rnatish" data-sub="14.1-mavzu">
+  <h2>Qo‘shimcha dasturiy ta’minotlarni o‘rnatish va sozlash</h2>
+  <p class="lead-p">Uch bosqich: bitta dasturni «qo‘lda, lekin to‘g‘ri», keyin winget bilan avtomatik, oxirida sozlash. So‘ng buyruq quruvchida laboratoriya to‘plamini yig‘asiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Qo‘lda xavfsiz o‘rnatish (7-Zip misolida)</h3>
+  <ol class="steps">
+    <li><div class="st-title">Rasmiy manba</div><p>Ishlab chiquvchining rasmiy saytiga manzilni o‘zingiz yozib kiring (reklama havolalari orqali emas). Tizimingizga mos versiyani (64-bit, x64 yoki ARM64) tanlang.</p></li>
+    <li><div class="st-title">Raqamli imzo</div><p>Yuklangan fayl → o‘ng tugma → Properties → <b>Digital Signatures</b>: imzo egasi ishlab chiquvchi bilan mosmi? Imzo yo‘q bo‘lsa, ochiq kodli dasturlarda bu uchrashi mumkin — u holda xeshni tekshirish ayniqsa muhim.</p></li>
+    <li><div class="st-title">SHA-256 xesh</div><p>PowerShell’da xeshni hisoblang va saytdagi (yoki winget manifestidagi) qiymat bilan solishtiring:</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Windows PowerShell</span></div><pre>PS&gt; Get-FileHash .\Downloads\7z-x64.exe -Algorithm SHA256
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          (64 ta o‘n oltilik belgi)                                              C:\Users\...\7z-x64.exe</pre></div></li>
+    <li><div class="st-title">O‘rnatish</div><p>Ishga tushiring, UAC oynasida nashriyotchini o‘qing. O‘rnatish papkasini tekshiring (odatda <code>C:\Program Files\…</code>). Boshqa dasturlarda «Custom» rejimni tanlab, keraksiz komponent va takliflarni o‘chiring.</p></li>
+    <li><div class="st-title">Birinchi sozlash</div><p>7-Zip File Manager → Tools → Options → <b>7-Zip</b> varag‘i: kontekst menyusiga qo‘shish; <b>System</b> varag‘i: kerakli arxiv turlarini 7-Zip bilan bog‘lash (administrator sifatida ishga tushirilgan bo‘lsa).</p></li>
+    <li><div class="st-title">Tekshirish</div><p>Sozlamalar → Ilovalar → O‘rnatilgan ilovalar: dastur ro‘yxatda, versiyasi va nashriyotchisi to‘g‘ri. Sinov arxivini yarating va oching.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. winget bilan avtomatlashtirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">winget bormi?</div><p>PowerShell’da <code>winget --version</code>. Buyruq topilmasa — Microsoft Store’dan <b>App Installer</b> ni o‘rnating yoki yangilang. Birinchi ishga tushishda manba shartlarini qabul qilish so‘ralishi mumkin.</p></li>
+    <li><div class="st-title">Qidirish va tekshirish</div><p><code>winget search obs</code> → natijalarda <b>Id</b> va <b>Source</b> ustunlariga qarang. <code>winget show --id OBSProject.OBSStudio</code> — nashriyotchi, rasmiy sayt, litsenziya va o‘rnatuvchi havolasi.</p></li>
+    <li><div class="st-title">Jim o‘rnatish</div><p>Administrator PowerShell’da: <code>winget install --id OBSProject.OBSStudio -e --silent --accept-package-agreements --accept-source-agreements</code>. Barcha foydalanuvchilar uchun kerak bo‘lsa <code>--scope machine</code> qo‘shing (har bir paket buni qo‘llab-quvvatlamasligi mumkin — xabarni o‘qing).</p></li>
+    <li><div class="st-title">Yangilash va ro‘yxat</div><p><code>winget upgrade</code> — yangilanishi borlar; <code>winget upgrade --all --silent</code> — hammasini yangilash. <code>winget list</code> — o‘rnatilganlar (winget orqali o‘rnatilmaganlari ham ko‘rinadi).</p></li>
+    <li><div class="st-title">Laboratoriya «retsepti»</div><p>Namunaviy kompyuterda: <code>winget export -o D:\lab.json</code>. Boshqa kompyuterlarda: <code>winget import -i D:\lab.json --accept-package-agreements --accept-source-agreements</code>. Natija — bir xil dasturlar to‘plami.</p></li>
+  </ol>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>winget paketlari ID si ko‘pincha «Nashriyotchi.Dastur» ko‘rinishida bo‘ladi: <code>VideoLAN.VLC</code>, <code>BlenderFoundation.Blender</code>. Lekin bu qoida emas (<code>7zip.7zip</code>). Shuning uchun ID ni taxmin qilmang — <code>winget search</code> bilan aniqlang. Yangi kompyuter sinfi uchun skript yozishdan oldin har bir ID ni bir marta tekshirib qo‘ying.</p></div>
+
+  <h3>Namunaviy topshiriq 3. O‘rnatilgandan keyingi sozlash</h3>
+  <div class="table-wrap"><div class="cap">14.3-jadval. Tipik sozlashlar</div>
+  <table><thead><tr><th>Nima</th><th>Qayerda</th><th>Multimedia laboratoriyasi uchun misol</th></tr></thead><tbody>
+    <tr><td>Standart ilovalar</td><td>Sozlamalar → Ilovalar → Standart ilovalar</td><td>.mp4, .mkv → VLC; .7z, .zip → 7-Zip</td></tr>
+    <tr><td>Avtoyuklash</td><td>Task Manager → Startup apps</td><td>keraksiz yangilagich va «yordamchi»larni Disabled</td></tr>
+    <tr><td>Dastur ichki sozlamalari</td><td>dasturning Settings / Preferences</td><td>OBS: yozuv papkasi D:\Video, format, apparat kodlovchi; Audacity: loyiha papkasi</td></tr>
+    <tr><td>Yangilanishlar</td><td>winget upgrade yoki dasturning o‘zi</td><td>haftalik <code>winget upgrade --all --silent</code></td></tr>
+    <tr><td>Keraksiz dasturni o‘chirish</td><td>Sozlamalar → Ilovalar yoki <code>winget uninstall</code></td><td>sinov (trial) muddati tugagan dasturlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: winget buyruq quruvchisi</h3>
+  <p>Katalogdan paketlarni belgilang, kalitlarni tanlang — quruvchi tayyor skriptni yozadi. Pastdagi to‘rtta topshiriq «Tekshirish» bosilganda joriy holat bo‘yicha baholanadi (bajarilganlari saqlanib qoladi). Eslatma: ID’lar namunaviy; haqiqiy skriptdan oldin ularni <code>winget search</code> bilan tasdiqlang.</p>
+  <div class="card" id="a14-wg">
+    <style>
+      #a14-wg .a14-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      @media (max-width:640px){#a14-wg .a14-g{grid-template-columns:minmax(0,1fr)}}
+      #a14-wg .a14-p{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);cursor:pointer;font-size:.9rem}
+      #a14-wg .a14-p small{display:block;color:var(--text-2);font-family:var(--f-mono);font-size:.78rem}
+      #a14-wg .a14-p.on{border-color:var(--accent);background:rgba(74,222,128,.08)}
+      #a14-wg .a14-fl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-family:var(--f-mono);font-size:.85rem}
+      #a14-wg .a14-fl label{display:flex;gap:5px;align-items:center;cursor:pointer}
+      #a14-wg .a14-out{background:#012456;color:#E6EDF3;border-radius:10px;padding:10px 12px;font:12.5px/1.6 var(--f-mono);white-space:pre-wrap;word-break:break-all;min-height:60px;margin:0}
+      #a14-wg .a14-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+      #a14-wg .a14-task{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+      #a14-wg .a14-task ul{margin:6px 0 0;padding:0}
+      #a14-wg .a14-task li{list-style:none;margin:3px 0}
+      #a14-wg .a14-task li:before{content:"○ "}
+      #a14-wg .a14-task li.ok{color:var(--ok)}
+      #a14-wg .a14-task li.ok:before{content:"✓ "}
+      #a14-wg .a14-msg{margin-top:8px;font-size:.92rem;line-height:1.5}
+    </style>
+    <h4 style="margin-top:0">:ik-terminal: Paketlar katalogi</h4>
+    <div class="a14-g"></div>
+    <div class="a14-fl">
+      <label><input type="checkbox" data-f="e"> -e (--exact)</label>
+      <label><input type="checkbox" data-f="silent"> --silent</label>
+      <label><input type="checkbox" data-f="pa"> --accept-package-agreements</label>
+      <label><input type="checkbox" data-f="sa"> --accept-source-agreements</label>
+      <label><input type="checkbox" data-f="mach"> --scope machine</label>
+    </div>
+    <div class="a14-row" style="margin-top:0"><label><input type="radio" name="a14-m" value="ps" checked> PowerShell skript</label><label><input type="radio" name="a14-m" value="json"> winget import uchun JSON</label></div>
+    <pre class="a14-out" style="margin-top:8px"></pre>
+    <div class="a14-row"><button class="btn sm primary a14-chk" type="button">:ik-tekshir: Tekshirish</button><button class="btn sm a14-cp" type="button">:ik-hujjat: Nusxa olish</button><button class="btn sm a14-clr" type="button">:ik-takror: Tozalash</button><span class="a14-sc" style="margin-left:auto;font-family:var(--f-mono)">0 / 4</span></div>
+    <div class="a14-msg"></div>
+    <div class="a14-task"><b>Topshiriqlar</b><ul>
+      <li data-t="t1">Faqat VLC uchun to‘liq jim va savolsiz buyruq (aniq ID + --silent + ikkala --accept kaliti)</li>
+      <li data-t="t2">Multimedia laboratoriyasi to‘plami: 7-Zip, VLC, OBS Studio, Audacity, Krita, Blender, HandBrake, HWiNFO — ortiqchasiz, jim va savolsiz</li>
+      <li data-t="t3">Xuddi shu to‘plam — barcha foydalanuvchilar uchun (--scope machine)</li>
+      <li data-t="t4">Shu to‘plamdan winget import uchun JSON fayl tuzing</li>
+    </ul></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-wg'); if(!w) return;
+    function $(s){ return w.querySelector(s); }
+    var P=[['7zip.7zip','7-Zip','arxivator'],['VideoLAN.VLC','VLC media player','media pleyer'],['OBSProject.OBSStudio','OBS Studio','ekran yozish, striming'],['Audacity.Audacity','Audacity','audio muharrir'],
+      ['KDE.Krita','Krita','rastr grafika'],['Inkscape.Inkscape','Inkscape','vektor grafika'],['BlenderFoundation.Blender','Blender','3D modellash'],['HandBrake.HandBrake','HandBrake','video konvertor'],
+      ['REALiX.HWiNFO','HWiNFO','apparat monitoringi'],['CPUID.CPU-Z','CPU-Z','protsessor ma’lumoti'],['Notepad++.Notepad++','Notepad++','matn muharriri'],['Telegram.TelegramDesktop','Telegram Desktop','messenjer'],['Valve.Steam','Steam','o‘yin platformasi'],['Mozilla.Firefox','Firefox','brauzer']];
+    var LAB=['7zip.7zip','VideoLAN.VLC','OBSProject.OBSStudio','Audacity.Audacity','KDE.Krita','BlenderFoundation.Blender','HandBrake.HandBrake','REALiX.HWiNFO'];
+    var on={}, F={}, done={};
+    var g=$('.a14-g');
+    P.forEach(function(p){ var d=document.createElement('label'); d.className='a14-p'; d.innerHTML='<input type="checkbox" value="'+p[0]+'"><span><b>'+p[1]+'</b> — '+p[2]+'<small>'+p[0]+'</small></span>'; g.appendChild(d);
+      d.querySelector('input').addEventListener('change',function(){ on[p[0]]=this.checked; d.className='a14-p'+(this.checked?' on':''); build(); }); });
+    w.querySelectorAll('[data-f]').forEach(function(c){ c.addEventListener('change',function(){ F[c.getAttribute('data-f')]=c.checked; build(); }); });
+    w.querySelectorAll('input[name=a14-m]').forEach(function(r){ r.addEventListener('change',build); });
+    function sel(){ return P.map(function(p){ return p[0]; }).filter(function(id){ return on[id]; }); }
+    function mode(){ return w.querySelector('input[name=a14-m]:checked').value; }
+    function build(){
+      var s=sel(), o=$('.a14-out');
+      if(!s.length){ o.textContent='# Paketlarni tanlang…'; return; }
+      if(mode()==='json'){
+        var j={'$schema':'https://aka.ms/winget-packages.schema.2.0.json',Sources:[{Packages:s.map(function(id){ return {PackageIdentifier:id}; }),SourceDetails:{Name:'winget'}}]};
+        o.textContent='# lab.json (soddalashtirilgan)\n'+JSON.stringify(j,null,2)+'\n\n# Boshqa kompyuterda:\nwinget import -i D:\\lab.json --accept-package-agreements --accept-source-agreements'; return; }
+      var fl=(F.e?' -e':'')+(F.silent?' --silent':'')+(F.pa?' --accept-package-agreements':'')+(F.sa?' --accept-source-agreements':'')+(F.mach?' --scope machine':'');
+      o.textContent='# lab-ornatish.ps1 — administrator PowerShell’da ishga tushiring\n'+s.map(function(id){ return 'winget install --id '+id+fl; }).join('\n');
+    }
+    function same(a,b){ if(a.length!==b.length) return false; for(var i=0;i<a.length;i++) if(b.indexOf(a[i])<0) return false; return true; }
+    function mark(t){ done[t]=true; var li=w.querySelector('li[data-t="'+t+'"]'); li.className='ok'; var n=Object.keys(done).length; $('.a14-sc').textContent=n+' / 4'+(n===4?' ✓':''); }
+    $('.a14-chk').addEventListener('click',function(){
+      var s=sel(), full=F.e&&F.silent&&F.pa&&F.sa, m=mode(), got=[], hint=[];
+      if(m==='ps'){
+        if(s.length===1&&s[0]==='VideoLAN.VLC'&&full){ mark('t1'); got.push('1-topshiriq'); }
+        if(same(s,LAB)&&full){ mark('t2'); got.push('2-topshiriq'); if(F.mach){ mark('t3'); got.push('3-topshiriq'); } }
+      } else if(same(s,LAB)){ mark('t4'); got.push('4-topshiriq'); }
+      if(!full&&m==='ps') hint.push('Jim va savolsiz o‘rnatish uchun -e, --silent va ikkala --accept kaliti kerak.');
+      if(s.length>1&&!same(s,LAB)){ var miss=LAB.filter(function(x){ return s.indexOf(x)<0; }), extra=s.filter(function(x){ return LAB.indexOf(x)<0; });
+        if(miss.length) hint.push('To‘plamda yetishmayapti: '+miss.join(', ')+'.'); if(extra.length) hint.push('Ortiqcha (laboratoriya vazifasiga kerak emas): '+extra.join(', ')+'.'); }
+      $('.a14-msg').innerHTML=(got.length?'<span style="color:var(--ok)">:ik-ok: Qabul qilindi: '+got.join(', ')+'.</span> ':'')+(hint.length?'<span style="color:var(--warn)">'+hint.join(' ')+'</span>':(got.length?'':'Hozirgi holat hech bir topshiriq shartiga to‘liq mos emas.'));
+    });
+    $('.a14-cp').addEventListener('click',function(){ var t=$('.a14-out').textContent; try{ navigator.clipboard.writeText(t).then(function(){ $('.a14-msg').textContent='Nusxa olindi.'; },function(){ $('.a14-msg').textContent='Brauzer nusxa olishga ruxsat bermadi — matnni qo‘lda belgilang.'; }); }catch(e){ $('.a14-msg').textContent='Matnni qo‘lda belgilab nusxa oling.'; } });
+    $('.a14-clr').addEventListener('click',function(){ on={}; w.querySelectorAll('.a14-g input').forEach(function(c){ c.checked=false; c.parentNode.className='a14-p'; }); build(); });
+    build();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Kalitsiz winget","task":"<p>Birinchi marta ishga tushirilgan winget’da: <code>winget install --id VideoLAN.VLC -e</code> (accept kalitlarisiz).</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa so‘ramay o‘rnatadi","Manba yoki paket shartlarini qabul qilishni so‘rashi mumkin — skript to‘xtab qoladi","Xato bilan yopiladi","Boshqa paket o‘rnatiladi"],"a":1},"result":"Shartlarni qabul qilish so‘rovi (Y/N).","why":"Avtomatik skriptda bunday savol «osib» qo‘yadi; --accept-… kalitlari kerak.","more":"Kompyuter sinfi uchun skriptlarda bu kalitlar majburiy."},
+   {"t":"NSIS’da kichik /s","task":"<p>NSIS o‘rnatuvchisini <code>setup.exe /s</code> bilan ishga tushirish.</p>","predict":{"q":"Natija?","o":["Jim o‘rnatiladi","O‘rnatuvchi oddiy oynalari bilan ochiladi","Xato kodi qaytaradi","Kompyuter qayta yuklanadi"],"a":1},"result":"Oynalar chiqadi.","why":"NSIS kalitlari registrga sezgir: faqat /S.","more":"Shubha bo‘lsa — dastur hujjati yoki winget manifesti."},
+   {"t":"Xesh mos emas","task":"<p>Saytdagi SHA-256 «A1B2…», Get-FileHash esa «7F3C…» ko‘rsatdi.</p>","predict":{"q":"To‘g‘ri harakat?","o":["Baribir o‘rnatish","Faylni o‘chirib, rasmiy manbadan qayta yuklash va qayta tekshirish","Antivirusni o‘chirib o‘rnatish","Xeshni e’tiborsiz qoldirish"],"a":1},"result":"Fayl ishlatilmaydi.","why":"Xesh farqi — fayl buzilgan yoki almashtirilgan. Ikkalasi ham o‘rnatish uchun xavfli.","more":"Bir xil xato takrorlansa — ehtimol saytdagi qiymat boshqa versiyaga tegishli; versiyani solishtiring."},
+   {"t":"Hammasini yangilash","task":"<p><code>winget upgrade --all --silent</code> bajarildi, ro‘yxatda winget orqali o‘rnatilmagan dastur ham bor edi.</p>","predict":{"q":"U ham yangilanadimi?","o":["Hech qachon","Agar winget uni katalogdagi paket bilan moslashtira olsa, yangilanishi mumkin","Faqat Store ilovalari yangilanadi","Faqat qayta yuklashdan keyin"],"a":1},"result":"Ko‘p hollarda — ha.","why":"winget list/upgrade tizimdagi dasturlarni katalog bilan solishtiradi; mos kelganlarini yangilay oladi.","more":"Muhim dasturlar uchun avval <code>winget upgrade</code> ro‘yxatini ko‘rib chiqing."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq, oson → qiyin. Quruvchi va kod topshiriqlari avtomatik tekshiriladi.</p>
+
+  <div class="card"><h4 style="margin-top:0">1. Buyruq quruvchisi: 4 / 4</h4><p style="margin:0">winget quruvchisida to‘rtala topshiriqni bajaring. Skript va JSON matnini hisobotga ilova qiling.</p></div>
+
+  <div class="w-match" data-title="2. O‘rnatuvchi ↔ jim kalit" data-desc="O‘rnatuvchi turini to‘g‘ri jim o‘rnatish buyrug‘i bilan moslang."><script type="application/json">
+  [["MSI paket","msiexec /i app.msi /qn /norestart"],["Inno Setup","setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"],["NSIS","setup.exe /S"],["MSIX paket","Add-AppxPackage .\\app.msix"],["winget paketi","winget install --id … -e --silent"]]
+  </script></div>
+
+  <div class="w-match" data-title="3. Litsenziya turi ↔ ma’nosi" data-desc="Litsenziya turini tavsifi bilan moslang."><script type="application/json">
+  [["Open source (GPL)","Kod ochiq; o‘zgartirib tarqatsangiz, kodni ham ochishingiz shart"],["Freeware","Bepul foydalanish, lekin kod yopiq bo‘lishi mumkin"],["Trial","Vaqt yoki imkoniyat bilan cheklangan sinov nusxasi"],["Obuna (subscription)","Muntazam to‘lov bilan foydalanish huquqi"],["Ta’lim litsenziyasi","O‘quv muassasalari uchun maxsus shartli litsenziya"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. Qo‘lda xavfsiz o‘rnatish" data-desc="Dasturni qo‘lda xavfsiz o‘rnatish qadamlarini tartiblang."><script type="application/json">
+  ["Tiklash nuqtasi yaratish","Rasmiy saytdan tizimga mos versiyani yuklash","Raqamli imzo va SHA-256 xeshni tekshirish","UAC oynasida nashriyotchini o‘qib, o‘rnatishni boshlash","Custom rejimda keraksiz komponent va takliflarni o‘chirish","Birinchi ishga tushirish va asosiy sozlamalarni bajarish","O‘rnatilgan ilovalar ro‘yxatida va amalda tekshirish"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Xesh tekshiruvchisi" data-desc="Ikki qator: «fayl mazmuni» (matn) va saytda e’lon qilingan SHA-256 (katta-kichik harf va chetdagi probellar ahamiyatsiz). Mazmunning SHA-256 ini hashlib bilan hisoblang. Chiqish: «Hisoblangan: » + xeshning birinchi 16 belgisi + «...», keyin «Natija: mos» yoki «Natija: mos emas — faylni ishlatmang»." data-stdin="setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4">
+  <script type="text/plain" class="kod">
+import hashlib
+mazmun = input()
+eon = input()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: db711b5045e5cb35...\nNatija: mos"},{"in":"setup-v2\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: 280e127fd4fd5b0a...\nNatija: mos emas — faylni ishlatmang","nom":"almashtirilgan fayl"},{"in":"obs-installer\n  D3EBBD46FC6799D8C0A6F3E9FE5FD09505304D56D26E36291BEB4D5087329F9D  ","out":"Hisoblangan: d3ebbd46fc6799d8...\nNatija: mos","nom":"katta harf va probellar"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+mazmun = input()
+eon = input().strip().lower()
+h = hashlib.sha256(mazmun.encode("utf-8")).hexdigest()
+print("Hisoblangan: " + h[:16] + "...")
+if h == eon:
+    print("Natija: mos")
+else:
+    print("Natija: mos emas — faylni ishlatmang")
+  </script></div>
+
+  <div class="w-py" data-title="6. Skript generatori" data-desc="Birinchi qatorda doira: «user» yoki «machine». Ikkinchi qatorda N, keyin N ta paket ID. Har bir ID uchun bitta qator: «winget install --id ID -e --silent --accept-package-agreements --accept-source-agreements», doira machine bo‘lsa oxiriga « --scope machine». Takrorlangan ID ikkinchi marta yozilmasin. Oxirida «# Jami: K ta paket»." data-stdin="machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip">
+  <script type="text/plain" class="kod">
+doira = input().strip()
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip","out":"winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements --scope machine\nwinget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements --scope machine\n# Jami: 2 ta paket"},{"in":"user\n1\nKDE.Krita","out":"winget install --id KDE.Krita -e --silent --accept-package-agreements --accept-source-agreements\n# Jami: 1 ta paket"},{"in":"user\n0","out":"# Jami: 0 ta paket","nom":"bo‘sh ro‘yxat"}]</script>
+  <script type="text/plain" class="yechim">
+doira = input().strip()
+n = int(input())
+korilgan = []
+for _ in range(n):
+    pid = input().strip()
+    if pid in korilgan:
+        continue
+    korilgan.append(pid)
+    qator = f"winget install --id {pid} -e --silent --accept-package-agreements --accept-source-agreements"
+    if doira == "machine":
+        qator += " --scope machine"
+    print(qator)
+print(f"# Jami: {len(korilgan)} ta paket")
+  </script></div>
+
+  <div class="card"><h4 style="margin-top:0">7. Haqiqiy kompyuterda (VM yoki o‘quv stendi)</h4>
+  <ul class="checklist">
+    <li data-pts="1">Tiklash nuqtasi yaratildi; winget --version tekshirildi</li>
+    <li data-pts="1">Bitta dastur qo‘lda o‘rnatildi: imzo va Get-FileHash natijasi qayd etildi</li>
+    <li data-pts="1">Kamida 4 ta dastur winget bilan jim o‘rnatildi, winget list da ko‘rinadi</li>
+    <li data-pts="1">Standart ilovalar (.mp4 → VLC, .zip/.7z → 7-Zip) va avtoyuklash sozlandi</li>
+    <li data-pts="1">winget export bilan to‘plam fayli yaratildi va tarkibi tekshirildi</li>
+  </ul></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Qidiruvdagi reklama havolasidan yuklash</td><td>soxta sayt, zararli o‘rnatuvchi</td><td>manzilni o‘zingiz yozish, winget yoki Store</td></tr>
+    <tr><td>«Next-Next-Finish» bilan o‘rnatish</td><td>brauzer panellari, keraksiz dasturlar</td><td>Custom rejim, takliflar belgisini olib tashlash</td></tr>
+    <tr><td>winget’da ID siz, faqat nom bilan o‘rnatish</td><td>o‘xshash nomli boshqa paket o‘rnatilishi</td><td><code>--id … -e</code></td></tr>
+    <tr><td>Skriptda --accept kalitlarini unutish</td><td>skript savolda «osib» qoladi</td><td>--accept-package-agreements va --accept-source-agreements</td></tr>
+    <tr><td>Litsenziyasiz «crack» dasturlar</td><td>qonunbuzarlik, troyan va ma’lumot o‘g‘irlanishi</td><td>bepul muqobillar (Krita, Audacity, Blender…) yoki litsenziya</td></tr>
+    <tr><td>Avtoyuklashni nazorat qilmaslik</td><td>sekin ishga tushish, keraksiz fon jarayonlari</td><td>Task Manager → Startup apps</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: laboratoriya kompyuterini «etalon»ga keltirish</h3>
+    <p>Etalon to‘plam va kompyuterdagi holat solishtiriladi. Kiritish: birinchi qatorda <code>M</code>, keyin <code>M</code> qator «<code>ID minimal_versiya</code>» (etalon). Keyin <code>N</code> va <code>N</code> qator «<code>ID versiya</code>» (kompyuterda o‘rnatilganlar). Versiyalar nuqta bilan ajratilgan butun sonlar (<code>3.0.21</code>), ularni son sifatida, qismma-qism solishtiring (<code>3.10</code> &gt; <code>3.9</code>). Etalon tartibida chiqaring: yo‘q bo‘lsa «<code>winget install --id ID -e --silent</code>», versiya minimaldan past bo‘lsa «<code>winget upgrade --id ID -e --silent</code>», aks holda hech narsa. Etalonda yo‘q, lekin o‘rnatilgan har bir paket uchun (o‘rnatilganlar tartibida) «<code># ortiqcha: ID</code>». Oxirida «<code>Muvofiq: K / M</code>». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Etalon solishtiruvchi" data-stdin="4\n7zip.7zip 24.0\nVideoLAN.VLC 3.0.20\nKDE.Krita 5.2\nREALiX.HWiNFO 8.0\n4\nVideoLAN.VLC 3.0.9\n7zip.7zip 24.8\nValve.Steam 2.10\nREALiX.HWiNFO 8.0" data-rows="20">
+    <script type="text/plain" class="kod">
+m = int(input())
+# etalonni o‘qing, keyin o‘rnatilganlarni
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\n7zip.7zip 24.0\nVideoLAN.VLC 3.0.20\nKDE.Krita 5.2\nREALiX.HWiNFO 8.0\n4\nVideoLAN.VLC 3.0.9\n7zip.7zip 24.8\nValve.Steam 2.10\nREALiX.HWiNFO 8.0","out":"winget upgrade --id VideoLAN.VLC -e --silent\nwinget install --id KDE.Krita -e --silent\n# ortiqcha: Valve.Steam\nMuvofiq: 2 / 4"},{"in":"2\nA.B 1.10\nC.D 2.0\n2\nA.B 1.9\nC.D 2.0.1","out":"winget upgrade --id A.B -e --silent\nMuvofiq: 1 / 2","nom":"1.9 < 1.10"},{"in":"1\nX.Y 1.0\n0","out":"winget install --id X.Y -e --silent\nMuvofiq: 0 / 1"}]</script>
+    <script type="text/plain" class="yechim">
+def v(s):
+    return [int(x) for x in s.split(".")]
+
+def kichik(a, b):
+    a, b = v(a), v(b)
+    n = max(len(a), len(b))
+    a += [0] * (n - len(a))
+    b += [0] * (n - len(b))
+    return a < b
+
+m = int(input())
+etalon = []
+for _ in range(m):
+    pid, ver = input().split()
+    etalon.append((pid, ver))
+n = int(input())
+ornatilgan = []
+bor = {}
+for _ in range(n):
+    pid, ver = input().split()
+    ornatilgan.append(pid)
+    bor[pid] = ver
+k = 0
+for pid, ver in etalon:
+    if pid not in bor:
+        print(f"winget install --id {pid} -e --silent")
+    elif kichik(bor[pid], ver):
+        print(f"winget upgrade --id {pid} -e --silent")
+    else:
+        k += 1
+nomlar = [p for p, _ in etalon]
+for pid in ornatilgan:
+    if pid not in nomlar:
+        print(f"# ortiqcha: {pid}")
+print(f"Muvofiq: {k} / {m}")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"MSI paketini jim o‘rnatish buyrug‘i qaysi?","o":["msiexec /i app.msi /qn","app.msi /S","msiexec /x app.msi","app.msi /VERYSILENT"],"a":0,"e":"/i — o‘rnatish, /qn — interfeyssiz; /x — o‘chirish."},
+   {"q":"winget’da aynan ko‘rsatilgan ID ni tanlash uchun qaysi kalit?","o":["-e (--exact)","--silent","--all","--force"],"a":0,"e":"Aks holda o‘xshash nomli boshqa paket tanlanishi mumkin."},
+   {"q":"Bir kompyuterdagi dasturlar to‘plamini boshqasiga «ko‘chirish» uchun winget buyruqlari?","o":["winget export va winget import","winget list va winget show","winget search va winget hash","winget upgrade va winget pin"],"a":0,"e":"export JSON fayl yaratadi, import uni boshqa kompyuterda o‘rnatadi."},
+   {"q":"Yuklangan faylning butunligini qaysi buyruq bilan tekshirasiz?","o":["Get-FileHash fayl -Algorithm SHA256","Get-Process","Test-Connection","Get-Service"],"a":0,"e":"Natijani rasmiy e’lon qilingan xesh bilan solishtiring."},
+   {"q":"Multimedia laboratoriyasi uchun qaysi to‘plam faqat bepul va qonuniy dasturlardan iborat?","o":["Krita, Audacity, Blender, OBS Studio","«Crack» qilingan tijoriy muharrirlar","Trial nusxalarni har oy qayta o‘rnatish","Noma’lum saytdagi «portable» to‘plamlar"],"a":0,"e":"Bu dasturlar ochiq kodli va ta’lim uchun to‘liq yetarli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Dasturiy ta’minot litsenziyalarining asosiy turlarini sanang.</summary><p>Open source (GPL, MIT va h.k.), freeware, shareware/trial, tijoriy (bir martalik yoki obuna), ta’lim litsenziyalari.</p></details>
+    <details class="qa"><summary>Yuklangan o‘rnatuvchining xavfsizligini qanday tekshirasiz?</summary><p>Rasmiy manba, raqamli imzo (Digital Signatures), SHA-256 xeshni rasmiy qiymat bilan solishtirish, antivirus tekshiruvi.</p></details>
+    <details class="qa"><summary>Asosiy o‘rnatuvchi turlari va ularning jim kalitlari qanday?</summary><p>MSI — msiexec /i … /qn; Inno Setup — /VERYSILENT; NSIS — /S; InstallShield — /s; MSIX — Add-AppxPackage.</p></details>
+    <details class="qa"><summary>winget nima va uning afzalliklari qanday?</summary><p>Windows paket menejeri: rasmiy havola va xesh tekshiruvi, jim o‘rnatish, ommaviy yangilash, export/import orqali takrorlanuvchi to‘plamlar.</p></details>
+    <details class="qa"><summary>winget install buyrug‘idagi kalitlarni tushuntiring.</summary><p>--id — paket ID; -e — aniq moslik; --silent — oynasiz; --accept-package-agreements va --accept-source-agreements — savolsiz; --scope machine — barcha foydalanuvchilar uchun.</p></details>
+    <details class="qa"><summary>O‘rnatilgandan keyin dasturni qanday sozlaysiz?</summary><p>Standart ilovalar va fayl assotsiatsiyalari, avtoyuklash, ichki sozlamalar (papkalar, til, formatlar), yangilanish siyosati.</p></details>
+    <details class="qa"><summary>Nega «crack» qilingan dasturlar xavfli?</summary><p>Qonunga zid; o‘zgartirilgan fayllar ko‘pincha troyan, maynerlar va parol o‘g‘rilarini tashiydi; yangilanish va qo‘llab-quvvatlash yo‘q.</p></details>
+    <details class="qa"><summary>Kompyuter sinfi uchun dasturlarni qanday tez va bir xil o‘rnatish mumkin?</summary><p>Etalon kompyuterda winget export → boshqalarida winget import yoki tayyor .ps1 skript (aniq ID’lar, jim va savolsiz kalitlar bilan).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter diagnostikasida HWiNFO, AIDA64, CPU-Z va boshqa utilitalardan foydalanish»</b> (2 soat). Servis muhandisining «diagnostika to‘plami»ni tuzing: variantingizdagi vazifa uchun utilitalarni tanlang, har birining litsenziya turi, rasmiy manbasi va o‘rnatish usulini (winget ID — <code>winget search</code> bilan tekshirilgan, yoki portable) ko‘rsating, to‘plamni o‘rnatuvchi skript yozing va har bir utilitaning asosiy imkoniyatini bitta misol bilan yoritib bering.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Yangi kompyuterni qabul qilish (konfiguratsiyani tekshirish): CPU-Z, GPU-Z, HWiNFO.",
+   "Disklar diagnostikasi: CrystalDiskInfo va CrystalDiskMark — holat va tezlik.",
+   "Qizib ketish muammosi: HWiNFO sensorlari, Core Temp va yuklama testi.",
+   "Quvvat manbai shubhasi: OCCT va HWiNFO kuchlanish jurnali.",
+   "Xotira nosozligi shubhasi: MemTest86 (yuklovchi fleshka) va Windows xotira diagnostikasi.",
+   "AIDA64’ning imkoniyatlari (trial cheklovlari bilan) va bepul muqobillari bilan solishtirish.",
+   "Portable diagnostika fleshkasi: qaysi utilitalarni o‘rnatmasdan ishlatish mumkin.",
+   "Tarmoq diagnostikasi to‘plami: ipconfig, ping, tracert va grafik utilitalar.",
+   "Noutbuk batareyasi: powercfg /batteryreport va qo‘shimcha utilitalar.",
+   "Monitoring jurnalini yozish: HWiNFO logging va natijani jadvalda tahlil qilish.",
+   "Kompyuter sinfi uchun diagnostika to‘plamini winget skripti bilan tarqatish.",
+   "Mijozga hisobot: utilitalar natijalaridan bir sahifalik texnik xulosa tuzish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Utilitalar vazifaga mos tanlangan, litsenziya va rasmiy manba ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>O‘rnatish skripti yoki portable to‘plam to‘g‘ri tuzilgan</td><td>1</td></tr>
+    <tr><td>Har bir utilita uchun amaliy misol (ekran rasmi bilan)</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish va xavfsizlik qoidalariga rioya</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Manba</b>Rasmiy sayt, Microsoft Store yoki winget — boshqasi yo‘q.</div>
+    <div><b>Tekshiruv</b>Raqamli imzo va Get-FileHash SHA256 — o‘rnatishdan oldin.</div>
+    <div><b>Jim kalitlar</b>MSI /qn, Inno /VERYSILENT, NSIS /S, MSIX Add-AppxPackage.</div>
+    <div><b>winget</b>search → show → install --id -e --silent --accept-… → list → upgrade --all.</div>
+    <div><b>Takrorlanuvchanlik</b>export/import yoki .ps1 skript — 20 kompyuterga bir xil to‘plam.</div>
+    <div><b>Sozlash</b>Standart ilovalar, avtoyuklash, dastur ichki sozlamalari.</div>
+    <div><b>Qonuniylik</b>Bepul va ochiq kodli muqobillar «crack»dan xavfsiz va arzon.</div>
+  </div>
+</section>

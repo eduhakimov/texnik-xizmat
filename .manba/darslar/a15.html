@@ -1,0 +1,495 @@
+<!--meta
+{
+  "lead": "Yoz, Andijon, xonada +38 °C. Kompyuter o‘yin o‘rtasida «muzlab» qoladi, noutbuk esa tizzada qaynoq choynakdek qiziydi. Bugun siz <b>issiqlik detektivi</b> bo‘lasiz: haroratni o‘lchaysiz, grafikni o‘qiysiz, sababni (chang, termopasta, ventilyator, havo oqimi, fon jarayoni) aniqlaysiz va ta’mirdan keyin natijani isbotlaysiz.",
+  "goals": [
+    "protsessor, videokarta va disk haroratini HWiNFO, Core Temp va BIOS orqali o‘lchab, bo‘sh turish va yuklama rejimlarini solishtira olasiz",
+    "harorat grafigi va sensor ko‘rsatkichlari (ventilyator aylanishi, chastota, yuklama, throttling) bo‘yicha qizib ketish sababini aniqlay olasiz",
+    "kompyuter va noutbukni changdan xavfsiz tozalash hamda termopastani almashtirish tartibini bajara olasiz",
+    "korpus ichidagi havo oqimini (kirish/chiqish ventilyatorlari) to‘g‘ri tashkil eta olasiz",
+    "ta’mirdan oldingi va keyingi o‘lchovlarni jadvalga kiritib, natijani hisobotda asoslay olasiz"
+  ],
+  "z": "O‘lcha — top — tuzat — isbotla",
+  "pyto": "Qoidani yodda tuting: <b>bitta raqam emas, grafik gapiradi</b>. Harorat qanchalik tez ko‘tarilgani, qayerda «to‘xtagani» va o‘sha paytda ventilyator, chastota, yuklama nima qilgani — sababni ana shular ko‘rsatadi. Ta’mirdan keyin albatta qayta o‘lchang: o‘lchovsiz «tuzatdim» — bu faqat taxmin."
+}
+-->
+<div class="hook"><b class="q">Nega kompyuter faqat o‘yinda o‘chib qoladi, Word’da esa yo‘q?</b><p>Matn terishda protsessor deyarli «dam oladi» — issiqlik kam ajraladi. O‘yin yoki video montajda esa u to‘liq quvvat bilan ishlaydi va issiqlik bir necha barobar ko‘payadi. Agar sovutish tizimi bu issiqlikni chiqarib ulgurmasa, protsessor avval o‘zini sekinlashtiradi (<b>throttling</b>), keyin esa himoya uchun kompyuterni butunlay o‘chiradi. Demak, nosozlik <b>faqat yuklama ostida</b> ko‘rinadi — va uni topish uchun yuklama berib o‘lchash kerak. Bugungi laboratoriya aynan shu haqda.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Kompyuter komponentlarining ortiqcha qizib ketishini o‘lchov asosida aniqlash, sababini sensorlar ko‘rsatkichi va harorat grafigi orqali topish, profilaktik tozalash va termopastani almashtirish ko‘nikmasini hosil qilish hamda natijani qayta o‘lchov bilan tasdiqlash.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Laboratoriya kompyuteri yoki noutbuk; HWiNFO (Sensors-only rejimi), Core Temp, OCCT yoki boshqa stress-test vositasi; BIOS/UEFI apparat monitori; siqilgan havo balloni yoki havo puflagich, yumshoq cho‘tka, izopropil spirt (90% va undan yuqori) va lint qoldirmaydigan salfetka, termopasta, krestsimon otvertka, antistatik bilaguzuk; xona termometri. Shu sahifadagi simulyatorlar.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Korpusni ochishdan oldin kompyuterni o‘chiring va <b>vilkani rozetkadan chiqaring</b>, quvvat tugmasini 5 soniya bosib qolgan zaryadni yo‘qoting. Noutbukda batareyani uzing (ichki batareya bo‘lsa — ulagichini). Antistatik bilaguzuk taqing yoki korpusning bo‘yalmagan metall qismiga tegib turing. Siqilgan havo bilan tozalashda ventilyator parragini barmoq yoki plastik tayoqcha bilan <b>ushlab turing</b> — aks holda u generator kabi aylanib, kuchlanish hosil qilishi va podshipnik shikastlanishi mumkin. Balloni teskari ag‘darmang (suyuq sovuq gaz chiqadi). Izopropil spirt yonuvchan — ochiq olov va ishlayotgan qurilma yonida ishlatmang. Quvvat manbaini (PSU) <b>ochmang</b>: ichidagi kondensatorlar o‘chirilgandan keyin ham xavfli zaryad saqlaydi. Stress-testni 10–15 daqiqadan oshirmang va harorat xavfli darajaga yetsa darhol to‘xtating.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma, harorat me’yorlari jadvali va tayanch iboralar bilan tanishing (10 daqiqa).</li>
+    <li>Real kompyuterda «oldin» o‘lchovlarini bajaring: xona harorati, bo‘sh turish (idle) va 10 daqiqalik yuklama (namunaviy topshiriq 1).</li>
+    <li>«Issiqlik detektivi» simulyatorida 7 ta holatning sababini va ta’mir usulini aniqlang.</li>
+    <li>Havo oqimi trenajyorida korpus ventilyatorlarini to‘g‘ri yo‘naltiring.</li>
+    <li>O‘qituvchi ruxsati bilan tozalash va (kerak bo‘lsa) termopastani almashtirishni bajaring (namunaviy topshiriq 2), so‘ng «keyin» o‘lchovlarini takrorlang.</li>
+    <li>Mustaqil topshiriqlar, Boss level va Mustahkamlash savollarini bajaring; hisobotni tayyorlab Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, laboratoriya ishi nomi, sana, tekshirilgan kompyuter (CPU, kuler turi, korpus/noutbuk modeli)</li>
+    <li data-pts="2">«Oldin/keyin» jadvali: xona harorati, idle va yuklamadagi CPU/GPU harorati (Current/Max), ventilyator aylanishi, chastota, throttling bor-yo‘qligi</li>
+    <li data-pts="1">HWiNFO Sensors oynasining yuklama paytidagi ekran rasmi (ta’mirdan oldin va keyin)</li>
+    <li data-pts="1">Aniqlangan sabab va uning dalillari (qaysi ko‘rsatkich nimani ko‘rsatdi)</li>
+    <li data-pts="1">Bajarilgan ishlar ro‘yxati (tozalash, termopasta, ventilyator, havo oqimi) va rasmlar</li>
+    <li data-pts="1">Simulyator natijalari (7/7 holat va havo oqimi trenajyori) ekran rasmi</li>
+    <li data-pts="1">Xulosa: harorat necha gradusga pasaydi, foydalanuvchiga qanday profilaktika tavsiyasi berasiz (3–5 gap)</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Throttling (termik cheklash)","d":"Protsessor yoki videokarta harorati chegaraga yetganda o‘z chastotasi va quvvatini avtomatik pasaytirishi. Kompyuter «buzilmaydi», lekin sekinlashadi."},
+   {"t":"TjMax","d":"Kristall (junction) uchun ishlab chiqaruvchi belgilagan eng yuqori ruxsat etilgan harorat. Unga yetganda throttling boshlanadi; undan ham oshsa — favqulodda o‘chish."},
+   {"t":"Idle (bo‘sh turish)","d":"Kompyuter yoqilgan, lekin og‘ir ish bajarmayotgan holat. Idle harorati sovutishning «bazaviy» holatini ko‘rsatadi."},
+   {"t":"Stress-test","d":"Komponentni maksimal yuklab, barqarorlik va haroratni sinash (OCCT, Prime95, AIDA64 System Stability Test va h.k.)."},
+   {"t":"Termopasta (termointerfeys)","d":"Protsessor qopqog‘i va radiator orasidagi mikroskopik bo‘shliqlarni to‘ldirib, issiqlik uzatilishini yaxshilaydigan pasta. Vaqt o‘tishi bilan quriydi."},
+   {"t":"Radiator va issiqlik trubkalari","d":"Issiqlikni protsessordan olib, katta yuzaga tarqatadigan metall qovurg‘alar va ichida suyuqlik bug‘lanib-kondensatsiyalanadigan mis trubkalar (heat pipe)."},
+   {"t":"RPM","d":"Ventilyator (yoki pompa) aylanish tezligi — daqiqasiga aylanishlar soni. 0 RPM yuklama ostida — ventilyator ishlamayapti degani."},
+   {"t":"ΔT (harorat farqi)","d":"Komponent harorati minus xona harorati. Turli kunlarda o‘lchangan natijalarni adolatli solishtirish uchun ΔT ishlatiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>5-ma’ruzada protsessor, sovutish tizimlari va issiqlik muammolarini nazariy jihatdan o‘rgandingiz, 5-laboratoriyada esa Core Temp va HWiNFO bilan haroratni o‘qidingiz. Bugun shu bilimni <b>nosozlikni topish va bartaraf etish</b>ga qo‘llaymiz. Issiqlik yo‘li zanjir kabi: <b>kristall → qopqoq → termopasta → radiator asosi → issiqlik trubkalari → qovurg‘alar → havo → korpusdan tashqariga</b>. Zanjirning qaysi bo‘g‘ini uzilsa, harorat o‘sha joydan «tiqiladi».</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Issiqlik yo‘li zanjiri" style="width:100%;height:auto">
+      <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FACC15"/></marker></defs>
+      <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
+        <rect x="8" y="50" width="100" height="60" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="58" y="76" fill="currentColor">Kristall</text><text x="58" y="94" fill="#FB7185">issiqlik manbai</text>
+        <rect x="132" y="50" width="100" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="182" y="76" fill="currentColor">Termopasta</text><text x="182" y="94" fill="#FACC15">quriydi</text>
+        <rect x="256" y="50" width="110" height="60" rx="10" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="311" y="76" fill="currentColor">Radiator +</text><text x="311" y="94" fill="currentColor">heat pipe</text>
+        <rect x="390" y="50" width="110" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="445" y="76" fill="currentColor">Qovurg‘alar</text><text x="445" y="94" fill="#FACC15">chang to‘sadi</text>
+        <rect x="524" y="50" width="100" height="60" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text x="574" y="76" fill="currentColor">Ventilyator</text><text x="574" y="94" fill="#60A5FA">RPM</text>
+        <rect x="648" y="50" width="104" height="60" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text x="700" y="76" fill="currentColor">Korpus havosi</text><text x="700" y="94" fill="#60A5FA">kirish/chiqish</text>
+        <line x1="108" y1="80" x2="130" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="232" y1="80" x2="254" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="366" y1="80" x2="388" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="500" y1="80" x2="522" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <line x1="624" y1="80" x2="646" y2="80" stroke="#FACC15" stroke-width="2" marker-end="url(#a15-ar)"/>
+        <text x="380" y="140" fill="currentColor" opacity=".75">Har bir bo‘g‘in — mumkin bo‘lgan «tiqilish» nuqtasi. Muhit harorati esa butun zanjirning boshlang‘ich nuqtasi.</text>
+      </g>
+    </svg>
+    <figcaption>15.1-rasm. Protsessordan tashqariga issiqlik yo‘li</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Haroratni baholash uchun taxminiy mo‘ljallar (aniq chegarani ishlab chiqaruvchi hujjatidan oling)</div>
+  <table><thead><tr><th>Komponent</th><th>Idle (bo‘sh)</th><th>Uzoq yuklama</th><th>Xavfli zona</th></tr></thead><tbody>
+    <tr><td>Ish stoli CPU</td><td>xona haroratidan 10–25 °C yuqori</td><td>odatda 85 °C dan past bo‘lsa yaxshi</td><td>TjMax ga yaqinlashish (ko‘p modellarda 95–105 °C), throttling</td></tr>
+    <tr><td>Noutbuk CPU</td><td>40–60 °C atrofida</td><td>90 °C atrofi ham uchraydi (ixcham sovutish)</td><td>doimiy TjMax va «Thermal throttling: Yes»</td></tr>
+    <tr><td>Videokarta (GPU)</td><td>30–50 °C (ventilyatorlar to‘xtab turishi mumkin)</td><td>odatda 85 °C gacha</td><td>ishlab chiqaruvchi chegarasi, chastota keskin tushishi</td></tr>
+    <tr><td>HDD</td><td>30–40 °C</td><td>45 °C gacha</td><td>50 °C dan yuqori — umrini qisqartiradi</td></tr>
+    <tr><td>NVMe SSD</td><td>30–50 °C</td><td>70 °C gacha</td><td>70–80 °C dan yuqorida o‘z tezligini pasaytiradi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Muhim:</b> ventilyator «0 RPM» ko‘rsatishi har doim nosozlik emas. Ko‘plab videokartalar va ba’zi blok ventilyatorlari past haroratda ataylab to‘xtaydi (passiv rejim). Nosozlik belgisi — <b>yuklama ostida, harorat ko‘tarilganda ham</b> 0 RPM.</div>
+  <div class="hayot">
+    <div><span class="e">:ik-quyosh:</span><b>Yozgi saraton</b>Xona +38 °C bo‘lsa, protsessor ham avtomatik ravishda ~15 °C issiqroq bo‘ladi. Sovutish tizimi havoni faqat xona haroratigacha sovita oladi, undan past emas.</div>
+    <div><span class="e">:ik-oyin:</span><b>Internet-kafe</b>Kun bo‘yi o‘yin — kun bo‘yi to‘liq yuklama. Chang bir necha oyda radiator qovurg‘alarini «kigiz»dek qoplab oladi.</div>
+    <div><span class="e">:ik-noutbuk:</span><b>Yotoqxonada noutbuk</b>Adyol yoki yostiq ustida pastki havo kirish teshiklari yopiladi — sovutish tizimi «nafas ololmaydi».</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"Sovutish tizimi protsessorni xona haroratidan ham pastroq sovita oladi.","a":false,"e":"Havo bilan sovutish (va oddiy suyuqlik bilan sovutish) issiqlikni havoga beradi, shuning uchun komponent harorati xona haroratidan past bo‘la olmaydi."},
+   {"s":"Throttling — protsessor o‘zini himoya qilib chastotasini pasaytirishi.","a":true,"e":"Bu himoya mexanizmi: unumdorlik tushadi, lekin kristall shikastlanmaydi."},
+   {"s":"Idle haroratining o‘zi bilan qizib ketish sababini doim aniqlash mumkin.","a":false,"e":"Ko‘p nosozliklar faqat yuklama ostida ko‘rinadi. Shuning uchun idle va stress-test natijalari solishtiriladi."},
+   {"s":"Termopastani qancha qalin surtsak, issiqlik shuncha yaxshi o‘tadi.","a":false,"e":"Termopasta metalldan yomonroq o‘tkazadi; u faqat mikro-bo‘shliqlarni to‘ldirishi kerak. Ortiqcha qatlam aksincha haroratni oshiradi."},
+   {"s":"Turli kunlardagi o‘lchovlarni solishtirishda ΔT (komponent − xona) qulayroq.","a":true,"e":"Xona harorati o‘zgaradi; ΔT esa sovutish tizimining o‘z samaradorligini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qizib ketishni aniqlash" data-sub="15.1-mavzu">
+  <h2>Kompyuterning qizib ketishini aniqlash va bartaraf etish</h2>
+  <p class="lead-p">Ish uch bosqichdan iborat: <b>o‘lchash</b> (oldin), <b>tashxis va ta’mir</b>, <b>qayta o‘lchash</b> (keyin). Avval real kompyuterda qadamlarni bajaramiz, so‘ng simulyatorda yetti xil «bemor» bilan tashxis qo‘yishni mashq qilamiz.</p>
+
+  <h3>Namunaviy topshiriq 1. «Oldin» o‘lchovlari: idle va yuklama</h3>
+  <ol class="steps">
+    <li><div class="st-title">Muhitni yozib oling</div><p>Xona haroratini termometr bilan o‘lchang (masalan, 26 °C). Kompyuter kamida 10 daqiqa yoqilgan va barcha og‘ir dasturlar yopilgan bo‘lsin. Ctrl+Shift+Esc → Task Manager’da CPU yuklamasi bir necha foizdan oshmasligini tekshiring.</p></li>
+    <li><div class="st-title">HWiNFO’ni Sensors-only rejimida oching</div><p>Ishga tushirishda <b>Sensors-only</b> belgisini qo‘yib Start bosing. Oynada <b>Current, Minimum, Maximum, Average</b> ustunlari bor. Pastdagi soat belgili tugma bilan (Reset) Min/Max qiymatlarni nolga qaytaring.</p></li>
+    <li><div class="st-title">Kerakli qatorlarni toping</div><p><b>CPU Package</b> (yoki <b>CPU (Tctl/Tdie)</b> — AMD’da), yadrolar harorati, <b>Core Thermal Throttling</b> yoki shunga o‘xshash «Yes/No» qatori, <b>CPU fan</b> RPM, yadrolar chastotasi (Core Clocks), <b>Total CPU Usage</b>, GPU Temperature, disk haroratlari. Ularni sichqonchaning o‘ng tugmasi bilan ajratib qo‘yish mumkin.</p></li>
+    <li><div class="st-title">Idle qiymatlarini yozing</div><p>2–3 daqiqa kuting va Current hamda Average qiymatlarini jadvalga yozing. Masalan: CPU 42 °C, fan 900 RPM, yuklama 3%.</p></li>
+    <li><div class="st-title">Yuklama bering</div><p>OCCT’da CPU testini (yoki boshqa stress-test vositasini) 10 daqiqaga ishga tushiring. HWiNFO yonida ochiq tursin. Harorat TjMax ga yaqinlashsa yoki kompyuter g‘alati ishlay boshlasa — testni <b>darhol to‘xtating</b>: bu allaqachon tashxis!</p></li>
+    <li><div class="st-title">Yuklama natijalarini yozing</div><p>Maximum va oxirgi daqiqalardagi Current qiymatlari, throttling ko‘rsatkichi, chastota pasaydimi, ventilyator necha RPM gacha chiqdi. Harorat qanchalik <b>tez</b> ko‘tarilganini ham belgilang (masalan, «20 soniyada 90 °C»).</p></li>
+    <li><div class="st-title">ΔT ni hisoblang</div><p>ΔT = CPU harorati − xona harorati. Masalan, yuklamada 88 °C va xona 26 °C bo‘lsa, ΔT = 62 °C. Ta’mirdan keyin aynan shu ko‘rsatkichni solishtirasiz.</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>HWiNFO — Sensors (namuna, yuklama 10-daqiqasi)</span></div><pre>Sensor                          Current     Minimum     Maximum     Average
+CPU Package                       97 °C       41 °C      100 °C       84 °C
+Core Thermal Throttling            Yes          No         Yes
+Core Clocks (avg)               2 390 MHz   800 MHz    4 300 MHz   3 120 MHz
+Total CPU Usage                   100 %        1 %        100 %        78 %
+CPU                              2 180 RPM    840 RPM   2 210 RPM   1 760 RPM
+GPU Temperature                    51 °C       38 °C       53 °C       47 °C</pre></div>
+  <p>Bu namunani o‘qing: harorat 100 °C gacha chiqqan, throttling «Yes», chastota 4300 dan 2390 MHz ga tushgan, ventilyator esa <b>maksimumda</b> aylanyapti. Demak, ventilyator ishlaydi, lekin issiqlik radiatordan chiqmayapti — shubha <b>chang</b> yoki <b>termopasta</b>ga. Qaysi biri ekanini harorat ko‘tarilish tezligi ajratadi (simulyatorda ko‘rasiz).</p>
+
+  <h3>Laboratoriya: «Issiqlik detektivi»</h3>
+  <p>Har bir holat — servis markaziga kelgan haqiqiy shikoyatga o‘xshash. Holatni tanlang, <b>Idle</b> va <b>Stress-test</b> tugmalari bilan grafik oling, sensorlar jadvalini o‘qing. So‘ng <b>sabab</b> va <b>ta’mir usuli</b>ni tanlab, «Tashxisni tekshirish»ni bosing. To‘g‘ri bo‘lsa, ta’mirdan keyingi grafik yashil chiziq bilan chiziladi.</p>
+  <div class="card" id="a15-det">
+    <style>
+      #a15-det .a15-cases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a15-det .a15-cases button{min-width:42px}
+      #a15-det .a15-cases button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a15-det .a15-cases button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a15-det .a15-ticket{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin:6px 0 10px}
+      #a15-det .a15-g{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+      @media (max-width:720px){#a15-det .a15-g{grid-template-columns:1fr}}
+      #a15-det svg{width:100%;height:auto;background:rgba(0,0,0,.18);border-radius:12px;border:1px solid var(--line)}
+      #a15-det table{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+      #a15-det td{padding:4px 6px;border-bottom:1px solid var(--line)}
+      #a15-det td:last-child{text-align:right;font-weight:600}
+      #a15-det select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit}
+      #a15-det .a15-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media (max-width:560px){#a15-det .a15-sel{grid-template-columns:1fr}}
+      #a15-det .a15-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);min-height:44px}
+      #a15-det .a15-out.ok{border:1px solid var(--ok)} #a15-det .a15-out.bad{border:1px solid var(--bad)}
+      #a15-det .hot{color:var(--bad)} #a15-det .warm{color:var(--warn)}
+    </style>
+    <h4 style="margin-top:0">:ik-olov: Issiqlik detektivi — <span class="a15-score">0 / 7</span> holat hal qilindi</h4>
+    <div class="a15-cases"></div>
+    <div class="a15-ticket"></div>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm a15-idle" type="button">:ik-pauza: Idle (3 daqiqa)</button><button class="btn sm primary a15-load" type="button">:ik-olov: Stress-test (10 daqiqa)</button></div>
+    <div class="a15-g">
+      <div><svg class="a15-svg" viewBox="0 0 420 230" aria-label="Harorat grafigi"></svg></div>
+      <div><table class="a15-tab"><tbody></tbody></table></div>
+    </div>
+    <div class="a15-sel">
+      <label>Sabab:<select class="a15-c"><option value="">— tanlang —</option></select></label>
+      <label>Ta’mir usuli:<select class="a15-f"><option value="">— tanlang —</option></select></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a15-chk" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+    <div class="a15-out">Avval holatni tanlang va o‘lchov o‘tkazing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-det'); if(!w) return;
+    var CAUSES=[['dust','Radiator va ventilyator chang bilan to‘lgan'],['paste','Termopasta qurigan / kontakt yomon'],['fan','CPU ventilyatori ishlamayapti'],['vent','Havo kirish teshiklari to‘silgan'],['proc','Fon jarayoni protsessorni yuklayapti'],['room','Xona (muhit) harorati juda yuqori'],['pump','AIO suyuqlik sovutgich pompasi ishlamayapti']];
+    var FIXES=[['clean','Siqilgan havo va cho‘tka bilan tozalash'],['repaste','Termopastani tozalab, yangisini surtish'],['fanrep','Ventilyatorni CPU_FAN ga ulash yoki almashtirish'],['flat','Qattiq tekis sirtga qo‘yish, sovutish taglik'],['kill','Task Manager’da jarayonni topish + antivirus skaneri'],['aircon','Xonani shamollatish/konditsioner, ish vaqtini moslash'],['pumpfix','Pompa ulanishini (AIO_PUMP) tekshirish yoki AIO ni almashtirish'],['bios','BIOS’da kuchlanishni oshirish']];
+    // a: xona, i: idle, L: yuklama maqsadi, tau: soniyalarda, rpmI/rpmL, loadI: idle yuklama
+    var C=[
+      {t:'Ish stoli, internet-kafe. «3 yildan beri ochilmagan. O‘yinda 15–20 daqiqadan keyin qotadi.» Xona 27 °C.',a:27,i:52,L:104,tau:150,rpmI:1300,rpmL:2200,loadI:3,c:'dust',f:'clean',after:[38,78,90]},
+      {t:'Ish stoli, 5 yillik. «Stress-test boshlanishi bilan harorat bir zumda sakraydi.» Kuler yangi tozalangan. Xona 25 °C.',a:25,i:49,L:108,tau:12,rpmI:1100,rpmL:2150,loadI:2,c:'paste',f:'repaste',after:[36,74,40]},
+      {t:'Ish stoli. «Yoqilgandan keyin bir necha daqiqada o‘chib qoladi, ichidan shovqin yo‘q.» Xona 24 °C.',a:24,i:71,L:115,tau:35,rpmI:0,rpmL:0,loadI:3,c:'fan',f:'fanrep',after:[35,76,60]},
+      {t:'Noutbuk, yotoqxona. «Karavotda, adyol ustida ishlataman. Video montajda juda qiziydi va ventilyator «uvillaydi».» Xona 26 °C.',a:26,i:61,L:102,tau:60,rpmI:3200,rpmL:5400,loadI:4,c:'vent',f:'flat',after:[46,86,70]},
+      {t:'Ish stoli, ofis. «Hech narsa ochmasam ham ventilyator baland ishlaydi, kompyuter sekin.» Xona 25 °C.',a:25,i:84,L:92,tau:90,rpmI:2050,rpmL:2150,loadI:98,c:'proc',f:'kill',after:[37,79,90]},
+      {t:'Ish stoli, iyul oyi, konditsionersiz o‘quv xonasi. Kuler toza, termopasta yangi. Xona 38 °C.',a:38,i:58,L:99,tau:110,rpmI:1500,rpmL:2200,loadI:3,c:'room',f:'aircon',after:[45,84,100]},
+      {t:'Ish stoli, AIO suyuqlik sovutgich. «Radiator ventilyatorlari aylanadi, lekin protsessor tez qiziydi.» Xona 25 °C.',a:25,i:66,L:110,tau:25,rpmI:1200,rpmL:2000,loadI:2,c:'pump',f:'pumpfix',pump:true,after:[34,72,60]}
+    ];
+    var cur=0, solved={}, mode=null, fixed=false;
+    var cs=w.querySelector('.a15-c'), fs=w.querySelector('.a15-f'), out=w.querySelector('.a15-out'), svg=w.querySelector('.a15-svg'), tb=w.querySelector('.a15-tab tbody');
+    CAUSES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];cs.appendChild(o);});
+    FIXES.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];fs.appendChild(o);});
+    var bx=w.querySelector('.a15-cases');
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'';b.addEventListener('click',function(){pick(k);});bx.appendChild(b);});
+    function series(c,load,after){
+      var pts=[], dur=load?600:180, T=c.i, tgt;
+      for(var s=0;s<=dur;s+=10){
+        if(after){ var ti=after[0], tl=after[1]; tgt= load? tl : ti; T = load ? ti+(tl-ti)*(1-Math.exp(-s/after[2])) : ti+Math.sin(s/30)*0.6; }
+        else if(load){ tgt=c.L; T=c.i+(tgt-c.i)*(1-Math.exp(-s/c.tau)); if(T>98) T=98+Math.sin(s/7)*1.6; }
+        else { T=c.i+Math.sin(s/25)*0.8+(c.loadI>50?Math.sin(s/9)*1.2:0); }
+        pts.push([s,T]);
+      }
+      return pts;
+    }
+    function draw(){
+      var c=C[cur], h='';
+      var X=function(s,d){return 40+s/d*370;}, Y=function(t){return 210-(t-20)/(110-20)*195;};
+      for(var t=20;t<=110;t+=10){h+='<line x1="40" x2="410" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="rgba(255,255,255,.08)"/><text x="34" y="'+(Y(t)+4)+'" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">'+t+'</text>';}
+      h+='<line x1="40" x2="410" y1="'+Y(95)+'" y2="'+Y(95)+'" stroke="#FB7185" stroke-dasharray="5 4"/><text x="408" y="'+(Y(95)-4)+'" font-size="10" text-anchor="end" fill="#FB7185">throttling zonasi (taxm.)</text>';
+      h+='<line x1="40" x2="410" y1="'+Y(c.a)+'" y2="'+Y(c.a)+'" stroke="#60A5FA" stroke-dasharray="2 4"/><text x="44" y="'+(Y(c.a)-4)+'" font-size="10" fill="#60A5FA">xona '+c.a+' °C</text>';
+      if(mode){
+        var d=mode==='load'?600:180, p=series(c,mode==='load',null);
+        h+='<polyline fill="none" stroke="#FACC15" stroke-width="2.2" points="'+p.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';
+        if(fixed){ var p2=series(c,mode==='load',c.after); h+='<polyline fill="none" stroke="#4ADE80" stroke-width="2.4" points="'+p2.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/><text x="408" y="226" font-size="10" text-anchor="end" fill="#4ADE80">yashil — ta’mirdan keyin</text>'; }
+        h+='<text x="225" y="226" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">vaqt: 0 … '+(d/60)+' daqiqa · sariq — CPU Package, °C</text>';
+      } else h+='<text x="225" y="115" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">O‘lchovni boshlang</text>';
+      svg.innerHTML=h;
+      var rows=[];
+      if(mode){
+        var p3=series(c,mode==='load',null), mx=0, last=p3[p3.length-1][1]; p3.forEach(function(q){if(q[1]>mx)mx=q[1];});
+        var thr=mode==='load'&&mx>=97, load=mode==='load'?100:c.loadI, rpm=mode==='load'?c.rpmL:c.rpmI;
+        var clk=thr?Math.round(4300-(mx-95)*260):(load>50?4200:1200);
+        if(c.c==='fan'&&mode==='load') { rows.push(['Holat','<span class="hot">~3 daqiqada favqulodda o‘chdi</span>']); }
+        rows.push(['CPU Package (Current)',cls(last)+'°C</span>']);
+        rows.push(['CPU Package (Max)',cls(mx)+'°C</span>']);
+        rows.push(['Thermal Throttling',thr?'<span class="hot">Yes</span>':'No']);
+        rows.push(['Core Clocks (o‘rt.)',clk+' MHz']);
+        rows.push(['Total CPU Usage',load+' %']);
+        rows.push([c.pump?'Radiator fan':'CPU fan',(rpm===0?'<span class="hot">0 RPM</span>':rpm+' RPM')]);
+        if(c.pump) rows.push(['Pump (AIO_PUMP)','<span class="hot">0 RPM</span>']);
+        rows.push(['Xona harorati',c.a+' °C']);
+        rows.push(['ΔT (Max − xona)',Math.round(mx-c.a)+' °C']);
+      } else rows.push(['Sensorlar','o‘lchov kutilmoqda']);
+      tb.innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+    }
+    function cls(t){t=Math.round(t);return '<span class="'+(t>=95?'hot':t>=80?'warm':'')+'">'+t+' ';}
+    function pick(k){cur=k;mode=null;fixed=!!solved[k];cs.value='';fs.value='';
+      [].forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!solved[j]);});
+      w.querySelector('.a15-ticket').innerHTML='<b>Shikoyat #'+(k+1)+':</b> '+C[k].t;
+      out.className='a15-out'; out.textContent=solved[k]?'Bu holat hal qilingan. Grafiklarni qayta ko‘rishingiz mumkin.':'O‘lchov o‘tkazing: avval Idle, keyin Stress-test.'; draw();}
+    w.querySelector('.a15-idle').addEventListener('click',function(){mode='idle';draw();});
+    w.querySelector('.a15-load').addEventListener('click',function(){mode='load';draw();});
+    var HINT={dust:'Ventilyator maksimumda aylansa ham harorat <b>sekin, lekin to‘xtovsiz</b> ko‘tariladi — issiqlik radiatordan havoga o‘tmayapti.',paste:'Harorat bir necha <b>soniyada</b> sakraydi: issiqlik kristalldan radiatorga yetib bormayapti. Kuler esa toza.',fan:'Ventilyator yuklamada ham <b>0 RPM</b>. Idle harorati ham juda yuqori.',vent:'Noutbuk yumshoq sirtda — pastki havo kirish teshiklari yopilgan, ventilyator havo «so‘ra olmaydi».',proc:'Siz hech narsa ishga tushirmagan Idle rejimida ham yuklama <b>~100%</b>. Bu sovutish emas, dasturiy muammo.',room:'ΔT me’yorida, lekin xona 38 °C — butun grafik yuqoriga «surilgan».',pump:'Ventilyatorlar aylanadi, lekin <b>pompa 0 RPM</b>: suyuqlik aylanmayapti, issiqlik radiatorga yetmaydi.'};
+    w.querySelector('.a15-chk').addEventListener('click',function(){
+      var c=C[cur];
+      if(!mode){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Tashxisdan oldin kamida bitta o‘lchov o‘tkazing — o‘lchovsiz tashxis taxmindir.';return;}
+      if(!cs.value||!fs.value){out.className='a15-out bad';out.textContent='Sabab va ta’mir usulini tanlang.';return;}
+      if(fs.value==='bios'){out.className='a15-out bad';out.innerHTML=':ik-xato: Kuchlanishni oshirish issiqlikni <b>ko‘paytiradi</b>! Qizib ketayotgan tizimda bu xavfli.';return;}
+      if(cs.value===c.c&&fs.value===c.f){solved[cur]=true;fixed=true;mode='load';draw();
+        var n=Object.keys(solved).length; w.querySelector('.a15-score').textContent=n+' / 7';
+        bx.children[cur].classList.add('ok');
+        out.className='a15-out ok';out.innerHTML=':ik-ok: To‘g‘ri! '+HINT[c.c]+' Ta’mirdan keyin yuklamadagi maksimum ≈ '+c.after[1]+' °C (yashil chiziq).'+(n===7?' <b>Barcha 7 holat hal qilindi — ekran rasmini hisobotga qo‘shing!</b>':'');}
+      else if(cs.value===c.c){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Sabab to‘g‘ri, lekin ta’mir usuli unga mos emas. Sababni bartaraf etadigan amalni tanlang.';}
+      else {out.className='a15-out bad';out.innerHTML=':ik-xato: Sabab noto‘g‘ri. Ma’lumotlarni qayta ko‘ring: ventilyator RPM, Idle dagi yuklama, harorat qanchalik <b>tez</b> ko‘tarilgani, xona harorati.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Tozalash va termopastani almashtirish</h3>
+  <p>O‘lchov «chang» yoki «termopasta»ni ko‘rsatsa, ta’mirga o‘tamiz. Laboratoriyada buni faqat o‘qituvchi ruxsati bilan va o‘quv kompyuterida bajaring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Tayyorgarlik</div><p>Kompyuterni o‘chiring, vilkani chiqaring, quvvat tugmasini 5 soniya bosing. Antistatik bilaguzuk taqing. Ish joyiga gazeta yoki karton to‘shang — chang ko‘p chiqadi. Mumkin bo‘lsa, tozalashni xonadan tashqarida bajaring.</p></li>
+    <li><div class="st-title">Ichini rasmga oling</div><p>Korpus yon qopqog‘ini oching va ventilyator kabellari qaysi ulagichga (CPU_FAN, SYS_FAN, AIO_PUMP) ulanganini rasmga oling. Keyin qayta yig‘ishda adashmaysiz.</p></li>
+    <li><div class="st-title">Changni chiqaring</div><p>Ventilyator parragini ushlab turib, siqilgan havoni radiator qovurg‘alari orqali <b>havo oqimiga teskari</b> yo‘nalishda qisqa-qisqa puflang. Korpus filtrlari, blok ventilyatori panjarasi va videokarta radiatorini ham tozalang. Yopishgan changni yumshoq cho‘tka bilan ajrating.</p></li>
+    <li><div class="st-title">Kulerni yeching</div><p>Kuler kabelini CPU_FAN dan uzing. Vintlarni <b>diagonal tartibda</b> (krest shaklida) yarim aylanishdan bo‘shating. Kuler yopishib qolgan bo‘lsa, uni tortmang — sekin buring: qattiq tortsangiz, ayniqsa AMD AM4 kabi ba’zi platformalarda protsessor ham uyasidan sug‘urilib chiqishi mumkin. Shu sababli tozalashdan oldin kompyuterni 5 daqiqa ishlatib, pastani yumshatish foydali.</p></li>
+    <li><div class="st-title">Eski pastani tozalang</div><p>Protsessor qopqog‘i va radiator asosidan eski pastani salfetka va izopropil spirt bilan to‘liq artib oling. Pasta uyaga yoki kontaktlarga tushmasin. Yuzalar yaltiroq va quruq bo‘lishi kerak.</p></li>
+    <li><div class="st-title">Yangi pasta surting</div><p>Qopqoq markaziga no‘xatdek (yoki ishlab chiqaruvchi tavsiyasi bo‘yicha chiziq/«X» shaklida) yupqa miqdor qo‘ying. Kuler bosimi uni o‘zi tekis yoyadi. Ko‘p surtmang — ortiqchasi chetga oqib chiqadi va foyda bermaydi.</p></li>
+    <li><div class="st-title">Kulerni joyiga qo‘ying</div><p>Kulerni to‘g‘ri tushiring (qimirlatmasdan), vintlarni yana diagonal tartibda, bir tekis va bir necha bosqichda torting. Ventilyator kabelini CPU_FAN ga ulang.</p></li>
+    <li><div class="st-title">Tekshiring va qayta o‘lchang</div><p>Yoqing, BIOS’da CPU harorati va CPU fan RPM ni ko‘ring, keyin Windows’da 1-namunaviy topshiriqdagi idle va yuklama o‘lchovlarini aynan takrorlang. ΔT ni solishtiring.</p></li>
+  </ol>
+  <div class="callout tip"><b>Noutbukda</b> pastki qopqoqni yechishdan oldin kafolat muhrlari va ishlab chiqaruvchi xizmat qo‘llanmasini tekshiring. Ko‘p noutbuklarda bir nechta vint rezina oyoqchalar ostida yashiringan; plastik «zashyolka»larni plastik kurakcha bilan oching. Noutbuk ventilyatoriga ko‘pincha havo puflash yetarli emas — chang «kigiz» bo‘lib radiator kirish joyida yig‘iladi va uni faqat ventilyatorni yechib olish mumkin.</div>
+
+  <h3>Laboratoriya: korpus havo oqimi trenajyori</h3>
+  <p>Korpusda 4 ta ventilyator joyi bor. Har birini bosib rejimini almashtiring: <b>kirish</b> (havoni ichga so‘radi), <b>chiqish</b> (tashqariga haydaydi) yoki <b>o‘chiq</b>. Maqsad: sovuq havo old/pastdan kirib, issiq havo orqa/yuqoridan chiqsin, kirish oqimi chiqishdan bir oz ko‘p (yengil musbat bosim — chang filtrlar orqali kiradi) bo‘lsin.</p>
+  <div class="card" id="a15-air">
+    <style>
+      #a15-air .a15-box{position:relative;max-width:420px;margin:0 auto}
+      #a15-air svg{width:100%;height:auto}
+      #a15-air .a15-fan{cursor:pointer}
+      #a15-air .a15-msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+      #a15-air .a15-msg.ok{border:1px solid var(--ok)} #a15-air .a15-msg.bad{border:1px solid var(--bad)}
+      #a15-air .a15-leg{font-size:.88rem;color:var(--text-2);text-align:center}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Havo oqimi: ventilyatorlarni bosing</h4>
+    <div class="a15-box"><svg viewBox="0 0 400 300" aria-label="Korpus sxemasi"></svg></div>
+    <p class="a15-leg">Ko‘k — kirish, qizil — chiqish, kulrang — o‘chiq. Protsessor kuleri markazda, videokarta pastda.</p>
+    <div class="row"><button class="btn sm primary a15-ach" type="button">:ik-tekshir: Havo oqimini tekshirish</button><button class="btn sm a15-ars" type="button">:ik-takror: Boshlang‘ich holat</button></div>
+    <div class="a15-msg">Ventilyatorlarni bosib rejimni tanlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-air'); if(!w) return;
+    var svg=w.querySelector('svg'), msg=w.querySelector('.a15-msg');
+    var F=[{k:'front1',x:30,y:110,n:'Old (yuqori)'},{k:'front2',x:30,y:200,n:'Old (pastki)'},{k:'rear',x:370,y:90,n:'Orqa'},{k:'top',x:250,y:22,n:'Yuqori'}];
+    var START=['out','off','in','in'], st=START.slice();
+    var COL={in:'#60A5FA',out:'#FB7185',off:'#6C8C7A'}, TXT={in:'kirish',out:'chiqish',off:'o‘chiq'};
+    function draw(){
+      var h='<rect x="20" y="10" width="360" height="280" rx="14" fill="rgba(255,255,255,.03)" stroke="currentColor" stroke-opacity=".35"/>';
+      h+='<rect x="160" y="80" width="90" height="70" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="120" font-size="12" text-anchor="middle" fill="currentColor">CPU kuler</text>';
+      h+='<rect x="110" y="200" width="200" height="34" rx="6" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="210" y="222" font-size="12" text-anchor="middle" fill="currentColor">Videokarta</text>';
+      h+='<rect x="250" y="250" width="110" height="32" rx="6" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-opacity=".3"/><text x="305" y="270" font-size="11" text-anchor="middle" fill="currentColor">PSU (o‘z havosi)</text>';
+      F.forEach(function(f,i){var s=st[i], c=COL[s];
+        h+='<g class="a15-fan" data-i="'+i+'"><circle cx="'+f.x+'" cy="'+f.y+'" r="22" fill="'+c+'" fill-opacity=".25" stroke="'+c+'" stroke-width="2"/>';
+        var arrow='';
+        if(s!=='off'){ var inw = s==='in'; var dx=0,dy=0;
+          if(f.k==='front1'||f.k==='front2'){dx=inw?1:-1;} else if(f.k==='rear'){dx=inw?-1:1;} else {dy=inw?1:-1;}
+          var x1=f.x-dx*14, y1=f.y-dy*14, x2=f.x+dx*14, y2=f.y+dy*14;
+          arrow='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="'+c+'"/>'; }
+        h+=arrow+'<text x="'+f.x+'" y="'+(f.y+(f.k==='top'?36:38))+'" font-size="10" text-anchor="middle" fill="currentColor">'+f.n+': '+TXT[s]+'</text></g>';
+      });
+      svg.innerHTML=h;
+      [].forEach.call(svg.querySelectorAll('.a15-fan'),function(g){g.addEventListener('click',function(){var i=+g.getAttribute('data-i');st[i]=st[i]==='in'?'out':st[i]==='out'?'off':'in';draw();});});
+    }
+    w.querySelector('.a15-ars').addEventListener('click',function(){st=START.slice();draw();msg.className='a15-msg';msg.textContent='Boshlang‘ich holat tiklandi.';});
+    w.querySelector('.a15-ach').addEventListener('click',function(){
+      var nin=0,nout=0,err=[];
+      st.forEach(function(s){if(s==='in')nin++;if(s==='out')nout++;});
+      if(st[0]!=='in'&&st[1]!=='in') err.push('Old panel orqali sovuq havo kirmayapti — videokarta va CPU «issiq havo» bilan sovutilyapti.');
+      if(st[0]==='out'||st[1]==='out') err.push('Old ventilyatorni chiqishga qo‘yish tabiiy oqimga (pastdan-oldidan kirish, yuqori-orqadan chiqish) qarshi.');
+      if(st[2]==='in') err.push('Orqa ventilyator CPU kuleri chiqargan issiq havoni yana ichga qaytaradi.');
+      if(st[3]==='in') err.push('Issiq havo yuqoriga ko‘tariladi; yuqori ventilyator uni chiqarishi kerak.');
+      if(nout===0) err.push('Chiqish ventilyatori yo‘q — issiq havo korpusda «tiqiladi».');
+      if(nin<nout) err.push('Kirish oqimi chiqishdan kam (manfiy bosim): havo filtrsiz tirqishlardan so‘rilib, chang ko‘payadi.');
+      if(err.length){msg.className='a15-msg bad';msg.innerHTML=':ik-xato: '+err.join('<br>');}
+      else {msg.className='a15-msg ok';msg.innerHTML=':ik-ok: Ajoyib! Kirish: '+nin+', chiqish: '+nout+'. Sovuq havo oldidan kirib, CPU va videokartadan o‘tib, orqa/yuqoridan chiqadi'+(nin>nout?'; yengil musbat bosim changni filtrlar orqali ushlaydi.':'.');}
+    });
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Ta’mir natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Faqat dasturiy «sovutish»","task":"<p>Foydalanuvchi internetdan «CPU Cooler Booster» degan dasturni o‘rnatdi. Kompyuter radiatori chang bilan to‘la.</p>","predict":{"q":"Yuklamadagi harorat qanday o‘zgaradi?","o":["10–15 °C pasayadi","Deyarli o‘zgarmaydi","Ikki barobar pasayadi","Kompyuter umuman qizimaydi"],"a":1},"result":"Harorat amalda o‘zgarmaydi","why":"Issiqlik — fizik jarayon. Radiatordagi chang havo oqimini to‘sib turgan ekan, hech qanday dastur issiqlikni chiqarib yubora olmaydi. Bunday «boosterlar» ko‘pincha keraksiz reklama dasturi bo‘lib chiqadi.","more":"Dasturiy yo‘l bilan faqat issiqlik <b>manbaini</b> kamaytirish mumkin: keraksiz jarayonni yopish, quvvat rejimini o‘zgartirish."},
+   {"t":"Ortiqcha termopasta","task":"<p>Talaba termopastani «ko‘proq — yaxshiroq» deb butun qopqoq va atrofiga qalin qilib surtdi.</p>","predict":{"q":"Natija qanday bo‘ladi?","o":["Harorat eng past bo‘ladi","Harorat yupqa qatlamdagidan biroz yuqori bo‘ladi, pasta chetga oqadi","Kompyuter yoqilmaydi","Throttling butunlay yo‘qoladi"],"a":1},"result":"Harorat yupqa qatlamdagidan yomonroq, ortiqchasi chetga chiqadi","why":"Termopasta issiqlikni metalldan ancha yomon o‘tkazadi. Uning vazifasi — mikroskopik bo‘shliqlarni to‘ldirish, qalin qatlam yaratish emas.","more":"Elektr o‘tkazuvchi (masalan, suyuq metall) pastalar chetga oqsa qisqa tutashuv xavfi ham bor."},
+   {"t":"Konditsionerli xona","task":"<p>Tozalanmagan kompyuter 34 °C xonada yuklamada 96 °C ko‘rsatdi. Uni 22 °C li konditsionerli xonaga ko‘chirishdi, boshqa hech narsa qilinmadi.</p>","predict":{"q":"Taxminiy yangi maksimal harorat?","o":["~96 °C (o‘zgarmaydi)","~84 °C atrofida","~60 °C","~22 °C"],"a":1},"result":"Taxminan 84 °C atrofida","why":"Sovutish tizimi xuddi shu ΔT ni (≈62 °C) saqlaydi: 22 + 62 ≈ 84 °C. Xona 12 °C sovuqroq — protsessor ham shuncha sovuqroq.","more":"Lekin bu chang muammosini yo‘qotmaydi — faqat «yashiradi». ΔT ni pasaytirish uchun baribir tozalash kerak."},
+   {"t":"Kuler kabeli SYS_FAN ga ulangan","task":"<p>Yig‘ishda CPU kuler kabeli CPU_FAN o‘rniga SYS_FAN ulagichiga ulandi. Kompyuter yoqilganda ekranda ogohlantirish chiqdi.</p>","predict":{"q":"Ehtimoliy ogohlantirish qanday?","o":["CPU Fan Error!","No bootable device","DRAM Error","Keyboard not found"],"a":0},"result":"«CPU Fan Error!» (matn ishlab chiqaruvchiga qarab farq qiladi)","why":"Ko‘p platalar CPU_FAN ulagichida aylanish signalini kutadi. Uni topmasa, yuklashni to‘xtatib ogohlantiradi. Bundan tashqari SYS_FAN ventilyatori CPU haroratiga emas, plata haroratiga qarab boshqarilishi mumkin.","more":"Yechim: kabelni CPU_FAN ga ulash. AIO bo‘lsa — pompani AIO_PUMP (yoki CPU_FAN) ga, plata qo‘llanmasiga qarab."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. 1–2-topshiriqlar yuqoridagi simulyatorlarda bajariladi (7/7 holat va «Ajoyib!» xabari), qolganlari shu yerning o‘zida avtomatik tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> «Issiqlik detektivi»dagi barcha 7 ta holatni hal qiling. <b>2-topshiriq.</b> Havo oqimi trenajyorida to‘g‘ri sxema tuzing va izohlang: nima uchun kirish ventilyatorlari chiqishdan bir oz ko‘p bo‘lgani ma’qul?</div>
+
+  <div class="w-order" data-title="3. Termopastani almashtirish ketma-ketligi"><script type="application/json">
+  ["Kompyuterni o‘chirish, vilkani chiqarish, antistatik bilaguzuk taqish","Ventilyator ulagichlarini rasmga olish va kuler kabelini uzish","Kuler vintlarini diagonal tartibda bo‘shatib, kulerni burab yechish","Eski pastani izopropil spirt bilan tozalash","Qopqoq markaziga no‘xatdek yangi pasta qo‘yish","Kulerni to‘g‘ri tushirib, vintlarni diagonal tartibda bir tekis tortish","Kabelni CPU_FAN ga ulash va BIOS’da harorat/RPM ni tekshirish","Windows’da idle va stress-test o‘lchovlarini takrorlash"]
+  </script></div>
+
+  <div class="w-match" data-title="4. Belgi → ehtimoliy sabab"><script type="application/json">
+  [["Stress-test boshlanishi bilan 10 soniyada 95 °C","Termopasta qurigan yoki kuler noto‘g‘ri o‘rnatilgan"],
+   ["Yuklamada CPU fan 0 RPM, kompyuter o‘chib qoladi","Ventilyator ishlamayapti yoki ulanmagan"],
+   ["Ventilyator maksimumda, harorat sekin, lekin to‘xtovsiz o‘sadi","Radiator chang bilan to‘lgan"],
+   ["Idle rejimida yuklama 95–100%","Fon jarayoni (masalan, yashirin mayner)"],
+   ["AIO ventilyatorlari aylanadi, pompa 0 RPM","Suyuqlik aylanmayapti"],
+   ["Hammasi toza, ΔT me’yorida, lekin harorat yuqori","Xona harorati baland"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. HWiNFO ko‘rsatkichlarini o‘qish"><script type="application/json">
+  [{"q":"HWiNFO: CPU Package Max 99 °C, Thermal Throttling — Yes, Core Clocks 4500 → 2600 MHz. Foydalanuvchi nimani sezadi?","o":["O‘yin va dasturlar sezilarli sekinlashadi","Ekran rangi o‘zgaradi","Internet uziladi","Hech narsa sezmaydi"],"a":0,"e":"Throttling — chastota pasaygani, demak unumdorlik ham pasaygan: kadrlar soni tushadi, render uzoq davom etadi."},
+   {"q":"Xona 25 °C, idle 40 °C, yuklama 79 °C. ΔT (yuklama) nechaga teng?","o":["54 °C","39 °C","79 °C","15 °C"],"a":0,"e":"ΔT = 79 − 25 = 54 °C."},
+   {"q":"Qaysi ustun stress-test davomidagi eng yuqori haroratni ko‘rsatadi?","o":["Maximum","Current","Minimum","Average"],"a":0,"e":"Maximum — o‘lchov boshlangan (yoki Reset qilingan) paytdan beri qayd etilgan eng katta qiymat."},
+   {"q":"Videokarta ventilyatori idle da 0 RPM, GPU 41 °C. Bu nima?","o":["Ko‘pincha me’yor — passiv (to‘xtagan ventilyator) rejimi","Ventilyator albatta buzilgan","GPU umuman ishlamayapti","Sensor buzilgan"],"a":0,"e":"Ko‘p videokartalar past haroratda ventilyatorni to‘xtatadi. Muammo — yuklamada ham 0 RPM bo‘lsa."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Tozalash xavfsizligi"><script type="application/json">
+  [{"s":"Siqilgan havo bilan puflaganda ventilyator parragini ushlab turish kerak.","a":true,"e":"Aks holda u haddan tashqari tez aylanib, podshipnikni shikastlashi va kuchlanish hosil qilishi mumkin."},
+   {"s":"Changni changyutgich naychasini to‘g‘ridan-to‘g‘ri plataga tegizib so‘rish xavfsiz usul.","a":false,"e":"Plastik nayning ishqalanishi statik zaryad hosil qiladi, kichik detallarni so‘rib yoki sindirib olish xavfi bor."},
+   {"s":"Termopastani tozalash uchun izopropil spirt ishlatiladi.","a":true,"e":"U tez bug‘lanadi va qoldiq qoldirmaydi (90% va undan yuqori konsentratsiya ma’qul)."},
+   {"s":"Quvvat manbai (PSU) ichini ochib tozalash — oddiy profilaktika.","a":false,"e":"PSU kondensatorlari xavfli zaryad saqlaydi. Uni faqat tashqaridan, panjarasi orqali puflash mumkin."}]
+  </script></div>
+
+  <h3>7. Real o‘lchov (o‘z kompyuteringiz yoki laboratoriya kompyuterida)</h3>
+  <p>Quyidagi bandlarni bajaring va belgilang. Natijalarni hisobotdagi «oldin/keyin» jadvaliga kiriting.</p>
+  <ul class="checklist">
+    <li data-pts="1">Xona harorati va idle (3 daqiqa) dagi CPU, GPU, disk haroratlari yozildi</li>
+    <li data-pts="1">10 daqiqalik CPU stress-testi o‘tkazildi, Max harorat, throttling va chastota qayd etildi</li>
+    <li data-pts="1">ΔT hisoblandi va 15.1-jadval bo‘yicha baho berildi (me’yor / chegarada / xavfli)</li>
+    <li data-pts="1">Ventilyatorlar (CPU, korpus, GPU) yuklamada aylanishi tekshirildi</li>
+    <li data-pts="1">Tozalash/termopasta ishlaridan keyin o‘lchov takrorlandi va farq foizda ko‘rsatildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat idle haroratiga qarab xulosa qilish</td><td>Yuklamadagi muammo ko‘rinmaydi</td><td>Idle + 10 daqiqalik stress-test, Max va throttling’ni yozish</td></tr>
+    <tr><td>Xona haroratini yozmaslik</td><td>Yozda va qishda o‘lchangan natijalar solishtirib bo‘lmaydi</td><td>Har o‘lchovda xona haroratini yozish, ΔT bilan solishtirish</td></tr>
+    <tr><td>Kulerni kuch bilan tortib olish</td><td>Protsessor uyasi bilan birga chiqib, oyoqchalar egilishi mumkin</td><td>Kulerni sekin burab ajratish, pastani oldindan isitish</td></tr>
+    <tr><td>Termopastani qalin qatlam qilib surtish</td><td>Issiqlik yomonroq o‘tadi, chetga oqadi</td><td>No‘xatdek miqdor, kuler bosimi yoyadi</td></tr>
+    <tr><td>Vintlarni bittalab oxirigacha tortish</td><td>Kuler qiyshayadi, kontakt notekis</td><td>Diagonal tartibda, bir necha bosqichda bir tekis</td></tr>
+    <tr><td>«0 RPM» ni har doim nosozlik deb hisoblash</td><td>Ishlayotgan GPU ventilyatori «almashtiriladi»</td><td>Yuklamada ham 0 RPM bo‘lsagina nosozlik</td></tr>
+    <tr><td>Ta’mirdan keyin qayta o‘lchamaslik</td><td>Natija isbotsiz, ehtimol muammo qolgan</td><td>Aynan o‘sha sharoitda «keyin» o‘lchovi</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><b>Hech qachon:</b> qizib ketish sabab bo‘lib kompyuter o‘chib qolayotganda BIOS’dagi harorat himoyasini o‘chirmang yoki ventilyatorlarni «sokinlik» uchun minimal aylanishga qo‘ymang. Bu belgilarni emas, protsessorni o‘chiradi.</div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Sinf-xona №214» — to‘rt kompyuter, to‘rt tashxis</h3>
+    <p>Iyul oyida kafedraning 214-xonasidagi to‘rtta kompyuter bo‘yicha shikoyat keldi. Har biri uchun o‘lchov natijalari berilgan. Har bir kompyuterga sabab tanlang va «Hammasini tekshirish»ni bosing. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a15-boss">
+      <style>
+        #a15-boss table{width:100%;border-collapse:collapse;font-size:.9rem}
+        #a15-boss th,#a15-boss td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+        #a15-boss select{width:100%;padding:6px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit}
+        #a15-boss .a15-bm{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+        #a15-boss .table-wrap{overflow-x:auto}
+      </style>
+      <div class="table-wrap"><table><thead><tr><th>PC</th><th>O‘lchovlar (xona 31 °C)</th><th>Sababingiz</th></tr></thead><tbody class="a15-bt"></tbody></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary a15-bc" type="button">:ik-tekshir: Hammasini tekshirish</button></div>
+      <div class="a15-bm">Har bir qatorda sababni tanlang.</div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a15-boss'); if(!w) return;
+      var OPT=[['','— tanlang —'],['dust','Chang'],['paste','Termopasta'],['fan','Ventilyator ishlamaydi'],['proc','Fon jarayoni'],['air','Korpus havo oqimi noto‘g‘ri'],['ok','Me’yor, ta’mir kerak emas']];
+      var P=[
+        {d:'Idle 46 °C, yuklama 10 daq: Max 83 °C, throttling No, CPU fan 1900 RPM. Oxirgi tozalash — 2 oy oldin.',a:'ok',e:'ΔT = 83 − 31 = 52 °C, throttling yo‘q — issiq xona uchun yaxshi natija.'},
+        {d:'Idle 82 °C, Total CPU Usage idle da 97%, Task Manager’da noma’lum «svchosts.exe» (harf ortiqcha!) jarayoni.',a:'proc',e:'Yuklama sovutishdan emas — noma’lum jarayondan. Nomdagi ortiqcha «s» — zararli dastur belgisi (keyingi laboratoriya mavzusi).'},
+        {d:'Idle 50 °C, yuklama: 15 soniyada 96 °C, throttling Yes. Kuler o‘tgan hafta changdan tozalangan, lekin termopasta 6 yildan beri almashtirilmagan.',a:'paste',e:'Bir necha soniyada «sakrash» — kristalldan radiatorga issiqlik uzatilishi buzilgan.'},
+        {d:'Idle 49 °C, yuklama: CPU 88 °C, GPU 91 °C. Old ventilyator chiqishga, orqa ventilyator kirishga o‘rnatilgan, korpus ichi issiq.',a:'air',e:'Komponentlar o‘z issiq havosini qayta so‘rayapti. Old — kirish, orqa/yuqori — chiqish qilib o‘rnatish kerak.'}
+      ];
+      var tb=w.querySelector('.a15-bt');
+      tb.innerHTML=P.map(function(p,i){return '<tr><td><b>PC-'+(i+1)+'</b></td><td>'+p.d+'</td><td><select data-i="'+i+'">'+OPT.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td></tr>';}).join('');
+      w.querySelector('.a15-bc').addEventListener('click',function(){
+        var ok=0, r=[];
+        [].forEach.call(tb.querySelectorAll('select'),function(s){var i=+s.getAttribute('data-i');
+          if(s.value===P[i].a){ok++;r.push('✓ PC-'+(i+1)+': '+P[i].e);} else r.push('✗ PC-'+(i+1)+': '+(s.value?'noto‘g‘ri, yana o‘ylang.':'tanlanmagan.'));});
+        var m=w.querySelector('.a15-bm'); m.innerHTML='<b>'+ok+' / 4</b><br>'+r.join('<br>')+(ok===4?'<br>:ik-kubok: <b>Boss mag‘lub etildi!</b> Endi har bir kompyuter uchun ta’mir rejasini hisobotga yozing.':'');
+        m.style.border='1px solid '+(ok===4?'var(--ok)':'var(--bad)');
+      });
+    })();
+    </script>
+    <p><b>Hisobot uchun:</b> har bir PC bo‘yicha (1) sabab va uning dalili, (2) ta’mir amali, (3) ta’mirdan keyin kutiladigan natija (ΔT taxmini), (4) xonaning o‘zi uchun tavsiya (yozgi rejim, ventilyatsiya, profilaktika jadvali) yozing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Protsessor TjMax ga yetganda birinchi navbatda nima sodir bo‘ladi?","o":["Chastota va quvvat pasaytiriladi (throttling)","Disk formatlanadi","Monitor o‘chadi","Operatsion tizim qayta o‘rnatiladi"],"a":0,"e":"Throttling — birinchi himoya pog‘onasi. Agar bu ham yordam bermasa, favqulodda o‘chish yuz beradi."},
+   {"q":"Qaysi belgi qurigan termopastaga eng xos?","o":["Yuklama boshlanishi bilan harorat bir necha soniyada keskin ko‘tariladi","Idle da yuklama 100%","Ventilyator 0 RPM","Faqat yozda qiziydi"],"a":0,"e":"Kontakt yomon bo‘lsa, kristall issiqligi radiatorga o‘tmaydi va harorat juda tez sakraydi."},
+   {"q":"Tozalashdan keyin natijani qanday isbotlaysiz?","o":["Aynan o‘sha sharoitda idle va stress-testni takrorlab, ΔT ni solishtirib","Foydalanuvchidan so‘rab","Korpus tashqi ko‘rinishiga qarab","Ventilyator ovoziga qarab"],"a":0,"e":"Faqat bir xil sharoitdagi o‘lchov «oldin/keyin»ni adolatli solishtiradi."},
+   {"q":"Korpusda standart havo oqimi qanday tashkil etiladi?","o":["Old/pastdan kirish, orqa/yuqoridan chiqish","Hammasi kirish","Hammasi chiqish","Yuqoridan kirish, olddan chiqish"],"a":0,"e":"Issiq havo tabiiy ravishda yuqoriga ko‘tariladi; oqim shu yo‘nalishda tashkil etiladi."},
+   {"q":"Idle rejimida yuklama 98% va harorat 84 °C. Birinchi qadam?","o":["Task Manager’da yuklayotgan jarayonni topish","Termopastani almashtirish","Kulerni almashtirish","BIOS’ni yangilash"],"a":0,"e":"Muammo issiqlik manbaida — protsessorni ortiqcha yuklayotgan dasturda. Avval uni topish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Nima uchun qizib ketishni faqat idle holatida tekshirish yetarli emas?</summary><p>Idle’da protsessor kam issiqlik ajratadi va sovutish tizimidagi ko‘p nuqsonlar (chang, quruq pasta) sezilmaydi. Ular faqat to‘liq yuklamada, issiqlik oqimi katta bo‘lganda namoyon bo‘ladi.</p></details>
+    <details class="qa"><summary>Throttling nima va uni HWiNFO’da qanday aniqlaysiz?</summary><p>Haroratdan himoyalanish uchun chastota va quvvatning avtomatik pasaytirilishi. HWiNFO’da «Thermal Throttling» kabi Yes/No qatorlari va yadrolar chastotasining yuklama ostida keskin tushishi bo‘yicha aniqlanadi.</p></details>
+    <details class="qa"><summary>ΔT nima uchun xona haroratidan ko‘ra ishonchli ko‘rsatkich?</summary><p>ΔT sovutish tizimining o‘z samaradorligini ko‘rsatadi va xona haroratining o‘zgarishiga bog‘liq emas. Shu sababli turli kunlarda va xonalarda olingan o‘lchovlarni solishtirish mumkin.</p></details>
+    <details class="qa"><summary>Chang va qurigan termopasta belgilarini qanday farqlaysiz?</summary><p>Chang — ventilyator yuqori aylanishda, harorat sekin, lekin to‘xtovsiz ko‘tariladi. Quruq pasta — yuklama boshlanishi bilan bir necha soniyada keskin sakraydi, radiator esa nisbatan sovuq bo‘lishi mumkin.</p></details>
+    <details class="qa"><summary>Siqilgan havo bilan tozalashda qanday xavfsizlik qoidalariga rioya qilinadi?</summary><p>Qurilma o‘chirilgan va tarmoqdan uzilgan bo‘lishi, ventilyator parragi ushlab turilishi, ballon tik holatda qisqa-qisqa ishlatilishi, chang ko‘zga tushmasligi kerak.</p></details>
+    <details class="qa"><summary>Termopastani almashtirish bosqichlarini sanab bering.</summary><p>O‘chirish va antistatik choralar → kulerni yechish (diagonal, burab) → eski pastani spirt bilan tozalash → yupqa yangi qatlam → kulerni diagonal tartibda tortish → CPU_FAN ga ulash → qayta o‘lchash.</p></details>
+    <details class="qa"><summary>Korpus ventilyatorlarini qanday joylashtirish to‘g‘ri va nega?</summary><p>Old va pastki ventilyatorlar — kirish, orqa va yuqori — chiqish. Issiq havo tabiiy ravishda yuqoriga ko‘tariladi; kirish oqimi bir oz ko‘p bo‘lsa, havo filtrlar orqali kiradi va chang kamroq yig‘iladi.</p></details>
+    <details class="qa"><summary>Noutbukning qizib ketishini kamaytirish uchun foydalanuvchiga qanday tavsiyalar berasiz?</summary><p>Qattiq tekis sirtda ishlatish, havo teshiklarini to‘smaslik, kerak bo‘lsa sovutish taglik, davriy tozalash, fon jarayonlarini nazorat qilish va issiq kunlarda og‘ir ishlarni salqin xonada bajarish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter sovitish tizimlari: havo va suyuqlik bilan sovitish, ventilyatorlar, termopasta va harorat monitoringi»</b> (2 soat). Variantingiz bo‘yicha qisqa tadqiqot qiling: real yoki tavsiflangan tizim uchun «oldin/keyin» o‘lchov rejasini tuzing, sababni asoslang va ta’mir/profilaktika tavsiyasini yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uyingizdagi kompyuter yoki noutbukda idle va 10 daqiqalik yuklama o‘lchovini bajaring, ΔT ni hisoblang va baho bering.",
+   "Havo bilan sovutish (minorali kuler) va AIO suyuqlik sovutgichini qiyoslang: tuzilishi, afzalligi, nosozlik belgilari, xizmat ko‘rsatish.",
+   "Noutbuk sovutish tizimi (issiqlik trubkalari, ventilyator, havo teshiklari) sxemasini chizing va tozalash yo‘riqnomasini yozing.",
+   "Termopasta, termoprokladka va suyuq metallni qiyoslang: qayerda ishlatiladi, qanday xavf va afzalliklari bor.",
+   "Internet-kafe uchun yillik profilaktika jadvalini tuzing: tozalash davriyligi, termopasta, filtrlar, o‘lchov jurnali shakli.",
+   "Core Temp va HWiNFO dasturlarini harorat monitoringi nuqtai nazaridan qiyoslang (ko‘rsatkichlar, jurnal yozish, qulaylik).",
+   "Korpus havo oqimining uch sxemasini (musbat, manfiy, muvozanat bosim) chizing va har birining chang va haroratga ta’sirini tushuntiring.",
+   "Videokartaning qizib ketish belgilari va sabablarini o‘rganing; GPU uchun «oldin/keyin» o‘lchov rejasini tuzing.",
+   "NVMe SSD qizishi va radiator (heatsink) zarurati haqida qisqa tadqiqot; disk haroratini qaysi dasturlar bilan kuzatish mumkin?",
+   "BIOS/UEFI’dagi ventilyator egri chiziqlari (fan curve) va harorat himoyasi sozlamalarini o‘rganing, xavfsiz sozlash tavsiyasini yozing.",
+   "Yozgi issiq xonada (35–40 °C) ishlaydigan kompyuter sinfi uchun issiqlik muammolarini kamaytirish rejasini tuzing.",
+   "Qizib ketishdan o‘chib qoladigan kompyuter uchun to‘liq tashxis algoritmi (blok-sxema) tuzing: o‘lchov → belgilar → sabab → ta’mir → tekshiruv."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va texnik jihatdan to‘g‘ri yoritilgan</td><td>2</td></tr>
+    <tr><td>O‘lchovlar yoki dalillar (jadval, ekran rasmi, sxema) keltirilgan</td><td>1</td></tr>
+    <tr><td>Xulosa va amaliy tavsiyalar asoslangan</td><td>1</td></tr>
+    <tr><td>Xavfsizlik talablari hisobga olingan, rasmiylashtirish toza</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Yuklama ostida o‘lcha</b>Idle + 10 daqiqalik stress-test; Max, throttling, chastota, RPM ni yozing.</div>
+    <div><b>ΔT bilan solishtir</b>Komponent harorati minus xona harorati — adolatli mezon.</div>
+    <div><b>Grafik gapiradi</b>Keskin sakrash — termopasta; sekin o‘sish va maksimal RPM — chang; 0 RPM — ventilyator.</div>
+    <div><b>Manbani ham tekshir</b>Idle’da 100% yuklama — sovutish emas, dasturiy muammo.</div>
+    <div><b>Havo yo‘li</b>Old/pastdan kirish, orqa/yuqoridan chiqish; noutbuk — faqat qattiq sirtda.</div>
+    <div><b>Xavfsiz ta’mir</b>Vilkani chiqar, parrakni ushla, kulerni bura, pastani yupqa sur, vintlarni diagonal tort.</div>
+    <div><b>Isbotla</b>Ta’mirdan keyingi o‘lchovsiz ish tugallanmagan hisoblanadi.</div>
+  </div>
+</section>

@@ -1,0 +1,474 @@
+<!--meta
+{
+  "lead": "«Internet yo‘q!» — servis xodimi eng ko‘p eshitadigan jumla. Lekin aslida nima yo‘q: kabelmi, IP manzilmi, shlyuzmi yoki faqat DNSmi? Bugun ikki oddiy, lekin kuchli buyruq — <b>ipconfig</b> va <b>ping</b> — bilan tarmoq adapterini va ulanishni pog‘onama-pog‘ona tekshirasiz. Terminal trenajyorida esa olti xil «kasal» kompyuterga tashxis qo‘yasiz.",
+  "goals": [
+    "tarmoq adapteri holatini Device Manager, Network Connections va PowerShell (Get-NetAdapter) orqali tekshira olasiz",
+    "ipconfig va ipconfig /all natijasidagi har bir maydonni (IPv4, maska, shlyuz, DHCP, DNS, MAC) o‘qiy olasiz",
+    "APIPA (169.254.x.x), «Media disconnected» va «(Duplicate)» belgilarini taniy olasiz",
+    "ping natijalarini (Reply, Request timed out, Destination host unreachable, General failure, could not find host) farqlay olasiz",
+    "«pastdan yuqoriga» diagnostika algoritmi bilan nosozlik qaysi pog‘onada ekanini aniqlay olasiz",
+    "ipconfig /release, /renew, /flushdns buyruqlari bilan oddiy nosozliklarni bartaraf eta olasiz"
+  ],
+  "z": "Pastdan yuqoriga: kabel → IP → shlyuz → Internet → DNS",
+  "pyto": "Tarmoq diagnostikasining oltin qoidasi: <b>bitta pog‘onani tekshirmay turib, keyingisiga o‘tmang</b>. Agar shlyuzga ping ketmasa, DNS sozlamalarini titkilashning ma’nosi yo‘q — muammo pastroqda."
+}
+-->
+<div class="hook"><b class="q">Telegram ishlaydi-yu, nega sayt ochilmaydi?</b><p>Talaba yotoqxonada shikoyat qilmoqda: «Telegram xabar keladi, lekin brauzerda hech bir sayt ochilmaydi». Kabel ham, Wi-Fi ham joyida. Sabab ko‘pincha <b>DNS</b>da: kompyuter Internetga chiqa oladi, lekin «google.com» nomini IP manzilga aylantira olmaydi. Ilovalar ba’zan bu muammoni boshqa yo‘l bilan chetlab o‘tishi mumkin, brauzer esa yo‘q. Buni bir daqiqada isbotlash mumkin: <code>ping 8.8.8.8</code> ishlaydi, <code>ping google.com</code> esa «could not find host» deydi. Bugun shunday «bir daqiqalik isbot»larni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Tarmoq adapterining holatini va IP sozlamalarini aniqlash, ipconfig va ping vositalari yordamida tarmoq ulanishini pog‘onama-pog‘ona diagnostika qilish, tipik nosozliklarni (kabel, DHCP, shlyuz, DNS, IP to‘qnashuvi) aniqlash va bartaraf etish ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Lokal tarmoqqa ulangan Windows 10/11 kompyuterlari; patch-kord (UTP kabel), kommutator yoki Wi-Fi router; buyruq satri (cmd) va PowerShell; Device Manager (<code>devmgmt.msc</code>), Network Connections (<code>ncpa.cpl</code>); shu sahifadagi terminal trenajyori va konfiguratsiya validatori.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Laboratoriya tarmog‘ining sozlamalarini (statik IP, DNS, router) faqat o‘qituvchi ko‘rsatgan kompyuterda va ko‘rsatgan qiymatlar bilan o‘zgartiring; ishni tugatgach dastlabki holatga (odatda «avtomatik — DHCP») qaytaring. Boshqa birovning IP manzilini o‘zingizga qo‘ymang — bu uning ulanishini uzadi. Ping’ni faqat ruxsat etilgan manzillarga va me’yorida yuboring: begona tarmoqlarni ko‘p so‘rov bilan «bombardimon» qilish taqiqlanadi. Kabellarni ulashda ulagich ilmog‘ini sindirmang, rozetka va kommutator portlarini kuch bilan bosmang.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Nazariy eslatma va «pastdan yuqoriga» algoritmi bilan tanishing (10 daqiqa).</li>
+    <li>Adapter holatini Device Manager, ncpa.cpl va PowerShell’da tekshiring (namunaviy topshiriq 1).</li>
+    <li>ipconfig /all natijasini tahlil qiling va jadvalga yozing (namunaviy topshiriq 2).</li>
+    <li>Ping zanjirini bajaring: 127.0.0.1 → o‘z IP → shlyuz → 8.8.8.8 → domen nomi (namunaviy topshiriq 3).</li>
+    <li>O‘qituvchi bilan nosozlik modellashtiring (kabelni uzish, noto‘g‘ri DNS) va tiklang.</li>
+    <li>Terminal trenajyoridagi 6 ta holatni va konfiguratsiya validatori topshiriqlarini bajaring.</li>
+    <li>Boss level va Mustahkamlash; hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, ish nomi, sana, kompyuter nomi (Host Name)</li>
+    <li data-pts="1">Adapter ma’lumotlari: nomi, tavsifi, MAC, holati, tezligi (Get-NetAdapter yoki ncpa.cpl ekran rasmi)</li>
+    <li data-pts="2">ipconfig /all tahlili jadvali: IPv4, maska, shlyuz, DHCP server, DNS, ijara muddati — har biriga izoh</li>
+    <li data-pts="1">Ping zanjiri natijalari (5 pog‘ona) va xulosa</li>
+    <li data-pts="1">Modellashtirilgan nosozlik: belgilar, tashxis, bartaraf etish buyruqlari</li>
+    <li data-pts="1">Trenajyor natijasi (6/6) va har bir holat uchun bir gaplik dalil</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Tarmoq adapteri (NIC)","d":"Kompyuterni tarmoqqa ulovchi qurilma: Ethernet (kabel) yoki Wi-Fi. Har birining noyob fizik manzili — MAC bor."},
+   {"t":"MAC manzil","d":"Adapterning 48 bitli apparat manzili, masalan <code>3C-7C-3F-1A-2B-4D</code>. ipconfig /all da «Physical Address»."},
+   {"t":"IPv4 manzil va maska","d":"Kompyuterning tarmoqdagi manzili (192.168.1.37) va qaysi qismi tarmoq ekanini ko‘rsatuvchi maska (255.255.255.0 = /24)."},
+   {"t":"Asosiy shlyuz (Default Gateway)","d":"Boshqa tarmoqlarga (Internetga) chiqish eshigi — odatda router manzili. U kompyuter bilan <b>bir tarmoqda</b> bo‘lishi shart."},
+   {"t":"DHCP","d":"IP manzil, maska, shlyuz va DNS ni avtomatik beruvchi xizmat (odatda routerda). ipconfig /all: «DHCP Enabled», «DHCP Server», «Lease Obtained»."},
+   {"t":"DNS","d":"Domen nomlarini (google.com) IP manzillarga aylantiruvchi tizim. DNS ishlamasa, IP bo‘yicha ping ketadi, nom bo‘yicha — yo‘q."},
+   {"t":"APIPA (169.254.x.x)","d":"Windows DHCP serverdan javob ololmaganda o‘ziga qo‘yadigan avtomatik manzil. Shlyuzsiz — Internetga chiqib bo‘lmaydi. Bu — tashxis belgisi."},
+   {"t":"Loopback (127.0.0.1)","d":"Kompyuterning «o‘ziga» manzili. Unga ping ketsa, TCP/IP steki dasturiy jihatdan ishlaydi."},
+   {"t":"ICMP va ping","d":"ping — ICMP Echo Request yuborib, Echo Reply kutadi. Natija: javob bor-yo‘qligi, vaqt (time, ms), TTL va yo‘qotishlar foizi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>14-ma’ruzada tarmoq tuzilishi va qurilmalarini ko‘rdingiz. Diagnostikada biz tarmoqni <b>zinapoya</b> deb tasavvur qilamiz: har bir pog‘ona pastdagisiga tayanadi. Pastdan boshlab, birinchi «yiqilgan» pog‘onani topamiz.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 230" role="img" aria-label="Diagnostika zinapoyasi" style="width:100%;height:auto">
+      <g font-family="Fira Code,monospace" font-size="12">
+        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1. Adapter/kabel</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, Media State</text>
+        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2. ping 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">TCP/IP steki</text>
+        <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3. ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP, maska, shlyuz</text>
+        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. ping shlyuz</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">lokal tarmoq</text>
+        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. ping 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">Internet (IP)</text>
+        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com — DNS</text>
+        <text x="10" y="40" fill="currentColor" opacity=".75">Qaysi pog‘ona birinchi bo‘lib «yiqilsa» —</text>
+        <text x="10" y="58" fill="currentColor" opacity=".75">muammo o‘sha yerda yoki undan pastda.</text>
+      </g>
+    </svg>
+    <figcaption>18.1-rasm. «Pastdan yuqoriga» diagnostika zinapoyasi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">18.1-jadval. ping xabarlari va ularning ma’nosi</div>
+  <table><thead><tr><th>Xabar</th><th>Ma’nosi</th><th>Qayerni tekshirish kerak</th></tr></thead><tbody>
+    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>javob keldi; time — borib-kelish vaqti</td><td>hammasi yaxshi (time keskin o‘zgarsa — yuklama, Wi-Fi)</td></tr>
+    <tr><td><code>Request timed out.</code></td><td>so‘rov ketdi, javob belgilangan vaqtda kelmadi</td><td>manzil o‘chiq, ICMP firewall’da bloklangan, yo‘lda uzilish</td></tr>
+    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>javobni <b>o‘z kompyuteringiz</b> (yoki yo‘ldagi router) berdi: manzilga yetkazib bo‘lmadi</td><td>shlyuz noto‘g‘ri yoki lokal tarmoqda bunday qurilma yo‘q</td></tr>
+    <tr><td><code>PING: transmit failed. General failure.</code></td><td>paketni umuman yuborib bo‘lmadi</td><td>kabel uzilgan, adapter o‘chiq, marshrut (shlyuz) yo‘q</td></tr>
+    <tr><td><code>Ping request could not find host …</code></td><td>nomni IP ga aylantirib bo‘lmadi</td><td>DNS sozlamalari yoki DNS server</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Muhim nozik jihat:</b> «Destination host unreachable» javoblari statistikada <b>«Received»</b> sifatida hisoblanadi — Windows ba’zan «Lost = 0 (0% loss)» ko‘rsatadi! Shuning uchun faqat foizga emas, javob <b>kimdan</b> kelganiga qarang: <code>Reply from 8.8.8.8</code> boshqa, <code>Reply from 192.168.1.37 … unreachable</code> boshqa.</div>
+  <div class="hayot">
+    <div><span class="e">:ik-uy:</span><b>Yotoqxona Wi-Fi</b>Ko‘p talaba bir routerga ulanganda DHCP manzillari tugashi mumkin — yangi qurilmalar 169.254.x.x oladi.</div>
+    <div><span class="e">:ik-kompyuter:</span><b>Kompyuter sinfi</b>Kimdir «o‘yin uchun» statik IP qo‘ysa, boshqa kompyuter bilan to‘qnashuv (Duplicate) yuzaga keladi.</div>
+    <div><span class="e">:ik-karta:</span><b>Do‘kondagi to‘lov terminali</b>Ping shlyuzgacha ketadi, 8.8.8.8 gacha yo‘q — muammo provayder tomonda; kassir buni bir daqiqada aytib bera oladi.</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"169.254.x.x manzil — DHCP serverdan javob olinmaganining belgisi.","a":true,"e":"Windows bunday holatda APIPA manzilini o‘zi tanlaydi; shlyuz bo‘lmaydi."},
+   {"s":"ping 127.0.0.1 muvaffaqiyatli bo‘lsa, kabel ham albatta ulangan.","a":false,"e":"Loopback paketlari adapterdan tashqariga chiqmaydi. U faqat TCP/IP dasturiy stekini tekshiradi."},
+   {"s":"Shlyuz kompyuter bilan bir tarmoqda (bir subnetda) bo‘lishi shart.","a":true,"e":"Kompyuter shlyuzga to‘g‘ridan-to‘g‘ri, lokal tarmoq orqali murojaat qiladi."},
+   {"s":"ping 8.8.8.8 ishlab, ping google.com ishlamasa — muammo DNS da.","a":true,"e":"IP bo‘yicha Internetga chiqish bor, faqat nom aniqlanmayapti."},
+   {"s":"ipconfig /release buyrug‘i kompyuterdagi barcha tarmoq drayverlarini o‘chiradi.","a":false,"e":"U faqat DHCP orqali olingan manzilni bo‘shatadi; /renew bilan yangisi so‘raladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="ipconfig va ping" data-sub="18.1-mavzu">
+  <h2>Tarmoq adapteri va tarmoq ulanishlarini diagnostika qilish. (ipconfig, ping dasturlari misolida)</h2>
+  <p class="lead-p">Avval adapterning o‘zini, keyin IP sozlamalarini, so‘ng ulanishni tekshiramiz. Har bir buyruqni o‘z kompyuteringizda bajaring va natijani namunaviy chiqish bilan solishtiring.</p>
+
+  <h3>Namunaviy topshiriq 1. Adapter holati</h3>
+  <ol class="steps">
+    <li><div class="st-title">Fizik belgilar</div><p>Kompyuterning tarmoq portidagi chiroqlarga qarang: odatda biri <b>ulanish (link)</b>, ikkinchisi <b>faollik (activity)</b> — miltillaydi. Chiroq umuman yonmasa: kabel, port yoki kommutator.</p></li>
+    <li><div class="st-title">Device Manager</div><p>Win+X → Device Manager → <b>Network adapters</b>. Adapter ustida sariq undov belgisi bo‘lmasligi, «o‘chirilgan» (pastga strelka) belgisi bo‘lmasligi kerak. Drayver muammolari 13-laboratoriyada ko‘rilgan.</p></li>
+    <li><div class="st-title">Network Connections</div><p>Win+R → <code>ncpa.cpl</code>. Adapter holati: «Network cable unplugged», «Disabled» yoki tarmoq nomi. Ikki marta bosing → <b>Status</b>: Speed (masalan, 1.0 Gbps), Duration, yuborilgan/qabul qilingan baytlar; <b>Details</b> — IP sozlamalari.</p></li>
+    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> — Name, InterfaceDescription, Status (Up / Disconnected / Disabled), MacAddress, LinkSpeed. <code>Get-NetIPConfiguration</code> — IP, shlyuz va DNS bir ko‘rinishda. Wi-Fi uchun: <code>netsh wlan show interfaces</code> (Signal foizi, SSID, kanal).</p></li>
+  </ol>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell — Get-NetAdapter (namunaviy chiqish)</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
+----      --------------------                ------        ----------          ---------
+Ethernet  Realtek PCIe GbE Family Controller  Up            3C-7C-3F-1A-2B-4D   1 Gbps
+Wi-Fi     Intel(R) Wi-Fi 6 AX201 160MHz       Disconnected  A4-B1-C1-22-9E-03   0 bps</pre></div>
+
+  <h3>Namunaviy topshiriq 2. ipconfig va ipconfig /all</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — ipconfig /all (qisqartirilgan namunaviy chiqish)</span></div><pre>Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : LAB-PC07
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller
+   Physical Address. . . . . . . . . : 3C-7C-3F-1A-2B-4D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.1.37(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : 28-noyabr, 2026 8:02:11
+   Lease Expires . . . . . . . . . . : 29-noyabr, 2026 8:02:11
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.1
+   DNS Servers . . . . . . . . . . . : 192.168.1.1</pre></div>
+  <ol class="steps">
+    <li><div class="st-title">Qaysi adapter?</div><p>Kompyuterda bir nechta adapter bo‘lishi mumkin (Ethernet, Wi-Fi, virtual). Faol ulanish uchun ishlatilayotganini toping: unda IPv4 va Default Gateway to‘ldirilgan bo‘ladi.</p></li>
+    <li><div class="st-title">IPv4 va maska</div><p><code>192.168.1.37</code> va <code>255.255.255.0</code>: tarmoq — 192.168.1.0/24, bu tarmoqda 192.168.1.1–254 manzillar. «(Preferred)» — manzil ishlatilmoqda; «(Duplicate)» — to‘qnashuv!</p></li>
+    <li><div class="st-title">Shlyuz</div><p>Default Gateway <b>bo‘sh</b> bo‘lsa — Internetga yo‘l yo‘q. U bor bo‘lsa, IP bilan bir tarmoqda ekanini tekshiring.</p></li>
+    <li><div class="st-title">DHCP</div><p>«DHCP Enabled: Yes» va «DHCP Server» manzili bo‘lsa, sozlamalar avtomatik olingan. «Lease Obtained/Expires» — ijara muddati.</p></li>
+    <li><div class="st-title">DNS</div><p>DNS Servers — nomlarni aniqlaydigan server(lar). Ko‘pincha router manzili yoki provayder serveri.</p></li>
+    <li><div class="st-title">Foydali kalitlar</div><p><code>ipconfig /release</code> — DHCP manzilini bo‘shatish, <code>ipconfig /renew</code> — yangisini so‘rash, <code>ipconfig /flushdns</code> — DNS keshini tozalash, <code>ipconfig /displaydns</code> — keshni ko‘rish.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Ping zanjiri</h3>
+  <ol class="steps">
+    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>TCP/IP steki ishlayaptimi. Javob bo‘lmasa — OT tarmoq komponentlari (masalan, <code>netsh winsock reset</code> va <code>netsh int ip reset</code> bilan tiklash, keyin qayta yuklash).</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.37</code> (o‘z IP)</div><p>Adapterga manzil to‘g‘ri bog‘langanmi.</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.1</code> (shlyuz)</div><p>Lokal tarmoq ishlayaptimi: kabel, kommutator, router. Bu eng ma’lumotli pog‘ona!</p></li>
+    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>Internetga IP bo‘yicha chiqish (router → provayder). 8.8.8.8 — Google’ning ommaviy DNS serveri, ping uchun qulay mo‘ljal.</p></li>
+    <li><div class="st-title"><code>ping google.com</code></div><p>DNS ishlayaptimi. Javobdagi kvadrat qavsda nom aylantirilgan IP ko‘rinadi.</p></li>
+    <li><div class="st-title">Kalitlar</div><p><code>-n 10</code> — 10 ta so‘rov, <code>-t</code> — to‘xtatilguncha (Ctrl+C), <code>-l 1400</code> — paket hajmi, <code>-4</code> — majburan IPv4. Wi-Fi barqarorligini <code>ping -n 50 192.168.1.1</code> bilan tekshirish qulay: yo‘qotishlar va time tarqoqligi ko‘rinadi.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: terminal trenajyori</h3>
+  <p>Olti kompyuter, olti holat. Buyruqlarni yozing (Enter). Qo‘llab-quvvatlanadi: <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;manzil&gt;</code> (shu jumladan <code>-n N</code>), <code>nslookup &lt;nom&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. Kamida <b>ikkita</b> diagnostika buyrug‘idan keyin tashxis tanlang.</p>
+  <div class="card" id="a18-term">
+    <style>
+      #a18-term .a18-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a18-term .a18-tabs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a18-term .a18-tabs button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a18-term .a18-case{padding:8px 12px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin-bottom:8px;font-size:.95rem}
+      #a18-term .a18-scr{background:#05080F;color:#CFFFE3;font:13px/1.45 var(--f-mono);border-radius:12px;padding:10px 12px;height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;border:1px solid var(--code-line)}
+      #a18-term .a18-in{display:flex;gap:6px;align-items:center;background:#05080F;border:1px solid var(--code-line);border-radius:10px;padding:6px 10px;margin-top:6px}
+      #a18-term .a18-in span{font:13px var(--f-mono);color:#7CF3B0;white-space:nowrap}
+      #a18-term .a18-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#E8F6EE;font:13px var(--f-mono)}
+      #a18-term .a18-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a18-term .a18-q button{font-family:var(--f-mono)}
+      #a18-term select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit;margin-top:8px}
+      #a18-term .a18-out{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-terminal: Diagnostika terminali — <span class="a18-score">0 / 6</span></h4>
+    <div class="a18-tabs"></div>
+    <div class="a18-case"></div>
+    <div class="a18-scr" aria-live="polite"></div>
+    <div class="a18-in"><span>C:\Users\talaba&gt;</span><input type="text" aria-label="Buyruq" autocomplete="off" spellcheck="false"></div>
+    <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
+    <select class="a18-diag"><option value="">— Tashxis —</option><option value="ok">Hammasi me’yorida</option><option value="cable">Fizik ulanish yo‘q (kabel/port)</option><option value="apipa">DHCP dan manzil olinmadi (APIPA)</option><option value="gw">Noto‘g‘ri asosiy shlyuz</option><option value="dns">DNS ishlamayapti</option><option value="dup">IP manzil to‘qnashuvi</option></select>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">:ik-tekshir: Tashxisni tekshirish</button></div>
+    <div class="a18-out">Holatni tanlang va buyruqlarni bajaring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-term'); if(!w) return;
+    var scr=w.querySelector('.a18-scr'), inp=w.querySelector('input'), out=w.querySelector('.a18-out'), sel=w.querySelector('.a18-diag'), tabs=w.querySelector('.a18-tabs');
+    var MAC='3C-7C-3F-1A-2B-4D';
+    var C=[
+      {n:'Namuna: sog‘lom PC',t:'LAB-PC07. Foydalanuvchi: «Hammasi ishlayapti, faqat tekshirib bering».',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:true,a:'ok',e:'Barcha pog‘onalar javob berdi: shlyuz, 8.8.8.8 va nom bo‘yicha ping.'},
+      {n:'Kabel',t:'LAB-PC12. «Ertalab tozalovchi stolni surgan, shundan beri Internet yo‘q. Tarmoq belgisida qizil «x».»',ip:'',media:true,a:'cable',e:'«Media State: Media disconnected» va «General failure» — paket hatto adapterdan chiqmayapti. Kabel ulagichi, rozetka va kommutator portini tekshiring.'},
+      {n:'169.254',t:'Yotoqxona noutbuki. «Wi-Fi ga ulangan, lekin «No Internet» deydi. Router qayta yoqilmagan.»',ip:'169.254.37.112',m:'255.255.0.0',gw:'',dns:'',dhcp:true,apipa:true,a:'apipa',e:'Autoconfiguration IPv4 169.254.x.x, shlyuz bo‘sh, /renew — «unable to contact your DHCP server». Router/DHCP xizmatini tekshiring, keyin ipconfig /renew.'},
+      {n:'Shlyuz',t:'Buxgalteriya PC. «Kecha kimdir tarmoq sozlamalarini qo‘lda kiritgan. Tarmoqdagi printer ishlaydi, Internet — yo‘q.»',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.254',realgw:'192.168.1.1',dns:'8.8.8.8',dhcp:false,a:'gw',e:'Lokal qurilmalar (192.168.1.1) javob beradi, lekin shlyuz 192.168.1.254 — mavjud emas: «Destination host unreachable» o‘z IP dan keladi. Shlyuzni 192.168.1.1 qiling yoki DHCP ga qaytaring.'},
+      {n:'DNS',t:'Talaba noutbuki. «Telegram ishlaydi, brauzerda saytlar ochilmaydi.»',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.250',dhcp:false,baddns:true,a:'dns',e:'IP bo‘yicha Internet bor (8.8.8.8 javob beradi), nom bo‘yicha — «could not find host», nslookup — timeout. DNS server 192.168.1.250 mavjud emas: to‘g‘ri DNS ni kiriting yoki DHCP ga qaytaring, keyin ipconfig /flushdns.'},
+      {n:'To‘qnashuv',t:'LAB-PC03. «Ba’zan ishlaydi, ba’zan yo‘q. Qo‘shni kompyuterda ham xuddi shunday.»',ip:'192.168.1.50',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:false,dup:true,a:'dup',e:'ipconfig /all da «(Duplicate)» — tarmoqda xuddi shu IP li boshqa qurilma bor. Statik manzillarni ro‘yxatga oling, takrorlanmaydigan IP bering yoki DHCP ishlating.'}
+    ];
+    var cur=0, cnt=0, done={}, hist=[], hp=0;
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
+    function p(s){scr.textContent+=s+'\n';scr.scrollTop=scr.scrollHeight;}
+    function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+    function ipcfg(all){var c=C[cur], s='\nWindows IP Configuration\n\n';
+      if(all) s+='   Host Name . . . . . . . . . . . . : LAB-PC'+(cur+7)+'\n   Primary Dns Suffix  . . . . . . . :\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n\n';
+      s+='Ethernet adapter Ethernet:\n\n';
+      if(c.media) return s+'   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :\n'+(all?'   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller\n   Physical Address. . . . . . . . . : '+MAC+'\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n':'');
+      s+='   Connection-specific DNS Suffix  . :\n';
+      if(all) s+='   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller\n   Physical Address. . . . . . . . . : '+MAC+'\n   DHCP Enabled. . . . . . . . . . . : '+(c.dhcp?'Yes':'No')+'\n   Autoconfiguration Enabled . . . . : Yes\n';
+      s+='   Link-local IPv6 Address . . . . . : fe80::1c4b:9a2e:5d17:8a3f%12'+(all?'(Preferred)':'')+'\n';
+      if(c.apipa) s+='   Autoconfiguration IPv4 Address. . : '+c.ip+(all?'(Preferred)':'')+'\n';
+      else s+='   IPv4 Address. . . . . . . . . . . : '+c.ip+(all?(c.dup?'(Duplicate)':'(Preferred)'):'')+'\n';
+      s+='   Subnet Mask . . . . . . . . . . . : '+c.m+'\n';
+      if(all&&c.dhcp&&!c.apipa) s+='   Lease Obtained. . . . . . . . . . : 28-noyabr, 2026 8:02:11\n   Lease Expires . . . . . . . . . . : 29-noyabr, 2026 8:02:11\n';
+      s+='   Default Gateway . . . . . . . . . : '+(c.gw||'')+'\n';
+      if(all&&c.dhcp&&!c.apipa) s+='   DHCP Server . . . . . . . . . . . : 192.168.1.1\n';
+      if(all) s+='   DNS Servers . . . . . . . . . . . : '+(c.dns||'fec0:0:0:ffff::1%1')+'\n   NetBIOS over Tcpip. . . . . . . . : Enabled\n';
+      return s;}
+    function stats(t,n,rc,times){var s='\nPing statistics for '+t+':\n    Packets: Sent = '+n+', Received = '+rc+', Lost = '+(n-rc)+' ('+Math.round((n-rc)/n*100)+'% loss),';
+      if(times.length){var mn=Math.min.apply(0,times),mx=Math.max.apply(0,times),av=Math.round(times.reduce(function(a,b){return a+b;},0)/times.length);s+='\nApproximate round trip times in milli-seconds:\n    Minimum = '+mn+'ms, Maximum = '+mx+'ms, Average = '+av+'ms';}
+      return s;}
+    function ping(arg){
+      var c=C[cur], parts=arg.split(/\s+/), n=4, t='';
+      for(var i=0;i<parts.length;i++){ if(parts[i]==='-n'&&parts[i+1]){n=Math.max(1,Math.min(20,parseInt(parts[i+1],10)||4));i++;} else if(parts[i]==='-t'||parts[i]==='-4'){ } else if(parts[i]) t=parts[i]; }
+      if(!t) return 'Usage: ping [-t] [-n count] [-l size] target_name';
+      var host=t, ip=t, isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t);
+      if(t==='localhost'){ return '\nPinging LAB-PC [::1] with 32 bytes of data:\n'+Array(n+1).join('Reply from ::1: time<1ms\n')+'\nPing statistics for ::1:\n    Packets: Sent = '+n+', Received = '+n+', Lost = 0 (0% loss),'; }
+      if(isName){ if(c.media||c.apipa||c.baddns||(c.gw!=='192.168.1.1'&&c.dns!=='192.168.1.1')) return 'Ping request could not find host '+t+'. Please check the name and try again.';
+        ip= t==='google.com'?'142.250.74.46':(t==='ya.ru'?'77.88.55.242':'93.184.215.14'); }
+      var head='\nPinging '+(isName?t+' ['+ip+']':ip)+' with 32 bytes of data:\n', body='', rc=0, times=[];
+      var loop=/^127\./.test(ip), self=(ip===c.ip&&c.ip);
+      for(var k=0;k<n;k++){
+        if(loop||self){body+='Reply from '+ip+': bytes=32 time<1ms TTL=128\n';rc++;times.push(0);continue;}
+        if(c.media||c.apipa&&!/^169\.254\./.test(ip)){body+='PING: transmit failed. General failure.\n';continue;}
+        if(c.apipa){body+='Request timed out.\n';continue;}
+        var local=/^192\.168\.1\./.test(ip);
+        if(local){
+          var exists=(ip==='192.168.1.1'||ip==='192.168.1.50'||ip==='192.168.1.20');
+          if(exists){var tm=rnd(1,3);if(c.dup&&k%2===1){body+='Request timed out.\n';continue;}body+='Reply from '+ip+': bytes=32 time='+tm+'ms TTL=64\n';rc++;times.push(tm);}
+          else {body+='Reply from '+c.ip+': Destination host unreachable.\n';rc++;}
+          continue;}
+        if(c.gw!=='192.168.1.1'){body+='Reply from '+c.ip+': Destination host unreachable.\n';rc++;continue;}
+        if(c.dup&&k%2===1){body+='Request timed out.\n';continue;}
+        var tm2=rnd(21,29);body+='Reply from '+ip+': bytes=32 time='+tm2+'ms TTL=117\n';rc++;times.push(tm2);
+      }
+      return head+body+stats(ip,n,rc,times);
+    }
+    function nslookup(arg){var c=C[cur]; if(!arg) return 'Default Server:  router\nAddress:  '+(c.dns||'')+'\n\n(interaktiv rejim bu trenajyorda yo‘q — nom bilan yozing: nslookup google.com)';
+      if(c.media||c.apipa) return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+(c.dns||'::1')+'\n\n*** Request to UnKnown timed-out';
+      if(c.baddns) return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+c.dns+'\n\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to UnKnown timed-out';
+      if(c.gw!=='192.168.1.1'&&c.dns!=='192.168.1.1') return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+c.dns+'\n\n*** Request to UnKnown timed-out';
+      return 'Server:  '+(c.dns==='8.8.8.8'?'dns.google':'router')+'\nAddress:  '+c.dns+'\n\nNon-authoritative answer:\nName:    '+arg+'\nAddresses:  '+(arg==='google.com'?'142.250.74.46':'93.184.215.14');}
+    function run(cmd){
+      var raw=cmd.trim(); if(!raw) return; p('C:\\Users\\talaba>'+raw); var c=C[cur], l=raw.toLowerCase(), r='';
+      hist.push(raw); hp=hist.length;
+      if(l==='cls'){scr.textContent='';return;}
+      if(l==='help'||l==='?'){p('Buyruqlar: ipconfig, ipconfig /all, ipconfig /release, ipconfig /renew, ipconfig /flushdns, ping <manzil> [-n N], nslookup <nom>, arp -a, cls');return;}
+      if(l==='ipconfig'){r=ipcfg(false);cnt++;}
+      else if(l==='ipconfig /all'){r=ipcfg(true);cnt++;}
+      else if(l==='ipconfig /release'){r=c.dhcp&&!c.media?'\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Default Gateway . . . . . . . . . :':(c.media?'\nThe operation failed as no adapter is in the state permissible for\nthis operation.':'\nAdapter statik IP bilan sozlangan — DHCP manzili yo‘q, bo‘shatiladigan narsa yo‘q.');}
+      else if(l==='ipconfig /renew'){ if(c.media) r='\nThe operation failed as no adapter is in the state permissible for\nthis operation.'; else if(c.apipa) r='\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.'; else if(!c.dhcp) r='\nAdapter statik IP bilan sozlangan: /renew faqat DHCP adapterlar uchun.'; else r=ipcfg(false); cnt++;}
+      else if(l==='ipconfig /flushdns'){r='\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.';}
+      else if(l.indexOf('ping')===0){r=ping(raw.slice(4).trim());cnt++;}
+      else if(l.indexOf('nslookup')===0){r=nslookup(raw.slice(8).trim());cnt++;}
+      else if(l==='arp -a'){ r=c.media||c.apipa?'No ARP Entries Found.':'\nInterface: '+c.ip+' --- 0xc\n  Internet Address      Physical Address      Type\n  192.168.1.1           f4-ec-38-5a-10-01     dynamic\n  192.168.1.20          00-1b-a9-44-7c-2e     dynamic\n  192.168.1.255         ff-ff-ff-ff-ff-ff     static'+(c.dup?'\n  (eslatma: 192.168.1.50 uchun MAC ikki xil ko‘rinyapti — to‘qnashuv belgisi)':'');cnt++;}
+      else r="'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,\noperable program or batch file.";
+      p(r+'\n');
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){run(inp.value);inp.value='';}
+      else if(e.key==='ArrowUp'){if(hp>0){hp--;inp.value=hist[hp];}e.preventDefault();}
+      else if(e.key==='ArrowDown'){if(hp<hist.length-1){hp++;inp.value=hist[hp];}else{hp=hist.length;inp.value='';}e.preventDefault();}
+    });
+    [].forEach.call(w.querySelectorAll('.a18-q button'),function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'));});});
+    function pick(k){cur=k;cnt=0;sel.value='';[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
+      w.querySelector('.a18-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trenajyor]\n(c) talabalar uchun simulyatsiya. «help» — buyruqlar ro‘yxati.\n\n'; out.style.border='';out.textContent='Kamida ikkita diagnostika buyrug‘ini bajaring, keyin tashxis tanlang.';}
+    w.querySelector('.a18-chk').addEventListener('click',function(){var c=C[cur];
+      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval kamida ikkita diagnostika buyrug‘ini bajaring — tashxis dalilga tayanishi kerak.';return;}
+      if(!sel.value){out.textContent='Tashxisni tanlang.';return;}
+      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a18-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>Barcha holatlar hal qilindi!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Noto‘g‘ri. Zinapoyani pastdan tekshiring: Media State → IPv4 (169.254?) → (Duplicate)? → ping shlyuz → ping 8.8.8.8 → ping nom.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Laboratoriya: IP konfiguratsiya validatori</h3>
+  <p>ipconfig dan olingan qiymatlarni kiriting — validator tarmoq manzilini hisoblaydi, manzil turini aniqlaydi va shlyuz shu tarmoqdami, tekshiradi. Mustaqil topshiriqlarda undan foydalanasiz.</p>
+  <div class="card" id="a18-val">
+    <style>
+      #a18-val .a18-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      @media (max-width:640px){#a18-val .a18-g{grid-template-columns:1fr}}
+      #a18-val label{font-size:.88rem;color:var(--text-2)}
+      #a18-val input{width:100%;padding:8px 10px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:14px var(--f-mono)}
+      #a18-val .a18-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.95rem}
+    </style>
+    <div class="a18-g">
+      <label>IPv4 Address<input class="a18-ip" value="192.168.1.37"></label>
+      <label>Subnet Mask<input class="a18-mk" value="255.255.255.0"></label>
+      <label>Default Gateway<input class="a18-gw" value="192.168.1.1"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a18-vb" type="button">:ik-kalkulyator: Tahlil qilish</button></div>
+    <div class="a18-r">Qiymatlarni kiriting.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a18-val'); if(!w) return;
+    function P(s){var m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;var a=[+m[1],+m[2],+m[3],+m[4]];if(a.some(function(x){return x>255;}))return null;return ((a[0]*16777216)+(a[1]<<16)+(a[2]<<8)+a[3])>>>0;}
+    function S(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+    function kind(n){var a=n>>>24,b=(n>>>16)&255;
+      if(a===127) return 'loopback (o‘ziga murojaat)';
+      if(a===169&&b===254) return '<b style="color:var(--bad)">APIPA</b> — DHCP dan javob olinmagan';
+      if(a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)) return 'xususiy (lokal tarmoq) manzil';
+      if(a===0) return 'noto‘g‘ri (0.x.x.x)';
+      if(a>=224) return 'multicast/maxsus — kompyuterga berilmaydi';
+      return 'ommaviy (public) manzil';}
+    w.querySelector('.a18-vb').addEventListener('click',function(){
+      var ip=P(w.querySelector('.a18-ip').value), mk=P(w.querySelector('.a18-mk').value), gws=w.querySelector('.a18-gw').value.trim(), gw=gws?P(gws):null, r=[];
+      var o=w.querySelector('.a18-r');
+      if(ip===null||mk===null){o.innerHTML=':ik-xato: IP yoki maska formati noto‘g‘ri (masalan, 192.168.1.37).';return;}
+      var inv=(~mk)>>>0; if(((inv+1)&inv)!==0){o.innerHTML=':ik-xato: Maska noto‘g‘ri: 1 lar ketma-ket bo‘lishi kerak (255.255.255.0, 255.255.0.0 …).';return;}
+      var pre=32; for(var t=inv;t;t>>>=1)pre--; var net=(ip&mk)>>>0, bc=(net|inv)>>>0;
+      r.push('Manzil turi: '+kind(ip));
+      r.push('Tarmoq: <code>'+S(net)+'/'+pre+'</code>, broadcast: <code>'+S(bc)+'</code>, xostlar: '+(pre<=30?S(net+1)+' – '+S(bc-1):'—'));
+      if(ip===net||ip===bc) r.push('<b style="color:var(--bad)">Xato:</b> IP tarmoq yoki broadcast manziliga teng — kompyuterga berib bo‘lmaydi.');
+      if(!gws) r.push('<b style="color:var(--warn)">Shlyuz yo‘q</b> — faqat shu tarmoq ichida ishlash mumkin, Internetga chiqib bo‘lmaydi.');
+      else if(gw===null) r.push('<b style="color:var(--bad)">Shlyuz formati noto‘g‘ri.</b>');
+      else if(((gw&mk)>>>0)!==net) r.push('<b style="color:var(--bad)">Shlyuz boshqa tarmoqda!</b> ('+S((gw&mk)>>>0)+'/'+pre+') — kompyuter unga yeta olmaydi.');
+      else if(gw===ip) r.push('<b style="color:var(--bad)">Shlyuz kompyuterning o‘z IP siga teng.</b>');
+      else r.push('<span style="color:var(--ok)">✓ Shlyuz shu tarmoqda.</span>');
+      o.innerHTML=r.join('<br>');
+    });
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Buyruq natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Shlyuz noto‘g‘ri","task":"<p>IP 192.168.1.37/24, shlyuz qo‘lda 192.168.1.254 deb kiritilgan (bunday qurilma yo‘q). Bajarildi: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"Qanday javob chiqadi?","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","Ping request could not find host","Javoblarning hammasi time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"Kompyuter paketni shlyuzga jo‘natish uchun uning MAC manzilini ARP orqali so‘raydi, javob yo‘q — o‘zi «yetib bo‘lmaydi» deb javob beradi.","more":"Statistikada bu javoblar «Received» deb hisoblanishi mumkin — foizga emas, javob kimdan kelganiga qarang."},
+   {"t":"DHCP serverisiz","task":"<p>Router o‘chirilgan, kompyuter DHCP rejimida yoqildi. <code>ipconfig</code> bajarildi.</p>","predict":{"q":"IPv4 qanday bo‘ladi?","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","0.0.0.0 doim","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"DHCP javob bermasa, Windows APIPA diapazonidan manzil tanlaydi. Shlyuz bo‘lmaydi.","more":"Router yoqilgach <code>ipconfig /renew</code> bilan yangi manzil olinadi."},
+   {"t":"Loopback","task":"<p>Tarmoq kabeli uzilgan. <code>ping 127.0.0.1</code> bajarildi.</p>","predict":{"q":"Natija?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Javoblar keladi","why":"Loopback paketlari kompyuter ichida aylanadi, kabelga bog‘liq emas.","more":"Shuning uchun loopback testi faqat TCP/IP stekini tekshiradi."},
+   {"t":"DNS kesh","task":"<p>Sayt boshqa serverga ko‘chdi (IP o‘zgardi). Kompyuter hali eski IP ga murojaat qilmoqda.</p>","predict":{"q":"Qaysi buyruq yordam beradi?","o":["ipconfig /flushdns","ipconfig /release","ping -t","arp -a"],"a":0},"result":"<code>ipconfig /flushdns</code>","why":"DNS kesh eski javobni saqlab turadi; uni tozalash yangi so‘rovni majbur qiladi.","more":"Keshni ko‘rish: <code>ipconfig /displaydns</code>."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1-topshiriq trenajyorda, 2-topshiriq validatorda bajariladi; qolganlari shu yerda avtomatik tekshiriladi.</p>
+  <div class="callout note"><b>1-topshiriq.</b> Terminal trenajyoridagi 6 ta holatning hammasini hal qiling (6 / 6). Har birida qaysi buyruq hal qiluvchi dalil berganini yozing. <b>2-topshiriq.</b> Validatorda quyidagilarni tekshiring va xulosani yozing: (a) 192.168.10.25 / 255.255.255.0, shlyuz 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0, shlyuz 10.0.0.1; (c) 169.254.12.7 / 255.255.0.0, shlyuzsiz; (d) 172.16.4.0 / 255.255.255.0, shlyuz 172.16.4.1.</div>
+
+  <div class="w-match" data-title="3. Belgi → tashxis"><script type="application/json">
+  [["Media State: Media disconnected","Kabel yoki port muammosi"],["Autoconfiguration IPv4 Address: 169.254.x.x","DHCP serverdan manzil olinmagan"],["IPv4 Address: …(Duplicate)","Tarmoqda IP to‘qnashuvi"],["ping 8.8.8.8 — OK, ping google.com — could not find host","DNS ishlamayapti"],["ping shlyuz — OK, ping 8.8.8.8 — Request timed out","Router/provayder tomonda uzilish"],["ping 127.0.0.1 — javob yo‘q","TCP/IP steki buzilgan"]]
+  </script></div>
+
+  <div class="w-order" data-title="4. «Pastdan yuqoriga» tekshiruv tartibi"><script type="application/json">
+  ["Port chiroqlari va adapter holatini ko‘rish (Media State)","ping 127.0.0.1","ipconfig /all: IPv4, maska, shlyuz, DNS","ping o‘z IP manzilingiz","ping asosiy shlyuz","ping 8.8.8.8","ping google.com (yoki nslookup)"]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Ping statistikasini o‘qing"><script type="application/json">
+  [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time 3 ms dan 480 ms gacha sakraydi (Wi-Fi). Xulosa?","o":["Ulanish beqaror: signal sifati yoki kanal band — joylashuv, kanal, kabelni tekshirish","Hammasi a’lo","DNS muammosi","IP to‘qnashuvi aniq"],"a":0,"e":"Yo‘qotish va time tarqoqligi — beqaror simsiz aloqaning klassik belgisi."},
+   {"q":"Barcha 4 javob: <code>Reply from 192.168.1.37: Destination host unreachable.</code> Statistikada <code>Lost = 0 (0% loss)</code>. Ulanish bormi?","o":["Yo‘q — javoblarni maqsad emas, o‘z kompyuteringiz bergan","Ha, 0% loss","Ha, lekin sekin","Faqat DNS yo‘q"],"a":0,"e":"«Unreachable» javoblari «Received» hisoblanadi, lekin maqsadga yetilmagan."},
+   {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. TTL nimani ko‘rsatadi?","o":["Paketning qolgan «yashash» hisoblagichi (har routerda kamayadi)","Tezlik Mbit/s","Paket hajmi","Javoblar soni"],"a":0,"e":"TTL har bir marshrutizatorda 1 ga kamayadi; boshlang‘ich qiymat OT ga bog‘liq. Yo‘lni batafsil tracert ko‘rsatadi (19-laboratoriya)."},
+   {"q":"<code>PING: transmit failed. General failure.</code> eng ehtimoliy sababi?","o":["Adapter ulanmagan/o‘chiq yoki marshrut yo‘q","Sayt o‘chiq","DNS kesh eskirgan","Parol noto‘g‘ri"],"a":0,"e":"Paket hatto kompyuterdan chiqmagan — avval adapter va kabel."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. ipconfig kalitlari"><script type="application/json">
+  [{"s":"ipconfig /renew statik IP sozlangan adapterga yangi manzil beradi.","a":false,"e":"/renew faqat DHCP adapterlar uchun ishlaydi."},
+   {"s":"ipconfig /all MAC manzilni ham ko‘rsatadi.","a":true,"e":"«Physical Address» qatori."},
+   {"s":"ipconfig /flushdns IP manzilni o‘zgartiradi.","a":false,"e":"U faqat DNS keshini tozalaydi."},
+   {"s":"ping -n 20 — 20 ta so‘rov yuboradi.","a":true,"e":"Standart — 4 ta; -t — to‘xtatilguncha."}]
+  </script></div>
+
+  <h3>7. Real tarmoqda (o‘qituvchi bilan)</h3>
+  <ul class="checklist">
+    <li data-pts="1">Get-NetAdapter va ncpa.cpl Status oynasi bo‘yicha adapter ma’lumotlari yozildi</li>
+    <li data-pts="1">ipconfig /all natijasi jadvalga kiritildi va izohlandi</li>
+    <li data-pts="1">Ping zanjirining 5 pog‘onasi bajarildi, natijalar saqlandi</li>
+    <li data-pts="1">Kabel uzib qo‘yilganda ipconfig va ping qanday o‘zgarishi kuzatildi va qayd etildi</li>
+    <li data-pts="1">DNS noto‘g‘ri kiritilgan holat modellashtirildi, nslookup va ping natijasi yozildi, sozlama qayta tiklandi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Darhol «Internet yo‘q, provayder aybdor» deyish</td><td>muammo aslida kabel yoki sozlamada qoladi</td><td>zinapoyani pastdan tekshirish</td></tr>
+    <tr><td>Faqat «loss %» ga qarash</td><td>«Destination host unreachable» holatida 0% ko‘rib, aldanish</td><td>javob kimdan kelganini o‘qish</td></tr>
+    <tr><td>Noto‘g‘ri adapterni tahlil qilish</td><td>Wi-Fi o‘rniga virtual adapter sozlamalari o‘qiladi</td><td>IPv4 va shlyuzi bor faol adapterni topish</td></tr>
+    <tr><td>Statik IP ni ro‘yxatsiz «tanlash»</td><td>IP to‘qnashuvi</td><td>DHCP yoki manzillar jurnali; DHCP diapazonidan tashqari statik IP</td></tr>
+    <tr><td>Ping javob bermasa — «server o‘chiq» deb hisoblash</td><td>ko‘p server va firewall ICMP ni ataylab bloklaydi</td><td>boshqa usul bilan ham tekshirish (brauzer, port)</td></tr>
+    <tr><td>DNS ni o‘zgartirib, keshni tozalamaslik</td><td>eski noto‘g‘ri javoblar ishlatilaveradi</td><td><code>ipconfig /flushdns</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kompyuter sinfi №305 — «yarim sinfda Internet yo‘q»</h3>
+    <p>20 ta kompyuterdan 10 tasida Internet yo‘q. O‘qituvchi bir nechta kompyuterdan natija yig‘ib berdi. Ularni tahlil qilib, savollarga javob bering. <span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Yig‘ilgan natijalar</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
+PC-11 (ishlamaydi): Autoconfiguration IPv4 169.254.88.3  Mask 255.255.0.0  GW (bo‘sh)
+PC-14 (ishlamaydi): Autoconfiguration IPv4 169.254.17.40 Mask 255.255.0.0  GW (bo‘sh)
+PC-14&gt; ipconfig /renew
+An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.
+Eslatma: ishlamayotgan 10 ta kompyuterning hammasi xonaning orqa qatoridagi bitta kommutatorga ulangan.
+Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘chiq.</pre></div>
+    <div class="w-quiz" data-title="Boss: tashxis"><script type="application/json">
+    [{"q":"Ishlamayotgan kompyuterlarning umumiy belgisi nima?","o":["APIPA manzil — DHCP server javob bermayapti","DNS noto‘g‘ri","IP to‘qnashuvi","Kabel har bir PC da uzilgan"],"a":0,"e":"Hammasida 169.254.x.x va /renew xatosi."},
+     {"q":"Muammoning eng ehtimoliy joyi?","o":["Orqa qatordagi kommutator va uning uplink (yuqori kommutator/routerga) ulanishi","Har bir kompyuterning tarmoq kartasi","Provayder","Windows yangilanishi"],"a":0,"e":"10 ta PC bitta kommutatorda; uplink chirog‘i o‘chiq — kommutator DHCP server bilan bog‘lanmagan."},
+     {"q":"Birinchi amaliy qadam?","o":["Uplink kabelini va uning portlarini tekshirish/almashtirish","10 ta kompyuterga Windows qayta o‘rnatish","Hamma PC ga statik IP qo‘lda yozish","DNS ni 8.8.8.8 ga o‘zgartirish"],"a":0,"e":"Bitta kabel/port — bitta nuqta; statik IP esa muammoni yashiradi va to‘qnashuvlar yaratadi."},
+     {"q":"Ta’mirdan keyin kompyuterlarda nima qilinadi?","o":["ipconfig /renew (yoki kabelni qayta ulash) va ping zanjiri bilan tekshirish","Hech narsa","ipconfig /flushdns yetarli","BIOS ni yangilash"],"a":0,"e":"Yangi manzil olinganini va barcha pog‘onalar ishlashini tasdiqlash kerak."}]
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Diagnostikani qaysi buyruqdan boshlash mantiqan to‘g‘ri?","o":["ipconfig (va adapter holati)","ping google.com","tracert","nslookup"],"a":0,"e":"Avval manzil bor-yo‘qligi va adapter holati; keyin ping zanjiri."},
+   {"q":"Kompyuter IP si 10.1.2.30/24, shlyuz 10.1.3.1. Muammo?","o":["Shlyuz boshqa tarmoqda","Hammasi to‘g‘ri","APIPA","DNS"],"a":0,"e":"10.1.2.0/24 va 10.1.3.0/24 — turli tarmoqlar."},
+   {"q":"<code>ping google.com</code> → «could not find host», <code>ping 8.8.8.8</code> → javob bor. Tashxis?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"IP bo‘yicha aloqa bor, nom aniqlanmayapti."},
+   {"q":"«(Duplicate)» belgisi nimani bildiradi?","o":["Tarmoqda shu IP li boshqa qurilma bor","Ikki adapter o‘rnatilgan","IP ikki marta yozilgan","DNS ikki xil"],"a":0,"e":"IP to‘qnashuvi — bitta manzil ikki qurilmada."},
+   {"q":"DHCP muammosi bartaraf etilgach, manzilni yangilash buyrug‘i?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","arp -a"],"a":0,"e":"/renew DHCP serverdan yangi ijara so‘raydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tarmoq adapteri holatini qanday usullar bilan tekshirasiz?</summary><p>Port chiroqlari, Device Manager (Network adapters), ncpa.cpl (holat va Status oynasi), PowerShell <code>Get-NetAdapter</code>, ipconfig’dagi Media State.</p></details>
+    <details class="qa"><summary>ipconfig /all ning asosiy maydonlarini va ularning ma’nosini ayting.</summary><p>Physical Address (MAC), DHCP Enabled, IPv4 Address (Preferred/Duplicate), Subnet Mask, Default Gateway, DHCP Server, DNS Servers, Lease Obtained/Expires.</p></details>
+    <details class="qa"><summary>APIPA manzil qachon paydo bo‘ladi va nima qilish kerak?</summary><p>DHCP server javob bermaganda. Kabel/Wi-Fi ulanishini, router yoki DHCP xizmatini tekshirib, so‘ng <code>ipconfig /renew</code>.</p></details>
+    <details class="qa"><summary>«Pastdan yuqoriga» diagnostika algoritmini tushuntiring.</summary><p>Adapter/kabel → loopback → IP sozlamalari → o‘z IP → shlyuz → Internetdagi IP → domen nomi. Birinchi muvaffaqiyatsiz pog‘ona muammo joyini ko‘rsatadi.</p></details>
+    <details class="qa"><summary>«Request timed out» va «Destination host unreachable» farqi nimada?</summary><p>Birinchisida javob umuman kelmagan; ikkinchisida o‘z kompyuteringiz yoki yo‘ldagi router manzilga yetkazib bo‘lmasligini ma’lum qilgan.</p></details>
+    <details class="qa"><summary>Qanday holatda ping javob bermasa ham server ishlayotgan bo‘lishi mumkin?</summary><p>Agar server yoki yo‘ldagi firewall ICMP so‘rovlarini bloklasa. Shunda xizmatning o‘zini (masalan, saytni brauzerda) tekshirish kerak.</p></details>
+    <details class="qa"><summary>DNS muammosini qanday isbotlaysiz?</summary><p>IP bo‘yicha ping (8.8.8.8) ishlaydi, nom bo‘yicha ping «could not find host» beradi, nslookup — timeout yoki xato. ipconfig /all’dagi DNS Servers qiymatini tekshirish.</p></details>
+    <details class="qa"><summary>Shlyuz noto‘g‘ri bo‘lsa, lokal printer ishlaydimi? Nega?</summary><p>Ha, agar printer shu subnetda bo‘lsa: lokal qurilmalarga murojaat shlyuzsiz, to‘g‘ridan-to‘g‘ri amalga oshiriladi. Shlyuz faqat boshqa tarmoqlarga chiqish uchun kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Tarmoq adapterlari va Ethernet interfeysi»</b> (2 soat). Variantingiz bo‘yicha qisqa tadqiqot tayyorlang va imkon bo‘lsa, real buyruqlar natijasi bilan asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["O‘z kompyuteringizdagi barcha tarmoq adapterlari (fizik va virtual) ro‘yxati: Get-NetAdapter natijasi va har birining vazifasi.",
+   "Ethernet standartlari: Fast Ethernet, Gigabit, 2.5G/10G — kabel toifalari (Cat5e, Cat6, Cat6a) bilan bog‘liqligi.",
+   "RJ-45 ulagichini T568A/T568B sxemalari bo‘yicha qisish va kabel testeri bilan tekshirish yo‘riqnomasi.",
+   "Ethernet port chiroqlari (link/activity, tezlik ranglari) va ular bo‘yicha diagnostika.",
+   "Wi-Fi adapter: netsh wlan show interfaces natijasidagi maydonlarni tahlil qiling (signal, kanal, tezlik).",
+   "MAC manzil tuzilishi (OUI), uni qanday aniqlash va Windows’dagi tasodifiy (random) MAC funksiyasi.",
+   "DHCP jarayoni (Discover, Offer, Request, Acknowledge) va ipconfig /release, /renew bilan bog‘liqligi.",
+   "Adapterning Advanced xususiyatlari (Speed &amp; Duplex, Wake on LAN, Energy Efficient Ethernet) va ularni qachon o‘zgartirish kerak.",
+   "APIPA, IP to‘qnashuvi va noto‘g‘ri shlyuz holatlari uchun diagnostika qo‘llanmasi (har biriga ipconfig/ping dalillari).",
+   "USB-Ethernet adapterlar: qachon kerak, drayver va tezlik cheklovlari.",
+   "Windows’dagi «Network reset» funksiyasi va <code>netsh winsock reset</code> / <code>netsh int ip reset</code> buyruqlarining vazifasi.",
+   "Kompyuter sinfi uchun IP manzillar rejasi: DHCP diapazoni, statik qurilmalar (printer, server) ro‘yxati va hujjatlashtirish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu texnik jihatdan to‘g‘ri va to‘liq yoritilgan</td><td>2</td></tr>
+    <tr><td>Real buyruqlar natijasi yoki rasmlar bilan asoslangan</td><td>1</td></tr>
+    <tr><td>Diagnostika/sozlash bo‘yicha amaliy tavsiyalar</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Zinapoya</b>Kabel → loopback → IP → shlyuz → Internet (IP) → DNS (nom).</div>
+    <div><b>ipconfig /all</b>IPv4, maska, shlyuz, DHCP, DNS, MAC — tashxisning yarmi shu yerda.</div>
+    <div><b>Belgilar</b>Media disconnected — kabel; 169.254 — DHCP; (Duplicate) — to‘qnashuv.</div>
+    <div><b>ping xabarlari</b>timed out ≠ unreachable ≠ general failure ≠ could not find host.</div>
+    <div><b>Kimdan javob?</b>«Unreachable» o‘z IP dan kelsa — maqsadga yetilmagan, foiz aldaydi.</div>
+    <div><b>Tuzatish</b>/release + /renew — DHCP; /flushdns — DNS kesh; shlyuz — bir subnetda.</div>
+  </div>
+</section>

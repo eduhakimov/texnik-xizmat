@@ -1,0 +1,415 @@
+<!--meta
+{
+  "lead": "Mijoz so‘raydi: «Kompyuterim sekin. Yangisini olaymi yoki shunisini kuchaytirsa bo‘ladimi?» Bu savolga to‘g‘ri javob berish — ustaning eng qimmatli malakasi. Bu yakuniy ma’ruzada modernizatsiya yo‘nalishlarini, komponentlar mosligini, «tor joy»ni byudjetga qarab topishni, apparat va dasturiy nosozliklarni kompleks diagnostika qilishni hamda natijani raqamlar bilan baholashni o‘rganasiz — kursning barcha bilimlari bir ustaxona stolida birlashadi.",
+  "goals": [
+    "modernizatsiya tushunchasi, maqsadi va asosiy yo‘nalishlarini tushuntira olasiz",
+    "yangilanadigan komponentning mosligini (soket, chipset, xotira turi, M.2, PCIe, quvvat, korpus) tekshira olasiz",
+    "foydalanish profili va byudjetga qarab tizimning tor joyini topib, yangilash tartibini asoslay olasiz",
+    "apparat va dasturiy nosozliklarni ajratish uchun kompleks diagnostika algoritmini qo‘llay olasiz",
+    "stress-test va benchmark yordamida tuzatish va modernizatsiya natijasini sinovdan o‘tkaza olasiz",
+    "natijani «oldin/keyin» ko‘rsatkichlari bilan baholab, mijozga hisobot bera olasiz"
+  ],
+  "z": "Kuchaytir, tekshir, isbotla",
+  "pyto": "Yakuniy dars — usta imtihoni :ik-kubok:. Qimmat detal sotish oson, lekin to‘g‘ri usta avval <b>o‘lchaydi</b>: qaysi komponent haqiqatan to‘siq? Ba’zan bir arzon SSD yangi kompyuterdan ko‘ra ko‘proq quvonch keltiradi!"
+}
+-->
+<div class="hook"><b class="q">Bir xil pulga qaysi biri foydaliroq: yangi videokarta yoki SSD + RAM?</b><p>Javob — «kim uchun?» degan savolga bog‘liq. Buxgalterning HDD li kompyuteriga eng zo‘r videokarta qo‘yilsa ham, Excel baribir sekin ochiladi. Geymerning esa SSD si bor, lekin videokartasi o‘yinni tortmaydi. Modernizatsiya — bu xarid emas, <b>tashxis</b>: tizimning eng zaif bo‘g‘inini topish va byudjetni aynan unga yo‘naltirish. Bugun shu qarorni qanday qabul qilishni simulyatorda mashq qilasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Modernizatsiya (upgrade)","d":"Kompyuterning ayrim komponentlarini yangiroq yoki kuchliroq qismlar bilan almashtirib, uning imkoniyatlarini oshirish."},
+   {"t":"Tor joy (bottleneck)","d":"Butun tizim tezligini cheklayotgan eng zaif komponent. Uni yangilamasdan boshqa qismlarni kuchaytirish foyda bermaydi."},
+   {"t":"Soket (socket)","d":"Anakartdagi protsessor o‘rnatiladigan uya; protsessor soketga va chipsetga mos bo‘lishi shart."},
+   {"t":"QVL","d":"Qualified Vendor List — anakart ishlab chiqaruvchisi sinab ko‘rgan mos xotira va qurilmalar ro‘yxati."},
+   {"t":"Ikki kanalli rejim (dual channel)","d":"Ikki bir xil xotira modulini mos slotlarga o‘rnatganda xotira o‘tkazuvchanligi oshadigan rejim."},
+   {"t":"Form-faktor","d":"Komponent o‘lchami va shakli standarti: ATX, mATX, M.2 2280, 2,5 dyuymli disk va h.k."},
+   {"t":"Stress-test","d":"Komponentni uzoq vaqt maksimal yuklama ostida ishlatib, barqarorlik va haroratni tekshirish (OCCT, MemTest86)."},
+   {"t":"Benchmark","d":"Unumdorlikni standart sinov bilan o‘lchash va raqam bilan ifodalash (masalan, CrystalDiskMark — disk tezligi)."},
+   {"t":"Yarim bo‘lish usuli (half-split)","d":"Gumon qilinayotgan qismlarni ikki guruhga bo‘lib, har qadamda yarmini «oqlash» orqali nosozlikni tez topish."},
+   {"t":"Ma’lum sog‘ detal (known-good part)","d":"Ishlashi aniq bo‘lgan zaxira komponent — gumondor qismni almashtirib tekshirish uchun."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Modernizatsiya tushunchasi" data-sub="15.1-mavzu">
+  <h2>Kompyuterni modernizatsiya qilish tushunchasi, maqsadi va asosiy yo‘nalishlari</h2>
+  <p class="lead-p">Kompyuter eskirishi ikki xil: <b>jismoniy</b> (qism yeyiladi, buziladi) va <b>ma’naviy</b> (qism ishlaydi, lekin yangi dasturlar uchun kuchi yetmaydi). Modernizatsiya ikkinchisiga qarshi kurash: butun kompyuterni almashtirmasdan, eng zaif qismlarini yangilash.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kompyuter modernizatsiyasi</strong> — mavjud kompyuterning texnik tavsiflari va funksional imkoniyatlarini oshirish maqsadida uning apparat komponentlari va (yoki) dasturiy ta’minotini almashtirish, qo‘shish yoki yangilash.</p></div>
+
+  <h3>Maqsadlar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-tez:</div><h4>Unumdorlik</h4><p>Tezroq yuklanish, dasturlar ochilishi, render, o‘yinda yuqori FPS.</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Sig‘im</h4><p>Ko‘proq disk joyi, ko‘proq RAM — katta loyihalar va ko‘p vazifalilik.</p></div>
+    <div class="feature"><div class="ic">:ik-pazl:</div><h4>Moslik</h4><p>Yangi OT talablari (masalan, TPM 2.0), yangi interfeyslar (USB-C, Wi-Fi 6).</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Ishonchlilik</h4><p>Eskirgan HDD, sifatsiz PSU, shovqinli sovitgichni almashtirish.</p></div>
+    <div class="feature"><div class="ic">:ik-quyosh:</div><h4>Energiya va shovqin</h4><p>Tejamkor komponentlar, samaraliroq sovitish.</p></div>
+    <div class="feature"><div class="ic">:ik-pul:</div><h4>Tejamkorlik</h4><p>Yangi kompyuter xaridini kechiktirish, ishlab turgan qismlardan foydalanish.</p></div>
+  </div>
+
+  <h3>Asosiy yo‘nalishlar va ularning odatiy samarasi</h3>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Modernizatsiya yo‘nalishlari</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>Qachon eng foydali</th><th>Nimaga e’tibor</th><th>Nisbiy xarajat</th></tr></thead><tbody>
+    <tr><td><b>HDD → SSD</b></td><td>Tizim HDD da; yuklanish va dasturlar sekin</td><td>Interfeys: SATA yoki M.2 (NVMe/SATA), OT ko‘chirish (klonlash)</td><td>Past</td></tr>
+    <tr><td><b>RAM qo‘shish</b></td><td>Task Manager’da xotira doim 85–90%+</td><td>Tur (DDR3/4/5 o‘zaro mos emas), maksimal hajm, ikki kanal, chastota</td><td>Past</td></tr>
+    <tr><td><b>Videokarta</b></td><td>O‘yin, 3D, video montajda GPU 100%</td><td>PCIe slot, korpus uzunligi, PSU quvvati va ulagichlari</td><td>O‘rta–yuqori</td></tr>
+    <tr><td><b>Protsessor</b></td><td>CPU doim 100%, GPU esa bo‘sh</td><td>Soket, chipset, BIOS versiyasi, sovitgich</td><td>O‘rta</td></tr>
+    <tr><td><b>Platforma</b> (CPU + anakart + RAM)</td><td>Eski platforma, yangi CPU sig‘maydi</td><td>Amalda «yarim yangi kompyuter»; Windows litsenziyasi va drayverlar</td><td>Yuqori</td></tr>
+    <tr><td><b>PSU</b></td><td>Videokarta yangilanadi; eski/sifatsiz blok</td><td>Quvvat zaxirasi, sertifikat, ulagichlar</td><td>Past–o‘rta</td></tr>
+    <tr><td><b>Sovitish</b></td><td>Throttling, shovqin</td><td>Kuler o‘lchami, termopasta, korpus havo oqimi</td><td>Past</td></tr>
+    <tr><td><b>Tarmoq / periferiya</b></td><td>Eski Wi-Fi, kam USB port</td><td>Wi-Fi 6 karta, USB kengaytma karta, monitor</td><td>Past–o‘rta</td></tr>
+    <tr><td><b>Dasturiy</b></td><td>Qo‘llab-quvvatlanmaydigan OT, eski dasturlar</td><td>Apparat talablari, litsenziya, zaxira</td><td>Turlicha</td></tr>
+  </tbody></table></div>
+
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Modernizatsiyaga arziydimi? Umumiy qoida: agar kerakli yangilanishlar <b>platformani almashtirishni</b> talab qilsa (yangi CPU eski anakartga sig‘masa, xotira turi o‘zgarsa) va ularning narxi yangi kompyuter narxining katta qismiga yetsa — yangi tizim yoki yaxshi holatdagi ishlatilgan kompyuter samaraliroq bo‘lishi mumkin. Har bir holatni mijoz byudjeti va maqsadi bilan birga hisoblang.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 15.1-mavzu"><script type="application/json">
+  [{"s":"HDD dan SSD ga o‘tish odatda eng arzon va eng sezilarli modernizatsiyalardan biri.","a":true,"e":"Yuklanish va dasturlar ochilishi bir necha barobar tezlashishi mumkin."},
+   {"s":"DDR4 xotira modulini DDR5 slotiga o‘rnatish mumkin.","a":false,"e":"DDR avlodlari kalit o‘yig‘i va elektr parametrlari bo‘yicha farq qiladi — o‘zaro mos emas."},
+   {"s":"Videokartani yangilashda quvvat blokini tekshirish shart emas.","a":false,"e":"Kuchli videokarta ko‘proq quvvat va maxsus ulagichlarni talab qiladi."},
+   {"s":"Ma’naviy eskirish — qism ishlaydi, lekin zamonaviy talablarga javob bermaydi.","a":true,"e":"Jismoniy eskirish esa qismning yeyilishi va buzilishi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponentlarni yangilash" data-sub="15.2-mavzu">
+  <h2>Kompyuter komponentlarini yangilash va tizim imkoniyatlarini kengaytirish</h2>
+  <p class="lead-p">Yangi detal sotib olishdan oldin usta ikki narsani bilishi kerak: <b>hozir nima o‘rnatilgan</b> (CPU-Z, HWiNFO, anakart modeli) va <b>nima o‘rnatsa bo‘ladi</b> (anakart qo‘llanmasi, ishlab chiqaruvchi sayti, QVL ro‘yxati). Moslik tekshirilmagan xarid — pulni «sinov uchun» berish.</p>
+
+  <h3>Moslik nazorat ro‘yxati</h3>
+  <div class="table-wrap"><div class="cap">15.2-jadval. Komponent bo‘yicha moslik tekshiruvi</div>
+  <table><thead><tr><th>Komponent</th><th>Tekshiriladigan narsalar</th><th>Qayerdan bilinadi</th></tr></thead><tbody>
+    <tr><td><b>Protsessor</b></td><td>Soket, chipset qo‘llab-quvvatlashi, minimal BIOS versiyasi, TDP va sovitgich</td><td>Anakart sahifasidagi «CPU support list»</td></tr>
+    <tr><td><b>RAM</b></td><td>Turi (DDR4/DDR5, noutbukda SO-DIMM), maksimal hajm va slotlar soni, chastota, ikki kanal uchun juft modul</td><td>Anakart qo‘llanmasi, QVL, CPU-Z «Memory/SPD»</td></tr>
+    <tr><td><b>SSD</b></td><td>M.2 slot kaliti va uzunligi (2280), NVMe yoki SATA, PCIe avlodi; 2,5" uchun SATA port va kabel</td><td>Qo‘llanma: M.2 slot jadvali (ba’zan SATA portlar bilan bo‘lishiladi)</td></tr>
+    <tr><td><b>Videokarta</b></td><td>PCIe x16 slot, karta uzunligi va qalinligi, PSU quvvati va 8-pin/12V-2x6 ulagichlar, monitor portlari</td><td>Karta sahifasi (tavsiya etilgan PSU), korpus spetsifikatsiyasi</td></tr>
+    <tr><td><b>PSU</b></td><td>Quvvat zaxirasi, sertifikat, ulagichlar, form-faktor (ATX/SFX)</td><td>Barcha komponentlar iste’moli yig‘indisi + zaxira</td></tr>
+    <tr><td><b>Noutbuk</b></td><td>Ko‘p hollarda faqat RAM (agar kavsharlanmagan bo‘lsa), SSD va Wi-Fi karta almashtiriladi</td><td>Noutbuk xizmat qo‘llanmasi (service manual)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Yangi avlod protsessorini eski anakartga o‘rnatishdan <b>oldin</b> BIOS/UEFI ni yangilash kerak bo‘lishi mumkin — aks holda kompyuter yangi CPU bilan umuman yoqilmaydi. BIOS ni yangilash eski protsessor o‘rnatilgan holda, barqaror quvvat bilan, faqat rasmiy fayldan bajariladi (10-ma’ruza).</p></div>
+
+  <h3>Simulyator: modernizatsiya maslahatchisi</h3>
+  <p>Mijoz kompyuterining hozirgi konfiguratsiyasini, foydalanish maqsadini va byudjet darajasini tanlang. Maslahatchi har bir komponentni maqsadga nisbatan baholaydi, tor joyni ko‘rsatadi va byudjetga sig‘adigan yangilash rejasini tuzadi.</p>
+  <div class="card" id="m15-adv">
+    <style>
+      #m15-adv .m15-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
+      #m15-adv label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--text-2)}
+      #m15-adv select{padding:7px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-body)}
+      #m15-adv select option{background:var(--bg-2);color:var(--text)}
+      #m15-adv .m15-bars{display:grid;gap:8px;margin-top:12px}
+      #m15-adv .b{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:.86rem}
+      #m15-adv .b .tr{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+      #m15-adv .b .tr i{display:block;height:100%;border-radius:99px;transition:width .35s}
+      #m15-adv .b.min span:first-child{color:var(--bad);font-weight:700}
+      #m15-adv .plan{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+      #m15-adv .plan ol{margin:6px 0 0 18px;padding:0}
+      #m15-adv .plan li{margin:4px 0}
+      #m15-adv .idx{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+      #m15-adv .idx div{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+      #m15-adv .idx b{display:block;font:800 1.6rem var(--f-display);color:var(--accent)}
+      #m15-adv .warn{color:var(--warn);margin-top:8px;font-size:.88rem}
+    </style>
+    <h4 style="margin-top:0">:ik-asbob: Upgrade advisor — tor joy topuvchi</h4>
+    <div class="m15-g">
+      <label>Foydalanish maqsadi<select class="u-p"><option value="off">Ofis, o‘qish, brauzer</option><option value="dev">Dasturlash, virtual mashinalar</option><option value="vid">Foto va video montaj</option><option value="game">Zamonaviy o‘yinlar</option><option value="cad">3D / CAD</option></select></label>
+      <label>Platforma (xotira avlodi)<select class="u-pl"><option value="ddr3">Eski (DDR3 davri)</option><option value="ddr4" selected>DDR4</option><option value="ddr5">DDR5</option></select></label>
+      <label>Protsessor<select class="u-cpu"><option value="1">2 yadro / 4 oqim, eski</option><option value="2" selected>4 yadro</option><option value="3">6–8 yadro</option><option value="4">12+ yadro, yangi</option></select></label>
+      <label>RAM<select class="u-ram"><option value="4">4 GB</option><option value="8" selected>8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option></select></label>
+      <label>Tizim diski<select class="u-disk"><option value="hdd" selected>HDD</option><option value="sata">SATA SSD</option><option value="nvme">NVMe SSD</option></select></label>
+      <label>Videokarta<select class="u-gpu"><option value="0" selected>O‘rnatilgan (integrated)</option><option value="1">Kirish darajasi</option><option value="2">O‘rta daraja</option><option value="3">Yuqori daraja</option></select></label>
+      <label>Quvvat bloki<select class="u-psu"><option value="0">Arzon / noma’lum, kam quvvat</option><option value="1" selected>Sifatli, o‘rtacha quvvat</option><option value="2">Sifatli, katta zaxira</option></select></label>
+      <label>Byudjet<select class="u-b"><option value="2">Kichik</option><option value="5" selected>O‘rta</option><option value="10">Katta</option></select></label>
+    </div>
+    <div class="m15-bars"></div>
+    <div class="plan"><b>:ik-royxat: Tavsiya etilgan reja</b><ol class="u-plan"></ol><div class="warn u-w"></div></div>
+    <div class="idx"><div>Unumdorlik indeksi hozir<b class="u-i0">—</b></div><div>Rejadan keyin<b class="u-i1">—</b></div><div>Tor joy<b class="u-bn" style="font-size:1.1rem">—</b></div></div>
+    <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0">O‘quv modeli: baholar va «byudjet birliklari» nisbiy (aniq narx va model nomlari ataylab berilmagan). Haqiqiy qarorda aniq komponentlar, ularning moslik ro‘yxati va bozor narxlari tekshiriladi.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-adv'); if(!w) return;
+    function v(c){return w.querySelector('.'+c).value;}
+    // profil talablari: [cpu daraja 1-4, ram GB, disk(0 hdd,1 sata,2 nvme), gpu 0-3]
+    var NEED={off:[2,8,1,0],dev:[3,16,2,0],vid:[3,32,2,2],game:[3,16,1,3],cad:[4,32,2,2]};
+    var NAME={cpu:'Protsessor',ram:'RAM',disk:'Disk',gpu:'Videokarta',psu:'Quvvat bloki'};
+    function sc(have,need){return need<=0?100:Math.max(5,Math.min(100,Math.round(have/need*100)));}
+    function scores(s,p){
+      var N=NEED[p];
+      var dv={hdd:0,sata:1,nvme:2}[s.disk];
+      var r={cpu:sc(s.cpu,N[0]),ram:sc(s.ram,N[1]),disk:dv>=N[2]?100:(dv===0?25:70),gpu:N[3]===0?100:sc(s.gpu+0.5,N[3])};
+      return r;
+    }
+    function idx(r){var k=Object.keys(r),m=Math.min.apply(null,k.map(function(x){return r[x];})),a=k.reduce(function(t,x){return t+r[x];},0)/k.length;return Math.round(m*0.6+a*0.4);}
+    function calc(){
+      var p=v('u-p'), pl=v('u-pl'), B=+v('u-b');
+      var s={cpu:+v('u-cpu'),ram:+v('u-ram'),disk:v('u-disk'),gpu:+v('u-gpu'),psu:+v('u-psu')};
+      var N=NEED[p], r0=scores(s,p);
+      var cand=[], warns=[];
+      // disk
+      if(s.disk==='hdd') cand.push({k:'disk',c:1,t:'Tizim diskini SSD ga almashtirish (OT ni klonlash yoki toza o‘rnatish); HDD ni arxiv uchun qoldirish',apply:function(x){x.disk=N[2]>=2&&pl!=='ddr3'?'nvme':'sata';}});
+      else if(s.disk==='sata'&&N[2]>=2&&pl!=='ddr3') cand.push({k:'disk',c:1,t:'Ishchi loyihalar uchun NVMe SSD qo‘shish (M.2 slot borligini tekshirib)',apply:function(x){x.disk='nvme';}});
+      // ram
+      if(s.ram<N[1]){
+        var tgt=N[1]; if(pl==='ddr3'&&tgt>16){tgt=16;warns.push('Eski DDR3 platformada katta hajmli RAM ga chiqish cheklangan va iqtisodiy jihatdan noqulay.');}
+        if(tgt>s.ram) cand.push({k:'ram',c:tgt>=32?2:1,t:'RAM ni '+s.ram+' → '+tgt+' GB ga oshirish ('+(pl==='ddr5'?'DDR5':pl==='ddr4'?'DDR4':'DDR3')+', ikki kanal uchun juft modul)',apply:function(x){x.ram=tgt;}});
+      }
+      // gpu
+      if(N[3]>s.gpu){
+        var gc=N[3]>=3?6:(N[3]===2?4:2), needPsu=(N[3]>=2&&s.psu<1)||(N[3]>=3&&s.psu<2);
+        cand.push({k:'gpu',c:gc+(needPsu?2:0),t:'Videokartani '+(N[3]>=3?'yuqori':'o‘rta')+' darajaga yangilash'+(needPsu?' + quvvat blokini almashtirish (yetarli quvvat va ulagichlar)':' (PSU quvvati va ulagichlarini tekshirib)')+'; korpus uzunligini o‘lchash',apply:function(x){x.gpu=N[3];if(needPsu)x.psu=2;}});
+      }
+      // cpu
+      if(s.cpu<N[0]){
+        if(pl==='ddr3'||s.cpu===1) cand.push({k:'cpu',c:7,t:'Platformani yangilash: protsessor + anakart + '+(pl==='ddr5'?'DDR5':'DDR4/DDR5')+' xotira (eski soketda yangi CPU yo‘q)',apply:function(x){x.cpu=N[0];if(x.ram<16)x.ram=16;}});
+        else cand.push({k:'cpu',c:3,t:'Shu soketdagi kuchliroq protsessor (anakart CPU ro‘yxati va BIOS versiyasini tekshirib) + mos sovitgich',apply:function(x){x.cpu=N[0];}});
+      }
+      // tartiblash: «foyda / xarajat» — ball kamchiligi birlik narxiga nisbatan eng kattasi birinchi
+      function pr(c){var x=100-r0[c.k]; if(r0[c.k]<30) x*=2; return x/c.c;} /* juda zaif bo‘g‘in — ikki baravar ustuvor */
+      cand.sort(function(a,b){return pr(b)-pr(a);});
+      var left=B, plan=[], s1=JSON.parse(JSON.stringify(s)), skipped=[];
+      cand.forEach(function(c){ if(c.c<=left){left-=c.c;plan.push(c);c.apply(s1);} else skipped.push(c); });
+      if(s.psu===0&&plan.every(function(c){return c.k!=='gpu';})) warns.push('Arzon/noma’lum quvvat bloki — ishonchlilik xavfi. Byudjet qolsa, sifatli PSU ga almashtirish tavsiya etiladi (7-ma’ruza).');
+      var r1=scores(s1,p);
+      // bars
+      var keys=['cpu','ram','disk','gpu'], mn=Math.min.apply(null,keys.map(function(k){return r0[k];}));
+      w.querySelector('.m15-bars').innerHTML=keys.map(function(k){var x=r0[k],col=x<50?'#FB7185':x<80?'#FACC15':'#4ADE80';return '<div class="b'+(x===mn&&x<100?' min':'')+'"><span>'+NAME[k]+'</span><div class="tr"><i style="width:'+x+'%;background:'+col+'"></i></div><span>'+x+'%</span></div>';}).join('');
+      var ul=w.querySelector('.u-plan');
+      ul.innerHTML=plan.length?plan.map(function(c){return '<li>'+c.t+' <span style="color:var(--muted)">— '+c.c+' birlik</span></li>';}).join(''):'<li>'+(cand.length?'Byudjet birinchi zarur yangilanishga ham yetmaydi — byudjetni oshirish yoki eng arzon qadamdan (SSD/RAM) boshlash kerak.':'Konfiguratsiya tanlangan maqsad uchun yetarli. Modernizatsiya o‘rniga profilaktika: tozalash, termopasta, drayverlar, avtoyuklanish.')+'</li>';
+      if(skipped.length) warns.push('Byudjetga sig‘madi: '+skipped.map(function(c){return NAME[c.k].toLowerCase()+' ('+c.c+' birlik)';}).join(', ')+'. Keyingi bosqichda.');
+      if(left>0&&plan.length) warns.push('Qolgan byudjet: '+left+' birlik — zaxira (termopasta, kabel, klonlash adapteri) uchun.');
+      w.querySelector('.u-w').innerHTML=warns.map(function(x){return ':ik-ogoh: '+x;}).join('<br>');
+      var bn=keys.filter(function(k){return r0[k]===mn;})[0];
+      w.querySelector('.u-i0').textContent=idx(r0); w.querySelector('.u-i1').textContent=idx(r1);
+      w.querySelector('.u-bn').textContent=mn>=100?'yo‘q':NAME[bn];
+    }
+    w.querySelectorAll('select').forEach(function(e){e.addEventListener('change',calc);});
+    calc();
+  })();
+  </script>
+
+  <h3>Yangilash texnologiyasi: tipik ketma-ketlik</h3>
+  <ol class="steps">
+    <li><span class="st-title">Hozirgi holatni qayd etish</span> CPU-Z/HWiNFO hisobotlari, yuklanish vaqti, benchmark natijalari, S.M.A.R.T. — «oldin» ko‘rsatkichlari.</li>
+    <li><span class="st-title">Zaxira</span> Mijoz ma’lumotlari va (disk almashsa) tizim tasviri (13-ma’ruza).</li>
+    <li><span class="st-title">Moslik va xarid</span> Qo‘llanma, QVL, CPU ro‘yxati; kerak bo‘lsa avval BIOS yangilanadi.</li>
+    <li><span class="st-title">O‘rnatish</span> Quvvat uzilgan, antistatik choralar, to‘g‘ri slotlar (RAM — qo‘llanmadagi ikki kanal slotlari), kabellarni tartiblash (9-ma’ruza).</li>
+    <li><span class="st-title">Dasturiy qism</span> BIOS’da qurilma aniqlanganini tekshirish, XMP/EXPO profili (kerak bo‘lsa), drayverlar, OT ko‘chirish yoki o‘rnatish.</li>
+    <li><span class="st-title">Sinov va baholash</span> Stress-test, harorat, benchmark — «keyin» ko‘rsatkichlari (15.4-mavzu).</li>
+  </ol>
+  <div class="w-match" data-title="Muammo — yangilash yo‘nalishi"><script type="application/json">
+  [["HDD li kompyuter yoqilishiga 2 daqiqa ketadi","Tizim diskini SSD ga almashtirish"],["Brauzer va Excel birga ochiq — xotira 95%","RAM qo‘shish (ikki kanal)"],["O‘yinda GPU 100%, CPU 40%","Videokartani yangilash"],["Kompilyatsiya paytida CPU 100%, harorat normal","Kuchliroq protsessor"],["Yangi videokarta uchun 8-pin ulagich yo‘q","Quvvat blokini almashtirish"],["Noutbukda Wi-Fi 4 sekin, Bluetooth yo‘q","M.2 Wi-Fi/Bluetooth kartani almashtirish"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kompleks diagnostika" data-sub="15.3-mavzu">
+  <h2>Apparatura va dasturiy ta’minot bilan bog‘liq nosozliklarni kompleks diagnostika qilish</h2>
+  <p class="lead-p">Murakkab nosozlikda bir nechta sabab bir-biriga ulanib ketadi: masalan, qizib ketgan CPU sekinlashadi, sekinlik «virus» deb o‘ylanadi, antivirus esa vaziyatni battar qiladi. Kompleks diagnostika — tartibli tekshiruv: simptomlardan gipotezalarga, gipotezalardan dalillarga.</p>
+
+  <h3>Kompleks diagnostika algoritmi</h3>
+  <div class="w-order" data-title="Diagnostika bosqichlarini tartiblang" data-desc="Professional usta ishining to‘g‘ri ketma-ketligini tiklang."><script type="application/json">
+  ["Mijozdan so‘rov: nima, qachondan, nimadan keyin, qanday sharoitda","Muammoni takrorlash va kuzatish (POST, signallar, xato matni)","Tashqi tekshiruv: quvvat, kabellar, chang, shishgan kondensator, hid","Apparat va dasturni ajratish: Live USB yoki boshqa diskdan yuklash","Monitoring va testlar: harorat, S.M.A.R.T., MemTest86, OCCT","Yarim bo‘lish va ma’lum sog‘ detal bilan almashtirib tekshirish","Sababni bartaraf etish va natijani stress-test bilan tasdiqlash","Servis hisobotini yozish va mijozga tavsiyalar berish"]
+  </script></div>
+
+  <h3>Apparat yoki dastur? Asosiy ajratish usuli</h3>
+  <p>Eng kuchli savol: «muammo boshqa OT da ham bormi?» Kompyuterni <b>Linux Live USB</b> (yoki boshqa diskdagi toza Windows, yoki WinPE) dan yuklang. Agar u yerda ham tasodifiy o‘chishlar, artefaktlar yoki qotishlar bo‘lsa — sabab <b>apparatda</b>. Agar Live muhitda hammasi barqaror bo‘lsa — gumon asosan <b>dasturiy</b> qismga (drayver, OT, zararli dastur) tushadi.</p>
+
+  <div class="table-wrap"><div class="cap">15.3-jadval. Simptom → ehtimoliy sabablar → tekshiruv vositasi</div>
+  <table><thead><tr><th>Simptom</th><th>Ehtimoliy sabablar</th><th>Tekshiruv</th></tr></thead><tbody>
+    <tr><td>Yoqilmaydi, ventilyatorlar aylanmaydi</td><td>PSU, quvvat tugmasi kabeli, rozetka, anakart</td><td>Boshqa kabel/rozetka, PSU ni alohida sinash, multimetr</td></tr>
+    <tr><td>Yoqiladi, tasvir yo‘q, signallar bor</td><td>RAM, videokarta, CPU</td><td>POST/beep kodlari, anakart diagnostika chiroqlari, RAM ni bittalab sinash</td></tr>
+    <tr><td>O‘yin/yuklamada o‘chib qoladi</td><td>PSU zaif, qizib ketish</td><td>HWiNFO harorat va kuchlanish, OCCT power test</td></tr>
+    <tr><td>Tasodifiy ko‘k ekranlar, turli kodlar</td><td>RAM, drayver, disk, overclock/XMP</td><td>MemTest86, Windows Memory Diagnostic, XMP ni o‘chirish, minidump tahlili</td></tr>
+    <tr><td>Doimo sekin, disk 100%</td><td>HDD yeyilgan, OT muammosi</td><td>CrystalDiskInfo (Reallocated/Pending sektorlar), Task Manager</td></tr>
+    <tr><td>Ekranda artefaktlar</td><td>Videokarta, drayver, kabel</td><td>Boshqa kabel/port, o‘rnatilgan grafikaga o‘tish, GPU stress-test</td></tr>
+    <tr><td>Tarmoq vaqti-vaqti bilan uziladi</td><td>Kabel, drayver, quvvat tejash, router</td><td>ipconfig/ping (14-ma’ruza), adapter quvvat sozlamasi, boshqa port</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Kompleks holatlar: bashorat qiling"><script type="application/json">
+  [{"t":"Faqat yuklamada o‘chadi","task":"<p>Kompyuter ofis ishida mukammal, lekin o‘yin boshlanganidan 5–10 daqiqa o‘tib birdan o‘chadi (ko‘k ekransiz). Yaqinda kuchliroq videokarta qo‘yilgan, PSU eski.</p>","predict":{"q":"Eng ehtimoliy sabab?","o":["Quvvat bloki yuklamaga dosh bermayapti (yoki himoyasi ishlayapti)","Windows litsenziyasi","Monitor","Klaviatura drayveri"],"a":0},"result":"Ko‘k ekransiz to‘satdan o‘chish va yaqinda GPU almashgani — PSU ga ishora.","why":"Tekshiruv: HWiNFO’da harorat va kuchlanishlar, OCCT power testi; vaqtincha ma’lum sog‘ va quvvati yetarli PSU bilan sinash. Modernizatsiyada PSU ni hisobga olmaslikning tipik oqibati."},
+   {"t":"Live USB da ham qotadi","task":"<p>Windows tez-tez qotadi. Ubuntu Live USB dan yuklanganda ham 15–20 daqiqada qotib qoldi.</p>","predict":{"q":"Xulosa?","o":["Muammo apparatda — RAM, harorat yoki disk tekshiriladi","Windows’ni qayta o‘rnatish kifoya","Antivirusni almashtirish kerak","Brauzer kengaytmasi aybdor"],"a":0},"result":"Ikki xil OT da bir xil simptom — dastur emas, apparat.","why":"Keyingi qadamlar: MemTest86, harorat monitoringi, S.M.A.R.T.; keyin yarim bo‘lish (RAM modullarini bittalab, qo‘shimcha kartalarni olib)."},
+   {"t":"XMP yoqilgandan keyin","task":"<p>Yangi RAM o‘rnatildi va BIOS’da XMP profili yoqildi. Shundan beri vaqti-vaqti bilan turli kodli ko‘k ekranlar.</p>","predict":{"q":"Birinchi tekshiruv?","o":["XMP ni o‘chirib (standart chastota), barqarorlikni va MemTest86 ni tekshirish","Videokartani almashtirish","Windows Update’ni o‘chirish","Disk defragmentatsiyasi"],"a":0},"result":"Ko‘p hollarda yuqori chastotadagi profil ushbu platformada barqaror ishlamaydi.","why":"«Oxirgi o‘zgarish» tamoyili: o‘zgarishni bekor qilib, barqarorlik qaytsa — sabab topildi. Keyin QVL dagi modul yoki pastroq chastota tanlanadi."}]
+  </script></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Ko‘k ekranda Windows xotira «tasviri»ni (minidump) <code>C:\Windows\Minidump</code> papkasiga yozishi mumkin. Ixtisoslashgan ko‘ruvchi dasturlar unda qaysi drayver xato paytida ishlab turganini ko‘rsatadi — turli kodli BSOD larni tahlil qilishda bu kuchli dalil.</p></div>
+</section>
+
+<section class="sec" data-toc="Bartaraf etish va baholash" data-sub="15.4-mavzu">
+  <h2>Aniqlangan nosozliklarni bartaraf etish, tizimni sinovdan o‘tkazish va modernizatsiya natijalarini baholash</h2>
+  <p class="lead-p">Usta ishining yakuni — «ishlayapti shekilli» emas, balki <b>isbotlangan</b> natija: stress-testdan o‘tgan tizim, raqamlar bilan taqqoslangan «oldin/keyin» va mijozga tushunarli hisobot.</p>
+
+  <h3>Sinov dasturi</h3>
+  <div class="table-wrap"><div class="cap">15.4-jadval. Tuzatish va modernizatsiyadan keyingi sinovlar</div>
+  <table><thead><tr><th>Nima tekshiriladi</th><th>Vosita</th><th>Muvaffaqiyat mezoni</th></tr></thead><tbody>
+    <tr><td>Konfiguratsiya to‘g‘ri aniqlangan</td><td>CPU-Z, HWiNFO, BIOS</td><td>Yangi qism to‘g‘ri hajm/chastota/rejimda (masalan, RAM ikki kanalda)</td></tr>
+    <tr><td>Protsessor va sovitish</td><td>OCCT, HWiNFO (15–30 daqiqa yuklama)</td><td>Xatosiz, harorat ishlab chiqaruvchi chegarasidan ancha past, throttling yo‘q</td></tr>
+    <tr><td>Xotira</td><td>MemTest86 (kamida bir to‘liq o‘tish)</td><td>0 xato</td></tr>
+    <tr><td>Disk</td><td>CrystalDiskInfo, CrystalDiskMark</td><td>Holat «Good», tezlik interfeysga mos (NVMe — SATA dan sezilarli yuqori)</td></tr>
+    <tr><td>Quvvat</td><td>OCCT power test, HWiNFO kuchlanishlari</td><td>O‘chishsiz, kuchlanishlar me’yorda</td></tr>
+    <tr><td>Dasturiy barqarorlik</td><td>Ishonchlilik monitori, hodisalar jurnali</td><td>Yangi kritik xatolar yo‘q</td></tr>
+    <tr><td>Foydalanuvchi ssenariysi</td><td>Mijozning asosiy dasturlari</td><td>Mijoz shikoyat qilgan holat endi takrorlanmaydi</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «oldin / keyin» baholash kalkulyatori</h3>
+  <p>Modernizatsiyadan oldingi va keyingi o‘lchovlarni kiriting. Kalkulyator har bir ko‘rsatkichning yaxshilanish foizini hisoblaydi (vaqt ko‘rsatkichlarida kamayish — yaxshi, tezlik ko‘rsatkichlarida oshish — yaxshi) va qisqa xulosa chiqaradi.</p>
+  <div class="card" id="m15-ev">
+    <style>
+      #m15-ev table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #m15-ev td,#m15-ev th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+      #m15-ev th{color:var(--muted);font-size:.76rem;text-transform:uppercase}
+      #m15-ev input{width:84px;padding:6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-mono)}
+      #m15-ev .pos{color:var(--ok);font-weight:700} #m15-ev .neg{color:var(--bad);font-weight:700}
+      #m15-ev .m15-con{margin-top:10px}
+      #m15-ev .tw{overflow-x:auto}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Modernizatsiya natijasi</h4>
+    <div class="tw"><table><thead><tr><th>Ko‘rsatkich</th><th>Oldin</th><th>Keyin</th><th>O‘zgarish</th></tr></thead><tbody class="e-b"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm m15-ex" type="button">:ik-takror: Namuna ma’lumot (HDD → SSD + 8 → 16 GB)</button></div>
+    <div class="m15-con" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m15-ev'); if(!w) return;
+    // [nom, birlik, kamroq yaxshi?]
+    var M=[['Windows yuklanish vaqti','s',true],['Brauzer + ofis dasturi ochilishi','s',true],['Diskdan ketma-ket o‘qish','MB/s',false],['Bo‘sh RAM (ish jarayonida)','GB',false],['CPU harorati (stress-test)','°C',true]];
+    var EX=[[95,22],[18,5],[120,520],[0.6,6.5],[88,74]];
+    var tb=w.querySelector('.e-b');
+    tb.innerHTML=M.map(function(m,i){return '<tr><td>'+m[0]+' <span style="color:var(--muted)">('+m[1]+')</span></td><td><input type="number" step="any" data-i="'+i+'" data-k="a" aria-label="'+m[0]+' oldin"></td><td><input type="number" step="any" data-i="'+i+'" data-k="b" aria-label="'+m[0]+' keyin"></td><td class="d'+i+'">—</td></tr>';}).join('');
+    function calc(){
+      var good=0,bad=0,n=0,best=null;
+      M.forEach(function(m,i){
+        var a=parseFloat(tb.querySelector('[data-i="'+i+'"][data-k="a"]').value), b=parseFloat(tb.querySelector('[data-i="'+i+'"][data-k="b"]').value), c=tb.querySelector('.d'+i);
+        if(isNaN(a)||isNaN(b)||a===0){c.textContent='—';c.className='d'+i;return;}
+        var imp=m[2]?(a-b)/a*100:(b-a)/a*100; n++;
+        var txt=(imp>=0?'+':'')+Math.round(imp)+'%';
+        if(m[2]&&b>0&&a/b>=1.5) txt+=' ('+(a/b).toFixed(1)+'× tezroq)';
+        if(!m[2]&&a>0&&b/a>=1.5) txt+=' ('+(b/a).toFixed(1)+'×)';
+        c.textContent=txt; c.className='d'+i+' '+(imp>=0?'pos':'neg');
+        if(imp>=5)good++; if(imp<0)bad++;
+        if(!best||imp>best[1])best=[m[0],imp];
+      });
+      var con=w.querySelector('.m15-con');
+      if(!n){con.textContent='Qiymatlarni kiriting yoki namuna ma’lumotni yuklang.';return;}
+      con.innerHTML=(bad?':ik-ogoh: '+bad+' ta ko‘rsatkich yomonlashgan — sababini tekshiring (masalan, harorat oshgan bo‘lsa sovitish yoki havo oqimini qayta ko‘ring). ':'')+(good?':ik-ok: '+good+' / '+n+' ko‘rsatkich sezilarli yaxshilangan. ':'')+(best?'Eng katta yutuq: <b>'+best[0]+'</b>. ':'')+'Bu raqamlarni servis hisobotiga kiriting — mijoz modernizatsiya samarasini aniq ko‘radi.';
+    }
+    tb.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc);});
+    w.querySelector('.m15-ex').addEventListener('click',function(){EX.forEach(function(x,i){tb.querySelector('[data-i="'+i+'"][data-k="a"]').value=x[0];tb.querySelector('[data-i="'+i+'"][data-k="b"]').value=x[1];});calc();});
+    calc();
+  })();
+  </script>
+
+  <h3>Servis hisoboti tarkibi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Hisobotda bo‘ladi</h4><ul class="clean"><li>Mijoz shikoyati va qabul qilingan holat</li><li>Diagnostika natijalari (dalillar bilan)</li><li>Bajarilgan ishlar va almashtirilgan qismlar</li><li>Sinov natijalari va «oldin/keyin» jadvali</li><li>Kafolat shartlari va tavsiyalar</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-chat: Mijozga tavsiyalar</h4><ul class="clean"><li>Zaxira nusxa jadvali (3-2-1)</li><li>Profilaktik tozalash davriyligi</li><li>Keyingi modernizatsiya bosqichi (masalan, videokarta)</li><li>Haroratni va disk holatini kuzatish</li><li>Litsenziyali, rasmiy dasturlardan foydalanish</li></ul></div>
+  </div>
+
+  <div class="boss">
+    <h3>Boss level: kurs bo‘yicha yakuniy keys</h3>
+    <p>Videomontaj bilan shug‘ullanuvchi talaba kompyuteri: DDR4 platforma, 4 yadroli CPU, 8 GB RAM, HDD, o‘rnatilgan grafika, sifatli o‘rtacha PSU. Shikoyat: «loyiha ochilishi juda uzoq, render paytida ba’zan ko‘k ekran». Byudjet — o‘rta. Vazifa: (1) maslahatchida maqsadni «Foto va video montaj» qilib, reja tuzing va unumdorlik indeksining o‘sishini yozing; (2) ko‘k ekran uchun kompleks diagnostika rejasini 15.3-mavzu algoritmi bo‘yicha yozing; (3) modernizatsiyadan keyin qaysi sinovlar bilan natijani tasdiqlashingizni ko‘rsating. <span class="xp">+60 XP</span></p>
+    <details class="qa"><summary>Namunaviy yechim</summary><p>(1) Tor joylar: disk va RAM. Byudjet bo‘yicha: HDD → NVMe SSD (tizim va loyihalar), RAM 8 → 32 GB (ikki kanal); videokarta keyingi bosqichga. (2) BSOD: kodlar va minidump, MemTest86 (RAM yangilangandan keyin ham), harorat (HWiNFO + OCCT), drayverlar (video, chipset), S.M.A.R.T.; Live USB da yuklama sinovi. (3) CPU-Z (32 GB ikki kanalda), MemTest86 — 0 xato, OCCT 30 daqiqa — barqaror, CrystalDiskMark — oldin/keyin, render vaqti oldin/keyin, ishonchlilik monitori bir hafta davomida.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘ri yo‘l</th></tr></thead><tbody>
+    <tr><td>Tor joyni o‘lchamasdan «eng qimmat» qismni yangilash</td><td>Pul sarflanadi, sezilarli o‘zgarish yo‘q</td><td>Task Manager/HWiNFO bilan o‘lchash, maqsadga mos baholash</td></tr>
+    <tr><td>Moslikni tekshirmaslik (soket, DDR turi, M.2 turi)</td><td>Qism o‘rnatilmaydi yoki ishlamaydi</td><td>Qo‘llanma, CPU ro‘yxati, QVL</td></tr>
+    <tr><td>Kuchli GPU + eski PSU</td><td>Yuklamada o‘chish, qismlarga xavf</td><td>Quvvat zaxirasi va ulagichlarni hisoblash</td></tr>
+    <tr><td>Yangi CPU dan oldin BIOS ni yangilamaslik</td><td>Kompyuter yoqilmaydi</td><td>Eski CPU bilan avval BIOS yangilash</td></tr>
+    <tr><td>Bir vaqtda ko‘p narsani o‘zgartirish</td><td>Yangi muammo chiqsa, sababini topib bo‘lmaydi</td><td>Bosqichma-bosqich, har qadamdan keyin sinov</td></tr>
+    <tr><td>Sinovsiz topshirish</td><td>Mijoz bir kundan keyin qaytib keladi</td><td>Stress-test, «oldin/keyin», hisobot</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Modernizatsiya — ma’naviy eskirishga qarshi: eng zaif bo‘g‘inni yangilash.</li>
+    <li>Eng arzon va sezilarli: HDD → SSD va yetishmayotgan RAM.</li>
+    <li>Moslik: soket/chipset/BIOS, DDR turi, M.2 (NVMe/SATA), PCIe, PSU quvvati va ulagichlari, korpus.</li>
+    <li>Tor joy foydalanish maqsadiga bog‘liq: ofis — disk/RAM, o‘yin — GPU, montaj — RAM/disk/CPU.</li>
+    <li>Kompleks diagnostika: so‘rov → takrorlash → tashqi tekshiruv → apparat/dastur ajratish → testlar → yarim bo‘lish.</li>
+    <li>Natijani isbotlang: stress-test + benchmark + «oldin/keyin» hisobot.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-bino:</span><b>Kafedra kompyuterlari</b>Yangi kompyuter o‘rniga SSD va RAM qo‘shildi — o‘qituvchilar uchun yetarli tezlik kichik xarajat bilan.</div>
+    <div><span class="e">:ik-oyin:</span><b>Kiberklub</b>Videokartalar yangilanishi bilan birga PSU lar ham almashtirildi — turnir paytida o‘chishlar yo‘qoldi.</div>
+    <div><span class="e">:ik-video:</span><b>Blogger</b>Render vaqti «oldin/keyin» jadvali bilan hisoblandi — modernizatsiya xarajati qancha vaqtda o‘zini oqlashi ko‘rindi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Ofis kompyuterida asosiy tor joy odatda videokarta bo‘ladi.","a":false,"e":"Ofis ishida ko‘pincha HDD va RAM yetishmovchiligi — tor joy."},
+   {"s":"Live USB da ham takrorlanadigan qotish apparat nosozligiga ishora qiladi.","a":true,"e":"Ikki xil OT da bir xil simptom — umumiy narsa apparat."},
+   {"s":"Bir vaqtda RAM, GPU va drayverlarni almashtirish diagnostikani osonlashtiradi.","a":false,"e":"Bosqichma-bosqich o‘zgartirish va sinash kerak."},
+   {"s":"MemTest86 da bitta xato ham RAM yoki uning sozlamalari bilan muammo borligini bildiradi.","a":true,"e":"Sog‘ va to‘g‘ri sozlangan xotira testdan xatosiz o‘tishi kerak."},
+   {"s":"Noutbuklarda odatda protsessorni almashtirib modernizatsiya qilinadi.","a":false,"e":"Ko‘p noutbuklarda CPU kavsharlangan; odatda RAM (agar almashtiriladigan bo‘lsa), SSD va Wi-Fi karta yangilanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="15-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Modernizatsiyaning asosiy maqsadi nima?","o":["Mavjud kompyuter imkoniyatlarini zaif bo‘g‘inlarni yangilash orqali oshirish","Har yili yangi kompyuter sotib olish","Faqat korpusni almashtirish","OT ni o‘chirish"],"a":0,"e":"Ma’naviy eskirishni kamaytirish va unumdorlikni oshirish."},
+   {"q":"HDD li ofis kompyuteri uchun eng samarali birinchi yangilash?","o":["SSD ga o‘tish","Yuqori darajali videokarta","Kuchliroq PSU","Katta monitor"],"a":0,"e":"Ofis ishida tor joy — disk."},
+   {"q":"Yangi protsessor sotib olishdan oldin nima tekshiriladi?","o":["Soket, chipset, anakartning CPU ro‘yxati va BIOS versiyasi","Faqat narxi","Klaviatura turi","Monitor o‘lchami"],"a":0,"e":"Mos bo‘lmasa, CPU o‘rnatilmaydi yoki yoqilmaydi."},
+   {"q":"O‘yinda GPU 100%, CPU 35%. Tor joy?","o":["Videokarta","Protsessor","Disk","Tarmoq"],"a":0,"e":"Eng band resurs — GPU."},
+   {"q":"Yangi kuchli videokarta o‘rnatilgach yuklamada kompyuter o‘chadi. Birinchi gumon?","o":["Quvvat bloki","Sichqoncha","Windows fon rasmi","Brauzer"],"a":0,"e":"Iste’mol oshgan, PSU yetishmasligi yoki himoyasi ishlashi mumkin."},
+   {"q":"Muammo apparatdami yoki dasturdami — buni ajratishning kuchli usuli?","o":["Live USB yoki boshqa toza OT dan yuklab tekshirish","Fon rasmini almashtirish","Ekran yorqinligini oshirish","Klaviaturani tozalash"],"a":0,"e":"Simptom boshqa OT da ham bo‘lsa — apparat."},
+   {"q":"RAM barqarorligini tekshirish uchun qaysi vosita?","o":["MemTest86","CrystalDiskMark","ipconfig","Paint"],"a":0,"e":"Xotira xatolarini topadi."},
+   {"q":"Yarim bo‘lish (half-split) usulining mohiyati?","o":["Gumon qilinayotgan qismlarni ikkiga bo‘lib, har qadamda yarmini istisno qilish","Kompyuterni ikkiga ajratish","Diskni ikki bo‘limga bo‘lish","Ikki marta qayta yuklash"],"a":0,"e":"Qadamlar soni logarifmik kamayadi."},
+   {"q":"Yuklanish 90 s dan 18 s ga tushdi. Necha foiz yaxshilanish?","o":["80%","72%","50%","400%"],"a":0,"e":"(90 − 18) / 90 = 0,8 → 80% kamayish (5 barobar tezroq)."},
+   {"q":"Modernizatsiyadan keyin nima uchun stress-test o‘tkaziladi?","o":["Barqarorlik va haroratni yuklama ostida tasdiqlash uchun","Diskni tozalash uchun","Litsenziyani faollashtirish uchun","Drayverlarni o‘chirish uchun"],"a":0,"e":"Natija «ishlayapti shekilli» emas, balki isbotlangan bo‘lishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter modernizatsiyasi nima va u qanday maqsadlarda bajariladi?</summary><p>Mavjud kompyuter komponentlari yoki dasturiy ta’minotini yangilash orqali imkoniyatlarini oshirish. Maqsadlar: unumdorlik, sig‘im, moslik, ishonchlilik, energiya tejash, xarajatni kamaytirish.</p></details>
+    <details class="qa"><summary>Jismoniy va ma’naviy eskirishning farqi nimada?</summary><p>Jismoniy — qism yeyiladi yoki buziladi; ma’naviy — qism ishlaydi, lekin zamonaviy dasturlar va talablar uchun yetarli emas.</p></details>
+    <details class="qa"><summary>Modernizatsiyaning asosiy yo‘nalishlarini sanang.</summary><p>Saqlash (SSD), RAM, videokarta, protsessor, platforma, quvvat bloki, sovitish, tarmoq va periferiya, dasturiy ta’minot.</p></details>
+    <details class="qa"><summary>RAM qo‘shishda qanday moslik shartlari tekshiriladi?</summary><p>Xotira turi (DDR avlodi, DIMM yoki SO-DIMM), anakart qo‘llaydigan maksimal hajm va slotlar, chastota, ikki kanal uchun juft modul va to‘g‘ri slotlar, QVL.</p></details>
+    <details class="qa"><summary>Videokartani yangilashda nimalarga e’tibor beriladi?</summary><p>PCIe slot, karta uzunligi va qalinligi, PSU quvvati va ulagichlari, sovitish va korpus havo oqimi, monitor portlari, drayverlar.</p></details>
+    <details class="qa"><summary>Tor joy qanday aniqlanadi?</summary><p>Foydalanuvchining odatiy ssenariysida Task Manager/HWiNFO bilan CPU, RAM, disk, GPU yuklamasi o‘lchanadi; uzoq vaqt to‘yingan resurs — tor joy. Uni foydalanish maqsadi bilan solishtirib yangilash tanlanadi.</p></details>
+    <details class="qa"><summary>Kompleks diagnostika algoritmi qanday bosqichlardan iborat?</summary><p>So‘rov, muammoni takrorlash, tashqi tekshiruv, apparat va dasturni ajratish (Live USB), monitoring va testlar, yarim bo‘lish va ma’lum sog‘ detal bilan almashtirish, bartaraf etish va tasdiqlash, hisobot.</p></details>
+    <details class="qa"><summary>Nosozlik bartaraf etilgandan keyin tizim qanday sinovdan o‘tkaziladi?</summary><p>Konfiguratsiyani tekshirish (CPU-Z/HWiNFO), CPU/GPU/PSU stress-testlari (OCCT), xotira testi (MemTest86), disk holati va tezligi (CrystalDiskInfo/Mark), jurnallar va mijoz ssenariysi.</p></details>
+    <details class="qa"><summary>Modernizatsiya natijasi qanday baholanadi?</summary><p>«Oldin/keyin» ko‘rsatkichlari (yuklanish vaqti, dastur ochilishi, benchmark, harorat, bo‘sh RAM) o‘lchanib, yaxshilanish foizi hisoblanadi va servis hisobotida mijozga taqdim etiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuter diagnostikasida HWiNFO, AIDA64, CPU-Z va boshqa utilitalardan foydalanish»</b> (2 soat). Utilitalar — modernizatsiya va kompleks diagnostikaning «o‘lchov asboblari».</p>
+  <ol class="num-list">
+    <li>CPU-Z da kompyuteringizning CPU, anakart (model, chipset, BIOS versiyasi), Memory (tur, hajm, kanal rejimi) va SPD ma’lumotlarini yozib oling.</li>
+    <li>HWiNFO (yoki AIDA64) bilan haroratlar, kuchlanishlar va disk S.M.A.R.T. holatini qayd eting.</li>
+    <li>Anakart ishlab chiqaruvchisi saytidan qo‘llab-quvvatlanadigan maksimal RAM, mos protsessorlar va M.2 slotlar turini aniqlang.</li>
+    <li>Variant bo‘yicha modernizatsiya loyihasini tuzing: hozirgi holat, tor joy, moslik tahlili, yangilash bosqichlari, sinov rejasi va «oldin/keyin» baholash mezonlari.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: modernizatsiya loyihasi"><script type="application/json">
+  ["Buxgalteriya kompyuteri: 4 GB RAM, HDD, 1C va brauzer sekin.","Talabaning noutbuki: 8 GB RAM (bitta modul), SATA SSD, dasturlash va virtual mashinalar.","Geymer kompyuteri: 6 yadroli CPU, 16 GB, NVMe, kirish darajasidagi videokarta.","Videomontaj stansiyasi: 16 GB, 4 yadroli CPU, o‘rta videokarta, loyihalar HDD da.","Maktab kompyuter sinfi: eski DDR3 platforma, Windows 11 talablariga javob bermaydi.","Arxitektor uchun CAD stansiyasi: katta modellar, 3D vizualizatsiya.","Ofis serveri (fayl almashish): bitta HDD, zaxira yo‘q, ishonchlilikni oshirish.","Do‘kon kassasi: eski kompyuter, yangi kassa dasturi sekin ishlaydi.","Uy multimedia markazi: 4K video, sokin ishlash talabi.","Kiberklub: 10 ta bir xil kompyuter, yangi o‘yinlar uchun yangilash rejasi.","Fotograf: RAW fayllarni qayta ishlash sekin, monitor ranglari noto‘g‘ri.","Dasturchi noutbuki: tez-tez qizib, throttling — modernizatsiya va profilaktika."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hozirgi konfiguratsiya utilitalar (CPU-Z, HWiNFO/AIDA64) dalillari bilan aniqlangan</td><td>1</td></tr>
+    <tr><td>Tor joy foydalanish maqsadiga nisbatan to‘g‘ri aniqlangan</td><td>1</td></tr>
+    <tr><td>Moslik tahlili (soket, RAM turi, M.2, PCIe, PSU, korpus) to‘liq</td><td>1</td></tr>
+    <tr><td>Yangilash bosqichlari va sinov rejasi aniq</td><td>1</td></tr>
+    <tr><td>«Oldin/keyin» baholash mezonlari va xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Modernizatsiya</b>Ma’naviy eskirishga qarshi: zaif bo‘g‘inni aniq yangilash.</div>
+    <div><b>Arzon va sezilarli</b>HDD → SSD, yetishmayotgan RAM — ko‘pincha birinchi qadam.</div>
+    <div><b>Moslik</b>Soket, chipset, BIOS, DDR turi, M.2, PCIe, PSU, korpus.</div>
+    <div><b>Tor joy</b>Maqsadga bog‘liq — o‘lchab toping, taxmin qilmang.</div>
+    <div><b>Kompleks diagnostika</b>So‘rov → takrorlash → ajratish → testlar → yarim bo‘lish.</div>
+    <div><b>Apparat yoki dastur</b>Live USB — eng kuchli ajratuvchi savol.</div>
+    <div><b>Sinov</b>OCCT, MemTest86, CrystalDiskInfo/Mark, jurnallar.</div>
+    <div><b>Isbot</b>«Oldin/keyin» raqamlari va servis hisoboti.</div>
+  </div>
+</section>

@@ -1,0 +1,393 @@
+<!--meta
+{
+  "lead": "Telegram guruhida «Stipendiya_royxati.pdf» degan fayl tarqaldi. Ochgan talabalarning kompyuteri sekinlashdi, brauzerda reklama ko‘paydi, kimningdir Telegram akkaunti «o‘g‘irlandi». Bugun siz servis muhandisi sifatida <b>Microsoft Defender</b> va <b>Malwarebytes</b> bilan tizimni tekshirasiz, aniqlangan tahdidlar bo‘yicha to‘g‘ri qaror qabul qilasiz (karantin, o‘chirish yoki ruxsat) va kompyuterni qayta «sog‘lom» holatga keltirasiz.",
+  "goals": [
+    "zararli dasturlar turlarini (troyan, shifrlovchi, reklama dasturi, PUA, ayg‘oqchi dastur) va ularning belgilarini farqlay olasiz",
+    "Microsoft Defender himoya holatini tekshirib, ta’riflarni yangilay va vaziyatga mos skanerlash turini (Quick, Full, Custom, Offline) tanlay olasiz",
+    "Malwarebytes bilan qo‘shimcha (ikkinchi fikr) skanerlashni bajarib, aniqlanganlarni karantinga ko‘chira olasiz",
+    "aniqlangan har bir tahdid uchun asosli qaror qabul qila olasiz: o‘chirish, karantin yoki ruxsat (yolg‘on signal)",
+    "zararlangan kompyuter bilan ishlash tartibini (tarmoqdan uzish, zaxira, skan, parollarni almashtirish) bajara olasiz",
+    "PowerShell orqali Defender holatini va aniqlash tarixini ko‘ra olasiz"
+  ],
+  "z": "Skanla — tahlil qil — qaror qabul qil",
+  "pyto": "Antivirus «Tahdid topildi» desa, birinchi reaksiya — vahima emas, <b>o‘qish</b>: tahdid nomi, turi, xavf darajasi va fayl joylashuvi. Nomi aytib turadi: <code>Trojan:</code> — jiddiy, <code>PUA:</code> — keraksiz, <code>!ml</code> bilan tugasa — mashinali o‘qitish taxmini, ba’zan yolg‘on signal bo‘lishi mumkin."
+}
+-->
+<div class="hook"><b class="q">Nega «Hujjat.pdf» ni ochganda hech narsa ochilmadi, lekin kompyuter sekinlashdi?</b><p>Windows standart sozlamada ma’lum kengaytmalarni yashiradi. Fayl aslida <code>Hujjat.pdf<b>.exe</b></code> — dastur edi, faqat ikonkasi PDF ga o‘xshatib qo‘yilgan. U «ochilganda» hujjat ko‘rsatmadi, chunki uning vazifasi boshqa: fonda ishga tushish, avtoyuklanishga yozilish va sizning ma’lumotlaringizni yuborish. Yaxshi xabar: zamonaviy Windows’da o‘rnatilgan <b>Microsoft Defender</b> bunday fayllarning katta qismini ushlaydi. Yomon xabar: faqat himoya yoqilgan, ta’riflar yangilangan va foydalanuvchi ogohlantirishni «Allow» bilan o‘chirib yubormagan bo‘lsa.</p></div>
+
+<section class="sec" data-toc="Laboratoriya haqida" data-sub="Yo‘riqnoma">
+  <h2>Laboratoriya ishi haqida</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Ish maqsadi</h4><p style="margin:0">Zararli dasturlarning turlari va belgilarini o‘rganish, Microsoft Defender va Malwarebytes yordamida tizimni skanerlash, aniqlangan tahdidlarni tahlil qilib, ular bo‘yicha asosli qaror qabul qilish hamda zararlangan kompyuterni tozalash va himoyani tiklash ko‘nikmasini hosil qilish.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Jihozlar va dasturlar</h4><p style="margin:0">Windows 10/11 o‘rnatilgan laboratoriya kompyuteri (iloji bo‘lsa — virtual mashina); «Windows Security» (Windows xavfsizligi) ilovasi va Microsoft Defender Antivirus; PowerShell (administrator); Malwarebytes’ning bepul versiyasi (faqat rasmiy saytdan); o‘qituvchi beradigan <b>EICAR test fayli</b> (zararsiz sinov fayli); USB-fleshka; shu sahifadagi simulyatorlar.</p></div>
+  </div>
+  <div class="callout warn"><b>Xavfsizlik texnikasi.</b> Laboratoriyada <b>haqiqiy zararli dasturlar bilan ishlanmaydi</b> — faqat EICAR test fayli va simulyatorlar. Noma’lum fayllar, «krak», «aktivator», «keygen»larni yuklab olmang va ishga tushirmang. Real vaqtdagi himoyani (Real-time protection) o‘qituvchi ruxsatisiz o‘chirmang; sinovdan keyin barcha sozlamalarni dastlabki holatga qaytaring. Kompyuterda ikkita antivirusni bir vaqtda <b>real vaqt rejimida</b> ishlatmang — ular bir-biriga xalaqit beradi (Malwarebytes’ning bepul versiyasi faqat talab bo‘yicha skanerlaydi va Defender bilan birga ishlay oladi). Zararlanganlikka shubha bo‘lsa, kompyuterni tarmoqdan uzing va boshqa kompyuterlarga fleshka ulamang.</div>
+  <h3>Bajarish tartibi</h3>
+  <ol class="num-list">
+    <li>Tayanch iboralar va nazariy eslatma bilan tanishing; zararli dastur belgilarini yodda tuting (10 daqiqa).</li>
+    <li>Windows Security’da himoya holatini tekshiring, ta’riflarni yangilang va Quick scan bajaring (namunaviy topshiriq 1).</li>
+    <li>PowerShell orqali Defender holatini va aniqlash tarixini ko‘ring (namunaviy topshiriq 2).</li>
+    <li>O‘qituvchi ko‘rsatmasi bilan EICAR test fayli orqali real vaqtdagi himoyani sinang va Protection history’ni o‘rganing.</li>
+    <li>Malwarebytes bilan ikkinchi skanerlashni bajaring (namunaviy topshiriq 3).</li>
+    <li>«Defender skaner simulyatori»da uch holatni hal qiling, «Fayl detektori» o‘yinini bajaring.</li>
+    <li>Mustaqil topshiriqlar, Boss level, Mustahkamlash; hisobotni Discord’dagi dars postiga yuboring.</li>
+  </ol>
+  <h3>Hisobot shakli</h3>
+  <ul class="checklist">
+    <li data-pts="1">Titul: F.I.Sh., guruh, ish nomi, sana, tekshirilgan kompyuter va Windows versiyasi</li>
+    <li data-pts="1">Windows Security «Virus &amp; threat protection» oynasi: himoya holati va ta’riflar sanasi (ekran rasmi)</li>
+    <li data-pts="1"><code>Get-MpComputerStatus</code> natijasidan asosiy maydonlar va ularning izohi</li>
+    <li data-pts="1">Quick va Full (yoki Custom) skan natijalari: tekshirilgan fayllar soni, vaqt, topilgan tahdidlar</li>
+    <li data-pts="1">EICAR sinovi: Protection history yozuvi (tahdid nomi, amal) ekran rasmi</li>
+    <li data-pts="1">Malwarebytes skan hisoboti va karantin ro‘yxati</li>
+    <li data-pts="1">Simulyatordagi har bir qarorning qisqa asoslanishi va profilaktika bo‘yicha 3–5 tavsiya</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="9 ta atama"><script type="application/json">
+  [
+   {"t":"Zararli dastur (malware)","d":"Foydalanuvchi roziligisiz zarar yetkazadigan, ma’lumot o‘g‘irlaydigan yoki tizimni boshqaradigan dastur: virus, chuvalchang, troyan, shifrlovchi va boshqalar."},
+   {"t":"Troyan (Trojan)","d":"Foydali dastur yoki hujjat qiyofasidagi zararli dastur. O‘zi tarqalmaydi — foydalanuvchining o‘zi ishga tushiradi."},
+   {"t":"Shifrlovchi (ransomware)","d":"Fayllarni shifrlab, ularni qaytarish uchun to‘lov talab qiladigan dastur. Eng yaxshi himoya — tarmoqdan alohida saqlangan zaxira nusxa."},
+   {"t":"PUA / PUP","d":"Potentially Unwanted Application/Program — ehtimoliy keraksiz dastur: reklama ko‘rsatuvchi, brauzer sozlamalarini o‘zgartiruvchi, o‘rnatuvchiga «yopishib» keladigan ilovalar."},
+   {"t":"Karantin (quarantine)","d":"Shubhali faylni ishga tushib bo‘lmaydigan himoyalangan joyga ko‘chirish. Keyin uni butunlay o‘chirish yoki (xato bo‘lsa) tiklash mumkin."},
+   {"t":"Xavfsizlik ta’riflari (security intelligence)","d":"Antivirusning tahdidlarni taniydigan ma’lumotlar bazasi (signaturalar). Muntazam yangilanadi; eskirgan ta’riflar bilan yangi tahdidlar ko‘rinmaydi."},
+   {"t":"Real vaqtdagi himoya (real-time protection)","d":"Fayl ochilish, yuklab olinish yoki ishga tushish paytida avtomatik tekshirish."},
+   {"t":"Yolg‘on signal (false positive)","d":"Zararsiz faylni xato ravishda tahdid deb aniqlash. Odatda yangi, kam tarqalgan yoki o‘zingiz kompilyatsiya qilgan dasturlarda uchraydi."},
+   {"t":"Microsoft Defender Offline","d":"Kompyuterni qayta yuklab, Windows ishga tushishidan oldin skanerlash. Windows ichida yashiringan (rootkit) tahdidlarga qarshi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Zararli dasturlar ko‘pincha <b>ijtimoiy muhandislik</b> orqali kiradi: «yutuq», «stipendiya ro‘yxati», «bepul o‘yin», «kurs ishi namunasi». Shuning uchun texnik himoya (antivirus) va foydalanuvchi odati bir-birini to‘ldiradi.</p>
+  <div class="table-wrap"><div class="cap">16.1-jadval. Zararli dastur turlari va belgilari</div>
+  <table><thead><tr><th>Turi</th><th>Nima qiladi</th><th>Tipik belgilar</th></tr></thead><tbody>
+    <tr><td>Troyan</td><td>yashirincha boshqa zararli modullarni yuklaydi, masofadan boshqaradi</td><td>noma’lum jarayonlar, avtoyuklanishda yangi yozuvlar, tarmoq faolligi</td></tr>
+    <tr><td>Ma’lumot o‘g‘risi (stealer)</td><td>brauzer parollari, cookie, Telegram sessiyalarini o‘g‘irlaydi</td><td>akkauntlarga begona kirishlar, «yangi qurilmadan kirildi» xabarlari</td></tr>
+    <tr><td>Shifrlovchi (ransomware)</td><td>fayllarni shifrlaydi, to‘lov talab qiladi</td><td>fayllar ochilmaydi, kengaytmasi o‘zgargan, «README» matnli talab fayli</td></tr>
+    <tr><td>Reklama dasturi / PUA</td><td>reklama ko‘rsatadi, brauzer sozlamalarini o‘zgartiradi</td><td>bosh sahifa va qidiruv tizimi o‘zgargan, qalqib chiquvchi reklamalar</td></tr>
+    <tr><td>Mayner (cryptominer)</td><td>protsessor/videokartadan yashirin kriptovalyuta qazish uchun foydalanadi</td><td>idle holatda yuqori yuklama va harorat (15-laboratoriyani eslang!)</td></tr>
+    <tr><td>Chuvalchang (worm), «yorliq virusi»</td><td>tarmoq yoki fleshkalar orqali o‘zi tarqaladi</td><td>fleshkada papkalar o‘rniga yorliqlar (.lnk), yashirin fayllar</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">16.2-jadval. Microsoft Defender skanerlash turlari</div>
+  <table><thead><tr><th>Tur</th><th>Nimani tekshiradi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+    <tr><td><b>Quick scan</b> (tezkor)</td><td>tahdidlar ko‘p yashirinadigan joylar: avtoyuklanish, tizim papkalari, xotira</td><td>muntazam tekshiruv, birinchi qadam</td></tr>
+    <tr><td><b>Full scan</b> (to‘liq)</td><td>barcha disklardagi barcha fayllar va ishlayotgan dasturlar</td><td>zararlanish shubhasi, uzoq vaqt tekshirilmagan kompyuter; bir soat va undan ko‘p davom etishi mumkin</td></tr>
+    <tr><td><b>Custom scan</b> (tanlangan)</td><td>siz ko‘rsatgan papka yoki disk</td><td>fleshka, «Yuklanmalar» papkasi, begona fayllar</td></tr>
+    <tr><td><b>Microsoft Defender Offline scan</b></td><td>Windows yuklanishidan oldin, alohida muhitda</td><td>Windows ichida yashiringan, o‘chirib bo‘lmayotgan yoki antivirusni bloklayotgan tahdidlar</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><b>Tahdid nomini o‘qish.</b> Microsoft nomlari odatda <code>Tur:Platforma/Oila.Variant!Qo‘shimcha</code> shaklida: masalan, <code>Trojan:Win32/…</code>, <code>PUA:Win32/…</code>, <code>HackTool:Win32/…</code>. Oxiridagi <code>!ml</code> — aniqlash mashinali o‘qitish modeli asosida qilinganini bildiradi. Malwarebytes’da esa <code>PUP.Optional.…</code>, <code>Adware.…</code>, <code>Trojan.…</code>, <code>RiskWare.…</code> kabi nomlar uchraydi. Ushbu darsdagi aniq tahdid nomlari — <b>namunaviy</b>, faqat shaklni o‘rganish uchun.</div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telegram fayllari</b>.exe, .scr, .bat, .js, makrosli .docm — «hujjat» deb yuborilsa ham, bular ishga tushadigan fayllardir.</div>
+    <div><span class="e">:ik-oyin:</span><b>«Bepul» o‘yinlar</b>Pirat o‘yin va «aktivatorlar» stealer va maynerlarning eng ko‘p tarqaladigan yo‘li.</div>
+    <div><span class="e">:ik-talaba:</span><b>Kompyuter xonasi</b>Bitta zararlangan fleshka butun sinfni «yorliq virusi» bilan to‘ldirishi mumkin.</div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 5 ta fikr"><script type="application/json">
+  [{"s":"Windows 10/11 da o‘rnatilgan antivirus bor va u qo‘shimcha dasturisiz ishlaydi.","a":true,"e":"Microsoft Defender Antivirus Windows tarkibida keladi; boshqa antivirus o‘rnatilsa, u passiv rejimga o‘tishi mumkin."},
+   {"s":"Quick scan barcha disklardagi har bir faylni tekshiradi.","a":false,"e":"Bu Full scan. Quick scan tahdidlar ko‘p yashirinadigan joylarni tez tekshiradi."},
+   {"s":"Karantindagi fayl ishga tushmaydi, lekin kerak bo‘lsa tiklanishi mumkin.","a":true,"e":"Karantin — xavfsiz «izolyator». Fayl o‘chirilmaydi, ammo zarar yetkaza olmaydi."},
+   {"s":"Ikkita antivirusni real vaqt rejimida bir vaqtda ishlatish himoyani ikki barobar kuchaytiradi.","a":false,"e":"Ular bir-birining ishiga aralashib, tizimni sekinlashtiradi va nosozliklarga olib keladi. Ikkinchi skaner faqat talab bo‘yicha ishlatiladi."},
+   {"s":"Shifrlovchidan eng ishonchli himoya — tarmoqdan alohida saqlangan zaxira nusxa.","a":true,"e":"Antivirus har doim ham yangi shifrlovchini ushlay olmaydi; zaxira esa fayllarni qaytarish imkonini beradi (17-laboratoriya)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Skanerlash va tozalash" data-sub="16.1-mavzu">
+  <h2>Zararli dasturlarni aniqlash va antivirus vositalari bilan tizimni tekshirish. (Microsoft Defender, Malwarebytes dasturlari misolida)</h2>
+  <p class="lead-p">Ish tartibi har qanday antivirus uchun bir xil: <b>himoya holatini tekshirish → ta’riflarni yangilash → mos skan → natijani tahlil qilish → qaror → qayta tekshiruv</b>. Avval real kompyuterda, keyin simulyatorda mashq qilamiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Windows Security’da tekshiruv</h3>
+  <ol class="steps">
+    <li><div class="st-title">Windows Security’ni oching</div><p>Start → «Windows Security» (o‘zbekcha interfeysda «Windows xavfsizligi») → <b>Virus &amp; threat protection</b>. Yuqorida «No current threats» yoki mavjud tahdidlar ro‘yxati ko‘rinadi.</p></li>
+    <li><div class="st-title">Sozlamalarni tekshiring</div><p><b>Virus &amp; threat protection settings → Manage settings</b>: <b>Real-time protection</b>, <b>Cloud-delivered protection</b>, <b>Tamper Protection</b> yoqilgan bo‘lishi kerak. Tamper Protection zararli dasturlar Defender sozlamalarini o‘zgartirishiga to‘sqinlik qiladi.</p></li>
+    <li><div class="st-title">Ta’riflarni yangilang</div><p><b>Virus &amp; threat protection updates → Protection updates → Check for updates</b>. «Security intelligence» versiyasi va oxirgi yangilanish sanasini yozib oling.</p></li>
+    <li><div class="st-title">Quick scan</div><p><b>Quick scan</b> tugmasini bosing. Natijada tekshirilgan fayllar soni va davomiyligi ko‘rsatiladi. Hisobot uchun yozib oling.</p></li>
+    <li><div class="st-title">Kerak bo‘lsa — boshqa tur</div><p><b>Scan options</b> havolasida <b>Full scan</b>, <b>Custom scan</b> (masalan, faqat fleshka yoki Yuklanmalar papkasi) va <b>Microsoft Defender Antivirus (offline scan)</b> tanlanadi. Offline skan kompyuterni qayta yuklaydi — avval ochiq fayllarni saqlang.</p></li>
+    <li><div class="st-title">Natijani ko‘rib chiqing</div><p><b>Protection history</b> bo‘limida har bir hodisa: tahdid nomi, xavf darajasi (Severe/High/Medium/Low), fayl joylashuvi va bajarilgan amal. Tahdid ustida <b>Actions</b>: <b>Remove</b> (o‘chirish), <b>Quarantine</b> (karantin), <b>Allow on device</b> (qurilmada ruxsat berish).</p></li>
+    <li><div class="st-title">PUA himoyasi</div><p><b>App &amp; browser control → Reputation-based protection settings → Potentially unwanted app blocking</b> yoqilganini tekshiring. U reklama va keraksiz «hamroh» dasturlarni ham bloklaydi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. PowerShell orqali tekshiruv</h3>
+  <p>Ko‘p kompyuterli sinfda har bir kompyuterni sichqoncha bilan tekshirish uzoq. Defender’ning PowerShell buyruqlari bilan holatni tez ko‘rish va skanerni ishga tushirish mumkin. PowerShell’ni <b>administrator</b> sifatida oching.</p>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) — namunaviy chiqish</span></div><pre>PS C:\&gt; Get-MpComputerStatus | Select AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanAge
+
+AMServiceEnabled              : True
+AntivirusEnabled              : True
+RealTimeProtectionEnabled     : True
+AntivirusSignatureLastUpdated : 27.11.2026 8:14:05
+QuickScanAge                  : 0
+
+PS C:\&gt; Update-MpSignature
+PS C:\&gt; Start-MpScan -ScanType QuickScan
+PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, ActionSuccess, Resources</pre></div>
+  <ol class="steps">
+    <li><div class="st-title">Holatni o‘qing</div><p><code>AntivirusEnabled</code> va <code>RealTimeProtectionEnabled</code> — <code>True</code> bo‘lishi kerak. <code>AntivirusSignatureLastUpdated</code> — ta’riflar oxirgi marta qachon yangilangani (bir necha kundan eski bo‘lsa — yangilang). <code>QuickScanAge</code> — oxirgi tezkor skanerlashdan beri o‘tgan kunlar.</p></li>
+    <li><div class="st-title">Yangilang va skanerlang</div><p><code>Update-MpSignature</code> — ta’riflarni yangilaydi; <code>Start-MpScan -ScanType QuickScan</code> (yoki <code>FullScan</code>, <code>CustomScan -ScanPath D:\</code>) — skanerlaydi. Muqobil: <code>"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -Scan -ScanType 1</code> (1 — tezkor, 2 — to‘liq).</p></li>
+    <li><div class="st-title">Tarixni ko‘ring</div><p><code>Get-MpThreatDetection</code> — aniqlash hodisalari, <code>Get-MpThreat</code> — tahdidlar haqida ma’lumot. <code>Resources</code> maydonida fayl yo‘li ko‘rinadi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. EICAR sinovi va Malwarebytes</h3>
+  <ol class="steps">
+    <li><div class="st-title">EICAR — xavfsiz «virus»</div><p>EICAR test fayli — antiviruslar ataylab «virus» deb taniydigan, lekin hech qanday zararli kod bo‘lmagan standart sinov fayli. Uni o‘qituvchi ko‘rsatgan rasmiy manbadan oling. Yuklab olish yoki saqlash paytida Defender uni darhol ushlashi kerak — bu real vaqtdagi himoya ishlayotganining isboti.</p></li>
+    <li><div class="st-title">Protection history’ni o‘rganing</div><p>Hodisani oching: nom (EICAR test fayli sifatida), xavf darajasi, joylashuv va amal. Shu yozuvni hisobotga ekran rasmi sifatida qo‘shing.</p></li>
+    <li><div class="st-title">Malwarebytes’ni o‘rnating</div><p>Faqat rasmiy saytdan yuklang. O‘rnatishdan keyin Premium imkoniyatlarining vaqtinchalik sinov davri yoqilishi mumkin; bepul versiya baribir <b>talab bo‘yicha skanerlash</b> uchun yetarli.</p></li>
+    <li><div class="st-title">Skanerlang</div><p>Asosiy oynada <b>Scan</b> tugmasini bosing. Malwarebytes xotira, avtoyuklanish, reestr va fayl tizimini tekshiradi. Natijada aniqlanganlar ro‘yxati (nomi, turi, joylashuvi) chiqadi.</p></li>
+    <li><div class="st-title">Karantinga ko‘chiring</div><p>Kerakli elementlarni belgilab <b>Quarantine</b> bosing. Dastur qayta yuklashni so‘rasa — rozi bo‘ling. Keyin <b>Detection History → Quarantine</b> bo‘limida ularni ko‘rish, tiklash (Restore) yoki butunlay o‘chirish mumkin.</p></li>
+    <li><div class="st-title">Yakuniy tekshiruv</div><p>Qayta yuklangandan so‘ng Defender’da Quick scan’ni takrorlang. Brauzer kengaytmalari, bosh sahifa va qidiruv tizimini tekshiring; zararlanish bo‘lgan bo‘lsa — <b>boshqa, toza qurilmadan</b> muhim akkaunt parollarini almashtiring va ikki bosqichli autentifikatsiyani yoqing.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: Defender skaner simulyatori</h3>
+  <p>Uchta «bemor» kompyuter. Har birida avval vaziyatga mos <b>skan turini</b> tanlang va «Skanerlash»ni bosing. Natijalar ro‘yxatida har bir tahdid uchun amal tanlang: <b>O‘chirish</b>, <b>Karantin</b> yoki <b>Qurilmada ruxsat</b>. So‘ng «Amallarni qo‘llash» — tizim har bir qaroringizni baholaydi.</p>
+  <div class="card" id="a16-scan">
+    <style>
+      #a16-scan .a16-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #a16-scan .a16-tabs button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #a16-scan .a16-tabs button.ok{box-shadow:inset 0 -3px 0 var(--ok)}
+      #a16-scan .a16-case{padding:10px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);margin-bottom:10px}
+      #a16-scan .a16-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      @media (max-width:560px){#a16-scan .a16-opts{grid-template-columns:1fr}}
+      #a16-scan .a16-opts label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.92rem}
+      #a16-scan .a16-bar{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin:10px 0 4px}
+      #a16-scan .a16-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+      #a16-scan .a16-stat{font:13px var(--f-mono);color:var(--text-2)}
+      #a16-scan .a16-det{margin-top:10px;display:grid;gap:8px}
+      #a16-scan .a16-item{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+      #a16-scan .a16-item code{word-break:break-all}
+      #a16-scan .a16-sev{display:inline-block;padding:1px 8px;border-radius:8px;font:600 12px var(--f-mono);margin-left:6px}
+      #a16-scan .s3{background:rgba(251,113,133,.2);color:var(--bad)} #a16-scan .s2{background:rgba(251,191,36,.2);color:var(--warn)} #a16-scan .s1{background:rgba(96,165,250,.2);color:var(--info)}
+      #a16-scan select{padding:6px 8px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit;margin-top:6px;max-width:100%}
+      #a16-scan .a16-fb{font-size:.9rem;margin-top:6px}
+      #a16-scan .a16-out{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: Windows Security — Virus &amp; threat protection <span class="a16-score" style="float:right;font:600 .9rem var(--f-mono)">0 / 3</span></h4>
+    <div class="a16-tabs"></div>
+    <div class="a16-case"></div>
+    <b>1-qadam. Skan turi:</b>
+    <div class="a16-opts"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a16-go" type="button">:ik-qidiruv: Skanerlash</button></div>
+    <div class="a16-bar"><i></i></div><div class="a16-stat">Skan kutilmoqda…</div>
+    <div class="a16-det"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a16-apply" type="button" disabled>:ik-tekshir: Amallarni qo‘llash</button></div>
+    <div class="a16-out">Holatni tanlang, skan turini belgilang va skanerlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-scan'); if(!w) return;
+    var TYPES=[['quick','Quick scan — tezkor'],['full','Full scan — to‘liq'],['custom','Custom scan — tanlangan papka/disk'],['offline','Microsoft Defender Offline scan']];
+    var ACT=[['','— amal —'],['remove','O‘chirish (Remove)'],['quar','Karantin (Quarantine)'],['allow','Qurilmada ruxsat (Allow)']];
+    var C=[
+      {n:'Talaba noutbuki',d:'«Telegram’dan stipendiya ro‘yxatini ochdim, hech narsa ochilmadi. Shundan beri noutbuk sekin, Telegram’dan «yangi qurilmadan kirish» xabari keldi.» Oxirgi skan — 3 oy oldin.',scan:'full',why:'Zararlanish shubhasi bor va uzoq vaqt tekshirilmagan — barcha disklarni to‘liq skanerlash kerak.',files:418230,
+        det:[{nm:'Trojan:Win32/Stealer (namuna)',sv:3,cat:'Troyan, ma’lumot o‘g‘irlovchi',p:'C:\\Users\\Aziz\\Downloads\\Telegram Desktop\\Stipendiya_royxati.pdf.exe',ok:['remove','quar'],e:'Ikki kengaytmali bajariladigan fayl — klassik troyan. O‘chiring, so‘ng toza qurilmadan parollar va Telegram sessiyalarini yangilang.'},
+             {nm:'HackTool:Win32/AutoKMS (namuna)',sv:2,cat:'Pirat aktivator',p:'C:\\Users\\Aziz\\Desktop\\KMS_Activator\\KMSAuto.exe',ok:['remove','quar'],e:'Litsenziyani chetlab o‘tuvchi «aktivatorlar» noqonuniy va ko‘pincha zararli modullar bilan keladi. Ruxsat berish — xato.'},
+             {nm:'PUA:Win32/Bundler (namuna)',sv:1,cat:'Ehtimoliy keraksiz dastur',p:'C:\\Users\\Aziz\\Downloads\\FreeVPN_Setup.exe',ok:['remove','quar'],e:'O‘rnatuvchi o‘zi bilan reklama dasturlarini olib keladi. Kerakli dasturni faqat rasmiy saytdan oling.'}]},
+      {n:'Laboratoriya kompyuteri',d:'Talaba o‘z fleshkasini ulab, «Kurs_ishi» papkasi o‘rnida bir xil nomli yorliq paydo bo‘lganini aytdi. Kompyuterning o‘zida muammo sezilmaydi. Fleshka — E: disk.',scan:'custom',why:'Muammo manbai — fleshka. Avval aynan E: diskni Custom scan bilan tekshirish kerak (keyin kompyuterni ham Quick scan bilan).',files:2140,
+        det:[{nm:'Worm:Win32/ShortcutSpread (namuna)',sv:3,cat:'Chuvalchang, yorliq virusi',p:'E:\\Kurs_ishi.lnk',ok:['remove'],e:'Yorliq zararli skriptni ishga tushiradi. O‘chiring; asl papka odatda yashirin qilingan — uni keyin ko‘rinadigan qilib tiklaysiz.'},
+             {nm:'Trojan:VBS/Dropper (namuna)',sv:3,cat:'Skript-troyan',p:'E:\\$RECYCLE\\svc.vbs',ok:['remove','quar'],e:'Yorliqni ishga tushiruvchi yashirin skript. O‘chiring yoki karantinga.'},
+             {nm:'Virus:DOS/EICAR_Test_File',sv:3,cat:'Test fayli',p:'E:\\Lab16\\eicar_test.txt',ok:['remove'],e:'Bu laboratoriya uchun ataylab qo‘yilgan zararsiz test fayli: aniqlanishi — himoya ishlayotgani isboti. Saqlashga hojat yo‘q — o‘chiring.'}]},
+      {n:'Dasturchi talabaning kompyuteri',d:'«Windows Security o‘zi o‘chib qolyapti, Quick scan boshlanmaydi, bir nechta sayt (jumladan antivirus saytlari) ochilmaydi.» Shu bilan birga Visual Studio’da kurs ishi yozmoqda.',scan:'offline',why:'Antivirusni bloklayotgan va saytlarni to‘sayotgan tahdid Windows ichida faol. Windows yuklanishidan oldin skanerlovchi Offline scan kerak.',files:395880,
+        det:[{nm:'Trojan:Win64/Rootkit (namuna)',sv:3,cat:'Yashirinuvchi troyan (rootkit)',p:'C:\\Windows\\System32\\drivers\\netflt64.sys',ok:['remove'],e:'Offline skan aynan shunday tahdidlarni ushlaydi. O‘chirish va keyin tizim fayllarini tekshirish (sfc /scannow) kerak.'},
+             {nm:'Trojan:Win32/HostsHijack (namuna)',sv:2,cat:'hosts faylini o‘zgartirgan',p:'C:\\Windows\\System32\\drivers\\etc\\hosts',ok:['remove'],e:'Antivirus saytlari hosts faylida bloklangan. Defender faylni standart holatiga keltiradi.'},
+             {nm:'Trojan:Win32/Wacatac.B!ml',sv:2,cat:'Mashinali o‘qitish taxmini',p:'C:\\Users\\Dilnoza\\source\\repos\\KursIshi\\bin\\Debug\\KursIshi.exe',ok:['quar'],e:'O‘zingiz kompilyatsiya qilgan, kam tarqalgan dastur «!ml» bilan belgilansa, bu yolg‘on signal bo‘lishi mumkin. Lekin ko‘r-ko‘rona Allow qilmang: karantinga oling, faylni Microsoft’ga tahlil uchun yuboring, loyiha manba kodidan qayta yig‘ing.'}]}
+    ];
+    var cur=0, done={}, scanned=false, timer=null;
+    var tabs=w.querySelector('.a16-tabs'), opts=w.querySelector('.a16-opts'), det=w.querySelector('.a16-det'), out=w.querySelector('.a16-out'), bar=w.querySelector('.a16-bar i'), stat=w.querySelector('.a16-stat'), ap=w.querySelector('.a16-apply');
+    C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
+    opts.innerHTML=TYPES.map(function(t){return '<label><input type="radio" name="a16-type" value="'+t[0]+'"> <span>'+t[1]+'</span></label>';}).join('');
+    function pick(k){cur=k;scanned=false;if(timer)clearInterval(timer);
+      [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
+      w.querySelector('.a16-case').innerHTML='<b>'+C[k].n+':</b> '+C[k].d;
+      [].forEach.call(opts.querySelectorAll('input'),function(i){i.checked=false;});
+      det.innerHTML='';bar.style.width='0';stat.textContent='Skan kutilmoqda…';ap.disabled=true;out.textContent='Avval skan turini tanlang.';out.style.border='';}
+    w.querySelector('.a16-go').addEventListener('click',function(){
+      var s=opts.querySelector('input:checked'); var c=C[cur];
+      if(!s){out.innerHTML=':ik-ogoh: Skan turini tanlang.';return;}
+      if(s.value!==c.scan){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu vaziyat uchun boshqa skan turi mosroq. Maslahat: muammo qayerda va antivirus o‘zi ishlay oladimi?';return;}
+      out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri tanlov: '+c.why;
+      var p=0,f=0; if(timer)clearInterval(timer);
+      timer=setInterval(function(){p+=4;f=Math.round(c.files*p/100);bar.style.width=p+'%';stat.textContent=(s.value==='offline'?'[qayta yuklangan muhit] ':'')+'Tekshirildi: '+f.toLocaleString('ru-RU')+' fayl · '+p+'%';
+        if(p>=100){clearInterval(timer);timer=null;scanned=true;show();}},60);
+    });
+    function show(){var c=C[cur];
+      stat.textContent='Skan tugadi. Tekshirildi: '+c.files.toLocaleString('ru-RU')+' fayl. Topildi: '+c.det.length+' ta tahdid.';
+      det.innerHTML=c.det.map(function(d,i){return '<div class="a16-item"><b>'+d.nm+'</b><span class="a16-sev s'+d.sv+'">'+['','Low','Medium','Severe'][d.sv]+'</span><br><small>'+d.cat+'</small><br><code>'+d.p+'</code><br><select data-i="'+i+'">'+ACT.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>';}).join('')+'</select><div class="a16-fb"></div></div>';}).join('');
+      ap.disabled=false;}
+    ap.addEventListener('click',function(){ if(!scanned) return; var c=C[cur], ok=0;
+      [].forEach.call(det.querySelectorAll('select'),function(s){var d=c.det[+s.getAttribute('data-i')], fb=s.parentNode.querySelector('.a16-fb');
+        if(!s.value){fb.innerHTML='<span style="color:var(--warn)">Amal tanlanmagan.</span>';return;}
+        if(d.ok.indexOf(s.value)>=0){ok++;fb.innerHTML='<span style="color:var(--ok)">✓ '+d.e+'</span>';}
+        else if(s.value==='allow'){fb.innerHTML='<span style="color:var(--bad)">✗ Ruxsat berish bu yerda xavfli. Allow faqat fayl zararsizligi aniq isbotlanganda ishlatiladi.</span>';}
+        else fb.innerHTML='<span style="color:var(--bad)">✗ Bu holatda boshqa amal to‘g‘riroq. Tahdid turi va fayl qayerdaligiga qarang.</span>';});
+      if(ok===c.det.length){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a16-score').textContent=n+' / 3';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Barcha qarorlar to‘g‘ri! '+(n===3?'<b>Uchala kompyuter tozalandi — natijani hisobotga qo‘shing.</b>':'Keyingi holatga o‘ting.');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML='To‘g‘ri qarorlar: '+ok+' / '+c.det.length+'. Izohlarni o‘qib, qayta tanlang.';}
+    });
+    pick(0);
+  })();
+  </script>
+
+  <h3>Laboratoriya: «Fayl detektori»</h3>
+  <p>Talabalar Telegram guruhiga yuborgan fayllar ro‘yxati. Kengaytmalar ko‘rsatilmasa, ular bir xil «hujjat»dek ko‘rinadi. Har bir faylni bosib <b>xavfli</b> yoki <b>xavfsiz</b> deb belgilang (qayta bosish — almashtiradi), keyin tekshiring.</p>
+  <div class="card" id="a16-file">
+    <style>
+      #a16-file ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+      #a16-file li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;flex-wrap:wrap}
+      #a16-file li code{word-break:break-all}
+      #a16-file li .t{font:600 12px var(--f-mono);padding:2px 8px;border-radius:8px;background:var(--surface-2)}
+      #a16-file li.bad .t{background:rgba(251,113,133,.2);color:var(--bad)} #a16-file li.good .t{background:rgba(52,211,153,.2);color:var(--ok)}
+      #a16-file .a16-fm{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <ul class="a16-fl"></ul>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a16-fc" type="button">:ik-tekshir: Tekshirish</button></div>
+    <div class="a16-fm">Har bir faylni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a16-file'); if(!w) return;
+    var F=[['Stipendiya_royxati.pdf.exe',1,'Ikkinchi kengaytma .exe — bu dastur.'],['Dars_jadvali.pdf',0,'Oddiy PDF (ochishda baribir yangilangan PDF-o‘quvchi ishlating).'],['Rasm_2026.jpg.scr',1,'.scr — ekran saqlovchi, aslida bajariladigan fayl.'],['Hisobot.docm',1,'m — makros. Makroslarni yoqish so‘ralsa — ehtiyot bo‘ling.'],['Kurs_ishi.docx',0,'Makrossiz Word hujjati.'],['Bepul_GTA.zip',1,'Pirat o‘yin arxivlari — stealer va maynerlarning asosiy yo‘li.'],['Taqdimot.pptx',0,'Makrossiz PowerPoint fayli.'],['Yangilanish.bat',1,'.bat — buyruqlar skripti, istalgan buyruqni bajarishi mumkin.'],['Musiqa.mp3',0,'Audio fayl.'],['Invoice.pdf.lnk',1,'.lnk yorliq istalgan buyruqni ishga tushira oladi.']];
+    var st=F.map(function(){return -1;}), ul=w.querySelector('.a16-fl');
+    function draw(){ul.innerHTML=F.map(function(f,i){var c=st[i]===1?'bad':st[i]===0?'good':'';return '<li data-i="'+i+'" class="'+c+'"><code>'+f[0]+'</code><span class="t">'+(st[i]===1?'xavfli':st[i]===0?'xavfsiz':'?')+'</span></li>';}).join('');
+      [].forEach.call(ul.children,function(li){li.addEventListener('click',function(){var i=+li.getAttribute('data-i');st[i]=st[i]===1?0:1;draw();});});}
+    w.querySelector('.a16-fc').addEventListener('click',function(){var ok=0,r=[];F.forEach(function(f,i){if(st[i]===f[1])ok++;else r.push('✗ '+f[0]+' — '+f[2]);});
+      var m=w.querySelector('.a16-fm');m.style.border='1px solid '+(ok===F.length?'var(--ok)':'var(--bad)');
+      m.innerHTML='<b>'+ok+' / '+F.length+'</b>'+(ok===F.length?' :ik-ok: Ajoyib! Explorer’da «View → Show → File name extensions» ni yoqib qo‘ying — kengaytmalar doim ko‘rinadi.':'<br>'+r.join('<br>'));});
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Antivirus qanday javob beradi?"><script type="application/json">
+  [{"t":"Eskirgan ta’riflar","task":"<p>Kompyuter 4 oy internetga ulanmagan, Defender ta’riflari yangilanmagan. Talaba yangi tarqalgan troyanni fleshkadan ochdi.</p>","predict":{"q":"Ehtimoliy natija?","o":["Defender albatta ushlaydi","Signaturaga tayanadigan aniqlash ishlamasligi mumkin — tahdid o‘tib ketish xavfi yuqori","Kompyuter o‘chib qoladi","Fleshka formatlanadi"],"a":1},"result":"Tahdidning o‘tib ketish ehtimoli katta","why":"Yangi tahdidlar ta’riflarga keyinroq qo‘shiladi; bulutli himoya ham internetsiz ishlamaydi. Evristik usullar qisman yordam berishi mumkin, lekin kafolat yo‘q.","more":"Internetsiz kompyuterlar uchun ta’riflarni oflayn paket sifatida yangilash usullari mavjud."},
+   {"t":"«Allow on device»","task":"<p>Foydalanuvchi o‘yin «krak»ini Defender bloklagani uchun Protection history’da <b>Allow on device</b> ni bosdi.</p>","predict":{"q":"Keyin nima bo‘ladi?","o":["Defender bu faylni boshqa aniqlamaydi va u erkin ishlaydi","Fayl baribir bloklanaveradi","Defender butunlay o‘chadi","Fayl karantinga tushadi"],"a":0},"result":"Fayl istisno qilinadi va ishga tushadi","why":"Ruxsat berilgan tahdid keyingi skanlarda e’tiborsiz qoldiriladi. Agar u stealer bo‘lsa, parollar o‘g‘irlanadi — va antivirus «jim» turadi.","more":"Ruxsat berilganlar ro‘yxati: Virus &amp; threat protection → Allowed threats. Servis ishida uni albatta tekshiring!"},
+   {"t":"Tamper Protection","task":"<p>Zararli skript Defender’ning real vaqtdagi himoyasini reestr orqali o‘chirishga urinmoqda. Tamper Protection yoqilgan.</p>","predict":{"q":"Natija?","o":["O‘zgartirish bloklanadi","Himoya o‘chadi","Kompyuter qayta yuklanadi","Defender o‘chiriladi"],"a":0},"result":"O‘zgartirish bloklanadi","why":"Tamper Protection muhim xavfsizlik sozlamalarini Windows Security interfeysidan tashqarida o‘zgartirishdan himoya qiladi.","more":"Shuning uchun servis tekshiruvida Tamper Protection holatini ham tekshirish kerak."},
+   {"t":"Shifrlovchi va zaxira","task":"<p>Fayllar shifrlangan, «README_RESTORE.txt» paydo bo‘lgan. Defender keyin tahdidni o‘chirdi.</p>","predict":{"q":"Fayllar o‘z-o‘zidan tiklanadimi?","o":["Ha, antivirus o‘chirgandan keyin","Yo‘q — tahdidni o‘chirish shifrlangan fayllarni qaytarmaydi","Faqat qayta yuklangandan keyin","Ha, karantindan tiklasa"],"a":1},"result":"Yo‘q","why":"Antivirus shifrlovchini to‘xtatadi, lekin allaqachon shifrlangan fayllarni ocholmaydi. Ular zaxira nusxadan (yoki Controlled folder access yoqilgan bo‘lsa — himoyalangan papkalardan) tiklanadi.","more":"Windows Security’da <b>Ransomware protection → Controlled folder access</b> muhim papkalarni ruxsatsiz o‘zgartirishdan himoyalaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. 1–2: yuqoridagi simulyatorlarda «3 / 3» va «10 / 10» natijaga erishing. Qolganlari shu yerda avtomatik tekshiriladi, 7-topshiriq — real kompyuterda.</p>
+  <div class="callout note"><b>1-topshiriq.</b> «Defender skaner simulyatori»dagi uchala kompyuterni to‘g‘ri skan turi va to‘g‘ri amallar bilan tozalang. <b>2-topshiriq.</b> «Fayl detektori»da 10 ta faylning hammasini to‘g‘ri belgilang.</div>
+
+  <div class="w-order" data-title="3. Zararlangan kompyuter bilan ishlash tartibi"><script type="application/json">
+  ["Kompyuterni tarmoqdan (Wi-Fi/kabel) uzish","Muhim hujjatlarni alohida tashuvchiga nusxalash (bajariladigan fayllarsiz)","Defender ta’riflarini yangilash (kerak bo‘lsa qisqa vaqtga ulanib)","Full scan bajarish","Aniqlanganlarni tahlil qilib, o‘chirish yoki karantinga olish","Malwarebytes bilan ikkinchi skan","Kerak bo‘lsa Microsoft Defender Offline scan","Toza qurilmadan parollarni almashtirish va 2FA yoqish"]
+  </script></div>
+
+  <div class="w-match" data-title="4. Tahdid nomi → ma’nosi"><script type="application/json">
+  [["Trojan:Win32/…","Foydali dastur qiyofasidagi zararli dastur"],["PUA:Win32/…","Ehtimoliy keraksiz (reklama, bundler) dastur"],["HackTool:Win32/…","Buzish/chetlab o‘tish vositasi (masalan, pirat aktivator)"],["…!ml","Mashinali o‘qitish modeli asosidagi aniqlash"],["PUP.Optional.… (Malwarebytes)","Ixtiyoriy keraksiz dastur"],["Virus:DOS/EICAR_Test_File","Antivirusni sinash uchun zararsiz test fayli"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="5. PowerShell natijasini o‘qing"><script type="application/json">
+  [{"q":"<code>RealTimeProtectionEnabled : False</code>. Bu nimani bildiradi?","o":["Real vaqtdagi himoya o‘chirilgan — fayllar ochilganda tekshirilmaydi","Ta’riflar eskirgan","Kompyuterda virus yo‘q","Full scan tugagan"],"a":0,"e":"Sababini aniqlang: boshqa antivirus o‘rnatilganmi, foydalanuvchi o‘chirganmi yoki zararli dastur o‘chirganmi."},
+   {"q":"<code>AntivirusSignatureLastUpdated</code> 3 oy oldingi sanani ko‘rsatmoqda. Birinchi amal?","o":["Update-MpSignature bilan yangilash va sababini aniqlash","Full scan","Kompyuterni formatlash","Hech narsa"],"a":0,"e":"Eskirgan ta’riflar bilan skan qilish samarasiz. Avval yangilash, keyin skan."},
+   {"q":"Faqat fleshkani (F:) tekshirish uchun qaysi buyruq to‘g‘ri?","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","Start-MpScan -ScanType QuickScan","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"CustomScan va ScanPath parametri tanlangan yo‘lni tekshiradi."},
+   {"q":"Aniqlangan tahdidlar va ular bo‘yicha bajarilgan amallarni qaysi buyruq ko‘rsatadi?","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection aniqlash hodisalarini (vaqt, fayl, amal natijasi) qaytaradi."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Xavfsiz odatlar"><script type="application/json">
+  [{"s":"Explorer’da fayl kengaytmalarini ko‘rsatishni yoqish «pdf.exe» kabi hiylalarni sezishga yordam beradi.","a":true,"e":"View → Show → File name extensions."},
+   {"s":"Antivirus tahdidni o‘chirgan bo‘lsa, parollarni almashtirish shart emas.","a":false,"e":"Stealer o‘chirilguncha ma’lumotlarni allaqachon yuborgan bo‘lishi mumkin. Parollar toza qurilmadan almashtiriladi."},
+   {"s":"Makrosli hujjatda «Enable content» so‘ralsa, bu doim xavfsiz.","a":false,"e":"Makroslar orqali zararli kod ishga tushirilishi mumkin. Manba ishonchli bo‘lmasa — yoqmang."},
+   {"s":"Windows va dasturlarni yangilab turish ham zararli dasturlardan himoya qiladi.","a":true,"e":"Ko‘p hujumlar ma’lum, lekin yopilmagan zaifliklardan foydalanadi."}]
+  </script></div>
+
+  <h3>7. Real kompyuterda tekshiruv</h3>
+  <ul class="checklist">
+    <li data-pts="1">Real-time, Cloud-delivered, Tamper Protection va PUA blocking holati tekshirildi</li>
+    <li data-pts="1">Ta’riflar yangilandi, versiya va sana yozildi</li>
+    <li data-pts="1">Quick scan va kamida bitta Custom scan (fleshka yoki Yuklanmalar) bajarildi</li>
+    <li data-pts="1">EICAR sinovi o‘tkazildi va Protection history yozuvi saqlandi</li>
+    <li data-pts="1">Malwarebytes bilan skan bajarildi, natija va karantin ro‘yxati saqlandi</li>
+    <li data-pts="1">Allowed threats ro‘yxati va avtoyuklanish (Task Manager → Startup apps) ko‘rib chiqildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Ta’riflarni yangilamasdan skanerlash</td><td>yangi tahdidlar aniqlanmaydi</td><td>avval Check for updates / <code>Update-MpSignature</code></td></tr>
+    <tr><td>Har qanday ogohlantirishga «Allow» bosish</td><td>zararli dastur «qonuniylashadi»</td><td>avval nom, tur, joylashuvni o‘qish; shubhada — karantin</td></tr>
+    <tr><td>Bir nechta antivirusni real vaqt rejimida o‘rnatish</td><td>sekinlashish, ziddiyatlar, ba’zan himoya umuman ishlamaydi</td><td>bitta asosiy antivirus + talab bo‘yicha ikkinchi skaner</td></tr>
+    <tr><td>Zararlangan kompyuterdan parol almashtirish</td><td>yangi parol ham o‘g‘irlanadi</td><td>toza qurilmadan almashtirish, 2FA</td></tr>
+    <tr><td>Quick scan bilan cheklanish (jiddiy shubhada)</td><td>boshqa disklardagi tahdidlar qoladi</td><td>Full scan, kerak bo‘lsa Offline scan</td></tr>
+    <tr><td>Fleshkani avval ochib, keyin tekshirish</td><td>yorliq virusi ishga tushadi</td><td>avval Custom scan, keyin ochish</td></tr>
+    <tr><td>Yolg‘on signalni darhol o‘chirish</td><td>o‘zingizning ishchi faylingiz yo‘qoladi</td><td>karantin + tahlilga yuborish + manbadan qayta yig‘ish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: dekanatdagi «shifrlangan» kompyuter</h3>
+    <p>Dekanat kotibasi qo‘ng‘iroq qildi: «Kompyuterdagi Excel fayllar ochilmayapti, har bir papkada <code>README_RESTORE.txt</code> paydo bo‘ldi. Kompyuter lokal tarmoqqa ulangan, umumiy papkada butun fakultetning hujjatlari bor.» Siz navbatchi texniksiz. Amallarni to‘g‘ri tartibga keltiring. <span class="xp">+50 XP</span></p>
+    <div class="w-order" data-title="Hodisaga javob tartibi"><script type="application/json">
+    ["Kompyuterni darhol tarmoqdan uzish (kabel va Wi-Fi), lekin o‘chirmaslik","Rahbariyat va tarmoq administratorini xabardor qilish, umumiy papkani tekshirtirish","Talab matni va shifrlangan fayl namunalarini (o‘zgartirmasdan) hujjatlashtirish","Ta’riflarni yangilab, Microsoft Defender Offline scan bajarish","Malwarebytes bilan ikkinchi skan va avtoyuklanishni tekshirish","Shifrlangan fayllarni oxirgi toza zaxira nusxadan tiklash","Parollarni almashtirish, Controlled folder access ni yoqish va zaxira jadvalini qayta ko‘rib chiqish","Hodisa haqida hisobot yozish: sabab, zarar, bajarilgan ishlar, tavsiyalar"]
+    </script></div>
+    <p><b>Hisobot uchun savollar:</b> nima uchun kompyuterni darhol o‘chirmaslik, balki tarmoqdan uzish tavsiya etiladi? Nima uchun to‘lov qilish tavsiya etilmaydi? Bu holatda 17-laboratoriyadagi «3-2-1» qoidasi qanday yordam bergan bo‘lardi?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Antivirusni bloklayotgan, Windows ichida yashiringan tahdid uchun qaysi skan mos?","o":["Microsoft Defender Offline scan","Quick scan","Custom scan","Hech qaysi"],"a":0,"e":"Offline skan Windows ishga tushishidan oldin ishlaydi va yashiringan tahdidni chetlab o‘tadi."},
+   {"q":"«Karantin» va «O‘chirish» ning asosiy farqi?","o":["Karantindagi faylni keyin tiklash mumkin","Karantin faylni ishga tushiradi","O‘chirilgan faylni Recycle Bin’dan tiklash mumkin","Farqi yo‘q"],"a":0,"e":"Karantin — zararsizlantirilgan saqlash; shubhali, lekin balki kerakli fayllar uchun."},
+   {"q":"Malwarebytes’ning bepul versiyasi qanday ishlatiladi?","o":["Talab bo‘yicha qo‘shimcha (ikkinchi fikr) skaner sifatida","Defender o‘rniga yagona real vaqt himoyasi sifatida","Faqat Linux’da","Faqat fleshkalar uchun"],"a":0,"e":"Bepul versiya on-demand skanerlaydi va asosiy antivirus bilan birga ishlay oladi."},
+   {"q":"<code>Rasm.jpg.scr</code> fayli nima?","o":["Bajariladigan fayl (ekran saqlovchi formatida)","Oddiy rasm","Matnli fayl","Arxiv"],"a":0,"e":"Oxirgi kengaytma hal qiladi: .scr — dastur."},
+   {"q":"Zararlangan kompyuter tozalangach, birinchi navbatda nima qilinadi?","o":["Toza qurilmadan muhim parollarni almashtirish va 2FA yoqish","Antivirusni o‘chirish","Allowed threats ga hamma narsani qo‘shish","Hech narsa"],"a":0,"e":"Ma’lumotlar allaqachon o‘g‘irlangan bo‘lishi mumkin — akkauntlarni himoyalash kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Zararli dasturlarning asosiy turlarini va ularning belgilarini sanab bering.</summary><p>Troyan (noma’lum jarayonlar, avtoyuklanish), stealer (akkauntlarga begona kirish), shifrlovchi (fayllar ochilmaydi, talab fayli), reklama/PUA (bosh sahifa o‘zgargan, reklamalar), mayner (idle’da yuqori yuklama), chuvalchang/yorliq virusi (fleshkada yorliqlar).</p></details>
+    <details class="qa"><summary>Quick, Full, Custom va Offline skanlarining farqi nimada?</summary><p>Quick — xavfli joylar tez tekshiriladi; Full — barcha fayllar; Custom — tanlangan papka/disk; Offline — Windows yuklanishidan oldin, yashiringan tahdidlar uchun.</p></details>
+    <details class="qa"><summary>Defender sozlamalaridan qaysilari yoqilgan bo‘lishi kerak va nima uchun?</summary><p>Real-time protection (fayllarni darhol tekshiradi), Cloud-delivered protection (yangi tahdidlarni tezroq taniydi), Tamper Protection (sozlamalarni o‘zgartirishdan himoya), PUA blocking (keraksiz dasturlar), kerak bo‘lsa Controlled folder access (shifrlovchilardan).</p></details>
+    <details class="qa"><summary>Yolg‘on signal nima va unga qanday munosabatda bo‘lish kerak?</summary><p>Zararsiz faylning xato aniqlanishi. Ko‘r-ko‘rona ruxsat bermasdan karantinga olish, faylni tahlil uchun yuborish, ishonchli manbadan (yoki o‘z manba kodidan) qayta olish kerak.</p></details>
+    <details class="qa"><summary>PowerShell’da Defender holatini qanday tekshirasiz?</summary><p><code>Get-MpComputerStatus</code> — AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated; <code>Update-MpSignature</code> — yangilash; <code>Start-MpScan</code> — skan; <code>Get-MpThreatDetection</code> — tarix.</p></details>
+    <details class="qa"><summary>Nima uchun ikkita real vaqt antivirusi o‘rnatilmaydi?</summary><p>Ular bir xil fayllarni bir vaqtda ushlab, bir-birining ishiga aralashadi: sekinlashish, qotish, yolg‘on signallar va himoyaning buzilishi kuzatiladi.</p></details>
+    <details class="qa"><summary>EICAR test fayli nima uchun kerak?</summary><p>Zararsiz standart fayl bo‘lib, antivirus va real vaqtdagi himoyaning ishlayotganini xavfsiz tekshirishga imkon beradi.</p></details>
+    <details class="qa"><summary>Shifrlovchi hujumida birinchi harakatlaringiz qanday?</summary><p>Kompyuterni tarmoqdan uzish, mas’ullarni xabardor qilish, holatni hujjatlashtirish, keyin skanerlash va fayllarni toza zaxiradan tiklash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Kompyuterga kompleks texnik xizmat ko‘rsatish: apparat diagnostikasi, tozalash, BIOS/UEFI, drayverlar, disklar va operatsion tizimga xizmat ko‘rsatish»</b> (4 soat). Ushbu laboratoriya doirasida mavzuning <b>operatsion tizimga xizmat ko‘rsatish — xavfsizlik</b> qismini variantingiz bo‘yicha yoriting.</p>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uy kompyuteringizda Defender sozlamalari auditini o‘tkazing va hisobot yozing (holat, ta’riflar, skanlar, Allowed threats).",
+   "Kompyuter sinfi (20 ta PC) uchun haftalik antivirus xizmati rejasini tuzing: skan jadvali, yangilash, jurnal shakli.",
+   "Shifrlovchi dasturlardan himoya: Controlled folder access, zaxira va foydalanuvchi huquqlari bo‘yicha qo‘llanma yozing.",
+   "Fleshka orqali tarqaladigan «yorliq virusi»: belgilar, tozalash va yashirin papkalarni tiklash tartibi (attrib buyrug‘i bilan).",
+   "Microsoft Defender va Malwarebytes’ni qiyoslang: imkoniyatlari, bepul/pullik farqlari, qachon qaysi biri ishlatiladi.",
+   "Brauzer orqali keladigan tahdidlar: zararli kengaytmalar, bildirishnoma spami, fishing — aniqlash va tozalash yo‘riqnomasi.",
+   "Ijtimoiy muhandislik misollari (Telegram, SMS, «yutuq»): 6 ta real ko‘rinishdagi ssenariy va har biriga himoya qoidasi.",
+   "Zararlangan kompyuter uchun hodisaga javob (incident response) blok-sxemasini tuzing.",
+   "PowerShell yordamida bir nechta kompyuterda Defender holatini yig‘ish g‘oyasini tavsiflang (buyruqlar va natija jadvali).",
+   "Pirat dasturlar va «aktivatorlar» xavfi: huquqiy va texnik jihatlar bo‘yicha qisqa referat.",
+   "Windows Security’ning App &amp; browser control va Device security bo‘limlarini o‘rganib, har bir sozlama vazifasini tushuntiring.",
+   "Mayner dasturini belgilar bo‘yicha aniqlash: Task Manager, harorat va tarmoq ko‘rsatkichlari asosida tekshiruv rejasi."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mavzu to‘liq va texnik jihatdan to‘g‘ri yoritilgan</td><td>2</td></tr>
+    <tr><td>Amaliy dalillar: ekran rasmlari, buyruqlar natijasi yoki sxemalar</td><td>1</td></tr>
+    <tr><td>Xavfsizlik tavsiyalari aniq va bajariladigan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Holat → yangilash → skan</b>Avval himoya yoqilganini va ta’riflar yangiligini tekshiring.</div>
+    <div><b>To‘g‘ri skan turi</b>Quick — muntazam, Full — shubhada, Custom — fleshka, Offline — yashiringan tahdid.</div>
+    <div><b>Nomni o‘qing</b>Trojan — jiddiy, PUA — keraksiz, HackTool — xavfli vosita, !ml — taxmin.</div>
+    <div><b>Qaror</b>Aniq zararli — o‘chirish; shubhali/kerakli — karantin; Allow — faqat isbotlangan zararsizga.</div>
+    <div><b>Ikkinchi fikr</b>Malwarebytes talab bo‘yicha qo‘shimcha skaner sifatida.</div>
+    <div><b>Tozalashdan keyin</b>Parollar toza qurilmadan, 2FA, Allowed threats va avtoyuklanishni tekshirish.</div>
+    <div><b>Eng yaxshi davo — zaxira</b>Shifrlovchidan fayllarni faqat zaxira qutqaradi.</div>
+  </div>
+</section>
