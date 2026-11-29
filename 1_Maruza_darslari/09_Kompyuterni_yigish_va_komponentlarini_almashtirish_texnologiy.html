@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9-ma’ruza. Kompyuterni yig‘ish va komponentlarini almashtirish texnologiyalari — Kompyuterlarga texnik xizmat ko‘rsatish</title>
-<meta name="description" content="Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa sokket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konf">
+<meta name="description" content="Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa soket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfi">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html">
 <meta name="theme-color" content="#07140E">
@@ -66,8 +66,8 @@ h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
 p{margin:.7em 0}
 strong{color:var(--text);font-weight:650}
 kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
-code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
-.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 
 /* ===== Top bar ===== */
@@ -77,6 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
 .brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
 .topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
 .icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
 .icon-btn svg{width:18px;height:18px}
@@ -395,13 +396,16 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-r
 .final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .final .stat b{display:block;font:750 1.7rem var(--f-display)}
 .final .stat span{font-size:.84rem;color:var(--muted)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
 .pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .pager a b{font-family:var(--f-display);font-weight:650}
 .pager a.next{text-align:right}
 .pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
 footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
@@ -445,6 +449,14 @@ footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0
 .tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
 .tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
 
 :root{--code-bg:#0B1020;--code-line:#1B2440}
 /* --- statik kod bloklari --- */
@@ -562,6 +574,21 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .web-tab{display:flex;gap:6px;margin-bottom:8px}
 .web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
 .web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
 
 /* «Servis ustaxonasi — bosma plata ustidagi ta’mir stoli» mavzusi */
 :root{--accent:#4ADE80;--accent-2:#FACC15;--accent-rgb:74,222,128;--bg:#07140E;--bg-2:#0C1E15;--text:#E8F6EE;--text-2:#A7C7B5;--muted:#6C8C7A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
@@ -580,9 +607,10 @@ code{color:var(--accent)}
 
 
 </style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ktx", "title": "Kompyuterni yig‘ish va komponentlarini almashtirish texnologiyalari", "lead": "Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa sokket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfiguratsiyani moslik bo‘yicha tekshirishni, statik elektrdan himoyalangan holda bosqichma-bosqich yig‘ishni, komponentlarni to‘g‘ri almashtirishni va yangi kompyuterni birinchi marta ishga tushirishni o‘rganasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["kompyuter konfiguratsiyasini vazifaga (ofis, multimedia, o‘yin, server) qarab tanlay olasiz", "sokket, chipset, xotira turi, form-faktor, o‘lchamlar va quvvat bo‘yicha komponentlar mosligini tekshira olasiz", "ESD (elektrostatik razryad) xavfsizligi qoidalariga rioya qilib, kompyuterni to‘g‘ri ketma-ketlikda yig‘a olasiz", "protsessor, xotira, disk, videokarta va quvvat manbaini almashtirishning texnik talablarini qo‘llay olasiz", "yig‘ilgan kompyuterni birinchi marta ishga tushirib, POST va Debug LED belgilarini talqin qila olasiz", "yig‘ilgan tizimni BIOS/UEFI, harorat va stress-testlar bilan tekshirib, natijani hujjatlashtira olasiz"], "plan": ["Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash", "Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi", "Komponentlarni almashtirish texnologiyalari va texnik talablar", "Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish"], "file": "09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "ktx", "title": "Kompyuterni yig‘ish va komponentlarini almashtirish texnologiyalari", "lead": "Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa soket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfiguratsiyani moslik bo‘yicha tekshirishni, statik elektrdan himoyalangan holda bosqichma-bosqich yig‘ishni, komponentlarni to‘g‘ri almashtirishni va yangi kompyuterni birinchi marta ishga tushirishni o‘rganasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["kompyuter konfiguratsiyasini vazifaga (ofis, multimedia, o‘yin, server) qarab tanlay olasiz", "soket, chipset, xotira turi, form-faktor, o‘lchamlar va quvvat bo‘yicha komponentlar mosligini tekshira olasiz", "ESD (elektrostatik razryad) xavfsizligi qoidalariga rioya qilib, kompyuterni to‘g‘ri ketma-ketlikda yig‘a olasiz", "protsessor, xotira, disk, videokarta va quvvat manbaini almashtirishning texnik talablarini qo‘llay olasiz", "yig‘ilgan kompyuterni birinchi marta ishga tushirib, POST va Debug LED belgilarini talqin qila olasiz", "yig‘ilgan tizimni BIOS/UEFI, harorat va stress-testlar bilan tekshirib, natijani hujjatlashtira olasiz"], "plan": ["Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash", "Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi", "Komponentlarni almashtirish texnologiyalari va texnik talablar", "Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish"], "file": "09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Kompyuterlarga texnik xizmat ko‘rsatish</span></a>
@@ -604,7 +632,7 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Ma’ruza darsi · Texnik xizmat · servis</span>
   <h1>Kompyuterni yig‘ish va komponentlarini almashtirish texnologiyalari</h1>
-  <p class="lead">Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa sokket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfiguratsiyani moslik bo‘yicha tekshirishni, statik elektrdan himoyalangan holda bosqichma-bosqich yig‘ishni, komponentlarni to‘g‘ri almashtirishni va yangi kompyuterni birinchi marta ishga tushirishni o‘rganasiz.</p>
+  <p class="lead">Kompyuter yig‘ish — konstruktor emas, lekin unga juda o‘xshaydi: qismlar faqat bitta to‘g‘ri tartibda va faqat mos «tishlari» bilan birlashadi. Bitta mos kelmaydigan qism (boshqa soket, boshqa xotira turi, korpusga sig‘maydigan videokarta) yoki unutilgan kabel butun ishni to‘xtatadi. Bu darsda konfiguratsiyani moslik bo‘yicha tekshirishni, statik elektrdan himoyalangan holda bosqichma-bosqich yig‘ishni, komponentlarni to‘g‘ri almashtirishni va yangi kompyuterni birinchi marta ishga tushirishni o‘rganasiz.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>9-ma’ruza</b></span>
     <span class="chip">⏱ <b>2 akademik soat (80 daqiqa)</b></span>
@@ -613,7 +641,7 @@ code{color:var(--accent)}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>kompyuter konfiguratsiyasini vazifaga (ofis, multimedia, o‘yin, server) qarab tanlay olasiz</li><li>sokket, chipset, xotira turi, form-faktor, o‘lchamlar va quvvat bo‘yicha komponentlar mosligini tekshira olasiz</li><li>ESD (elektrostatik razryad) xavfsizligi qoidalariga rioya qilib, kompyuterni to‘g‘ri ketma-ketlikda yig‘a olasiz</li><li>protsessor, xotira, disk, videokarta va quvvat manbaini almashtirishning texnik talablarini qo‘llay olasiz</li><li>yig‘ilgan kompyuterni birinchi marta ishga tushirib, POST va Debug LED belgilarini talqin qila olasiz</li><li>yig‘ilgan tizimni BIOS/UEFI, harorat va stress-testlar bilan tekshirib, natijani hujjatlashtira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash</li><li>Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi</li><li>Komponentlarni almashtirish texnologiyalari va texnik talablar</li><li>Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish</li></ol></div></div><div class="pyto"><p>Yig‘ishdan oldin ikki narsani eslang :ik-qalqon:: <b>statik elektr ko‘rinmaydi, lekin mikrosxemani o‘ldiradi</b>, va <b>hech narsa kuch bilan kirmaydi</b>. Agar biror qism «sig‘mayapti» — demak, u yo noto‘g‘ri tomonda, yo noto‘g‘ri joyda.</p></div></section>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>kompyuter konfiguratsiyasini vazifaga (ofis, multimedia, o‘yin, server) qarab tanlay olasiz</li><li>soket, chipset, xotira turi, form-faktor, o‘lchamlar va quvvat bo‘yicha komponentlar mosligini tekshira olasiz</li><li>ESD (elektrostatik razryad) xavfsizligi qoidalariga rioya qilib, kompyuterni to‘g‘ri ketma-ketlikda yig‘a olasiz</li><li>protsessor, xotira, disk, videokarta va quvvat manbaini almashtirishning texnik talablarini qo‘llay olasiz</li><li>yig‘ilgan kompyuterni birinchi marta ishga tushirib, POST va Debug LED belgilarini talqin qila olasiz</li><li>yig‘ilgan tizimni BIOS/UEFI, harorat va stress-testlar bilan tekshirib, natijani hujjatlashtira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Kompyuter konfiguratsiyasini tanlash va komponentlarning o‘zaro mosligini aniqlash</li><li>Kompyuter komponentlarini o‘rnatish va tizimni yig‘ish ketma-ketligi</li><li>Komponentlarni almashtirish texnologiyalari va texnik talablar</li><li>Yig‘ilgan kompyuterni tekshirish, diagnostika qilish va ishga tushirish</li></ol></div></div><div class="pyto"><p>Yig‘ishdan oldin ikki narsani eslang :ik-qalqon:: <b>statik elektr ko‘rinmaydi, lekin mikrosxemani o‘ldiradi</b>, va <b>hech narsa kuch bilan kirmaydi</b>. Agar biror qism «sig‘mayapti» — demak, u yo noto‘g‘ri tomonda, yo noto‘g‘ri joyda.</p></div></section>
 <div class="hook"><b class="q">Yangi kompyuter yig‘ildi, tugma bosildi — ventilyatorlar aylanadi, ekran esa qora. Nima unutildi?</b><p>Ustaxonadagi «birinchi yoqish» muammolarining kichik «top»i taxminan shunday: protsessor uchun 8-pinli quvvat kabeli ulanmagan, xotira moduli oxirigacha kirmagan, monitor kabeli videokartaga emas, ona plataga ulangan, kuler ostidagi himoya plyonkasi olinmagan. Ularning hech biri murakkab emas — hammasi <b>tartib va ro‘yxat</b> yo‘qligidan. Bugun shu tartibni o‘rnatamiz.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
@@ -623,7 +651,7 @@ code{color:var(--accent)}
   [
    {"t":"Konfiguratsiya","d":"Kompyuterni tashkil etuvchi komponentlar to‘plami va ularning parametrlari: protsessor, ona plata, xotira, disklar, videokarta, quvvat manbai, korpus, sovutish."},
    {"t":"Moslik (compatibility)","d":"Komponentlarning bir-biri bilan fizik, elektr va dasturiy jihatdan birga ishlay olishi."},
-   {"t":"Sokket (socket)","d":"Ona platadagi protsessor uyasi: AM5, LGA1700, LGA1851 va boshqalar. Protsessor va plata sokketi bir xil bo‘lishi shart."},
+   {"t":"Soket (socket)","d":"Ona platadagi protsessor uyasi: AM5, LGA1700, LGA1851 va boshqalar. Protsessor va plata soketi bir xil bo‘lishi shart."},
    {"t":"Form-faktor","d":"Ona plata, korpus yoki quvvat manbaining standart o‘lcham va mahkamlash nuqtalari: ATX, micro-ATX, Mini-ITX; SFX blok."},
    {"t":"QVL (Qualified Vendor List)","d":"Ona plata ishlab chiqaruvchisi sinab ko‘rgan xotira modullari va boshqa qurilmalar ro‘yxati."},
    {"t":"ESD (electrostatic discharge)","d":"Elektrostatik razryad: tanada to‘plangan statik zaryadning komponentga «sakrashi». Odam sezmaydigan razryad ham mikrosxemaga zarar yetkazishi mumkin."},
@@ -650,12 +678,12 @@ code{color:var(--accent)}
 
   <h3>Moslikning yetti savoli</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">1. Sokket va chipset</h4><p style="margin:0">Protsessor sokketi plata sokketiga teng bo‘lishi shart. Bir sokketda ham har bir chipset/BIOS versiyasi har bir protsessorni qo‘llamaydi — plata saytidagi <b>CPU Support List</b> ga qarang. Yangi protsessor uchun ko‘pincha <b>BIOS ni yangilash</b> kerak bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">1. Soket va chipset</h4><p style="margin:0">Protsessor soketi plata soketiga teng bo‘lishi shart. Bir soketda ham har bir chipset/BIOS versiyasi har bir protsessorni qo‘llamaydi — plata saytidagi <b>CPU Support List</b> ga qarang. Yangi protsessor uchun ko‘pincha <b>BIOS ni yangilash</b> kerak bo‘ladi.</p></div>
     <div class="card"><h4 style="margin-top:0">2. Xotira turi</h4><p style="margin:0">DDR4 va DDR5 modullarining o‘yig‘i (kaliti) turli joyda — bir-biriga kirmaydi. Plata qaysi turini qo‘llasa, faqat o‘sha. Hajm, chastota va modullar soni — QVL va qo‘llanma bo‘yicha.</p></div>
     <div class="card"><h4 style="margin-top:0">3. Form-faktor</h4><p style="margin:0">ATX (305 × 244 mm) plata Mini-ITX (170 × 170 mm) korpusga sig‘maydi. Katta korpus odatda kichik platalarni ham qabul qiladi.</p></div>
     <div class="card"><h4 style="margin-top:0">4. O‘lchamlar</h4><p style="margin:0">Videokarta uzunligi va qalinligi, kuler balandligi, radiator o‘lchami — korpus spetsifikatsiyasidagi chegaralar bilan solishtiriladi.</p></div>
     <div class="card"><h4 style="margin-top:0">5. Quvvat va ulagichlar</h4><p style="margin:0">Blok quvvati yetarlimi, videokarta uchun PCIe yoki 12V-2x6 ulagichlari bormi, blok korpusga mosmi (ATX/SFX) — 7-ma’ruza.</p></div>
-    <div class="card"><h4 style="margin-top:0">6. Sovutish</h4><p style="margin:0">Kuler sokketni qo‘llaydimi (mahkamlash to‘plami) va protsessor issiqligini (TDP) chiqarib tashlay oladimi.</p></div>
+    <div class="card"><h4 style="margin-top:0">6. Sovutish</h4><p style="margin:0">Kuler soketni qo‘llaydimi (mahkamlash to‘plami) va protsessor issiqligini (TDP) chiqarib tashlay oladimi.</p></div>
     <div class="card"><h4 style="margin-top:0">7. Disklar va liniyalar</h4><p style="margin:0">M.2 uyalari soni va turi; ba’zi platalarda M.2 band bo‘lsa, ayrim SATA portlar o‘chadi — qo‘llanmadagi izohga qarang.</p></div>
     <div class="card"><h4 style="margin-top:0">+ Tasvir chiqishi</h4><p style="margin:0">Protsessorda grafika yadrosi bo‘lmasa (ba’zi modellar), alohida videokartasiz ekran umuman bo‘lmaydi.</p></div>
   </div>
@@ -706,9 +734,9 @@ code{color:var(--accent)}
         <option value="3">650 W SFX, 2 × PCIe 8-pin</option></select></div>
       <div><label>Protsessor sovutgichi</label><select class="m09-cool">
         <option value="0">Qutidagi standart kuler (AM5 uchun), ~65 W</option>
-        <option value="1">Past profilli, 65 mm, barcha sokketlar, ~95 W</option>
-        <option value="2" selected>Minorali (tower), 158 mm, barcha sokketlar, ~220 W</option>
-        <option value="3">240 mm AIO suyuqlikli, barcha sokketlar, ~250 W</option></select></div>
+        <option value="1">Past profilli, 65 mm, barcha soketlar, ~95 W</option>
+        <option value="2" selected>Minorali (tower), 158 mm, barcha soketlar, ~220 W</option>
+        <option value="3">240 mm AIO suyuqlikli, barcha soketlar, ~250 W</option></select></div>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn sm primary m09-go" type="button">:ik-tekshir: Moslikni tekshirish</button></div>
     <div class="m09-l"></div>
@@ -729,7 +757,7 @@ code{color:var(--accent)}
     function go(){
       var c=CPU[v('m09-cpu')], m=MB[v('m09-mb')], r=RAM[v('m09-ram')], g=GPU[v('m09-gpu')], k=CASE[v('m09-case')], p=PSU[v('m09-psu')], o=CO[v('m09-cool')], L=[], bad=0, warn=0;
       function add(cls,t){L.push('<div class="'+cls+'">'+t+'</div>'); if(cls==='no')bad++; if(cls==='wr')warn++;}
-      if(c.s===m.s) add('ok','✓ Sokket: protsessor va plata — '+c.s+'. (Plataning CPU Support List va BIOS versiyasini baribir tekshiring.)'); else add('no','✕ Sokket mos emas: protsessor '+c.s+', plata '+m.s+'. Protsessor jismonan o‘rnatilmaydi.');
+      if(c.s===m.s) add('ok','✓ Soket: protsessor va plata — '+c.s+'. (Plataning CPU Support List va BIOS versiyasini baribir tekshiring.)'); else add('no','✕ Soket mos emas: protsessor '+c.s+', plata '+m.s+'. Protsessor jismonan o‘rnatilmaydi.');
       if(r.m===m.m) add('ok','✓ Xotira turi: '+r.m+'.'); else add('no','✕ Xotira turi mos emas: plata '+m.m+' ni qo‘llaydi, modul — '+r.m+'. O‘yiq boshqa joyda — modul slotga kirmaydi.');
       if(r.n===1) add('wr',':ik-ogoh: Bitta modul — xotira bir kanalli rejimda ishlaydi; ikki modul (to‘plam) o‘tkazish qobiliyatini oshiradi, ayniqsa integrallashgan grafikada.');
       if(k.mb.indexOf(m.f)>=0) add('ok','✓ Form-faktor: '+FN[m.f]+' plata korpusga sig‘adi.'); else add('no','✕ '+FN[m.f]+' plata bu korpusga sig‘maydi.');
@@ -741,7 +769,7 @@ code{color:var(--accent)}
       var load=c.t+g.w+90, need=load/0.65;
       if(p.w>=need) add('ok','✓ Quvvat: yuk ostida ~'+Math.round(load)+' W, blok '+p.w+' W (yuklama ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Quvvat: ~'+Math.round(load)+' W ga '+p.w+' W — ishlaydi, lekin zaxira kam ('+Math.round(load/p.w*100)+'%). Kattaroq blok ma’qul.'); else add('no','✕ Quvvat yetmaydi: ~'+Math.round(load)+' W ga '+p.w+' W.');
       if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ Videokarta quvvat ulagichlari blokda bor.'); else if(g.c==='hp') add('wr',':ik-ogoh: Videokarta 12V-2x6 talab qiladi, blokda yo‘q — faqat karta bilan kelgan adapter orqali, yetarli sondagi alohida PCIe kabellar bilan. Yangi ATX 3.x blok afzal.'); else add('no','✕ Videokarta 2 ta PCIe 8-pin talab qiladi, blokda faqat bitta.'); }
-      if(o.s.indexOf(c.s)>=0) add('ok','✓ Kuler sokketni qo‘llaydi.'); else add('no','✕ Kuler '+c.s+' sokketini qo‘llamaydi (mahkamlash to‘plami yo‘q).');
+      if(o.s.indexOf(c.s)>=0) add('ok','✓ Kuler soketni qo‘llaydi.'); else add('no','✕ Kuler '+c.s+' soketini qo‘llamaydi (mahkamlash to‘plami yo‘q).');
       if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' mm radiator korpusga sig‘adi.'); else add('no','✕ Korpusda '+o.r+' mm radiator uchun joy yo‘q.'); }
       else { if(o.h<=k.k) add('ok','✓ Kuler balandligi '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Kuler '+o.h+' mm, korpus faqat '+k.k+' mm gacha — yon qopqoq yopilmaydi.'); }
       if(o.t>=c.t) add('ok','✓ Sovutish quvvati (~'+o.t+' W) protsessor issiqligiga ('+c.t+' W) yetadi.'); else add('wr',':ik-ogoh: Kuler (~'+o.t+' W) '+c.t+' W protsessor uchun kuchsiz: yuk ostida qizib, chastota pasayadi (throttling).');
@@ -775,7 +803,7 @@ code{color:var(--accent)}
   <h3>Yig‘ish tartibi</h3>
   <ol class="steps">
     <li><span class="st-title">Ish joyi va hujjatlar</span>Yorug‘, keng, gilamsiz stol; magnitli bo‘lishi mumkin bo‘lgan krestli otvyortka, kabel bog‘ichlari, termopasta; ona plata va korpus qo‘llanmalari ochiq holda. Bilakuzuk taqiladi.</li>
-    <li><span class="st-title">Protsessor</span>Plata qutisi ustida: sokket qulfini ochish, protsessorni <b>uchburchak belgisi</b> bo‘yicha joylab, kuchsiz qo‘yish (tushirish emas!), qulfni yopish. Intel platalarida qora himoya qopqoq qulf yopilganda o‘zi chiqadi — uni saqlab qo‘ying (kafolat uchun kerak bo‘ladi).</li>
+    <li><span class="st-title">Protsessor</span>Plata qutisi ustida: soket qulfini ochish, protsessorni <b>uchburchak belgisi</b> bo‘yicha joylab, kuchsiz qo‘yish (tushirish emas!), qulfni yopish. Intel platalarida qora himoya qopqoq qulf yopilganda o‘zi chiqadi — uni saqlab qo‘ying (kafolat uchun kerak bo‘ladi).</li>
     <li><span class="st-title">Operativ xotira</span>Slot qisqichlarini ochish, o‘yiqni moslab, ikki chetidan bir tekis bosib, qisqichlar «chiq» etguncha kiritish. Ikki modul — qo‘llanmada ko‘rsatilgan slotlarga (odatda A2 va B2).</li>
     <li><span class="st-title">M.2 SSD</span>Radiator qopqog‘ini yechish, diskni ~30° burchak ostida kiritib, tekislab vint bilan mahkamlash; radiatordagi termoprokladka plyonkasini olib tashlash.</li>
     <li><span class="st-title">Kuler va termopasta</span>Protsessor markaziga no‘xatdek termopasta (yoki kuler qo‘llanmasidagi usul); kuler asosidagi <b>himoya plyonkasini olish</b>; vintlarni diagonal bo‘yicha navbat bilan tortish; ventilyator kabelini CPU_FAN ga ulash.</li>
@@ -823,7 +851,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-asm'); if(!w) return;
     var E=[{t:'Kompyuter vilkasi rozetkadan sug‘urilgan',ok:1},{t:'Antistatik bilakuzuk korpusning bo‘yalmagan metall qismiga ulangan',ok:1},{t:'Gilam ustida, jun sviterda ishlash — qulay va issiq',ok:0},{t:'Komponentlar antistatik paketlarda, kartalar qirrasidan ushlanadi',ok:1},{t:'Protsessor kontaktlariga barmoq bilan tegib, toza ekanini tekshirish',ok:0},{t:'Ona platani changdan tozalash uchun oddiy changyutgich bilan ustidan so‘rish',ok:0}];
-    var S=[{t:'ESD himoyasi va ish joyini tayyorlash',g:1},{t:'Protsessorni sokketga o‘rnatish (korpus tashqarisida)',g:2},{t:'RAM modullarini A2/B2 slotlariga o‘rnatish',g:3},{t:'M.2 SSD ni o‘rnatish',g:3},{t:'Termopasta va protsessor kulerini o‘rnatish',g:4},{t:'Korpusda tayanch vintlar, I/O shield va blokni joylash',g:5},{t:'Ona platani korpusga mahkamlash',g:6},{t:'24-pin, EPS12V va old panel kabellarini ulash',g:7},{t:'SATA disklarni o‘rnatish va ulash',g:7},{t:'Videokartani o‘rnatish va PCIe quvvatini ulash',g:8},{t:'Kabellarni tartiblash va yakuniy ko‘rik',g:9},{t:'Birinchi yoqish: POST va BIOS tekshiruvi',g:10}];
+    var S=[{t:'ESD himoyasi va ish joyini tayyorlash',g:1},{t:'Protsessorni soketga o‘rnatish (korpus tashqarisida)',g:2},{t:'RAM modullarini A2/B2 slotlariga o‘rnatish',g:3},{t:'M.2 SSD ni o‘rnatish',g:3},{t:'Termopasta va protsessor kulerini o‘rnatish',g:4},{t:'Korpusda tayanch vintlar, I/O shield va blokni joylash',g:5},{t:'Ona platani korpusga mahkamlash',g:6},{t:'24-pin, EPS12V va old panel kabellarini ulash',g:7},{t:'SATA disklarni o‘rnatish va ulash',g:7},{t:'Videokartani o‘rnatish va PCIe quvvatini ulash',g:8},{t:'Kabellarni tartiblash va yakuniy ko‘rik',g:9},{t:'Birinchi yoqish: POST va BIOS tekshiruvi',g:10}];
     var es=w.querySelector('.m09-esd'), pool=w.querySelector('.m09-pool'), seq=w.querySelector('.m09-seq'), so=w.querySelector('.m09-so'), eo=w.querySelector('.m09-eo'), chosen=[];
     es.innerHTML=E.map(function(e,i){return '<label><input type="checkbox" data-i="'+i+'"> <span>'+e.t+'</span></label>';}).join('');
     w.querySelector('.m09-start').addEventListener('click',function(){
@@ -863,7 +891,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Tez tekshiruv: 9.2-mavzu"><script type="application/json">
-  [{"s":"Protsessorni sokketga kuch bilan bosib kiritish kerak.","a":false,"e":"Protsessor belgi bo‘yicha erkin tushadi; kuch — pin yoki kontaktlarni bukadi."},
+  [{"s":"Protsessorni soketga kuch bilan bosib kiritish kerak.","a":false,"e":"Protsessor belgi bo‘yicha erkin tushadi; kuch — pin yoki kontaktlarni bukadi."},
    {"s":"Kuler asosidagi himoya plyonkasini olib tashlamaslik protsessorning qizib ketishiga olib keladi.","a":true,"e":"Plyonka issiqlik o‘tkazishni to‘sadi — klassik yangi boshlovchi xatosi."},
    {"s":"Ortiqcha tayanch vint (standoff) plata ostida qolsa, qisqa tutashuv bo‘lishi mumkin.","a":true,"e":"Plata ostidagi o‘tkazgichlarga metall tegadi."},
    {"s":"PWR_SW ulagichini teskari ulasangiz, kompyuter yoqilmaydi.","a":false,"e":"Tugma qutbsiz; teskari ulanish faqat LED larga ta’sir qiladi."}]
@@ -884,12 +912,12 @@ code{color:var(--accent)}
     <tr><td><b>Tizim diski</b></td><td>zaxira; klonlash yoki yangi o‘rnatish rejasi</td><td>M.2 da vint va radiator, SATA da kabel</td><td>yuklanish tartibi, TRIM, S.M.A.R.T. (6-ma’ruza)</td></tr>
     <tr><td><b>Videokarta</b></td><td>blok quvvati va ulagichlari, korpus o‘lchami; eski drayverni olib tashlash (masalan, DDU vositasi bilan)</td><td>slot qisqichi, vint, quvvat kabellari</td><td>yangi drayver, monitor kabeli kartaga, harorat va stress</td></tr>
     <tr><td><b>Quvvat manbai</b></td><td>quvvat, ulagichlar, form-faktor</td><td>kabellarni suratga olish; modul kabellarini aralashtirmaslik</td><td>kuchlanishlar, OCCT (7-ma’ruza)</td></tr>
-    <tr><td><b>Ona plata</b></td><td>sokket va xotira mosligi; Windows litsenziyasi va drayverlar</td><td>to‘liq qayta yig‘ish deyarli</td><td>BIOS sozlamalari, chipset drayveri, ko‘pincha OT ni qayta o‘rnatish</td></tr>
+    <tr><td><b>Ona plata</b></td><td>soket va xotira mosligi; Windows litsenziyasi va drayverlar</td><td>to‘liq qayta yig‘ish deyarli</td><td>BIOS sozlamalari, chipset drayveri, ko‘pincha OT ni qayta o‘rnatish</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">Kafolat va hujjatlashtirish</span><p>Almashtirishdan oldin: kafolat muhrlari va shartlarini tekshiring (noutbuk va brend kompyuterlarda ochish kafolatni bekor qilishi mumkin). Eski qismning seriya raqami, yangi qismning modeli va sanasi <b>xizmat jurnaliga</b> yoziladi. Olib qo‘yilgan protsessor kontaktlarini himoya qopqog‘i yoki paket bilan saqlang.</p></div>
 
   <div class="w-trials" data-title="Bashorat qiling: almashtirishdan keyin nima bo‘ladi?"><script type="application/json">
-  [{"t":"Yangi protsessor, eski BIOS","task":"<p>Talaba eski platasiga shu sokketdagi yangiroq avlod protsessorini qo‘ydi. BIOS yangilanmagan.</p>","predict":{"q":"Eng ehtimoliy natija?","o":["Hammasi odatdagidek ishlaydi","POST dan o‘tmaydi — tasvir yo‘q, Debug LED «CPU» da to‘xtaydi","Protsessor kuyadi","Faqat ovoz chiqmaydi"],"a":1},"result":"Eski protsessor qaytarib qo‘yildi, BIOS yangilandi, keyin yangi protsessor ishladi. Ba’zi platalarda protsessorsiz BIOS yangilash tugmasi (BIOS Flashback) bor.","why":"BIOS yangi protsessorni ishga tushirish uchun mikrokodni bilishi kerak. Bir xil sokket — hali to‘liq moslik emas."},
+  [{"t":"Yangi protsessor, eski BIOS","task":"<p>Talaba eski platasiga shu soketdagi yangiroq avlod protsessorini qo‘ydi. BIOS yangilanmagan.</p>","predict":{"q":"Eng ehtimoliy natija?","o":["Hammasi odatdagidek ishlaydi","POST dan o‘tmaydi — tasvir yo‘q, Debug LED «CPU» da to‘xtaydi","Protsessor kuyadi","Faqat ovoz chiqmaydi"],"a":1},"result":"Eski protsessor qaytarib qo‘yildi, BIOS yangilandi, keyin yangi protsessor ishladi. Ba’zi platalarda protsessorsiz BIOS yangilash tugmasi (BIOS Flashback) bor.","why":"BIOS yangi protsessorni ishga tushirish uchun mikrokodni bilishi kerak. Bir xil soket — hali to‘liq moslik emas."},
    {"t":"Turli xotira modullari","task":"<p>8 GB DDR4-3200 ga boshqa ishlab chiqaruvchining 8 GB DDR4-2666 moduli qo‘shildi.</p>","predict":{"q":"Tizim qanday ishlaydi?","o":["Ikkalasi ham 3200 da","Odatda ikkalasi ham sekinroq moduliga (2666 yoki undan past) moslashib ishlaydi","Kompyuter umuman yoqilmaydi","Faqat yangi modul ishlaydi"],"a":1},"result":"16 GB, 2666 MT/s. Ba’zan aralash modullar beqarorlik beradi — MemTest86 bilan tekshirish shart.","why":"Barcha modullar bir umumiy chastota va kechikishda ishlashi kerak — eng sekiniga moslashadi."},
    {"t":"Videokarta almashtirildi","task":"<p>Eski videokarta yangisiga almashtirildi, eski drayverlar o‘chirilmadi. Windows’da tasvir bor, lekin o‘yinlar xato bilan yopiladi.</p>","predict":{"q":"Birinchi qadam?","o":["Videokartani qaytarish","Eski drayverlarni to‘liq olib tashlab, yangisini toza o‘rnatish","Blokni almashtirish","Windows ni qayta o‘rnatish"],"a":1},"result":"Drayverlar toza o‘rnatilgach, o‘yinlar barqaror ishladi.","why":"Eski drayver qoldiqlari yangi karta bilan ziddiyatga kirishi mumkin — ayniqsa ishlab chiqaruvchi o‘zgarganda."}]
   </script></div>
@@ -943,10 +971,10 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
   <h2>Ko‘p uchraydigan xatolar</h2>
   <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
-    <tr><td>Bir xil sokket — demak mos deb o‘ylash</td><td>BIOS yangi protsessorni tanimaydi</td><td>CPU Support List va BIOS versiyasini tekshirish</td></tr>
+    <tr><td>Bir xil soket — demak mos deb o‘ylash</td><td>BIOS yangi protsessorni tanimaydi</td><td>CPU Support List va BIOS versiyasini tekshirish</td></tr>
     <tr><td>EPS12V (CPU 8-pin) ni ulamaslik</td><td>tasvir yo‘q, Debug LED «CPU»</td><td>yoqishdan oldingi ro‘yxat</td></tr>
     <tr><td>RAM ni yarim kiritish yoki noto‘g‘ri slotlar</td><td>POST yo‘q yoki bir kanalli rejim</td><td>«chiq» ovozigacha, qo‘llanmadagi A2/B2</td></tr>
-    <tr><td>Kuler plyonkasini olmaslik, termopastani juda ko‘p surtish</td><td>yuqori harorat, pasta sokketga oqishi</td><td>plyonkani olish, no‘xatdek miqdor</td></tr>
+    <tr><td>Kuler plyonkasini olmaslik, termopastani juda ko‘p surtish</td><td>yuqori harorat, pasta soketga oqishi</td><td>plyonkani olish, no‘xatdek miqdor</td></tr>
     <tr><td>Ortiqcha tayanch vint</td><td>qisqa tutashuv, yoqilmaslik</td><td>faqat plata teshiklariga mos tayanchlar</td></tr>
     <tr><td>Monitor kabelini ona plataga ulash</td><td>«No signal»</td><td>alohida karta bo‘lsa — kartaga</td></tr>
     <tr><td>XMP/EXPO ni yoqmaslik</td><td>xotira standart past chastotada</td><td>BIOS da profilni yoqish va barqarorlikni tekshirish</td></tr>
@@ -958,7 +986,7 @@ code{color:var(--accent)}
   <h2>Mustahkamlash</h2>
   <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
     <li>Konfiguratsiya vazifadan boshlanadi; muvozanat — «tor bo‘g‘iz»siz.</li>
-    <li>Moslik: sokket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat va ulagichlar, sovutish, M.2/SATA, tasvir chiqishi.</li>
+    <li>Moslik: soket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat va ulagichlar, sovutish, M.2/SATA, tasvir chiqishi.</li>
     <li>ESD: bilakuzuk, antistatik sirt, qirrasidan ushlash, gilam va jun kiyimsiz.</li>
     <li>Tartib: CPU → RAM/M.2 → kuler → korpus tayyorlash → plata → kabellar → videokarta → ko‘rik → yoqish.</li>
     <li>Debug LED: CPU, DRAM, VGA, BOOT — qayerda to‘xtasa, o‘shani tekshiring; DDR5 — birinchi yoqishda trening.</li>
@@ -980,7 +1008,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
   <h2>Yakuniy test</h2>
   <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
-  [{"q":"Protsessor va ona plata mosligining birinchi sharti?","o":["Sokketlar bir xil bo‘lishi (va BIOS protsessorni qo‘llashi)","Bir xil rang","Bir ishlab chiqaruvchi","Bir xil narx"],"a":0,"e":"Sokket + CPU Support List + BIOS versiyasi."},
+  [{"q":"Protsessor va ona plata mosligining birinchi sharti?","o":["Soketlar bir xil bo‘lishi (va BIOS protsessorni qo‘llashi)","Bir xil rang","Bir ishlab chiqaruvchi","Bir xil narx"],"a":0,"e":"Soket + CPU Support List + BIOS versiyasi."},
    {"q":"ATX ona platani qaysi korpusga o‘rnatib bo‘lmaydi?","o":["Mini-ITX korpus","ATX Mid-tower","Full-tower","E-ATX ni qo‘llaydigan korpus"],"a":0,"e":"Mini-ITX korpus faqat 170 × 170 mm platalar uchun."},
    {"q":"ESD dan himoyalanishning asosiy vositasi?","o":["Korpusning metall qismiga ulangan antistatik bilakuzuk","Rezina qo‘lqop","Jun gilam","Magnitli otvyortka"],"a":0,"e":"Tana va korpus potensiallarini tenglashtiradi."},
    {"q":"Ikki RAM modulini to‘rt slotli platada odatda qaysi slotlarga o‘rnatish tavsiya etiladi?","o":["A2 va B2 (qo‘llanma bo‘yicha)","A1 va A2","Istalgan ikkitasiga","B1 va B2"],"a":0,"e":"Ikki kanalli rejim uchun — qo‘llanmada ko‘rsatilgan juft."},
@@ -997,7 +1025,7 @@ code{color:var(--accent)}
   <h2>Nazorat savollari</h2>
   <div class="qa-list">
     <details class="qa"><summary>Kompyuter konfiguratsiyasi qanday tanlanadi?</summary><p>Vazifadan kelib chiqib ustuvor komponent aniqlanadi (ofis — tejamkorlik, montaj — protsessor va RAM, o‘yin — videokarta, server — ishonchlilik), so‘ng qolgan qismlar muvozanat va moslik bo‘yicha tanlanadi.</p></details>
-    <details class="qa"><summary>Komponentlar mosligi qaysi mezonlar bo‘yicha tekshiriladi?</summary><p>Sokket va BIOS, xotira turi va QVL, form-faktor, videokarta/kuler/radiator o‘lchamlari, blok quvvati va ulagichlari, sovutish quvvati, M.2/SATA liniyalari, tasvir chiqishi.</p></details>
+    <details class="qa"><summary>Komponentlar mosligi qaysi mezonlar bo‘yicha tekshiriladi?</summary><p>Soket va BIOS, xotira turi va QVL, form-faktor, videokarta/kuler/radiator o‘lchamlari, blok quvvati va ulagichlari, sovutish quvvati, M.2/SATA liniyalari, tasvir chiqishi.</p></details>
     <details class="qa"><summary>ESD nima va undan qanday himoyalaniladi?</summary><p>Elektrostatik razryad. Himoya: antistatik bilakuzuk, antistatik gilamcha va paketlar, komponentlarni qirrasidan ushlash, gilam va sintetik/jun kiyimdan qochish.</p></details>
     <details class="qa"><summary>Kompyuterni yig‘ish ketma-ketligini ayting.</summary><p>Ish joyi va ESD → protsessor → RAM va M.2 → kuler → korpusni tayyorlash (tayanchlar, I/O shield, blok) → ona plata → kabellar (24-pin, EPS, old panel, SATA) → videokarta → ko‘rik → birinchi yoqish.</p></details>
     <details class="qa"><summary>Termopasta nima uchun kerak va qanday surtiladi?</summary><p>Protsessor va kuler orasidagi mikro bo‘shliqlarni to‘ldiradi. Markazga no‘xatdek miqdor (yoki kuler qo‘llanmasi bo‘yicha), ortiqcha emas; eski pasta spirt bilan tozalanadi.</p></details>
@@ -1013,7 +1041,7 @@ code{color:var(--accent)}
   <h2>Mustaqil ish</h2>
   <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Sistemali blokning ichki tuzilishi va asosiy komponentlari»</b> (4 soat).</p>
   <ol class="num-list">
-    <li>O‘z kompyuteringiz (yoki kafedra kompyuteri) sistemali blokining ichki tuzilishini sxema shaklida chizing: har bir komponent nomi, ulanish joyi (slot, sokket, ulagich) va quvvat kabeli.</li>
+    <li>O‘z kompyuteringiz (yoki kafedra kompyuteri) sistemali blokining ichki tuzilishini sxema shaklida chizing: har bir komponent nomi, ulanish joyi (slot, soket, ulagich) va quvvat kabeli.</li>
     <li>Variantingizdagi vazifa uchun to‘liq konfiguratsiya tuzing (8 ta komponent) va moslik jadvalini to‘ldiring: har bir moslik mezoni bo‘yicha «mos / mos emas» va manba (ishlab chiqaruvchi sahifasi).</li>
     <li>Shu konfiguratsiyani yig‘ish uchun texnologik xarita yozing: qadamlar, kerakli asboblar, ESD choralari, yoqishdan oldingi tekshiruv ro‘yxati va sinov rejasi.</li>
   </ol>
@@ -1033,7 +1061,7 @@ code{color:var(--accent)}
   <h2>Xulosa</h2>
   <div class="takeaways">
     <div><b>Vazifadan boshlang</b>Konfiguratsiya — muvozanatli to‘plam, «tor bo‘g‘iz»siz.</div>
-    <div><b>Moslik</b>Sokket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat, sovutish, liniyalar.</div>
+    <div><b>Moslik</b>Soket + BIOS, xotira turi, form-faktor, o‘lchamlar, quvvat, sovutish, liniyalar.</div>
     <div><b>ESD</b>Ko‘rinmas, lekin xavfli: bilakuzuk, antistatik sirt, qirrasidan ushlash.</div>
     <div><b>Tartib</b>Stolda: CPU, RAM, M.2, kuler; korpusda: plata, kabellar, videokarta.</div>
     <div><b>Kuch ishlatmang</b>Hech bir qism kuch bilan kirmaydi; belgi va o‘yiqlarga qarang.</div>
@@ -1298,10 +1326,15 @@ $$('ul.checklist').forEach(function(ul,ci){
   var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
   var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
   function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
-  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
     li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
   upd();
 });
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
 
 /* ---- TIMER ---- */
 $$('.timer').forEach(function(t){
@@ -1375,7 +1408,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

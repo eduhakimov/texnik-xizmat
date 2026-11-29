@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验课 2. 拆解计算机主机、检查其技术状态并重新组装 — 计算机技术维护</title>
+<meta name="description" content="今天，第一台主机将被放上维修台。我们会安全地拆开它，逐个检查每个部件并评估其技术状况，清除灰尘，再重新组装，并力争一次开机成功。这项工作中最重要的工具不是螺丝刀，而是正确的顺序。">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html">
+<meta name="theme-color" content="#07140E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Servis ustaxonasi — bosma plata ustidagi ta’mir stoli» mavzusi */
+:root{--accent:#4ADE80;--accent-2:#FACC15;--accent-rgb:74,222,128;--bg:#07140E;--bg-2:#0C1E15;--text:#E8F6EE;--text-2:#A7C7B5;--muted:#6C8C7A;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Exo 2","Segoe UI",system-ui,sans-serif;--f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"Fira Code",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#15803D;--accent-2:#B45309;--accent-rgb:21,128,61;--bg:#F3F8F4;--bg-2:#E4EFE7;--text:#0E1F15;--text-2:#3A5546;--muted:#698276;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(90deg,rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(rgba(74,222,128,.045) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(900px 440px at 90% -10%,rgba(250,204,21,.08),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"⌁"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html">
+</head>
+<body data-prog="ktx">
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "laboratoriya", "num": 2, "prog": "ktx", "title": "拆解计算机主机、检查其技术状态并重新组装", "lead": "今天，第一台主机将被放上维修台。我们会<b>安全地</b>拆开它，逐个检查每个部件并评估其<b>技术状况</b>，清除灰尘，再<b>重新组装</b>，并力争一次开机成功。这项工作中最重要的工具不是螺丝刀，而是<b>正确的顺序</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能在工作中运用电气安全和静电放电（ESD）防护规则", "你能按正确的顺序拆卸主机，并解释每一步的原因", "你能检查各部件，识别鼓包电容、灰尘、干涸的导热硅脂、受损线缆等故障迹象", "你能安全地完成预防性清洁（压缩空气、毛刷、异丙醇）", "你能重新组装主机、检查连接，并评估首次开机（POST）", "你能用照片和检查记录表记录拆装过程"], "plan": ["拆解计算机主机、检查其技术状态并重新组装"], "file": "02_Kompyuter_blokini_qismlarga_ajratish_texnik_holatini_tekshiri.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
+  <span class="crumb">/ 实验课 / 实验课2</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">掌握程度：<span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">实验课 · 技术维护 · 服务</span>
+  <h1>拆解计算机主机、检查其技术状态并重新组装</h1>
+  <p class="lead">今天，第一台主机将被放上维修台。我们会<b>安全地</b>拆开它，逐个检查每个部件并评估其<b>技术状况</b>，清除灰尘，再<b>重新组装</b>，并力争一次开机成功。这项工作中最重要的工具不是螺丝刀，而是<b>正确的顺序</b>。</p>
+  <div class="meta">
+    <span class="chip">:ik-kitob: <b>实验课2</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修台</span>
+    <span class="chip">⚡ 先断电 — 再拿螺丝刀</span>
+  </div>
+  <div class="num">02</div>
+</header>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能在工作中运用电气安全和静电放电（ESD）防护规则</li><li>你能按正确的顺序拆卸主机，并解释每一步的原因</li><li>你能检查各部件，识别鼓包电容、灰尘、干涸的导热硅脂、受损线缆等故障迹象</li><li>你能安全地完成预防性清洁（压缩空气、毛刷、异丙醇）</li><li>你能重新组装主机、检查连接，并评估首次开机（POST）</li><li>你能用照片和检查记录表记录拆装过程</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>拆解计算机主机、检查其技术状态并重新组装</li></ol></div></div><div class="pyto"><p>拆卸之前，请<b>拿出手机</b>：给每一处连接拍照，能避免一半的组装错误。螺丝要放进单独的容器，并写上它所属部件的名称。</p></div></section>
+<div class="hook"><b class="q">这台计算机三年没有打开过：噪音变大了，玩游戏时还会“卡死”。技师会怎么做？</b><p>宿舍的朋友把电脑抱来了。风扇声音像飞机一样，机箱发烫。打开后，散热器上积了一层“毛毡”般的灰尘，风扇几乎转不动。这种情况下不一定要买新部件：很多时候，<b>正确地拆卸、清洁和重新组装</b>就能让电脑“焕发第二春”。但只要一个错误动作——带电拔出部件，或者静电放电——就可能毁掉整块主板。所以今天先讲<b>安全</b>，再讲<b>顺序</b>，最后做<b>检查</b>。</p></div>
+
+<section class="sec" data-toc="关键术语" data-sub="术语表">
+  <h2>关键术语</h2>
+  <div class="w-flip" data-title="10 个术语"><script type="application/json">
+  [
+   {"t":"ESD（静电放电）","d":"人体上积聚的静电荷转移到设备上。即使是你感觉不到的微小火花，也可能损坏芯片。"},
+   {"t":"Antistatik bilaguzuk","d":"戴在手腕上、通过导线连接到机箱未喷漆金属部分（或接地点）的带子。它使人体与机箱的电位相等。"},
+   {"t":"Qoldiq zaryad","d":"电源断开后仍留在电容中的能量。拔掉电源线后按住Power键，它会通过主板释放掉。"},
+   {"t":"Standoff (tirgak)","d":"把主板托起、使其离开机箱的金属柱形螺丝。防止主板接触机箱而短路。"},
+   {"t":"I/O plastina (I/O shield)","d":"机箱背面带有主板接口开孔的金属板。多数主板需单独安装，有些则已预装。"},
+   {"t":"24-pin ATX和8-pin EPS","d":"主板的主电源接口（24-pin）和处理器供电接口（4+4或8-pin，板上标为CPU_PWR/ATX12V）。"},
+   {"t":"前面板接口","d":"机箱按钮和指示灯的连线：PWR_SW、RESET_SW、PWR_LED、HDD_LED。主板上通常标为F_PANEL或JFP1。"},
+   {"t":"Termopasta","d":"填充处理器顶盖与散热器底座之间微小缝隙的导热物质。时间久了会干涸，失去效果。"},
+   {"t":"Profilaktika","d":"不等故障出现、按计划进行的维护：清洁、更换导热硅脂、检查连接。"},
+   {"t":"POST","d":"Power-On Self-Test — 计算机开机时，主板程序（BIOS/UEFI）检查处理器、内存和显示。成功后会出现徽标或BIOS界面。"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="工作流程" data-sub="实验室">
+  <h2>关于实验课</h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养以下能力：在遵守电气和ESD安全规则的前提下拆卸主机，用目视和机械方法检查部件的技术状况，进行预防性清洁，重新组装主机并开机以确认其正常工作。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与材料</h4><ul class="clean" style="margin:0">
+      <li>教学用主机（ATX/mATX）、显示器、键盘、鼠标；</li>
+      <li>十字螺丝刀PH1和PH2（带磁性刀头更方便）、镊子；</li>
+      <li>防静电手环和防静电垫、防静电袋；</li>
+      <li>带分格的螺丝盒或磁性碟、记号笔、纸标签；</li>
+      <li>压缩空气罐或电动吹风器、软毛刷、超细纤维布；</li>
+      <li>异丙醇（90%及以上）、棉签、导热硅脂、扎线带；</li>
+      <li>手电筒、手机相机（用于拍摄连接情况）。</li>
+    </ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">安全规程：电流</span><p><b>1)</b> 打开机箱之前，先通过操作系统关机，把电源（PSU）背面的开关拨到<b>0</b>，并<b>从插座上拔下电源线</b>。<b>2)</b> 拔掉电源线后，按住Power键5–10秒——残余电荷会被释放。<b>3)</b> <b>绝对不要打开电源本身</b>：其内部的高压电容在断电后仍可能保留危险电荷。损坏的PSU不修理，直接更换。<b>4)</b> 不要用湿手操作，不要在液体附近操作，不要使用没有接地的拖线板。</p></div>
+  <div class="callout warn"><span class="ct">安全规程：ESD和机械风险</span><p><b>1)</b> 戴上防静电手环，把夹子夹在机箱的<b>未喷漆金属</b>部分；没有手环时，在工作开始时以及取出每个部件之前，都先触摸机箱金属。<b>2)</b> 不要穿羊毛或化纤衣物，也不要在地毯上操作。<b>3)</b> 拿主板时握住<b>边缘</b>，不要碰触触点、芯片和处理器针脚（pin）；取下的部件放入防静电袋或放在垫子上。<b>4)</b> 机箱内部的金属边缘很锋利——不要着急。<b>5)</b> 用气吹风扇时，要用手指按住扇叶：转得过快会损坏轴承，而且电机会像发电机一样产生电压。<b>6)</b> 不要把压缩空气罐倒着拿——会喷出冰冷的液体。</p></div>
+  <h3>执行步骤</h3>
+  <ol class="num-list">
+    <li>向老师口头汇报安全规则，并准备好工作位（5分钟）。</li>
+    <li>开始之前先开机，记下BIOS/UEFI中的部件列表以及它们在操作系统中的状态（基准状态）。</li>
+    <li>先在“拆卸模拟器”中练习顺序，再按示例任务1拆卸真实的主机。</li>
+    <li>检查每个部件，在“检查”小组件中练习找出故障迹象，并填写记录表。</li>
+    <li>进行预防性清洁（示例任务2）。</li>
+    <li>重新组装主机，经老师检查后开机（示例任务3）。</li>
+    <li>完成自主任务和Boss level（“装好了，但点不亮”），并提交报告。</li>
+  </ol>
+  <h3>报告格式</h3>
+  <ul class="checklist">
+    <li data-pts="1">封面、工位以及主机的资产编号；安全措施清单（做了哪些）</li>
+    <li data-pts="1">拆卸前后的照片（至少6张：整体外观、电源接口、前面板、RAM/GPU、散热器、清洁后的状态）</li>
+    <li data-pts="1">拆卸顺序表：步骤、部件、固定方式、螺丝数量</li>
+    <li data-pts="1">检查记录表：每个部件的状况（正常 / 观察 / 需更换）及依据</li>
+    <li data-pts="1">重新组装后的检查：POST结果、BIOS中的部件、温度和噪音对比、结论</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
+  <p>主机是一组相互连接的模块。每个模块的固定方式各不相同：螺丝、卡扣（latch）、拉杆，或者仅靠接口的摩擦力。拆卸顺序正是由这些依赖关系决定的：<b>压在上面或挡住去路的部件最先拆下</b>，而主板永远最后。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 360" role="img" aria-label="ATX主机内部结构示意图">
+      <rect x="20" y="15" width="720" height="330" rx="14" class="svg-surface svg-stroke"/>
+      <rect x="60" y="40" width="380" height="250" rx="8" fill="rgba(74,222,128,.10)" stroke="#4ADE80"/>
+      <text x="70" y="60" font-family="Fira Code,monospace" font-size="12" fill="#4ADE80">主板（ATX）</text>
+      <rect x="150" y="80" width="90" height="90" rx="10" fill="rgba(250,204,21,.18)" stroke="#FACC15"/>
+      <text x="195" y="120" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">CPU +</text><text x="195" y="136" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">kuler</text>
+      <g fill="#60A5FA"><rect x="270" y="78" width="8" height="96" rx="2"/><rect x="284" y="78" width="8" height="96" rx="2"/><rect x="298" y="78" width="8" height="96" rx="2"/><rect x="312" y="78" width="8" height="96" rx="2"/></g>
+      <text x="296" y="192" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" class="svg-text">RAM</text>
+      <rect x="350" y="80" width="60" height="26" rx="4" fill="none" stroke="#FB7185"/><text x="380" y="98" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" fill="#FB7185">24-pin</text>
+      <rect x="150" y="48" width="50" height="18" rx="4" fill="none" stroke="#FB7185"/><text x="175" y="61" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#FB7185">EPS 8</text>
+      <rect x="90" y="215" width="300" height="34" rx="6" fill="rgba(167,139,250,.25)" stroke="#A78BFA"/><text x="240" y="237" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">显卡（PCIe x16）</text>
+      <rect x="350" y="258" width="70" height="20" rx="4" fill="none" stroke="#94A3B8"/><text x="385" y="272" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" class="svg-text">F_PANEL</text>
+      <rect x="60" y="300" width="230" height="36" rx="6" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="175" y="323" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">电源（PSU）</text>
+      <rect x="480" y="60" width="220" height="70" rx="8" fill="none" stroke="#94A3B8" stroke-dasharray="5 4"/><text x="590" y="90" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">5,25″ / 3,5″ / 2,5″</text><text x="590" y="108" text-anchor="middle" font-family="Fira Code,monospace" font-size="12" class="svg-text">硬盘位（SATA）</text>
+      <circle cx="590" cy="220" r="42" fill="none" stroke="#4ADE80"/><circle cx="590" cy="220" r="9" fill="#4ADE80"/><text x="590" y="285" text-anchor="middle" font-family="Fira Code,monospace" font-size="11.5" class="svg-text">前置风扇（进风）</text>
+      <circle cx="40" cy="120" r="0"/>
+      <text x="470" y="320" font-family="Source Sans 3,sans-serif" font-size="13" class="svg-text">气流：前 → 后/上；PSU — 自带风扇</text>
+    </svg>
+    <figcaption>图2.1。ATX主机的内部结构（简化示意图）</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">表2.1。部件如何固定以及检查什么</div>
+  <table><thead><tr><th>组件</th><th>固定方式</th><th>检查时看什么</th></tr></thead><tbody>
+    <tr><td>侧板</td><td>背面2颗螺丝（常为手拧式）或按钮卡扣；玻璃侧板——4颗角螺丝</td><td>玻璃裂纹、防尘滤网</td></tr>
+    <tr><td>显卡</td><td>后挡板1–2颗螺丝 + PCIe插槽卡扣；附加供电线</td><td>风扇、散热器上的灰尘、接口烧灼</td></tr>
+    <tr><td>内存</td><td>插槽边缘的卡扣</td><td>触点氧化、机械损伤</td></tr>
+    <tr><td>CPU散热器</td><td>4颗螺丝、扣具拉杆或背板（backplate）</td><td>风扇转动、灰尘、导热硅脂状况</td></tr>
+    <tr><td>主板</td><td>铜柱（standoff）上的6–9颗螺丝</td><td>电容、烧焦痕迹、BIOS电池（CR2032）</td></tr>
+    <tr><td>磁盘</td><td>螺丝固定到硬盘架，或免螺丝“滑轨”；SATA数据线 + SATA电源线</td><td>线缆接口、HDD噪音</td></tr>
+    <tr><td>电源</td><td>后挡板4颗螺丝</td><td>风扇、气味（焦味）、线缆绝缘层——<b>只看外部</b></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  [{"s":"如果电源线已拔掉，按Power键没有意义。","a":false,"e":"按住它可以释放主板和PSU输出电路中的残余电荷——这降低了ESD和短路的风险。"},
+   {"s":"防静电手环的夹子即使夹在机箱喷漆的部分也能正常工作。","a":false,"e":"油漆是绝缘体。夹子必须夹在未喷漆的金属上（例如后挡板或PCIe挡片的孔）。"},
+   {"s":"拆卸计算机时，通常最后才取下主板。","a":true,"e":"显卡、散热器和线缆装在它上面或连接着它——它们要先拆。"},
+   {"s":"要清除电源里的灰尘，必须打开它的外壳。","a":false,"e":"PSU不能打开。要从外部清洁——用压缩空气透过格栅吹。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="拆卸、检查、组装" data-sub="主题 2.1">
+  <h2>拆解计算机主机、检查其技术状态并重新组装</h2>
+  <p class="lead-p">本次工作分为三个阶段：<b>拆卸</b>（安全并有记录）、<b>检查与清洁</b>（检查）、<b>重新组装</b>（倒序 + 检查）。每个阶段都先在模拟器中练习，再在真实主机上操作。</p>
+
+  <h3>示例任务1。拆卸主机</h3>
+  <ol class="steps">
+    <li><div class="st-title">记录基准状态</div><p>开机，进入BIOS/UEFI（通常按<b>Del</b>或<b>F2</b>），拍下处理器、内存容量和硬盘列表。这是用于组装后对比的“之前的状态”。</p></li>
+    <li><div class="st-title">彻底关机</div><p>Windows → Shut down。PSU开关 → <b>0</b>。拔下电源线。按住Power键5–10秒。</p></li>
+    <li><div class="st-title">外部线缆与摆放</div><p>拔下显示器、USB、LAN、音频线。把主机<b>侧放</b>在防静电垫上（主板在下），以免部件掉落。</p></li>
+    <li><div class="st-title">ESD防护与侧板</div><p>戴上手环，夹在机箱金属上。拧下背面的螺丝，把侧板向后推出。<b>给内部拍照</b>：电源线、前面板连线、SATA线。</p></li>
+    <li><div class="st-title">显卡</div><p>按下卡扣，拔下PCIe附加供电线（6/8-pin或12VHPWR）。拧下后挡板上的螺丝。按下（或推开）PCIe插槽卡扣，两边均匀用力把显卡拔出。</p></li>
+    <li><div class="st-title">内存</div><p>打开插槽卡扣（两侧或一侧），握住边缘取出内存条。在标签上写下它原来在哪个插槽。</p></li>
+    <li><div class="st-title">散热器</div><p>从<b>CPU_FAN</b>接口上拔下风扇线。按<b>对角线（X形）</b>顺序，每次松一点螺丝。如果散热器粘住了，轻轻扭转——不要用力拉（在AMD AM4上，处理器可能会连同散热器一起被拔出，针脚弯曲）。先让电脑运行2–3分钟，把硅脂加热变软，也有帮助。</p></li>
+    <li><div class="st-title">电源线与信号线</div><p>从24-pin ATX（按下卡扣）、8-pin EPS、SATA、前面板（F_PANEL）、USB和音频插针上拔下线缆。拉线缆时要拉<b>接头</b>，而不是拉导线。</p></li>
+    <li><div class="st-title">主板（如果工作需要）</div><p>拧下主板螺丝，小心抬起，从I/O开孔取出。记住铜柱（standoff）的位置。实验课上主板常常留在机箱里——请按老师的指示操作。</p></li>
+  </ol>
+
+  <h3>Ajratish simulyatori</h3>
+  <p>请按正确顺序执行操作。顺序并不严格唯一（例如内存条也可以先于显卡取下），但如果违反了<b>依赖关系</b>，模拟器会说明原因并计为错误。目标：以0个错误完成全部15个操作。</p>
+  <div class="card" id="a02-sim">
+    <div class="a02-g">
+      <svg viewBox="0 0 360 300" class="a02-svg" role="img" aria-label="主机示意模型">
+        <rect x="6" y="6" width="348" height="288" rx="12" fill="#0E1A14" stroke="#3F6B54"/>
+        <rect id="a02-p-cover" x="6" y="6" width="348" height="288" rx="12" fill="rgba(120,140,130,.55)" stroke="#9FB9AB"/>
+        <rect x="30" y="24" width="220" height="190" rx="6" fill="#123524" stroke="#4ADE80" id="a02-p-mb"/>
+        <rect x="60" y="30" width="34" height="12" rx="2" fill="#FB7185" id="a02-p-eps"/>
+        <rect x="222" y="60" width="14" height="60" rx="2" fill="#FB7185" id="a02-p-atx"/>
+        <g id="a02-p-cool"><rect x="70" y="56" width="70" height="70" rx="8" fill="#334155" stroke="#94A3B8"/><circle cx="105" cy="91" r="26" fill="none" stroke="#CBD5E1"/><circle cx="105" cy="91" r="6" fill="#CBD5E1"/></g>
+        <g id="a02-p-ram" fill="#60A5FA"><rect x="160" y="50" width="7" height="80" rx="1"/><rect x="172" y="50" width="7" height="80" rx="1"/><rect x="184" y="50" width="7" height="80" rx="1"/><rect x="196" y="50" width="7" height="80" rx="1"/></g>
+        <g id="a02-p-gpu"><rect x="40" y="150" width="196" height="34" rx="4" fill="#4C1D95" stroke="#A78BFA"/><rect x="236" y="156" width="14" height="14" rx="2" fill="#FB7185"/></g>
+        <rect x="190" y="196" width="50" height="12" rx="2" fill="#94A3B8" id="a02-p-fp"/>
+        <g id="a02-p-sata"><rect x="270" y="40" width="70" height="44" rx="4" fill="#1E293B" stroke="#94A3B8"/><path d="M270 62 C255 62 250 120 236 130" stroke="#FACC15" stroke-width="3" fill="none"/></g>
+        <rect x="30" y="236" width="140" height="44" rx="6" fill="#3B1F25" stroke="#FB7185"/>
+        <text x="100" y="263" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" fill="#FECDD3">PSU</text>
+        <g id="a02-p-plug"><rect x="2" y="250" width="22" height="14" rx="3" fill="#FACC15"/></g>
+        <g id="a02-p-ext"><rect x="340" y="200" width="16" height="8" fill="#60A5FA"/><rect x="340" y="214" width="16" height="8" fill="#60A5FA"/><rect x="340" y="228" width="16" height="8" fill="#4ADE80"/></g>
+        <g id="a02-p-band" opacity="0"><circle cx="320" cy="270" r="12" fill="none" stroke="#4ADE80" stroke-width="3"/><path d="M308 270 H260 V250" stroke="#4ADE80" stroke-width="2" fill="none"/></g>
+        <text x="180" y="146" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" fill="#A7C7B5" id="a02-st">ishlayapti</text>
+      </svg>
+      <div>
+        <div class="a02-acts"></div>
+        <div class="a02-stat"></div>
+      </div>
+    </div>
+    <div class="a02-log" aria-live="polite">请选择第一步操作。</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm a02-rst" type="button">↻ 重新开始</button></div>
+  </div>
+
+  <h3>检查技术状况（检查）</h3>
+  <p>部件取下后，在良好的光线下（用手电筒）逐个检查。检查就是用“眼、耳、鼻和手指”来检验：外观、转动、气味和机械状况。</p>
+  <div class="table-wrap"><div class="cap">表2.2。目视和机械检查标准</div>
+  <table><thead><tr><th>对象</th><th>正常状态</th><th>故障迹象</th><th>措施</th></tr></thead><tbody>
+    <tr><td>电解电容</td><td>顶部平整，外壳完好</td><td>顶部“十字”鼓起，底部流出棕色液体，电容歪斜</td><td>维修主板（焊接）或更换；不要使用该计算机</td></tr>
+    <tr><td>主板表面和接口</td><td>颜色均匀，没有痕迹</td><td>发黑、熔化处，有焦味；接口塑料发黑</td><td>查明原因（短路、接触不良），更换部件</td></tr>
+    <tr><td>风扇</td><td>用手拨动时转动自如、平稳、转得久</td><td>转动费力、“吱吱”响、抖动、扇叶断裂</td><td>清洁；如果轴承磨损，更换风扇</td></tr>
+    <tr><td>散热器</td><td>鳍片之间通畅</td><td>灰尘“毛毡”堵住了鳍片</td><td>压缩空气、毛刷</td></tr>
+    <tr><td>Termopasta</td><td>薄而有弹性的一层</td><td>干涸、硬化、碎裂，或者根本没有</td><td>用异丙醇清除旧硅脂，涂抹新的</td></tr>
+    <tr><td>线缆</td><td>绝缘层完好，接头牢固</td><td>绝缘层开裂、导线被压扁、接头松动</td><td>更换线缆</td></tr>
+    <tr><td>RAM / 板卡触点</td><td>闪亮的金色</td><td>暗淡、有污渍、氧化</td><td>用异丙醇轻轻擦拭，晾干</td></tr>
+    <tr><td>BIOS电池（CR2032）</td><td>标称3 V，日期/时间能保存</td><td>每次开机时间和BIOS设置都会“丢失”</td><td>更换电池（用万用表测量电压）</td></tr>
+  </tbody></table></div>
+
+  <h3>检查模拟器：找出故障</h3>
+  <p>主板和部件的“特写图”中有9个对象。其中<b>有5个</b>带有故障迹象。点击可疑的对象（再次点击取消标记），然后点击“检查”。</p>
+  <div class="card" id="a02-ins">
+    <svg viewBox="0 0 520 300" class="a02-isvg" role="img" aria-label="用于检查的主板照片示意模型">
+      <rect x="4" y="4" width="512" height="292" rx="12" fill="#10301F" stroke="#3F6B54"/>
+      <g class="a02-obj" data-i="0"><rect x="20" y="20" width="110" height="80" rx="6" fill="#1A4430"/><circle cx="45" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M38 53 L52 67 M52 53 L38 67" stroke="#9CA3AF"/><circle cx="80" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M73 53 L87 67 M87 53 L73 67" stroke="#9CA3AF"/><circle cx="112" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M105 53 L119 67 M119 53 L105 67" stroke="#9CA3AF"/><text x="75" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">C1–C3</text></g>
+      <g class="a02-obj" data-i="1"><rect x="140" y="20" width="110" height="80" rx="6" fill="#1A4430"/><circle cx="165" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M158 53 L172 67 M172 53 L158 67" stroke="#9CA3AF"/><ellipse cx="200" cy="54" rx="15" ry="9" fill="#374151" stroke="#FBBF24"/><circle cx="200" cy="62" r="14" fill="#1F2937" stroke="#9CA3AF"/><path d="M190 48 Q200 38 210 48" stroke="#FBBF24" stroke-width="2" fill="none"/><path d="M196 76 Q200 86 205 78" stroke="#92400E" stroke-width="3" fill="none"/><circle cx="232" cy="60" r="14" fill="#1F2937" stroke="#9CA3AF"/><text x="195" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">C4–C6</text></g>
+      <g class="a02-obj" data-i="2"><rect x="260" y="20" width="110" height="80" rx="6" fill="#1A4430"/><rect x="275" y="35" width="80" height="45" rx="3" fill="#6B7280"/><g stroke="#4B5563"><line x1="280" y1="35" x2="280" y2="80"/><line x1="290" y1="35" x2="290" y2="80"/><line x1="300" y1="35" x2="300" y2="80"/><line x1="310" y1="35" x2="310" y2="80"/><line x1="320" y1="35" x2="320" y2="80"/><line x1="330" y1="35" x2="330" y2="80"/><line x1="340" y1="35" x2="340" y2="80"/><line x1="350" y1="35" x2="350" y2="80"/></g><text x="315" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">VRM散热片</text></g>
+      <g class="a02-obj" data-i="3"><rect x="380" y="20" width="120" height="80" rx="6" fill="#1A4430"/><rect x="395" y="32" width="90" height="50" rx="3" fill="#6B7280"/><rect x="395" y="32" width="90" height="50" rx="3" fill="#A8A29E" opacity=".85"/><path d="M398 45 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#D6D3D1" stroke-width="3" fill="none"/><path d="M398 62 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#D6D3D1" stroke-width="3" fill="none"/><text x="440" y="94" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">散热器鳍片</text></g>
+      <g class="a02-obj" data-i="4"><rect x="20" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="40" y="125" width="70" height="50" rx="4" fill="#D1D5DB"/><rect x="47" y="132" width="56" height="36" rx="3" fill="#9CA3AF"/><text x="75" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">CPU顶盖</text><g fill="#E7E5E4"><circle cx="58" cy="142" r="3"/><circle cx="75" cy="150" r="4"/><circle cx="92" cy="140" r="3"/><circle cx="66" cy="160" r="2.5"/></g></g>
+      <g class="a02-obj" data-i="5"><rect x="140" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="160" y="125" width="70" height="38" rx="3" fill="#F5F5F4"/><g fill="#57534E"><rect x="166" y="131" width="6" height="6"/><rect x="176" y="131" width="6" height="6"/><rect x="186" y="131" width="6" height="6"/><rect x="196" y="131" width="6" height="6"/><rect x="206" y="131" width="6" height="6"/><rect x="216" y="131" width="6" height="6"/><rect x="166" y="149" width="6" height="6"/><rect x="176" y="149" width="6" height="6"/><rect x="186" y="149" width="6" height="6"/><rect x="196" y="149" width="6" height="6"/><rect x="206" y="149" width="6" height="6"/><rect x="216" y="149" width="6" height="6"/></g><text x="195" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">24-pin接口</text></g>
+      <g class="a02-obj" data-i="6"><rect x="260" y="110" width="110" height="80" rx="6" fill="#1A4430"/><rect x="275" y="125" width="80" height="38" rx="3" fill="#F5F5F4"/><g fill="#57534E"><rect x="282" y="135" width="8" height="8"/><rect x="295" y="135" width="8" height="8"/><rect x="308" y="135" width="8" height="8"/><rect x="321" y="135" width="8" height="8"/></g><ellipse cx="338" cy="145" rx="14" ry="11" fill="#292524" opacity=".9"/><ellipse cx="336" cy="146" rx="7" ry="5" fill="#78350F"/><text x="315" y="184" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">8-pin EPS</text></g>
+      <g class="a02-obj" data-i="7"><rect x="380" y="110" width="120" height="80" rx="6" fill="#1A4430"/><circle cx="440" cy="148" r="30" fill="#1F2937" stroke="#9CA3AF"/><g fill="#6B7280"><path d="M440 148 L440 120 Q452 128 446 146 Z"/><path d="M440 148 L466 158 Q458 170 444 152 Z"/><path d="M440 148 L418 166 Q412 152 436 146 Z"/><path d="M440 148 L413 136 Q421 124 438 144 Z" opacity=".25"/></g><circle cx="440" cy="148" r="7" fill="#9CA3AF"/><text x="440" y="186" text-anchor="middle" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">机箱风扇</text></g>
+      <g class="a02-obj" data-i="8"><rect x="20" y="200" width="480" height="80" rx="6" fill="#1A4430"/><g fill="#60A5FA"><rect x="40" y="220" width="200" height="14" rx="2"/><rect x="40" y="244" width="200" height="14" rx="2"/></g><g fill="#FACC15"><rect x="40" y="232" width="200" height="3"/><rect x="40" y="256" width="200" height="3"/></g><circle cx="320" cy="240" r="20" fill="#D1D5DB" stroke="#6B7280"/><text x="320" y="244" text-anchor="middle" font-size="9" fill="#111" font-family="Fira Code,monospace">CR2032</text><text x="410" y="244" font-size="10" fill="#A7C7B5" font-family="Fira Code,monospace">RAM、电池</text></g>
+    </svg>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a02-ichk" type="button">:ik-tekshir: 检查</button><button class="btn sm a02-irst" type="button">↻ 清除</button></div>
+    <div class="fb a02-ifb"></div>
+  </div>
+
+  <h3>示例任务2。预防性清洁</h3>
+  <ol class="steps">
+    <li><div class="st-title">场地与顺序</div><p>尽量在室外或通风的地方清洁——会扬起灰尘。用手指或小棍按住风扇扇叶。</p></li>
+    <li><div class="st-title">自上而下</div><p>先清洁顶部风扇和散热器，然后是显卡，最后是机箱底部和前部滤网。用压缩空气短促“点吹”，距离10–15厘米；罐体保持竖直。</p></li>
+    <li><div class="st-title">毛刷和吸尘器</div><p>用软毛刷把灰尘扫起。不要把普通家用吸尘器的管口靠近主板——它会产生静电；只能用于机箱底部和滤网。</p></li>
+    <li><div class="st-title">导热硅脂（需要时）</div><p>用蘸有异丙醇的超细纤维布擦去处理器顶盖和散热器底座上的旧硅脂，晾干。在中心挤上<b>豌豆大小</b>的新硅脂——散热器的压力会自己把它摊开。硅脂不是越多越好。</p></li>
+    <li><div class="st-title">滤网与线缆</div><p>取出前部和底部的防尘滤网，能水洗的就清洗，并完全晾干。用扎线带把线缆捆好，使其不阻挡气流。</p></li>
+  </ol>
+
+  <h3>示例任务3。重新组装与开机</h3>
+  <ol class="steps">
+    <li><div class="st-title">倒序</div><p>组装与拆卸相反：主板（如果拆下过）→ 散热器 → RAM → 显卡 → 电源线和信号线。对照照片插好每个接头。</p></li>
+    <li><div class="st-title">散热器与导热硅脂</div><p>按对角线顺序，每次拧一点，把散热器螺丝拧到底（但不要过紧）。把风扇线接到<b>CPU_FAN</b>——如果接到别的接口，BIOS可能提示“CPU Fan Error”。</p></li>
+    <li><div class="st-title">电源接口</div><p>24-pin ATX的卡扣必须“咔哒”一声到位。别忘了8-pin EPS——没有它，系统通常无法启动。检查显卡电源线是否完全插入。</p></li>
+    <li><div class="st-title">“不装侧板”的首次启动</div><p>经老师检查后，不盖侧板，接上显示器和键盘开机。观察所有风扇是否转动、POST是否通过（徽标或BIOS）。</p></li>
+    <li><div class="st-title">比较</div><p>把BIOS中的处理器、内存容量和硬盘列表与工作开始时的照片对比。Windows启动后，评估温度和噪音，然后盖上侧板。</p></li>
+  </ol>
+
+  <h3>测试：先预测，再验证</h3>
+  <div class="w-trials" data-title="说出组装错误的后果"><script type="application/json">
+  [{"t":"被遗忘的8-pin EPS","task":"<p>一名学生接上了24-pin，却忘了处理器供电接口（8-pin EPS）。按下了Power键。</p>","predict":{"q":"最可能的结果是什么？","o":["一切运行正常","风扇可能转动，但POST不通过，也没有画面","计算机开机后立刻烧毁","只有USB不能用"],"a":1},"result":"POST不通过，屏幕是黑的","why":"处理器的电压来自EPS接口。没有它就无法启动，而主板仍可能让风扇转起来。","more":"现代主板上调试LED（CPU）会一直亮着——这也是一个提示。"},
+   {"t":"散热器没接在CPU_FAN上","task":"<p>散热器风扇接到了旁边的SYS_FAN（CHA_FAN）接口。</p>","predict":{"q":"开机时会发生什么？","o":["计算机完全不开机","许多BIOS会弹出“CPU Fan Error”警告","处理器立即烧毁","没有任何区别，也不可能有"],"a":1},"result":"“CPU Fan Error”警告","why":"BIOS CPU_FAN dagi aylanishni nazorat qiladi va u yerda 0 RPM ni ko‘rib ogohlantiradi; ventilyator boshqa ulagichda boshqa egri chiziq bilan boshqariladi.","more":"正确的是CPU_FAN（第二个风扇用CPU_OPT）。"},
+   {"t":"RAM没有插到底","task":"<p>内存条一端扣上了，另一端还略微翘在插槽外。</p>","predict":{"q":"Natija?","o":["内存容量翻倍","可能没有画面，可能发出报警声，或DRAM指示灯亮起","只是没有声音","没有任何影响"],"a":1},"result":"POST在内存阶段停住","why":"一部分触点没有接通——控制器识别不到该内存条。","more":"两端均匀按压内存条，让两个卡扣都“咔哒”一声扣上。"},
+   {"t":"PWR_SW连线接反","task":"<p>前面板的Power按钮线（PWR_SW，2 pin）极性接反了。</p>","predict":{"q":"Kompyuter yonadimi?","o":["会，能开机——按钮只是普通触点，极性无关紧要","不会，主板会烧毁","只有Reset能用","只有LED会亮"],"a":0},"result":"Yonadi","why":"PWR_SW和RESET_SW是普通的短接按钮，没有极性。只有LED（PWR_LED+/−、HDD_LED+/−）才讲究极性。","more":"LED接反不会亮，但通常不会损坏——翻转过来就行。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
+  <p class="lead-p">7个任务：顺序、安全、工具和实际操作。可自动检查的任务会计入结果面板。</p>
+
+  <h3>任务1。完整拆卸顺序</h3>
+  <div class="w-order" data-title="把步骤排成正确的顺序"><script type="application/json">
+  ["通过操作系统关机，并把PSU开关拨到0","拔掉电源线，按住Power键5–10秒","戴上防静电手环，夹到机箱金属上","取下侧板，并给连接情况拍照","拔下显卡电源线，取出显卡","从CPU_FAN拔下散热器线缆，按对角线顺序松开并取下散热器","拔下24-pin、8-pin、SATA和前面板线缆","拧下主板螺丝，取出主板"]
+  </script></div>
+
+  <h3>任务2。重新组装顺序</h3>
+  <div class="w-order" data-title="组装与开机"><script type="application/json">
+  ["检查铜柱（standoff）和I/O挡板是否在位","把主板放在铜柱上，拧紧螺丝","涂上导热硅脂，按对角线顺序固定散热器，并接到CPU_FAN","把RAM内存条装入推荐的插槽，直到卡扣“咔哒”扣上","把显卡装入PCIe x16插槽，拧上螺丝并接上电源线","接上24-pin、8-pin EPS、SATA和前面板线缆","不装侧板进行首次启动，并观察POST","把BIOS中的部件与基准状态对比，然后盖上侧板"]
+  </script></div>
+
+  <h3>任务3。工具及其用途</h3>
+  <div class="w-match" data-title="把工具与其用途配对"><script type="application/json">
+  [["Antistatik bilaguzuk","使人体与机箱的电位相等"],["PH2十字螺丝刀","拧机箱、PSU和硬盘的螺丝"],["压缩空气罐","吹除散热器和风扇上的灰尘"],["Izopropil spirt (90%+)","清除旧导热硅脂和触点污物"],["带分格的螺丝盒","按部件分开存放螺丝"],["Multimetr","测量CR2032电池和电压"],["扎线带","整理线缆，使其不阻挡气流"]]
+  </script></div>
+
+  <h3>任务4。安全情景</h3>
+  <div class="w-quiz" data-title="电气安全与ESD"><script type="application/json">
+  [{"q":"没有防静电手环。最正确的做法是什么？","o":["工作开始时以及取出每个部件之前，先触摸机箱未喷漆的金属","戴橡胶手套工作","坐在地毯上工作","根本不开始工作"],"a":0,"e":"这能使人体与机箱的电位相等。而地毯和化纤恰恰相反，会产生静电。"},
+   {"q":"电源散发出焦味。你怎么做？","o":["Kompyuterni o‘chirib, tarmoqdan uzish; PSU ni ochmasdan almashtirishni tavsiya qilish","打开PSU外壳检查电容","继续使用","关掉风扇"],"a":0,"e":"PSU内部储存着高压——打开它很危险。损坏的PSU应当更换。"},
+   {"q":"用压缩空气清洁风扇时应该怎么做？","o":["用手指或小棍按住扇叶","让风扇以最高转速转动","把罐体倒过来拿","打开计算机"],"a":0,"e":"自由转动的风扇会超速，轴承受损，并且会产生电压。"},
+   {"q":"取下的RAM内存条暂时放在哪里？","o":["防静电袋或防静电垫上","羊毛毛衣上","金属桌面上，触点朝下","Polietilen xaltachaga"],"a":0,"e":"普通聚乙烯和羊毛会积聚静电。"},
+   {"q":"打开机箱之前，最先做什么？","o":["通过操作系统关机，把PSU开关拨到0，并拔下电源线","拧下侧板螺丝","Videokartani sug‘urish","Termopastani tayyorlash"],"a":0,"e":"带电时不进行任何内部操作。"}]
+  </script></div>
+
+  <h3>任务5。对还是错？</h3>
+  <div class="w-tf" data-title="维修误区"><script type="application/json">
+  [{"s":"导热硅脂涂得越多，散热越好。","a":false,"e":"硅脂只是填充微小缝隙。涂层太厚会增大热阻，还会向四周溢出。"},
+   {"s":"散热器螺丝应当按对角线顺序轮流拧紧。","a":true,"e":"压力会均匀分布在处理器表面，散热器不会歪斜。"},
+   {"s":"拔线缆时，拉导线比拉接头更安全。","a":false,"e":"拉导线时，触点会从接头里脱出或导线被拉断。一定要按住卡扣，拉接头。"},
+   {"s":"带有鼓包电容的主板，清洁后可以继续使用。","a":false,"e":"这样的电容已无法履行功能——系统运行不稳定，还可能出现更严重的故障。需要维修或更换。"},
+   {"s":"重新组装后不装侧板进行首次启动，便于观察风扇和指示灯。","a":true,"e":"如果有问题，你可以马上排除，不必再次打开侧板。"}]
+  </script></div>
+
+  <h3>任务6。从现象到原因</h3>
+  <div class="w-match" data-title="组装后的现象 → 可能的原因"><script type="application/json">
+  [["什么都不亮，风扇也不转","PSU开关在0，或PWR_SW没有连接"],["风扇转动，没有画面，DRAM指示灯亮","RAM没有插到底"],["出现“CPU Fan Error”提示","散热器没有接到CPU_FAN"],["显示器显示“No signal”，有独立显卡","显示器线接在主板的视频输出口上"],["BIOS里看不到硬盘","SATA数据线或电源线没有连接"],["几秒钟后自动关机","散热器安装不当——处理器很快过热，保护机制动作"]]
+  </script></div>
+
+  <h3>任务7。在真实主机上的实际操作</h3>
+  <ul class="checklist">
+    <li data-pts="1">我完成了安全措施（断电、释放残余电荷、手环），并向老师展示了</li>
+    <li data-pts="1">拆卸前我给所有连接拍了照</li>
+    <li data-pts="1">我按正确顺序取出了显卡、RAM和散热器，并按部件分开了螺丝</li>
+    <li data-pts="1">我填写了检查记录表（至少8个对象）</li>
+    <li data-pts="1">我完成了预防性清洁（散热器、风扇、滤网）</li>
+    <li data-pts="1">我组装好了主机，POST通过，BIOS中的部件与基准状态一致</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="常见错误" data-sub="注意">
+  <h2>常见错误</h2>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
+    <tr><td>接着电源线打开机箱（PSU开关也开着）</td><td>主板处于“待机”电压下；拔出部件时会短路</td><td>断开电源 + 按住Power键</td></tr>
+    <tr><td>用力硬拽散热器</td><td>AM4处理器连同散热器一起被拔出，针脚弯曲</td><td>先加热硅脂，轻轻扭转取下散热器</td></tr>
+    <tr><td>把螺丝混在一起</td><td>长螺丝可能刺穿并损坏硬盘或主板</td><td>每个部件的螺丝放在单独的容器里，并贴上标签</td></tr>
+    <tr><td>不给连接拍照</td><td>前面板和风扇接口接错</td><td>打开后的第一件事——拍照</td></tr>
+    <tr><td>安装主板时没有铜柱或多装了一个铜柱</td><td>主板碰到机箱或多余的铜柱，造成短路</td><td>铜柱只装在主板孔位的对面</td></tr>
+    <tr><td>没有打开插槽卡扣就拔显卡</td><td>插槽或显卡触点损坏</td><td>按下卡扣，均匀地把显卡拔出</td></tr>
+    <tr><td>用家用吸尘器去碰主板</td><td>静电，细小零件被吸走</td><td>压缩空气和毛刷；吸尘器——只用于机箱底部</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="项目">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level：“装好了，但不能用”——诊断游戏</h3>
+    <p>三位不同的客户自己清洁并重新组装了电脑，带着问题找上门来。每种情况下，先选择<b>检查项目</b>（每项都要花时间），再给出<b>诊断</b>。目标：诊断正确，用时尽量少。<span class="xp">+50 XP</span></p>
+    <div class="card" id="a02-boss">
+      <div class="a02-bh"></div>
+      <div class="a02-bc"></div>
+      <div class="a02-bo"></div>
+      <div class="a02-bd"></div>
+      <div class="fb a02-bfb"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm a02-bnext" type="button">下一个案例 →</button></div>
+    </div>
+  </div>
+<style>
+#a02-sim .a02-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+#a02-sim .a02-svg{width:100%;height:auto;border-radius:12px}
+#a02-sim .a02-acts{display:flex;flex-direction:column;gap:6px}
+#a02-sim .a02-acts button{text-align:left;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .86rem var(--f-body);cursor:pointer}
+#a02-sim .a02-acts button:hover{border-color:var(--accent)}
+#a02-sim .a02-acts button.done{opacity:.45;text-decoration:line-through;cursor:default}
+#a02-sim .a02-stat{margin-top:8px;font:600 .88rem var(--f-mono);color:var(--text-2)}
+#a02-sim .a02-log{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.92rem;min-height:44px}
+#a02-sim .a02-log.bad{border:1px solid var(--bad)}
+#a02-sim .a02-log.ok{border:1px solid var(--ok)}
+#a02-sim svg g,#a02-sim svg rect{transition:opacity .35s}
+#a02-ins .a02-isvg{width:100%;height:auto}
+#a02-ins .a02-obj{cursor:pointer}
+#a02-ins .a02-obj>rect:first-child{stroke:transparent;stroke-width:3}
+#a02-ins .a02-obj.sel>rect:first-child{stroke:#FACC15}
+#a02-ins .a02-obj.hit>rect:first-child{stroke:#34D399}
+#a02-ins .a02-obj.miss>rect:first-child{stroke:#FB7185}
+#a02-boss .a02-bh{font:700 .95rem var(--f-mono);color:var(--accent)}
+#a02-boss .a02-bc{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+#a02-boss .a02-bo,#a02-boss .a02-bd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#a02-boss .a02-res{display:block;width:100%;font-size:.9rem;padding:4px 0 4px 10px;border-left:3px solid var(--accent);margin:3px 0}
+@media (max-width:640px){#a02-sim .a02-g{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
+  function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
+  /* ---------- Ajratish simulyatori ---------- */
+  var A=[
+    {k:'os',t:"通过Windows关机（Shut down）",need:[],hide:[],st:"o‘chirildi"},
+    {k:'ext',t:"拔下外部线缆（显示器、USB、LAN）",need:['os'],hide:['a02-p-ext'],why:{os:"计算机还在运行——先通过操作系统关机，否则可能丢失数据并损坏硬盘。"}},
+    {k:'psu',t:"把PSU开关拨到0，并拔下电源线",need:['os'],hide:['a02-p-plug'],why:{os:"给运行中的计算机断电——有数据丢失和文件系统损坏的风险。"}},
+    {k:'dis',t:"按住Power键5–10秒（残余电荷）",need:['psu'],hide:[],why:{psu:"先断开电源——接着电源线时，按钮会让计算机重新开机。"}},
+    {k:'band',t:"戴上防静电手环并连接到机箱",need:['psu'],show:['a02-p-band'],why:{psu:"在接通电源的计算机内部做准备工作很危险——先断电。"}},
+    {k:'cov',t:"取下侧板",need:['psu','ext'],hide:['a02-p-cover'],why:{psu:"机箱内有“待机”电压——先断开电源。",ext:"带着外部线缆翻转、平放主机——接口可能会损坏。"}},
+    {k:'foto',t:"用手机给连接拍照",need:['cov'],hide:[],why:{cov:"侧板还盖着——现在什么都拍不到。"}},
+    {k:'gpuw',t:"拔下显卡电源线",need:['cov','band','dis'],hide:[],why:{cov:"侧板还没有取下。",band:"没有ESD防护——先戴上手环。",dis:"残余电荷还没有释放——按住Power键。"}},
+    {k:'gpu',t:"拧下显卡螺丝，按下插槽卡扣，取出显卡",need:['gpuw'],hide:['a02-p-gpu'],why:{gpuw:"显卡还连着电源线——先拔掉线缆，否则接口会损坏。"}},
+    {k:'ram',t:"打开RAM卡扣，取出内存条",need:['cov','band','dis'],hide:['a02-p-ram'],why:{cov:"侧板还没有取下。",band:"没有ESD防护——RAM对静电放电非常敏感。",dis:"残余电荷还没有释放。"}},
+    {k:'fan',t:"从CPU_FAN拔下散热器线缆",need:['cov','band'],hide:[],why:{cov:"侧板还没有取下。",band:"没有ESD防护。"}},
+    {k:'cool',t:"按对角线顺序松开散热器螺丝，取下散热器",need:['fan'],hide:['a02-p-cool'],why:{fan:"散热器还连在CPU_FAN上——导线会被扯断，或接口会损坏。"}},
+    {k:'pwr',t:"拔下24-pin ATX和8-pin EPS线缆",need:['cov','band','dis'],hide:['a02-p-atx','a02-p-eps'],why:{cov:"侧板还没有取下。",band:"没有ESD防护。",dis:"残余电荷还没有释放。"}},
+    {k:'sig',t:"拔下SATA和前面板线缆",need:['foto'],hide:['a02-p-sata','a02-p-fp'],why:{foto:"前面板和SATA连接还没有拍照——组装时你会搞混。"}},
+    {k:'mb',t:"拧下主板螺丝，取出主板",need:['gpu','cool','pwr','sig','ram'],hide:['a02-p-mb'],why:{gpu:"显卡还在主板上——它妨碍取出主板。",cool:"散热器还装着——主板可能被沉重的散热器压弯。",pwr:"电源线还连着。",sig:"SATA/前面板连线还连着。",ram:"RAM内存条还在插槽里——搬运时可能损坏。"}}
+  ];
+  var sim=document.getElementById('a02-sim');
+  if(sim){
+    var acts=sim.querySelector('.a02-acts'), log=sim.querySelector('.a02-log'), stat=sim.querySelector('.a02-stat'), done={}, err=0, n=0, btns={};
+    function sh(id,v){ var e=document.getElementById(id); if(e) e.style.opacity=v; }
+    function upd(){ stat.textContent='Bajarildi: '+n+' / '+A.length+'   Xatolar: '+err; }
+    function reset(){ done={}; err=0; n=0; A.forEach(function(a){ (a.hide||[]).forEach(function(i){sh(i,1);}); (a.show||[]).forEach(function(i){sh(i,0);}); btns[a.k].classList.remove('done'); }); var st=document.getElementById('a02-st'); if(st) st.textContent='ishlayapti'; log.className='a02-log'; log.textContent='请选择第一步操作。'; upd(); }
+    var order=A.slice(); for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+    order.forEach(function(a){
+      var b=el('button','',a.t); b.type='button'; btns[a.k]=b; acts.appendChild(b);
+      b.addEventListener('click',function(){
+        if(done[a.k]) return;
+        var miss=a.need.filter(function(k){return !done[k];});
+        if(miss.length){ err++; log.className='a02-log bad'; log.innerHTML=':ik-xato: <b>Xato tartib.</b> '+a.why[miss[0]]; upd(); return; }
+        done[a.k]=1; n++; b.classList.add('done'); (a.hide||[]).forEach(function(i){sh(i,0.08);}); (a.show||[]).forEach(function(i){sh(i,1);});
+        if(a.k==='os'){ var st=document.getElementById('a02-st'); if(st) st.textContent='o‘chirilgan'; }
+        log.className='a02-log ok'; log.innerHTML=':ik-ok: '+a.t+' — bajarildi.'; upd();
+        if(n===A.length){ log.innerHTML=':ik-kubok: Blok to‘liq ajratildi! Xatolar soni: <b>'+err+'</b>. '+(err===0?'完美——就像经验丰富的技师。':'分析你的错误，通过“↻ 重来”做到0错误。'); score('a02-sim',Math.max(0,A.length-err),A.length,'Ajratish simulyatori'); }
+      });
+    });
+    sim.querySelector('.a02-rst').addEventListener('click',reset); upd();
+  }
+  /* ---------- Inspeksiya ---------- */
+  var BAD=[1,3,4,6,7], TXT=["电容C1–C3正常：顶部平整。","电容C5鼓起，底部流出了电解液——需要维修或更换。","VRM散热片干净——鳍片通畅。","散热器鳍片被灰尘“毛毡”盖住——需要清洁。","处理器顶盖上的导热硅脂已干涸碎裂——需要更换。","24-pin接口正常：触点干净，塑料完好。","8-pin EPS ulagichida kuygan, qoraygan joy — yomon kontakt yoki ortiqcha yuklama; kabel va ulagich tekshiriladi.","有一片风扇扇叶断裂——是振动和噪音的来源，需要更换。","RAM和CR2032电池外观正常（电池电压需要用万用表测量）。"];
+  var ins=document.getElementById('a02-ins');
+  if(ins){
+    var objs=[].slice.call(ins.querySelectorAll('.a02-obj')), ifb=ins.querySelector('.a02-ifb');
+    objs.forEach(function(o){ o.addEventListener('click',function(){ o.classList.remove('hit','miss'); o.classList.toggle('sel'); }); o.setAttribute('tabindex','0'); o.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o.classList.toggle('sel'); } }); });
+    ins.querySelector('.a02-ichk').addEventListener('click',function(){
+      var g=0, msg=[];
+      objs.forEach(function(o){ var i=+o.dataset.i, b=BAD.indexOf(i)>=0, s=o.classList.contains('sel'); o.classList.remove('hit','miss'); if(b===s) g++; if(b){ o.classList.add(s?'hit':'miss'); msg.push((s?'✓ ':'✗ (o‘tkazib yuborildi) ')+TXT[i]); } else if(s){ o.classList.add('miss'); msg.push('✗（误标了正常对象） '+TXT[i]); } });
+      ifb.className='fb a02-ifb show '+(g===objs.length?'ok':'no');
+      ifb.innerHTML='<b>'+(g===objs.length?':ik-ok: Inspeksiya aniq!':':ik-xato: To‘g‘ri baholangan: '+g+' / '+objs.length)+'</b><br>'+msg.join('<br>');
+      score('a02-ins',g,objs.length,'检查：找出故障');
+    });
+    ins.querySelector('.a02-irst').addEventListener('click',function(){ objs.forEach(function(o){o.classList.remove('sel','hit','miss');}); ifb.className='fb a02-ifb'; });
+  }
+  /* ---------- Boss: tashxis o‘yini ---------- */
+  var CASES=[
+    {s:"“我按Power键——没有任何反应。风扇不转，灯也不亮。”清洁时拔下了前面板的线，然后“大概”地插了回去。",
+     c:[["插座和线缆",2,"线缆已插好，插座有电（别的设备能用）。"],["PSU背面开关",1,"Tugma «I» holatida."],["主板上的待机指示灯",1,"板上的小LED亮着——PSU的待机电压正常。"],["F_PANEL连接（对照说明书）",3,"PWR_SW的线向左错了一个针脚，接到了RESET那一排。"],["取出处理器查看",15,"处理器在位，针脚完好。（这项检查是多余的。）"]],
+     d:["PWR_SW接到了错误的针脚上","电源烧毁","Protsessor nosoz","RAM o‘rnatilmagan"],a:0},
+    {s:"“电脑能开机，风扇也转，但显示器显示‘No signal’。清洁之前一切正常。”",
+     c:[["显示器线接在哪里",1,"线接在显卡的HDMI口上——正确。"],["主板调试LED",1,"“DRAM”指示灯亮红色。"],["RAM内存条的状况",3,"第二条内存的一个卡扣没有扣上，内存条插歪了。"],["把显卡换到另一个插槽",10,"结果没有变化。（多余的检查。）"],["更换PSU",20,"结果没有变化。（多余且昂贵的检查。）"]],
+     d:["RAM内存条没有插到底","Videokarta kuygan","Monitor nosoz","BIOS被清除"],a:0},
+    {s:"“开机后能走到Windows徽标，10–20秒后自己关机。我换过导热硅脂了。”",
+     c:[["BIOS中的CPU温度",2,"温度在几秒内就升到95 °C以上。"],["散热器风扇转动",1,"风扇在转，已接到CPU_FAN。"],["Kuler o‘rnatilishi",5,"散热器底座上的出厂保护膜没撕掉，还有一颗螺丝是松的。"],["Diskni tekshirish",10,"硬盘正常。（多余的检查。）"],["重装操作系统",40,"问题没有变化——关机在操作系统之前就已发生。（多余。）"]],
+     d:["散热器安装不当——过热保护在起作用","Windows buzilgan","Disk nosoz","RAM频率不正确"],a:0}
+  ];
+  var bw=document.getElementById('a02-boss');
+  if(bw){
+    var ci=0, t=0, total=0, okN=0, answered=[], hh=bw.querySelector('.a02-bh'), hc=bw.querySelector('.a02-bc'), ho=bw.querySelector('.a02-bo'), hd=bw.querySelector('.a02-bd'), bfb=bw.querySelector('.a02-bfb');
+    function load(){
+      var C=CASES[ci]; t=0; hh.textContent=(ci+1)+'-holat / '+CASES.length+'   用时：0分钟'; hc.innerHTML='<b>Shikoyat:</b> '+C.s; ho.innerHTML='<b style="width:100%">Tekshiruvlar:</b>'; hd.innerHTML='<b style="width:100%">Tashxis:</b>'; bfb.className='fb a02-bfb';
+      C.c.forEach(function(x){ var b=el('button','btn sm',x[0]+' ('+x[1]+' daq.)'); b.type='button'; b.addEventListener('click',function(){ if(b.disabled) return; b.disabled=true; t+=x[1]; hh.textContent=(ci+1)+'-holat / '+CASES.length+'   Sarflangan vaqt: '+t+' daqiqa'; ho.appendChild(el('span','a02-res','<b>'+x[0]+':</b> '+x[2])); }); ho.appendChild(b); });
+      var opts=C.d.map(function(d,i){return [d,i];}).sort(function(){return Math.random()-.5;});
+      opts.forEach(function(o){ var b=el('button','btn sm',o[0]); b.type='button'; b.addEventListener('click',function(){ if(answered[ci]!=null) return; var ok=o[1]===C.a; answered[ci]=ok; if(ok) okN++; total+=t;
+        bfb.className='fb a02-bfb show '+(ok?'ok':'no');
+        bfb.innerHTML=ok?(':ik-ok: To‘g‘ri tashxis! Sarflangan vaqt: '+t+' daqiqa. '+(t<=6?'非常高效——先做简单快速的检查。':'正确，但本可以更快：先做便宜又快的检查。')):(':ik-xato: Noto‘g‘ri. To‘g‘ri tashxis: <b>'+C.d[C.a]+'</b>. Tekshiruv natijalarini qayta o‘qing.');
+        if(Object.keys(answered).length===CASES.length) score('a02-boss',okN,CASES.length,'Boss：诊断游戏');
+      }); hd.appendChild(b); });
+    }
+    bw.querySelector('.a02-bnext').addEventListener('click',function(){ ci=(ci+1)%CASES.length; load(); });
+    load();
+  }
+})();
+</script>
+</section>
+
+<section class="sec" data-toc="巩固" data-sub="练习">
+  <h2>巩固</h2>
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  [{"q":"拔掉电源线后按住Power键的目的是什么？","o":["释放残余电荷","清除BIOS","Ventilyatorlarni tekshirish","Diskni to‘xtatish"],"a":0,"e":"电容中剩余的能量通过主板电路消耗掉。"},
+   {"q":"拆卸时为什么最后才取下主板？","o":["其他部件都装在它上面或连接着它","U eng yengil","U eng arzon","没有规定，任何时候都行"],"a":0,"e":"显卡、散热器、RAM和线缆都在主板上。"},
+   {"q":"电解电容鼓包的迹象是什么？","o":["顶部鼓起，底部流出液体","Rangi yashil","旁边写着字母","它是热的"],"a":0,"e":"鼓起的“十字”和流出的电解液——是明显的故障。"},
+   {"q":"导热硅脂涂多少（中心一滴法）？","o":["No‘xatdek","在整个顶盖上涂一厚层","完全不需要","大约散热器底座的一半"],"a":0,"e":"散热器的压力会把少量硅脂摊成薄层。"},
+   {"q":"重新组装后的首次启动怎么进行？","o":["不装侧板，观察风扇和POST","盖好侧板，立刻运行游戏","Monitorni ulamasdan","让PSU开关保持在0"],"a":0,"e":"如果有问题，你能立即发现并排除。"}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="复习题" data-sub="问答">
+  <h2>复习题</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>打开机箱之前要采取哪些电气安全措施？</summary><p>通过操作系统关机，把PSU开关拨到0，拔下电源线，按住Power键5–10秒释放残余电荷；避免湿手和液体。</p></details>
+    <details class="qa"><summary>什么是ESD，如何防护？</summary><p>静电放电——人体上积聚的电荷转移到设备上。防护措施：防静电手环和垫子、触摸机箱金属、握住主板边缘、防静电袋、避免化纤衣物和地毯。</p></details>
+    <details class="qa"><summary>为什么禁止打开电源？</summary><p>其内部的高压电容在断电后仍可能保留危险电荷。PSU在维修层面不修理——直接更换。</p></details>
+    <details class="qa"><summary>请说出主机的拆卸顺序。</summary><p>关机并断开电源 → 残余电荷 → ESD防护 → 侧板 → 拍照 → 显卡 → RAM → 散热器 → 电源线和信号线 →（如需要）主板。</p></details>
+    <details class="qa"><summary>取下散热器时需要哪些预防措施？</summary><p>先拔下CPU_FAN线缆，按对角线顺序松开螺丝，粘住的散热器轻轻扭转；在AM4系统上不要用力，以免处理器连同散热器被拔出。</p></details>
+    <details class="qa"><summary>目视检查时要找哪些故障迹象？</summary><p>鼓包或漏液的电容、烧焦发黑之处、被灰尘堵塞的散热器、干涸的导热硅脂、断裂或转动不灵的风扇、受损的线缆、氧化的触点。</p></details>
+    <details class="qa"><summary>预防性清洁按什么顺序进行？</summary><p>自上而下：风扇和散热器（按住扇叶）、显卡、机箱底部和滤网；压缩空气罐保持竖直，短促吹气；需要时更换导热硅脂。</p></details>
+    <details class="qa"><summary>组装后计算机不开机，你首先检查什么？</summary><p>从简单到复杂：插座和线缆、PSU开关、主板待机指示灯、F_PANEL（PWR_SW）连接、24-pin和8-pin EPS、RAM是否插好、调试LED。</p></details>
+    <details class="qa"><summary>为什么需要记录工作过程？</summary><p>照片有助于正确组装；检查记录表和报告向客户展示已完成的工作，成为后续维护的历史记录，并在保修纠纷中作为证据。</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="自主学习" data-sub="任务">
+  <h2>自主学习</h2>
+  <p>课程大纲中的自主学习主题：<b>“主机的内部结构与主要部件”</b>（4学时）。请按你的题目准备一份3–5页的分析报告：示意图（自己绘制）、部件表和维护建议。</p>
+  <div class="w-variant" data-title="个人任务"><script type="application/json">
+  ["比较ATX、Micro-ATX和Mini-ITX机箱的内部结构：部件布局、气流、维护便利性。",
+   "Ofis kompyuteri (integratsiyalashgan grafika) va o‘yin kompyuteri (diskret videokarta) ichki tuzilishini solishtiring; har birining profilaktika rejasi.",
+   "Korpusdagi havo oqimi: kirish va chiqish ventilyatorlari, musbat va manfiy bosim; o‘z kompyuteringiz sxemasini chizing va baholang.",
+   "电源引出的线缆（24-pin、EPS、PCIe、SATA、Molex）：每种的用途、连接位置和安全要求。",
+   "前面板接口（PWR_SW、RESET_SW、PWR_LED、HDD_LED、USB、HD_AUDIO）：比较两个不同厂商主板说明书中的示意图。",
+   "灰尘对主机的影响：主要积聚在哪些部位、对发热的影响、关于预防周期的建议（家庭、办公室、生产车间）。",
+   "ESD：静电荷如何产生，维修室的ESD防护手段（垫子、手环、湿度、衣物）。",
+   "Noutbuk va sistemali blokni ajratishning farqlari: yashirin vintlar, plastik qulflar, shleyflar; noutbukka xizmat ko‘rsatishdagi asosiy xavflar.",
+   "一体机（all-in-one）的内部结构及其维护特点。",
+   "为机房（20–30台计算机）制定年度预防性维护计划：周期、工作清单、所需材料。",
+   "Termopasta va termoprokladkalar: turlari, xususiyatlari, qachon va qanday almashtiriladi; videokartaga xizmat ko‘rsatishdagi ehtiyot choralari.",
+   "为主机设计“检查记录表”模板（至少12个对象、状态标准），并在一台真实的计算机上试用。"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
+  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>主题阐述完整准确，有自己绘制的示意图</td><td>2</td></tr>
+    <tr><td>部件表和技术数据准确</td><td>1</td></tr>
+    <tr><td>关于安全和维护的建议有依据</td><td>1</td></tr>
+    <tr><td>注明了资料来源，格式符合要求</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="小结" data-sub="总结">
+  <h2>小结</h2>
+  <div class="takeaways">
+    <div><b>先断电</b>关机、PSU开关拨到0、拔掉电源线、释放残余电荷——再拿螺丝刀。</div>
+    <div><b>ESD——看不见的敌人</b>手环、垫子、握住主板边缘、防静电袋。</div>
+    <div><b>依赖顺序</b>挡路的部件先拆；主板——最后。</div>
+    <div><b>照片与标签</b>每个连接都拍照，每个部件的螺丝放在单独的容器里。</div>
+    <div><b>检查</b>电容、烧焦痕迹、灰尘、导热硅脂、风扇、线缆。</div>
+    <div><b>PSU不能打开</b>只从外部清洁；损坏就更换。</div>
+    <div><b>组装——倒序</b>CPU_FAN、8-pin EPS、RAM卡扣——最容易被遗忘。</div>
+    <div><b>首次启动不装侧板</b>把POST、风扇和BIOS中的部件与基准状态对比。</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>你的本课成绩</h2>
+  <p style="color:var(--text-2);margin:0">成绩保存在此浏览器中。请阅读所有章节，完成练习和任务。</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>我的笔记</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
+</section>
+<nav class="pager"><a class="prev" href="01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"><small>← 上一课</small><b>实验课 1. 识别计算机设备并评估其技术状态（以CPU-Z程序为例）</b></a><a class="next" href="03_Anakart_Motherboard_da_joylashgan_PORTlar.html"><small>下一课 →</small><b>实验课 3. 主板（Motherboard）上的端口</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'tx26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'tx26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('tx26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('tx26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'章节'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' 个章节'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('标签页 '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'测试','检验你的知识');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">问题 '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>正确！</b> ':'<b>错误。</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← 上一页'); var nextBtn=el('button','btn sm primary','下一页 →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'结果':'下一页 →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'测试'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'优秀！你已经很好地掌握了本主题。':p>=71?'成绩不错。回顾一下你答错的题目。':p>=56?'及格。请再读一遍本主题。':'请重新阅读本主题，然后再做一次测试。';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' 个正确答案（共 '+data.length+' 题）</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ 重做</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='上次成绩：'+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'正确 / 错误','这个说法正确吗？');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">正确</button><button class="btn sm" type="button" data-v="0">错误</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'正确':'错误')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'正确/错误'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ 再来'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'匹配','配对');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','先点击左列中的一项，再点击右列中与之对应的一项。'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('请先从左列中选择'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>太棒了！</b> 全部配对完成。错误次数：'+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'匹配'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">哪个键？</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>正确：<b>'+right+'</b> / '+total+'</span><span>连对：<b>'+streak+'</b></span><span>最佳：<b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'快捷键'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'界面导览','点击各个圆点进行了解');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>选择一个圆点</b><p>点击图片上带编号的圆点——每个元素的作用会显示在这里。</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' 已学习'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'个人任务','查找你的题目');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">你在点名册中的序号：</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="例如 7"><button class="btn primary sm" type="button">显示</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('请输入数字');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">你的题目 — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' 号：按列表循环，对应第 '+(k+1)+' 题。</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','已完成'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ 已完成':'已完成'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' 分'):(n+' / '+items.length+' 已完成'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' 分</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">开始</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='继续';return;} bs[0].textContent='暂停'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='开始';toast('⏰ 时间到！');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='开始'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='正在保存…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ 已保存'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>已读章节</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>已完成的练习</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>练习总成绩</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>已完成的实践步骤</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('要删除本课的所有成绩和标记吗？')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='已完成：<b>'+d+' / '+data.length+'</b>'+(p?' · 预测正确：<b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'实验预测'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'全部收起':'全部展开'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>实验 '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ 任务——动手完成</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ 观察</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? 先做预测</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ 结果</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 为什么会这样？——解释</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ 再试一次</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: 我的观察与结论</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 查看结果与解释</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ 已完成':'已完成')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('先做预测，学习效果更好。仍要打开解释吗？')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ 已完成':'已完成'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+
+</body>
+</html>
