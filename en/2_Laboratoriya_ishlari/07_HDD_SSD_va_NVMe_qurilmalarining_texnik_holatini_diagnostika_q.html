@@ -669,7 +669,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><ul class="clean" style="margin:0">
       <li>a computer with at least one HDD and one SSD (SATA or NVMe) installed; if possible , old suspicious HDD (learning sample);</li>
       <li><b>This is CrystalDiskInfo</b> official site: crystalmark.info (Standard Edition, installer or ZIP);</li>
-      <li>Windows: PowerShell (including<code>It is not possible to</code>, <code>The reliability counter</code>), <code>from chkdsk</code>and Disk Management;</li>
+      <li>Windows: PowerShell (including<code>Get-PhysicalDisk</code>, <code>The reliability counter</code>), <code>from chkdsk</code>and Disk Management;</li>
       <li>external disk or flash drive for backup;</li>
       <li>This is the CrystalDiskInfo template and Attribute Analyzer on this page.</li>
     </ul></div>
@@ -696,7 +696,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory note" data-sub="Review">
   <h2>Theory note</h2>
-  <p>S.M.A.R.T. A medical card that each drive carries . On a SATA disk , it <b>attribute table</b> (ID, name, normalized values and raw value), whereas NVMe disks have standard <b>SMART/Health Information This is a list of the most commonly used</b> The names and meanings of the attributes are partly manufacturer-specific, but the following are almost universal.</p>
+  <p>S.M.A.R.T. A medical card that each drive carries . On a SATA disk , it <b>attribute table</b> (ID, name, normalized values and raw value), whereas NVMe disks have standard <b>SMART/Health Information</b> The names and meanings of the attributes are partly manufacturer-specific, but the following are almost universal.</p>
   <div class="table-wrap"><div class="cap">Table 7.1 The most important attributes for a hard drive (SATA)</div>
   <table><thead><tr><th>ID</th><th>Name</th><th>What Raw Means</th><th>Warning sign</th></tr></thead><tbody>
     <tr><td>05</td><td>Reallocated Sectors Count</td><td>transferred (replaced) sectors</td><td>&gt; 0, especially as it grows</td></tr>
@@ -733,7 +733,7 @@ code{color:var(--accent)}
   <ol class="steps">
     <li><div class="st-title">Download</div><p><code>This is crystalmark.info</code> This is CrystalDiskInfo <b>Standard edition</b> (installer or ZIP). The service is zip-friendly: nothing gets installed on the client PC. The application runs with administrator privileges.</p></li>
     <li><div class="st-title">Discs panel</div><p>The buttons above each disk: colored state, temperature and letter. Click the button to select a disc (or from the menu <b>The Disk</b> from the list).</p></li>
-    <li><div class="st-title">Fields of data</div><p><b>Health status</b> (percentage in SSD), <b>Temperature is</b>, <b>Firmware</b>, <b>Serial number</b>, <b>The interface</b>, <b>Transfer mode</b> (currently the maximum), <b>The drive letter</b>, <b>Features</b> This is the first time I've seen this type of code. <b>Rate of rotation</b> (HDD: RPM; SSD: ----) <b>Power On Count</b>, <b>Power on Hours</b>, <b>Total Host Reads and Writes</b>.</p></li>
+    <li><div class="st-title">Fields of data</div><p><b>Health status</b> (percentage in SSD), <b>Temperature is</b>, <b>Firmware</b>, <b>Serial number</b>, <b>The interface</b>, <b>Transfer mode</b> (currently the maximum), <b>The drive letter</b>, <b>Features</b> type of code. <b>Rate of rotation</b> (HDD: RPM; SSD: ----) <b>Power On Count</b>, <b>Power on Hours</b>, <b>Total Host Reads and Writes</b>.</p></li>
     <li><div class="st-title">Table of attributes</div><p>Bottom: ID, Attribute Name, Current, Worst, Threshold, Raw Values. The colored dot next to each row is the attribute state.</p></li>
   </ol>
 
@@ -746,7 +746,7 @@ code{color:var(--accent)}
   </ol>
 
   <h3>Model assignment 3 Verify with Windows tools</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS C: \&gt; This is a list of the most commonly used commands. Get-PhysicalDisk Select-Object FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus&gt; This is a list of the most commonly used commands. Get-PhysicalDisk Get-StorageReliabilityCounter Select-Object DeviceId, Temperature, Wear, PowerOnHours, ReadErrorsTotal&gt; chkdsk D: /scan # NTFS file system is checked online (without modifications)</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS C: \&gt; Get-PhysicalDisk Select-Object FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus&gt; Get-PhysicalDisk Get-StorageReliabilityCounter Select-Object DeviceId, Temperature, Wear, PowerOnHours, ReadErrorsTotal&gt; chkdsk D: /scan # NTFS file system is checked online (without modifications)</pre></div>
   <div class="callout tip"><span class="ct">Note</span><p><code>HealthStatus is</code> gives only the general state (Healthy / Warning / Unhealthy); <code>The reliability counter</code> some of the fields may be empty, depending on the type of drive and disk. <code>from chkdsk</code> — <b>file system</b> The suspect's hard drive is on a long-distance computer. <code>from chkdsk / r</code> Do this only after you have a backup.</p></div>
 
   <h3>CrystalDiskInfo model: four discs</h3>
@@ -1003,8 +1003,8 @@ code{color:var(--accent)}
   <div class="qa-list">
     <details class="qa"><summary>What is S.M.A.R.T., and what information does it store?</summary><p>The self-monitoring system of the disk: errors (sectors, transfers), operating hours, start-ups, temperature, volume and resources written to the SSD.</p></details>
     <details class="qa"><summary>What is the difference between Current, Worst, Threshold and Raw columns?</summary><p>The first three are normalized values (current, worst, threshold); the Current ≤ Threshold attribute is dropped.</p></details>
-    <details class="qa"><summary>Specify the most important attributes for an HDD.</summary><p>05 Reallocated, C5 Current Pending, C6 Uncorrectable (sector malfunctions), C7 CRC (connection), 09 Power-On Hours (age), C2 Temperature. This is a list of the most commonly used codes in the world.</p></details>
-    <details class="qa"><summary>How do you evaluate the state of NVMe disks?</summary><p>Critical Warning, Available Spare and Threshold, Percentage Used, Media and Data Integrity Errors, Data Units Written (ratio to TBW), Unsafe Shutdowns. This is a list of the most commonly used media types.</p></details>
+    <details class="qa"><summary>Specify the most important attributes for an HDD.</summary><p>05 Reallocated, C5 Current Pending, C6 Uncorrectable (sector malfunctions), C7 CRC (connection), 09 Power-On Hours (age), C2 Temperature.  codes in the world.</p></details>
+    <details class="qa"><summary>How do you evaluate the state of NVMe disks?</summary><p>Critical Warning, Available Spare and Threshold, Percentage Used, Media and Data Integrity Errors, Data Units Written (ratio to TBW), Unsafe Shutdowns.  media types.</p></details>
     <details class="qa"><summary>How do you differentiate a disk problem from a cable problem?</summary><p>Cable/port: C7 increases, Transfer Mode is down, sector attributes are 0.</p></details>
     <details class="qa"><summary>How is resource consumption calculated in terms of TBW?</summary><p>Volume written (TB) / TBW × 100%. in NVMe, Data Units Written × 512,000 bytes = the number of bytes that have been written.</p></details>
     <details class="qa"><summary>What does CrystalDiskInfo's Good/Caution/Bad rating mean?</summary><p>Good No critical attributes; Caution Dangerous (reassigned/waiting sectors, low resource); Bad Attribute is crossed. Unknown S.M.A.R.T. not read</p></details>

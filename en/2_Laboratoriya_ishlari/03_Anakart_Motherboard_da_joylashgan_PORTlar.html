@@ -785,8 +785,8 @@ code{color:var(--accent)}
     <li><div class="st-title">Preparing for safety</div><p>The computer is disconnected, the residual charge has been removed, and you're wearing a wristband.</p></li>
     <li><div class="st-title">Power connectors</div><p><b>24th pin ATS</b> usually next to the RAM slots, on the right edge of the board; <b>EPS 8-pin (4 + 4)</b> in the upper left corner, next to the processor (two on a motherboard: 8+4 or 8+8).</p></li>
     <li><div class="st-title">Ventilator and lighting</div><p><b>CPU_FAN</b> (4-pin) near the socket; <b>This is the CPU_OPT / AIO_PUMP</b> additional; <b>SYS_FAN or CHA_FAN</b> on the edges of the plate. <b>RGB</b> (pin 4 of GRC 12V) and <b>ARGB / ADD_GEN2 / JRAINBOW is used</b> (3-pin, 5V D G) Be sure to read the sign.</p></li>
-    <li><div class="st-title">Front panel group</div><p>On the bottom edge of the plate: <b>This is the default .</b> (old audio), <b>The USB 2.0</b> headers (9th pin), <b>F_PANEL / JFP1 is</b> (buttons and indicators). <b>The USB 3.x</b> header (19-pin, wide, often blue) right edge; <b>USB-C is</b> front panel header small rectangular connector.</p></li>
-    <li><div class="st-title">Storage devices and others</div><p><b>SATA</b> (7-pin L shaped) lower right, often looking sideways; <b>M. 2</b> a long narrow slot, fastening winch or lock on the side; <b>This is the default .</b> two-pin jumper; <b>CR2032</b> the battery.</p></li>
+    <li><div class="st-title">Front panel group</div><p>On the bottom edge of the plate: <b>HD_AUDIO / JAUD1</b> (old audio), <b>The USB 2.0</b> headers (9th pin), <b>F_PANEL / JFP1 is</b> (buttons and indicators). <b>The USB 3.x</b> header (19-pin, wide, often blue) right edge; <b>USB-C is</b> front panel header small rectangular connector.</p></li>
+    <li><div class="st-title">Storage devices and others</div><p><b>SATA</b> (7-pin L shaped) lower right, often looking sideways; <b>M. 2</b> a long narrow slot, fastening winch or lock on the side; <b>CLR_CMOS / JBAT1</b> two-pin jumper; <b>CR2032</b> the battery.</p></li>
   </ol>
 
   <h3>Internal connector simulator</h3>
@@ -975,7 +975,7 @@ code{color:var(--accent)}
     clr:["CLR_CMOS / JBAT1 jumper is not supported","Short-circuit the two pins and reset BIOS settings. Only on an open computer."],
     sata:["SATA ports (pin 7)","2.5′′/3.5′′ disks and optical disc bodies for the data cable. L shape key."],
     sysfan:["SYS_FAN / CHA_FAN (the fourth pin)","It's for the hull fans."],
-    hdaudio:["This is the default .","Front panel audio cables (headphone, microphone) without a single pin key."],
+    hdaudio:["HD_AUDIO / JAUD1","Front panel audio cables (headphone, microphone) without a single pin key."],
     argb:["ARGB (3-pin, 5 V)","Directional lighting: 5V, D (data), blank, G. Do not confuse 12 V with RGB!"],
     rgb:["RGB (4-pin, 12 V)","The usual RGB tape: 12V, G, R, B."],
     usb2h:["USB 2.0 header (9-pin)","Front panel black USB ports or internal devices (such as AIO cooler, cartridge)."],
@@ -1012,7 +1012,7 @@ code{color:var(--accent)}
     var NS='http://www.w3.org/2000/svg';
     for(var p=1;p<=10;p++){ var even=p%2===0, col=Math.ceil(p/2)-1, x=50+col*40, y=even?55:95;
       var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',p===10?6:9); c.setAttribute('fill',p===10?'#14532D':'#CA8A04'); c.setAttribute('stroke',p===10?'#4ADE80':'#FDE68A'); c.setAttribute('stroke-dasharray',p===10?'3 3':'0');
-      var tx=document.createElementNS(NS,'text'); tx.setAttribute('x',x); tx.setAttribute('y',even?y-14:y+22); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('font-family','This is a list of the most commonly used commands.'); tx.setAttribute('fill','#D1FAE5'); tx.textContent=p===10?'—':String(p);
+      var tx=document.createElementNS(NS,'text'); tx.setAttribute('x',x); tx.setAttribute('y',even?y-14:y+22); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('font-family','Fira Code,monospace'); tx.setAttribute('fill','#D1FAE5'); tx.textContent=p===10?'—':String(p);
       g.appendChild(c); g.appendChild(tx);
       if(p!==10&&p!==9){ c.setAttribute('class','a03-pin'); c.dataset.p=p; pinEl[p]=c; (function(pp,cc){ cc.addEventListener('click',function(){ pin(pp); }); })(p,c); }
       else if(p===9){ c.setAttribute('fill','#57534E'); }

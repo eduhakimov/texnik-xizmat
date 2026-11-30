@@ -709,7 +709,7 @@ code{color:var(--accent)}
     <tr><td><b>Customized scan</b> (selected)</td><td>the folder or disk you specified</td><td>folder, Downloads folder, unknown files</td></tr>
     <tr><td><b>Microsoft Defender is offline</b></td><td>Before Windows is loaded, in a separate environment</td><td>Threats that are hidden in Windows and cannot be removed or blocked by antivirus</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>Read the name of a threat.</b> Microsoft names are typically <code>Type: Platform/Family. Variant! Additional</code> in the form of: <code>This is a Trojan: Win32/...</code>, <code>This is the default.</code>, <code>This is the first time I've seen it.</code>. In the last <code>It is !</code> indicates that the detection is based on a machine learning model. <code>PUP.Optional is ...</code>, <code>The adware...</code>, <code>The Trojan is....</code>, <code>RiskWare is not able to...</code> The specific threat names in this class are <b>the model</b>It's just to study the shape.</div>
+  <div class="callout info"><b>Read the name of a threat.</b> Microsoft names are typically <code>Type: Platform/Family. Variant! Additional</code> in the form of: <code>This is a Trojan: Win32/...</code>, <code>PUA:Win32/…</code>, <code>HackTool:Win32/…</code>. In the last <code>It is !</code> indicates that the detection is based on a machine learning model. <code>PUP.Optional is ...</code>, <code>The adware...</code>, <code>The Trojan is....</code>, <code>RiskWare is not able to...</code> The specific threat names in this class are <b>the model</b>It's just to study the shape.</div>
   <div class="hayot">
     <div><span class="e">two-phone:</span><b>The Telegram files are</b>.exe, .scr, .bat, .js, makrosli .docm — «hujjat» deb yuborilsa ham, bular ishga tushadigan fayllardir.</div>
     <div><span class="e">: two-three:</span><b>Free games</b>Pirate games and "activators" are the most common source of stealers and miners.</div>
@@ -741,11 +741,11 @@ code{color:var(--accent)}
 
   <h3>Sample task 2 Verify with PowerShell</h3>
   <p>In a multi-computer class, it is difficult to check each computer with the mouse. PowerShell commands in Defender can be used to quickly view the status and run the scanner. <b>the administrator</b> and open it as</p>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) example output</span></div><pre>PS C: \&gt; This is a list of software tools that can be installed on the computer. Get-MpComputerStatus . Select AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivvirusSignatureLastUpdated, QuickScanAge AMService Enabled: True AntivirusEnabled: True RealTimeProtectionEnabled: True AntivirusSignatureLast Updated: 27.11.2026 8:14:05 QuickScanAge: 0 PS C:\&gt; This is the update-MpSignature&gt; This is a list of the files that can be scanned using Start-MpScan&gt; This is the first time that we've seen a threat detection feature.</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) example output</span></div><pre>PS C: \&gt; This is a list of software tools that can be installed on the computer. Get-MpComputerStatus . Select AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivvirusSignatureLastUpdated, QuickScanAge AMService Enabled: True AntivirusEnabled: True RealTimeProtectionEnabled: True AntivirusSignatureLast Updated: 27.11.2026 8:14:05 QuickScanAge: 0 PS C:\&gt; This is the update-MpSignature&gt; files that can be scanned using Start-MpScan&gt; we've seen a threat detection feature.</pre></div>
   <ol class="steps">
     <li><div class="st-title">Read the status</div><p><code>Antivirus Enabled</code> and <code>RealTimeProtectionEnabled is enabled</code> — <code>True is true</code> It should be. <code>This is the last update .</code> When descriptions were last updated (if several days old , update ). <code>QuickScanAge is not supported</code> The number of days since the last quick scan.</p></li>
-    <li><div class="st-title">Update and scan</div><p><code>The name of the file:</code> updates the definitions; <code>This is the type of scan</code> (or <code>Full Scan</code>, <code>This is the default scan path</code>) is scanned. <code>This file is called " % ProgramFiles%\Windows Defender\MpCmdRun.exe"</code> (1 fast, 2 full)</p></li>
-    <li><div class="st-title">View the history</div><p><code>This is the default .</code> identifying events, <code>Get-MpThreat is</code> threat intelligence. <code>Other Resources</code> field shows the file path.</p></li>
+    <li><div class="st-title">Update and scan</div><p><code>Update-MpSignature</code> updates the definitions; <code>This is the type of scan</code> (or <code>Full Scan</code>, <code>scan path</code>) is scanned. <code>This file is called " % ProgramFiles%\Windows Defender\MpCmdRun.exe"</code> (1 fast, 2 full)</p></li>
+    <li><div class="st-title">View the history</div><p><code>Get-MpThreatDetection</code> identifying events, <code>Get-MpThreat is</code> threat intelligence. <code>Other Resources</code> field shows the file path.</p></li>
   </ol>
 
   <h3>Sample assignment 3 EICAR testing and Malwarebytes</h3>
@@ -847,7 +847,7 @@ code{color:var(--accent)}
   </script>
 
   <h3>Laboratory: File detector</h3>
-  <p>This is a list of the files that students have sent to their Telegram group. If extensions are not shown, they appear as identical documents. Click on each file <b>dangerous</b> or <b>safe</b> check (re-clicking replaces ), then verify.</p>
+  <p>files that students have sent to their Telegram group. If extensions are not shown, they appear as identical documents. Click on each file <b>dangerous</b> or <b>safe</b> check (re-clicking replaces ), then verify.</p>
   <div class="card" id="a16-file">
     <style>
       #a16-file ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
@@ -925,7 +925,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Scan without updating definitions</td><td>no new threats are detected</td><td>first Check for updates / <code>The name of the file:</code></td></tr>
+    <tr><td>Scan without updating definitions</td><td>no new threats are detected</td><td>first Check for updates / <code>Update-MpSignature</code></td></tr>
     <tr><td>Click Allow on any of the alerts</td><td>malicious program is legalized</td><td>first read name, species, location; in doubt quarantine</td></tr>
     <tr><td>Installing multiple antivirus programs in real time</td><td>slowdowns, conflicts, sometimes protection doesn't work at all</td><td>one main antivirus + a second on-demand scanner</td></tr>
     <tr><td>Change the password on an infected computer</td><td>new password is also stolen</td><td>replacement from clean installation, 2FA</td></tr>
@@ -965,7 +965,7 @@ code{color:var(--accent)}
     <details class="qa"><summary>What is the difference between Quick, Full, Custom and Offline scans?</summary><p>Quick Checks for vulnerabilities quickly; Full All files; Custom Selected folder/disk; Offline Windows is loaded before hidden threats.</p></details>
     <details class="qa"><summary>Which Defender settings should be enabled, and why?</summary><p>Real-time protection (immediately checks files), Cloud-delivered protection (recognizes new threats more quickly), Tamper Protection (protects against changes in settings), PUA blocking , Controlled folder access if needed (from encryptors).</p></details>
     <details class="qa"><summary>What is a false alarm, and how should you respond to it?</summary><p>Error detection of a non-malicious file. You must quarantine it without blindly allowing access, send the file for analysis, retrieve from a trusted source (or your own source code).</p></details>
-    <details class="qa"><summary>How to check the status of Defender in PowerShell?</summary><p><code>This is the status of the computer</code> AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated; is the name of the program that created it. <code>The name of the file:</code> renewal; <code>Start- MpScan is disabled</code> scan; <code>This is the default .</code> the date.</p></details>
+    <details class="qa"><summary>How to check the status of Defender in PowerShell?</summary><p><code>This is the status of the computer</code> AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated; is the name of the program that created it. <code>Update-MpSignature</code> renewal; <code>Start- MpScan is disabled</code> scan; <code>Get-MpThreatDetection</code> the date.</p></details>
     <details class="qa"><summary>Why not install two real-time antivirus programs?</summary><p>They interfere with each other by holding the same files at the same time: slowdowns, congestion, false signals and security breaches.</p></details>
     <details class="qa"><summary>Why do you need an EICAR test file?</summary><p>It's a harmless standard file that allows you to securely check if your antivirus and real-time protection is working.</p></details>
     <details class="qa"><summary>What's your first reaction to a cipher attack?</summary><p>Disconnect the computer from the network, notify those in charge, document the situation, then scan and restore files from a clean backup.</p></details>
@@ -1002,7 +1002,7 @@ code{color:var(--accent)}
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Status → update → scan is not available</b>First, check that protection is enabled and the definitions are up to date.</div>
-    <div><b>Correct type of scan</b>Quick Regular, Full Suspicious, Custom Fleshka, Offline Hidden threat. This is a list of the most common threats that we have seen in recent years.</div>
+    <div><b>Correct type of scan</b>Quick Regular, Full Suspicious, Custom Fleshka, Offline Hidden threat.  most common threats that we have seen in recent years.</div>
     <div><b>Read the name</b>A Trojan serious, a PUA unnecessary, a HackTool dangerous tool, and an !ml guess.</div>
     <div><b>Decision</b>Obviously harmful delete; suspicious/necessary quarantine; Allow only to proven harmless.</div>
     <div><b>Second Thought</b>Malwarebytes as an additional on-demand scanner.</div>

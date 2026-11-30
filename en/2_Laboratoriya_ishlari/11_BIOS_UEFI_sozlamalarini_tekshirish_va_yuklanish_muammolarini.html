@@ -1002,7 +1002,7 @@ else:
     <details class="qa"><summary>What are the ways to access BIOS/UEFI?</summary><p>Del/F2 at start; Advanced startup from Windows → UEFI Firmware Settings <code>shutdown / r / fw / t 0</code>.</p></details>
     <details class="qa"><summary>What is CSM and when do you need it?</summary><p>Old BIOS compatibility mode. Only for old expansion cards that don't support OT or UEFI with Legacy/MBR installed. Must be open for modern Windows.</p></details>
     <details class="qa"><summary>What kind of protection does Secure Boot and TPM provide?</summary><p>Secure Boot protects against bootkits by launching only signed uploaders. TPM stores keys securely (BitLocker, Windows Hello) and measures upload integrity.</p></details>
-    <details class="qa"><summary>How do you confirm the settings result in Windows?</summary><p>This is a list of the most commonly used commands. msinfo32 (BIOS Mode, Secure Boot State), tpm.msc (TPM 2.0 ready), PowerShell (Confirm-SecureBootUEFI, Get-Tpm), Task Manager (RAM rate).</p></details>
+    <details class="qa"><summary>How do you confirm the settings result in Windows?</summary><p>msinfo32 (BIOS Mode, Secure Boot State), tpm.msc (TPM 2.0 ready), PowerShell (Confirm-SecureBootUEFI, Get-Tpm), Task Manager (RAM rate).</p></details>
     <details class="qa"><summary>How do you know if the CMOS battery is dead, and what do you do?</summary><p>The date and time will be reset to factory settings for each recharge, the settings will be forgotten, messages such as CMOS checksum.</p></details>
     <details class="qa"><summary>What causes the message Reboot and Select proper Boot device?</summary><p>No loader in the upload order The device is incompatible with the first one, disk not visible (cable, SATA mode), ESP or loader corrupted, OS installed CSM/UEFI mode.</p></details>
   </div>
@@ -1037,7 +1037,7 @@ else:
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Chain of Uploads</b>This is a list of the most commonly used commands.</div>
+    <div><b>Chain of Uploads</b>Quvvat → POST → UEFI sozlamalari → Boot Manager → ESP → Windows.</div>
     <div><b>Entry of</b>Del/F2, UEFI Firmware Settings in Windows or shutdown /r /fw /t 0.</div>
     <div><b>Order of upload</b>Regularly in the Boot section; see one-time Boot Menu.</div>
     <div><b>Secure Boot</b>CSM Disabled; verified by msinfo32 and Confirm-SecureBootUEFI.</div>
