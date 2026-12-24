@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratory work 19. identification of major failures in the Internet and local network (in the example of ping, tracert programs) Maintenance of computers</title>
-<meta name="description" content="In Lab 18, you tested the computer itself and your local network, but let's go beyond that: what path does a packet take on the Internet and where does it stop?">
+<title>Lab work 19. Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example) — Computer Maintenance and Repair</title>
+<meta name="description" content="In lab work 18 you checked the computer itself and its local network. Now we go beyond it: what route does a packet take across the Internet, and where does it “stumble”?">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html">
 <meta name="theme-color" content="#07140E">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "Identify major vulnerabilities in the Internet and local area network. (ping, tracert software example)", "lead": "In Lab 18, you looked at the computer itself and the local network, but let's go beyond that: what path does a packet take on the Internet and where does it stop? <b>ping name</b> and quality (delay, loss), <b>the tracert</b> You'll learn to distinguish between a real malfunction and an apparent anomaly, which is one of the most valuable skills for a service engineer.", "duration": "2 academic hours (80 minutes)", "goals": ["You can evaluate the quality of your connection by calculating ping delay (min/avg/max), jitter, and packet loss", "you can read the tracert result line by line and explain what each hop, time, and * * * mean", "You can locate the location of a failure: local network/router, provider channel, remote server or DNS", "You can tell the difference between an intermediate router or server not responding to ICMP and a real outage", "You can recognize Wi-Fi instability and route loop signals", "You can get a short report with evidence (ping / tracert result) for contacting the provider"], "plan": ["Identify major vulnerabilities in the Internet and local area network. (ping, tracert software example)"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example)", "lead": "In lab work 18 you checked the computer itself and its local network. Now we go beyond it: what route does a packet take across the Internet, and where does it “stumble”? You measure quality (latency, loss) with <b>ping</b> and the route with <b>tracert</b>, and learn to tell a real fault from “normal behaviour that looks like a fault”, one of a service engineer's most valuable skills.", "duration": "2 academic hours (80 minutes)", "goals": ["You can evaluate the quality of your connection by calculating ping delay (min/avg/max), jitter, and packet loss", "you can read the tracert result line by line and explain what each hop, time, and * * * mean", "You can locate the location of a failure: local network/router, provider channel, remote server or DNS", "You can tell the difference between an intermediate router or server not responding to ICMP and a real outage", "You can recognize Wi-Fi instability and route loop signals", "You can get a short report with evidence (ping / tracert result) for contacting the provider"], "plan": ["Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example)"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Maintenance of computers</span></a>
-  <span class="crumb">/ Laboratory work / Laboratory work 19</span>
+  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
+  <span class="crumb">/ Lab work / Lab work 19</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,27 +631,27 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Laboratory work · Technical service · service</span>
-  <h1 class="uzun">Identify major vulnerabilities in the Internet and local area network. (ping, tracert software example)</h1>
-  <p class="lead">In Lab 18, you looked at the computer itself and the local network, but let's go beyond that: what path does a packet take on the Internet and where does it stop? <b>ping name</b> and quality (delay, loss), <b>the tracert</b> You'll learn to distinguish between a real malfunction and an apparent anomaly, which is one of the most valuable skills for a service engineer.</p>
+  <span class="kicker">Lab work · Maintenance · service</span>
+  <h1 class="uzun">Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example)</h1>
+  <p class="lead">In lab work 18 you checked the computer itself and its local network. Now we go beyond it: what route does a packet take across the Internet, and where does it “stumble”? You measure quality (latency, loss) with <b>ping</b> and the route with <b>tracert</b>, and learn to tell a real fault from “normal behaviour that looks like a fault”, one of a service engineer's most valuable skills.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Laboratory work 19</b></span>
+    <span class="chip">:ik-kitob: <b>Lab work 19</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: two tools: <b>Diagnostic simulators are</b> · repair table</span>
-    <span class="chip">Measure the path Find a break</span>
+    <span class="chip">:ik-asbob: <b>Diagnostic simulators</b> · repair bench</span>
+    <span class="chip">⚡ Trace the path — find the break</span>
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can evaluate the quality of your connection by calculating ping delay (min/avg/max), jitter, and packet loss</li><li>you can read the tracert result line by line and explain what each hop, time, and * * * mean</li><li>You can locate the location of a failure: local network/router, provider channel, remote server or DNS</li><li>You can tell the difference between an intermediate router or server not responding to ICMP and a real outage</li><li>You can recognize Wi-Fi instability and route loop signals</li><li>You can get a short report with evidence (ping / tracert result) for contacting the provider</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Identify major vulnerabilities in the Internet and local area network. (ping, tracert software example)</li></ol></div></div><div class="pyto"><p>in tracert <b>one</b> The * * * queue is not yet a failure: many routers don't respond to ICMP requests sent to them, but they still transmit packets. <b>Are the next hopes and goals in line?</b></p></div></section>
-<div class="hook"><b class="q">Internet slow But where exactly?</b><p>Your parents' house is offline, the router has been replaced, the rate has been raised, there's no profit, and you hook up your laptop to a cable and give two commands: <code>ping -n 50 is 192.168.1.1</code> (to the router) and <code>the tracert is 8.8.8.8</code> The result is that the latency to the router also jumps by 20 percent, from 2 ms to 300 ms -- it's either your home Wi-Fi or your router, not your ISP.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can evaluate the quality of your connection by calculating ping delay (min/avg/max), jitter, and packet loss</li><li>you can read the tracert result line by line and explain what each hop, time, and * * * mean</li><li>You can locate the location of a failure: local network/router, provider channel, remote server or DNS</li><li>You can tell the difference between an intermediate router or server not responding to ICMP and a real outage</li><li>You can recognize Wi-Fi instability and route loop signals</li><li>You can get a short report with evidence (ping / tracert result) for contacting the provider</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example)</li></ol></div></div><div class="pyto"><p>in tracert <b>one</b> The * * * queue is not yet a failure: many routers don't respond to ICMP requests sent to them, but they still transmit packets. <b>Are the next hopes and goals in line?</b></p></div></section>
+<div class="hook"><b class="q">Internet slow But where exactly?</b><p>Your parents' house is offline, the router has been replaced, the rate has been raised, there's no profit, and you hook up your laptop to a cable and give two commands: <code>ping -n 50 192.168.1.1</code> (to the router) and <code>tracert 8.8.8.8</code> The result is that the latency to the router also jumps by 20 percent, from 2 ms to 300 ms -- it's either your home Wi-Fi or your router, not your ISP.</p></div>
 
 <section class="sec" data-toc="About the lab" data-sub="Instructions">
   <h2>About the lab work</h2>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">To identify the main failures in local network and Internet connection using ping and tracert tools, to quantify the quality of the connection (latency, loss, dispersion), determine the location of failure (local, provider, remote side, DNS) and develop skills for documenting results.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computer with Internet connection (via cable and Wi-Fi if possible); command line: <code>ping name</code>, <code>the tracert</code>, <code>pathping</code>, <code>nslookup is</code>, <code>config name</code>This page contains tracert trainers and ping analyzers.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computer with Internet connection (via cable and Wi-Fi if possible); command line: <code>ping</code>, <code>tracert</code>, <code>pathping</code>, <code>nslookup</code>, <code>ipconfig</code>This page contains tracert trainers and ping analyzers.</p></div>
   </div>
-  <div class="callout warn"><b>Security equipment.</b> Only ping and tracer to common public addresses (e.g., 8.8.8.8, 1.1.1.1), lab devices, and servers that are authorized by the teacher. <code>ping -t</code> and large packages (<code>-l is</code> Don't send your results to unknown servers This could be considered an attempt to hack the service. Log in to router settings only with a teacher and don't write down the password anywhere. Hide your public IP address when publishing results online.</div>
+  <div class="callout warn"><b>Security equipment.</b> Only ping and tracer to common public addresses (e.g., 8.8.8.8, 1.1.1.1), lab devices, and servers that are authorized by the teacher. <code>ping -t</code> and large packages (<code>-l</code> Don't send your results to unknown servers This could be considered an attempt to hack the service. Log in to router settings only with a teacher and don't write down the password anywhere. Hide your public IP address when publishing results online.</div>
   <h3>Procedure</h3>
   <ol class="num-list">
     <li>Theoretical note: the working principle of delay, loss, TTL and tracert (10 minutes).</li>
@@ -688,15 +688,15 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Review">
-  <h2>Theory note</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p>how does tracert work? it sends the first packet with TTL = 1: the first router drops the TTL to 0, discards the packet, and returns a message saying time is up so we know its location and time. then TTL = 2, 3, ... etc., until it reaches the destination (or 30 hops).</p>
   <figure class="fig">
     <svg viewBox="0 0 760 170" role="img" aria-label="working principle of tracert" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
         <rect x="10" y="60" width="90" height="44" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="55" y="86" fill="currentColor">You</text>
         <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">Hop 1</text><text x="205" y="96" font-size="10" fill="#FACC15">home / department router</text>
-        <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">Hop 23</text><text x="365" y="96" font-size="10" fill="#FACC15">provayder</text>
+        <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">Hop 23</text><text x="365" y="96" font-size="10" fill="#FACC15">provider</text>
         <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">Hop to 4...N</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
         <rect x="630" y="60" width="120" height="44" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="690" y="86" fill="currentColor">Aim</text>
         <g stroke="#FACC15" stroke-width="2"><line x1="100" y1="82" x2="148" y2="82"/><line x1="260" y1="82" x2="308" y2="82"/><line x1="420" y1="82" x2="468" y2="82"/><line x1="580" y1="82" x2="628" y2="82"/></g>
@@ -709,7 +709,17 @@ code{color:var(--accent)}
     </svg>
     <figcaption>Figure 19.1. tracert increases the TTL by one and asks routers on the path one at a time</figcaption>
   </figure>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd tracert 8.8.8.8 (standard output; intermediate addresses are optional)</span></div><pre>Tracing route to dns.google [8.8.8.8] over a maximum of 30 hops: 1    &lt;1 second    &lt;1 second    &lt;1 ms 192.168.1.1 2 3 ms 2 ms 3 ms 10.20.0.1 3 5 ms 4 ms 5 ms 203.0.113.9 4 * * * Request timed out. 5 21 ms 20 ms 22 ms 198.51.100.33 6 24 ms 23 ms 24 ms dns.google [8.8.8.8] Trace is complete.  and their descriptions.</pre></div>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd tracert 8.8.8.8 (standard output; intermediate addresses are optional)</span></div><pre>Tracing route to dns.google [8.8.8.8]
+over a maximum of 30 hops:
+
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.1.1
+  2     3 ms     2 ms     3 ms  10.20.0.1
+  3     5 ms     4 ms     5 ms  203.0.113.9
+  4     *        *        *     Request timed out.
+  5    21 ms    20 ms    22 ms  198.51.100.33
+  6    24 ms    23 ms    24 ms  dns.google [8.8.8.8]
+
+Trace complete.</pre></div>
   <div class="table-wrap"><div class="cap">Reading the tracert view of table 19.1</div>
   <table><thead><tr><th>The Scenery</th><th>Meaning</th></tr></thead><tbody>
     <tr><td>In one fell swoop * * *, the sequels and goal match</td><td>that router has restricted the ICMP response <b>not malfunction</b></td></tr>
@@ -721,9 +731,9 @@ code{color:var(--accent)}
     <tr><td><code>Unable to resolve target system name</code></td><td>DNS name not found</td></tr>
   </tbody></table></div>
   <div class="hayot">
-    <div><span class="e">: two-three:</span><b>Play online</b>In a Ping 150 complaint, first measure up to the router: If the bandwidth on Wi-Fi is lost with the cable The problem is at home.</div>
-    <div><span class="e">: two-video:</span><b>The online course</b>Video breaks: even if the average ping is good, lag and jitter can be to blame.</div>
-    <div><span class="e">two-phone:</span><b>Call the provider</b>Internet is not bad, but 100% loss from the start of 2-hop, 0% on the internal network this request will be forwarded immediately to the technical department.</div>
+    <div><span class="e">:ik-oyin:</span><b>Online game</b>With a “ping 150” complaint, first measure to the router: if the scatter on Wi-Fi disappears with a cable, the problem is at home.</div>
+    <div><span class="e">:ik-video:</span><b>Online class</b>The video keeps breaking up: even if the average ping is good, packet loss and jitter may be to blame.</div>
+    <div><span class="e">:ik-telefon:</span><b>Calling the provider</b>Not “the Internet is bad” but “100% loss from hop 2 onwards, 0% on the internal network” — such a request is routed straight to the technical department.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
   [{"s":"Any * * * in the tracert indicates that there is a fault with this router.","a":false,"e":"Many routers restrict ICMP response. packets are passed if the next hop responds."},
@@ -735,14 +745,14 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="ping and tracert" data-sub="Topic 19.1">
-  <h2>Identify major vulnerabilities in the Internet and local area network. (ping, tracert software example)</h2>
+  <h2>Identifying Main Malfunctions in the Internet and Local Network. (Using the Ping and Tracert Programs as an Example)</h2>
   <p class="lead-p">Two measures two questions: <b>ping name</b> How good is it? <b>the tracert</b> "Where's the bad?" (place) Use them together all the time and save it instantly.</p>
 
   <h3>Model task 1 Measuring the quality of a connection</h3>
   <ol class="steps">
-    <li><div class="st-title">Measure the local part</div><p><code>ping -n 50 is 192.168.1.1</code> (Get the gateway address from ipconfig). 0% loss on cable is typical, and 12 ms. On Wi-Fi it's a bit more common to have a slightly higher rate.</p></li>
-    <li><div class="st-title">Measure the web part</div><p><code>ping -n 50 is 8.8.8.8</code> and another public address (e.g., <code>1.1.1.1</code>If two different addresses give the same result, then the problem is on a common path; if only one of them has in that direction.</p></li>
-    <li><div class="st-title">Save the result</div><p><code>ping -n 50 is 8.8.8.8 &gt; ping_8888.txt</code> The result is written to a file. You put the same text in both the report and the analyzer.</p></li>
+    <li><div class="st-title">Measure the local part</div><p><code>ping -n 50 192.168.1.1</code> (Get the gateway address from ipconfig). 0% loss on cable is typical, and 12 ms. On Wi-Fi it's a bit more common to have a slightly higher rate.</p></li>
+    <li><div class="st-title">Measure the web part</div><p><code>ping -n 50 8.8.8.8</code> and another public address (e.g., <code>1.1.1.1</code>If two different addresses give the same result, then the problem is on a common path; if only one of them has in that direction.</p></li>
+    <li><div class="st-title">Save the result</div><p><code>ping -n 50 8.8.8.8 &gt; ping_8888.txt</code> The result is written to a file. You put the same text in both the report and the analyzer.</p></li>
     <li><div class="st-title">Analyze</div><p>Place the result in the following analyzer, and it will calculate loss, min/avg/max, and spread.</p></li>
   </ol>
 
@@ -761,7 +771,7 @@ code{color:var(--accent)}
     </style>
     <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" data-s="cab">Example: cable → router</button><button class="btn sm" type="button" data-s="wifi">Example: Wi-Fi → router</button><button class="btn sm" type="button" data-s="isp">Example: 8.8.8.8 (in the evening)</button></div>
     <textarea class="a19-tx" spellcheck="false" aria-label="ping result"></textarea>
-    <div class="row" style="margin-top:8px"><button class="btn sm primary a19-an" type="button">in history that</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a19-an" type="button">:ik-grafik: Analyse</button></div>
     <div class="a19-st"></div>
     <svg class="a19-gr" viewBox="0 0 400 120" aria-label="Delay chart"></svg>
     <div class="a19-v">Place the result and click Analyze.</div>
@@ -807,22 +817,22 @@ code{color:var(--accent)}
 
   <h3>Sample assignment 2. tracert study of the route</h3>
   <ol class="steps">
-    <li><div class="st-title">The first observation</div><p><code>the tracert is 8.8.8.8</code>The next 13 hops are usually the provider's network (most commonly 10.x.x.x, but can also be internal addresses like 100.64.x.x).</p></li>
-    <li><div class="st-title">Faster option</div><p><code>tracert -d is 8.8.8.8</code> Without names, faster. <code>-h 15</code> the maximum number of hops, <code>-w is 1000</code> Waiting time (ms) for each response .</p></li>
+    <li><div class="st-title">The first observation</div><p><code>tracert 8.8.8.8</code>The next 13 hops are usually the provider's network (most commonly 10.x.x.x, but can also be internal addresses like 100.64.x.x).</p></li>
+    <li><div class="st-title">Faster option</div><p><code>tracert -d 8.8.8.8</code> Without names, faster. <code>-h 15</code> the maximum number of hops, <code>-w 1000</code> Waiting time (ms) for each response .</p></li>
     <li><div class="st-title">Read Columns</div><p>A hop number, three timestamps, and a router's address (or name). <b>gradually</b> If a large amount of time is lost in one hop, that router will not prioritize responding if it's lost in subsequent hops.</p></li>
-    <li><div class="st-title">Secondary Address</div><p>To an address in a different direction (e.g., <code>the tracert is 1.1.1.1</code>The common denominator of the two paths is your ISP.</p></li>
-    <li><div class="st-title">By Name</div><p><code>tracert google.com This is the</code>. If Unable to resolve target system name is displayed DNS (remember lab 18).</p></li>
+    <li><div class="st-title">Secondary Address</div><p>To an address in a different direction (e.g., <code>tracert 1.1.1.1</code>The common denominator of the two paths is your ISP.</p></li>
+    <li><div class="st-title">By Name</div><p><code>tracert google.com</code>. If Unable to resolve target system name is displayed DNS (remember lab 18).</p></li>
   </ol>
 
   <h3>Sample assignment 3. pathping and cable/Wi-Fi comparison</h3>
   <ol class="steps">
-    <li><div class="st-title">pathping</div><p><code>pathping -n is 8.8.8.8</code> first specifies the path, then for a few minutes sends requests to each hop and generates a table. Look at column Lost/Sent: loss is only on intermediate hops, 0% on later ones that router has simply limited response.</p></li>
+    <li><div class="st-title">pathping</div><p><code>pathping -n 8.8.8.8</code> first specifies the path, then for a few minutes sends requests to each hop and generates a table. Look at column Lost/Sent: loss is only on intermediate hops, 0% on later ones that router has simply limited response.</p></li>
     <li><div class="st-title">Cable and Wi-Fi</div><p>Send 50 pings to the same address (the gateway and 8.8.8.8) first over Wi-Fi, then over cable. Compare results in the analyzer: if there is a big difference the problem is with the wireless part (distance, barriers, busy channel, neighboring routers).</p></li>
     <li><div class="st-title">Table of conclusions</div><p>For each measurement: where from → to, loss, mean and variance.</p></li>
   </ol>
 
   <h3>Laboratory: tracert training equipment</h3>
-  <p>Seven states. commands are: <code>ping name &lt;location&gt; [ - n N ]</code>, <code>the tracert &lt;location&gt; [ - d ]</code>, <code>nslookup is &lt;name&gt;</code>, <code>config name</code>, <code>and cls</code>, <code>help ...</code>. Addresses: <code>192.168.1.1</code> (router), and <code>8.8.8.8</code>, <code>1.1.1.1</code>, <code>This is google.com</code>, <code>lms.example.uz</code> (University platform conditional name) Select the diagnosis after at least two diagnostic commands. Intermediate addresses are conditional.</p>
+  <p>Seven states. commands are: <code>ping &lt;location&gt; [ - n N ]</code>, <code>tracert &lt;location&gt; [ - d ]</code>, <code>nslookup &lt;nom&gt;</code>, <code>ipconfig</code>, <code>cls</code>, <code>help</code>. Addresses: <code>192.168.1.1</code> (router), and <code>8.8.8.8</code>, <code>1.1.1.1</code>, <code>google.com</code>, <code>lms.example.uz</code> (University platform conditional name) Select the diagnosis after at least two diagnostic commands. Intermediate addresses are conditional.</p>
   <div class="card" id="a19-term">
     <style>
       #a19-term .a19-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -838,7 +848,7 @@ code{color:var(--accent)}
       #a19-term select{width:100%;padding:8px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font:inherit;margin-top:8px}
       #a19-term .a19-out{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
     </style>
-    <h4 style="margin-top:0">: two-map: the tracert trainer <span class="a19-score">0 / 7</span></h4>
+    <h4 style="margin-top:0">:ik-xarita: tracert trainer — <span class="a19-score">0 / 7</span></h4>
     <div class="a19-tabs"></div>
     <div class="a19-case"></div>
     <div class="a19-scr" aria-live="polite"></div>
@@ -948,15 +958,15 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Slow one hop only","task":"<p>tracert: 3rd hop <code>180 ms to 175 ms 182 ms</code>, 4th hop <code>12 second 11 second 12 second</code>, purpose <code>14 seconds</code>.</p>","predict":{"q":"Is there a problem with hop 3?","o":["Yes, it slows everything down.","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","Destination server is corrupted","DNS muammosi"],"a":1},"result":"No real delay at all","why":"If hop 3 is really slow, then all the hops after it would be at least 180 ms. routers transmit transit packets quickly and respond to incoming requests with low priority.","more":"Rule: Delay starting from any hop <b>to the end</b> If it's stored, that joint is to blame."},
+  [{"t":"Slow one hop only","task":"<p>tracert: 3rd hop <code>180 ms 175 ms 182 ms</code>, 4th hop <code>12 ms 11 ms 12 ms</code>, purpose <code>14 ms</code>.</p>","predict":{"q":"Is there a problem with hop 3?","o":["Yes, it slows everything down.","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","Destination server is corrupted","DNS muammosi"],"a":1},"result":"No real delay at all","why":"If hop 3 is really slow, then all the hops after it would be at least 180 ms. routers transmit transit packets quickly and respond to incoming requests with low priority.","more":"Rule: Delay starting from any hop <b>to the end</b> If it's stored, that joint is to blame."},
    {"t":"Target not responding","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. Brauzerda sayt ochiladi.</p>","predict":{"q":"Xulosa?","o":["Server o‘chgan","The server blocks ICMP, the web service is running","There is no Internet connection on the computer","DNS buzilgan"],"a":1},"result":"ICMP bloklangan","why":"Ping only checks the response to ICMP.The service (HTTP/HTTPS) runs on separate protocols and ports.","more":"Xizmatni tekshirish uchun xizmatning o‘zidan foydalaning (brauzer, PowerShell’da <code>Test-NetConnection lms.example.uz -Port 443</code>)."},
    {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 marta)</p>","predict":{"q":"What does this mean?","o":["Loop of possible routes through which the packet travels until it completes TTL","The server responded quickly","Kabel uzilgan","DNS ishlamayapti"],"a":0},"result":"Route ring sign","why":"The packet failed to reach the destination, landed at TTL 0, and the router returned a message.","more":"It's a routing error from the ISP -- you can't fix it on your end, so you need to provide proof."},
    {"t":"Cable and Wi-Fi","task":"<p>Wi-Fi: 12% loss to the router, 2260 ms. with cable: 0%, 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","In the wireless part (Wi-Fi)","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"It's just that the connection type has changed and the problem is gone so it's in a wireless node.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Independent assignments" data-sub="Practice">
-  <h2>Independent assignments</h2>
+<section class="sec" data-toc="Independent tasks" data-sub="Practice">
+  <h2>Independent tasks</h2>
   <p class="lead-p">7 tasks. 12: in the simulators; all others are checked here automatically.</p>
   <div class="callout note"><b>The first task.</b> Solve all seven of the problems on the tracert simulator. <b>Task two.</b> Send 50 pings to the lock and 8.8.8.8 on your PC, enter the results into the ping analyzer; record the performance of both outcomes in a report and compare.</div>
 
@@ -1009,7 +1019,16 @@ code{color:var(--accent)}
   <div class="boss">
     <h3>Boss level: evidence-based referral to the provider</h3>
     <p>In the small training center, the Internet goes down every night between 19:00 and 23:00. <span class="xp">+ 50 of XP</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Measurement journal (by cable; addresses are conditional)</span></div><pre>15:00 ping -n 100 192.168.1.1 : 0% loss, avg 1 ms from 15:00 to ping -n 100 8.8.8.8 : 0% loss, avg 23 ms, jitter ~1 ms from 21:00 to ping -n 100.    &lt;1 second    &lt;1 second    &lt;1 ms 192.168.1.1 2 118 ms 131 ms * 10.20.0.1 3 125 ms 140 ms 122 ms 203.0.113.9 4 129 ms * 133 ms 198.51.100.33 5 141 ms 150 ms 138 ms 8.8.8.8</pre></div>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Measurement journal (by cable; addresses are conditional)</span></div><pre>15:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
+15:00  ping -n 100 8.8.8.8     : 0% loss, avg 23 ms, jitter ~1 ms
+21:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
+21:00  ping -n 100 8.8.8.8     : 9% loss, avg 145 ms, jitter ~60 ms
+21:00  tracert -d 8.8.8.8:
+  1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.1.1
+  2   118 ms   131 ms     *     10.20.0.1
+  3   125 ms   140 ms   122 ms  203.0.113.9
+  4   129 ms     *      133 ms  198.51.100.33
+  5   141 ms   150 ms   138 ms  8.8.8.8</pre></div>
     <div class="w-quiz" data-title="Boss: analyzed"><script type="application/json">
     [{"q":"What is the status of the LAN (to the router)?","o":["Healthy: 0% and 1 ms both day and night","Muammoli","Noma’lum","Router buzilgan"],"a":0,"e":"The pointers remained the same until the router."},
      {"q":"Where does the problem start?","o":["From the router → 2-hop (connect to provider) node","4-hop’dan","Faqat 8.8.8.8 da","Kompyuterning o‘zida"],"a":0,"e":"Starting from the 2nd hop, high latency and loss are preserved until the end."},
@@ -1092,8 +1111,8 @@ code{color:var(--accent)}
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><small>← Previous lesson</small><b>Lab work 18 - Diagnosing network adapters and connections (for example ipconfig, ping programs)</b></a><a class="next" href="20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><small>Next class →</small><b>Lab 20 - Monitoring of computer hardware and software resources (for example, HWiNFO or Task Manager)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the scientific program of technical maintenance of computers (KTCK2606) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><small>← Previous lesson</small><b>Lab work 18. Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)</b></a><a class="next" href="20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><small>Next lesson →</small><b>Lab work 20. Monitoring the Hardware and Software Resources of a Computer. (Using the HWiNFO and Task Manager Programs as an Example)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Maintenance and Repair” course syllabus (KTXK2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

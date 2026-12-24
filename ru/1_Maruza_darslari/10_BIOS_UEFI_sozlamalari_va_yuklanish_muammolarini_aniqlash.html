@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лекция 10. Настройки BIOS/UEFI и выявление проблем загрузки — Техническое обслуживание компьютеров</title>
-<meta name="description" content="Между нажатием кнопки и появлением логотипа Windows проходит несколько секунд. Всё это время в компьютере работает самая важная программа, которую никто не видит, — BIOS/UEFI. Она проверяет устройства, настраивает память и решает, с какого диска загружаться. «Не видит флешку», «Windows 11">
+<meta name="description" content="От нажатия кнопки до появления логотипа Windows проходит несколько секунд. В эти секунды в компьютере работает программа, которую никто не видит, но самая важная — BIOS/UEFI. Она проверяет устройства, настраивает память и решает, с какого диска загружаться.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 <meta name="theme-color" content="#07140E">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "Настройки BIOS/UEFI и выявление проблем загрузки", "lead": "Между нажатием кнопки и появлением логотипа Windows проходит несколько секунд. Всё это время в компьютере работает самая важная программа, которую никто не видит, — <b>BIOS/UEFI</b>. Она проверяет устройства, настраивает память и решает, с какого диска загружаться. «Не видит флешку», «Windows 11 не устанавливается, пишет, что нет TPM», «No bootable device» — все эти обращения решаются именно здесь. На этом уроке вы настроите BIOS/UEFI в симуляторе и шаг за шагом научитесь выявлять проблемы загрузки.", "duration": "2 академических часа (80 минут)", "goals": ["Вы сможете объяснить функции BIOS и UEFI, место их хранения (флеш-память, NVRAM, батарейка CMOS) и их различия", "Вы сможете войти в настройки UEFI и управлять порядком загрузки, CSM, Secure Boot, TPM, XMP/EXPO и параметрами виртуализации", "Вы сможете шаг за шагом объяснить цепочки загрузки Legacy BIOS (MBR) и UEFI (GPT)", "по признаку проблемы загрузки вы сможете определить, на каком этапе цепочки она возникла", "Вы сможете безопасно применять методы очистки CMOS, обновления BIOS и восстановления загрузчика (bootrec, bcdboot)"], "plan": ["Понятие и задачи BIOS/UEFI и его роль в компьютерной системе", "Основные настройки BIOS/UEFI и управление параметрами загрузки", "Процесс загрузки компьютера и проблемы, связанные с загрузкой", "Выявление и устранение проблем загрузки с помощью настроек BIOS/UEFI"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "Настройки BIOS/UEFI и выявление проблем загрузки", "lead": "От нажатия кнопки до появления логотипа Windows проходит несколько секунд. В эти секунды в компьютере работает программа, которую никто не видит, но самая важная — <b>BIOS/UEFI</b>. Она проверяет устройства, настраивает память и решает, с какого диска загружаться. «Не видит флешку», «Windows 11 не устанавливается, пишет, что нет TPM», «No bootable device» — все эти обращения решаются именно здесь. На этом уроке вы настроите BIOS/UEFI в симуляторе и научитесь поэтапно диагностировать проблемы загрузки.", "duration": "2 академических часа (80 минут)", "goals": ["Вы сможете объяснить функции BIOS и UEFI, место их хранения (флеш-память, NVRAM, батарейка CMOS) и их различия", "Вы сможете войти в настройки UEFI и управлять порядком загрузки, CSM, Secure Boot, TPM, XMP/EXPO и параметрами виртуализации", "Вы сможете шаг за шагом объяснить цепочки загрузки Legacy BIOS (MBR) и UEFI (GPT)", "по признаку проблемы загрузки вы сможете определить, на каком этапе цепочки она возникла", "Вы сможете безопасно применять методы очистки CMOS, обновления BIOS и восстановления загрузчика (bootrec, bcdboot)"], "plan": ["Понятие и задачи BIOS/UEFI и его роль в компьютерной системе", "Основные настройки BIOS/UEFI и управление параметрами загрузки", "Процесс загрузки компьютера и проблемы, связанные с загрузкой", "Выявление и устранение проблем загрузки с помощью настроек BIOS/UEFI"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Техническое обслуживание компьютеров</span></a>
@@ -631,13 +631,13 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекция · Техобслуживание · сервис</span>
+  <span class="kicker">Лекция · Техническое обслуживание · сервис</span>
   <h1>Настройки BIOS/UEFI и выявление проблем загрузки</h1>
-  <p class="lead">Между нажатием кнопки и появлением логотипа Windows проходит несколько секунд. Всё это время в компьютере работает самая важная программа, которую никто не видит, — <b>BIOS/UEFI</b>. Она проверяет устройства, настраивает память и решает, с какого диска загружаться. «Не видит флешку», «Windows 11 не устанавливается, пишет, что нет TPM», «No bootable device» — все эти обращения решаются именно здесь. На этом уроке вы настроите BIOS/UEFI в симуляторе и шаг за шагом научитесь выявлять проблемы загрузки.</p>
+  <p class="lead">От нажатия кнопки до появления логотипа Windows проходит несколько секунд. В эти секунды в компьютере работает программа, которую никто не видит, но самая важная — <b>BIOS/UEFI</b>. Она проверяет устройства, настраивает память и решает, с какого диска загружаться. «Не видит флешку», «Windows 11 не устанавливается, пишет, что нет TPM», «No bootable device» — все эти обращения решаются именно здесь. На этом уроке вы настроите BIOS/UEFI в симуляторе и научитесь поэтапно диагностировать проблемы загрузки.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Лекция 10</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">:ik-asbob: <b>Диагностические симуляторы</b> · ремонтный стол</span>
+    <span class="chip">:ik-asbob: <b>Симуляторы диагностики</b> · ремонтный стол</span>
     <span class="chip">⚡ Час пробуждения компьютера</span>
   </div>
   <div class="num">10</div>
@@ -690,7 +690,7 @@ code{color:var(--accent)}
     <tr><td>Загрузчик</td><td>446 байт кода в первом секторе диска</td><td>файл .efi в разделе ESP, записи загрузки в NVRAM</td></tr>
     <tr><td>Безопасность</td><td>загрузчик не проверяется</td><td>Secure Boot — проверка цифровой подписи</td></tr>
     <tr><td>Интерфейс</td><td>текстовый, только клавиатура</td><td>графический, мышь, многоязычный</td></tr>
-    <tr><td>Возможности</td><td>cheklangan</td><td>сетевой стек, UEFI Shell, более быстрая загрузка, расширяемые драйверы</td></tr>
+    <tr><td>Возможности</td><td>ограниченно</td><td>сетевой стек, UEFI Shell, более быстрая загрузка, расширяемые драйверы</td></tr>
   </tbody></table></div>
   <p>В компьютерах с UEFI для совместимости со старыми системами может быть <b>CSM</b> (Compatibility Support Module) — он эмулирует Legacy BIOS. На новых платформах CSM всё чаще убирают, а Windows 11 требует <b>UEFI + поддержку Secure Boot + TPM 2.0</b>.</p>
 
@@ -1077,7 +1077,7 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><small>← Предыдущее занятие</small><b>Лекция 9. Технологии сборки компьютера и замены его компонентов</b></a><a class="next" href="11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><small>Следующее занятие →</small><b>Лекция 11. Установка, настройка и техническое обслуживание операционной системы</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · по программе курса «Техническое обслуживание компьютеров» (KTXK2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Техническое обслуживание компьютеров» (KTXK2606) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

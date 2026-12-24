@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 10. BIOS/UEFI Settings and Identifying Boot Problems — Computer Maintenance and Repair</title>
-<meta name="description" content="A few seconds pass between pressing the button and the Windows logo appearing. During those seconds the most important program nobody ever sees is running on your computer — BIOS/UEFI. It checks the devices, configures memory and decides which disk to boot from. “It doesn’t see the flash drive”, “Windows 11">
+<meta name="description" content="A few seconds pass from pressing the button to the appearance of the Windows logo. In those seconds a program that no one sees, yet the most important one, runs in the computer — BIOS/UEFI. It checks the devices, configures memory and decides which disk to boot from.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 <meta name="theme-color" content="#07140E">
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI Settings and Identifying Boot Problems", "lead": "A few seconds pass between pressing the button and the Windows logo appearing. During those seconds the most important program nobody ever sees is running on your computer — <b>BIOS/UEFI</b>. It checks the devices, configures memory and decides which disk to boot from. “It doesn’t see the flash drive”, “Windows 11 won’t install, it says there is no TPM”, “No bootable device” — all of these requests are resolved right here. In this lesson you will configure BIOS/UEFI in a simulator and learn to identify boot problems step by step.", "duration": "2 academic hours (80 minutes)", "goals": ["You will be able to explain the functions of BIOS and UEFI, where they are stored (flash memory, NVRAM, CMOS battery) and how they differ", "You will be able to enter the UEFI settings and manage the boot order, CSM, Secure Boot, TPM, XMP/EXPO and virtualization parameters", "You will be able to explain the Legacy BIOS (MBR) and UEFI (GPT) boot chains step by step", "from the symptom of a boot problem, you will be able to determine at which stage of the chain it occurred", "You will be able to safely apply the methods of clearing CMOS, updating the BIOS and restoring the bootloader (bootrec, bcdboot)"], "plan": ["The Concept and Tasks of BIOS/UEFI and Its Role in the Computer System", "Basic BIOS/UEFI Settings and Managing Boot Parameters", "The Computer Boot Process and Boot-Related Problems", "Identifying and Eliminating Boot Problems Through BIOS/UEFI Settings"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI Settings and Identifying Boot Problems", "lead": "A few seconds pass from pressing the button to the appearance of the Windows logo. In those seconds a program that no one sees, yet the most important one, runs in the computer — <b>BIOS/UEFI</b>. It checks the devices, configures memory and decides which disk to boot from. “It doesn't see the flash drive”, “Windows 11 won't install, says there's no TPM”, “No bootable device” — all these requests are solved right here. In this lesson you will configure BIOS/UEFI in a simulator and learn to diagnose boot problems step by step.", "duration": "2 academic hours (80 minutes)", "goals": ["You will be able to explain the functions of BIOS and UEFI, where they are stored (flash memory, NVRAM, CMOS battery) and how they differ", "You will be able to enter the UEFI settings and manage the boot order, CSM, Secure Boot, TPM, XMP/EXPO and virtualization parameters", "You will be able to explain the Legacy BIOS (MBR) and UEFI (GPT) boot chains step by step", "from the symptom of a boot problem, you will be able to determine at which stage of the chain it occurred", "You will be able to safely apply the methods of clearing CMOS, updating the BIOS and restoring the bootloader (bootrec, bcdboot)"], "plan": ["The Concept and Tasks of BIOS/UEFI and Its Role in the Computer System", "Basic BIOS/UEFI Settings and Managing Boot Parameters", "The Computer Boot Process and Boot-Related Problems", "Identifying and Eliminating Boot Problems Through BIOS/UEFI Settings"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -633,12 +633,12 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">Lecture · Maintenance · service</span>
   <h1>BIOS/UEFI Settings and Identifying Boot Problems</h1>
-  <p class="lead">A few seconds pass between pressing the button and the Windows logo appearing. During those seconds the most important program nobody ever sees is running on your computer — <b>BIOS/UEFI</b>. It checks the devices, configures memory and decides which disk to boot from. “It doesn’t see the flash drive”, “Windows 11 won’t install, it says there is no TPM”, “No bootable device” — all of these requests are resolved right here. In this lesson you will configure BIOS/UEFI in a simulator and learn to identify boot problems step by step.</p>
+  <p class="lead">A few seconds pass from pressing the button to the appearance of the Windows logo. In those seconds a program that no one sees, yet the most important one, runs in the computer — <b>BIOS/UEFI</b>. It checks the devices, configures memory and decides which disk to boot from. “It doesn't see the flash drive”, “Windows 11 won't install, says there's no TPM”, “No bootable device” — all these requests are solved right here. In this lesson you will configure BIOS/UEFI in a simulator and learn to diagnose boot problems step by step.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Lecture 10</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">:ik-asbob: <b>Diagnostic simulators</b> · repair bench</span>
-    <span class="chip">⚡ The computer’s waking hour</span>
+    <span class="chip">⚡ The computer's wake-up time</span>
   </div>
   <div class="num">10</div>
 </header>
@@ -690,7 +690,7 @@ code{color:var(--accent)}
     <tr><td>Bootloader</td><td>446-byte code in the first sector of the disk</td><td>an .efi file in the ESP partition, boot entries in NVRAM</td></tr>
     <tr><td>Security</td><td>the bootloader is not verified</td><td>Secure Boot — digital signature verification</td></tr>
     <tr><td>Interface</td><td>text-based, keyboard only</td><td>graphical, mouse, multilingual</td></tr>
-    <tr><td>Capabilities</td><td>cheklangan</td><td>network stack, UEFI Shell, faster boot, extensible drivers</td></tr>
+    <tr><td>Capabilities</td><td>limited</td><td>network stack, UEFI Shell, faster boot, extensible drivers</td></tr>
   </tbody></table></div>
   <p>UEFI computers may have <b>CSM</b> (Compatibility Support Module) for compatibility with older systems — it emulates Legacy BIOS. On new platforms CSM is increasingly being removed, while Windows 11 requires <b>UEFI + Secure Boot support + TPM 2.0</b>.</p>
 
@@ -820,7 +820,7 @@ C:\&gt; shutdown /r /fw /t 0</div>
 
   <h3>Settings to change with caution</h3>
   <div class="table-wrap"><div class="cap">Table 10.3. “Risky” settings</div>
-  <table><thead><tr><th>Setting</th><th>What can happen</th><th>Rule</th></tr></thead><tbody>
+  <table><thead><tr><th>Settings</th><th>What can happen</th><th>Rule</th></tr></thead><tbody>
     <tr><td>SATA mode (AHCI ↔ RAID/IDE)</td><td>the installed Windows will not boot (INACCESSIBLE_BOOT_DEVICE)</td><td>choose it before installing the OS, then don’t change it</td></tr>
     <tr><td>CSM / Legacy ↔ UEFI</td><td>an OS installed in the other mode will not boot</td><td>it must match the disk scheme (MBR/GPT)</td></tr>
     <tr><td>Secure Boot</td><td>unsigned bootloaders (some Linux distributions, old tools) will not start</td><td>before enabling, make sure the bootloader is signed</td></tr>
@@ -1002,7 +1002,7 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
   [{"q":"Where is the BIOS/UEFI code stored?","o":["In the SPI flash chip on the motherboard","In the first sector of the hard disk","Operativ xotirada","Protsessor keshida"],"a":0,"e":"Flash memory retains data without power and can be rewritten."},
@@ -1077,7 +1077,7 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_Kompyuterni_yigish_va_komponentlarini_almashtirish_texnologiy.html"><small>← Previous lesson</small><b>Lecture 9. Technologies of Assembling a Computer and Replacing Its Components</b></a><a class="next" href="11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><small>Next lesson →</small><b>Lecture 11. Installing, Configuring and Maintaining the Operating System</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · based on the course syllabus “Computer Maintenance and Repair” (KTXK2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Computer Maintenance and Repair” course syllabus (KTXK2606) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

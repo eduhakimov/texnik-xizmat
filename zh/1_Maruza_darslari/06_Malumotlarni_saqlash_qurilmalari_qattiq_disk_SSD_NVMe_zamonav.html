@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>讲座 6. 数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护 — 计算机技术维护</title>
-<meta name="description" content="课程作业、毕业设计、家庭照片、剪辑好的视频——这一切都存放在某块磁盘上。计算机最贵重的部分其实不是处理器，而是磁盘上的数据：它无法在商店里买到。本课将在维修工坊模拟器中让你了解 HDD、SSD 和 NVMe 的工作原理，学会通过 S.M.A.R.T. 指标读取它们的“健康状况”，并在磁盘报废之前“治疗”它。">
+<meta name="description" content="课程论文、毕业设计、全家福、剪好的视频——这一切都存在某块硬盘上。电脑里最宝贵的其实不是处理器，而是硬盘上的数据：它在商店里买不到。本课你将在维修车间模拟器中学习HDD、SSD和NVMe如何工作、如何根据S.M.A.R.T.指标判读它们的“健康状况”，以及如何在硬盘报废前“治疗”它。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html">
 <meta name="theme-color" content="#07140E">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ktx", "title": "数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护", "lead": "Kurs ishi, diplom loyihasi, oilaviy suratlar, montaj qilingan videolar — bularning hammasi qaysidir diskda yashaydi. Kompyuterning eng qimmat qismi aslida protsessor emas, balki <b>diskdagi ma’lumot</b>: uni do‘kondan sotib olib bo‘lmaydi. Bu darsda HDD, SSD va NVMe qanday ishlashini, ularning «salomatligini» S.M.A.R.T. ko‘rsatkichlari bo‘yicha qanday o‘qishni va disk o‘lmasdan oldin uni qanday «davolash»ni ustaxona simulyatorlarida o‘rganasiz.", "duration": "2 个学时（80 分钟）", "goals": ["你能按物理原理（磁、闪存、光）和用途对数据存储设备进行分类", "HDD, SATA SSD va NVMe SSD tuzilishini, interfeysi va asosiy xususiyatlarini (RPM, IOPS, TBW, M.2 kaliti) taqqoslay olasiz", "你能通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB", "S.M.A.R.T. atributlarini (05, C5, C6, C7, 09, harorat, Percentage Used) o‘qib, diskning holatiga xulosa bera olasiz", "你能选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具", "你能为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）"], "plan": ["数据存储设备的类型和工作原理", "HDD、SSD和NVMe设备的结构和技术特点", "诊断数据存储设备技术状态的方法", "HDD、SSD和NVMe设备的技术维护及故障预防"], "file": "06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ktx", "title": "数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护", "lead": "课程论文、毕业设计、全家福、剪好的视频——这一切都存在某块硬盘上。电脑里最宝贵的其实不是处理器，而是<b>硬盘上的数据</b>：它在商店里买不到。本课你将在维修车间模拟器中学习HDD、SSD和NVMe如何工作、如何根据S.M.A.R.T.指标判读它们的“健康状况”，以及如何在硬盘报废前“治疗”它。", "duration": "2 个学时（80 分钟）", "goals": ["你能按物理原理（磁、闪存、光）和用途对数据存储设备进行分类", "能比较HDD、SATA SSD和NVMe SSD的结构、接口和主要特性（RPM、IOPS、TBW、M.2 Key）", "你能通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB", "能读取S.M.A.R.T.属性（05、C5、C6、C7、09、温度、Percentage Used）并判断硬盘状况", "你能选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具", "你能为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）"], "plan": ["数据存储设备的类型和工作原理", "HDD、SSD和NVMe设备的结构和技术特点", "诊断数据存储设备技术状态的方法", "HDD、SSD和NVMe设备的技术维护及故障预防"], "file": "06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机维护与维修</span></a>
-  <span class="crumb">/ 讲座 / 讲座6</span>
+  <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
+  <span class="crumb">/ 讲座 / 讲座 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -633,22 +633,22 @@ code{color:var(--accent)}
 <header class="hero">
   <span class="kicker">讲座 · 技术维护 · 服务</span>
   <h1 class="uzun">数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护</h1>
-  <p class="lead">Kurs ishi, diplom loyihasi, oilaviy suratlar, montaj qilingan videolar — bularning hammasi qaysidir diskda yashaydi. Kompyuterning eng qimmat qismi aslida protsessor emas, balki <b>diskdagi ma’lumot</b>: uni do‘kondan sotib olib bo‘lmaydi. Bu darsda HDD, SSD va NVMe qanday ishlashini, ularning «salomatligini» S.M.A.R.T. ko‘rsatkichlari bo‘yicha qanday o‘qishni va disk o‘lmasdan oldin uni qanday «davolash»ni ustaxona simulyatorlarida o‘rganasiz.</p>
+  <p class="lead">课程论文、毕业设计、全家福、剪好的视频——这一切都存在某块硬盘上。电脑里最宝贵的其实不是处理器，而是<b>硬盘上的数据</b>：它在商店里买不到。本课你将在维修车间模拟器中学习HDD、SSD和NVMe如何工作、如何根据S.M.A.R.T.指标判读它们的“健康状况”，以及如何在硬盘报废前“治疗”它。</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>讲座6</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">:ik-kitob: <b>讲座 6</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修台</span>
-    <span class="chip">⚡ 磁盘是记忆的仓库</span>
+    <span class="chip">⚡ 硬盘是记忆的仓库</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能按物理原理（磁、闪存、光）和用途对数据存储设备进行分类</li><li>HDD, SATA SSD va NVMe SSD tuzilishini, interfeysi va asosiy xususiyatlarini (RPM, IOPS, TBW, M.2 kaliti) taqqoslay olasiz</li><li>你能通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB</li><li>S.M.A.R.T. atributlarini (05, C5, C6, C7, 09, harorat, Percentage Used) o‘qib, diskning holatiga xulosa bera olasiz</li><li>你能选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具</li><li>你能为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据存储设备的类型和工作原理</li><li>HDD、SSD和NVMe设备的结构和技术特点</li><li>诊断数据存储设备技术状态的方法</li><li>HDD、SSD和NVMe设备的技术维护及故障预防</li></ol></div></div><div class="pyto"><p>我是工坊助手 :ik-asbob:。如果磁盘开始“滴答”作响，或 CrystalDiskInfo 显示黄色——不要慌张，但<b>第一件事是做备份</b>。其余的今天我们一起学。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能按物理原理（磁、闪存、光）和用途对数据存储设备进行分类</li><li>能比较HDD、SATA SSD和NVMe SSD的结构、接口和主要特性（RPM、IOPS、TBW、M.2 Key）</li><li>你能通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB</li><li>能读取S.M.A.R.T.属性（05、C5、C6、C7、09、温度、Percentage Used）并判断硬盘状况</li><li>你能选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具</li><li>你能为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据存储设备的类型和工作原理</li><li>HDD、SSD和NVMe设备的结构和技术特点</li><li>诊断数据存储设备技术状态的方法</li><li>HDD、SSD和NVMe设备的技术维护及故障预防</li></ol></div></div><div class="pyto"><p>我是工坊助手 :ik-asbob:。如果磁盘开始“滴答”作响，或 CrystalDiskInfo 显示黄色——不要慌张，但<b>第一件事是做备份</b>。其余的今天我们一起学。</p></div></section>
 <div class="hook"><b class="q">为什么你朋友的新笔记本 10 秒就能开机，而教研室的旧电脑却要“想”一分钟？</b><p>两台电脑装的是同一个 Windows，处理器差别也不大。主要区别在于<b>磁盘</b>：旧电脑是带旋转磁性盘片的 HDD，新电脑是完全没有活动部件的 NVMe SSD。今天你将“从内部”看到这种差别从何而来，进行一场速度竞赛，并学会读取磁盘在报废之前发出的“信号”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回忆术语，然后点击卡片检查。</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"HDD (Hard Disk Drive)","d":"硬磁盘：数据通过磁头写入旋转的磁性盘片。容量大、价格低，但属于机械式，速度慢。"},
    {"t":"SSD (Solid State Drive)","d":"固态存储器：数据存储在 NAND 闪存芯片中，没有活动部件。"},
@@ -681,12 +681,12 @@ code{color:var(--accent)}
   <p>要让计算机里的“一切都又快又大”成本很高。因此存储器被分成多个层级：越往上越快，但越小越贵；越往下越慢，但越大越便宜。</p>
   <div class="table-wrap"><div class="cap">表 6.1. 存储器层次结构（大致数量级）</div>
   <table><thead><tr><th>层级</th><th>典型容量</th><th>访问时间（数量级）</th><th>断电后</th></tr></thead><tbody>
-    <tr><td>处理器寄存器和缓存（L1–L3）</td><td>字节 – 几十 MB</td><td>不到一纳秒 – 几十 ns</td><td>yo‘qoladi</td></tr>
-    <tr><td>内存（RAM）</td><td>8–64 GB</td><td>~ 几十 – 一百 ns</td><td>yo‘qoladi</td></tr>
-    <tr><td>NVMe SSD</td><td>256 GB – 4 TB</td><td>~ 几十微秒</td><td>saqlanadi</td></tr>
-    <tr><td>SATA SSD</td><td>256 GB – 4 TB</td><td>~ 50–100 微秒</td><td>saqlanadi</td></tr>
-    <tr><td>HDD</td><td>1 – 20+ TB</td><td>~ 5–15 毫秒</td><td>saqlanadi</td></tr>
-    <tr><td>磁带、光盘</td><td>大（存档）</td><td>数秒（磁带需要倒带）</td><td>saqlanadi</td></tr>
+    <tr><td>处理器寄存器和缓存（L1–L3）</td><td>字节 – 几十 MB</td><td>不到一纳秒 – 几十 ns</td><td>丢失</td></tr>
+    <tr><td>内存（RAM）</td><td>8–64 GB</td><td>~ 几十 – 一百 ns</td><td>丢失</td></tr>
+    <tr><td>NVMe SSD</td><td>256 GB – 4 TB</td><td>~ 几十微秒</td><td>已保存</td></tr>
+    <tr><td>SATA SSD</td><td>256 GB – 4 TB</td><td>~ 50–100 微秒</td><td>已保存</td></tr>
+    <tr><td>HDD</td><td>1 – 20+ TB</td><td>~ 5–15 毫秒</td><td>已保存</td></tr>
+    <tr><td>磁带、光盘</td><td>大（存档）</td><td>数秒（磁带需要倒带）</td><td>已保存</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>毫秒与微秒相差<b>一千倍</b>。如果访问一次 RAM 需要 1 秒，那么按这个比例，访问 SSD 要几分钟，访问 HDD 则要几天。因此给旧电脑换上 SSD 是最便宜、效果最明显的升级（我们会在讲座15中再谈）。</p></div>
 
@@ -774,8 +774,8 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 6.2. NAND 单元类型</div>
   <table><thead><tr><th>类型</th><th>每单元位数</th><th>耐久性</th><th>价格 / 容量</th><th>在哪里</th></tr></thead><tbody>
     <tr><td>SLC</td><td>1</td><td>最高</td><td>最贵</td><td>工业、缓存层</td></tr>
-    <tr><td>MLC</td><td>2</td><td>yuqori</td><td>qimmat</td><td>旧款高端 SSD</td></tr>
-    <tr><td>TLC</td><td>3</td><td>o‘rtacha</td><td>o‘rtacha</td><td>如今大多数主流 SSD</td></tr>
+    <tr><td>MLC</td><td>2</td><td>高</td><td>qimmat</td><td>旧款高端 SSD</td></tr>
+    <tr><td>TLC</td><td>3</td><td>中等</td><td>中等</td><td>如今大多数主流 SSD</td></tr>
     <tr><td>QLC</td><td>4</td><td>pastroq</td><td>便宜、大容量</td><td>便宜的大容量 SSD</td></tr>
   </tbody></table></div>
   <p>单元里放的位数越多，电荷级别就越密集：磁盘变便宜，但写入更慢，可承受的重写次数更少。因此 SSD 的包装盒上会标出<b>TBW</b>（例如“600 TBW”）或<b>DWPD</b>（每天可整盘重写多少次）。</p>
@@ -846,9 +846,9 @@ code{color:var(--accent)}
   <table><thead><tr><th>标准</th><th>HDD</th><th>SATA SSD</th><th>NVMe SSD</th></tr></thead><tbody>
     <tr><td>顺序读取</td><td>~150–250 MB/s</td><td>~500–550 MB/s</td><td>~3–14 GB/s（取决于代际）</td></tr>
     <tr><td>随机 4K（IOPS）</td><td>~100–200</td><td>几万</td><td>几十万（队列深度较高时）</td></tr>
-    <tr><td>噪声、振动</td><td>bor</td><td>yo‘q</td><td>yo‘q</td></tr>
-    <tr><td>抗冲击能力</td><td>低（工作时）</td><td>yuqori</td><td>yuqori</td></tr>
-    <tr><td>每 1 GB 价格</td><td>最便宜</td><td>o‘rtacha</td><td>中等（接近 SATA SSD）</td></tr>
+    <tr><td>噪声、振动</td><td>bor</td><td>否</td><td>否</td></tr>
+    <tr><td>抗冲击能力</td><td>低（工作时）</td><td>高</td><td>高</td></tr>
+    <tr><td>每 1 GB 价格</td><td>最便宜</td><td>中等</td><td>中等（接近 SATA SSD）</td></tr>
     <tr><td>磨损类型</td><td>机械（轴承、磁头、表面）</td><td>写入周期、控制器</td><td>写入周期、控制器、发热</td></tr>
     <tr><td>最佳用途</td><td>存档、大型媒体库、NAS</td><td>升级旧电脑、第二块磁盘</td><td>系统盘、视频剪辑、游戏</td></tr>
   </tbody></table></div>
@@ -1119,8 +1119,8 @@ NTFS DisableDeleteNotify = 0  (Disabled)
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="检测">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
   [{"q":"下列哪一种是<b>易失性</b>（volatile）存储器？","o":["DDR5 内存","NVMe SSD","HDD","microSD karta"],"a":0,"e":"RAM tok o‘chishi bilan tozalanadi; qolganlari ma’lumotni saqlab qoladi."},
    {"q":"HDD 随机读取慢的主要原因是什么？","o":["移动磁头并等待盘片旋转（机械延迟）","SATA 数据线速度低","NTFS 文件系统","没有缓存"],"a":0,"e":"Seek time + 旋转延迟加起来是毫秒级。"},
@@ -1194,7 +1194,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><small>← 上一课</small><b>讲座 5. 中央处理器（CPU）、冷却系统、内存（RAM）及散热问题的排除</b></a><a class="next" href="07_Quvvat_manbalari_va_elektr_taminoti_tizimiga_texnik_xizmat_ko.html"><small>下一课 →</small><b>讲座 7. 电源（Power Supply Unit）和供电系统的技术维护</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据“计算机维护与维修”课程大纲（KTXK2606）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
