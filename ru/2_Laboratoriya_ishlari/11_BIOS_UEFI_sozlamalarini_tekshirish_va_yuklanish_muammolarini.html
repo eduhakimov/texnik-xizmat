@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "Проверка настроек BIOS/UEFI и выявление проблем загрузки", "lead": "За те несколько секунд, что проходят от включения компьютера до появления логотипа Windows, происходит многое: проверка POST, инициализация устройств, выбор загрузочного устройства. Сегодня вы научитесь входить в <b>BIOS/UEFI</b>, проверять порядок загрузки, настройки XMP/EXPO, Secure Boot и TPM, менять их в симуляторе и устранять проблемы загрузки вроде «Reboot and Select proper Boot device».", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете объяснить разницу между BIOS и UEFI, последовательность POST и загрузки", "Вы можете получить доступ к настройкам BIOS/UEFI различными способами (кнопкой, Windows, командой)", "вы можете изменить порядок загрузки и использовать одноразовое меню", "Вы можете проверить и восстановить настройки XMP/EXPO, Secure Boot, CSM и fTPM/PTT", "умеете подтверждать результат настроек в Windows (msinfo32, tpm.msc, PowerShell)", "вы можете определить причину и устранить ошибку, основываясь на сообщениях об ошибке загрузки"], "plan": ["Проверка настроек BIOS/UEFI и выявление проблем загрузки"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "Проверка настроек BIOS/UEFI и выявление проблем загрузки", "lead": "За те несколько секунд, что проходят от включения компьютера до появления логотипа Windows, происходит многое: проверка POST, инициализация устройств, выбор загрузочного устройства. Сегодня вы научитесь входить в <b>BIOS/UEFI</b>, проверять порядок загрузки, настройки XMP/EXPO, Secure Boot и TPM, менять их в симуляторе и устранять проблемы загрузки вроде «Reboot and Select proper Boot device».", "duration": "2 академических часа (80 минут)", "goals": ["объяснять разницу между BIOS и UEFI, POST и последовательность загрузки", "входить в настройки BIOS/UEFI разными способами (клавишей, из Windows, командой)", "менять порядок загрузки и пользоваться меню разовой загрузки", "проверять настройки XMP/EXPO, Secure Boot, CSM и fTPM/PTT и приводить их в правильное состояние", "подтверждать результат настроек в Windows (msinfo32, tpm.msc, PowerShell)", "по сообщениям об ошибках загрузки определять причину и устранять её"], "plan": ["Проверка настроек BIOS/UEFI и выявление проблем загрузки"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Техническое обслуживание компьютеров</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете объяснить разницу между BIOS и UEFI, последовательность POST и загрузки</li><li>Вы можете получить доступ к настройкам BIOS/UEFI различными способами (кнопкой, Windows, командой)</li><li>вы можете изменить порядок загрузки и использовать одноразовое меню</li><li>Вы можете проверить и восстановить настройки XMP/EXPO, Secure Boot, CSM и fTPM/PTT</li><li>умеете подтверждать результат настроек в Windows (msinfo32, tpm.msc, PowerShell)</li><li>вы можете определить причину и устранить ошибку, основываясь на сообщениях об ошибке загрузки</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Проверка настроек BIOS/UEFI и выявление проблем загрузки</li></ol></div></div><div class="pyto"><p>При входе в BIOS <b>сфотографировать каждую страницу телефоном</b>Когда что-то ломается, вы точно знаете, какие настройки были изменены.</p></div></section>
-<div class="hook"><b class="q">Вставил новый SSD и Windows исчезла?</b><p>Джевфри установил дополнительный SSD на свой старый компьютер. <i>Reboot and Select proper Boot device or Insert Boot Media in selected Boot device и нажмите ключ</i>Паника: "Windows выключилась!" На самом деле вместо Windows просто появился новый, но уже не первый в порядке загрузки UEFI. <b>пустые</b> диск вышел из строя. прошивка не смогла найти на нем загрузчик. Одна настройка и проблема решена. А кто-то, не знающий BIOS/UEFI в таком случае мог переустановить Windows и потерять данные.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>объяснять разницу между BIOS и UEFI, POST и последовательность загрузки</li><li>входить в настройки BIOS/UEFI разными способами (клавишей, из Windows, командой)</li><li>менять порядок загрузки и пользоваться меню разовой загрузки</li><li>проверять настройки XMP/EXPO, Secure Boot, CSM и fTPM/PTT и приводить их в правильное состояние</li><li>подтверждать результат настроек в Windows (msinfo32, tpm.msc, PowerShell)</li><li>по сообщениям об ошибках загрузки определять причину и устранять её</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Проверка настроек BIOS/UEFI и выявление проблем загрузки</li></ol></div></div><div class="pyto"><p>Как только вошли в BIOS, <b>сфотографируйте каждую страницу на телефон</b>. Если что-то сломается, вы будете точно знать, какая настройка изменилась. Так делают и опытные мастера.</p></div></section>
+<div class="hook"><b class="q">Поставили новый SSD — и Windows пропала?</b><p>Жавохир установил в старый компьютер дополнительный SSD. При включении на экране: <i>«Reboot and Select proper Boot device or Insert Boot Media in selected Boot device and press a key»</i>. Паника: «Windows стёрлась!». На самом деле Windows на месте — просто в порядке загрузки UEFI на первое место встал новый <b>пустой</b> диск. Прошивка не нашла на нём загрузчик. Одна настройка — и проблема решена. А тот, кто не знает BIOS/UEFI, в этой ситуации мог бы переустановить Windows и потерять данные.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -663,59 +663,59 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Порядок работы" data-sub="Лаборатория">
+<section class="sec" data-toc="Порядок работы" data-sub="Лабораторная">
   <h2>О лабораторной работе</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Получение навыков входа в настройки BIOS/UEFI, проверка и корректировка основных параметров (режим загрузки, CSM, Secure Boot, TPM, XMP/EXPO, SATA), подтверждение результата в операционной системе и выявление причин проблем с загрузкой.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Компьютер с UEFI (учебный стенд); загрузочная флешка USB (например , установщик Windows); руководство по материнской карте (электронная); Инструменты Windows: <code>msinfo32</code>, <code>tpm.msc</code>, PowerShell (администратор), <code>diskpart</code>; симулятор BIOS/UEFI на этой странице.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Сформировать умение входить в настройки BIOS/UEFI, проверять и правильно настраивать основные параметры (порядок загрузки, CSM, Secure Boot, TPM, XMP/EXPO, режим SATA), подтверждать результат в операционной системе, а также находить и устранять причины проблем с загрузкой.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Компьютер с UEFI (учебный стенд); загрузочная USB-флешка (например, установщик Windows); руководство к материнской плате (электронное); средства Windows: <code>msinfo32</code>, <code>tpm.msc</code>, PowerShell (администратор), <code>diskpart</code>; симулятор BIOS/UEFI на этой странице.</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Техника безопасности</span><p><b>1.</b> Снимайте каждую страницу перед редактированием <b>2.</b> Не трогайте настройки напряжения, частоты и множителя они могут повредить оборудование. <b>3.</b> BIOS при работе в лаборатории <b>не обновлять</b> (вспышка): если в середине процесса отключается электричество, материнская плата может выйти из строя; обновление должно быть запланировано только с помощью UPS. <b>4.</b> Очистка CMOS с помощью jumper или аккумуляторной батареи может быть выполнена только на компьютере, отключенном от сети. <b>5.</b> Перед изменением TPM или Secure Boot на компьютере с поддержкой BitLocker укажите ключ восстановления в противном случае диск может быть заблокирован.</p></div>
+  <div class="callout warn"><span class="ct">Техника безопасности</span><p><b>1.</b> Перед изменениями сфотографируйте каждую страницу. <b>2.</b> Не трогайте настройки напряжения (Voltage), частоты и множителя — они могут повредить оборудование. <b>3.</b> В лабораторной работе <b>не обновляйте</b> BIOS (flash): если в середине процесса пропадёт электричество, материнская плата может выйти из строя; обновляют только планово, с ИБП. <b>4.</b> Сбрасывать CMOS перемычкой или батарейкой можно только на компьютере, отключённом от сети. <b>5.</b> На компьютере с включённым BitLocker перед изменением TPM или Secure Boot найдите ключ восстановления (recovery key) — иначе диск может оказаться заблокированным.</p></div>
   <h3>Порядок выполнения</h3>
   <ol class="num-list">
-    <li>Теоретическое напоминание: изучите различие между цепью загрузки и BIOS / UEFI (10 минут).</li>
-    <li>Примерная задача 1: Войти в BIOS/UEFI тремя способами, записать текущие настройки.</li>
-    <li>Типовое задание 2: на симуляторе (или стенде) настройте порядок загрузки, XMP/EXPO, Secure Boot и fTPM, проверьте результат в Windows.</li>
-    <li>Самостоятельные задания (7 штук) Диагностика ошибок загрузки и расчеты.</li>
-    <li>Босс-уровень: Включить компьютер в симуляторе, который не загружается.</li>
+    <li>Теоретическая справка: изучите цепочку загрузки и различия BIOS и UEFI (10 минут).</li>
+    <li>Разобранное задание 1: войдите в BIOS/UEFI тремя способами и запишите текущие настройки.</li>
+    <li>Разобранное задание 2: в симуляторе (или на стенде) настройте порядок загрузки, XMP/EXPO, Secure Boot и fTPM, проверьте результат в Windows.</li>
+    <li>Самостоятельные задания (7): диагностика ошибок загрузки и расчёты.</li>
+    <li>Boss level: «оживите» в симуляторе незагружающийся компьютер.</li>
     <li>Подготовьте отчёт и отправьте его в пост урока в Discord.</li>
   </ol>
   <h3>Форма отчёта</h3>
   <ul class="checklist">
-    <li data-pts="1">Заголовок; модель материнской карты, версия и дата BIOS (из домашней страницы classfo32 или UEFI)</li>
-    <li data-pts="1">Текущая таблица настроек: режим загрузки, CSM, Secure Boot, TPM, SATA-режим, XMP/EXPO, Fast Boot</li>
-    <li data-pts="1">Результат сценария 1 в симуляторе и проверка msinfo32 / tpm.msc / PowerShell (экраны)</li>
-    <li data-pts="1">Boss level: что было ошибкой, какие настройки исправлены</li>
-    <li data-pts="1">Резюме: Зачем нужны Secure Boot и TPM, когда использовать CSM (Статья 35)</li>
+    <li data-pts="1">Титульный лист; модель материнской платы, версия и дата BIOS (из msinfo32 или с главной страницы UEFI)</li>
+    <li data-pts="1">Таблица текущих настроек: порядок загрузки, CSM, Secure Boot, TPM, режим SATA, XMP/EXPO, Fast Boot</li>
+    <li data-pts="1">Результат сценария 1 в симуляторе и проверки msinfo32 / tpm.msc / PowerShell (снимки экрана)</li>
+    <li data-pts="1">Boss level: какая была ошибка и какими настройками её исправили</li>
+    <li data-pts="1">Вывод: для чего нужны Secure Boot и TPM, когда используется CSM (3–5 предложений)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
   <figure class="fig">
-    <svg viewBox="0 0 680 170" role="img" aria-label="Цепь загрузки UEFI">
+    <svg viewBox="0 0 680 170" role="img" aria-label="Цепочка загрузки UEFI">
       <defs><marker id="a11-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4ADE80"/></marker></defs>
       <g font-size="11.5" text-anchor="middle">
-        <rect x="4" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="52" y="74" fill="#E8F6EE">Мощность</text><text x="52" y="92" fill="#A7C7B5" font-size="10">PWR_OK</text>
+        <rect x="4" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="52" y="74" fill="#E8F6EE">Питание</text><text x="52" y="92" fill="#A7C7B5" font-size="10">PWR_OK</text>
         <rect x="116" y="50" width="96" height="58" rx="9" fill="rgba(250,204,21,.08)" stroke="#FACC15"/><text x="164" y="74" fill="#E8F6EE">POST</text><text x="164" y="92" fill="#A7C7B5" font-size="10">CPU, RAM, GPU</text>
         <rect x="228" y="50" width="104" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="280" y="74" fill="#E8F6EE">Настройки UEFI</text><text x="280" y="92" fill="#A7C7B5" font-size="10">NVRAM</text>
-        <rect x="348" y="50" width="104" height="58" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="400" y="74" fill="#E8F6EE">Менеджер загрузки</text><text x="400" y="92" fill="#A7C7B5" font-size="10">порядок + Secure Boot</text>
+        <rect x="348" y="50" width="104" height="58" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="400" y="74" fill="#E8F6EE">Boot Manager</text><text x="400" y="92" fill="#A7C7B5" font-size="10">порядок + Secure Boot</text>
         <rect x="468" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="516" y="74" fill="#E8F6EE">ESP</text><text x="516" y="92" fill="#A7C7B5" font-size="10">bootmgfw.efi</text>
         <rect x="580" y="50" width="96" height="58" rx="9" fill="none" stroke="#60A5FA"/><text x="628" y="74" fill="#E8F6EE">Windows</text><text x="628" y="92" fill="#A7C7B5" font-size="10">winload → ядро</text>
       </g>
       <g stroke="#4ADE80" stroke-width="2"><line x1="100" y1="79" x2="112" y2="79" marker-end="url(#a11-ar)"/><line x1="212" y1="79" x2="224" y2="79" marker-end="url(#a11-ar)"/><line x1="332" y1="79" x2="344" y2="79" marker-end="url(#a11-ar)"/><line x1="452" y1="79" x2="464" y2="79" marker-end="url(#a11-ar)"/><line x1="564" y1="79" x2="576" y2="79" marker-end="url(#a11-ar)"/></g>
-      <g font-size="10.5" fill="#FB7185" text-anchor="middle"><text x="164" y="132">сигнальный / отладный светодиод</text><text x="400" y="132">Reboot and Select... (Перезагрузка и выбор...)</text><text x="400" y="148">Secure Boot Violation (запретная загрузка)</text><text x="628" y="132">ошибки загрузчика</text></g>
+      <g font-size="10.5" fill="#FB7185" text-anchor="middle"><text x="164" y="132">сигналы / debug LED</text><text x="400" y="132">«Reboot and Select…»</text><text x="400" y="148">«Secure Boot Violation»</text><text x="628" y="132">ошибки загрузчика</text></g>
     </svg>
-    <figcaption>Рисунок 11.1. Цепочка загрузки UEFI и возможные ошибки на каждом этапе.</figcaption>
+    <figcaption>Рис. 11.1. Цепочка загрузки UEFI и ошибки, возможные на каждом этапе.</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Таблица 11.1 . Традиционный BIOS (Legacy/CSM) и UEFI</div>
-  <table><thead><tr><th>Свойство</th><th>BIOS (Legacy)</th><th>UEFI</th></tr></thead><tbody>
-    <tr><td>Таблица разделов</td><td>MBR до 2 ТБ в 512-байтовых секторах, 4 основных раздела</td><td>GPT Очень большие диски, обычно до 128 разделов</td></tr>
-    <tr><td>Где грузчик</td><td>первый сектор диска (MBR) и активный раздел</td><td>Файл .efi в системном разделе EFI (ESP , FAT32)</td></tr>
-    <tr><td>Интерфейс</td><td>текстовый, только клавиатура</td><td>часто с помощью мыши.</td></tr>
-    <tr><td>Безопасная загрузка</td><td>нет</td><td>bor</td></tr>
-    <tr><td>Windows 11</td><td>официально не поддерживается</td><td>требуется (UEFI + Secure Boot + TPM 2.0)</td></tr>
+  <div class="table-wrap"><div class="cap">Таблица 11.1. Традиционный BIOS (Legacy/CSM) и UEFI</div>
+  <table><thead><tr><th>Характеристика</th><th>BIOS (Legacy)</th><th>UEFI</th></tr></thead><tbody>
+    <tr><td>Таблица разделов</td><td>MBR — до 2 ТБ при секторах 512 байт, 4 основных раздела</td><td>GPT — очень большие диски, обычно до 128 разделов</td></tr>
+    <tr><td>Где находится загрузчик</td><td>первый сектор диска (MBR) и активный раздел</td><td>файл .efi в системном разделе EFI (ESP, FAT32)</td></tr>
+    <tr><td>Интерфейс</td><td>текстовый, только клавиатура</td><td>часто графический, с мышью</td></tr>
+    <tr><td>Secure Boot</td><td>нет</td><td>bor</td></tr>
+    <tr><td>Windows 11</td><td>официально не поддерживается</td><td>требуется (UEFI + возможность Secure Boot + TPM 2.0)</td></tr>
   </tbody></table></div>
-  <p><b>Быстрая диагностика загрузки:</b> если на экране также не отображается логотип производителя материнской карты проблема до POST (мощность, процессор, память, видеокарта; см. коды сигналов и отладные фонари, их значение в руководстве по материнской карте).</p>
+  <p><b>Быстрая диагностика загрузки:</b> если на экране не появляется даже логотип производителя платы — проблема до конца POST (питание, процессор, память, видеокарта; смотрите на звуковые коды и debug-индикаторы, их значение — в руководстве к плате). Если логотип есть, а ошибка после него — это этап загрузочного устройства, загрузчика или ОС.</p>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"Вы можете включить Secure Boot даже с включенным CSM.","a":false,"e":"Secure Boot faqat sof UEFI rejimida ishlaydi; avval CSM o‘chiriladi."},
    {"s":"Если каждый раз, когда компьютер включается, дата возвращается назад в 2020 год, вам нужно заменить батарею CMOS.","a":true,"e":"CR2032 не сохраняет настройки часов и (на некоторых пластинах) времени, проведенного с батареей."},
@@ -724,40 +724,40 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="BIOS / UEFI и загрузка" data-sub="Тема 11.1">
+<section class="sec" data-toc="BIOS/UEFI и загрузка" data-sub="Тема 11.1">
   <h2>Проверка настроек BIOS/UEFI и выявление проблем загрузки</h2>
-  <p class="lead-p">Сначала три способа входа в BIOS/UEFI, затем основные настройки. Затем вы выполняете четыре задачи в симуляторе и проверяете результат в Windows.</p>
+  <p class="lead-p">Сначала три способа входа в BIOS/UEFI, затем основные настройки. Потом выполните в симуляторе четыре задания и проверите результат «в Windows».</p>
 
-  <h3>Типовое задание 1.Вход в BIOS / UEFI и запись текущего состояния</h3>
+  <h3>Разобранное задание 1. Вход в BIOS/UEFI и запись текущего состояния</h3>
   <ol class="steps">
-    <li><div class="st-title">Метод 1: кнопка зажигания</div><p>Включить компьютер и сразу же <kbd>Del</kbd> (многостоянные компьютеры) или <kbd>F2</kbd> (многие ноутбуки) несколько раз. Обычно меню однократного загрузки <kbd>F8</kbd>, <kbd>F11</kbd>, <kbd>F12</kbd> либо <kbd>Esc</kbd> конкретная кнопка зависит от производителя, она указана на экране запуска или в инструкции.</p></li>
-    <li><div class="st-title">Метод 2: изнутри Windows</div><p>Настройки → Система → Восстановление → <b>Расширенный запуск</b> → Перезагрузить сейчас . Синее меню: Troubleshoot → Advanced options → <b>Настройки UEFI Firmware</b> → Перезагрузка. Удобна для компьютеров, где кнопка не подходит из-за Fast Boot .</p></li>
-    <li><div class="st-title">Метод No 3: приказом</div><p>В командной строке , открытой как администратор:</p>
-      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>C:\&gt; отключение /r /fw /t 0</pre></div>
-      <p><code>/r</code> перезагрузка, <code>/fw</code> доступ к интерфейсу прошивки (UEFI), <code>/t 0</code> Он работает только на UEFI-системах.</p></li>
-    <li><div class="st-title">Запись текущего состояния</div><p>Главная страница (Main): версия и дата BIOS, процессор, объем памяти и частота, дата-время. Загрузка: порядок загрузки, CSM, Fast Boot. Безопасность или состояние загрузки: Secure Boot. Расширенный: TPM (fTPM/PTT), режим SATA (AHCI/RAID), виртуализация. Снимайте каждую страницу.</p></li>
-    <li><div class="st-title">Выйти без изменений</div><p>Discard Changes and Exit или <kbd>Esc</kbd> Не вносить изменения на первом свидании - хорошая привычка.</p></li>
+    <li><div class="st-title">Способ 1: клавиша при включении</div><p>Включите компьютер и сразу же многократно нажимайте <kbd>Del</kbd> (большинство настольных ПК) или <kbd>F2</kbd> (большинство ноутбуков). Меню разовой загрузки — обычно <kbd>F8</kbd>, <kbd>F11</kbd>, <kbd>F12</kbd> или <kbd>Esc</kbd>: точная клавиша зависит от производителя и указана на экране при включении или в руководстве.</p></li>
+    <li><div class="st-title">Способ 2: из Windows</div><p>Параметры → Система → Восстановление (Recovery) → <b>Особые варианты загрузки</b> → «Перезагрузить сейчас». В синем меню: Troubleshoot → Advanced options → <b>UEFI Firmware Settings</b> → Restart. Удобно на компьютерах, где из-за «Fast Boot» клавиша «не ловится».</p></li>
+    <li><div class="st-title">Способ 3: командой</div><p>В командной строке, открытой от имени администратора:</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>C:\&gt; shutdown /r /fw /t 0</pre></div>
+      <p><code>/r</code> — перезагрузка, <code>/fw</code> — вход в интерфейс firmware (UEFI), <code>/t 0</code> — немедленно. Работает только в UEFI-системах.</p></li>
+    <li><div class="st-title">Запишите текущее состояние</div><p>Главная страница (Main): версия и дата BIOS, процессор, объём и частота памяти, дата и время. Boot: порядок загрузки, CSM, Fast Boot. Security или Boot: состояние Secure Boot. Advanced: TPM (fTPM/PTT), режим SATA (AHCI/RAID), виртуализация. Сфотографируйте каждую страницу.</p></li>
+    <li><div class="st-title">Выйдите, ничего не меняя</div><p>«Discard Changes and Exit» или <kbd>Esc</kbd> → «выйти без сохранения». Не вносить изменения при первом знакомстве — хорошая привычка.</p></li>
   </ol>
 
-  <h3>Пример задания 2 . Подготовка к установке Windows 11</h3>
-  <p><b>Условие:</b> В UEFI: (1) Загрузите флешку первой, (2) включите профиль XMP/EXPO, (3) Secure Boot, (4) fTPM/PTT. Сохранить и проверить результат.</p>
+  <h3>Разобранное задание 2. Подготовка к установке Windows 11</h3>
+  <p><b>Условие:</b> на следующей лабораторной работе на компьютер будут устанавливать Windows 11. В UEFI: (1) поставьте USB-флешку первой в порядке загрузки, (2) включите профиль XMP/EXPO, (3) включите Secure Boot, (4) включите fTPM/PTT. Сохраните и проверьте результат.</p>
   <ol class="steps">
-    <li><div class="st-title">Порядок загрузки</div><p>Boot → Boot Option #1 → UEFI: (имя флешки) . Перед именем флешки <b>UEFI:</b> prefix important: запись без префикса означает загрузку в устаревшем (Legacy) режиме. В большинстве случаев выбор с помощью одноразового меню Boot Menu предпочтительнее не нарушает порядка.</p></li>
-    <li><div class="st-title">XMP / EXPO</div><p>Обычно в разделе Ai Tweaker, OC, Extreme Tweaker или Tweaker: Memory Profile / XMP / EXPO → <b>Профиль 1</b>. После сохранения компьютера обычно несколько раз перезагружается или включается дольше, чтобы "обучить" память. В случае нестабильности - удалять профиль.</p></li>
-    <li><div class="st-title">CSM → Безопасная загрузка</div><p>Сначала в разделе загрузки <b>CSM: Disabled</b>. Затем Security или Boot → Secure Boot → <b>Включено</b> (на некоторых платах OS Type: Windows UEFI mode). Примечание: Если в настоящее время установлена система Windows в режиме Legacy/MBR, она перестанет загружаться при отключении CSM сначала проверьте BIOS Mode на msinfo32.</p></li>
-    <li><div class="st-title">fTPM / PTT</div><p>Advanced → (AMD) fTPM или (Intel) PTT / Security Device Support → <b>Включено</b>. Названия могут отличаться на пластинке.</p></li>
-    <li><div class="st-title">Сохранить и проверить</div><p><kbd>F10</kbd> → Сохранить &amp; Выход . Проверка в Windows:</p>
+    <li><div class="st-title">Порядок загрузки</div><p>Boot → Boot Option #1 → «UEFI: (название флешки)». Префикс <b>UEFI:</b> перед названием флешки важен: запись без префикса означает загрузку в старом (Legacy) режиме. Во многих случаях лучше выбрать через разовое Boot Menu — порядок не нарушится.</p></li>
+    <li><div class="st-title">XMP / EXPO</div><p>Обычно в разделе «Ai Tweaker», «OC», «Extreme Tweaker» или «Tweaker»: Memory Profile / XMP / EXPO → <b>Profile 1</b>. После сохранения нормально, если компьютер несколько раз перезагрузится или будет дольше включаться, «обучая» память. При нестабильности — отключите профиль.</p></li>
+    <li><div class="st-title">CSM → Secure Boot</div><p>Сначала в разделе Boot задайте <b>CSM: Disabled</b>. После этого Security или Boot → Secure Boot → <b>Enabled</b> (на некоторых платах «OS Type: Windows UEFI mode»). Внимание: если Windows сейчас установлена в режиме Legacy/MBR, после отключения CSM она перестанет загружаться — сначала проверьте BIOS Mode в msinfo32.</p></li>
+    <li><div class="st-title">fTPM / PTT</div><p>Advanced → (AMD) fTPM или (Intel) PTT / Security Device Support → <b>Enabled</b>. Названия на разных платах могут отличаться.</p></li>
+    <li><div class="st-title">Сохранение и проверка</div><p><kbd>F10</kbd> → Save &amp; Exit. Проверьте в Windows:</p>
       <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS&gt; Confirm-SecureBootUEFI
 True
 PS&gt; Get-Tpm | Select-Object TpmPresent, TpmReady
 TpmPresent TpmReady
 ---------- --------
       True     True</pre></div>
-      <p>Графически: <code>msinfo32</code> → Режим BIOS: <b>UEFI</b>Состояние Secure Boot: <b>Десять</b>; <code>tpm.msc</code> → The TPM is ready for use, Specification Version: <b>2.0</b>; Task Manager → Memory → Speed: частота профиля.</p></li>
+      <p>Графический способ: <code>msinfo32</code> → BIOS Mode: <b>UEFI</b>, Secure Boot State: <b>On</b>; <code>tpm.msc</code> → «The TPM is ready for use», Specification Version: <b>2.0</b>; Task Manager → Memory → Speed: частота профиля.</p></li>
   </ol>
 
   <h3>Лаборатория: симулятор BIOS/UEFI</h3>
-  <p>Упрощенная версия реального меню UEFI в симуляторе. Выберите разделы из верхних ярлыков, измените значения из списка. <b>Сохранить &amp; Выйти (F10)</b> Load Defaults (F9) возвращает исходный сценарий.</p>
+  <p>Симулятор — упрощённая копия настоящего меню UEFI. Выбирайте разделы на вкладках сверху и меняйте значения из списка. Изменения вступают в силу только после нажатия <b>Save &amp; Exit (F10)</b> — тогда же проверяются задания. «Load Defaults (F9)» возвращает начальное состояние сценария.</p>
   <div class="card" id="a11-bios">
     <style>
       #a11-bios .a11-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -790,16 +790,16 @@ TpmPresent TpmReady
       #a11-bios .a11-task li.ok{color:var(--ok)}
       #a11-bios .a11-task li.ok:before{content:"✓ "}
     </style>
-    <div class="a11-top"><select class="a11-scn" aria-label="Сценарий"><option value="0">Сценарий 1: Подготовка к установке Windows 11</option><option value="1">Босс: компьютер не загружается</option></select><span class="a11-sc" style="margin-left:auto;font-family:var(--f-mono)">0 / 4</span></div>
+    <div class="a11-top"><select class="a11-scn" aria-label="Сценарий"><option value="0">Сценарий 1: подготовка к установке Windows 11</option><option value="1">Boss: незагружающийся компьютер</option></select><span class="a11-sc" style="margin-left:auto;font-family:var(--f-mono)">0 / 4</span></div>
     <div class="a11-scr">
-      <div class="a11-hd"><span>UEFI BIOS Utility · Advanced Mode (модель обучения)</span><span class="a11-clk"></span></div>
+      <div class="a11-hd"><span>UEFI BIOS Utility · Advanced Mode (учебная модель)</span><span class="a11-clk"></span></div>
       <div class="a11-tabs"></div>
-      <div class="a11-body"><div class="a11-list"></div><div class="a11-help">Выберите настройку здесь появится комментарий.</div></div>
-      <div class="a11-ft"><button type="button" data-a="f9">Загрузка по умолчанию</button><button type="button" data-a="f10">Сохранить &amp; Выйти</button><button type="button" data-a="esc">Esc Discard (отбрасывать) &amp; Выйти</button></div>
+      <div class="a11-body"><div class="a11-list"></div><div class="a11-help">Выберите настройку — здесь появится пояснение.</div></div>
+      <div class="a11-ft"><button type="button" data-a="f9">F9 Load Defaults</button><button type="button" data-a="f10">F10 Save &amp; Exit</button><button type="button" data-a="esc">Esc Discard &amp; Exit</button></div>
     </div>
     <div class="a11-msg"></div>
     <pre class="a11-out"></pre>
-    <div class="a11-task"><b>Задания</b> (проверяется после хранения)<ul class="a11-tl"></ul></div>
+    <div class="a11-task"><b>Задания</b> (проверяются после сохранения)<ul class="a11-tl"></ul></div>
   </div>
   <script>
   (function(){
@@ -884,7 +884,7 @@ TpmPresent TpmReady
     reset();
   })();
   </script>
-  <div class="callout tip"><span class="ct">Профессиональная консультация</span><p>Если на реальном компьютере Secure Boot Enabled , но msinfo32 показывает Secure Boot State: Off, то в большинстве случаев ключи Secure Boot не установлены (Setup Mode). В этом случае выполните пункт Install default Secure Boot keys (или аналогичный) в разделе Secure Boot.</p></div>
+  <div class="callout tip"><span class="ct">Профессиональный совет</span><p>Если на реальном компьютере Secure Boot стоит «Enabled», а msinfo32 показывает «Secure Boot State: Off», чаще всего не установлены ключи Secure Boot («Setup Mode»). Тогда в разделе Secure Boot выполните пункт «Install default Secure Boot keys» (или похожий). Названия зависят от платы — смотрите руководство.</p></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
@@ -897,15 +897,15 @@ TpmPresent TpmReady
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">7 заданий, легкие → сложные. Симулятор и вычислительные задания проверяются автоматически.</p>
+  <p class="lead-p">7 заданий, от простого к сложному. Задания на симуляторе и расчётные проверяются автоматически.</p>
 
-  <div class="card"><h4 style="margin-top:0">1 . Симулятор: сценарий No 1</h4><p style="margin:0">Выполнить 4 задания из сценария 1 на симуляторе BIOS / UEFI (счетчик <b>4 / 4 ✓</b>msinfo32 / tpm.msc внизу и добавьте его к отчету .</p></div>
+  <div class="card"><h4 style="margin-top:0">1. Симулятор: сценарий 1</h4><p style="margin:0">Выполните в симуляторе BIOS/UEFI 4 задания сценария 1 (счётчик <b>4 / 4 ✓</b>). Добавьте в отчёт появившийся ниже результат «msinfo32 / tpm.msc».</p></div>
 
-  <div class="w-match" data-title="2 . Сообщение причина" data-desc="Настройка сообщения или значка в загрузке на наиболее вероятную причину."><script type="application/json">
+  <div class="w-match" data-title="2. Сообщение ↔ причина" data-desc="Сопоставьте сообщение или признак при загрузке с наиболее вероятной причиной."><script type="application/json">
   [["Reboot and Select proper Boot device (Перезагрузить и выбрать правильное устройство загрузки)","Нет загрузчика в порядке загрузки Не видно устройства или диска первым"],["Каждый раз дата возвращается на 1 января 2020 года","Заряженная батарея CMOS (CR2032)"],["Secure Boot Violation","Запуск Secure Boot без подписи"],["Свет отладки DRAM на материнской карте включен","Модуль памяти неправильно установлен или неисправен"],["BOOTMGR отсутствует","В активном разделе в режиме Legacy/MBR нет установщика Windows"],["Логотип не выходит, кулер крутится","Проблема на этапе POST: CPU, RAM, GPU или мощность"]]
   </script></div>
 
-  <div class="w-order" data-title="3 . Одноразовая загрузка флешки" data-desc="Определите последовательность загрузки с флешкета без изменения порядка загрузки."><script type="application/json">
+  <div class="w-order" data-title="3. Разовая загрузка с флешки" data-desc="Расставьте по порядку шаги загрузки с флешки без изменения порядка загрузки."><script type="application/json">
   ["Подключить флешку к порту USB на заднем панели","Перезагрузка компьютера","Нажатие и удержание кнопки меню загрузки (в зависимости от диска: F8/F11/F12/Esc )","Выберите запись флешки с префиксом UEFI: ... из списка","Проверка загруженности среды установки или восстановления на флешке"]
   </script></div>
 
@@ -916,7 +916,7 @@ TpmPresent TpmReady
    {"q":"Как называется программное обеспечение TPM на платформе AMD?","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel’da — PTT (Platform Trust Technology); SVM — AMD virtualizatsiyasi."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5. MBR или GPT?" data-desc="Размер диска указывается в гигабайтах (1 ГБ = 109 байт, целое число). MBR работает с максимумом 232 × 512 байтов в секторах на 512 байтов. Рассчитайте этот предел в Гб (разделив его на 109, и вычеркнуть целиком ниже). Если диск не больше этого MBR: используется полностью, иначе MBR: будет использоваться только X GB, Y GB будут потеряны. Второй ряд всегда GPT: полностью используется." data-stdin="4000">
+  <div class="w-py" id="py-1" data-title="5. MBR или GPT?" data-desc="Вводится объём диска в гигабайтах (1 GB = 10⁹ байт, целое число). MBR при секторах 512 байт работает максимум с 2³² × 512 байтами. Вычислите этот предел в GB (разделить на 10⁹, округлить вниз до целого). Если диск не больше него — «MBR: to‘liq ishlatiladi», иначе «MBR: faqat X GB ishlatiladi, Y GB yo‘qoladi». Во второй строке всегда «GPT: to‘liq ishlatiladi»." data-stdin="4000">
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
@@ -931,7 +931,7 @@ else:
 print("GPT: to‘liq ishlatiladi")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6. с какого устройства загружается?" data-desc="Первый ряд состояния Secure Boot: on или off. Вторая строка N, затем в порядке загрузки N ряда nom status. Состояния: включенный (незагружен), начальный (нет загрузчика), подписанный, без подписи. Фермер работает по порядку: включен и начальный пропускается; подписанный загружается; Загружается при отсутствии подписи Secure Boot off, а если она будет 10, то вычитает Secure Boot Violation: name и переходит к следующему." data-stdin="on\n3\nfleshka imzosiz\nSSD imzoli\nPXE bosh">
+  <div class="w-py" id="py-2" data-title="6. С какого устройства идёт загрузка?" data-desc="В первой строке состояние Secure Boot: «on» или «off». Во второй — N, затем N строк «nom holat» в порядке загрузки. Состояния: yoq (не подключено), bosh (нет загрузчика), imzoli, imzosiz. Прошивка идёт по порядку: yoq и bosh пропускаются; imzoli загружается; imzosiz загружается, если Secure Boot off, а если on — выведите «Secure Boot Violation: nom» и переходите к следующему. Если загрузка прошла — «Yuklandi: nom», если ничего не загрузилось — «Reboot and Select proper Boot device»." data-stdin="on\n3\nfleshka imzosiz\nSSD imzoli\nPXE bosh">
   <script type="text/plain" class="kod">
 sb = input().strip()
 n = int(input())
@@ -958,34 +958,34 @@ else:
     print("Reboot and Select proper Boot device")
   </script></div>
 
-  <div class="card"><h4 style="margin-top:0">7 . На реальном компьютере (учебный стенд)</h4>
+  <div class="card"><h4 style="margin-top:0">7. На настоящем компьютере (учебный стенд)</h4>
   <ul class="checklist">
-    <li data-pts="1">Я вошел в BIOS/UEFI не менее чем двумя способами (кнопкой и командой / из Windows)</li>
-    <li data-pts="1">Я сделал скриншот всех основных страниц и заполнил таблицу текущих настроек</li>
-    <li data-pts="1">Одноразовая загрузка с помощью меню загрузки (без изменения порядка)</li>
+    <li data-pts="1">Вошёл в BIOS/UEFI минимум двумя способами (клавиша и из Windows / командой)</li>
+    <li data-pts="1">Сфотографировал все основные страницы и заполнил таблицу текущих настроек</li>
+    <li data-pts="1">Попробовал загрузиться с флешки через разовое Boot Menu (не меняя порядок)</li>
     <li data-pts="1">Проверил BIOS Mode и Secure Boot State в msinfo32, версию TPM в tpm.msc</li>
-    <li data-pts="1">Сравнение состояния XMP/EXPO (текущая и профильная частота) в CPU-Z или Task Manager</li>
+    <li data-pts="1">Сравнил состояние XMP/EXPO (текущая и профильная частота) в CPU-Z или Task Manager</li>
   </ul></div>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Удалить CSM в Windows с установленной Legacy/MBR</td><td>Ошибка загрузки Windows</td><td>BIOS Mode в msinfo32; mbr2gpt (с резервной копией) при необходимости</td></tr>
-    <tr><td>Сменить режим SATA на AHCI RAID в установленной Windows</td><td>синий экран при загрузке</td><td>с выбором или специальной подготовкой до установки режима</td></tr>
-    <tr><td>Изменить TPM / Secure Boot на компьютере без BitLocker</td><td>запросит ключ восстановления, без ключа нет доступа к данным</td><td>сначала сохранить ключ восстановления или приостановить BitLocker</td></tr>
-    <tr><td>Загрузить запись флешки без префикса UEFI:</td><td>установка переходит в режим Legacy/MBR</td><td>Выбрать запись UEFI: ...</td></tr>
-    <tr><td>Изменение напряжения и частоты для ускорения</td><td>неустойчивость, перегрев, повреждение оборудования</td><td>только настройки задания; остальное Auto</td></tr>
-    <tr><td>Выполнить обновление BIOS без UPS или с неправильным файлом</td><td>отказ в запуске материнской карты</td><td>только файл для этой же платы на сайте производителя, стабильное электричество</td></tr>
+    <tr><td>Отключать CSM при Windows, установленной в режиме Legacy/MBR</td><td>Windows перестаёт загружаться</td><td>сначала BIOS Mode в msinfo32; при необходимости mbr2gpt (с резервной копией)</td></tr>
+    <tr><td>Переключать режим SATA AHCI ↔ RAID в уже установленной Windows</td><td>синий экран при загрузке</td><td>выбирать режим до установки или после специальной подготовки</td></tr>
+    <tr><td>Менять TPM/Secure Boot на компьютере с включённым BitLocker</td><td>запрашивается ключ восстановления; без ключа доступа к данным нет</td><td>сначала сохранить ключ восстановления или временно приостановить BitLocker</td></tr>
+    <tr><td>Загружаться с записи флешки без префикса «UEFI:»</td><td>установка пойдёт в режиме Legacy/MBR</td><td>выбрать запись «UEFI: …»</td></tr>
+    <tr><td>Менять напряжение и частоту «ради ускорения»</td><td>нестабильность, перегрев, повреждение оборудования</td><td>только настройки из задания; остальное — Auto</td></tr>
+    <tr><td>Обновлять BIOS без ИБП или неправильным файлом</td><td>материнская плата перестаёт запускаться</td><td>только файл именно для этой платы с сайта производителя, стабильное электропитание</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Восстановление компьютера , который не загружается</h3>
-    <p>На компьютере частной клиники был установлен дополнительный SSD, затем во время очистки была заменена батарея CMOS и настройки стали ноль. Теперь компьютер говорит Reboot and Select proper Boot device, и даже если он будет открыт, время неправильное. <b>Boss: компьютер не загружается</b> Выберите сценарий и выполните 4 задачи: сначала выполнить правильный загрузчик, исправить дату, включить Secure Boot снова и загрузить Windows. <span class="xp">+ 50 очко</span></p>
-    <p>В отчёте: (1) причины каждого признака, (2) в каком порядке что было изменено, (3) почему с помощью одной F10 нужно сознательно следить за изменениями, а не все сразу.</p>
+    <h3>Boss level: оживление незагружающегося компьютера</h3>
+    <p>В компьютер частной клиники поставили дополнительный SSD, затем при чистке заменили батарейку CMOS, и настройки сбросились «в ноль». Теперь компьютер выдаёт «Reboot and Select proper Boot device», а если и запускается, время неверное. В симуляторе выберите сценарий <b>«Boss: незагружающийся компьютер»</b> и выполните 4 задания: поставьте первым нужный загрузчик, исправьте дату, снова включите Secure Boot и добейтесь загрузки Windows. <span class="xp">+50 XP</span></p>
+    <p>В отчёте: (1) причина каждого признака, (2) что и в каком порядке изменили, (3) ваше мнение, почему изменения нужно проверять и сохранять осознанно, а не все сразу одним F10.</p>
   </div>
 </section>
 
@@ -1003,20 +1003,20 @@ else:
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Перечислите основные различия BIOS и UEFI.</summary><p>UEFI поддерживает GPT-диски, загрузчики .efi в ESP, Secure Boot, графический интерфейс и более быструю загрузку; работает с MBR Legacy BIOS и первым сектором загрузчика.</p></details>
-    <details class="qa"><summary>Что такое POST и как проявляются его ошибки?</summary><p>Самопроверка при нагрузке (CPU, RAM, GPU). Ошибки могут быть в виде сигнальных кодов, отладных фонарей на материнской карте или сообщения на экране; значение - в руководстве по работе с матерью.</p></details>
-    <details class="qa"><summary>Какие существуют способы доступа к BIOS/UEFI?</summary><p>Del/F2 при запуске; Запуск расширенной версии Windows → UEFI Firmware Settings; <code>shutdown /r /fw /t 0</code>.</p></details>
-    <details class="qa"><summary>Что такое CSM и когда она нужна?</summary><p>Режим совместимости с устаревшим BIOS. Только для устаревших карт расширения, которые не поддерживают OT или UEFI при установке Legacy/MBR. Должен быть открыт для современных Windows.</p></details>
-    <details class="qa"><summary>Какую защиту обеспечивают Secure Boot и TPM?</summary><p>Secure Boot запускает только подписанные загрузчики и защищает от bootkits. TPM хранит ключи в безопасности (BitLocker, Windows Hello) и измеряет целостность загрузки.</p></details>
-    <details class="qa"><summary>Как проверить результаты настройки в Windows?</summary><p>msinfo32 (BIOS Mode, Secure Boot State), tpm.msc (TPM 2.0 готов), PowerShell (Confirm-SecureBootUEFI, Get-Tpm), Менеджер задач (скорость оперативной памяти).</p></details>
-    <details class="qa"><summary>Как вы узнаете, что батарея CMOS заряжена и что делать?</summary><p>Дата-время возвращается к заводским значениям при каждом заряде, настройки забыты, сообщения типа CMOS checksum. Отключить сеть, заменить CR2032 и повторно ввести настройки.</p></details>
-    <details class="qa"><summary>Из-за чего появляется сообщение "Reboot and Select proper Boot device"?</summary><p>В загрузочном режиме отсутствует загрузчик устройство не совместимо с первым, диск не виден (кабель, режим SATA), ESP или загрузчик повреждены, ОТ установлен в режиме CSM/UEFI.</p></details>
+    <details class="qa"><summary>Перечислите основные различия BIOS и UEFI.</summary><p>UEFI поддерживает диски GPT, загрузчики .efi на ESP, Secure Boot, графический интерфейс и более быструю загрузку; Legacy BIOS работает с MBR и загрузчиком в первом секторе.</p></details>
+    <details class="qa"><summary>Что такое POST и как проявляются его ошибки?</summary><p>Самотестирование при включении (CPU, RAM, GPU). Ошибки проявляются звуковыми кодами, debug-индикаторами на плате или сообщением на экране; их значение — в руководстве к плате.</p></details>
+    <details class="qa"><summary>Какими способами можно войти в BIOS/UEFI?</summary><p>Del/F2 при включении; из Windows: Особые варианты загрузки → UEFI Firmware Settings; <code>shutdown /r /fw /t 0</code>.</p></details>
+    <details class="qa"><summary>Что такое CSM и когда он нужен?</summary><p>Режим совместимости со старым BIOS. Только для ОС, установленной в Legacy/MBR, или старых плат расширения без поддержки UEFI. Для современной Windows должен быть выключен.</p></details>
+    <details class="qa"><summary>Какую защиту обеспечивают Secure Boot и TPM?</summary><p>Secure Boot запускает только подписанные загрузчики и защищает от буткитов. TPM безопасно хранит ключи (BitLocker, Windows Hello) и измеряет целостность загрузки.</p></details>
+    <details class="qa"><summary>Как подтвердить результат настроек в Windows?</summary><p>msinfo32 (BIOS Mode, Secure Boot State), tpm.msc (TPM 2.0 готов), PowerShell (Confirm-SecureBootUEFI, Get-Tpm), Task Manager (скорость RAM).</p></details>
+    <details class="qa"><summary>Как понять, что села батарейка CMOS, и что делать?</summary><p>Дата и время при каждом включении возвращаются к заводским, настройки «забываются», появляются сообщения вроде «CMOS checksum». Отключить от сети, заменить CR2032 и заново ввести настройки.</p></details>
+    <details class="qa"><summary>Каковы причины сообщения «Reboot and Select proper Boot device»?</summary><p>Первым в порядке загрузки стоит устройство без загрузчика; диск не виден (кабель, режим SATA); повреждён ESP или загрузчик; режим CSM/UEFI не соответствует установленной ОС.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Развитие технологий BIOS и UEFI</b> Напишите 2×3 страницы аналитического отчета по выбранной теме: что может решить проблема технология, как она работает, практическая значимость для сервисного инженера и методы проверки.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Развитие технологий BIOS и UEFI»</b> (2 часа). По теме своего варианта напишите реферат-анализ на 2–3 страницы: какую проблему решает технология, как работает, её практическое значение для сервисного инженера и способ проверки.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Переход от Legacy BIOS к UEFI: причины и основные различия.",
    "Таблицы разделов MBR и GPT: структура, ограничения, инструмент mbr2gpt.",
@@ -1033,23 +1033,23 @@ else:
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Тема правильная и подробная, термины понятные</td><td>2</td></tr>
-    <tr><td>Указано значение для практики сервиса и способ проверки</td><td>1</td></tr>
-    <tr><td>Схема или таблица объяснения</td><td>1</td></tr>
-    <tr><td>Приведены достоверные источники (документы производителя , стандарты)</td><td>1</td></tr>
+    <tr><td>Тема раскрыта верно и полно, термины точны</td><td>2</td></tr>
+    <tr><td>Показаны значение для сервисной практики и способ проверки</td><td>1</td></tr>
+    <tr><td>Объяснено с помощью схемы или таблицы</td><td>1</td></tr>
+    <tr><td>Приведены надёжные источники (документация производителя, стандарты)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Цепь загрузки</b>Power → POST → UEFI-настройки → Boot Manager → ESP → Windows.</div>
-    <div><b>Вход</b>Del/F2, UEFI Firmware Settings в Windows или shutdown /r /fw /t 0. @ info: whatsthis</div>
-    <div><b>Порядок загрузки</b>Постоянный в разделе Boot; одноразовый Boot Menu. Смотрите префикс UEFI:.</div>
-    <div><b>Безопасная загрузка</b>Прежде CSM Disabled; проверка: msinfo32 и Confirm-SecureBootUEFI.</div>
-    <div><b>TPM 2.0</b>AMD fTPM, Intel PTT; проверка: tpm.msc и Get-Tpm</div>
-    <div><b>XMP/EXPO</b>RAM медленнее, если не загружается; попробуйте выключить в случае нестабильности.</div>
-    <div><b>Осторожность</b>Снимайте, не трогайте напряжение и сохраняйте ключ BitLocker.</div>
+    <div><b>Цепочка загрузки</b>Питание → POST → настройки UEFI → Boot Manager → ESP → Windows.</div>
+    <div><b>Вход</b>Del/F2, UEFI Firmware Settings в Windows или shutdown /r /fw /t 0.</div>
+    <div><b>Порядок загрузки</b>Постоянный — в разделе Boot; разовый — Boot Menu. Следите за префиксом «UEFI:».</div>
+    <div><b>Secure Boot</b>Сначала CSM — Disabled; проверка: msinfo32 и Confirm-SecureBootUEFI.</div>
+    <div><b>TPM 2.0</b>AMD — fTPM, Intel — PTT; проверка: tpm.msc и Get-Tpm.</div>
+    <div><b>XMP/EXPO</b>Без включения RAM работает медленнее; при нестабильности — выключить и проверить.</div>
+    <div><b>Осторожность</b>Фотографируйте, не трогайте напряжения, сохраните ключ BitLocker.</div>
   </div>
 </section>
 <section class="final" id="natija">

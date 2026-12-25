@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)", "lead": "Windows is installed, but there's no Internet, no sound, the picture is “blurry” and Device Manager shows yellow triangles. Today you learn what a driver is, how to identify a device by its <b>Hardware ID (VEN/DEV)</b>, how to read error codes (10, 22, 28, 43…), how to install, update and roll back a driver, how to back drivers up with <b>pnputil</b> and how to use universal driver packs safely.", "duration": "2 academic hours (80 minutes)", "goals": ["You can find problematic devices in Device Manager and determine the cause by error codes", "You can identify the device by its hardware ID (VEN/DEV) and select the correct driver", "You can install, update, reverse and remove drivers in a variety of ways", "With pnputil and DISM, you can export drivers and restore them after reinstallation", "you can use universal driver packages for safe usage", "In Device Manager , you can troubleshoot 6 types of failures in the right way"], "plan": ["Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)", "lead": "Windows is installed, but there's no Internet, no sound, the picture is “blurry” and Device Manager shows yellow triangles. Today you learn what a driver is, how to identify a device by its <b>Hardware ID (VEN/DEV)</b>, how to read error codes (10, 22, 28, 43…), how to install, update and roll back a driver, how to back drivers up with <b>pnputil</b> and how to use universal driver packs safely.", "duration": "2 academic hours (80 minutes)", "goals": ["find problem devices in Device Manager and determine the cause from error codes", "identify a device by its Hardware ID (VEN/DEV) and choose the right driver", "install, update, roll back and remove a driver in various ways", "export drivers with pnputil and DISM and restore them after reinstallation", "apply the rules for safe use of universal driver packs", "fix 6 different faults in the Device Manager simulator using the right method"], "plan": ["Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can find problematic devices in Device Manager and determine the cause by error codes</li><li>You can identify the device by its hardware ID (VEN/DEV) and select the correct driver</li><li>You can install, update, reverse and remove drivers in a variety of ways</li><li>With pnputil and DISM, you can export drivers and restore them after reinstallation</li><li>you can use universal driver packages for safe usage</li><li>In Device Manager , you can troubleshoot 6 types of failures in the right way</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)</li></ol></div></div><div class="pyto"><p>Don't just name the driver. <b>Hardware name</b> The name "Ethernet Controller" doesn't mean anything, <code>PCI\VEN_10EC&amp;DEV_8168</code> And it shows you the specific chip and the specific driver.</p></div></section>
-<div class="hook"><b class="q">How do you download an Internet driver to a computer that's offline?</b><p>After a clean install, the computer doesn't have a network card driver: neither Wi-Fi nor cable works. And to download a driver you need the Internet chicken and egg problem. An experienced craftsman knows this beforehand: reinstalling <b>before</b> the drivers <code>pnputil /export-driver</code> And that's the kind of work habits we are forming today.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>find problem devices in Device Manager and determine the cause from error codes</li><li>identify a device by its Hardware ID (VEN/DEV) and choose the right driver</li><li>install, update, roll back and remove a driver in various ways</li><li>export drivers with pnputil and DISM and restore them after reinstallation</li><li>apply the rules for safe use of universal driver packs</li><li>fix 6 different faults in the Device Manager simulator using the right method</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)</li></ol></div></div><div class="pyto"><p>Search for a driver not by name but by <b>Hardware ID</b>. The name “Ethernet Controller” tells you nothing, while <code>PCI\VEN_10EC&amp;DEV_8168</code> points to an exact chip and an exact driver.</p></div></section>
+<div class="hook"><b class="q">How do you download a network driver for a computer that has no Internet?</b><p>After a clean installation the computer has no network card driver: neither Wi-Fi nor cable works. But you need the Internet to download the driver: a “chicken and egg” problem. An experienced technician knows this in advance: <b>before</b> reinstalling, they save the drivers to a flash drive with <code>pnputil /export-driver</code> or connect a phone by USB as a “modem”. Today we develop exactly such professional habits.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -666,53 +666,53 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Install, update, reverse and backup device drivers using Device Manager, Windows Update, manufacturer packages, pnputil, and universal packages; develop skills in identifying and troubleshooting driver-related failures based on error codes and hardware ID.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computer or VM; Device Manager, Windows Update, PowerShell / command line (administrator) is not supported <code>pnputil</code>, <code>DISM</code>; manufacturers' driver packs; optional Snappy Driver Installer Origin (open source, with offline packages); USB flash drive (for the backup of drivers).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">To build the skill of installing, updating, rolling back and backing up device drivers using Device Manager, Windows Update, manufacturer packages, pnputil and universal packs, and of identifying and fixing driver-related faults from error codes and Hardware ID.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A Windows 10/11 computer or VM; Device Manager, Windows Update, PowerShell / command prompt (administrator): <code>pnputil</code>, <code>DISM</code>; manufacturers' driver packages; optionally Snappy Driver Installer Origin (open source, with offline packs); a USB flash drive (for the driver backup).</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Security equipment</span><p><b>1.</b> Before changing drivers <b>recovery point</b> You have to create. <b>2.</b> Download drivers only from the manufacturer's website (laptop or motherboard, chip maker) or from Windows Update. <b>3.</b> Do not install unknown applications that claim to update all your drivers in one click They often contain advertising or malware. <b>4.</b> In universal packages, select only the necessary devices and reject additional software suggestions. <b>5.</b> Do not confuse BIOS/UEFI or firmware updates with drivers they are done separately, carefully.</p></div>
+  <div class="callout warn"><span class="ct">Safety rules</span><p><b>1.</b> Create a <b>restore point</b> before changing drivers. <b>2.</b> Get drivers only from the manufacturer's website (laptop or motherboard maker, chip maker) or from Windows Update. <b>3.</b> Do not install unknown programs that promise to “update all your drivers in one click”: they often spread adware or malware. <b>4.</b> In universal packs, tick only the devices you need and decline extra software offers. <b>5.</b> Do not confuse BIOS/UEFI or firmware updates with drivers: they are done separately and with care.</p></div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Familiarize yourself with the error code table and hardware ID structure (10 minutes).</li>
-    <li>Sample task 1: Analyze the Device Manager on a real computer, reveal hidden devices, and write down the hardware ID of one device.</li>
-    <li>Sample task 2: Backup the drivers (pnputil or DISM) and test installation methods.</li>
-    <li>Fix 6 failures in the Device Manager simulator.</li>
-    <li>Independent assignments (7 items) and Boss level.</li>
+    <li>Get to know the error code table and the structure of a Hardware ID (10 minutes).</li>
+    <li>Worked task 1: analyze Device Manager on a real computer, show hidden devices and write down the Hardware ID of one device.</li>
+    <li>Worked task 2: back up drivers (pnputil or DISM) and try the installation methods.</li>
+    <li>Fix 6 faults in the Device Manager simulator.</li>
+    <li>Independent tasks (7) and the Boss level.</li>
     <li>Prepare the report and submit it to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title; Initial state of Device Manager (screenshot, problematic devices and codes)</li>
-    <li data-pts="1">Manufacturer identified by Hardware ID and VEN/DEV of at least 3 devices</li>
-    <li data-pts="1">Driver backup: used command and result (folder contents)</li>
-    <li data-pts="1">6 malfunctions in the simulator: code, cause and method used for each</li>
-    <li data-pts="1">Conclusion: Why Search automatically doesn ' t always work (35 sentences)</li>
+    <li data-pts="1">Title page; the initial state of Device Manager (screenshot, problem devices and their codes)</li>
+    <li data-pts="1">Hardware IDs of at least 3 devices and their manufacturers identified by VEN/DEV</li>
+    <li data-pts="1">Driver backup: the command used and the result (folder contents)</li>
+    <li data-pts="1">The 6 faults in the simulator: code, cause and method used for each</li>
+    <li data-pts="1">Summary: why “Search automatically” does not always help (3–5 sentences)</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 13.1 - The main error codes in Device Manager</div>
-  <table><thead><tr><th>Code</th><th>Message (short)</th><th>Typical cause</th><th>The First Movement</th></tr></thead><tbody>
-    <tr><td>10</td><td>This device cannot start</td><td>driver is corrupted or incompatible, device failed to start</td><td>update or remove and reinstall the driver</td></tr>
-    <tr><td>22</td><td>This device is disabled</td><td>the device is manually turned off</td><td>Enable device</td></tr>
-    <tr><td>28</td><td>The drivers for this device are not installed</td><td>no drivers</td><td>Finding and installing a driver by Hardware ID</td></tr>
-    <tr><td>31</td><td>This device is not working properly...</td><td>driver not loaded</td><td>reinstall the driver</td></tr>
-    <tr><td>39</td><td>Windows cannot load the device driver...</td><td>the driver file is corrupt or missing</td><td>delete and reinstall</td></tr>
-    <tr><td>43</td><td>Windows has stopped this device...</td><td>device reported an error: faulty driver update, hardware or connection</td><td>Roll Back; Reconnect on USB, other port</td></tr>
-    <tr><td>45</td><td>Currently, this hardware device is not connected</td><td>device is not currently connected (hidden list)</td><td>usually not required to act</td></tr>
-    <tr><td>52</td><td>Windows cannot verify the digital signature...</td><td>unsigned or corrupted driver</td><td>install signed official driver</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.1. The main error codes in Device Manager</div>
+  <table><thead><tr><th>Code</th><th>Message (short)</th><th>Typical cause</th><th>First action</th></tr></thead><tbody>
+    <tr><td>10</td><td>This device cannot start</td><td>the driver is damaged or unsuitable, the device did not start</td><td>update the driver, or uninstall and reinstall it</td></tr>
+    <tr><td>22</td><td>This device is disabled</td><td>the device was disabled manually</td><td>Enable device</td></tr>
+    <tr><td>28</td><td>The drivers for this device are not installed</td><td>no driver</td><td>Finding and installing a driver by Hardware ID</td></tr>
+    <tr><td>31</td><td>This device is not working properly…</td><td>the driver did not load</td><td>reinstall the driver</td></tr>
+    <tr><td>39</td><td>Windows cannot load the device driver…</td><td>the driver file is damaged or missing</td><td>uninstall and reinstall</td></tr>
+    <tr><td>43</td><td>Windows has stopped this device…</td><td>the device reported an error: a faulty driver update, hardware or connection</td><td>Roll Back; for USB, reconnect or try another port</td></tr>
+    <tr><td>45</td><td>Currently, this hardware device is not connected</td><td>the device is not connected at the moment (hidden list)</td><td>usually no action needed</td></tr>
+    <tr><td>52</td><td>Windows cannot verify the digital signature…</td><td>unsigned or damaged driver</td><td>install a signed official driver</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 660 130" role="img" aria-label="The hardware ID structure">
+    <svg viewBox="0 0 660 130" role="img" aria-label="Structure of a Hardware ID">
       <text x="330" y="40" text-anchor="middle" font-family="Fira Code, monospace" font-size="17" fill="#E8F6EE">PCI\<tspan fill="#FACC15">VEN_10EC</tspan>&amp;<tspan fill="#4ADE80">DEV_8168</tspan>&amp;<tspan fill="#60A5FA">SUBSYS_86771043</tspan>&amp;<tspan fill="#FB923C">REV_15</tspan></text>
       <g font-size="11.5" text-anchor="middle">
-        <text x="160" y="80" fill="#FACC15">VEN manufacturer</text><text x="160" y="96" fill="#A7C7B5">10EC is equal to Realtek</text>
-        <text x="300" y="80" fill="#4ADE80">DEV chip model</text><text x="300" y="96" fill="#A7C7B5">8168 is Gigabit Ethernet</text>
-        <text x="450" y="80" fill="#60A5FA">Subsys Plated / OEM</text><text x="450" y="96" fill="#A7C7B5">which plate is installed</text>
-        <text x="580" y="80" fill="#FB923C">REV revision</text><text x="580" y="96" fill="#A7C7B5">version of the chip</text>
+        <text x="160" y="80" fill="#FACC15">VEN: manufacturer</text><text x="160" y="96" fill="#A7C7B5">10EC = Realtek</text>
+        <text x="300" y="80" fill="#4ADE80">DEV: chip model</text><text x="300" y="96" fill="#A7C7B5">8168 = Gigabit Ethernet</text>
+        <text x="450" y="80" fill="#60A5FA">SUBSYS: board/OEM</text><text x="450" y="96" fill="#A7C7B5">which board it is installed on</text>
+        <text x="580" y="80" fill="#FB923C">REV: revision</text><text x="580" y="96" fill="#A7C7B5">chip version</text>
       </g>
     </svg>
-    <figcaption>Figure 13.1: Hardware ID: the most important pair of VEN and DEV when searching for a driver.</figcaption>
+    <figcaption>Figure 13.1. Hardware ID: the most important thing when looking for a driver is the VEN and DEV pair. USB devices use the similar VID and PID.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"The message The best drivers for your device are already installed indicates that the driver is indeed up-to-date and correct.","a":false,"e":"This means that only the sources known to Windows (Driver Store, Windows Update) have a better one. The manufacturer's website may have a newer one."},
@@ -722,32 +722,32 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Working with Drivers" data-sub="Topic 13.1">
+<section class="sec" data-toc="Working with drivers" data-sub="Topic 13.1">
   <h2>Installing, Updating and Eliminating Problems of Device Drivers. (Using Device Manager and Universal Packages as an Example)</h2>
-  <p class="lead-p">Read Device Manager first, then the five ways to install drivers and backup.</p>
+  <p class="lead-p">First “reading” Device Manager, then five ways of installing a driver, and backup. After that, six different faults in the simulator.</p>
 
-  <h3>Example task 1 Analyzing the Device Manager</h3>
+  <h3>Worked task 1. Analyzing Device Manager</h3>
   <ol class="steps">
-    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager or <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>. Troubled devices with a yellow triangle (!) in the category of automatically opened; turned off devices with a downward arrow. Devices without drivers are often <b>Other devices</b> It's in there.</p></li>
-    <li><div class="st-title">Show hidden devices</div><p>View → <b>Show hidden devices</b>. Currently unconnected (Code 45) and older devices will blur including old, redundant drivers.</p></li>
-    <li><div class="st-title">Read the status code</div><p>Double click on the device → General → <b>Device status is</b>: message and code (e.g., (Code 28)).</p></li>
-    <li><div class="st-title">Get the hardware ID</div><p>Details → Property: <b>Hardware ids</b>. Right-button → Copy the longest row. Search for drivers on the manufacturer's site by VEN and DEV codes.</p></li>
-    <li><div class="st-title">The driver information</div><p>The driver sheet: Driver Provider, Driver Date, Driver Version, Digital Signer and the buttons are as follows: <b>Update the driver</b>, <b>Roll back driver</b> (only active if the previous version is saved), <b>Disable the Device</b>, <b>Uninstall the Device</b>.</p></li>
+    <li><div class="st-title">Open</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager, or <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>. Problem devices appear with a yellow triangle (!) in an automatically expanded category; disabled devices have a down arrow. Devices without a driver are often under <b>Other devices</b>.</p></li>
+    <li><div class="st-title">Show hidden devices</div><p>View → <b>Show hidden devices</b>. Devices not currently connected (Code 45) and old devices appear dimmed; among them there are also old, unneeded drivers.</p></li>
+    <li><div class="st-title">Read the status code</div><p>Double-click the device → General → <b>Device status</b>: the message and code (for example, “(Code 28)”). The code is the key to the diagnosis.</p></li>
+    <li><div class="st-title">Get the Hardware ID</div><p>Details → Property: <b>Hardware Ids</b>. Right-click the longest line → Copy. Use the VEN and DEV codes to search for the driver on the manufacturer's website.</p></li>
+    <li><div class="st-title">Driver information</div><p>Driver tab: Driver Provider, Driver Date, Driver Version, Digital Signer and the buttons: <b>Update Driver</b>, <b>Roll Back Driver</b> (active only if the previous version was kept), <b>Disable Device</b>, <b>Uninstall Device</b>.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt analyzing from the command line</span></div><pre>C:\&gt; pnputil /enum-devices /problem
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt — analysis from the command line</span></div><pre>C:\&gt; pnputil /enum-devices /problem
 C:\&gt; pnputil /enum-drivers
 C:\&gt; powershell -command "Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'"</pre></div>
 
-  <h3>Model assignment 2 . Installation methods and backup</h3>
+  <h3>Worked task 2. Installation methods and backup</h3>
   <div class="tabs">
     <div class="tab" data-label="1. Windows Update">
-      <p>Settings → Windows Update → Advanced settings and features → <b>Optionally updated</b> → Driver updates. Microsoft-tested, secure source. It may not be the latest version for newly released devices.</p>
+      <p>Settings → Windows Update → Advanced options → <b>Optional updates</b> → Driver updates. A safe source tested by Microsoft. For newly released devices it may not have the latest version.</p>
     </div>
     <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
-      <p>The package (setup.exe) for your OS version can be downloaded from the manufacturer ' s Support / Drivers page , based on your laptop or motherboard model . Setting: first <b>the chipset</b>And then graphics, networking, audio and so on.</p>
+      <p>From the manufacturer's “Support / Drivers” page for your laptop or motherboard model, take the package (setup.exe) that matches your OS version. Order: first the <b>chipset</b>, then graphics, network, audio and the rest. Take graphics card drivers from the chip maker's website.</p>
     </div>
     <div class="tab" data-label="3. INF papkadan">
-      <p>Device Manager → the device itself → Update driver → <b>Browse my computer for drivers</b> → The folder where the INF files are located, Include subfolders. Windows automatically finds the INF that matches the hardware ID. If it doesn't match the INF: Windows could not find drivers for your device.</p>
+      <p>Device Manager → device → Update driver → <b>Browse my computer for drivers</b> → the folder with the INF files, “Include subfolders”. Windows finds the INF matching the Hardware ID itself. If there is no matching INF: “Windows could not find drivers for your device”.</p>
     </div>
     <div class="tab" data-label="4. pnputil">
       <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>rem Qayta o‘rnatishdan OLDIN: uchinchi tomon drayverlarini zaxiralash
@@ -763,12 +763,12 @@ rem Keraksiz drayverni ombordan o‘chirish (nomini /enum-drivers dan oling)
 C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     </div>
     <div class="tab" data-label="5. Universal paket">
-      <p><b>Snappy Driver Installer Origin has been installed</b> Open source, works with offline driver packages (comfortable for PCs without Internet). <b>recovery point</b> Enable the not installed or newer available option; check in Device Manager after installation. Some other universal packages offer additional (advertising) applications during installation Read each one and remove unnecessary ones.</p>
+      <p><b>Snappy Driver Installer Origin</b> is open source and works with offline driver packs (convenient for a computer without the Internet). Rules: download from the official website; after launching, tick <b>restore point</b>; select only “not installed” or “newer available” devices; after installation, check in Device Manager. Some other universal packs offer additional (advertising) programs during installation: read every checkbox and clear the unnecessary ones.</p>
     </div>
   </div>
 
-  <h3>Lab: Device Manager simulator is used</h3>
-  <p>There are 6 problems with the computer in your dorm room. Select a device from the tree, read its status and hardware ID, then take the correct action. The repair kit contains driver folders: <code>D:\Drivers\Audio</code>, <code>Chipset</code>, <code>GPU</code>, <code>LAN</code>, <code>WiFi</code>. The computer does not have Internet (no LAN driver installed). Incorrect operation will also result in Read messages carefully.</p>
+  <h3>Lab: Device Manager simulator</h3>
+  <p>A computer in a student dormitory has 6 problems. Select a device in the tree, read its status and Hardware ID, then perform the right action. The repair flash drive has driver folders: <code>D:\Drivers\Audio</code>, <code>Chipset</code>, <code>GPU</code>, <code>LAN</code>, <code>WiFi</code>. The computer has no Internet (the LAN driver is not installed). A wrong action also has a result, so read the messages carefully.</p>
   <div class="card" id="a13-dm">
     <style>
       #a13-dm .a13-win{border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--text);overflow:hidden}
@@ -804,10 +804,10 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     </style>
     <div class="a13-win">
       <div class="a13-tb">
-        <button type="button" data-a="upd">The update driver</button>
+        <button type="button" data-a="upd">Update driver</button>
         <button type="button" data-a="rb">Roll Back</button>
-        <button type="button" data-a="en">Allowed ...</button>
-        <button type="button" data-a="dis">Disconnect</button>
+        <button type="button" data-a="en">Enable</button>
+        <button type="button" data-a="dis">Disable</button>
         <button type="button" data-a="un">Uninstall device</button>
         <button type="button" data-a="scan">Scan for hardware changes</button>
         <button type="button" data-a="phys">Physical: reconnect</button>
@@ -815,7 +815,7 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
       <div class="a13-g"><div class="a13-tree"></div><div class="a13-pr">Select a device.</div></div>
     </div>
     <div class="a13-msg"></div>
-    <div class="a13-task"><b>Repaired devices</b> <span class="a13-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span><ul class="a13-tl"></ul></div>
+    <div class="a13-task"><b>Devices fixed</b> <span class="a13-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span><ul class="a13-tl"></ul></div>
   </div>
   <script>
   (function(){
@@ -905,23 +905,23 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks, easy → difficult. The simulator and code tasks are checked automatically.</p>
+  <p class="lead-p">7 tasks, from easy to hard. Simulator and code tasks are checked automatically.</p>
 
-  <div class="card"><h4 style="margin-top:0">The first is the Device Manager simulator: 6 / 6</h4><p style="margin:0">Fix all 6 problems in the correct way (calculator <b>6 / 6 ✓</b>Create a table of code → cause → action for each in the report.</p></div>
+  <div class="card"><h4 style="margin-top:0">1. Device Manager simulator: 6 / 6</h4><p style="margin:0">Fix all 6 problems using the right method (counter <b>6 / 6 ✓</b>). In your report, make a “code → cause → action” table for each.</p></div>
 
-  <div class="w-match" data-title="2 . Code first move" data-desc="Adjust the Device Manager error code with the first correct action."><script type="application/json">
+  <div class="w-match" data-title="2. Code ↔ first action" data-desc="Match each Device Manager error code with the right first action."><script type="application/json">
   [["Code 22","Enable device"],["Code 28","Install drivers by hardware ID"],["Code 43 (after the update)","Roll Back Driver"],["Code 10 (damaged driver)","Uninstall + Delete the driver, then reinstall"],["Code 45","Device not connected normally no action required"],["Code 52","Install signed official drivers"]]
   </script></div>
 
-  <div class="w-match" data-title="3 . VEN code manufacturer" data-desc="Match the VEN code in PCI Hardware ID to that of the manufacturer."><script type="application/json">
+  <div class="w-match" data-title="3. VEN code ↔ manufacturer" data-desc="Match the VEN codes in a PCI Hardware ID with manufacturers."><script type="application/json">
   [["VEN_8086","Intel"],["VEN_10DE","NVIDIA"],["VEN_1002","AMD (AT) graphics"],["VEN_10EC","Realtek"],["VEN_14E4","Broadcom"],["VEN_144D","Samsung"]]
   </script></div>
 
-  <div class="w-order" data-title="4 Saving and reinstalling drivers" data-desc="Configure the procedure to save drivers when reinstalling Windows."><script type="application/json">
+  <div class="w-order" data-title="4. Reinstalling while keeping the drivers" data-desc="Put together the procedure for preserving drivers when reinstalling Windows."><script type="application/json">
   ["Open the Administrator command line","pnputil /export-driver * D:\\DriversBackup bilan drayverlarni fleshkaga eksport qilish","Reinstalling Windows","pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install buyrug‘ini bajarish","Verify that there are no yellow devices left in Device Manager","Install the remaining updates from Windows Update"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . Hardware ID analyzer" data-desc="One row Hardware ID (such as PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15). Separate the values of VEN and DEV in upper case. Reference: 8086 Intel, 10DE NVIDIA, 1002 AMD, 10EC Realtek, 14E4 Broadcom, 144D Samsung. Output: Manufacturer: ... (unknown if unknown), VEN: ..., DEV: .... If there is no VEN or DEV, only Error: VEN/DEV not found" data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
+  <div class="w-py" id="py-1" data-title="5. Hardware ID analyzer" data-desc="One line: a Hardware ID (for example, PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15). Extract the VEN and DEV values in capital letters. Reference: 8086 — Intel, 10DE — NVIDIA, 1002 — AMD, 10EC — Realtek, 14E4 — Broadcom, 144D — Samsung. Output: “Ishlab chiqaruvchi: …” (“noma’lum” if unknown), “VEN: …”, “DEV: …”. If VEN or DEV is missing, print only “Xato: VEN/DEV topilmadi”." data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
   <script type="text/plain" class="kod">
 hwid = input().strip()
   </script>
@@ -943,7 +943,7 @@ else:
     print("DEV: " + dev)
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6 . Report on the problems" data-desc="The first line is N, then the next line is device code (no problem with the device name). Code 0 no problem, not output. For the rest of them, enter in order device: action. Actions: 22 → Enable device, 28 → drive setup, 43 → Roll Back or connection check, 10 → drive reset, 45 → not found, other code → code check from document." data-stdin="5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45">
+  <div class="w-py" id="py-2" data-title="6. Problem report" data-desc="The first line is N, then N lines “qurilma kod” (no spaces in the device name). Code 0 means no problem and is not printed. For the rest, in input order, print “qurilma: amal”. Actions: 22 → “Enable device”, 28 → “drayver o‘rnatish”, 43 → “Roll Back yoki ulanishni tekshirish”, 10 → “drayverni qayta o‘rnatish”, 45 → “ulanmagan”, any other code → “kodni hujjatdan tekshirish”. At the end print “Muammoli: K ta” (45 is counted too)." data-stdin="5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -964,37 +964,37 @@ print(f"Muammoli: {k} ta")
 
   <div class="card"><h4 style="margin-top:0">7. On a real computer</h4>
   <ul class="checklist">
-    <li data-pts="1">Restore point created</li>
-    <li data-pts="1">pnputil /export-driver or DISM has been used to back up drivers, and the contents of folders have been checked</li>
-    <li data-pts="1">View → Show hidden devices turned on and unconnected devices viewed</li>
-    <li data-pts="1">Driver Provider, Date, Version and Hardware ID of at least 3 devices downloaded</li>
-    <li data-pts="1">Windows Update → Drivers are previewed in the Optional Updates section</li>
+    <li data-pts="1">A restore point was created</li>
+    <li data-pts="1">Drivers were backed up with pnputil /export-driver or DISM and the folder contents checked</li>
+    <li data-pts="1">View → Show hidden devices was enabled and disconnected devices were reviewed</li>
+    <li data-pts="1">The Driver Provider, Date, Version and Hardware ID of at least 3 devices were recorded</li>
+    <li data-pts="1">Drivers in Windows Update → Optional updates were reviewed</li>
   </ul></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Search for drivers by device name</td><td>incorrect or false driver is loaded</td><td>By hardware ID (VEN/DEV), from the official website</td></tr>
-    <tr><td>Understand the message Already installed as no problem</td><td>the original cause remains</td><td>look at the status code; roll back or official package if necessary</td></tr>
-    <tr><td>Unknown driver updater</td><td>advertising, malware and incompatible drivers</td><td>Windows Update, from the developer, is open-source SDI Origin</td></tr>
-    <tr><td>Select All in the Universal Package</td><td>And it's not just the drivers that are changing, but also new problems.</td><td>only the necessary devices, with a recovery point</td></tr>
-    <tr><td>Do not save drivers before reinstalling</td><td>disconnection</td><td>pnputil / export-driver or DISM / export-driver</td></tr>
-    <tr><td>Treat USB Code 43 with the program only</td><td>wasted time</td><td>first port, cable, power physical inspection</td></tr>
+    <tr><td>Searching for a driver by device name</td><td>a wrong or fake driver gets downloaded</td><td>by Hardware ID (VEN/DEV), from the official website</td></tr>
+    <tr><td>Taking the “Already installed” message to mean “no problem”</td><td>the real cause remains</td><td>look at the status code; if needed, Roll Back or the official package</td></tr>
+    <tr><td>Unknown “driver updater” programs</td><td>adware, malware, unsuitable drivers</td><td>Windows Update, the manufacturer, open-source SDI Origin</td></tr>
+    <tr><td>“Selecting everything” in a universal pack</td><td>working drivers get replaced, causing new problems</td><td>only the needed devices, with a restore point</td></tr>
+    <tr><td>Not saving the drivers before reinstalling</td><td>ending up without a network</td><td>pnputil /export-driver or DISM /export-driver</td></tr>
+    <tr><td>Treating USB Code 43 with software only</td><td>wasted time</td><td>check port, cable and power first: a physical check</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: driver plan for a new computer class</h3>
-    <p>Windows is installed, but there's no Internet. There are folders for drivers on the flash drive. Write a script. Entry: Number of folders in first row <code>M</code>, then <code>M</code> row<code>papka VEN_xxxx&amp;DEV_yyyy,VEN_…&amp;DEV_…</code>(which devices the folder supports). <code>N</code> and <code>N</code> row<code>name HardwareID code</code>. For each problematic device (code ≠ 0), in the order of entry:</p>
+    <h3>Boss level: driver plan for a new computer lab</h3>
+    <p>The department received identical computers with Windows installed but no Internet. The flash drive has driver folders. Write a script. Input: the first line is the number of folders <code>M</code>, then <code>M</code> lines “<code>papka VEN_xxxx&amp;DEV_yyyy,VEN_…&amp;DEV_…</code>” (which devices the folder supports). Then <code>N</code> and <code>N</code> lines “<code>nom HardwareID kod</code>”. For each problem device (code ≠ 0), in input order:</p>
     <ul>
-      <li>code 22 →<code>name: Enable device</code>; code 45 →<code>nom: ulanmagan</code>»;</li>
-      <li>other codes: Hardware ID<code>VEN_xxxx&amp;DEV_yyyy</code>Get the key (in uppercase); if it ' s in a folder →<code>nom: pnputil /add-driver D:\Drivers\papka\*.inf /install</code>, otherwise →<code>nom: drayver yo‘q (VEN_xxxx&amp;DEV_yyyy)</code>; if the hardware ID does not have a VEN/DEV →<code>name: physical examination</code>».</li>
+      <li>code 22 → “<code>nom: Enable device</code>”; code 45 → “<code>nom: ulanmagan</code>”;</li>
+      <li>other codes: take the key “<code>VEN_xxxx&amp;DEV_yyyy</code>” (in capital letters) from the Hardware ID; if it is in one of the folders → “<code>nom: pnputil /add-driver D:\Drivers\papka\*.inf /install</code>”, if not → “<code>nom: drayver yo‘q (VEN_xxxx&amp;DEV_yyyy)</code>”; if the Hardware ID has no VEN/DEV → “<code>nom: fizik tekshiruv</code>”.</li>
     </ul>
-    <p>At the end<code>Muammoli: K ta</code>». <span class="xp">+ 50 of XP</span></p>
-    <div class="w-py" id="py-3" data-title="Plan of the driver" data-stdin="2\nLAN VEN_10EC&amp;DEV_8168,VEN_10EC&amp;DEV_8125\nChipset VEN_8086&amp;DEV_7AE8\n5\nEthernet PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15 28\nWiFi PCI\VEN_8086&amp;DEV_2725&amp;SUBSYS_00248086 22\nGPU PCI\VEN_10DE&amp;DEV_2487&amp;REV_A1 28\nUSBdisk USB\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\VID_046D&amp;PID_C31C 0" data-rows="20">
+    <p>At the end print “<code>Muammoli: K ta</code>”. <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-3" data-title="Driver plan" data-stdin="2\nLAN VEN_10EC&amp;DEV_8168,VEN_10EC&amp;DEV_8125\nChipset VEN_8086&amp;DEV_7AE8\n5\nEthernet PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15 28\nWiFi PCI\VEN_8086&amp;DEV_2725&amp;SUBSYS_00248086 22\nGPU PCI\VEN_10DE&amp;DEV_2487&amp;REV_A1 28\nUSBdisk USB\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\VID_046D&amp;PID_C31C 0" data-rows="20">
     <script type="text/plain" class="kod">
 m = int(input())
 # papkalarni o‘qing, keyin qurilmalarni tahlil qiling
@@ -1054,20 +1054,20 @@ print(f"Muammoli: {soni} ta")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is a driver, and why do we need one?</summary><p>The program between the operating system and the device: converts commands from the operating system into actions that are understood by the device, without which it would not work if the device is recognized.</p></details>
-    <details class="qa"><summary>How do you find and diagnose a problematic device in Device Manager?</summary><p>Yellow triangle or arrow symbols, Other devices category; Properties → Device status code; Details → Hardware Ids.</p></details>
-    <details class="qa"><summary>Explain the structure of a hardware ID.</summary><p>The bus type (PCI, USB, HDAUDIO), VEN/VID manufacturer, DEV/PID device, SUBSYS plate/OEM, REV revision is also included.</p></details>
-    <details class="qa"><summary>What are the ways to install a driver?</summary><p>Windows Update (optional updates), the developer package, from the INF folder through Device Manager, pnputil /add-driver, and also the universal packages.</p></details>
-    <details class="qa"><summary>When is Roll Back Driver used and when not?</summary><p>If there is a problem after the update. The button will not be enabled unless the previous version has been saved (first installation).</p></details>
-    <details class="qa"><summary>What does the message "The best drivers for your device are already installed" mean?</summary><p>Windows can't find a better driver from known sources (Driver Store, Windows Update). The manufacturer may have updated it or the current driver is problematic.</p></details>
-    <details class="qa"><summary>Rules for the safe use of universal driver packages?</summary><p>Trusted (e.g., open-source) package, official website, restore point, select only the required devices, reject additional application suggestions, check result in Device Manager</p></details>
-    <details class="qa"><summary>How do I backup and restore drivers?</summary><p><code>pnputil /export-driver * papka</code> or <code>dism /online /export-driver /destination:papka</code>; recovery <code>pnputil /add-driver papka\*.inf /subdirs /install</code>.</p></details>
+    <details class="qa"><summary>What is a driver and what is it for?</summary><p>A program between the OS and a device: it turns OS commands into actions the device understands. Without it a device does not work even if it is detected.</p></details>
+    <details class="qa"><summary>How do you find and diagnose a problem device in Device Manager?</summary><p>Yellow triangle or arrow marks, the Other devices category; the code in Properties → Device status; Details → Hardware Ids.</p></details>
+    <details class="qa"><summary>Explain the structure of a Hardware ID.</summary><p>Bus type (PCI, USB, HDAUDIO), VEN/VID: manufacturer, DEV/PID: device, SUBSYS: board/OEM, REV: revision.</p></details>
+    <details class="qa"><summary>What are the ways to install a driver?</summary><p>Windows Update (optional updates), the manufacturer's package, from an INF folder through Device Manager, pnputil /add-driver, universal packs.</p></details>
+    <details class="qa"><summary>When is Roll Back Driver used and when is it inactive?</summary><p>When a problem appears after an update. If no previous version was kept (first installation), the button is inactive.</p></details>
+    <details class="qa"><summary>What does the message “The best drivers for your device are already installed” mean?</summary><p>That Windows found no better driver in the sources it knows (Driver Store, Windows Update). The manufacturer may have a newer one, or the current driver may be problematic.</p></details>
+    <details class="qa"><summary>What are the rules for safe use of universal driver packs?</summary><p>A trustworthy (for example, open-source) pack, the official website, a restore point, ticking only the needed devices, declining extra software offers, checking the result in Device Manager.</p></details>
+    <details class="qa"><summary>How can drivers be backed up and restored?</summary><p><code>pnputil /export-driver * papka</code> or <code>dism /online /export-driver /destination:papka</code>; recovery <code>pnputil /add-driver papka\*.inf /subdirs /install</code>.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>PCI Express and its descendants</b> (4 hours) Experience working with drivers <code>PCI\VEN_…&amp;DEV_…</code> Write a topic-specific analysis of your variant and attach the list of PCIe devices on your computer (Device Manager or HWiNFO): which device runs in what generation, and how many lines.</p>
+  <p>Independent work topic from the course syllabus: <b>“The PCI Express interface and its generations”</b> (4 hours). The <code>PCI\VEN_…&amp;DEV_…</code> identifiers you saw while working with drivers belong to PCI/PCI Express devices. Write an analysis on the topic of your variant and attach a list of the PCIe devices in your own computer (Device Manager or HWiNFO): which device runs at which generation and on how many lanes.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["PCIe generations: how the throughput of a single line has changed in each generation (table and graph).",
    "PCIe lines (x1, x4, x8, x16): difference in slot size and number of power lines.",
@@ -1084,23 +1084,23 @@ print(f"Muammoli: {soni} ta")
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Reliable sources on the topic are accurate and clear</td><td>2</td></tr>
-    <tr><td>List of PCIe devices on your computer (generation, lines, hardware ID)</td><td>1</td></tr>
-    <tr><td>Explanation with table or diagram</td><td>1</td></tr>
-    <tr><td>Conclusion for the Service Practice</td><td>1</td></tr>
+    <tr><td>The topic is covered correctly and precisely, with reliable sources</td><td>2</td></tr>
+    <tr><td>A list of the PCIe devices in your own computer (generation, lanes, Hardware ID)</td><td>1</td></tr>
+    <tr><td>Explanation with a table or diagram</td><td>1</td></tr>
+    <tr><td>Conclusion for service practice</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Code Key</b>22 power on, 28 no driver, 43 the device failed to start, 10 it did not start.</div>
-    <div><b>Hardware name</b>Search by VEN/DEV: 8086 Intel, 10DE NVIDIA, 1002 AMD, 10EC Realtek. This is the most commonly used name for a Windows device.</div>
-    <div><b>The five ways</b>Windows Update, the developer pack, the INF folder, and also the pnputil, a universal package.</div>
-    <div><b>Roll back from the beginning</b>The first cure for the post-upgrade problem.</div>
-    <div><b>Cleanly Reset</b>Uninstall + Attempt to remove the driver → Scan for hardware changes.</div>
-    <div><b>Backed up</b>Before reinstalling pnputil /export-driver to avoid being left without Internet.</div>
-    <div><b>Security and Safety</b>Restore point, without official sources or unknown updates.</div>
+    <div><b>The code is the key</b>22: enable; 28: no driver; 43: the device reported an error; 10: it did not start.</div>
+    <div><b>Hardware ID</b>Search by VEN/DEV: 8086 Intel, 10DE NVIDIA, 1002 AMD, 10EC Realtek.</div>
+    <div><b>Five methods</b>Windows Update, the manufacturer's package, an INF folder, pnputil, a universal pack.</div>
+    <div><b>Roll Back</b>The first remedy for a problem after an update.</div>
+    <div><b>Clean reinstall</b>Uninstall + “Attempt to remove the driver” → Scan for hardware changes.</div>
+    <div><b>Backup</b>pnputil /export-driver before reinstalling, so you are not left without the Internet.</div>
+    <div><b>Safety</b>A restore point, official sources, no unknown “updaters”.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "laboratoriya", "num": 16, "prog": "ktx", "title": "Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)", "lead": "A file called “Stipendiya_royxati.pdf” spread through a Telegram group. The computers of students who opened it slowed down, adverts multiplied in the browser, and someone's Telegram account was “stolen”. Today, as a service engineer, you will scan the system with <b>Microsoft Defender</b> and <b>Malwarebytes</b>, make the right decision about the detected threats (quarantine, remove or allow) and bring the computer back to a “healthy” state.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify the types of malware (trojan, encryption, adware, PUA, spyware) and their signs", "You can check the security status of Microsoft Defender, update your descriptions and choose which scanning mode (Quick, Full, Custom, Offline) is appropriate for your situation", "You can perform a second opinion scan with Malwarebytes and quarantine the detected ones", "You can make an informed decision for each detected threat: shutdown, quarantine or permission (false signal)", "You can do the following with an infected computer (unconnect, back up, scan, change passwords)", "With PowerShell , you can view the status and detection history of Defender"], "plan": ["Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)"], "file": "16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "laboratoriya", "num": 16, "prog": "ktx", "title": "Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)", "lead": "A file called “Stipendiya_royxati.pdf” spread through a Telegram group. The computers of students who opened it slowed down, adverts multiplied in the browser, and someone's Telegram account was “stolen”. Today, as a service engineer, you will scan the system with <b>Microsoft Defender</b> and <b>Malwarebytes</b>, make the right decision about the detected threats (quarantine, remove or allow) and bring the computer back to a “healthy” state.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish types of malware (trojan, ransomware, adware, PUA, spyware) and their symptoms", "check the protection status of Microsoft Defender, update definitions and choose the scan type that suits the situation (Quick, Full, Custom, Offline)", "run an additional (second-opinion) scan with Malwarebytes and move the detections to quarantine", "make a well-grounded decision on every detected threat: remove, quarantine or allow (false positive)", "carry out the procedure for handling an infected computer (disconnect from the network, back up, scan, change passwords)", "view the Defender status and detection history using PowerShell"], "plan": ["Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)"], "file": "16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -642,35 +642,35 @@ code{color:var(--accent)}
   </div>
   <div class="num">16</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify the types of malware (trojan, encryption, adware, PUA, spyware) and their signs</li><li>You can check the security status of Microsoft Defender, update your descriptions and choose which scanning mode (Quick, Full, Custom, Offline) is appropriate for your situation</li><li>You can perform a second opinion scan with Malwarebytes and quarantine the detected ones</li><li>You can make an informed decision for each detected threat: shutdown, quarantine or permission (false signal)</li><li>You can do the following with an infected computer (unconnect, back up, scan, change passwords)</li><li>With PowerShell , you can view the status and detection history of Defender</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)</li></ol></div></div><div class="pyto"><p>When an antivirus says "threat detected", the first reaction is not panic. <b>to read</b>: the name, type, threat level and file location of the threat. <code>Trojan:</code> serious, <code>PUA:</code> unnecessary <code>!ml</code> A machine learning conjecture ending in can sometimes be a false signal.</p></div></section>
-<div class="hook"><b class="q">Why is it that when I open Document.pdf, nothing opens but the computer slows down?</b><p>Windows hides certain extensions in the default setting. The file is actually <code>Hujjat.pdf<b>.exe</b></code> was a program, only the icon made it look like a PDF. It didn't show you the document when you opened it because its function is different: running in the background, signing up for autoload and sending your data. Good news: installed on modern Windows <b>The Microsoft Defender</b> The bad news: only if protection is enabled, descriptions are updated and the user has not turned off the alert with Allow.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish types of malware (trojan, ransomware, adware, PUA, spyware) and their symptoms</li><li>check the protection status of Microsoft Defender, update definitions and choose the scan type that suits the situation (Quick, Full, Custom, Offline)</li><li>run an additional (second-opinion) scan with Malwarebytes and move the detections to quarantine</li><li>make a well-grounded decision on every detected threat: remove, quarantine or allow (false positive)</li><li>carry out the procedure for handling an infected computer (disconnect from the network, back up, scan, change passwords)</li><li>view the Defender status and detection history using PowerShell</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)</li></ol></div></div><div class="pyto"><p>When the antivirus says “Threat found”, the first reaction should not be panic but <b>reading</b>: the threat name, type, severity and file location. The name itself tells you: <code>Trojan:</code> is serious, <code>PUA:</code> is unwanted, and a name ending in <code>!ml</code> is a machine learning guess that can sometimes be a false positive.</p></div></section>
+<div class="hook"><b class="q">Why did nothing open when you opened “Hujjat.pdf”, yet the computer slowed down?</b><p>By default, Windows hides known file extensions. The file was really <code>Hujjat.pdf<b>.exe</b></code>, a program whose icon had simply been made to look like a PDF. When you “opened” it, it showed no document because its job is different: to run in the background, add itself to startup and send your data away. The good news: <b>Microsoft Defender</b>, built into modern Windows, catches most such files. The bad news: only if protection is on, definitions are up to date and the user has not dismissed the warning with “Allow”.</p></div>
 
 <section class="sec" data-toc="About the lab" data-sub="Instructions">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Learn the types and signs of malware, scan systems using Microsoft Defender and Malwarebytes, analyze detected threats to make informed decisions about them, and develop skills for cleaning up and restoring protection on an infected computer.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A lab computer with Windows 10/11 installed (if applicable virtual machine); Windows Security and Microsoft Defender Antivirus; PowerShell (administrator); a free version of Malwarebytes (only from the official website); instructor-supported <b>The EICAR test file is</b> (Harmless test file); USB flash drive; simulators on this page.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skill of studying the types and symptoms of malware, scanning a system with Microsoft Defender and Malwarebytes, analysing the detected threats and making well-grounded decisions about them, and cleaning an infected computer and restoring its protection.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A laboratory computer with Windows 10/11 (preferably a virtual machine); the “Windows Security” app and Microsoft Defender Antivirus; PowerShell (administrator); the free version of Malwarebytes (from the official site only); the <b>EICAR test file</b> (a harmless test file) provided by the teacher; a USB flash drive; the simulators on this page.</p></div>
   </div>
-  <div class="callout warn"><b>Security equipment.</b> In the laboratory <b>doesn ' t work with actual malware</b> only EICAR test file and simulators. Do not download or run unknown files, crack, activator, keygen. Don't disable real-time protection without the teacher's permission; restore all settings after testing. Run two antivirus programs simultaneously on your computer <b>in real time</b> Don't use they interfere with each other (the free version of Malwarebytes only scans on demand and works with Defender). If you suspect malware, disconnect your computer from the network and do not flash to other computers.</div>
+  <div class="callout warn"><b>Safety rules.</b> In the laboratory we <b>do not work with real malware</b>: only the EICAR test file and the simulators. Do not download or run unknown files, “cracks”, “activators” or “keygens”. Do not turn off Real-time protection without the teacher's permission; after testing, return all settings to their original state. Do not run two antivirus programs on a computer <b>in real-time mode</b> at once, as they interfere with each other (the free version of Malwarebytes only scans on demand and can work alongside Defender). If you suspect an infection, disconnect the computer from the network and do not plug flash drives into other computers.</div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Familiarize yourself with key phrases and theoretical notation; memorize malware signs (10 minutes).</li>
-    <li>Check the security status in Windows Security, update the descriptions and perform a quick scan (example task 1).</li>
-    <li>With PowerShell , view the status of Defender and its detection history (Task 2).</li>
-    <li>Test real-time protection and learn Protection history through an EICAR test file with instructor guidance.</li>
-    <li>Perform a second Malwarebytes scan (example task 3).</li>
-    <li>Solve three situations in the Defender Scanner Simulator, playing a game of File Detector.</li>
-    <li>Independent assignments, Boss level, Enhance; report to the class post on Discord.</li>
+    <li>Get acquainted with the key terms and the theory note; memorise the symptoms of malware (10 minutes).</li>
+    <li>Check the protection status in Windows Security, update the definitions and run a Quick scan (sample task 1).</li>
+    <li>View the Defender status and detection history using PowerShell (sample task 2).</li>
+    <li>Following the teacher's instructions, test real-time protection with the EICAR test file and study Protection history.</li>
+    <li>Run a second scan with Malwarebytes (sample task 3).</li>
+    <li>Solve the three cases in the “Defender scanner simulator” and play the “File detector” game.</li>
+    <li>Independent tasks, Boss level, Reinforcement; send your report to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title: F.I.S., group, job title, date, computer verified and Windows version</li>
-    <li data-pts="1">Windows Security Viruses &amp; threat protection window: date of protection status and descriptions (screenshot)</li>
-    <li data-pts="1"><code>Get-MpComputerStatus</code> resulting main areas and their annotation</li>
-    <li data-pts="1">Quick and Full (or Custom) scan results: number of files scanned, time, threats detected</li>
-    <li data-pts="1">EICAR test: Screenshot of the Protection history record (threat name, action)</li>
+    <li data-pts="1">Title page: full name, group, work title, date, computer examined and Windows version</li>
+    <li data-pts="1">The Windows Security “Virus &amp; threat protection” window: protection status and definitions date (screenshot)</li>
+    <li data-pts="1">The main fields from the <code>Get-MpComputerStatus</code> output and an explanation of them</li>
+    <li data-pts="1">Quick and Full (or Custom) scan results: number of files scanned, time, threats found</li>
+    <li data-pts="1">EICAR test: screenshot of the Protection history entry (threat name, action)</li>
     <li data-pts="1">Malwarebytes scan report and quarantine list</li>
-    <li data-pts="1">Brief justification of each decision in the simulator and 3 × 5 recommendations for prevention</li>
+    <li data-pts="1">A short justification of each decision in the simulator and 3–5 preventive recommendations</li>
   </ul>
 </section>
 
@@ -693,24 +693,24 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>Malware is frequently <b>social engineering</b> This is why technical protection (antivirus) and user habits complement each other.</p>
-  <div class="table-wrap"><div class="cap">Table 16.1 - Types and signs of malware</div>
-  <table><thead><tr><th>Type</th><th>What it does</th><th>Typical characters</th></tr></thead><tbody>
-    <tr><td>The Trojan</td><td>secretly loads other malicious modules, remotely controls</td><td>unknown processes, new entries in autoloading, network activity</td></tr>
-    <tr><td>Stealers of data</td><td>It steals your browser passwords, cookies, and Telegram sessions</td><td>messages from accounts logged in by strangers, logged in without creating new ones</td></tr>
-    <tr><td>Encryptor (ransomware)</td><td>encrypts files, requires a fee</td><td>files cannot be opened, the file extension has been changed, a request file with text README</td></tr>
-    <tr><td>Advertising software / PUA</td><td>shows ads, changes browser settings</td><td>homepage and search engine changes, pop-up ads</td></tr>
-    <tr><td>Mining (cryptominer)</td><td>uses the processor/video card for cryptographic mining</td><td>high load and temperature at idle (remember lab 15!)</td></tr>
-    <tr><td>Worm , virus of the worm</td><td>self-distribute via network or flashcards</td><td>folders in the folder instead of labels (.lnk), hidden files</td></tr>
+  <p>Malware often gets in through <b>social engineering</b>: a “prize”, a “scholarship list”, a “free game”, a “sample term paper”. That is why technical protection (antivirus) and user habits complement each other.</p>
+  <div class="table-wrap"><div class="cap">Table 16.1. Types of malware and their symptoms</div>
+  <table><thead><tr><th>Type</th><th>What it does</th><th>Typical symptoms</th></tr></thead><tbody>
+    <tr><td>Trojan</td><td>secretly downloads other malicious modules, controls the computer remotely</td><td>unknown processes, new startup entries, network activity</td></tr>
+    <tr><td>Information stealer (stealer)</td><td>steals browser passwords, cookies and Telegram sessions</td><td>unauthorised sign-ins to accounts, “signed in from a new device” messages</td></tr>
+    <tr><td>Encryptor (ransomware)</td><td>encrypts files and demands a ransom</td><td>files will not open, their extension has changed, a “README” text file with a ransom demand</td></tr>
+    <tr><td>Adware / PUA</td><td>shows adverts and changes browser settings</td><td>changed home page and search engine, pop-up adverts</td></tr>
+    <tr><td>Miner (cryptominer)</td><td>uses the processor/graphics card to mine cryptocurrency in secret</td><td>high load and temperature at idle (remember Lab work 15!)</td></tr>
+    <tr><td>Worm, “shortcut virus”</td><td>spreads by itself over a network or via flash drives</td><td>shortcuts (.lnk) instead of folders on the flash drive, hidden files</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 16.2: Types of scanning performed by Microsoft Defender</div>
-  <table><thead><tr><th>Type</th><th>Checks what</th><th>When it is used</th></tr></thead><tbody>
-    <tr><td><b>Quickly scan</b> (current)</td><td>places where threats are most likely to hide: auto-boot, system folders, memory</td><td>routine check, first step</td></tr>
-    <tr><td><b>Full scan</b> (full)</td><td>all files and running programs on all disks</td><td>suspected infection, computer not checked for a long time; may last an hour or more</td></tr>
-    <tr><td><b>Customized scan</b> (selected)</td><td>the folder or disk you specified</td><td>folder, Downloads folder, unknown files</td></tr>
-    <tr><td><b>Microsoft Defender is offline</b></td><td>Before Windows is loaded, in a separate environment</td><td>Threats that are hidden in Windows and cannot be removed or blocked by antivirus</td></tr>
+  <div class="table-wrap"><div class="cap">Table 16.2. Microsoft Defender scan types</div>
+  <table><thead><tr><th>Type</th><th>What it checks</th><th>When it is used</th></tr></thead><tbody>
+    <tr><td><b>Quick scan</b> (fast)</td><td>places where threats most often hide: startup, system folders, memory</td><td>regular checks, the first step</td></tr>
+    <tr><td><b>Full scan</b> (complete)</td><td>all files on all disks and running programs</td><td>suspected infection, a computer not checked for a long time; it can take an hour or more</td></tr>
+    <tr><td><b>Custom scan</b> (selected)</td><td>the folder or disk you specify</td><td>a flash drive, the “Downloads” folder, other people's files</td></tr>
+    <tr><td><b>Microsoft Defender Offline scan</b></td><td>before Windows loads, in a separate environment</td><td>threats hidden inside Windows, ones that cannot be removed or that block the antivirus</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>Read the name of a threat.</b> Microsoft names are typically <code>Tur:Platforma/Oila.Variant!Qo‘shimcha</code> in the form of: <code>Trojan:Win32/…</code>, <code>PUA:Win32/…</code>, <code>HackTool:Win32/…</code>. In the last <code>!ml</code> indicates that the detection is based on a machine learning model. <code>PUP.Optional.…</code>, <code>Adware.…</code>, <code>Trojan.…</code>, <code>RiskWare.…</code> The specific threat names in this class are <b>the model</b>It's just to study the shape.</div>
+  <div class="callout info"><b>Reading a threat name.</b> Microsoft names usually have the form <code>Type:Platform/Family.Variant!Suffix</code>: for example, <code>Trojan:Win32/…</code>, <code>PUA:Win32/…</code>, <code>HackTool:Win32/…</code>. The <code>!ml</code> at the end means the detection was made by a machine learning model. In Malwarebytes you will see names such as <code>PUP.Optional.…</code>, <code>Adware.…</code>, <code>Trojan.…</code>, <code>RiskWare.…</code>. The specific threat names in this lesson are <b>samples</b>, only for learning the format.</div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>Telegram files</b>.exe, .scr, .bat, .js, macro-enabled .docm — even if sent as a “document”, these are files that run.</div>
     <div><span class="e">:ik-oyin:</span><b>“Free” games</b>Pirated games and “activators” are the most common route for stealers and miners.</div>
@@ -725,24 +725,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Scan and Clean" data-sub="Topic 16.1">
+<section class="sec" data-toc="Scanning and cleaning" data-sub="Topic 16.1">
   <h2>Identifying Malicious Programs and Checking the System with Antivirus Tools. (Using the Microsoft Defender and Malwarebytes Programs as an Example)</h2>
-  <p class="lead-p">The procedure is the same for any antivirus: <b>check the state of protection → update definitions → match scan → analyze the result → decision → re-check</b>We're going to do it on a real computer, and then we'll do it in the simulator.</p>
+  <p class="lead-p">The procedure is the same for any antivirus: <b>check the protection status → update definitions → a suitable scan → analyse the result → decide → check again</b>. We practise first on a real computer, then in the simulator.</p>
 
-  <h3>Sample task 1 . Checking in Windows Security</h3>
+  <h3>Sample task 1. Checking in Windows Security</h3>
   <ol class="steps">
-    <li><div class="st-title">Windows Security is now open</div><p>Start → Windows Security (which is the interface for Windows security) → <b>The virus &amp; threat protection</b>The top shows No current threats or a list of existing threats.</p></li>
-    <li><div class="st-title">Check the settings</div><p><b>The virus &amp; threat protection settings → Manage settings</b>: <b>Real-time protection</b>, <b>Cloud-delivered protection</b>, <b>Tamper Protection</b> Tamper Protection prevents malware from changing the Defender settings.</p></li>
-    <li><div class="st-title">Updating the descriptions</div><p><b>The virus &amp; threat protection updates → Protection updates → Check for updates This is a list of security threats .</b>. Download the version of Security intelligence and its last update date.</p></li>
-    <li><div class="st-title">Quick scan</div><p><b>Quickly scan</b> The number and duration of files checked will be displayed in the result. Download for reporting.</p></li>
-    <li><div class="st-title">Other type if required</div><p><b>Scan options</b> with reference <b>Full scan</b>, <b>Customized scan</b> (e.g., only the Flashcard or Downloads folder) and <b>Microsoft Defender Antivirus (offline scan) is not supported</b> Offline scan will reload the computer save open files first.</p></li>
-    <li><div class="st-title">Preview the result</div><p><b>Protection history</b> section for each event: threat name, severity (Severe/High/Medium/Low), file location and action taken. <b>The Actions</b>: <b>Remove from</b> (deleting), <b>Quarantine</b> (quarantine), <b>Allow on device</b> (permitting in construction).</p></li>
-    <li><div class="st-title">Protection from PUA</div><p><b>The App &amp; browser control → Reputation-based protection settings → Potentially unwanted app blocking</b> It also blocks ads and unwanted companion apps.</p></li>
+    <li><div class="st-title">Open Windows Security</div><p>Start → “Windows Security” (“Windows xavfsizligi” in the Uzbek interface) → <b>Virus &amp; threat protection</b>. At the top you see “No current threats” or a list of current threats.</p></li>
+    <li><div class="st-title">Check the settings</div><p><b>Virus &amp; threat protection settings → Manage settings</b>: <b>Real-time protection</b>, <b>Cloud-delivered protection</b> and <b>Tamper Protection</b> should be on. Tamper Protection stops malware from changing Defender settings.</p></li>
+    <li><div class="st-title">Update the definitions</div><p><b>Virus &amp; threat protection updates → Protection updates → Check for updates</b>. Write down the “Security intelligence” version and the date of the last update.</p></li>
+    <li><div class="st-title">Quick scan</div><p>Press the <b>Quick scan</b> button. The result shows the number of files scanned and the duration. Write them down for the report.</p></li>
+    <li><div class="st-title">If necessary, another type</div><p>Under the <b>Scan options</b> link you can choose <b>Full scan</b>, <b>Custom scan</b> (for example, only a flash drive or the Downloads folder) and <b>Microsoft Defender Antivirus (offline scan)</b>. The offline scan restarts the computer, so save your open files first.</p></li>
+    <li><div class="st-title">Review the result</div><p>In the <b>Protection history</b> section each event shows the threat name, severity (Severe/High/Medium/Low), file location and the action taken. Under <b>Actions</b> for a threat: <b>Remove</b> (delete), <b>Quarantine</b> (quarantine), <b>Allow on device</b> (allow on this device).</p></li>
+    <li><div class="st-title">PUA protection</div><p>Check that <b>App &amp; browser control → Reputation-based protection settings → Potentially unwanted app blocking</b> is on. It also blocks advertising and unwanted “companion” programs.</p></li>
   </ol>
 
-  <h3>Sample task 2 Verify with PowerShell</h3>
-  <p>In a multi-computer class, it is difficult to check each computer with the mouse. PowerShell commands in Defender can be used to quickly view the status and run the scanner. <b>the administrator</b> and open it as</p>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) example output</span></div><pre>PS C:\&gt; Get-MpComputerStatus | Select AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanAge
+  <h3>Sample task 2. Checking with PowerShell</h3>
+  <p>In a classroom with many computers, checking each one with the mouse takes a long time. Defender's PowerShell commands let you see the status quickly and start a scan. Open PowerShell <b>as administrator</b>.</p>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell (Administrator) — sample output</span></div><pre>PS C:\&gt; Get-MpComputerStatus | Select AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanAge
 
 AMServiceEnabled              : True
 AntivirusEnabled              : True
@@ -754,23 +754,23 @@ PS C:\&gt; Update-MpSignature
 PS C:\&gt; Start-MpScan -ScanType QuickScan
 PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, ActionSuccess, Resources</pre></div>
   <ol class="steps">
-    <li><div class="st-title">Read the status</div><p><code>AntivirusEnabled</code> and <code>RealTimeProtectionEnabled</code> — <code>True</code> It should be. <code>AntivirusSignatureLastUpdated</code> When descriptions were last updated (if several days old , update ). <code>QuickScanAge</code> The number of days since the last quick scan.</p></li>
-    <li><div class="st-title">Update and scan</div><p><code>Update-MpSignature</code> updates the definitions; <code>Start-MpScan -ScanType QuickScan</code> (or <code>FullScan</code>, <code>CustomScan -ScanPath D:\</code>) is scanned. <code>"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -Scan -ScanType 1</code> (1 fast, 2 full)</p></li>
-    <li><div class="st-title">View the history</div><p><code>Get-MpThreatDetection</code> identifying events, <code>Get-MpThreat</code> threat intelligence. <code>Resources</code> field shows the file path.</p></li>
+    <li><div class="st-title">Read the status</div><p><code>AntivirusEnabled</code> and <code>RealTimeProtectionEnabled</code> should be <code>True</code>. <code>AntivirusSignatureLastUpdated</code> shows when the definitions were last updated (if older than a few days, update them). <code>QuickScanAge</code> is the number of days since the last quick scan.</p></li>
+    <li><div class="st-title">Update and scan</div><p><code>Update-MpSignature</code> updates the definitions; <code>Start-MpScan -ScanType QuickScan</code> (or <code>FullScan</code>, <code>CustomScan -ScanPath D:\</code>) scans. Alternative: <code>"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -Scan -ScanType 1</code> (1 = quick, 2 = full).</p></li>
+    <li><div class="st-title">View the history</div><p><code>Get-MpThreatDetection</code> shows detection events, <code>Get-MpThreat</code> gives information about threats. The file path appears in the <code>Resources</code> field.</p></li>
   </ol>
 
-  <h3>Sample assignment 3 EICAR testing and Malwarebytes</h3>
+  <h3>Sample task 3. EICAR test and Malwarebytes</h3>
   <ol class="steps">
-    <li><div class="st-title">EICAR safe virus</div><p>The EICAR test file is a standard test file that antivirus software intentionally recognizes as virus, but contains no malicious code. Get it from the official source indicated by the instructor. The Defender should grab it immediately when downloading or storing it this is proof that real-time protection is working.</p></li>
-    <li><div class="st-title">Read the Protection history</div><p>Open the event: name (as an EICAR test file), risk level, location and action. Add this entry to your report as a screenshot.</p></li>
-    <li><div class="st-title">Install the Malwarebytes</div><p>Download only from the official website. After installation, you can enable a temporary trial of Premium features; the free version is still available <b>scan on demand</b> That's enough for me.</p></li>
-    <li><div class="st-title">Scanned</div><p>On the main window <b>Scanned</b> Malwarebytes checks memory, autoload, registry and file system to see a list of detected malware (name, type, location).</p></li>
-    <li><div class="st-title">Move to quarantine</div><p>Marking the required elements <b>Quarantine</b> Click when the application asks you to reload. <b>Detection History → Quarantine</b> You can view, restore, or delete them from the app.</p></li>
-    <li><div class="st-title">Final check</div><p>Repeat the Quick Scan in Defender after it is restarted. Check browser extensions, homepage and search engine; if infected <b>Other, not dried</b> Change important account passwords and enable two-factor authentication.</p></li>
+    <li><div class="st-title">EICAR: a safe “virus”</div><p>The EICAR test file is a standard test file that antivirus programs deliberately recognise as a “virus” but that contains no malicious code at all. Get it from the official source your teacher shows you. Defender should catch it immediately while it is being downloaded or saved; this proves that real-time protection is working.</p></li>
+    <li><div class="st-title">Study Protection history</div><p>Open the event: the name (as an EICAR test file), severity, location and action. Add a screenshot of this entry to your report.</p></li>
+    <li><div class="st-title">Install Malwarebytes</div><p>Download it from the official site only. After installation a temporary trial of the Premium features may be switched on; the free version is still enough for <b>on-demand scanning</b>.</p></li>
+    <li><div class="st-title">Scan</div><p>Press the <b>Scan</b> button in the main window. Malwarebytes checks memory, startup entries, the registry and the file system. The result is a list of detections (name, type, location).</p></li>
+    <li><div class="st-title">Move to quarantine</div><p>Tick the relevant items and press <b>Quarantine</b>. If the program asks to restart, agree. Then in <b>Detection History → Quarantine</b> you can view them, restore them (Restore) or delete them permanently.</p></li>
+    <li><div class="st-title">Final check</div><p>After the restart, repeat the Quick scan in Defender. Check browser extensions, the home page and the search engine; if there was an infection, change the passwords of important accounts <b>from another, clean device</b> and turn on two-factor authentication.</p></li>
   </ol>
 
-  <h3>Laboratory: Defender is a scanner simulator</h3>
-  <p>Three "memorandum" computers, each of which is first-of-its-kind. <b>type of scan</b> Select and click Scan. Choose an action for each threat in the list of results: <b>Delete from</b>, <b>Quarantine</b> or <b>Permission in the installation</b>Then Applying the Actions The system evaluates each of your decisions.</p>
+  <h3>Lab: Defender scanner simulator</h3>
+  <p>Three “patient” computers. On each, first choose the <b>scan type</b> that suits the situation and press “Scan”. In the results list, choose an action for every threat: <b>Remove</b>, <b>Quarantine</b> or <b>Allow on device</b>. Then press “Apply actions”: the system assesses each of your decisions.</p>
   <div class="card" id="a16-scan">
     <style>
       #a16-scan .a16-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -795,13 +795,13 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     <h4 style="margin-top:0">:ik-qalqon: Windows Security — Virus &amp; threat protection <span class="a16-score" style="float:right;font:600 .9rem var(--f-mono)">0 / 3</span></h4>
     <div class="a16-tabs"></div>
     <div class="a16-case"></div>
-    <b>Step 1: Type of scan:</b>
+    <b>Step 1. Scan type:</b>
     <div class="a16-opts"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-go" type="button">:ik-qidiruv: Scan</button></div>
     <div class="a16-bar"><i></i></div><div class="a16-stat">Skan kutilmoqda…</div>
     <div class="a16-det"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-apply" type="button" disabled>:ik-tekshir: Apply actions</button></div>
-    <div class="a16-out">Select a state, select the scan type and scan.</div>
+    <div class="a16-out">Choose a case, select the scan type and scan.</div>
   </div>
   <script>
   (function(){
@@ -857,8 +857,8 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   })();
   </script>
 
-  <h3>Laboratory: File detector</h3>
-  <p>files that students have sent to their Telegram group. If extensions are not shown, they appear as identical documents. Click on each file <b>dangerous</b> or <b>safe</b> check (re-clicking replaces ), then verify.</p>
+  <h3>Lab: “File detector”</h3>
+  <p>A list of files that students sent to a Telegram group. If extensions are not shown, they all look like the same kind of “document”. Click each file to mark it as <b>dangerous</b> or <b>safe</b> (clicking again switches it), then check.</p>
   <div class="card" id="a16-file">
     <style>
       #a16-file ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
@@ -870,7 +870,7 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     </style>
     <ul class="a16-fl"></ul>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-fc" type="button">:ik-tekshir: Check</button></div>
-    <div class="a16-fm">Click on each file.</div>
+    <div class="a16-fm">Click every file.</div>
   </div>
   <script>
   (function(){
@@ -897,64 +897,64 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks. 12: Get 3 / 3 and 10 / 10 in the simulators above, while the rest are checked automatically here, Task 7 on a real computer.</p>
-  <div class="callout note"><b>The first task.</b> Clean all three computers in the Defender Scanner Simulator with the correct scan type and actions. <b>Task two.</b> Mark all 10 files correctly in the File Detector.</div>
+  <p class="lead-p">7 tasks. 1–2: get “3 / 3” and “10 / 10” in the simulators above. The rest are checked automatically here; task 7 is done on a real computer.</p>
+  <div class="callout note"><b>Task 1.</b> Clean all three computers in the “Defender scanner simulator” with the right scan type and the right actions. <b>Task 2.</b> Mark all 10 files correctly in the “File detector”.</div>
 
-  <div class="w-order" data-title="3 . Procedure for working with a damaged computer"><script type="application/json">
+  <div class="w-order" data-title="3. Procedure for handling an infected computer"><script type="application/json">
   ["Disconnect the computer from the network (Wi-Fi / cable)","Copy important documents to a separate carrier (without executable files)","Update Defender descriptions (with short-term connections if needed)","Run full scan","Analyze, delete or quarantine the detected","Second scan with Malwarebytes","Microsoft Defender Offline scan , if needed","Change passwords from a clean device and enable 2FA"]
   </script></div>
 
-  <div class="w-match" data-title="4.Name of the threat → meaning"><script type="application/json">
+  <div class="w-match" data-title="4. Threat name → its meaning"><script type="application/json">
   [["Trojan:Win32/…","Malicious program disguised as a useful program"],["PUA:Win32/…","Possibly unwanted (advertising, bundler) software"],["HackTool:Win32/…","A means of breaking/passing (such as a pirate activator)"],["…!ml","Determination based on machine learning model"],["PUP.Optional.… (Malwarebytes)","Optional unwanted program"],["Virus:DOS/EICAR_Test_File","A harmless test file for testing your antivirus"]]
   </script></div>
 
-  <div class="w-quiz" data-title="5 . Read the PowerShell result"><script type="application/json">
+  <div class="w-quiz" data-title="5. Read the PowerShell output"><script type="application/json">
   [{"q":"<code>RealTimeProtectionEnabled : False</code>What does that mean?","o":["Real-time protection is not checked when opening files that have been disabled","Ta’riflar eskirgan","The computer is not infected","Full scan completed"],"a":0,"e":"Determine the reason: whether another antivirus is installed, has been uninstalled by the user, or was removed by malware."},
    {"q":"<code>AntivirusSignatureLastUpdated</code> The first step?","o":["Updating with Update-MpSignature and finding the cause","Full scan","Kompyuterni formatlash","Hech narsa"],"a":0,"e":"Scanning with outdated definitions is inefficient."},
    {"q":"Which command is correct for checking only the flag (F:)?","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","This is the type of scan","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"CustomScan and ScanPath check the selected path."},
    {"q":"Which command shows the identified threats and actions taken against them?","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection returns the detection events (time, file, result of an action) that are used to detect threats."}]
   </script></div>
 
-  <div class="w-tf" data-title="6 Habits that are not safe"><script type="application/json">
+  <div class="w-tf" data-title="6. Safe habits"><script type="application/json">
   [{"s":"Explorer’da fayl kengaytmalarini ko‘rsatishni yoqish «pdf.exe» kabi hiylalarni sezishga yordam beradi.","a":true,"e":"View → Show → File name extensions"},
    {"s":"You don't need to change your passwords if the antivirus has removed the threat.","a":false,"e":"The stealer may have already sent the data before it was deleted."},
    {"s":"It is always safe to ask for Enable content in a macro document.","a":false,"e":"Macros can run malicious code. Do not enable if the source is unreliable."},
    {"s":"Keeping Windows and applications up to date also protects against malware.","a":true,"e":"Many attacks exploit known but unpatched vulnerabilities."}]
   </script></div>
 
-  <h3>7 . Testing on a real computer</h3>
+  <h3>7. Check on a real computer</h3>
   <ul class="checklist">
-    <li data-pts="1">Real-time, Cloud-delivered, Tamper Protection and PUA blocking status are checked</li>
-    <li data-pts="1">Definitions updated, version and date written</li>
-    <li data-pts="1">Quick scan and at least one Custom scan (flash or Downloads) performed</li>
-    <li data-pts="1">EICAR test performed and Protection history saved</li>
-    <li data-pts="1">Malwarebytes scan completed, result and quarantine list saved</li>
-    <li data-pts="1">The list of allowed threats and auto-launch (Task Manager → Startup apps) has been reviewed</li>
+    <li data-pts="1">Real-time, Cloud-delivered, Tamper Protection and PUA blocking status checked</li>
+    <li data-pts="1">Definitions updated; version and date recorded</li>
+    <li data-pts="1">A Quick scan and at least one Custom scan (flash drive or Downloads) performed</li>
+    <li data-pts="1">EICAR test carried out and the Protection history entry saved</li>
+    <li data-pts="1">Scan with Malwarebytes performed; result and quarantine list saved</li>
+    <li data-pts="1">The Allowed threats list and startup (Task Manager → Startup apps) reviewed</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Scan without updating definitions</td><td>no new threats are detected</td><td>first Check for updates / <code>Update-MpSignature</code></td></tr>
-    <tr><td>Click Allow on any of the alerts</td><td>malicious program is legalized</td><td>first read name, species, location; in doubt quarantine</td></tr>
-    <tr><td>Installing multiple antivirus programs in real time</td><td>slowdowns, conflicts, sometimes protection doesn't work at all</td><td>one main antivirus + a second on-demand scanner</td></tr>
-    <tr><td>Change the password on an infected computer</td><td>new password is also stolen</td><td>replacement from clean installation, 2FA</td></tr>
-    <tr><td>Restricted to quick scan (serious suspicion)</td><td>Threats on other disks will remain</td><td>Full scan, if needed Offline scan</td></tr>
-    <tr><td>Open the flash drive first, then check</td><td>activates the tag virus</td><td>Custom scan first, then open</td></tr>
-    <tr><td>Immediately turn off false alarm</td><td>your work file will be lost</td><td>quarantine + sending for analysis + re-collection from the source</td></tr>
+    <tr><td>Scanning without updating the definitions</td><td>new threats are not detected</td><td>first Check for updates / <code>Update-MpSignature</code></td></tr>
+    <tr><td>Clicking “Allow” on every warning</td><td>the malware becomes “legitimate”</td><td>first read the name, type and location; if in doubt, quarantine</td></tr>
+    <tr><td>Installing several antivirus programs in real-time mode</td><td>slowdowns, conflicts, and sometimes protection does not work at all</td><td>one main antivirus plus a second on-demand scanner</td></tr>
+    <tr><td>Changing passwords from the infected computer</td><td>the new password gets stolen too</td><td>change them from a clean device, with 2FA</td></tr>
+    <tr><td>Stopping at a Quick scan (when suspicion is serious)</td><td>threats on other disks remain</td><td>a Full scan, and an Offline scan if necessary</td></tr>
+    <tr><td>Opening a flash drive first and checking it afterwards</td><td>the shortcut virus runs</td><td>first a Custom scan, then open it</td></tr>
+    <tr><td>Deleting a false positive straight away</td><td>you lose your own working file</td><td>quarantine + send for analysis + rebuild from the source</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: encrypted computer in the deanery</h3>
-    <p>The Dean's secretary called: Excel files on the computer cannot be opened, every folder <code>README_RESTORE.txt</code> It's connected to the local network, and it has a shared folder with all of the faculty documents. <span class="xp">+ 50 of XP</span></p>
-    <div class="w-order" data-title="Event response order"><script type="application/json">
+    <h3>Boss level: the “encrypted” computer in the dean's office</h3>
+    <p>The secretary of the dean's office calls: “The Excel files on the computer won't open, and <code>README_RESTORE.txt</code> has appeared in every folder. The computer is connected to the local network, and the shared folder holds the whole faculty's documents.” You are the technician on duty. Put the actions in the right order. <span class="xp">+50 XP</span></p>
+    <div class="w-order" data-title="Incident response order"><script type="application/json">
     ["Disconnect the computer immediately (cable and Wi-Fi), but do not turn it off","Notify management and network administrator, check the shared folder","Documentation of the request text and encrypted file samples (without modification)","Run Microsoft Defender Offline scan by updating the specifications","Secondary scan and auto-boot checks with Malwarebytes","Restore encrypted files from the last clean backup","Change passwords, enable Controlled folder access and review the backup table","Writing a report on the incident: cause, damage, work done, recommendations"]
     </script></div>
-    <p><b>Questions for the report:</b> Why is it advisable to disconnect from the network instead of shutting down your computer immediately? why is it not advisable to pay for this? how would the 3-2-1 rule in Lab 17 have helped in this case?</p>
+    <p><b>Questions for the report:</b> why is it recommended to disconnect the computer from the network rather than switch it off at once? Why is paying the ransom not recommended? How would the “3-2-1” rule from Lab work 17 have helped here?</p>
   </div>
 </section>
 
@@ -972,20 +972,20 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>List the main types of malware and their symptoms.</summary><p>Trojan (unknown processes, auto loading), stealer (unwanted access to accounts), encryptor (failure to open files, request file), advertising/PUA (homepage changed, ads), miner (high load on the device), and malware.</p></details>
-    <details class="qa"><summary>What is the difference between Quick, Full, Custom and Offline scans?</summary><p>Quick Checks for vulnerabilities quickly; Full All files; Custom Selected folder/disk; Offline Windows is loaded before hidden threats.</p></details>
-    <details class="qa"><summary>Which Defender settings should be enabled, and why?</summary><p>Real-time protection (immediately checks files), Cloud-delivered protection (recognizes new threats more quickly), Tamper Protection (protects against changes in settings), PUA blocking , Controlled folder access if needed (from encryptors).</p></details>
-    <details class="qa"><summary>What is a false alarm, and how should you respond to it?</summary><p>Error detection of a non-malicious file. You must quarantine it without blindly allowing access, send the file for analysis, retrieve from a trusted source (or your own source code).</p></details>
-    <details class="qa"><summary>How to check the status of Defender in PowerShell?</summary><p><code>Get-MpComputerStatus</code> AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated; is the name of the program that created it. <code>Update-MpSignature</code> renewal; <code>Start-MpScan</code> scan; <code>Get-MpThreatDetection</code> the date.</p></details>
-    <details class="qa"><summary>Why not install two real-time antivirus programs?</summary><p>They interfere with each other by holding the same files at the same time: slowdowns, congestion, false signals and security breaches.</p></details>
-    <details class="qa"><summary>Why do you need an EICAR test file?</summary><p>It's a harmless standard file that allows you to securely check if your antivirus and real-time protection is working.</p></details>
-    <details class="qa"><summary>What's your first reaction to a cipher attack?</summary><p>Disconnect the computer from the network, notify those in charge, document the situation, then scan and restore files from a clean backup.</p></details>
+    <details class="qa"><summary>List the main types of malware and their symptoms.</summary><p>Trojan (unknown processes, startup entries), stealer (unauthorised access to accounts), ransomware (files will not open, ransom note), adware/PUA (changed home page, adverts), miner (high load at idle), worm/shortcut virus (shortcuts on the flash drive).</p></details>
+    <details class="qa"><summary>What is the difference between Quick, Full, Custom and Offline scans?</summary><p>Quick checks the risky places fast; Full checks all files; Custom checks a selected folder/disk; Offline runs before Windows loads, for hidden threats.</p></details>
+    <details class="qa"><summary>Which Defender settings should be on, and why?</summary><p>Real-time protection (checks files at once), Cloud-delivered protection (recognises new threats faster), Tamper Protection (protects settings from changes), PUA blocking (unwanted programs) and, if needed, Controlled folder access (against ransomware).</p></details>
+    <details class="qa"><summary>What is a false positive and how should you treat it?</summary><p>It is a harmless file detected by mistake. Do not allow it blindly: quarantine it, send the file for analysis and get it again from a trusted source (or from your own source code).</p></details>
+    <details class="qa"><summary>How do you check the Defender status in PowerShell?</summary><p><code>Get-MpComputerStatus</code> shows AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated; <code>Update-MpSignature</code> updates; <code>Start-MpScan</code> scans; <code>Get-MpThreatDetection</code> shows the history.</p></details>
+    <details class="qa"><summary>Why are two real-time antivirus programs not installed?</summary><p>They grab the same files at once and interfere with each other: slowdowns, freezes, false positives and broken protection result.</p></details>
+    <details class="qa"><summary>What is the EICAR test file for?</summary><p>It is a harmless standard file that lets you safely check that the antivirus and real-time protection are working.</p></details>
+    <details class="qa"><summary>What are your first actions in a ransomware attack?</summary><p>Disconnect the computer from the network, inform those responsible, document the situation, then scan and restore the files from a clean backup.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Complex maintenance of the computer: hardware diagnostics, cleaning, BIOS / UEFI, drivers, disks and operating system service</b> (4 hours). Within the framework of this laboratory , <b>operating system service security</b> highlight the part as you like.</p>
+  <p>Independent study topic from the course syllabus: <b>“Comprehensive computer maintenance: hardware diagnostics, cleaning, BIOS/UEFI, drivers, disks and operating system maintenance”</b> (4 hours). Within this lab, cover the <b>operating system maintenance — security</b> part of the topic for your variant.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Audit the Defender settings on your home computer and write a report (status, definitions, scans, Allowed threats).",
    "Create a weekly antivirus service plan for the computer class (20 PCs): scan schedule, update, log form.",
@@ -1002,23 +1002,23 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The subject is fully and technically correctly covered</td><td>2</td></tr>
-    <tr><td>Practical evidence: screenshots, results of commands or diagrams</td><td>1</td></tr>
-    <tr><td>Safety recommendations are clear and actionable</td><td>1</td></tr>
-    <tr><td>Formatting, sources are shown</td><td>1</td></tr>
+    <tr><td>The topic is covered fully and technically correctly</td><td>2</td></tr>
+    <tr><td>Practical evidence: screenshots, command output or diagrams</td><td>1</td></tr>
+    <tr><td>Security recommendations are specific and feasible</td><td>1</td></tr>
+    <tr><td>Proper formatting, sources cited</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Status → update → scan is not available</b>First, check that protection is enabled and the definitions are up to date.</div>
-    <div><b>Correct type of scan</b>Quick Regular, Full Suspicious, Custom Fleshka, Offline Hidden threat.  most common threats that we have seen in recent years.</div>
-    <div><b>Read the name</b>A Trojan serious, a PUA unnecessary, a HackTool dangerous tool, and an !ml guess.</div>
-    <div><b>Decision</b>Obviously harmful delete; suspicious/necessary quarantine; Allow only to proven harmless.</div>
-    <div><b>Second Thought</b>Malwarebytes as an additional on-demand scanner.</div>
-    <div><b>After Cleaning</b>Clean up passwords, 2FA, Allowed threats and auto-loader checks.</div>
-    <div><b>The best cure reserve</b>Backup only saves files from the encryptor.</div>
+    <div><b>Status → update → scan</b>First check that protection is on and the definitions are up to date.</div>
+    <div><b>The right scan type</b>Quick for routine checks, Full on suspicion, Custom for a flash drive, Offline for a hidden threat.</div>
+    <div><b>Read the name</b>Trojan is serious, PUA is unwanted, HackTool is a risky tool, !ml is a guess.</div>
+    <div><b>Decision</b>Clearly malicious — remove; suspicious or needed — quarantine; Allow — only for what is proven harmless.</div>
+    <div><b>Second opinion</b>Malwarebytes as an additional on-demand scanner.</div>
+    <div><b>After cleaning</b>Change passwords from a clean device, enable 2FA, check Allowed threats and startup entries.</div>
+    <div><b>The best cure is a backup</b>Only a backup can save files from ransomware.</div>
   </div>
 </section>
 <section class="final" id="natija">

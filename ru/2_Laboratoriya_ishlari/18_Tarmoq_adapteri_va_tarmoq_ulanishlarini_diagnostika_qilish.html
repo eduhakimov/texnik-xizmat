@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)", "lead": "«Интернета нет!» — фраза, которую сервисный специалист слышит чаще всего. Но чего именно нет: кабеля, IP-адреса, шлюза или только DNS? Сегодня двумя простыми, но мощными командами — <b>ipconfig</b> и <b>ping</b> — вы ступень за ступенью проверите сетевой адаптер и соединение. А в тренажёре терминала поставите диагноз шести по-разному «больным» компьютерам.", "duration": "2 академических часа (80 минут)", "goals": ["Вы можете проверить состояние сетевого адаптера с помощью Device Manager, Network Connections и PowerShell (Get-NetAdapter)", "Вы можете прочитать каждое поле в результатах ipconfig и ipconfig /all (IPv4, маска, шлюз, DHCP, DNS, MAC)", "умеете распознавать признаки APIPA (169.254.x.x), «Media disconnected» и «(Duplicate)»", "Вы можете различать результаты ping (Reply, Request timed out, Destination host unreachable, General failure, could not find host)", "С помощью диагностического алгоритма \" снизу вверх \" вы можете определить , на какой стадии находится сбой .", "Вы можете исправить простые сбои, используя команды ipconfig /release, /renew, /flushdns"], "plan": ["Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)", "lead": "«Интернета нет!» — фраза, которую сервисный специалист слышит чаще всего. Но чего именно нет: кабеля, IP-адреса, шлюза или только DNS? Сегодня двумя простыми, но мощными командами — <b>ipconfig</b> и <b>ping</b> — вы ступень за ступенью проверите сетевой адаптер и соединение. А в тренажёре терминала поставите диагноз шести по-разному «больным» компьютерам.", "duration": "2 академических часа (80 минут)", "goals": ["проверять состояние сетевого адаптера через Device Manager, Network Connections и PowerShell (Get-NetAdapter)", "читать каждое поле вывода ipconfig и ipconfig /all (IPv4, маска, шлюз, DHCP, DNS, MAC)", "распознавать признаки APIPA (169.254.x.x), «Media disconnected» и «(Duplicate)»", "различать результаты ping (Reply, Request timed out, Destination host unreachable, General failure, could not find host)", "определять по алгоритму диагностики «снизу вверх», на какой ступени находится неисправность", "устранять простые неисправности командами ipconfig /release, /renew, /flushdns"], "plan": ["Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Техническое обслуживание компьютеров</span></a>
@@ -642,34 +642,34 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>Вы можете проверить состояние сетевого адаптера с помощью Device Manager, Network Connections и PowerShell (Get-NetAdapter)</li><li>Вы можете прочитать каждое поле в результатах ipconfig и ipconfig /all (IPv4, маска, шлюз, DHCP, DNS, MAC)</li><li>умеете распознавать признаки APIPA (169.254.x.x), «Media disconnected» и «(Duplicate)»</li><li>Вы можете различать результаты ping (Reply, Request timed out, Destination host unreachable, General failure, could not find host)</li><li>С помощью диагностического алгоритма " снизу вверх " вы можете определить , на какой стадии находится сбой .</li><li>Вы можете исправить простые сбои, используя команды ipconfig /release, /renew, /flushdns</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)</li></ol></div></div><div class="pyto"><p>Золотое правило сетевой диагностики: <b>Не переходите к следующему шагу без проверки одного этапа</b>Если шлюз не получает пинга, то нет смысла проверять настройки DNS.</p></div></section>
-<div class="hook"><b class="q">Telegram работает, но почему сайт не открывается?</b><p>Студент в общежитии жалуется: "Я получаю сообщение Telegram, но ни один сайт не открывается в браузере". <b>DNS</b>da: компьютер может подключиться к Интернету, но не может преобразовать имя google.com в IP-адрес. Приложения иногда могут обойти эту проблему другим способом, а браузер - нет. Это можно доказать за минуту: <code>ping 8.8.8.8</code> работает, <code>ping google.com</code> Сегодня мы поговорим о том, как доказать это на одну минуту.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>проверять состояние сетевого адаптера через Device Manager, Network Connections и PowerShell (Get-NetAdapter)</li><li>читать каждое поле вывода ipconfig и ipconfig /all (IPv4, маска, шлюз, DHCP, DNS, MAC)</li><li>распознавать признаки APIPA (169.254.x.x), «Media disconnected» и «(Duplicate)»</li><li>различать результаты ping (Reply, Request timed out, Destination host unreachable, General failure, could not find host)</li><li>определять по алгоритму диагностики «снизу вверх», на какой ступени находится неисправность</li><li>устранять простые неисправности командами ipconfig /release, /renew, /flushdns</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)</li></ol></div></div><div class="pyto"><p>Золотое правило диагностики сети: <b>не переходите к следующей ступени, не проверив предыдущую</b>. Если шлюз не пингуется, копаться в настройках DNS бессмысленно: проблема ниже.</p></div></section>
+<div class="hook"><b class="q">Telegram работает, так почему сайты не открываются?</b><p>Студент в общежитии жалуется: «Сообщения в Telegram приходят, а в браузере не открывается ни один сайт». И кабель, и Wi-Fi в порядке. Причина часто в <b>DNS</b>: компьютер может выйти в Интернет, но не может превратить имя «google.com» в IP-адрес. Приложения иногда обходят эту проблему другим путём, а браузер — нет. Это можно доказать за минуту: <code>ping 8.8.8.8</code> работает, а <code>ping google.com</code> отвечает «could not find host». Сегодня мы изучим такие «минутные доказательства».</p></div>
 
 <section class="sec" data-toc="О лабораторной работе" data-sub="Инструкция">
   <h2>О лабораторной работе</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Выявление состояния сетевого адаптера и IP-настройки, пошаговая диагностика сетевого соединения с помощью ipconfig и ping инструментов, выявление и устранение типичных неисправностей (кабель, DHCP, шлюз, DNS, IP столкновение).</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Компьютеры Windows 10/11 , подключенные к локальной сети; патч-корд (кабель UTP), коммутатор или Wi-Fi роутер; командная строка (cmd) и PowerShell; Device Manager (<code>devmgmt.msc</code>), Network Connections (<code>ncpa.cpl</code>); тренажер терминала и валидатор конфигурации на этой странице.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Цель работы</h4><p style="margin:0">Сформировать навык определения состояния сетевого адаптера и IP-настроек, пошаговой диагностики сетевого подключения средствами ipconfig и ping, выявления и устранения типичных неисправностей (кабель, DHCP, шлюз, DNS, конфликт IP).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Оборудование и программы</h4><p style="margin:0">Компьютеры с Windows 10/11, подключённые к локальной сети; патч-корд (кабель UTP), коммутатор или Wi-Fi-роутер; командная строка (cmd) и PowerShell; Device Manager (<code>devmgmt.msc</code>), Network Connections (<code>ncpa.cpl</code>); тренажёр терминала и валидатор конфигурации на этой странице.</p></div>
   </div>
-  <div class="callout warn"><b>Техника безопасности.</b> Измените настройки сети лаборатории (статический IP, DNS, маршрутизатор) только на компьютере, указанном преподавателем и с указанными значениями; после завершения работы верните их в исходное состояние (обычно автоматическое DHCP). Направляйте пин только в разрешенные адреса и нормы: запрещается "бомбардировать" посторонние сети с большим количеством запросов. Не ломайте шнурки соединителей при подключении кабелей, не нажимайте силой на разъемы или порты коммутаторов.</div>
+  <div class="callout warn"><b>Техника безопасности.</b> Меняйте настройки лабораторной сети (статический IP, DNS, роутер) только на указанном преподавателем компьютере и с указанными значениями; закончив работу, верните исходное состояние (обычно «автоматически — DHCP»). Не назначайте себе чужой IP-адрес: это разорвёт чужое подключение. Отправляйте ping только на разрешённые адреса и в меру: «бомбардировать» чужие сети множеством запросов запрещено. Подключая кабели, не ломайте фиксатор разъёма и не давите с силой на розетки и порты коммутатора.</div>
   <h3>Порядок выполнения</h3>
   <ol class="num-list">
-    <li>Ознакомьтесь с теоретической заметкой и алгоритмом " снизу вверх " (10 минут).</li>
-    <li>Проверить состояние адаптера в Device Manager , ncpa.cpl и PowerShell (примерная задача 1).</li>
-    <li>Проанализируйте результат ipconfig / all и запишите его в таблицу (примерное задание 2).</li>
-    <li>Выполнить цепь пинг: 127.0.0.1 → собственный IP → шлюз → 8.8.8.8 → доменное имя (примерная задача 3).</li>
-    <li>Моделируйте сбои (разрыв кабеля, неправильный DNS) и восстановите.</li>
-    <li>Выполните 6 состояний в тренажере терминала и задания валидатора конфигурации.</li>
-    <li>Уровень начальника и укрепление; отправка отчета в учебное заведение на Discord.</li>
+    <li>Ознакомьтесь с теоретической справкой и алгоритмом «снизу вверх» (10 минут).</li>
+    <li>Проверьте состояние адаптера в Device Manager, ncpa.cpl и PowerShell (типовое задание 1).</li>
+    <li>Проанализируйте вывод ipconfig /all и занесите его в таблицу (типовое задание 2).</li>
+    <li>Выполните цепочку ping: 127.0.0.1 → свой IP → шлюз → 8.8.8.8 → доменное имя (типовое задание 3).</li>
+    <li>Вместе с преподавателем смоделируйте неисправность (отсоединение кабеля, неверный DNS) и восстановите работу.</li>
+    <li>Выполните 6 случаев в тренажёре терминала и задания валидатора конфигурации.</li>
+    <li>Уровень босса и закрепление; отчёт отправьте в пост урока в Discord.</li>
   </ol>
   <h3>Форма отчёта</h3>
   <ul class="checklist">
-    <li data-pts="1">Заголовок: Ф.И.О., группа, название работы, дата, имя компьютера (Host Name)</li>
-    <li data-pts="1">Данные адаптера: название, описание, MAC-адрес, состояние, скорость (экранное изображение Get-NetAdapter или ncpa.cpl)</li>
-    <li data-pts="2">ipconfig /all таблица анализа: IPv4, маска, шлюз, DHCP-сервер, DNS, срок аренды комментарий к каждому</li>
-    <li data-pts="1">Результаты пинг-цепины (5 ступеней) и заключение</li>
-    <li data-pts="1">Моделированная неисправность: признаки, диагностика, приказы к устранению</li>
-    <li data-pts="1">Результат тренажера (6/6) и односложное доказательство для каждого случая</li>
+    <li data-pts="1">Титульный лист: Ф. И. О., группа, название работы, дата, имя компьютера (Host Name)</li>
+    <li data-pts="1">Сведения об адаптере: имя, описание, MAC, состояние, скорость (снимок Get-NetAdapter или ncpa.cpl)</li>
+    <li data-pts="2">Таблица анализа ipconfig /all: IPv4, маска, шлюз, DHCP-сервер, DNS, срок аренды — с пояснением к каждому</li>
+    <li data-pts="1">Результаты цепочки ping (5 ступеней) и вывод</li>
+    <li data-pts="1">Смоделированная неисправность: признаки, диагноз, команды устранения</li>
+    <li data-pts="1">Результат тренажёра (6/6) и доказательство в одно предложение по каждому случаю</li>
   </ul>
 </section>
 
@@ -692,31 +692,31 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <p>Вы видели структуру и устройства сети в презентации 14. <b>лестничная</b> Каждая ступенька опирается на другую, начав снизу и найдя первую упавшую ступеньку.</p>
+  <p>В 14-й лекции вы познакомились со структурой сети и устройствами. При диагностике мы представляем сеть в виде <b>лестницы</b>: каждая ступень опирается на нижнюю. Начиная снизу, ищем первую «проваливающуюся» ступень.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 230" role="img" aria-label="Диагностическая лестница" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12">
-        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1.Адаптер/кабель</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, состояние медиа</text>
-        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">Пинг 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">Стек TCP/IP</text>
+        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1. Адаптер/кабель</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, Media State</text>
+        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2. ping 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">Стек TCP/IP</text>
         <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3. ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP, маска, шлюз</text>
-        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. пинг-шлюз</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">локальная сеть</text>
-        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. пинг 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">Интернет (IP)</text>
-        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com DNS</text>
-        <text x="10" y="40" fill="currentColor" opacity=".75">Какая ступень падает первой</text>
-        <text x="10" y="58" fill="currentColor" opacity=".75">Проблема там или ниже.</text>
+        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. ping шлюза</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">локальная сеть</text>
+        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. ping 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">Интернет (IP)</text>
+        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com — DNS</text>
+        <text x="10" y="40" fill="currentColor" opacity=".75">Какая ступень «провалится» первой —</text>
+        <text x="10" y="58" fill="currentColor" opacity=".75">там или ниже и проблема.</text>
       </g>
     </svg>
-    <figcaption>Рисунок 18.1 . Диагностическая лестница Снизу вверх</figcaption>
+    <figcaption>Рис. 18.1. Диагностическая лестница «снизу вверх»</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Таблица 18.1 . Пинг-сообщения и их значение</div>
-  <table><thead><tr><th>Сообщение</th><th>Значение</th><th>Проверить местоположение</th></tr></thead><tbody>
-    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>получен ответ; время время прохождения</td><td>все хорошо (время резко меняется загрузка, Wi-Fi)</td></tr>
-    <tr><td><code>Request timed out.</code></td><td>запрос отправлен, ответ не пришел в назначенное время</td><td>Адрес открыт, блокирован в ICMP-файрволе, отключен на пути</td></tr>
-    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>ответ <b>Ваш компьютер</b> (или маршрутизатор , находящийся в пути) отдал: не удалось доставить адрес</td><td>шлюз недействителен или в локальной сети нет такого устройства</td></tr>
-    <tr><td><code>PING: transmit failed. General failure.</code></td><td>не удалось отправить пакет</td><td>кабель отключен, адаптер открыт, шлюз отсутствует</td></tr>
-    <tr><td><code>Ping request could not find host …</code></td><td>не удалось преобразовать имя в IP</td><td>Настройки DNS или сервер DNS</td></tr>
+  <div class="table-wrap"><div class="cap">Таблица 18.1. Сообщения ping и их значение</div>
+  <table><thead><tr><th>Сообщение</th><th>Значение</th><th>Что проверять</th></tr></thead><tbody>
+    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>ответ пришёл; time — время туда и обратно</td><td>всё в порядке (если time резко меняется — нагрузка, Wi-Fi)</td></tr>
+    <tr><td><code>Request timed out.</code></td><td>запрос отправлен, ответ не пришёл за отведённое время</td><td>адрес выключен, ICMP заблокирован firewall, обрыв по пути</td></tr>
+    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>ответил <b>ваш собственный компьютер</b> (или роутер по пути): доставить по адресу не удалось</td><td>неверный шлюз или такого устройства нет в локальной сети</td></tr>
+    <tr><td><code>PING: transmit failed. General failure.</code></td><td>пакет вообще не удалось отправить</td><td>кабель отсоединён, адаптер отключён, нет маршрута (шлюза)</td></tr>
+    <tr><td><code>Ping request could not find host …</code></td><td>не удалось преобразовать имя в IP</td><td>настройки DNS или DNS-сервер</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>Важная тонкость:</b> Destination host unreachable ответы в статистике <b>Получено</b> Windows иногда показывает Lost = 0 (0% loss) ! Поэтому ответ не только в процентах, <b>от кого</b> к настоящему Положению: <code>Reply from 8.8.8.8</code> иное, <code>Reply from 192.168.1.37 … unreachable</code> другое.</div>
+  <div class="callout info"><b>Важный нюанс:</b> ответы «Destination host unreachable» в статистике считаются как <b>«Received»</b>, и Windows иногда показывает «Lost = 0 (0% loss)»! Поэтому смотрите не только на процент, но и <b>от кого</b> пришёл ответ: <code>Reply from 8.8.8.8</code> — одно, а <code>Reply from 192.168.1.37 … unreachable</code> — совсем другое.</div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>Wi-Fi в общежитии</b>Когда к одному роутеру подключается много студентов, адреса DHCP могут закончиться — новые устройства получают 169.254.x.x.</div>
     <div><span class="e">:ik-kompyuter:</span><b>Компьютерный класс</b>Если кто-то задаст статический IP «для игры», возникнет конфликт (Duplicate) с другим компьютером.</div>
@@ -733,22 +733,22 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="ipconfig и ping" data-sub="Тема 18.1">
   <h2>Диагностика сетевого адаптера и сетевых подключений. (На примере программ ipconfig, ping)</h2>
-  <p class="lead-p">Мы проверяем сам адаптер, затем IP-настройки и подключение. Выполните каждую команду на своём компьютере и сравните результаты с типичным выходом.</p>
+  <p class="lead-p">Сначала проверяем сам адаптер, потом IP-настройки, затем соединение. Выполните каждую команду на своём компьютере и сравните результат с примером вывода.</p>
 
-  <h3>Типовое задание 1 , Состояние адаптера</h3>
+  <h3>Типовое задание 1. Состояние адаптера</h3>
   <ol class="steps">
-    <li><div class="st-title">Физические признаки</div><p>Посмотрите на свет в сетевом порту компьютера: обычно один <b>ссылка (link)</b>, второе <b>активность (activity)</b> Если лампа вообще не горит: кабель, порт или коммутатор.</p></li>
-    <li><div class="st-title">Device Manager</div><p>Win+X → Менеджер устройств → <b>Сетевые адаптеры</b>На адаптере не должно быть желтого знака вызова, отключенный (стрелка вниз). Проблемы драйвера были рассмотрены в Лаборатории 13.</p></li>
-    <li><div class="st-title">Сетевые соединения</div><p>Win+R → <code>ncpa.cpl</code>. Состояние адаптера: Network cable unplugged, Disabled или имя сети. Двойной клик → <b>Статусы</b>: Speed (например, 1.0 Gbps), Duration, отправленные/принятые байты; <b>Показать ... Details</b> IP-настройки.</p></li>
-    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> Name, InterfaceDescription, Status (Up / Disconnected / Disabled), MacAddress, LinkSpeed. @title: Название пользователя <code>Get-NetIPConfiguration</code> IP, шлюз и DNS в одном окне. <code>netsh wlan show interfaces</code> (Процент сигнала, SSID, канал).</p></li>
+    <li><div class="st-title">Физические признаки</div><p>Посмотрите на индикаторы сетевого порта компьютера: обычно один — <b>соединение (link)</b>, второй — <b>активность (activity)</b>, он мигает. Если индикатор вовсе не горит: кабель, порт или коммутатор.</p></li>
+    <li><div class="st-title">Device Manager</div><p>Win+X → Device Manager → <b>Network adapters</b>. На адаптере не должно быть жёлтого восклицательного знака и значка «отключено» (стрелка вниз). Проблемы с драйверами разобраны в лабораторной работе 13.</p></li>
+    <li><div class="st-title">Network Connections</div><p>Win+R → <code>ncpa.cpl</code>. Состояние адаптера: «Network cable unplugged», «Disabled» или имя сети. Двойной щелчок → <b>Status</b>: Speed (например, 1.0 Gbps), Duration, отправленные/полученные байты; <b>Details</b> — IP-настройки.</p></li>
+    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> — Name, InterfaceDescription, Status (Up / Disconnected / Disabled), MacAddress, LinkSpeed. <code>Get-NetIPConfiguration</code> — IP, шлюз и DNS в одном представлении. Для Wi-Fi: <code>netsh wlan show interfaces</code> (процент Signal, SSID, канал).</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell Get-NetAdapter (стандартный вывод)</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell — Get-NetAdapter (пример вывода)</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
 ----      --------------------                ------        ----------          ---------
 Ethernet  Realtek PCIe GbE Family Controller  Up            3C-7C-3F-1A-2B-4D   1 Gbps
 Wi-Fi     Intel(R) Wi-Fi 6 AX201 160MHz       Disconnected  A4-B1-C1-22-9E-03   0 bps</pre></div>
 
-  <h3>Примерное задание 2 . ipconfig и ipconfig /all</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd ipconfig /all (уменьшенный типовой выход)</span></div><pre>Windows IP Configuration
+  <h3>Типовое задание 2. ipconfig и ipconfig /all</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — ipconfig /all (сокращённый пример вывода)</span></div><pre>Windows IP Configuration
 
    Host Name . . . . . . . . . . . . : LAB-PC07
 
@@ -767,26 +767,26 @@ Ethernet adapter Ethernet:
    DHCP Server . . . . . . . . . . . : 192.168.1.1
    DNS Servers . . . . . . . . . . . : 192.168.1.1</pre></div>
   <ol class="steps">
-    <li><div class="st-title">Какой адаптер?</div><p>На компьютере может быть несколько адаптеров (Ethernet, Wi-Fi, виртуальный). Найдите тот, который используется для активного подключения: на нем будет IPv4 и Default Gateway.</p></li>
-    <li><div class="st-title">IPv4 и маска</div><p><code>192.168.1.37</code> и <code>255.255.255.0</code>: сеть 192.168.1.0/24, в этой сети 192.168.1.1254 адреса. (Preferred) используется адрес; (Duplicate) столкновение!</p></li>
-    <li><div class="st-title">Шлюз</div><p>Вход по умолчанию <b>пустые</b> Нет подключения к Интернету. Если есть, проверьте, находится ли он в той же сети с вашим IP-адресом.</p></li>
-    <li><div class="st-title">DHCP</div><p>DHCP Enabled: Да, и настройки автоматически загружены при наличии адреса DHCP Server. Lease Obtained/Expires Срок аренды.</p></li>
+    <li><div class="st-title">Какой адаптер?</div><p>В компьютере может быть несколько адаптеров (Ethernet, Wi-Fi, виртуальные). Найдите тот, что используется для активного соединения: у него заполнены IPv4 и Default Gateway.</p></li>
+    <li><div class="st-title">IPv4 и маска</div><p><code>192.168.1.37</code> и <code>255.255.255.0</code>: сеть — 192.168.1.0/24, адреса в ней 192.168.1.1–254. «(Preferred)» — адрес используется; «(Duplicate)» — конфликт!</p></li>
+    <li><div class="st-title">Шлюз</div><p>Если Default Gateway <b>пуст</b>, выхода в Интернет нет. Если он есть, проверьте, что он в одной сети с IP.</p></li>
+    <li><div class="st-title">DHCP</div><p>Если есть «DHCP Enabled: Yes» и адрес «DHCP Server», настройки получены автоматически. «Lease Obtained/Expires» — срок аренды.</p></li>
     <li><div class="st-title">DNS</div><p>DNS Servers — сервер(ы), разрешающие имена. Чаще всего это адрес роутера или сервер провайдера.</p></li>
-    <li><div class="st-title">Полезные ключи</div><p><code>ipconfig /release</code> Очистить адрес DHCP, <code>ipconfig /renew</code> запросить новое, <code>ipconfig /flushdns</code> Очистка кеша DNS <code>ipconfig /displaydns</code> просмотр кеша.</p></li>
+    <li><div class="st-title">Полезные ключи</div><p><code>ipconfig /release</code> — освободить DHCP-адрес, <code>ipconfig /renew</code> — запросить новый, <code>ipconfig /flushdns</code> — очистить кэш DNS, <code>ipconfig /displaydns</code> — посмотреть кэш.</p></li>
   </ol>
 
-  <h3>Примерное задание 3 . Цепочка пинга</h3>
+  <h3>Типовое задание 3. Цепочка ping</h3>
   <ol class="steps">
-    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>Используется ли стек TCP/IP. Если нет, то сетевые компоненты OT (например, <code>netsh winsock reset</code> и <code>netsh int ip reset</code> восстановление, затем перезагрузка).</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.37</code> (собственный IP)</div><p>Подключен ли адрес к адаптеру.</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.1</code> (шлюз)</div><p>Использование локальной сети: кабель, коммутатор, роутер.</p></li>
-    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>Выход в Интернет по IP (маршрутизатор → провайдер). 8.8.8.8 Общедоступный DNS-сервер Google, удобная цель для пинга.</p></li>
-    <li><div class="st-title"><code>ping google.com</code></div><p>Используется ли DNS.Квадратные скобки в ответе показывают IP-адрес с измененным именем.</p></li>
-    <li><div class="st-title">Ключи</div><p><code>-n 10</code> 10 запросов, <code>-t</code> до остановки (Ctrl+C), <code>-l 1400</code> размер пакета <code>-4</code> IPv4 в обязательном порядке <code>ping -n 50 192.168.1.1</code> Это очень удобно, потому что вы можете увидеть потерю и распределение времени.</p></li>
+    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>Работает ли стек TCP/IP. Если ответа нет — сетевые компоненты ОС (восстановить, например, через <code>netsh winsock reset</code> и <code>netsh int ip reset</code>, затем перезагрузить).</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.37</code> (свой IP)</div><p>Правильно ли адрес привязан к адаптеру.</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.1</code> (шлюз)</div><p>Работает ли локальная сеть: кабель, коммутатор, роутер. Это самая информативная ступень!</p></li>
+    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>Выход в Интернет по IP (роутер → провайдер). 8.8.8.8 — публичный DNS-сервер Google, удобная цель для ping.</p></li>
+    <li><div class="st-title"><code>ping google.com</code></div><p>Работает ли DNS. В ответе в квадратных скобках виден IP, в который преобразовано имя.</p></li>
+    <li><div class="st-title">Ключи</div><p><code>-n 10</code> — 10 запросов, <code>-t</code> — до остановки (Ctrl+C), <code>-l 1400</code> — размер пакета, <code>-4</code> — принудительно IPv4. Стабильность Wi-Fi удобно проверять командой <code>ping -n 50 192.168.1.1</code>: видны потери и разброс time.</p></li>
   </ol>
 
   <h3>Лаборатория: терминальный тренажёр</h3>
-  <p>Шесть компьютеров, шесть состояний. <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;manzil&gt;</code> (в том числе <code>-n N</code>), <code>nslookup &lt;nom&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. Не менее <b>две</b> выберите диагноз после диагностической команды.</p>
+  <p>Шесть компьютеров, шесть случаев. Вводите команды (Enter). Поддерживаются: <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;адрес&gt;</code> (в том числе <code>-n N</code>), <code>nslookup &lt;имя&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. Выбирайте диагноз после не менее чем <b>двух</b> диагностических команд.</p>
   <div class="card" id="a18-term">
     <style>
       #a18-term .a18-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -808,9 +808,9 @@ Ethernet adapter Ethernet:
     <div class="a18-scr" aria-live="polite"></div>
     <div class="a18-in"><span>C:\Users\talaba&gt;</span><input type="text" aria-label="Команда" autocomplete="off" spellcheck="false"></div>
     <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
-    <select class="a18-diag"><option value="">Диагностика</option><option value="ok">Все нормально</option><option value="cable">Физическое соединение отсутствует (кабель / порт)</option><option value="apipa">Не удалось получить адрес из DHCP (APIPA)</option><option value="gw">Неправильный главный шлюз</option><option value="dns">Неисправность DNS</option><option value="dup">Конфликт IP- адресов</option></select>
+    <select class="a18-diag"><option value="">— Диагноз —</option><option value="ok">Всё в норме</option><option value="cable">Нет физического соединения (кабель/порт)</option><option value="apipa">Адрес от DHCP не получен (APIPA)</option><option value="gw">Неверный основной шлюз</option><option value="dns">Не работает DNS</option><option value="dup">Конфликт IP-адресов</option></select>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">:ik-tekshir: Проверить диагноз</button></div>
-    <div class="a18-out">Выберите статус и выполните команды.</div>
+    <div class="a18-out">Выберите случай и выполните команды.</div>
   </div>
   <script>
   (function(){
@@ -912,8 +912,8 @@ Ethernet adapter Ethernet:
   })();
   </script>
 
-  <h3>Лаборатория: валидатор конфигурации IP</h3>
-  <p>Введите значения из ipconfig валидатор вычисляет адрес сети, определяет тип адреса и проверяет, находится ли шлюз в этой сети.</p>
+  <h3>Лаборатория: валидатор IP-конфигурации</h3>
+  <p>Введите значения из ipconfig: валидатор вычислит адрес сети, определит тип адреса и проверит, находится ли шлюз в этой сети. Он пригодится в самостоятельных заданиях.</p>
   <div class="card" id="a18-val">
     <style>
       #a18-val .a18-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -923,9 +923,9 @@ Ethernet adapter Ethernet:
       #a18-val .a18-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.95rem}
     </style>
     <div class="a18-g">
-      <label>Адрес IPv4<input class="a18-ip" value="192.168.1.37"></label>
-      <label>Маска подсети<input class="a18-mk" value="255.255.255.0"></label>
-      <label>Вход по умолчанию<input class="a18-gw" value="192.168.1.1"></label>
+      <label>IPv4 Address<input class="a18-ip" value="192.168.1.37"></label>
+      <label>Subnet Mask<input class="a18-mk" value="255.255.255.0"></label>
+      <label>Default Gateway<input class="a18-gw" value="192.168.1.1"></label>
     </div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a18-vb" type="button">:ik-kalkulyator: Проанализировать</button></div>
     <div class="a18-r">Введите значения.</div>
@@ -962,7 +962,7 @@ Ethernet adapter Ethernet:
   </script>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <div class="w-trials" data-title="Предсказать результат команды"><script type="application/json">
+  <div class="w-trials" data-title="Предскажите результат команды"><script type="application/json">
   [{"t":"Shlyuz noto‘g‘ri","task":"<p>IP 192.168.1.37/24, shlyuz qo‘lda 192.168.1.254 deb kiritilgan (bunday qurilma yo‘q). Bajarildi: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"Каков ответ?","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","Ping request could not find host (запрос не мог найти хоста)","Javoblarning hammasi time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"Компьютер запрашивает MAC-адрес пакета через ARP, чтобы отправить его в шлюз, и получает ответ \"нет\" сам не доступен.","more":"В статистике эти ответы можно рассматривать как Received, не в процентах, а по тому, от кого они пришли."},
    {"t":"DHCP serverisiz","task":"<p>Маршрутизатор выключен, компьютер включен в режим DHCP. <code>ipconfig</code> выполнено.</p>","predict":{"q":"Каким будет IPv4?","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","0.0.0.0 doim","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"Если DHCP не отвечает, Windows выберет адрес из диапазона APIPA.","more":"После включения маршрутизатора <code>ipconfig /renew</code> и получаем новое местоположение."},
    {"t":"Loopback","task":"<p>Tarmoq kabeli uzilgan. <code>ping 127.0.0.1</code> bajarildi.</p>","predict":{"q":"Natija?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Javoblar keladi","why":"Пакеты Loopback обращаются внутри компьютера, не завися от кабеля.","more":"Таким образом, тест цикла проверяет только стек TCP/IP."},
@@ -972,66 +972,66 @@ Ethernet adapter Ethernet:
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">7 заданий. 1 задача выполняется на тренажере, 2 - в валидаторе; остальные проверяются здесь автоматически.</p>
-  <div class="callout note"><b>Задание 1.</b> Решите все 6 ситуаций (6 / 6) в тренажере терминала. Запишите, какая команда дает решающее доказательство для каждой из них. <b>Задание 2.</b> Проверить и записать в валидаторе заключение: (a) 192.168.10.25 / 255.255.255.0, шлюз 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0, шлюз 10.0.0.1; (c) 169.254.12.7 / 255.255.0 без шлюза; (d) 172.16.4.0 / 255.255.25.0, шлюз 172.16.4.1 .</div>
+  <p class="lead-p">7 заданий. 1-е задание выполняется в тренажёре, 2-е — в валидаторе; остальные проверяются автоматически здесь.</p>
+  <div class="callout note"><b>Задание 1.</b> Решите все 6 случаев в тренажёре терминала (6 / 6). Для каждого напишите, какая команда дала решающее доказательство. <b>Задание 2.</b> Проверьте в валидаторе следующее и напишите вывод: (a) 192.168.10.25 / 255.255.255.0, шлюз 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0, шлюз 10.0.0.1; (c) 169.254.12.7 / 255.255.0.0, без шлюза; (d) 172.16.4.0 / 255.255.255.0, шлюз 172.16.4.1.</div>
 
-  <div class="w-match" data-title="3 . Признак → диагноз"><script type="application/json">
+  <div class="w-match" data-title="3. Признак → диагноз"><script type="application/json">
   [["Состояние медиа: Media disconnected","Проблема с кабелем или портом"],["Autoconfiguration IPv4 Address: 169.254.x.x","Адрес не получен с сервера DHCP"],["Адрес IPv4: ... ((Duplicate)","Конфликт IP в сети"],["ping 8.8.8.8 — OK, ping google.com — could not find host","DNS ishlamayapti"],["ping shlyuz — OK, ping 8.8.8.8 — Request timed out","Отключение со стороны маршрутизатора / провайдера"],["ping 127.0.0.1 — javob yo‘q","Стек TCP/IP поврежден"]]
   </script></div>
 
-  <div class="w-order" data-title="4 . Порядок проверки сверху вверх"><script type="application/json">
+  <div class="w-order" data-title="4. Порядок проверки «снизу вверх»"><script type="application/json">
   ["Просмотр состояния портов и адаптера (Media State)","ping 127.0.0.1","ipconfig /all: IPv4, маска, шлюз, DNS","ping свой IP адрес","ping главный шлюз","ping 8.8.8.8","ping google.com (yoki nslookup)"]
   </script></div>
 
-  <div class="w-quiz" data-title="5 . Читать статистику пинга"><script type="application/json">
+  <div class="w-quiz" data-title="5. Прочитайте статистику ping"><script type="application/json">
   [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time 3 ms dan 480 ms gacha sakraydi (Wi-Fi). Xulosa?","o":["Нестабильное соединение: проверка качества сигнала или занятости канала местоположение, канал, кабель","Hammasi a’lo","DNS muammosi","Выявлено столкновение IP"],"a":0,"e":"Потеря и распределение времени классический признак нестабильной беспроводной связи."},
    {"q":"Barcha 4 javob: <code>Reply from 192.168.1.37: Destination host unreachable.</code> Statistikada <code>Lost = 0 (0% loss)</code>. Ulanish bormi?","o":["Нет Ответы были даны вашим компьютером, а не целью","Ha, 0% loss","Да, но медленно","Только DNS"],"a":0,"e":"Ответы Unreachable считаются Received, но не достигли цели."},
    {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. TTL nimani ko‘rsatadi?","o":["Калькулятор остаточного времени существования пакета (уменьшается на каждом маршрутизаторе)","Tezlik Mbit/s","Paket hajmi","Javoblar soni"],"a":0,"e":"TTL har bir marshrutizatorda 1 ga kamayadi; boshlang‘ich qiymat OT ga bog‘liq. Yo‘lni batafsil tracert ko‘rsatadi (19-laboratoriya)."},
    {"q":"<code>PING: transmit failed. General failure.</code> Какова наиболее вероятная причина?","o":["Адаптер не подключен/открыт или маршрутизатор отсутствует","Sayt o‘chiq","DNS-каше устарело","Parol noto‘g‘ri"],"a":0,"e":"Пакет даже не вышел из компьютера сначала адаптер и кабель."}]
   </script></div>
 
-  <div class="w-tf" data-title="Ключи ipconfig"><script type="application/json">
+  <div class="w-tf" data-title="6. Ключи ipconfig"><script type="application/json">
   [{"s":"ipconfig /renew дает новый адрес для адаптера со статическим IP-адресом.","a":false,"e":"/renew faqat DHCP adapterlar uchun ishlaydi."},
    {"s":"ipconfig /all также указывает адрес MAC.","a":true,"e":"Ряд Physical Address."},
    {"s":"ipconfig /flushdns изменяет IP-адрес.","a":false,"e":"Он просто очищает кеширование DNS."},
    {"s":"ping -n отправляет 20 20 запросов.","a":true,"e":"Standart — 4 ta; -t — to‘xtatilguncha."}]
   </script></div>
 
-  <h3>7 . В реальном мире (с учителем)</h3>
+  <h3>7. В настоящей сети (с преподавателем)</h3>
   <ul class="checklist">
-    <li data-pts="1">Get-NetAdapter и данные адаптера для окна состояния ncpa.cpl</li>
-    <li data-pts="1">Результат ipconfig / all внесен в таблицу и прокомментирован</li>
-    <li data-pts="1">Выполнены 5 ступеней пинг-цепи, результаты сохранены</li>
-    <li data-pts="1">Отслеживание и запись изменения ipconfig и ping при отключении кабеля</li>
-    <li data-pts="1">Моделирование ошибочного ввода DNS, запись результатов nslookup и ping, восстановление настроек</li>
+    <li data-pts="1">Записаны сведения об адаптере по Get-NetAdapter и окну Status в ncpa.cpl</li>
+    <li data-pts="1">Результат ipconfig /all занесён в таблицу и прокомментирован</li>
+    <li data-pts="1">Выполнены 5 ступеней цепочки ping, результаты сохранены</li>
+    <li data-pts="1">Замечено и зафиксировано, как меняются ipconfig и ping при отсоединённом кабеле</li>
+    <li data-pts="1">Смоделирован неверно введённый DNS, записаны результаты nslookup и ping, настройка восстановлена</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td>Немедленно скажите: Нет интернета, виноваты провайдеры</td><td>проблема в кабеле или настройке</td><td>проверка лестницы снизу</td></tr>
-    <tr><td>Смотреть только на loss %</td><td>Ошибка с 0% в режиме Destination host unreachable</td><td>считывать отклики</td></tr>
-    <tr><td>Анализ неисправного адаптера</td><td>Читать настройки виртуального адаптера вместо Wi-Fi</td><td>Найти активный адаптер с IPv4 и шлюзом</td></tr>
-    <tr><td>Определить статический IP без списка</td><td>Конфликт IP</td><td>DHCP или журнал адресов; статический IP вне диапазона DHCP</td></tr>
-    <tr><td>Считать сервер открытым , если Ping не отвечает</td><td>несколько серверов и брандмауэров намеренно блокируют ICMP</td><td>проверка и другим способом (браузер, порт)</td></tr>
-    <tr><td>Изменить DNS без очистки кеша</td><td>используются старые неправильные ответы</td><td><code>ipconfig /flushdns</code></td></tr>
+    <tr><td>Сразу говорить «Интернета нет, виноват провайдер»</td><td>на самом деле проблема остаётся в кабеле или настройках</td><td>проверять лестницу снизу</td></tr>
+    <tr><td>Смотреть только на «loss %»</td><td>обмануться, увидев 0% при «Destination host unreachable»</td><td>читать, от кого пришёл ответ</td></tr>
+    <tr><td>Анализировать не тот адаптер</td><td>вместо Wi-Fi читаются настройки виртуального адаптера</td><td>найти активный адаптер с IPv4 и шлюзом</td></tr>
+    <tr><td>«Выбирать» статический IP без списка</td><td>Конфликт IP</td><td>DHCP или журнал адресов; статический IP вне диапазона DHCP</td></tr>
+    <tr><td>Считать «сервер выключен», если ping не отвечает</td><td>многие серверы и firewall намеренно блокируют ICMP</td><td>проверить и другим способом (браузер, порт)</td></tr>
+    <tr><td>Менять DNS и не очищать кэш</td><td>продолжают использоваться старые неверные ответы</td><td><code>ipconfig /flushdns</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: компьютерный класс No305 Интернет отсутствует в половине класса</h3>
-    <p>У нас есть 20 компьютеров, 10 из которых не подключены к Интернету. <span class="xp">+ 50 очко</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Совокупные результаты</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
+    <h3>Уровень босса: компьютерный класс №305 — «в половине класса нет Интернета»</h3>
+    <p>На 10 компьютерах из 20 нет Интернета. Преподаватель собрал для вас результаты с нескольких компьютеров. Проанализируйте их и ответьте на вопросы. <span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Собранные результаты</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
 PC-11 (ishlamaydi): Autoconfiguration IPv4 169.254.88.3  Mask 255.255.0.0  GW (bo‘sh)
 PC-14 (ishlamaydi): Autoconfiguration IPv4 169.254.17.40 Mask 255.255.0.0  GW (bo‘sh)
 PC-14&gt; ipconfig /renew
 An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.
 Eslatma: ishlamayotgan 10 ta kompyuterning hammasi xonaning orqa qatoridagi bitta kommutatorga ulangan.
 Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘chiq.</pre></div>
-    <div class="w-quiz" data-title="Босс: диагностика"><script type="application/json">
+    <div class="w-quiz" data-title="Босс: диагноз"><script type="application/json">
     [{"q":"Что является общим признаком неработающих компьютеров?","o":["Адрес APIPA Сервер DHCP не отвечает","DNS noto‘g‘ri","Конфликт IP","Каждый ПК не поддерживает кабель"],"a":0,"e":"Hammasida 169.254.x.x va /renew xatosi."},
      {"q":"Каковы вероятные места возникновения проблемы?","o":["Коммутатор заднего ряда и его подключение к uplink (верхний коммутатор / маршрутизатор)","Сетевые карты каждого компьютера","Provayder","Windows yangilanishi"],"a":0,"e":"10 ta PC bitta kommutatorda; uplink chirog‘i o‘chiq — kommutator DHCP server bilan bog‘lanmagan."},
      {"q":"Первый практический шаг?","o":["Проверка / замена кабеля подключения и его портов","Переустановить Windows на 10 компьютеров","Вручную записывать статические IP- адреса на все ПК","DNS ni 8.8.8.8 ga o‘zgartirish"],"a":0,"e":"Bitta kabel/port — bitta nuqta; statik IP esa muammoni yashiradi va to‘qnashuvlar yaratadi."},
@@ -1054,20 +1054,20 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Какими способами вы проверяете состояние сетевого адаптера?</summary><p>Портовые фонари, Менеджер устройств (сетевые адаптеры), ncpa.cpl (окно состояния и статуса), PowerShell <code>Get-NetAdapter</code>Состояние медиа в ipconfig</p></details>
-    <details class="qa"><summary>Назовите основные поля ipconfig /all и их значение.</summary><p>Physical Address (MAC), DHCP Enabled, IPv4 Address (Preferred/Duplicate), Subnet Mask, Default Gateway, DHCP Server, DNS Servers, Lease Obtained/Expires. Например, если вы используете IP-адрес для создания серверов, то вам нужно будет указать на него свой адрес IP.</p></details>
-    <details class="qa"><summary>Когда появляется адрес APIPA и что делать?</summary><p>Если сервер DHCP не отвечает. Проверить кабельное/Wi-Fi соединение, маршрутизатор или службу DHCP и затем <code>ipconfig /renew</code>.</p></details>
-    <details class="qa"><summary>Объясните алгоритм диагностики "от нижнего к верхнему".</summary><p>Адаптер/кабель → loopback → IP-настройки → собственный IP → шлюз → IP в Интернете → доменное имя. Первый неудачный узел указывает место возникновения проблемы.</p></details>
-    <details class="qa"><summary>В чем разница между "Request timed out" и "Destination host unreachable"?</summary><p>На первом сообщении ответа не было; на втором сообщение говорилось, что ваш компьютер или маршрутизатор в пути к месту назначения недоступны.</p></details>
-    <details class="qa"><summary>В каких случаях сервер может работать, даже если ping не отвечает?</summary><p>Если сервер или маршрутный брандмауэр блокируют ICMP-запросы, вам следует проверить сам сервис (например, сайт в браузере).</p></details>
-    <details class="qa"><summary>Как бы вы доказали проблему с ДНК?</summary><p>Ping по IP (8.8.8.8) работает, ping по имени возвращает could not find host, nslookup timeout или ошибка. проверьте значение DNS Servers в ipconfig /all</p></details>
-    <details class="qa"><summary>Работает ли локальный принтер, если шлюз неисправный?</summary><p>Да, если принтер находится в этой подсети: доступ к локальным устройствам осуществляется напрямую без шлюза.</p></details>
+    <details class="qa"><summary>Какими способами проверить состояние сетевого адаптера?</summary><p>Индикаторы порта, Device Manager (Network adapters), ncpa.cpl (состояние и окно Status), PowerShell <code>Get-NetAdapter</code>, Media State в ipconfig.</p></details>
+    <details class="qa"><summary>Назовите основные поля ipconfig /all и их значение.</summary><p>Physical Address (MAC), DHCP Enabled, IPv4 Address (Preferred/Duplicate), Subnet Mask, Default Gateway, DHCP Server, DNS Servers, Lease Obtained/Expires.</p></details>
+    <details class="qa"><summary>Когда появляется адрес APIPA и что делать?</summary><p>Когда DHCP-сервер не отвечает. Проверьте кабель/Wi-Fi, роутер или службу DHCP, затем выполните <code>ipconfig /renew</code>.</p></details>
+    <details class="qa"><summary>Объясните алгоритм диагностики «снизу вверх».</summary><p>Адаптер/кабель → loopback → IP-настройки → свой IP → шлюз → IP в Интернете → доменное имя. Первая неуспешная ступень показывает место проблемы.</p></details>
+    <details class="qa"><summary>В чём разница между «Request timed out» и «Destination host unreachable»?</summary><p>В первом случае ответ вообще не пришёл; во втором ваш компьютер или роутер по пути сообщил, что доставить по адресу невозможно.</p></details>
+    <details class="qa"><summary>В каком случае сервер может работать, даже если ping не отвечает?</summary><p>Если сервер или firewall по пути блокирует ICMP-запросы. Тогда нужно проверять саму службу (например, открыть сайт в браузере).</p></details>
+    <details class="qa"><summary>Как доказать проблему с DNS?</summary><p>Ping по IP (8.8.8.8) работает, ping по имени даёт «could not find host», nslookup — timeout или ошибку. Проверить значение DNS Servers в ipconfig /all.</p></details>
+    <details class="qa"><summary>Если шлюз неверный, будет ли работать локальный принтер? Почему?</summary><p>Да, если принтер в той же подсети: обращение к локальным устройствам идёт напрямую, без шлюза. Шлюз нужен только для выхода в другие сети.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Тема самостоятельного образования в программе предмета: <b>Сетевые адаптеры и интерфейс Ethernet</b> Подготовьте небольшое исследование вашего варианта и, если возможно, основывайте его на результатах реальных команд.</p>
+  <p>Тема самостоятельной работы из программы дисциплины: <b>«Сетевые адаптеры и интерфейс Ethernet»</b> (2 часа). Подготовьте краткое исследование по своему варианту и по возможности подкрепите его результатами реальных команд.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Список всех сетевых адаптеров (физических и виртуальных) на вашем компьютере: результат Get-NetAdapter и функция каждого из них.",
    "Ethernet standartlari: Fast Ethernet, Gigabit, 2.5G/10G — kabel toifalari (Cat5e, Cat6, Cat6a) bilan bog‘liqligi.",
@@ -1084,22 +1084,22 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Тема технически корректна и полностью освещена</td><td>2</td></tr>
-    <tr><td>Результат реальных команд или основанный на изображениях</td><td>1</td></tr>
-    <tr><td>Практические рекомендации по диагностике / корректировке</td><td>1</td></tr>
-    <tr><td>Формализация, источники</td><td>1</td></tr>
+    <tr><td>Тема раскрыта технически верно и полно</td><td>2</td></tr>
+    <tr><td>Подкреплено результатами реальных команд или рисунками</td><td>1</td></tr>
+    <tr><td>Практические рекомендации по диагностике/настройке</td><td>1</td></tr>
+    <tr><td>Оформление, источники</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Зинапоя</b>Кабель → loopback → IP → шлюз → Интернет (IP) → DNS (имя).</div>
-    <div><b>ipconfig / all</b>IPv4, маска, шлюз, DHCP, DNS, MAC - это половина диагностики.</div>
-    <div><b>Значки</b>Media disconnected кабель; 169.254 DHCP; (Duplicate) конфликт.</div>
-    <div><b>сообщения пинг</b>timed out ≠ unreachable ≠ general failure ≠ couldn't find host (не удалось найти хост).</div>
-    <div><b>От кого?</b>Если Unreachable приходит от собственного IP-адреса, то не достигнут цели, процент обманывает.</div>
-    <div><b>Исправление</b>/release + /renew DHCP; /flushdns DNS кэш; шлюз в субсети.</div>
+    <div><b>Лестница</b>Кабель → loopback → IP → шлюз → Интернет (IP) → DNS (имя).</div>
+    <div><b>ipconfig /all</b>IPv4, маска, шлюз, DHCP, DNS, MAC — здесь половина диагноза.</div>
+    <div><b>Признаки</b>Media disconnected — кабель; 169.254 — DHCP; (Duplicate) — конфликт.</div>
+    <div><b>Сообщения ping</b>timed out ≠ unreachable ≠ general failure ≠ could not find host.</div>
+    <div><b>От кого ответ?</b>Если «unreachable» пришёл от своего IP — цель не достигнута, процент обманывает.</div>
+    <div><b>Исправление</b>/release + /renew — DHCP; /flushdns — кэш DNS; шлюз — в той же подсети.</div>
   </div>
 </section>
 <section class="final" id="natija">

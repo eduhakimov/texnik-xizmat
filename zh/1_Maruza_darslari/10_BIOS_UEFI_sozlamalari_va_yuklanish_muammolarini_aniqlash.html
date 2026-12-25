@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI设置与启动问题的识别", "lead": "从按下电源键到出现Windows徽标要过几秒钟。在这几秒里，电脑中运行着一个没人看得见、却最重要的程序——<b>BIOS/UEFI</b>。它检查设备、配置内存，并决定从哪块盘启动。“认不出U盘”、“装不了Windows 11，说没有TPM”、“No bootable device”——这些报修都在这里解决。本课你将在模拟器中设置BIOS/UEFI，学会分步诊断启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["你将能够说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别", "你将能够进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数", "你将能够逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链", "你将能够根据启动问题的表现，判断它出现在启动链的哪个阶段", "你将能够安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法"], "plan": ["BIOS/UEFI的概念、任务及其在计算机系统中的作用", "BIOS/UEFI的主要设置与启动参数管理", "计算机的启动过程及与启动相关的问题", "通过BIOS/UEFI设置识别并排除启动问题"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI设置与启动问题的识别", "lead": "从按下电源键到出现Windows徽标要过几秒钟。在这几秒里，电脑中运行着一个没人看得见、却最重要的程序——<b>BIOS/UEFI</b>。它检查设备、配置内存，并决定从哪块盘启动。“认不出U盘”、“装不了Windows 11，说没有TPM”、“No bootable device”——这些报修都在这里解决。本课你将在模拟器中设置BIOS/UEFI，学会分步诊断启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别", "进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数", "逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链", "根据启动问题的表现，判断它出现在启动链的哪个阶段", "安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法"], "plan": ["BIOS/UEFI的概念、任务及其在计算机系统中的作用", "BIOS/UEFI的主要设置与启动参数管理", "计算机的启动过程及与启动相关的问题", "通过BIOS/UEFI设置识别并排除启动问题"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -637,18 +637,18 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 10</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修台</span>
-    <span class="chip">⚡ 电脑的苏醒时刻</span>
+    <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修工作台</span>
+    <span class="chip">⚡ 计算机的苏醒时刻</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你将能够说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别</li><li>你将能够进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数</li><li>你将能够逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链</li><li>你将能够根据启动问题的表现，判断它出现在启动链的哪个阶段</li><li>你将能够安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>BIOS/UEFI的概念、任务及其在计算机系统中的作用</li><li>BIOS/UEFI的主要设置与启动参数管理</li><li>计算机的启动过程及与启动相关的问题</li><li>通过BIOS/UEFI设置识别并排除启动问题</li></ol></div></div><div class="pyto"><p>BIOS/UEFI是计算机的“控制室” :ik-sozlama:。这里一个选项设错，就可能让系统无法启动。所以我们的规则是：<b>修改前先拍照，一次只改一项，保存退出后再检查</b>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别</li><li>进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数</li><li>逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链</li><li>根据启动问题的表现，判断它出现在启动链的哪个阶段</li><li>安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>BIOS/UEFI的概念、任务及其在计算机系统中的作用</li><li>BIOS/UEFI的主要设置与启动参数管理</li><li>计算机的启动过程及与启动相关的问题</li><li>通过BIOS/UEFI设置识别并排除启动问题</li></ol></div></div><div class="pyto"><p>BIOS/UEFI是计算机的“控制室” :ik-sozlama:。这里一个选项设错，就可能让系统无法启动。所以我们的规则是：<b>修改前先拍照，一次只改一项，保存退出后再检查</b>。</p></div></section>
 <div class="hook"><b class="q">你把Windows写入了U盘，插上后重启——可计算机还是照常打开旧的Windows。为什么？</b><p>因为计算机自己并不会决定从哪个设备启动——这是由BIOS/UEFI中的<b>启动顺序</b>（boot order）决定的。如果U盘在列表中排在磁盘之后，就轮不到它。有时U盘根本不在列表里：它是用旧的“Legacy”模式写入的，而计算机只在UEFI下工作。今天我们就走进这间“控制室”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆这个术语，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"BIOS (Basic Input/Output System)","d":"存储在主板闪存中、计算机开机时最先运行的程序（固件）。传统BIOS诞生于20世纪80年代。"},
    {"t":"UEFI (Unified Extensible Firmware Interface)","d":"取代BIOS的现代固件标准：GPT磁盘、Secure Boot、图形界面、更快的启动。"},
@@ -684,13 +684,13 @@ code{color:var(--accent)}
   <h3>从BIOS到UEFI</h3>
   <p>传统BIOS随1981年的IBM PC问世，数十年来一直受限于16位“实模式”。20世纪90年代末，Intel开发了新的接口——EFI，自2005年起由行业联盟<b>UEFI Forum</b>负责发展。如今几乎所有计算机都使用UEFI，但人们习惯上仍称其为“BIOS”。</p>
   <div class="table-wrap"><div class="cap">表10.1　Legacy BIOS与UEFI</div>
-  <table><thead><tr><th>标准</th><th>Legacy BIOS</th><th>UEFI</th></tr></thead><tbody>
-    <tr><td>工作模式</td><td>16位实模式</td><td>32/64位模式</td></tr>
+  <table><thead><tr><th>评分标准</th><th>Legacy BIOS</th><th>UEFI</th></tr></thead><tbody>
+    <tr><td>运行模式</td><td>16位实模式</td><td>32/64位模式</td></tr>
     <tr><td>磁盘方案</td><td>MBR：512字节扇区下最大2 TiB，4个主分区</td><td>GPT：支持超大磁盘，Windows中最多128个分区</td></tr>
     <tr><td>引导程序</td><td>磁盘第一个扇区中的446字节代码</td><td>ESP分区中的.efi文件，NVRAM中的启动项</td></tr>
-    <tr><td>安全性</td><td>不验证引导程序</td><td>Secure Boot——数字签名验证</td></tr>
+    <tr><td>安全</td><td>不验证引导程序</td><td>Secure Boot——数字签名验证</td></tr>
     <tr><td>接口</td><td>文本界面，仅键盘操作</td><td>图形界面，支持鼠标和多语言</td></tr>
-    <tr><td>功能</td><td>受限</td><td>网络协议栈、UEFI Shell、更快的启动、可扩展的驱动</td></tr>
+    <tr><td>能力</td><td>受限</td><td>网络协议栈、UEFI Shell、更快的启动、可扩展的驱动</td></tr>
   </tbody></table></div>
   <p>UEFI计算机为兼容旧系统，可能带有<b>CSM</b>（Compatibility Support Module），它可模拟Legacy BIOS。新平台上CSM正逐渐被移除，而Windows 11则要求<b>UEFI + 支持Secure Boot + TPM 2.0</b>。</p>
 
@@ -714,7 +714,7 @@ C:\&gt; shutdown /r /fw /t 0</div>
   <p class="lead-p">进入UEFI时，在计算机开机后立即按住<b>Del</b>或<b>F2</b>键（笔记本还有其他按键）。一次性启动菜单（Boot Menu）视厂商而定，为<b>F8、F11、F12</b>或<b>Esc</b>。如果开启了Fast Boot，很难及时按到按键——这时可通过Windows进入：“高级启动 → UEFI Firmware Settings”。</p>
 
   <div class="table-wrap"><div class="cap">表10.2　UEFI的主要分区（名称因厂商略有不同）</div>
-  <table><thead><tr><th>部分</th><th>主要设置</th><th>何时需要</th></tr></thead><tbody>
+  <table><thead><tr><th>部分</th><th>主要设置</th><th>使用场景</th></tr></thead><tbody>
     <tr><td><b>Main</b></td><td>日期和时间、BIOS版本、处理器、内存容量</td><td>系统信息，初步检查</td></tr>
     <tr><td><b>Advanced</b></td><td>处理器：虚拟化（Intel VT-x、AMD SVM）；SATA模式（AHCI/RAID）；USB；板载设备（声卡、网卡）</td><td>虚拟机、磁盘控制器、启用/禁用设备</td></tr>
     <tr><td><b>Ai Tweaker / OC</b></td><td>XMP/EXPO、频率、电压</td><td>让内存以标称速度运行</td></tr>
@@ -1036,7 +1036,7 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>课程大纲中的自主学习主题：<b>“BIOS和UEFI技术的发展”</b>（2学时）。</p>
+  <p>课程大纲中的自主学习题目：<b>“BIOS 与 UEFI 技术的发展”</b>（2 学时）。</p>
   <ol class="num-list">
     <li>在你自己的计算机上，用<code>msinfo32</code>和<code>tpm.msc</code>查明BIOS模式、版本、Secure Boot和TPM状态；制作带截图的表格。</li>
     <li>写一篇关于从BIOS到UEFI发展历史的简短论文（2–3页）：IBM PC的BIOS、EFI、UEFI Forum、Secure Boot、CSM的逐步移除。请注明资料来源。</li>
@@ -1046,7 +1046,7 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   ["为从U盘安装Windows 11准备UEFI。","在不丢失数据的前提下，把Legacy/MBR上的Windows 10转换为UEFI/GPT。","为VirtualBox启用并检查虚拟化。","通过XMP/EXPO让DDR5内存以标称速度运行，并检查稳定性。","在机房中设置BIOS密码并限制从U盘启动。","为新处理器安全地更新主板BIOS。","排除“CMOS checksum error”和日期错误的问题。","修复出现“No bootable device”提示的计算机。","在启用Secure Boot的计算机上启动带签名的Linux发行版。","INACCESSIBLE_BOOT_DEVICE：修复被更改了SATA模式的计算机。","通过网络启动（PXE）为大量计算机安装操作系统的原理。","在启用BitLocker的笔记本上更新固件并操作TPM。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>正确查明了计算机的状态（模式、版本、Secure Boot、TPM），并附有截图</td><td>1</td></tr>
     <tr><td>论文内容完整，基于事实，并注明了资料来源</td><td>2</td></tr>
     <tr><td>方案对应的操作顺序正确且安全</td><td>1</td></tr>
@@ -1060,10 +1060,10 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
     <div><b>固件</b>BIOS/UEFI——闪存中的第一个程序：POST、配置、启动、Setup。</div>
     <div><b>存储</b>代码在SPI闪存中，设置在NVRAM中，时钟在带电池的RTC中。</div>
     <div><b>BIOS → UEFI</b>MBR（2 TiB、4个分区）→ GPT和ESP；Secure Boot；CSM——用于兼容。</div>
-    <div><b>设置</b>启动顺序、CSM、SATA模式、Secure Boot、TPM、XMP/EXPO、虚拟化。</div>
+    <div><b>设置项</b>启动顺序、CSM、SATA 模式、Secure Boot、TPM、XMP/EXPO、虚拟化。</div>
     <div><b>启动链</b>电源 → POST → 固件 → 引导程序 → 内核 → 登录。</div>
     <div><b>诊断</b>症状指向某个阶段；之前的阶段都正常——节省时间。</div>
-    <div><b>处理</b>设置 → 清除CMOS → bootrec/bcdboot → 更新固件。</div>
+    <div><b>处理办法</b>检查设置 → 清除 CMOS → bootrec/bcdboot → 更新固件。</div>
     <div><b>黄金法则</b>先拍照，一次只改一项，保存后检查。</div>
   </div>
 </section>

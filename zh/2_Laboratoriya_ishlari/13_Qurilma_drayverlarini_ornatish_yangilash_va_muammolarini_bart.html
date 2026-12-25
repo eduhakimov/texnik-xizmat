@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）", "lead": "Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据<b>Hardware ID（VEN/DEV）</b>识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用<b>pnputil</b>备份驱动，以及安全地使用通用驱动包。", "duration": "2 个学时（80 分钟）", "goals": ["您可以在设备管理器中查找有问题的设备并根据错误代码来确定原因", "通过硬件ID （VEN/DEV） 来识别设备，并选择正确的驱动程序", "您可以安装，更新，倒退和删除驱动程序的多种方式", "使用 pnputil 和 DISM 导出驱动程序，然后在重新安装后恢复", "您可以使用安全的通用驱动程序套件", "在 Device Manager 模拟器中 ，您可以使用正确的方法来解决 6 种故障"], "plan": ["安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）", "lead": "Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据<b>Hardware ID（VEN/DEV）</b>识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用<b>pnputil</b>备份驱动，以及安全地使用通用驱动包。", "duration": "2 个学时（80 分钟）", "goals": ["在 Device Manager 中找出问题设备，并根据错误代码判断原因", "通过 Hardware ID（VEN/DEV）识别设备并选对驱动", "用多种方式安装、更新、回退和卸载驱动", "用 pnputil 和 DISM 导出驱动，并在重装后恢复", "运用安全使用万能驱动包的规则", "在 Device Manager 模拟器中用正确方法排除 6 种不同故障"], "plan": ["安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以在设备管理器中查找有问题的设备并根据错误代码来确定原因</li><li>通过硬件ID （VEN/DEV） 来识别设备，并选择正确的驱动程序</li><li>您可以安装，更新，倒退和删除驱动程序的多种方式</li><li>使用 pnputil 和 DISM 导出驱动程序，然后在重新安装后恢复</li><li>您可以使用安全的通用驱动程序套件</li><li>在 Device Manager 模拟器中 ，您可以使用正确的方法来解决 6 种故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）</li></ol></div></div><div class="pyto"><p>不仅是因为司机的名字， <b>硬件标识</b> 名称是"以太网控制器"，但它并没有任何意义. <code>PCI\VEN_10EC&amp;DEV_8168</code> 显示出特定的芯片和驱动器.</p></div></section>
-<div class="hook"><b class="q">如何在没有连接的电脑上下载网络驱动程序？</b><p>清洁安装后，电脑没有网络卡驱动程序：Wi-Fi和有线都不起作用. 下载驱动器需要互联网是蛋与的问题. 经验丰富的手工匠预先知道这一点：重置 <b>在此之前</b> 驱动程序 <code>pnputil /export-driver</code> 接到电话时，他们会把手机的数据存储在硬盘上，或者通过USB连接手机作为调制解调器. 这就是我们今天所形成的职业习惯.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>在 Device Manager 中找出问题设备，并根据错误代码判断原因</li><li>通过 Hardware ID（VEN/DEV）识别设备并选对驱动</li><li>用多种方式安装、更新、回退和卸载驱动</li><li>用 pnputil 和 DISM 导出驱动，并在重装后恢复</li><li>运用安全使用万能驱动包的规则</li><li>在 Device Manager 模拟器中用正确方法排除 6 种不同故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）</li></ol></div></div><div class="pyto"><p>查找驱动不要按名称，而要按 <b>Hardware ID</b>。“Ethernet Controller”这个名称说明不了什么，而 <code>PCI\VEN_10EC&amp;DEV_8168</code> 指向确切的芯片和确切的驱动。</p></div></section>
+<div class="hook"><b class="q">一台上不了网的电脑，网卡驱动怎么下载？</b><p>全新安装后电脑没有网卡驱动：Wi-Fi 和网线都用不了。而下载驱动又需要上网，这就成了“先有鸡还是先有蛋”的问题。有经验的维修人员早有准备：重装<b>之前</b>用 <code>pnputil /export-driver</code> 把驱动保存到 U 盘，或者把手机通过 USB 连上当“调制解调器”用。今天我们就来养成这样的专业习惯。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -663,56 +663,56 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">通过使用设备管理器，Windows Update，厂商包，pnputil和通用包来安装，更新，退出和备份设备驱动程序;根据错误代码和硬件ID识别并解决驱动程序相关故障.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">在Windows 10/11计算机或虚拟机上; 设备管理器， Windows Update， PowerShell / 指令行 （管理员）： <code>pnputil</code>, <code>DISM</code>; 制造商的驱动程序包; 可选的 Snappy Driver Installer Origin （开源，带有离线软件包）; USB闪存卡 （用于备份驱动器）.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养使用 Device Manager、Windows 更新、厂商安装包、pnputil 和万能驱动包安装、更新、回退和备份设备驱动的技能，以及根据错误代码和 Hardware ID 查明并排除驱动相关故障的技能。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">Windows 10/11 电脑或虚拟机；Device Manager、Windows 更新、PowerShell / 命令提示符（管理员）：<code>pnputil</code>、<code>DISM</code>；厂商驱动安装包；可选 Snappy Driver Installer Origin（开源，带离线驱动包）；U 盘（用于备份驱动）。</p></div>
   </div>
-  <div class="callout warn"><span class="ct">安全技术</span><p><b>1.</b> 在更改驱动程序之前 <b>恢复点</b> 让我们一起创造. <b>2.</b> 仅从厂商的网站 （笔记本电脑或主卡，芯片制造商） 或 Windows Update 中获取驱动程序. <b>3.</b> 不要安装任何不知名的应用程序，这些应用程序可能会提供广告或恶意软件. <b>4.</b> 在通用包中，只选择您需要的设备，拒绝任何额外的应用程序. <b>5.</b> 不要将BIOS/UEFI或固件更新与驱动程序混为一谈，它们是分开进行的.</p></div>
+  <div class="callout warn"><span class="ct">安全规程</span><p><b>1.</b> 更改驱动之前先创建<b>还原点</b>。 <b>2.</b> 驱动只从厂商（笔记本或主板厂商、芯片厂商）官网或 Windows 更新获取。 <b>3.</b> 不要安装声称“一键更新所有驱动”的不明软件，它们常常传播广告或恶意软件。 <b>4.</b> 使用万能驱动包时只勾选需要的设备，拒绝附带软件。 <b>5.</b> 不要把 BIOS/UEFI 或固件更新当成驱动：它们要单独、谨慎地进行。</p></div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>了解错误代码表和硬件ID结构 （10分钟）.</li>
-    <li>样本任务1：在现实计算机上分析设备管理器，显示隐藏的设备，记录一个设备的硬件ID.</li>
-    <li>典型任务 2：备份驱动程序 （pnputil 或 DISM） 并测试安装方法.</li>
-    <li>在设备管理模拟器中修复 6 个故障.</li>
-    <li>独立任务 （7个） 和Boss级别.</li>
+    <li>熟悉错误代码表和 Hardware ID 的结构（10 分钟）。</li>
+    <li>示范任务 1：在真实电脑上分析 Device Manager，显示隐藏的设备，记录一个设备的 Hardware ID。</li>
+    <li>示范任务 2：备份驱动（pnputil 或 DISM），并试用各种安装方法。</li>
+    <li>在 Device Manager 模拟器中排除 6 个故障。</li>
+    <li>自主任务（7 个）和终极关卡。</li>
     <li>请准备好报告，并发送到 Discord 上的课程帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题;设备管理器的初始状态 （屏幕截图，有问题的设备和代码）</li>
-    <li data-pts="1">至少 3 个设备的硬件 ID 和 VEN / DEV 的生产商</li>
-    <li data-pts="1">备份驱动程序：使用的命令和结果 （文件内容）</li>
-    <li data-pts="1">模拟器中的6个故障：每个故障的代码，原因和方法</li>
-    <li data-pts="1">摘要：为什么搜索自动并不总是有效 （35句）</li>
+    <li data-pts="1">封面；Device Manager 的初始状态（截图、问题设备及其代码）</li>
+    <li data-pts="1">至少 3 个设备的 Hardware ID，以及根据 VEN/DEV 查到的厂商</li>
+    <li data-pts="1">驱动备份：所用命令和结果（文件夹内容）</li>
+    <li data-pts="1">模拟器中的 6 个故障：每个的代码、原因和所用方法</li>
+    <li data-pts="1">小结：为什么“Search automatically”并不总是有用（3–5 句话）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表 13.1 . 设备管理器的主要错误代码</div>
-  <table><thead><tr><th>代码</th><th>简短的消息</th><th>常见原因</th><th>第一个动作</th></tr></thead><tbody>
-    <tr><td>10</td><td>这个设备不能启动</td><td>驱动程序故障或不兼容，设备无法启动</td><td>更新或删除并重新安装驱动程序</td></tr>
-    <tr><td>22</td><td>这个设备已被禁用</td><td>设备已被手动关闭</td><td>Enable device</td></tr>
-    <tr><td>28</td><td>此设备的驱动程序未安装</td><td>没有驱动程序</td><td>按 Hardware ID 查找并安装驱动程序</td></tr>
-    <tr><td>31</td><td>这个设备不正常工作...</td><td>没有加载驱动程序</td><td>重新安装驱动程序</td></tr>
-    <tr><td>39</td><td>Windows 不能加载设备驱动程序...</td><td>驱动程序文件有损坏或不存在</td><td>删除并重新安装</td></tr>
-    <tr><td>43</td><td>Windows 已经停止了这个设备...</td><td>设备报告了错误：故障的驱动程序更新，硬件或连接</td><td>滚回; 在 USB 上重新连接，另一个端口</td></tr>
-    <tr><td>45</td><td>目前，这个硬件设备没有连接</td><td>设备目前没有连接 （隐藏列表）</td><td>通常不需要动作</td></tr>
-    <tr><td>52</td><td>无法验证数字签名</td><td>没有签名或损坏的驱动程序</td><td>安装已签名的官方驱动程序</td></tr>
+  <div class="table-wrap"><div class="cap">表 13.1 Device Manager 中的主要错误代码</div>
+  <table><thead><tr><th>代码</th><th>提示信息（简写）</th><th>常见原因</th><th>首要操作</th></tr></thead><tbody>
+    <tr><td>10</td><td>This device cannot start</td><td>驱动损坏或不匹配，设备未能启动</td><td>更新驱动，或卸载后重新安装</td></tr>
+    <tr><td>22</td><td>This device is disabled</td><td>设备被手动禁用</td><td>Enable device</td></tr>
+    <tr><td>28</td><td>The drivers for this device are not installed</td><td>没有驱动</td><td>按 Hardware ID 查找并安装驱动程序</td></tr>
+    <tr><td>31</td><td>This device is not working properly…</td><td>驱动未能加载</td><td>重新安装驱动</td></tr>
+    <tr><td>39</td><td>Windows cannot load the device driver…</td><td>驱动文件损坏或缺失</td><td>卸载后重新安装</td></tr>
+    <tr><td>43</td><td>Windows has stopped this device…</td><td>设备报告了错误：驱动更新有问题、硬件或连接问题</td><td>Roll Back；USB 设备则重新插拔、换端口</td></tr>
+    <tr><td>45</td><td>Currently, this hardware device is not connected</td><td>设备当前未连接（在隐藏列表中）</td><td>通常无需处理</td></tr>
+    <tr><td>52</td><td>Windows cannot verify the digital signature…</td><td>驱动未签名或已损坏</td><td>安装经过签名的官方驱动</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 660 130" role="img" aria-label="硬件 ID 的结构">
+    <svg viewBox="0 0 660 130" role="img" aria-label="Hardware ID 的结构">
       <text x="330" y="40" text-anchor="middle" font-family="Fira Code, monospace" font-size="17" fill="#E8F6EE">PCI\<tspan fill="#FACC15">VEN_10EC</tspan>&amp;<tspan fill="#4ADE80">DEV_8168</tspan>&amp;<tspan fill="#60A5FA">SUBSYS_86771043</tspan>&amp;<tspan fill="#FB923C">REV_15</tspan></text>
       <g font-size="11.5" text-anchor="middle">
-        <text x="160" y="80" fill="#FACC15">VEN 制造商</text><text x="160" y="96" fill="#A7C7B5">10EC = Realtek 在</text>
-        <text x="300" y="80" fill="#4ADE80">DEV 芯片模型</text><text x="300" y="96" fill="#A7C7B5">8168 = 千兆以太网</text>
-        <text x="450" y="80" fill="#60A5FA">SUBSYS  平板/OEM</text><text x="450" y="96" fill="#A7C7B5">安装在哪个板上</text>
-        <text x="580" y="80" fill="#FB923C">REV 修订</text><text x="580" y="96" fill="#A7C7B5">芯片版本</text>
+        <text x="160" y="80" fill="#FACC15">VEN：厂商</text><text x="160" y="96" fill="#A7C7B5">10EC = Realtek</text>
+        <text x="300" y="80" fill="#4ADE80">DEV：芯片型号</text><text x="300" y="96" fill="#A7C7B5">8168 = Gigabit Ethernet</text>
+        <text x="450" y="80" fill="#60A5FA">SUBSYS：板卡/OEM</text><text x="450" y="96" fill="#A7C7B5">安装在哪块板卡上</text>
+        <text x="580" y="80" fill="#FB923C">REV：修订版本</text><text x="580" y="96" fill="#A7C7B5">芯片版本</text>
       </g>
     </svg>
-    <figcaption>图 13.1. 硬件ID：在驱动程序搜索中，最重要的是 VEN 和 DEV. USB设备使用类似的 VID 和 PID.</figcaption>
+    <figcaption>图 13.1 Hardware ID：查找驱动时最关键的是 VEN 和 DEV 这一对。USB 设备使用类似的 VID 和 PID。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"The best drivers for your device are already installed表示您的设备驱动程序已经安装好了","a":false,"e":"这意味着只有Windows所知道的来源 （驱动程序商店， Windows Update） 没有更好的版本. 可能在制造商网站上有最新版本."},
@@ -722,32 +722,32 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="处理驱动程序" data-sub="主题 13.1">
+<section class="sec" data-toc="驱动程序操作" data-sub="主题 13.1">
   <h2>安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）</h2>
-  <p class="lead-p">首先是阅读设备管理器，然后是安装驱动程序的五种方法和备份. 然后是在模拟器中遇到六种故障.</p>
+  <p class="lead-p">先学会“读懂” Device Manager，再学安装驱动的五种方法和备份。然后在模拟器中处理六种不同故障。</p>
 
-  <h3>样本任务 1 ，分析设备管理器</h3>
+  <h3>示范任务 1：分析 Device Manager</h3>
   <ol class="steps">
-    <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>X</kbd> → 设备管理器 <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>. 有问题的设备在自动打开的类别中显示黄色三角形 （！）; 关闭的设备则是向下的箭头.没有驱动器的设备通常 <b>其他设备</b> 在里面.</p></li>
-    <li><div class="st-title">显示隐藏的设备</div><p>查看 → <b>显示隐藏的设备</b>现在没有连接 （Code 45） 的设备会出现，也可能包含一些不需要的旧驱动程序.</p></li>
-    <li><div class="st-title">读取状态码</div><p>在设备上双击 → 一般 → <b>设备状态</b>：消息和代码 （例如， （Code 28） ）. 代码是诊断的关键.</p></li>
-    <li><div class="st-title">获取硬件ID</div><p>详情 → 属性： <b>硬件标识</b>. 按右键 → Copy. 在VEN和DEV的编码中查找制造商网站上的驱动程序.</p></li>
-    <li><div class="st-title">驱动器信息</div><p>驱动程序页面： 提供者，日期，版本，数字签名和按： <b>更新驱动程序</b>, <b>返回驱动程序</b> （仅在保存了上一个版本时可用）， <b>禁用设备</b>, <b>卸载设备</b>.</p></li>
+    <li><div class="st-title">请打开</div><p><kbd>Win</kbd>+<kbd>X</kbd> → Device Manager，或 <kbd>Win</kbd>+<kbd>R</kbd> → <code>devmgmt.msc</code>。问题设备在自动展开的类别中带黄色三角（!）；被禁用的设备带向下箭头。没有驱动的设备常在 <b>Other devices</b> 中。</p></li>
+    <li><div class="st-title">显示隐藏的设备</div><p>View → <b>Show hidden devices</b>。当前未连接（Code 45）和旧的设备显示为灰色，其中也包括陈旧无用的驱动。</p></li>
+    <li><div class="st-title">读取状态代码</div><p>双击设备 → General → <b>Device status</b>：查看提示信息和代码（例如“(Code 28)”）。代码是诊断的钥匙。</p></li>
+    <li><div class="st-title">获取 Hardware ID</div><p>Details → Property 选 <b>Hardware Ids</b>。右键点最长的一行 → Copy。按 VEN 和 DEV 代码到厂商网站查找驱动。</p></li>
+    <li><div class="st-title">驱动信息</div><p>Driver 选项卡：Driver Provider、Driver Date、Driver Version、Digital Signer，以及按钮：<b>Update Driver</b>、<b>Roll Back Driver</b>（仅当保留了旧版本时可用）、<b>Disable Device</b>、<b>Uninstall Device</b>。</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>管理员： Command Prompt 命令行分析</span></div><pre>C:\&gt; pnputil /enum-devices /problem
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt：从命令行分析</span></div><pre>C:\&gt; pnputil /enum-devices /problem
 C:\&gt; pnputil /enum-drivers
 C:\&gt; powershell -command "Get-PnpDevice -PresentOnly | Where-Object Status -ne 'OK'"</pre></div>
 
-  <h3>范例任务 2 ， 安装方法和备份</h3>
+  <h3>示范任务 2：安装方法与备份</h3>
   <div class="tabs">
     <div class="tab" data-label="1. Windows Update">
-      <p>设置 → Windows Update → 扩展的配置 → <b>随意更新</b> → 驱动程序更新. 是微软经过测试的安全源. 可能不是最新版本，适用于新设备.</p>
+      <p>设置 → Windows 更新 → 高级选项 → <b>可选更新</b> → 驱动程序更新。这是经微软测试的安全来源。对新上市的设备，这里未必是最新版本。</p>
     </div>
     <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
-      <p>根据笔记本电脑或主机卡的型号 ，请从厂商的支持 / 驱动程序页面查找适合您的操作系统版本的软件包 （setup. exe）. 顺序： 先 <b>芯片组</b>然后是图形，网络，音频等. 显卡驱动程序来自芯片制造商的网站.</p>
+      <p>按笔记本或主板型号，在厂商的“Support / Drivers”页面下载适合你系统版本的安装包（setup.exe）。顺序：先装<b>chipset</b>（芯片组），再装显卡、网卡、声卡及其他。显卡驱动从芯片厂商网站下载。</p>
     </div>
     <div class="tab" data-label="3. INF papkadan">
-      <p>设备管理器 → 设备 → 更新驱动程序 → <b>浏览我的计算机的驱动程序</b> → 包含INF文件的文件，Include subfolders. Windows 自动查找与硬件ID相匹配的INF. 如果没有相应的INF：Windows could not find drivers for your device.</p>
+      <p>Device Manager → 设备 → Update driver → <b>Browse my computer for drivers</b> → 选 INF 文件所在文件夹并勾选“Include subfolders”。Windows 会自动找到与 Hardware ID 匹配的 INF。没有匹配的 INF 时提示“Windows could not find drivers for your device”。</p>
     </div>
     <div class="tab" data-label="4. pnputil">
       <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>rem Qayta o‘rnatishdan OLDIN: uchinchi tomon drayverlarini zaxiralash
@@ -763,12 +763,12 @@ rem Keraksiz drayverni ombordan o‘chirish (nomini /enum-drivers dan oling)
 C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     </div>
     <div class="tab" data-label="5. Universal paket">
-      <p><b>快捷驱动程序安装器</b> 是开源的，可以使用离线驱动程序包 （适用于无网计算机）. 规则：从官方网站下载;启动后 <b>恢复点</b> 启动标签;只选"未安装"或"最新可用"的设备;在安装完成后，通过设备管理器进行检查. 一些其他通用的软件包会在安装过程中提醒你添加 （广告） 的应用程序阅读每一个标记并删除不需要的.</p>
+      <p><b>Snappy Driver Installer Origin</b> 是开源软件，使用离线驱动包（对不能上网的电脑很方便）。规则：从官网下载；启动后勾选创建<b>还原点</b>；只选“not installed”或“newer available”的设备；安装后在 Device Manager 中检查。另一些万能驱动包会在安装时推荐附加（广告）软件，要看清每个复选框，取消不需要的。</p>
     </div>
   </div>
 
-  <h3>实验室： 设备管理器模拟器</h3>
-  <p>在学生宿舍的电脑上有6个问题. 从树中选择设备，查看其状态和硬件ID，然后执行正确的操作. 维修工作站内包含驱动程序文件： <code>D:\Drivers\Audio</code>, <code>Chipset</code>, <code>GPU</code>, <code>LAN</code>, <code>WiFi</code>. 计算机没有连接到互联网 （未安装LAN驱动程序）. 不正确操作也会导致错误. 请仔细阅读邮件.</p>
+  <h3>实验室：Device Manager 模拟器</h3>
+  <p>学生宿舍的一台电脑有 6 个问题。在设备树中选中设备，查看其状态和 Hardware ID，然后执行正确操作。维修 U 盘中有驱动文件夹：<code>D:\Drivers\Audio</code>、<code>Chipset</code>、<code>GPU</code>、<code>LAN</code>、<code>WiFi</code>。这台电脑不能上网（LAN 驱动未安装）。错误操作也会产生结果，请仔细阅读提示。</p>
   <div class="card" id="a13-dm">
     <style>
       #a13-dm .a13-win{border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--text);overflow:hidden}
@@ -804,18 +804,18 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     </style>
     <div class="a13-win">
       <div class="a13-tb">
-        <button type="button" data-a="upd">更新驱动程序</button>
+        <button type="button" data-a="upd">Update driver</button>
         <button type="button" data-a="rb">Roll Back</button>
-        <button type="button" data-a="en">启用</button>
-        <button type="button" data-a="dis">禁用 （没有）</button>
-        <button type="button" data-a="un">卸载设备</button>
-        <button type="button" data-a="scan">扫描硬件更改</button>
-        <button type="button" data-a="phys">物理： 重新连接</button>
+        <button type="button" data-a="en">Enable</button>
+        <button type="button" data-a="dis">Disable</button>
+        <button type="button" data-a="un">Uninstall device</button>
+        <button type="button" data-a="scan">Scan for hardware changes</button>
+        <button type="button" data-a="phys">物理操作：重新插拔</button>
       </div>
       <div class="a13-g"><div class="a13-tree"></div><div class="a13-pr">请选择设备。</div></div>
     </div>
     <div class="a13-msg"></div>
-    <div class="a13-task"><b>已修复的设备</b> <span class="a13-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span><ul class="a13-tl"></ul></div>
+    <div class="a13-task"><b>已修复设备</b> <span class="a13-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span><ul class="a13-tl"></ul></div>
   </div>
   <script>
   (function(){
@@ -905,23 +905,23 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">7个任务，简单 → 难度.模拟器和代码任务自动检查.</p>
+  <p class="lead-p">7 个任务，由易到难。模拟器任务和代码任务自动判定。</p>
 
-  <div class="card"><h4 style="margin-top:0">1. 设备管理器模拟器： 6 / 6</h4><p style="margin:0">用正确的方法解决所有6个问题 （计算器 <b>6 / 6 ✓</b>在报告中，为每一个问题创建"代码 → 原因 → 行为"表.</p></div>
+  <div class="card"><h4 style="margin-top:0">1. Device Manager 模拟器：6 / 6</h4><p style="margin:0">用正确方法解决全部 6 个问题（计数器 <b>6 / 6 ✓</b>）。在报告中为每个问题列出“代码 → 原因 → 操作”表。</p></div>
 
-  <div class="w-match" data-title="2. 代码  第一动作" data-desc="通过第一个正确的操作来调整设备管理器错误代码."><script type="application/json">
+  <div class="w-match" data-title="2. 代码 ↔ 首要操作" data-desc="把 Device Manager 错误代码与正确的首要操作配对。"><script type="application/json">
   [["Code 22","Enable device"],["Code 28","根据硬件ID安装驱动程序"],["代码 43 （更新后）","Roll Back Driver"],["代码 10 （已故的驱动程序）","卸载 + 删除驱动程序，然后重新安装"],["Code 45","设备没有连接 通常不需要操作"],["Code 52","安装已签名的官方驱动程序"]]
   </script></div>
 
-  <div class="w-match" data-title="3 ， VEN 编码  制造商" data-desc="在 PCI 硬件 ID 中，与制造商匹配 VEN."><script type="application/json">
+  <div class="w-match" data-title="3. VEN 代码 ↔ 厂商" data-desc="把 PCI Hardware ID 中的 VEN 代码与厂商配对。"><script type="application/json">
   [["VEN_8086","Intel"],["VEN_10DE","NVIDIA"],["VEN_1002","AMD （ATI） 的图形"],["VEN_10EC","Realtek"],["VEN_14E4","Broadcom"],["VEN_144D","Samsung"]]
   </script></div>
 
-  <div class="w-order" data-title="4. 保存和重新安装驱动程序" data-desc="在重新安装 Windows 时，请设置保存驱动程序的过程."><script type="application/json">
+  <div class="w-order" data-title="4. 保留驱动的重装" data-desc="排出重装 Windows 时保留驱动的步骤。"><script type="application/json">
   ["打开管理员命令行","pnputil /export-driver * D:\\DriversBackup bilan drayverlarni fleshkaga eksport qilish","重新安装 Windows","pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install buyrug‘ini bajarish","在设备管理器中检查是否有黄色标记的设备","安装 Windows 更新的剩余更新"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 ， 硬件识别分析" data-desc="一行  硬件ID （例如 PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15）. 请将 VEN 和 DEV 的值分开大写. 参考： 8086  Intel， 10DE  NVIDIA， 1002  AMD， 10EC  Realtek， 14E4  Broadcom， 144D  Samsung. 输出： 制造商： ... （未知如果是 未知）， VEN： ...， DEV： .... 如果没有 VEN 或 DEV，则只能表示 错误： 找不到 VEN/DEV" data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
+  <div class="w-py" id="py-1" data-title="5. Hardware ID 分析器" data-desc="输入一行 Hardware ID（例如 PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15）。提取 VEN 和 DEV 的值并转为大写。对照表：8086 — Intel，10DE — NVIDIA，1002 — AMD，10EC — Realtek，14E4 — Broadcom，144D — Samsung。输出：“Ishlab chiqaruvchi: …”（未知时为“noma’lum”）、“VEN: …”、“DEV: …”。如果缺少 VEN 或 DEV，只输出“Xato: VEN/DEV topilmadi”。" data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
   <script type="text/plain" class="kod">
 hwid = input().strip()
   </script>
@@ -943,7 +943,7 @@ else:
     print("DEV: " + dev)
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6. 问题报告" data-desc="第一个行是N，接下来是N行 设备代码 （没有设备名称问题）. 代码0 没有问题，不会被删除. 其余的输入顺序为 设备：操作. 操作： 22 → Enable device， 28 → 驱动器安装， 43 → Roll Back或连接检查， 10 → 重新安装驱动器， 45 → 未找到，其他代码 → 从文档中检查代码. 最后是有问题： K ta （也算45）." data-stdin="5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45">
+  <div class="w-py" id="py-2" data-title="6. 问题报告" data-desc="第一行是 N，随后 N 行“qurilma kod”（设备名称中没有空格）。代码 0 表示没有问题，不输出。其余按输入顺序输出“qurilma: amal”。操作对应：22 → “Enable device”，28 → “drayver o‘rnatish”，43 → “Roll Back yoki ulanishni tekshirish”，10 → “drayverni qayta o‘rnatish”，45 → “ulanmagan”，其他代码 → “kodni hujjatdan tekshirish”。最后输出“Muammoli: K ta”（45 也计入）。" data-stdin="5\nLAN 28\nWiFi 22\nKlaviatura 0\nGPU 43\nPrinter 45">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -962,39 +962,39 @@ for _ in range(n):
 print(f"Muammoli: {k} ta")
   </script></div>
 
-  <div class="card"><h4 style="margin-top:0">7. 在真实计算机上</h4>
+  <div class="card"><h4 style="margin-top:0">7. 在真实电脑上</h4>
   <ul class="checklist">
-    <li data-pts="1">创建了一个恢复点</li>
-    <li data-pts="1">获取 pnputil /export-driver 或 DISM 的驱动程序备份，检查文件内容</li>
-    <li data-pts="1">查看 → 显示隐藏设备</li>
-    <li data-pts="1">至少 3 个设备的驱动程序提供者，日期，版本和硬件ID 下载</li>
-    <li data-pts="1">Windows Update → 查看可选更新中的驱动程序</li>
+    <li data-pts="1">已创建还原点</li>
+    <li data-pts="1">已用 pnputil /export-driver 或 DISM 备份驱动并检查文件夹内容</li>
+    <li data-pts="1">已开启 View → Show hidden devices 并查看未连接的设备</li>
+    <li data-pts="1">已记录至少 3 个设备的 Driver Provider、Date、Version 和 Hardware ID</li>
+    <li data-pts="1">已查看 Windows 更新 → 可选更新中的驱动</li>
   </ul></div>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>根据设备名称搜索驱动程序</td><td>已加载错误或假的驱动程序</td><td>根据硬件ID （VEN/DEV），从官方网站</td></tr>
-    <tr><td>认为已安装的消息是没有问题</td><td>只有真正的原因</td><td>查看状态代码; 如果需要 ，可以滚回或官方包</td></tr>
-    <tr><td>不知名的程序</td><td>广告，恶意软件和不兼容的驱动程序</td><td>开发者提供的Windows Update，是开源SDI Origin</td></tr>
-    <tr><td>在通用包中选择全部</td><td>换了已有的驱动器，</td><td>只有需要的设备，</td></tr>
-    <tr><td>在重新安装之前不保存驱动程序</td><td>没有网络</td><td>pnputil /export-driver 或 DISM /export-driver 进行安装</td></tr>
-    <tr><td>仅使用应用程序处理 USB Code 43</td><td>时间浪费</td><td>首先检查端口，电缆和功率</td></tr>
+    <tr><td>按设备名称查找驱动</td><td>会下载到错误或假冒的驱动</td><td>按 Hardware ID（VEN/DEV）从官方网站下载</td></tr>
+    <tr><td>把“Already installed”提示理解为“没有问题”</td><td>真正的原因依然存在</td><td>查看状态代码；必要时 Roll Back 或用官方安装包</td></tr>
+    <tr><td>不明的“driver updater”软件</td><td>广告、恶意软件、不匹配的驱动</td><td>Windows 更新、厂商、开源的 SDI Origin</td></tr>
+    <tr><td>在万能驱动包中“全选”</td><td>正常的驱动被替换，引出新问题</td><td>只选需要的设备，并先建还原点</td></tr>
+    <tr><td>重装前没有保存驱动</td><td>重装后没有网络</td><td>pnputil /export-driver 或 DISM /export-driver</td></tr>
+    <tr><td>只靠软件处理 USB Code 43</td><td>白费时间</td><td>先查端口、线缆、供电，做物理检查</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level： 新计算机类的驱动程序计划</h3>
-    <p>刚才，我们收到了同样的电脑：有Windows，但没有互联网. 我们在Flash上有驱动程序文件. 写脚本. 入口：第一行文件的数量 <code>M</code>，然后 <code>M</code> 行<code>papka VEN_xxxx&amp;DEV_yyyy,VEN_…&amp;DEV_…</code>（支持哪些设备）. 然后 <code>N</code> 和第 <code>N</code> 行<code>名称 硬件ID</code>. 每个有问题的设备 （代码≠ 0） 的输入顺序为：</p>
+    <h3>终极关卡：新计算机教室的驱动方案</h3>
+    <p>教研室到了一批相同的电脑，已装好 Windows，但没有网络。U 盘里有驱动文件夹。请编写脚本。输入：第一行是文件夹数量 <code>M</code>，随后是 <code>M</code> 行“<code>papka VEN_xxxx&amp;DEV_yyyy,VEN_…&amp;DEV_…</code>”（文件夹支持哪些设备）。然后是 <code>N</code> 和 <code>N</code> 行“<code>nom HardwareID kod</code>”。对每个问题设备（代码 ≠ 0）按输入顺序处理：</p>
     <ul>
-      <li>代码 22 →<code>名称： 可启用设备</code>;代码为45 →<code>nom: ulanmagan</code>»;</li>
-      <li>其他代码： 从硬件ID<code>VEN_xxxx&amp;DEV_yyyy</code>键 （大写）; 如果它在文件 →<code>nom: pnputil /add-driver D:\Drivers\papka\*.inf /install</code>，否则 →<code>nom: drayver yo‘q (VEN_xxxx&amp;DEV_yyyy)</code>; 如果硬件ID不包含VEN/DEV →<code>名称： 物理检查</code>».</li>
+      <li>代码 22 → “<code>nom: Enable device</code>”；代码 45 → “<code>nom: ulanmagan</code>”；</li>
+      <li>其他代码：从 Hardware ID 中提取键值“<code>VEN_xxxx&amp;DEV_yyyy</code>”（大写）；如果某个文件夹包含它 → “<code>nom: pnputil /add-driver D:\Drivers\papka\*.inf /install</code>”，否则 → “<code>nom: drayver yo‘q (VEN_xxxx&amp;DEV_yyyy)</code>”；如果 Hardware ID 中没有 VEN/DEV → “<code>nom: fizik tekshiruv</code>”。</li>
     </ul>
-    <p>最后<code>Muammoli: K ta</code>». <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="w-py" id="py-3" data-title="驱动程序计划" data-stdin="2\nLAN VEN_10EC&amp;DEV_8168,VEN_10EC&amp;DEV_8125\nChipset VEN_8086&amp;DEV_7AE8\n5\nEthernet PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15 28\nWiFi PCI\VEN_8086&amp;DEV_2725&amp;SUBSYS_00248086 22\nGPU PCI\VEN_10DE&amp;DEV_2487&amp;REV_A1 28\nUSBdisk USB\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\VID_046D&amp;PID_C31C 0" data-rows="20">
+    <p>最后输出“<code>Muammoli: K ta</code>”。 <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-3" data-title="驱动方案" data-stdin="2\nLAN VEN_10EC&amp;DEV_8168,VEN_10EC&amp;DEV_8125\nChipset VEN_8086&amp;DEV_7AE8\n5\nEthernet PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15 28\nWiFi PCI\VEN_8086&amp;DEV_2725&amp;SUBSYS_00248086 22\nGPU PCI\VEN_10DE&amp;DEV_2487&amp;REV_A1 28\nUSBdisk USB\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\VID_046D&amp;PID_C31C 0" data-rows="20">
     <script type="text/plain" class="kod">
 m = int(input())
 # papkalarni o‘qing, keyin qurilmalarni tahlil qiling
@@ -1042,7 +1042,7 @@ print(f"Muammoli: {soni} ta")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"28号码是什么意思？","o":["没有安装设备驱动程序","Qurilma o‘chirilgan","Qurilma ulanmagan","Drayver imzosiz"],"a":0,"e":"这个设备的驱动程序没有安装."},
    {"q":"在更新电脑卡驱动器后，出现了Code 43.","o":["Roll Back Driver","Search automatically","Videokartani almashtirish","重新安装 Windows"],"a":0,"e":"最快的诊断和治疗方法是重置到更新开始时出现的问题."},
    {"q":"在重装之前备份驱动程序的命令？","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"Yoki dism /online /export-driver /destination:D:\\DriversBackup."},
@@ -1054,20 +1054,20 @@ print(f"Muammoli: {soni} ta")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是驱动器，我们为什么需要它？</summary><p>计算机与设备之间的软件：它将计算机命令转换为设备理解的操作.如果不识别设备，就不会运行.</p></details>
-    <details class="qa"><summary>如何在设备管理器中查找和诊断有问题的设备？</summary><p>黄色三角形或箭头符号，其他设备类别; Properties → 设备状态代码; Details → 硬件IDs.</p></details>
-    <details class="qa"><summary>解释硬件ID的结构.</summary><p>总线类型 （PCI，USB，HDAUDIO），VEN/VID 制造商，DEV/PID 设备，SUBSYS 板/OEM，REV 修改.</p></details>
-    <details class="qa"><summary>有哪些安装驱动程序的方法？</summary><p>Windows Update （可选更新），开发者软件包，通过设备管理器从INF文件，pnputil /add-driver，通用软件包.</p></details>
-    <details class="qa"><summary>什么时候使用Roll Back Driver，什么时候不用？</summary><p>如果更新后遇到问题. 按将被禁用，除非你保存了上一个版本 （即初次安装）.</p></details>
-    <details class="qa"><summary>您的设备的最佳驱动程序已经安装了，这意味着什么？</summary><p>Windows 无法在已知来源 （驱动程序存储，Windows Update） 中找到更好的驱动程序. 可能是厂商提供了新的驱动程序，或者当前的驱动程序有问题.</p></details>
-    <details class="qa"><summary>如何安全使用通用驱动程序包？</summary><p>提供可靠的软件包 （例如开源），官方网站，恢复点，只选择需要的设备，拒绝附加程序请求，在设备管理器中检查结果.</p></details>
-    <details class="qa"><summary>如何备份和恢复驱动程序？</summary><p><code>pnputil /export-driver * papka</code> 或根据 <code>dism /online /export-driver /destination:papka</code>;恢复 <code>pnputil /add-driver papka\*.inf /subdirs /install</code>.</p></details>
+    <details class="qa"><summary>什么是驱动程序？它有什么用？</summary><p>它是操作系统与设备之间的程序，把系统指令转换成设备能理解的动作。没有它，设备即使被识别也无法工作。</p></details>
+    <details class="qa"><summary>如何在 Device Manager 中找到问题设备并做出诊断？</summary><p>看黄色三角或箭头标记、Other devices 类别；Properties → Device status 中的代码；Details → Hardware Ids。</p></details>
+    <details class="qa"><summary>解释 Hardware ID 的结构。</summary><p>总线类型（PCI、USB、HDAUDIO），VEN/VID 为厂商，DEV/PID 为设备，SUBSYS 为板卡/OEM，REV 为修订版本。</p></details>
+    <details class="qa"><summary>安装驱动有哪些方法？</summary><p>Windows 更新（可选更新）、厂商安装包、通过 Device Manager 从 INF 文件夹安装、pnputil /add-driver、万能驱动包。</p></details>
+    <details class="qa"><summary>什么时候使用 Roll Back Driver？什么时候它不可用？</summary><p>当更新后出现问题时使用。如果没有保存旧版本（首次安装），该按钮不可用。</p></details>
+    <details class="qa"><summary>提示“The best drivers for your device are already installed”是什么意思？</summary><p>它表示 Windows 在自己掌握的来源（Driver Store、Windows 更新）中没找到更好的驱动。厂商处可能有更新版本，当前驱动也可能有问题。</p></details>
+    <details class="qa"><summary>安全使用万能驱动包有哪些规则？</summary><p>选可信的（如开源的）驱动包、从官网下载、建还原点、只勾选需要的设备、拒绝附带软件、在 Device Manager 中检查结果。</p></details>
+    <details class="qa"><summary>如何备份和恢复驱动？</summary><p><code>pnputil /export-driver * papka</code> 或根据 <code>dism /online /export-driver /destination:papka</code>;恢复 <code>pnputil /add-driver papka\*.inf /subdirs /install</code>.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>PCI Express接口及其后代</b> （4小时）. 在使用驱动程序时看到的 <code>PCI\VEN_…&amp;DEV_…</code> 标识符与PCI/PCI Express设备相关. 请根据您的选择进行主题分析，并附加您计算机上的PCIe设备清单 （设备管理器或HWiNFO）：哪个设备在哪一代和几条线上运行.</p>
+  <p>课程大纲中的自主学习题目：<b>“PCI Express 接口及其各代标准”</b>（4 学时）。你在处理驱动时看到的 <code>PCI\VEN_…&amp;DEV_…</code> 标识符正是属于 PCI/PCI Express 设备。按你编号对应的题目写一篇分析，并附上你电脑中的 PCIe 设备清单（Device Manager 或 HWiNFO）：每个设备工作在哪一代、使用几条通道。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["PCIe 代： 每个代的线路传输变化 （表和图）.",
    "PCIe线路 （x1，x4，x8，x16）：不同插槽大小和电源线数.",
@@ -1083,24 +1083,24 @@ print(f"Muammoli: {soni} ta")
    "如何识别PCIe设备的当前代和系列 （GPU-Z，HWiNFO，Device Manager）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>内容准确明确，来源可靠</td><td>2</td></tr>
-    <tr><td>您的计算机上的 PCIe 设备列表 （代，行，硬件ID）</td><td>1</td></tr>
-    <tr><td>用表或图形解释</td><td>1</td></tr>
-    <tr><td>服务实践的结论</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>主题阐述正确、准确，来源可靠</td><td>2</td></tr>
+    <tr><td>本人电脑的 PCIe 设备清单（代数、通道数、Hardware ID）</td><td>1</td></tr>
+    <tr><td>配有表格或示意图说明</td><td>1</td></tr>
+    <tr><td>对维修实践的结论</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>代码密钥</b>22 启动，28 没有驱动器，43 设备出现故障，10 无法启动.</div>
-    <div><b>硬件标识</b>通过 VEN/DEV 来搜索： 8086 英特尔，10DE NVIDIA，1002 AMD，10EC Realtek.</div>
-    <div><b>五种方法</b>Windows 更新，开发者软件包，INF文件，pnputil，通用软件包.</div>
-    <div><b>返回时间</b>对于更新后的问题，这是第一个解决方案.</div>
-    <div><b>清洁重置</b>卸载 + 试图删除驱动程序 → 扫描硬件更改</div>
-    <div><b>备份时间</b>在重新安装之前使用pnputil /export-driver ，以避免失去网络.</div>
-    <div><b>安全性</b>没有恢复点，官方消息来源或未知更新.</div>
+    <div><b>代码就是钥匙</b>22：启用设备；28：没有驱动；43：设备报告错误；10：无法启动。</div>
+    <div><b>Hardware ID</b>按 VEN/DEV 查找：8086 为 Intel，10DE 为 NVIDIA，1002 为 AMD，10EC 为 Realtek。</div>
+    <div><b>五种方法</b>Windows 更新、厂商安装包、INF 文件夹、pnputil、万能驱动包。</div>
+    <div><b>Roll Back</b>解决更新后问题的首选办法。</div>
+    <div><b>彻底重装驱动</b>Uninstall + “Attempt to remove the driver” → Scan for hardware changes。</div>
+    <div><b>备份</b>重装前执行 pnputil /export-driver，以免上不了网。</div>
+    <div><b>安全</b>建还原点、用官方来源、不用不明的“updater”。</div>
   </div>
 </section>
 <section class="final" id="natija">

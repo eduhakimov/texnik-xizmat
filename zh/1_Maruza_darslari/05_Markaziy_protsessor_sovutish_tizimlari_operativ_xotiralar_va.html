@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ktx", "title": "中央处理器（CPU）、冷却系统、内存（RAM）及散热问题的排除", "lead": "炎热的夏日里，渲染时笔记本像“即将起飞的飞机”一样轰鸣，随后变慢、关机。这场景熟悉吧？本课你将认识电脑的“心脏”——处理器、它的“短期记忆”——内存，以及让它们存活的散热系统。你将学会读处理器参数，了解散热类型和温度监控、RAM的工作原理与诊断，在散热模拟器中做实验，并解开双通道内存拼图。", "duration": "2 个学时（80 分钟）", "goals": ["你能够说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）", "你能够说明风冷和液冷的类型，以及导热介质和机箱风道的作用", "你能够用软件监控处理器温度，并识别降频（throttling）的迹象", "你能够区分内存的工作原理、DDR 各代、频率、时序和通道", "你能够把内存条装到双通道模式所需的正确插槽，并诊断内存", "你能够找出过热的原因，并逐步排除"], "plan": ["中央处理器的结构、任务和主要技术指标", "冷却系统的类型及处理器温度的控制", "内存的结构、工作原理及其技术状态的诊断", "计算机组件过热的原因及散热问题的排除"], "file": "05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ktx", "title": "中央处理器（CPU）、冷却系统、内存（RAM）及散热问题的排除", "lead": "炎热的夏日里，渲染时笔记本像“即将起飞的飞机”一样轰鸣，随后变慢、关机。这场景熟悉吧？本课你将认识电脑的“心脏”——处理器、它的“短期记忆”——内存，以及让它们存活的散热系统。你将学会读处理器参数，了解散热类型和温度监控、RAM的工作原理与诊断，在散热模拟器中做实验，并解开双通道内存拼图。", "duration": "2 个学时（80 分钟）", "goals": ["说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）", "说明风冷和液冷的类型，以及导热介质和机箱风道的作用", "用软件监控处理器温度，并识别降频（throttling）的迹象", "区分内存的工作原理、DDR 各代、频率、时序和通道", "把内存条装到双通道模式所需的正确插槽，并诊断内存", "找出过热的原因，并逐步排除"], "plan": ["中央处理器的结构、任务和主要技术指标", "冷却系统的类型及处理器温度的控制", "内存的结构、工作原理及其技术状态的诊断", "计算机组件过热的原因及散热问题的排除"], "file": "05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -637,12 +637,12 @@ code{color:var(--accent)}
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 5</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修台</span>
-    <span class="chip">⚡ 头脑冷静，处理器飞快</span>
+    <span class="chip">:ik-asbob: <b>诊断模拟器</b> · 维修工作台</span>
+    <span class="chip">⚡ 头脑冷静，处理器才快</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）</li><li>你能够说明风冷和液冷的类型，以及导热介质和机箱风道的作用</li><li>你能够用软件监控处理器温度，并识别降频（throttling）的迹象</li><li>你能够区分内存的工作原理、DDR 各代、频率、时序和通道</li><li>你能够把内存条装到双通道模式所需的正确插槽，并诊断内存</li><li>你能够找出过热的原因，并逐步排除</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>中央处理器的结构、任务和主要技术指标</li><li>冷却系统的类型及处理器温度的控制</li><li>内存的结构、工作原理及其技术状态的诊断</li><li>计算机组件过热的原因及散热问题的排除</li></ol></div></div><div class="pyto"><p>在热模拟器中先改变一个参数，再改变另一个——还记得“一次只改一处”的原则吗？这样你就能清楚看到每个因素对温度的影响有多大。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）</li><li>说明风冷和液冷的类型，以及导热介质和机箱风道的作用</li><li>用软件监控处理器温度，并识别降频（throttling）的迹象</li><li>区分内存的工作原理、DDR 各代、频率、时序和通道</li><li>把内存条装到双通道模式所需的正确插槽，并诊断内存</li><li>找出过热的原因，并逐步排除</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>中央处理器的结构、任务和主要技术指标</li><li>冷却系统的类型及处理器温度的控制</li><li>内存的结构、工作原理及其技术状态的诊断</li><li>计算机组件过热的原因及散热问题的排除</li></ol></div></div><div class="pyto"><p>在热模拟器中先改变一个参数，再改变另一个——还记得“一次只改一处”的原则吗？这样你就能清楚看到每个因素对温度的影响有多大。</p></div></section>
 <style>
   .m05-svg text{font-family:var(--f-body)} .m05-svg .t{fill:var(--text)} .m05-svg .m{fill:var(--muted)}
   .m05-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent)}
@@ -675,7 +675,7 @@ code{color:var(--accent)}
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先试着自己回想这个术语的含义，再点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"核心与线程（core, thread）","d":"Yadro — mustaqil hisoblash bloki. Oqim — yadro bir vaqtda bajara oladigan buyruqlar ketma-ketligi; SMT/Hyper-Threading bitta yadroda ikki oqimga imkon beradi."},
    {"t":"时钟频率（clock）","d":"处理器的运行速度，单位为 GHz。分为基础频率（base）和自动提升的频率（boost/turbo）。"},
@@ -741,7 +741,7 @@ code{color:var(--accent)}
         <rect x="10" y="40" width="110" height="56" rx="10" fill="rgba(251,113,133,.2)" stroke="#FB7185"/><text class="t" x="65" y="66" font-weight="700">晶体</text><text class="m" x="65" y="84" font-size="11">热源</text>
         <rect x="150" y="40" width="110" height="56" rx="10" fill="rgba(250,204,21,.16)" stroke="#FACC15"/><text class="t" x="205" y="66" font-weight="700">顶盖（IHS）</text>
         <rect x="290" y="40" width="110" height="56" rx="10" fill="rgba(250,204,21,.16)" stroke="#FACC15"/><text class="t" x="345" y="66" font-weight="700">导热硅脂</text><text class="m" x="345" y="84" font-size="11">薄薄一层</text>
-        <rect x="430" y="40" width="130" height="56" rx="10" fill="rgba(96,165,250,.16)" stroke="#60A5FA"/><text class="t" x="495" y="62" font-weight="700">散热器</text><text class="m" x="495" y="80" font-size="11">热管</text>
+        <rect x="430" y="40" width="130" height="56" rx="10" fill="rgba(96,165,250,.16)" stroke="#60A5FA"/><text class="t" x="495" y="62" font-weight="700">散热片</text><text class="m" x="495" y="80" font-size="11">热管</text>
         <rect x="590" y="40" width="120" height="56" rx="10" fill="rgba(74,222,128,.16)" stroke="#4ADE80"/><text class="t" x="650" y="62" font-weight="700">气流</text><text class="m" x="650" y="80" font-size="11">排出机箱</text>
       </g>
       <g stroke="#FB7185" stroke-width="3"><path d="M120 68 L150 68 M260 68 L290 68 M400 68 L430 68 M560 68 L590 68"/></g>
@@ -772,7 +772,7 @@ code{color:var(--accent)}
 
   <h3>温度监控</h3>
   <div class="table-wrap"><div class="cap">表 5.3. 监控工具</div>
-  <table><thead><tr><th>工具</th><th>显示什么</th></tr></thead><tbody>
+  <table><thead><tr><th>工具</th><th>显示内容</th></tr></thead><tbody>
     <tr><td>BIOS/UEFI（PC Health / H/W Monitor）</td><td>待机温度、风扇转速；设置风扇曲线</td></tr>
     <tr><td>Core Temp</td><td>每个核心的温度、距 Tjmax 的差距、负载</td></tr>
     <tr><td>HWiNFO</td><td>所有传感器、当前/最小/最大值、降频标志、日志记录</td></tr>
@@ -857,7 +857,7 @@ code{color:var(--accent)}
     <tr><td>DDR4</td><td>1,2 V</td><td>多年来的主流标准</td><td>大量在用的计算机</td></tr>
     <tr><td>DDR5</td><td>1.1 V</td><td>内存条上带电压管理（PMIC），每条有两个独立的 32 位子通道，频率更高</td><td>现代平台</td></tr>
   </tbody></table></div>
-  <p>各代<b>互不兼容</b>：防呆缺口（key notch）位置不同。台式机使用长的 <b>DIMM</b>，笔记本使用短的 <b>SO-DIMM</b>。</p>
+  <p>各代内存<b>互不兼容</b>：防呆缺口（key notch）位置不同。台式机使用较长的 <b>DIMM</b> 模块，笔记本使用较短的 <b>SO-DIMM</b> 模块。</p>
 
   <h3>基本参数</h3>
   <div class="table-wrap"><div class="cap">表 5.5. 内存参数</div>
@@ -870,7 +870,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <h3>谜题：把内存条装到正确的插槽</h3>
-  <p>许多主板上的 4 个插槽按离处理器由远及近标为 <b>A1, A2, B1, B2</b>。对于两条内存，手册里常推荐 <b>A2 和 B2</b>（每个通道一条）。点击插槽可插入或取出内存条，然后检查。请务必查看具体主板的手册！</p>
+  <p>许多主板上的 4 个插槽按离处理器由近到远依次标为 <b>A1、A2、B1、B2</b>。插两条内存时，说明书通常推荐 <b>A2 和 B2</b>（每个通道一条）。点击插槽插入或取下模块，然后检查。一定要查看具体主板的说明书！</p>
   <div class="card" id="m05-ram">
     <div class="row"><span class="m05-task"></span><span class="m05-tag" style="margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted)"></span></div>
     <div class="m05-board" style="margin-top:10px">
@@ -1044,7 +1044,7 @@ code{color:var(--accent)}
   ["你自己计算机的处理器“身份证”：所有主要参数及其含义（附 CPU-Z 截图）。","处理器温度监控：待机、10 分钟负载及结果分析（Core Temp/HWiNFO）。","风冷散热器：box、塔式、低矮型——结构、优缺点。","AIO 与定制水冷：结构、维护与风险。","导热介质：硅脂、导热垫、液态金属——对比表与使用规则。","机箱风道：你自己计算机的示意图与改进建议。","DDR3、DDR4、DDR5：电压、速度、特点对比表。","内存频率、时序与 XMP/EXPO 配置：它们影响什么？","双通道模式：你自己主板（或所选型号）手册中的插槽建议与示意图。","用 MemTest86 检测内存的操作指南（从制作 U 盘到读取结果）。","防止笔记本过热：给用户的 10 条实用建议及理由。","“夏季预防”：为计算机教室制定过热预防计划。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>技术数据正确，测量结果有截图或表格佐证</td><td>2</td></tr>
     <tr><td>结果与正常范围对照并解读正确</td><td>1</td></tr>
     <tr><td>维护方面的实用建议有依据</td><td>1</td></tr>
@@ -1055,12 +1055,12 @@ code{color:var(--accent)}
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>处理器</b>核心、缓存、内存控制器、核显；“身份证”——插槽、频率、TDP、Tjmax。</div>
+    <div><b>处理器</b>核心、缓存、内存控制器、集成显卡；其“身份证”是插座、频率、TDP、Tjmax。</div>
     <div><b>热量路径</b>晶片 → 顶盖 → 硅脂 → 散热器 → 空气：最薄弱的一环决定温度。</div>
-    <div><b>散热</b>被动、box、塔式、AIO、定制回路——各有各的维护方式。</div>
+    <div><b>散热</b>被动散热、盒装散热器、塔式、一体式水冷（AIO）、分体水冷——各有各的维护方式。</div>
     <div><b>监控</b>Core Temp、HWiNFO、BIOS；在负载下测量，留意降频。</div>
     <div><b>内存</b>DRAM 与刷新；DDR 各代不兼容；容量、MT/s、时序、配置。</div>
-    <div><b>通道</b>内存条按手册安装（常为 A2 + B2）——双通道模式。</div>
+    <div><b>通道</b>按说明书插内存（通常是 A2 + B2）即可启用双通道模式。</div>
     <div><b>诊断</b>CPU-Z、mdsched、MemTest86、逐条测试、关闭配置。</div>
     <div><b>过热</b>灰尘、硅脂、风扇、安装、风道——测量、清理、再测量。</div>
   </div>

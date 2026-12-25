@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "laboratoriya", "num": 21, "prog": "ktx", "title": "Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)", "lead": "The final lab is the full cycle of real service work: <b>order (ticket) → interview → diagnostics → diagnosis → repair plan → retest → report</b>. You link the tools learned over the whole semester into one chain: sensors with HWiNFO, disk health with CrystalDiskInfo, a stress test with OCCT. Two “client” computers are waiting for you, and you must back every decision with evidence.", "duration": "2 academic hours (80 minutes)", "goals": ["You can take a complaint, ask diagnostic questions and fill in the service card.", "You can analyze HWiNFO, CrystalDiskInfo and OCCT together to detect multiple failures at once.", "can read S.M.A.R.T. attributes (Reallocated, Pending, Uncorrectable, CRC, NVMe Percentage Used and others)", "You can tell from the OCCT stress test that there are problems with the CPU, memory and power supply.", "You can save the repair plan in the correct sequence (save data first)", "You can confirm the result with a post-repair retest and issue a service report for the customer"], "plan": ["Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)"], "file": "21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "laboratoriya", "num": 21, "prog": "ktx", "title": "Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)", "lead": "The final lab is the full cycle of real service work: <b>order (ticket) → interview → diagnostics → diagnosis → repair plan → retest → report</b>. You link the tools learned over the whole semester into one chain: sensors with HWiNFO, disk health with CrystalDiskInfo, a stress test with OCCT. Two “client” computers are waiting for you, and you must back every decision with evidence.", "duration": "2 academic hours (80 minutes)", "goals": ["take in a client's complaint, ask the questions needed for diagnostics and fill in a service card", "analyse HWiNFO, CrystalDiskInfo and OCCT results together and identify several faults at once", "read S.M.A.R.T. attributes (Reallocated, Pending, Uncorrectable, CRC, NVMe Percentage Used and others)", "tell processor, memory and power supply problems apart from OCCT stress-test results", "draw up a repair plan in the right order (saving the data first)", "confirm the result by retesting after the repair and prepare a service report for the client"], "plan": ["Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)"], "file": "21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -642,32 +642,32 @@ code{color:var(--accent)}
   </div>
   <div class="num">21</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can take a complaint, ask diagnostic questions and fill in the service card.</li><li>You can analyze HWiNFO, CrystalDiskInfo and OCCT together to detect multiple failures at once.</li><li>can read S.M.A.R.T. attributes (Reallocated, Pending, Uncorrectable, CRC, NVMe Percentage Used and others)</li><li>You can tell from the OCCT stress test that there are problems with the CPU, memory and power supply.</li><li>You can save the repair plan in the correct sequence (save data first)</li><li>You can confirm the result with a post-repair retest and issue a service report for the customer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)</li></ol></div></div><div class="pyto"><p>The three golden rules of the service master are: <b>1) customer data first</b> (if disk is suspicious, backup first); <b>2) one sign not one cause</b> (one computer may have two or three failures); <b>3) not available without re-testing</b>.</p></div></section>
-<div class="hook"><b class="q">If the client says, "My computer is shutting down", what are the possible causes?</b><p>Curiosity, power supply, memory, motherboard, driver, even malware -- all give the same signal. <b>systemic</b> And that's exactly how you work today -- like a maintenance worker in an actual service center in Andijan.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>take in a client's complaint, ask the questions needed for diagnostics and fill in a service card</li><li>analyse HWiNFO, CrystalDiskInfo and OCCT results together and identify several faults at once</li><li>read S.M.A.R.T. attributes (Reallocated, Pending, Uncorrectable, CRC, NVMe Percentage Used and others)</li><li>tell processor, memory and power supply problems apart from OCCT stress-test results</li><li>draw up a repair plan in the right order (saving the data first)</li><li>confirm the result by retesting after the repair and prepare a service report for the client</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)</li></ol></div></div><div class="pyto"><p>A service technician's three golden rules: <b>1) the client's data comes first</b> (if the disk is suspect, back up first); <b>2) one symptom does not mean one cause</b> (one computer can have two or three faults); <b>3) there is no “ready” without a retest</b>.</p></div></section>
+<div class="hook"><b class="q">If a client says “the computer keeps shutting down”, how many causes can there be?</b><p>Overheating, the power supply, memory, the motherboard, a driver, even malware all give the same symptom. An inexperienced technician fixes the first guess and returns the computer; a week later the client is back. An experienced one works <b>systematically</b>: an interview, measurements, several independent tests, an evidence-based diagnosis, a planned repair and a retest. Today you will work exactly like that, like the technician on duty at a real service centre in Andijan.</p></div>
 
 <section class="sec" data-toc="About the lab" data-sub="Instructions">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Complete the process of complex maintenance of the computer: to acquire the skills of accepting orders, conducting hardware diagnostics using HWiNFO, CrystalDiskInfo and OCCT, identifying failures and justifying their cause, drawing up and executing a repair plan, confirming the result with retesting and preparing a service report.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A laboratory computer (or a nosoz stand prepared by the teacher); HWiNFO, CrystalDiskInfo, OCCT (free version), optional CrystalDiskMark, MemTest86; Task Manager, Windows Security; an external disk (for backup); a set of postcards, an anti-static bracelet, compressed air, thermopasta; the form of a service card; This page is a service workplace simulator.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skill of carrying out the full comprehensive maintenance process for a computer: taking in an order, performing hardware diagnostics with HWiNFO, CrystalDiskInfo and OCCT, identifying faults and justifying their causes, drawing up and carrying out a repair plan, confirming the result by retesting and preparing a service report.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A laboratory computer (or a “faulty” test bench prepared by the teacher); HWiNFO, CrystalDiskInfo, OCCT (free version), optionally CrystalDiskMark and MemTest86; Task Manager, Windows Security; an external disk (for backup); a screwdriver set, an antistatic wrist strap, compressed air, thermal paste; a service card form; the “Service workbench” simulator on this page.</p></div>
   </div>
-  <div class="callout warn"><b>Security equipment.</b> If the disk health is questionable (CrystalDiskInfo Caution or Bad), <b>do not run any hard test or fix commands</b> first transfer the data to another carrier: each additional read/write may worsen the disk's condition. Perform an OCCT stress test with temperature and voltage monitoring; stop the test immediately if the temperature reaches a dangerous level or the system becomes unstable. Do not open the inside of the power supply (PSU). Before replacing components, please disconnect the computer from the network and take anti-static measures. Viewing, copying or distribution of client's personal files is prohibited only as agreed upon in the order.</div>
+  <div class="callout warn"><b>Safety rules.</b> If the health of a disk is suspect (CrystalDiskInfo shows “Caution” or “Bad”), <b>do not run any heavy tests or “repair” commands</b>: first copy the data to other media, since every extra read/write can make the disk worse. Run the OCCT stress test while watching temperature and voltage; if the temperature reaches a dangerous level or the system becomes unstable, stop the test immediately. Do not open the power supply (PSU). Before replacing components, unplug the computer and take antistatic precautions. Viewing, copying or distributing the client's personal files is forbidden; do only the work agreed in the order.</div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Theoretical note: reading the steps of the service process, S.M.A.R.T., and OCCT results (10 minutes).</li>
-    <li>Complete the admission form on a real computer (or stand) and perform the diagnostic sequence (example tasks 13).</li>
-    <li>Run two orders from ticket to report in the Service Workplace simulator.</li>
+    <li>Theory note: stages of the service process, reading S.M.A.R.T. and OCCT results (10 minutes).</li>
+    <li>On a real computer (or test bench), fill in the intake form and carry out the diagnostic sequence (sample tasks 1–3).</li>
+    <li>In the “Service workbench” simulator, take two orders from ticket to report.</li>
     <li>Complete the independent assignments and the Boss level.</li>
-    <li>Answer the reinforcement questions, send a service report to the class post on Discord.</li>
+    <li>Answer the reinforcement questions and send your service report to the lesson post on Discord.</li>
   </ol>
-  <h3>Form of report (service report)</h3>
+  <h3>Report form (service report)</h3>
   <ul class="checklist">
-    <li data-pts="1">Service card: ticket number, date, device, customer complaint (in their own words), status at reception and answers to questions</li>
-    <li data-pts="2">Diagnostics: HWiNFO (temperature, frequency, throttling, voltages in the load), CrystalDiskInfo (Health Status and key attributes), OCCT (type of test, duration, errors) with screenshots</li>
-    <li data-pts="1">Diagnosis: each identified malfunction and its symptom (indicator)</li>
-    <li data-pts="1">Repair plan and sequence of work performed (first step justified)</li>
-    <li data-pts="1">Results of the retest (previous/next table)</li>
-    <li data-pts="1">Recommendations to the customer and two order reports in the simulator</li>
+    <li data-pts="1">Service card: ticket number, date, device, the client's complaint (in their own words), condition at intake and answers to the questions</li>
+    <li data-pts="2">Diagnostics: HWiNFO (temperature, frequency, throttling, voltages under load), CrystalDiskInfo (Health Status and key attributes), OCCT (test type, duration, errors), with screenshots</li>
+    <li data-pts="1">Diagnosis: every fault found and the evidence for it (which indicator)</li>
+    <li data-pts="1">Repair plan and the sequence of work performed (with the first step justified)</li>
+    <li data-pts="1">Retest results (“before/after” table)</li>
+    <li data-pts="1">Recommendations for the client and reports on the two orders in the simulator</li>
   </ul>
 </section>
 
@@ -690,42 +690,42 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>In lecture 15, you theorized about modernization and complex diagnostics; in labs 7, 8, 15 and 20, you worked separately with CrystalDiskInfo, OCCT and HWiNFO.</p>
+  <p>In Lecture 15 you looked at upgrading and comprehensive diagnostics in theory; in Lab works 7, 8, 15 and 20 you worked separately with CrystalDiskInfo, OCCT and HWiNFO. Now we combine them into a single process.</p>
   <figure class="fig">
     <svg viewBox="0 0 760 120" role="img" aria-label="Stages of the service process" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="11" text-anchor="middle">
         <g fill="rgba(74,222,128,.14)" stroke="#4ADE80"><rect x="5" y="30" width="110" height="50" rx="10"/><rect x="130" y="30" width="110" height="50" rx="10"/><rect x="255" y="30" width="110" height="50" rx="10"/><rect x="380" y="30" width="110" height="50" rx="10"/><rect x="505" y="30" width="110" height="50" rx="10"/><rect x="630" y="30" width="125" height="50" rx="10"/></g>
-        <g fill="currentColor"><text x="60" y="52">1 . Acceptance</text><text x="60" y="68" opacity=".7">ticket, questions</text>
-        <text x="185" y="52">2 See also</text><text x="185" y="68" opacity=".7">outside, inside</text>
-        <text x="310" y="52">3 . Diagnostic and</text><text x="310" y="68" opacity=".7">HWiNFO·CDI·OCCT</text>
-        <text x="435" y="52">4 . Diagnosis of</text><text x="435" y="68" opacity=".7">dalillar</text>
-        <text x="560" y="52">5 . Repair work</text><text x="560" y="68" opacity=".7">plan, agreement</text>
-        <text x="692" y="52">6 Test and report</text><text x="692" y="68" opacity=".7">before / after</text></g>
+        <g fill="currentColor"><text x="60" y="52">1. Intake</text><text x="60" y="68" opacity=".7">ticket, questions</text>
+        <text x="185" y="52">2. Inspection</text><text x="185" y="68" opacity=".7">external, internal</text>
+        <text x="310" y="52">3. Diagnostics</text><text x="310" y="68" opacity=".7">HWiNFO·CDI·OCCT</text>
+        <text x="435" y="52">4. Diagnosis</text><text x="435" y="68" opacity=".7">dalillar</text>
+        <text x="560" y="52">5. Repair</text><text x="560" y="68" opacity=".7">plan, approval</text>
+        <text x="692" y="52">6. Test+report</text><text x="692" y="68" opacity=".7">before/after</text></g>
         <g stroke="#FACC15" stroke-width="2"><line x1="115" y1="55" x2="130" y2="55"/><line x1="240" y1="55" x2="255" y2="55"/><line x1="365" y1="55" x2="380" y2="55"/><line x1="490" y1="55" x2="505" y2="55"/><line x1="615" y1="55" x2="630" y2="55"/></g>
-        <text x="380" y="105" fill="currentColor" opacity=".75">If the disk is suspicious Prioritize saving data even before step 3!</text>
+        <text x="380" y="105" fill="currentColor" opacity=".75">If the disk is suspect, saving the data takes priority even before stage 3!</text>
       </g>
     </svg>
-    <figcaption>Fig. 21.1 Process of complex maintenance</figcaption>
+    <figcaption>Figure 21.1. The comprehensive maintenance process</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 21.1 CrystalDiskInfo: basic attributes and explanations</div>
-  <table><thead><tr><th>ID</th><th>Attribute</th><th>What the Raw value represents</th><th>Warning sign</th></tr></thead><tbody>
-    <tr><td>05</td><td>Reallocated Sectors Count</td><td>redistributed bad sectors</td><td>&gt; 0 and growing</td></tr>
-    <tr><td>C5</td><td>Current Pending Sector</td><td>unsettled sectors</td><td>&gt; 0</td></tr>
-    <tr><td>C6</td><td>Uncorrectable Sector Count</td><td>uncorrected errors</td><td>&gt; 0</td></tr>
-    <tr><td>C7</td><td>UltraDMA CRC Error Count is</td><td>transmission failure (cable / connector)</td><td>replace the cable if it grows</td></tr>
-    <tr><td>09 / 0C</td><td>Power-On Hours / Power Cycle Count</td><td>number of hours worked / burns</td><td>disc age information</td></tr>
-    <tr><td>NVMe</td><td>Percentage used, available spare, media and data integrity errors, critical warning</td><td>resource consumption, backup blocks, data errors and warnings</td><td>Percentage Used high; Integrity Errors &gt; 0; Critical Warning ≠ 0</td></tr>
+  <div class="table-wrap"><div class="cap">Table 21.1. CrystalDiskInfo: key attributes and their interpretation</div>
+  <table><thead><tr><th>ID</th><th>Attribute</th><th>What the Raw value means</th><th>Warning sign</th></tr></thead><tbody>
+    <tr><td>05</td><td>Reallocated Sectors Count</td><td>reallocated bad sectors</td><td>&gt; 0 and rising</td></tr>
+    <tr><td>C5</td><td>Current Pending Sector Count</td><td>unstable sectors that could not be read</td><td>&gt; 0</td></tr>
+    <tr><td>C6</td><td>Uncorrectable Sector Count</td><td>uncorrectable errors</td><td>&gt; 0</td></tr>
+    <tr><td>C7</td><td>UltraDMA CRC Error Count</td><td>transfer errors (cable/connector)</td><td>if it keeps rising, replace the cable</td></tr>
+    <tr><td>09 / 0C</td><td>Power-On Hours / Power Cycle Count</td><td>hours of operation / number of power-ons</td><td>information about the disk's age</td></tr>
+    <tr><td>NVMe</td><td>Percentage Used, Available Spare, Media and Data Integrity Errors, Critical Warning</td><td>wear, spare blocks, data errors, warnings</td><td>high Percentage Used; Integrity Errors &gt; 0; Critical Warning ≠ 0</td></tr>
   </tbody></table></div>
-  <p>CrystalDiskInfo is the general state <b>Health status</b> is displayed with: <b>Good to go</b> (blue), <b>Caution</b> (yellow), <b>The Bad</b> (red), <b>Unknown ...</b> (color). SSDs also have a percentage next to the status. raw values are in default <b>sixteen</b> And then you have a hex, and it's going to look like: <code>000000000030</code> = 48.</p>
-  <div class="table-wrap"><div class="cap">Table 21.2 - From the OCCT result to the diagnosis</div>
+  <p>CrystalDiskInfo shows the overall condition with <b>Health Status</b>: <b>Good</b> (blue), <b>Caution</b> (yellow), <b>Bad</b> (red), <b>Unknown</b> (grey). SSDs also show a percentage next to the status. By default Raw values are displayed in <b>hexadecimal</b> (hex) form: for example, <code>000000000030</code> = 48.</p>
+  <div class="table-wrap"><div class="cap">Table 21.2. From OCCT result to diagnosis</div>
   <table><thead><tr><th>Following</th><th>Probable cause</th></tr></thead><tbody>
-    <tr><td>Calculation errors in the CPU test, temperature is normalized</td><td>processor/plate voltage is unstable, overclocking</td></tr>
-    <tr><td>Error in memory testing</td><td>The RAM module, the XMP/EXPO profile settings, and the slot connector</td></tr>
-    <tr><td>In a power test, the computer suddenly shuts down/recharges, +12V drops significantly</td><td>power source is not supporting the load (power insufficient or worn out)</td></tr>
-    <tr><td>In any test, the temperature reaches and drops frequently</td><td>cooling (laboratory 15)</td></tr>
-    <tr><td>Artifacts or errors in the 3D/VRAM test</td><td>video card (GPU or its memory), its cooling</td></tr>
+    <tr><td>calculation errors in the CPU test, temperature normal</td><td>unstable processor/motherboard voltage, excessive overclocking</td></tr>
+    <tr><td>errors in the Memory test</td><td>a RAM module, XMP/EXPO profile settings, slot contact</td></tr>
+    <tr><td>in the Power test the computer suddenly shuts down/restarts and +12V drops noticeably</td><td>the power supply cannot carry the load (insufficient wattage or worn out)</td></tr>
+    <tr><td>in any test the temperature hits the limit and the frequency drops</td><td>cooling (Lab work 15)</td></tr>
+    <tr><td>artefacts or errors in the 3D/VRAM test</td><td>the graphics card (GPU or its memory), its cooling</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>Note that:</b> The voltages shown by HWiNFO and OCCT are derived from the plate sensors, and are approximate. A professional approach is to test this with a multimeter or replace it with a specific sound power source if +12V 11.2V is indicated in the program.</div>
+  <div class="callout info"><b>Note:</b> the voltages shown by HWiNFO and OCCT are read from motherboard sensors and are approximate. If a program shows +12V as 11.2 V, the professional approach is to confirm it with a multimeter or by testing with a known-good power supply.</div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
   [{"s":"If CrystalDiskInfo shows Caution, the first thing to do is treat the disk with chkdsk /r.","a":false,"e":"Heavy checks can cause a corrupted disk to fail faster. The first step is to move the data."},
    {"s":"UltraDMA CRC errors are often related to a SATA cable or connector.","a":true,"e":"The problem was solved when the attribute stopped growing after replacing the cable."},
@@ -735,26 +735,26 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Complex service" data-sub="Topic 21.1">
+<section class="sec" data-toc="Comprehensive service" data-sub="Topic 21.1">
   <h2>Comprehensive Maintenance: Diagnosing a Computer, Identifying and Eliminating a Malfunction. (Using the HWiNFO, CrystalDiskInfo and OCCT Programs as an Example)</h2>
-  <p class="lead-p">We run the diagnostic sequence on a real computer, then we close two customer orders in a simulator.</p>
+  <p class="lead-p">First we carry out the diagnostic sequence on a real computer, then we fully close two client orders in the simulator.</p>
 
-  <h3>Sample assignment 1 . Receipt and inspection</h3>
+  <h3>Sample task 1. Intake and external inspection</h3>
   <ol class="steps">
-    <li><div class="st-title">Open the ticket</div><p>Number, date, customer (conditional in the laboratory ), type and model of device, serial number, completion (charger, bag). <b>with the client ' s words</b> Write it down.</p></li>
-    <li><div class="st-title">Give Questions</div><p>Since when? under what conditions (charging, heating, ignition)? recent changes (new software, driver, crash, fluidity)? sound, smell, error messages? <b>Are there important data and backup?</b> Do you need a password/login (as agreed)?</p></li>
-    <li><div class="st-title">External Views</div><p>Whether the housing and connectors are damaged, whether there is dust in the air vents, a swollen battery mark (the laptop housing is raised), the sound of the fan.</p></li>
-    <li><div class="st-title">Agreement</div><p>The duration of the diagnosis and the limit on what can be done with the client's consent (for example, call before replacement part) are written to the card.</p></li>
+    <li><div class="st-title">Open a ticket</div><p>Number, date, client (fictitious in the laboratory), device type and model, serial number, what comes with it (charger, bag). Write the complaint <b>in the client's own words</b>.</p></li>
+    <li><div class="st-title">Ask questions</div><p>Since when? Under what conditions (load, heat, at power-on)? Recent changes (new program, driver, a fall, liquid)? Sounds, smells, error messages? <b>Is there important data, and is there a backup?</b> Is a password/sign-in needed (by agreement)?</p></li>
+    <li><div class="st-title">External inspection</div><p>Are the case and connectors damaged, are the vents dusty, is there any sign of a swollen battery (a raised laptop casing), what does the fan sound like? Record your findings with photos.</p></li>
+    <li><div class="st-title">Agreement</div><p>The diagnostic time frame and the limit of work to be done with the client's consent (for example, “we call before replacing any part”) are written on the card.</p></li>
   </ol>
 
-  <h3>Sample assignment 2 . Diagnostic sequence</h3>
+  <h3>Sample task 2. The diagnostic sequence</h3>
   <ol class="steps">
-    <li><div class="st-title">CrystalDiskInfo first</div><p>Changing the Disk Status <b>the first</b> check: it's lightweight and won't load the disk. Health Status, Temperature, Power On Hours, and 05, C5, C6, C7 (or NVMe attributes) for each disk. If Caution/Bad then go to save immediately, leaving heavy testing for later.</p></li>
-    <li><div class="st-title">HWiNFO idle</div><p>Sensors-only: idle temperature, voltages, fans. Click reset and leave the window open it will collect Max/Min values during OCCT.</p></li>
-    <li><div class="st-title">OCCT step by step</div><p>Short first <b>CPU</b> test (1015 minutes), then <b>The Memory</b>, then (if necessary) <b>3D</b> and lastly the heaviest <b>The Power</b> test. After each, write down the number of errors, maximum temperature and minimum voltage. If a test finds an error, OCCT will record it (pausing the test depending on configuration).</p></li>
-    <li><div class="st-title">Merge the results</div><p>For each discovery: which tool, what indicator, what value and criteria differ.</p></li>
+    <li><div class="st-title">CrystalDiskInfo first</div><p>Check the disk condition <b>first</b>: it is lightweight and puts no load on the disk. For each disk record Health Status, temperature, Power On Hours and 05, C5, C6, C7 (or the NVMe attributes). If it is “Caution/Bad”, go straight to saving the data and leave the heavy tests for later.</p></li>
+    <li><div class="st-title">HWiNFO at idle</div><p>Sensors-only: idle temperature, voltages, fans. Press Reset and leave the window open: it collects the Max/Min values during OCCT.</p></li>
+    <li><div class="st-title">OCCT step by step</div><p>First a short <b>CPU</b> test (10–15 minutes), then <b>Memory</b>, then (if needed) <b>3D</b> and finally the heaviest, the <b>Power</b> test. After each one write down the number of errors, the maximum temperature and the minimum voltage. If a test finds an error, OCCT records it (and stops the test, depending on the settings).</p></li>
+    <li><div class="st-title">Combine the results</div><p>For every finding: which tool, which indicator, what value and how it differs from the norm. So as not to assign a single cause to a single symptom, analyse all the tests to the end.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>CrystalDiskInfo sample layout (simplified)</span></div><pre>Health Status : Caution                    Temperature : 41 °C
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>CrystalDiskInfo — sample view (simplified)</span></div><pre>Health Status : Caution                    Temperature : 41 °C
 Interface     : Serial ATA   Transfer Mode : SATA/600 | SATA/600
 Power On Hours: 21384 hours  Power On Count: 3120 count
 
@@ -765,19 +765,19 @@ ID  Attribute Name                 Current Worst Threshold  Raw Values
 C5  Current Pending Sector Count       100   100        0   000000000010
 C6  Uncorrectable Sector Count         100   100        0   000000000002
 C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></div>
-  <p>Read: 05 Raw = 0x30 = <b>48</b> redistributed sector, C5 = 0x10 = <b>16</b> unstable sector, where C6 = <b>2</b> uncorrected error. Current values are still above Threshold, but Raw &gt; 0 CrystalDiskInfo therefore gives a Caution. C7 = 0 The cable is not to blame. Conclusion: the disk is breaking, you need to move data immediately and replace the disk.</p>
+  <p>Read it: 05 Raw = 0x30 = <b>48</b> reallocated sectors, C5 = 0x10 = <b>16</b> unstable sectors, C6 = <b>2</b> uncorrectable errors. The Current values are still above Threshold, but Raw &gt; 0, which is why CrystalDiskInfo gives “Caution”. C7 = 0, so the cable is not to blame. Conclusion: the disk is deteriorating; the data must be moved urgently and the disk replaced.</p>
 
-  <h3>Model assignment 3.Repair, retest and report</h3>
+  <h3>Sample task 3. Repair, retest and report</h3>
   <ol class="steps">
-    <li><div class="st-title">Security of data</div><p>If the disk is suspicious The first thing to do is transfer data to an external drive or take a disk image (Lab 17).</p></li>
-    <li><div class="st-title">Agree with the client</div><p>Give the diagnosis, replaceable parts and estimated time; write down consent on a card.</p></li>
-    <li><div class="st-title">Repaired</div><p>Replace partitions, clean up, thermopaste, move OT/data to a new disk (clone or restore from image), check drivers.</p></li>
-    <li><div class="st-title">Re-testing</div><p>The same tests: CrystalDiskInfo (new disk is Good), OCCT (no errors, computer does not shut down), HWiNFO (temperature and voltages are normal). Oldin/after table.</p></li>
-    <li><div class="st-title">Reporting and Handing</div><p>Completed work, replaced parts (the old one will be returned to the customer or utilization with his consent), recommendations and warranty conditions.</p></li>
+    <li><div class="st-title">Data safety</div><p>If the disk is suspect, the first job is to copy the data to an external disk or make an image of the disk (Lab work 17). In agreement with the client, start with the most important folders.</p></li>
+    <li><div class="st-title">Agree with the client</div><p>State the diagnosis, the parts to be replaced and the approximate time needed; record the client's consent on the card.</p></li>
+    <li><div class="st-title">Repair</div><p>Replacing parts, cleaning, thermal paste, moving the OS/data to a new disk (cloning or restoring from an image), checking drivers.</p></li>
+    <li><div class="st-title">Retest</div><p>Exactly the same tests: CrystalDiskInfo (the new disk is Good), OCCT (no errors, the computer does not shut down), HWiNFO (temperature and voltages normal). A “before/after” table.</p></li>
+    <li><div class="st-title">Report and handover</div><p>Work performed, parts replaced (the old ones returned to the client or disposed of with their consent), recommendations and warranty terms. Demonstrate the device working when handing it over to the client.</p></li>
   </ol>
 
-  <h3>Laboratory: Service workplace From ticket to report</h3>
-  <p>Two orders, each with 5 stages: <b>Reception → Diagnosis → Plan of repair → Retesting → Report</b>. The next step opens only when the previous one is done correctly. In the diagnostic stage , open the result of all three instruments and <b>all of them</b> mark the correct findings (and only them).</p>
+  <h3>Lab: “Service workbench” — from ticket to report</h3>
+  <p>Two orders. Each has 5 stages: <b>Intake → Diagnostics → Repair plan → Retest → Report</b>. The next stage opens only when the previous one is done correctly. At the diagnostics stage, open the results of all three tools and tick <b>all</b> the correct findings (and only those).</p>
   <div class="card" id="a21-svc">
     <style>
       #a21-svc .a21-orders{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -806,11 +806,11 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
     </style>
     <h4 style="margin-top:0">:ik-asbob: Service workstation <span class="a21-score" style="float:right;font:600 .9rem var(--f-mono)">0 / 2 orders closed</span></h4>
     <div class="a21-orders"></div>
-    <div class="a21-steps"><span>1 . Acceptance</span><span>2 . Diagnostic and</span><span>3 . The plan</span><span>4 . Re-testing</span><span>5 . Reporting</span></div>
+    <div class="a21-steps"><span>1. Intake</span><span>2. Diagnostics</span><span>3. Plan</span><span>4. Retest</span><span>5. Report</span></div>
     <div class="a21-ticket"></div>
     <div class="a21-body"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a21-chk" type="button">:ik-tekshir: Check the stage</button><button class="btn sm a21-next" type="button" disabled>Next stage :ik-oldinga:</button></div>
-    <div class="a21-out">Select an order.</div>
+    <div class="a21-out">Choose an order.</div>
   </div>
   <script>
   (function(){
@@ -887,7 +887,7 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Predict the master ' s decision"><script type="application/json">
+  <div class="w-trials" data-title="Predict the technician's decision"><script type="application/json">
   [{"t":"CRC errors are increasing","task":"<p>CrystalDiskInfo: Health Status Good, 05 = 0, C5 = 0, lekin C7 (UltraDMA CRC Error Count) bir haftada 12 dan 340 ga o‘sdi. Kompyuter ba’zan bir necha soniya «qotadi».</p>","predict":{"q":"Birinchi amal?","o":["Replace the SATA cable (and connector) and watch C7 grow","Immediately replace disk","Reinstalling Windows","Replacing the RAM"],"a":0},"result":"Replacing the SATA cable","why":"CRC Transmission errors, not disk space. If the attribute stops growing when the cable is replaced Problem solved.","more":"C7 doesn't decrease (it's a counter) the important thing is that it doesn't increase."},
    {"t":"Switching only in Power test","task":"<p>OCCT CPU 30 minutes without error, 3D 30 minutes without mistake, Power (CPU+GPU combined) 4 minutes to shut down.</p>","predict":{"q":"The most likely culprit?","o":["Power source (cannot support the total load)","Protsessor","Videokarta","Disk"],"a":0},"result":"Quvvat manbai","why":"Each component is individually stable, switching only when their combined consumption exceeds the PSU's capacity typical PSU scenario.","more":"Verification: Test with a given password and an adequate power output."},
    {"t":"Caution and chkdsk","task":"<p>HDD «Caution», Pending = 24. Hamkasbingiz: «Keling, chkdsk /r ni ishga tushiraylik, u yomon sektorlarni tuzatadi».</p>","predict":{"q":"To‘g‘ri yondashuv?","o":["Move data/image first, then replace the disk","Start chkdsk / r immediately","Defragmenting the disk","Doing nothing"],"a":0},"result":"Avval ma’lumotlar","why":"chkdsk /r reads the entire disk A large load on a crashed disk. Increases the risk of data loss.","more":"When copying a disk, the most important files are moved first (in agreement with the client)."},
@@ -897,73 +897,73 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks: Task 1 Service on the job site; all others are checked automatically here, Task 7 On a real computer.</p>
-  <div class="callout note"><b>The first task.</b> In the Service Workplace simulator, close both orders completely (2/2) and save both reports. For each order, write in 2×3 sentences why exactly it is the first step.</div>
+  <p class="lead-p">7 tasks. Task 1 is in the “Service workbench”; the rest are checked automatically here; task 7 is on a real computer.</p>
+  <div class="callout note"><b>Task 1.</b> Fully close both orders in the “Service workbench” simulator (2 / 2) and save both reports. For each order, write in 2–3 sentences why the “first step” is exactly that one.</div>
 
-  <div class="w-match" data-title="2. what the tool → detects"><script type="application/json">
+  <div class="w-match" data-title="2. Tool → what it detects"><script type="application/json">
   [["CrystalDiskInfo","Disk sog‘ligi (S.M.A.R.T.), harorat, ishlagan soatlar"],["HWiNFO","Temperature, frequency, throttling, voltage and fans"],["OCCT CPU","Processor stability under load and computational errors"],["OCCT Memory","Operating memory errors"],["OCCT Power","Stability of the power supply on CPU+GPU co-load"],["CrystalDiskMark","Read/write disk speed"]]
   </script></div>
 
-  <div class="w-order" data-title="3 . Complex sequence of services"><script type="application/json">
+  <div class="w-order" data-title="3. Sequence of comprehensive service"><script type="application/json">
   ["Opening a ticket and writing the complaint with the client ' s words","Questions: when, under what conditions, changes, reserve","Taking pictures of the landscape and finds","Check the disk status with CrystalDiskInfo","Move data if the disk is suspicious","OCCT tests under HWiNFO (CPU → Memory → Power)","Agreeing the diagnosis and repair plan with the client","Repair, retest and reporting"]
   </script></div>
 
-  <div class="w-quiz" data-title="4. SMART and hex"><script type="application/json">
+  <div class="w-quiz" data-title="4. S.M.A.R.T. and hex"><script type="application/json">
   [{"q":"CrystalDiskInfo: 05 Reallocated Sectors Count, Raw = <code>0000000000A8</code>. Necha sektor?","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
    {"q":"NVMe: Percentage Used = 4%, Available Spare = 100%, Integrity Errors = 0. Xulosa?","o":["The disk is empty, a small amount of resources has been consumed","Disk needs to be replaced","Disk 4% sog‘","Disk ishlamayapti"],"a":0,"e":"Percentage Used — sarflangan resurs; 4% juda kam."},
    {"q":"Which attribute most often indicates a cable/plug problem?","o":["C7 UltraDMA CRC Error Count is used","05 Reallocated Sectors Count","09 Power-On Hours","C5 Current Pending Sector"],"a":0,"e":"CRC transmission errors"},
    {"q":"What is the most common reason for Health Status Caution?","o":["Raw value of an important attribute such as 05, C5 or C6 is greater than zero","Disk yangi","Harorat 35 °C","Disk SSD"],"a":0,"e":"CrystalDiskInfo will warn about these attributes in the default setting."}]
   </script></div>
 
-  <div class="w-quiz" data-title="5 . Results of OCCT and HWiNFO"><script type="application/json">
+  <div class="w-quiz" data-title="5. OCCT and HWiNFO results"><script type="application/json">
   [{"q":"HWiNFO: +12V Min 11.18 V (Power testi paytida). ATX me’yori ±5% bo‘lsa, bu qanday baholanadi?","o":["Me’yordan past (11.40 V dan kam) — PSU ni tekshirish kerak","Me’yorda","Juda yuqori","Ahamiyatsiz"],"a":0,"e":"12 V × 0.95 = 11.40 V. Sensor taxminiy bo‘lsa ham, bu jiddiy signal — multimetr yoki boshqa PSU bilan tasdiqlang."},
    {"q":"OCCT Memory: There are errors when XMP is turned on, there are none when XMP is turned off.","o":["Modules are unstable at XMP frequency/times standard mode or other setting","RAM is completely faulty","Protsessor nosoz","Disk nosoz"],"a":0,"e":"The problem is in the configuration (the accelerated profile), not the module."},
    {"q":"The CPU test temperature is 100°C, throttling Yes, errors 0.","o":["Cleaning the cooler and replacing the thermostat","Replacing the CPU","Replacing the RAM","Increase the voltage in BIOS"],"a":0,"e":"Xatolar yo‘q — protsessor soz; muammo issiqlikni chiqarishda."}]
   </script></div>
 
-  <div class="w-tf" data-title="6 . Ethics and procedure of service"><script type="application/json">
+  <div class="w-tf" data-title="6. Service ethics and procedure"><script type="application/json">
   [{"s":"The patient's personal files can be viewed during the diagnosis.","a":false,"e":"Only within the agreed work and if necessary (e.g., checking file names when transferring data)."},
    {"s":"The customer is informed about the replaced old part.","a":true,"e":"The old part is returned to the customer or recycled with his consent."},
    {"s":"The customer's consent is obtained before a part replacement.","a":true,"e":"Price and term are agreed upon."},
    {"s":"Without retesting, the device can be handed over as \"ready\" if the master is trustworthy.","a":false,"e":"It's not belief, it's the measure that counts."}]
   </script></div>
 
-  <h3>7 . Complex diagnostics in the real computer</h3>
+  <h3>7. Comprehensive diagnostics on a real computer</h3>
   <ul class="checklist">
-    <li data-pts="1">Ticket/service card filled in (interview with conditional customer)</li>
-    <li data-pts="1">CrystalDiskInfo: all disk states and key attributes are written</li>
-    <li data-pts="1">OCCT CPU and Memory tests (each 1015 minutes) were conducted under the supervision of HWiNFO</li>
-    <li data-pts="1">With the teacher's permission, OCCT Power test was conducted for a short period of time, minimum +12V and maximum temperature were recorded</li>
-    <li data-pts="1">Service report with findings and recommendations prepared</li>
+    <li data-pts="1">Ticket/service card filled in (an interview with a mock client)</li>
+    <li data-pts="1">CrystalDiskInfo: status and key attributes of all disks recorded</li>
+    <li data-pts="1">OCCT CPU and Memory tests (10–15 minutes each) run under HWiNFO observation</li>
+    <li data-pts="1">With the teacher's permission, the OCCT Power test run briefly and the minimum +12V and maximum temperature recorded</li>
+    <li data-pts="1">A service report with findings and recommendations prepared</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Stop diagnostics with the first finding</td><td>The second failure stops, the customer comes back.</td><td>final analysis of all tests</td></tr>
-    <tr><td>Hard tests and chkdsk / r on a suspicious disk</td><td>data is lost completely</td><td>move data first</td></tr>
-    <tr><td>Read raw values as decimal</td><td>0x30 incorrectly evaluated as 30</td><td>hex → decimal (or enable decimal view in the settings)</td></tr>
-    <tr><td>Absolute confidence in the programmed stress index</td><td>word PSU is replaced or fails</td><td>confirmation with a multimeter or certain word PSU</td></tr>
-    <tr><td>Think of reinstalling Windows as a universal cure</td><td>the hardware is broken, data is lost</td><td>first , hardware diagnostics</td></tr>
-    <tr><td>Replacing parts without customer consent</td><td>dispute, loss of trust</td><td>diagnosis → agreement → repair</td></tr>
-    <tr><td>Sending without account</td><td>No information for warranty and subsequent service</td><td>Report with the table oldin/keyin</td></tr>
+    <tr><td>Stopping diagnostics at the first finding</td><td>a second fault remains and the client comes back</td><td>analyse all the tests to the end</td></tr>
+    <tr><td>Heavy tests and chkdsk /r on a suspect disk</td><td>complete loss of data</td><td>move the data first</td></tr>
+    <tr><td>Reading Raw values as decimal</td><td>wrongly judging 0x30 as “30”</td><td>hex → decimal (or switch on decimal display in the settings)</td></tr>
+    <tr><td>Trusting a software voltage reading absolutely</td><td>a good PSU gets replaced or a faulty one stays</td><td>confirm with a multimeter or a known-good PSU</td></tr>
+    <tr><td>Treating a Windows reinstall as a “universal cure”</td><td>the hardware problem remains and data is lost</td><td>hardware diagnostics first</td></tr>
+    <tr><td>Replacing parts without the client's consent</td><td>a dispute and loss of trust</td><td>diagnosis → agreement → repair</td></tr>
+    <tr><td>Handing over without a report</td><td>no information for the warranty or later servicing</td><td>a report with a “before/after” table</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: Computer with three digits Independent service work</h3>
-    <p>Teacher on laboratory stand <b>two or three</b> models the failure (e.g.: SATA cable connected empty, kuler cable connected to SYS_FAN, RAM module not fully in slot, heavy application at startup, incorrect DNS). You only know the complaint: <i>The computer is slow, sometimes it freezes and sometimes the Internet doesn't work</i>. <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: the “three-symptom” computer — an independent service job</h3>
+    <p>The teacher models <b>two or three</b> faults on the laboratory test bench (for example: a loosely connected SATA cable, the cooler cable plugged into SYS_FAN, a RAM module not fully seated in its slot, a heavy program in Startup, wrong DNS). You know only the complaint: <i>“The computer is slow, sometimes freezes and sometimes the Internet doesn't work”</i>. <span class="xp">+50 XP</span></p>
     <ol class="num-list">
-      <li>Open the ticket and ask 5 questions (the teacher gives answers).</li>
-      <li>Write a diagnostic plan: which tool, in what order, for what (CrystalDiskInfo, HWiNFO, OCCT, Task Manager, ipconfig/ping everything you learned during the semester).</li>
-      <li>Identify each failure with a proof (tool + indicator + value).</li>
-      <li>Establish, execute and retest the repair sequence.</li>
-      <li>Submit a full service report, similar to the form in the simulator.</li>
+      <li>Open a ticket and ask 5 questions (the teacher gives the answers).</li>
+      <li>Write a diagnostic plan: which tool, in what order and why (CrystalDiskInfo, HWiNFO, OCCT, Task Manager, ipconfig/ping: everything learned during the semester).</li>
+      <li>Identify each fault with evidence (tool + indicator + value).</li>
+      <li>Justify the repair sequence, carry it out and retest.</li>
+      <li>Submit a full service report similar to the form in the simulator.</li>
     </ol>
-    <div class="w-quiz" data-title="Boss: a rapid diagnostic exercise"><script type="application/json">
+    <div class="w-quiz" data-title="Boss: quick diagnosis practice"><script type="application/json">
     [{"q":"When the computer starts up, it says \"CPU Fan Error\", but there's a lot of noise.","o":["The cooler cable is connected to a connector other than CPU_FAN","Protsessor nosoz","Disk to‘lgan","DNS noto‘g‘ri"],"a":0,"e":"Plata is not seeing a rotation signal in CPU_FAN."},
      {"q":"CrystalDiskInfo has C7 growing, and the system gets stuck from time to time.","o":["Check/replace SATA cable and connector","Diskni formatlash","RAM almashtirish","Reinstalling the OS"],"a":0,"e":"CRC is a transmission error."},
      {"q":"Although Task Manager has 50% memory, Performance → Memory → Slots used: 1 of 2, half the expected amount.","o":["One module is not fully in the slot or unrecognized","Windows litsenziyasi","Disk nosoz","Tarmoq kartasi"],"a":0,"e":"You need to reinstall the module and check the volume in BIOS."},
@@ -986,20 +986,20 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>List the steps of a complex maintenance process.</summary><p>Reception (ticket, interview) → external/internal view → diagnostics (CrystalDiskInfo, HWiNFO, OCCT and others) → diagnosis → repair plan and agreement → repair → retesting → report and handover.</p></details>
-    <details class="qa"><summary>What questions will be asked at the reception, and why?</summary><p>When, under what conditions, what has changed, what are the signs (sounds, smells, messages), important data and whether there is a backup that determines the direction and priority of diagnosis.</p></details>
-    <details class="qa"><summary>Which attributes in CrystalDiskInfo indicate that the disk is corrupted?</summary><p>05 Reallocated Sectors Count, C5 Current Pending Sector Count, C6 Uncorrectable Sector Count; Percentage Used in NVMe, Available Spare, Media and Data Integrity Errors, Critical Warning.  data types.</p></details>
-    <details class="qa"><summary>How do you identify a PSU problem from the OCCT test result?</summary><p>The separate CPU and 3D tests are stable, but the Power (CPU+GPU) test has switching/rebooting and a significant drop of +12V; confirmation Test with multimeter or word PSU.</p></details>
-    <details class="qa"><summary>Why is the first thing to do save data when a disk is suspicious?</summary><p>Any additional load (tests, chkdsk) can cause a crashed disk to fail faster; the most value for the client is data.</p></details>
-    <details class="qa"><summary>What role does HWiNFO play in complex diagnostics?</summary><p>During a stress test, it monitors the temperature, frequency, throttling, voltage and ventilation to correlate the test result with the condition of the equipment.</p></details>
-    <details class="qa"><summary>What should be included in the service report?</summary><p>Device, complaint, diagnostic results, diagnosis (with evidence), work performed and parts replaced, retest (oldin/keyin), recommendations, master and date.</p></details>
-    <details class="qa"><summary>What do you do when several failures occur at the same time?</summary><p>You validate each one separately, schedule the repair in order of priority (data security, safety, root cause), and then retest all of them.</p></details>
+    <details class="qa"><summary>List the stages of the comprehensive maintenance process.</summary><p>Intake (ticket, interview) → external/internal inspection → diagnostics (CrystalDiskInfo, HWiNFO, OCCT and others) → diagnosis → repair plan and agreement → repair → retest → report and handover.</p></details>
+    <details class="qa"><summary>Which questions are asked at intake, and why?</summary><p>Since when, under what conditions, what changed, what symptoms (sounds, smell, messages), and whether there is important data and a backup. They set the direction and priority of the diagnostics.</p></details>
+    <details class="qa"><summary>Which attributes in CrystalDiskInfo show that a disk is deteriorating?</summary><p>05 Reallocated Sectors Count, C5 Current Pending Sector Count, C6 Uncorrectable Sector Count; on NVMe: Percentage Used, Available Spare, Media and Data Integrity Errors, Critical Warning.</p></details>
+    <details class="qa"><summary>How do you identify a PSU problem from OCCT test results?</summary><p>The separate CPU and 3D tests are stable, but the Power (CPU+GPU) test causes a shutdown/restart and a noticeable drop in +12V; confirm with a multimeter or by testing with a good PSU.</p></details>
+    <details class="qa"><summary>Why is saving the data the first job when a disk is suspect?</summary><p>Any extra load (tests, chkdsk) can make a deteriorating disk fail sooner; for the client the data is the most valuable thing.</p></details>
+    <details class="qa"><summary>What role does HWiNFO play in comprehensive diagnostics?</summary><p>During the stress test it monitors temperature, frequency, throttling, voltage and fans, linking the test result to the state of the hardware.</p></details>
+    <details class="qa"><summary>Which sections should a service report have?</summary><p>Device, complaint, diagnostic results, diagnosis (with evidence), work performed and parts replaced, retest (“before/after”), recommendations, technician and date.</p></details>
+    <details class="qa"><summary>What do you do if there are several faults at the same time?</summary><p>Prove each one separately, plan the repair by priority (data safety, safety, root cause) and at the end rerun all the tests.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subjects of independent education in the science program are: <b>Complex maintenance of the computer: hardware diagnostics, cleaning, BIOS / UEFI, drivers, disks and operating system service</b> (4 hours) and <b>Using HWiNFO, AIDA64, CPU-Z and other utilities in computer diagnostics</b> (2 hours) Perform the full service work (or plan of it) on your option.</p>
+  <p>Independent study topics from the course syllabus: <b>“Comprehensive computer maintenance: hardware diagnostics, cleaning, BIOS/UEFI, drivers, disks and operating system maintenance”</b> (4 hours) and <b>“Using HWiNFO, AIDA64, CPU-Z and other utilities in computer diagnostics”</b> (2 hours). Carry out a complete service job (or a plan for it) for your variant.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Do a full service on your home computer (or the one you know): ticketing, diagnostics, prevention, reporting.",
    "Develop a ticket/service card form for the service center (with all fields and filling pattern).",
@@ -1016,23 +1016,23 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The work was completed and technically correct</td><td>2</td></tr>
-    <tr><td>Based on the results of diagnostics (screenshots, tables)</td><td>1</td></tr>
-    <tr><td>Diagnosis, repair and recommendations are logically linked</td><td>1</td></tr>
-    <tr><td>Form of the report and its preparation</td><td>1</td></tr>
+    <tr><td>The work is complete and technically correct</td><td>2</td></tr>
+    <tr><td>Supported by diagnostic results (screenshots, tables)</td><td>1</td></tr>
+    <tr><td>Diagnosis, repair and recommendations logically connected</td><td>1</td></tr>
+    <tr><td>Report form and formatting</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Systematic process</b>Accept → see → diagnose → diagnosis → plan → repair → retest → report</div>
-    <div><b>Data first</b>Disk suspicious backup first, then tests.</div>
-    <div><b>Three tools</b>CrystalDiskInfo disk; HWiNFO sensors; OCCT stability under load.  crystal disks.</div>
-    <div><b>S.M.A.R.T. is</b>05, C5, C6 Cracked; C7 Cable; NVMe Percentage Used, Integrity Errors.  methods for solving this problem.</div>
-    <div><b>Multiple reasons</b>Don't stop diagnostics at the first finding.</div>
-    <div><b>Proof and agreement</b>Each diagnosis tool + indicator + value; repair with the consent of the client.</div>
-    <div><b>The proof</b>Table of receipt and report End of the case.</div>
+    <div><b>A systematic process</b>Intake → inspection → diagnostics → diagnosis → plan → repair → retest → report.</div>
+    <div><b>Data first</b>Suspect disk: back up first, test afterwards.</div>
+    <div><b>Three tools</b>CrystalDiskInfo for the disk; HWiNFO for sensors; OCCT for stability under load.</div>
+    <div><b>S.M.A.R.T.</b>05, C5, C6 mean deterioration; C7 the cable; NVMe: Percentage Used, Integrity Errors.</div>
+    <div><b>Several causes</b>Do not stop diagnostics at the first finding.</div>
+    <div><b>Evidence and agreement</b>Every diagnosis is tool + indicator + value; repair only with the client's consent.</div>
+    <div><b>Proof</b>A “before/after” table and a report finish the job.</div>
   </div>
 </section>
 <section class="final" id="natija">

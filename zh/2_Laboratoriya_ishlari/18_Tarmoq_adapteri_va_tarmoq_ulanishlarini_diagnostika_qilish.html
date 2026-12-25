@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "诊断网络适配器和网络连接（以ipconfig、ping程序为例）", "lead": "“没有网了！”——这是服务人员听得最多的一句话。但到底缺的是什么：网线、IP地址、网关，还是仅仅DNS？今天你将用两个简单而强大的命令——<b>ipconfig</b>和<b>ping</b>——逐级检查网络适配器和连接。在终端练习器中，你还要为六台“病症”各异的电脑作诊断。", "duration": "2 个学时（80 分钟）", "goals": ["您可以通过设备管理器，网络连接和PowerShell （Get-NetAdapter） 来检查网络适配器的状态", "您可以读取ipconfig和ipconfig /all结果中的每个字段 （IPv4，掩码，网关，DHCP，DNS，MAC）", "能识别APIPA（169.254.x.x）、“Media disconnected”和“(Duplicate)”这些标志", "您可以区分 ping 的结果 （Reply， Request timed out， Destination host unreachable， General failure， could not find host）", "您可以使用\"自下而上\"的诊断算法来确定故障的程度 .", "您可以使用ipconfig /release， /renew， /flushdns命令来解决一些简单的问题."], "plan": ["诊断网络适配器和网络连接（以ipconfig、ping程序为例）"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "诊断网络适配器和网络连接（以ipconfig、ping程序为例）", "lead": "“没有网了！”——这是服务人员听得最多的一句话。但到底缺的是什么：网线、IP地址、网关，还是仅仅DNS？今天你将用两个简单而强大的命令——<b>ipconfig</b>和<b>ping</b>——逐级检查网络适配器和连接。在终端练习器中，你还要为六台“病症”各异的电脑作诊断。", "duration": "2 个学时（80 分钟）", "goals": ["通过 Device Manager、Network Connections 和 PowerShell（Get-NetAdapter）检查网络适配器状态", "读懂 ipconfig 和 ipconfig /all 输出中的每个字段（IPv4、掩码、网关、DHCP、DNS、MAC）", "识别APIPA（169.254.x.x）、“Media disconnected”和“(Duplicate)”这些标志", "区分 ping 的各种结果（Reply、Request timed out、Destination host unreachable、General failure、could not find host）", "用“自下而上”诊断算法判断故障出在哪一级", "用 ipconfig /release、/renew、/flushdns 命令排除简单故障"], "plan": ["诊断网络适配器和网络连接（以ipconfig、ping程序为例）"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -642,34 +642,34 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以通过设备管理器，网络连接和PowerShell （Get-NetAdapter） 来检查网络适配器的状态</li><li>您可以读取ipconfig和ipconfig /all结果中的每个字段 （IPv4，掩码，网关，DHCP，DNS，MAC）</li><li>能识别APIPA（169.254.x.x）、“Media disconnected”和“(Duplicate)”这些标志</li><li>您可以区分 ping 的结果 （Reply， Request timed out， Destination host unreachable， General failure， could not find host）</li><li>您可以使用"自下而上"的诊断算法来确定故障的程度 .</li><li>您可以使用ipconfig /release， /renew， /flushdns命令来解决一些简单的问题.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断网络适配器和网络连接（以ipconfig、ping程序为例）</li></ol></div></div><div class="pyto"><p>网络诊断的黄金规则是： <b>在不检查一个阶段之前，不要转到下一步</b>如果网关没有得到ping，那么修改DNS的设置是毫无意义的.</p></div></section>
-<div class="hook"><b class="q">如果电报还在，为什么网站无法打开？</b><p>学生在宿舍里抱怨："我收到电报，但浏览器上没有网站.有线和Wi-Fi都存在.原因通常是因为 <b>DNS</b>计算机可以访问互联网，但不能将"google.com"名称转换为IP地址.应用程序有时可以通过其他方式解决这个问题，而浏览器却没有. 这在一分钟内就能证明了： <code>ping 8.8.8.8</code> 这样就好了. <code>ping google.com</code> 今天我们将学习一分钟的证据.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>通过 Device Manager、Network Connections 和 PowerShell（Get-NetAdapter）检查网络适配器状态</li><li>读懂 ipconfig 和 ipconfig /all 输出中的每个字段（IPv4、掩码、网关、DHCP、DNS、MAC）</li><li>识别APIPA（169.254.x.x）、“Media disconnected”和“(Duplicate)”这些标志</li><li>区分 ping 的各种结果（Reply、Request timed out、Destination host unreachable、General failure、could not find host）</li><li>用“自下而上”诊断算法判断故障出在哪一级</li><li>用 ipconfig /release、/renew、/flushdns 命令排除简单故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断网络适配器和网络连接（以ipconfig、ping程序为例）</li></ol></div></div><div class="pyto"><p>网络诊断的黄金法则：<b>一级没查清，不进下一级</b>。如果网关都 ping 不通，摆弄 DNS 设置毫无意义，问题出在更下层。</p></div></section>
+<div class="hook"><b class="q">Telegram 能用，为什么网站打不开？</b><p>宿舍里有学生抱怨：“Telegram 消息能收到，可浏览器里一个网站都打不开。”网线和 Wi-Fi 都没问题。原因常常在 <b>DNS</b>：电脑能连上互联网，却无法把“google.com”这个名称转换成 IP 地址。应用程序有时能用别的途径绕过这个问题，浏览器却不行。一分钟就能证明：<code>ping 8.8.8.8</code> 能通，而 <code>ping google.com</code> 却提示“could not find host”。今天我们就学习这类“一分钟证明法”。</p></div>
 
-<section class="sec" data-toc="关于实验课" data-sub="说明">
+<section class="sec" data-toc="关于实验课" data-sub="实验指导">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">学习网络适配器的状态和IP设置，使用ipconfig和ping工具逐步诊断网络连接，识别并解决典型故障 （电缆，DHCP，网关，DNS，IP冲突）.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">连接到本地网络的 Windows 10/11 计算机; UTP 电缆 ，交换机或 Wi-Fi 路由器;命令行 （cmd） 和 PowerShell;设备管理器 （<code>devmgmt.msc</code>），网络连接 （<code>ncpa.cpl</code>）; 在此页面的终端训练器和配置验证器.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养以下技能：查明网络适配器状态和 IP 设置，用 ipconfig 和 ping 工具逐级诊断网络连接，发现并排除典型故障（网线、DHCP、网关、DNS、IP 冲突）。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">接入局域网的 Windows 10/11 电脑；跳线（UTP 网线）、交换机或 Wi-Fi 路由器；命令提示符（cmd）和 PowerShell；Device Manager（<code>devmgmt.msc</code>）、Network Connections（<code>ncpa.cpl</code>）；本页的终端练习器和配置校验器。</p></div>
   </div>
-  <div class="callout warn"><b>安全技术.</b> 仅在老师指定的计算机上，并根据教师的值更改实验室网络设置 （静态IP，DNS，路由器）;完成后恢复到原始状态 （通常是自动 DHCP）. 不要使用别人的IP地址这会连接他. 只向允许的地址和标准发送平码：禁止对陌生网络进行多次请求. 在连接电缆时，请勿断开连接线，不要强迫插座或交换机端口.</div>
+  <div class="callout warn"><b>安全须知。</b>实验室网络设置（静态 IP、DNS、路由器）只能在教师指定的电脑上、按给定的值修改；完成后恢复原状（通常为“自动——DHCP”）。不要把别人的 IP 地址设给自己，那会中断对方的连接。只向允许的地址适量发送 ping：禁止用大量请求“轰炸”他人网络。连接网线时不要弄断水晶头卡扣，也不要用力硬插插座和交换机端口。</div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>了解理论记忆和"自下而上"的算法 （10分钟）.</li>
-    <li>在设备管理器，ncpa.cpl 和 PowerShell 中检查适配器的状态 （示例任务1）.</li>
-    <li>分析 ipconfig / all 的结果并将其写入表格 （示例任务 2）.</li>
-    <li>执行一个ping链： 127.0.0.1 → 自家IP → 门 → 8.8.8.8 → 域名 （示例任务3）.</li>
-    <li>与老师一起模拟故障 （连接断开，错误的DNS） 并恢复.</li>
-    <li>在终端训练器中执行6个状态和配置验证任务.</li>
-    <li>管理层和强化;将报告发送到 Discord 上的课件.</li>
+    <li>熟悉理论提要和“自下而上”算法（10 分钟）。</li>
+    <li>在 Device Manager、ncpa.cpl 和 PowerShell 中检查适配器状态（示范任务 1）。</li>
+    <li>分析 ipconfig /all 的输出并填入表格（示范任务 2）。</li>
+    <li>依次执行 ping 链：127.0.0.1 → 本机 IP → 网关 → 8.8.8.8 → 域名（示范任务 3）。</li>
+    <li>与教师一起模拟故障（拔掉网线、DNS 填错）并恢复正常。</li>
+    <li>完成终端练习器中的 6 个案例和配置校验器任务。</li>
+    <li>终极关卡和巩固练习；把报告发到 Discord 上的本课帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题：姓名，团队，职称，日期，电脑名称 （Host Name）</li>
-    <li data-pts="1">适配器信息：名称，描述，MAC，状态，速度 （Get-NetAdapter或ncpa.cpl的截图）</li>
-    <li data-pts="2">ipconfig /all分析表： IPv4，掩码，网关，DHCP服务器，DNS，租期 对每一个解释</li>
-    <li data-pts="1">乒乓球结果 （5级） 和结论</li>
-    <li data-pts="1">模拟的故障：症状，诊断和排除命令</li>
-    <li data-pts="1">训练员的成绩 （6/6） 和每个情况的一个句子证明</li>
+    <li data-pts="1">封面：姓名、班级、实验名称、日期、计算机名（Host Name）</li>
+    <li data-pts="1">适配器信息：名称、描述、MAC、状态、速率（Get-NetAdapter 或 ncpa.cpl 截图）</li>
+    <li data-pts="2">ipconfig /all 分析表：IPv4、掩码、网关、DHCP 服务器、DNS、租约期限，逐项说明</li>
+    <li data-pts="1">ping 链结果（5 级）及结论</li>
+    <li data-pts="1">模拟的故障：症状、诊断、排除命令</li>
+    <li data-pts="1">练习器结果（6/6），每个案例附一句话证据</li>
   </ul>
 </section>
 
@@ -692,31 +692,31 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>在第14讲中，你看到了网络的结构和设备.在诊断上，我们使用网络来分析 <b>楼梯</b> 每个梯子都靠在下面的梯子上，从底部开始找出第一个落下的梯子.</p>
+  <p>你在第14讲中了解了网络结构和设备。诊断时我们把网络想象成一段<b>楼梯</b>：每一级都靠下面一级支撑。我们从最下面开始，找出第一个“塌掉”的台阶。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 230" role="img" aria-label="诊断阶梯" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12">
-        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1. 适配器/电缆</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED，媒体状态</text>
-        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2 ， ping 是 127.0.0.1 的</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">TCP/IP 协议栈</text>
-        <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3 ， 设置为 ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP，面具和门</text>
-        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. 乒乓门</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">当地网络</text>
-        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. 引脚 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">互联网 （IP）</text>
-        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com  DNS 在线服务</text>
-        <text x="10" y="40" fill="currentColor" opacity=".75">哪个梯子是第一个落下来的</text>
-        <text x="10" y="58" fill="currentColor" opacity=".75">问题就在那边，或者更低的地方.</text>
+        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1. 适配器/网线</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, Media State</text>
+        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2. ping 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">TCP/IP 协议栈</text>
+        <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3. ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP、掩码、网关</text>
+        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. ping 网关</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">局域网</text>
+        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. ping 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">互联网（IP）</text>
+        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com — DNS</text>
+        <text x="10" y="40" fill="currentColor" opacity=".75">哪一级最先“塌掉”，</text>
+        <text x="10" y="58" fill="currentColor" opacity=".75">问题就出在那一级或更下层。</text>
       </g>
     </svg>
-    <figcaption>图18.1 诊断阶梯从底向上</figcaption>
+    <figcaption>图 18.1 “自下而上”诊断阶梯</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表18.1 . ping 消息及其含义</div>
-  <table><thead><tr><th>消息</th><th>含义</th><th>要检查的地方</th></tr></thead><tbody>
-    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>已收到回复; time  回程时间</td><td>所有的好 （如果时间急剧变化 下载，Wi-Fi）</td></tr>
-    <tr><td><code>Request timed out.</code></td><td>请求已关闭，未能在预定的时间内回复</td><td>地址打开，ICMP防火墙阻止了它，路由中断</td></tr>
-    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>答复一个 <b>您的计算机</b> （或路由器） 输出：无法访问目标</td><td>шлюз是不正确的 ， 或本地网络没有这样的设备</td></tr>
-    <tr><td><code>PING: transmit failed. General failure.</code></td><td>无法发送任何数据包</td><td>电缆断开，适配器打开，没有路由</td></tr>
-    <tr><td><code>Ping request could not find host …</code></td><td>无法将名称转换为 IP</td><td>DNS 设置或DNS服务器</td></tr>
+  <div class="table-wrap"><div class="cap">表 18.1 ping 提示信息及其含义</div>
+  <table><thead><tr><th>消息</th><th>含义</th><th>应检查哪里</th></tr></thead><tbody>
+    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>收到了回复；time 是往返时间</td><td>一切正常（若 time 波动剧烈，说明有负载或 Wi-Fi 问题）</td></tr>
+    <tr><td><code>Request timed out.</code></td><td>请求已发出，但在规定时间内没有收到回复</td><td>目标主机关机、ICMP 被 firewall 拦截或途中中断</td></tr>
+    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>回复来自<b>你自己的电脑</b>（或途中的路由器）：无法送达目标地址</td><td>网关错误，或局域网中没有这台设备</td></tr>
+    <tr><td><code>PING: transmit failed. General failure.</code></td><td>数据包根本发不出去</td><td>网线脱落、适配器被禁用、没有路由（网关）</td></tr>
+    <tr><td><code>Ping request could not find host …</code></td><td>无法将名称解析为 IP</td><td>DNS 设置或 DNS 服务器</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>一个重要的细节：</b> Destination host unreachable 在统计中得到的答案 <b>收到了</b> Windows 有时会显示"Lost = 0 （0% loss） "！所以答案不仅是百分比，而是 <b>从谁那里</b> 根据下列情况： <code>Reply from 8.8.8.8</code> 其他 <code>Reply from 192.168.1.37 … unreachable</code> 其他.</div>
+  <div class="callout info"><b>重要细节：</b>“Destination host unreachable”回复在统计中计为<b>“Received”</b>，因此 Windows 有时会显示“Lost = 0 (0% loss)”！所以不要只看百分比，还要看回复是<b>谁</b>发来的：<code>Reply from 8.8.8.8</code> 是一回事，<code>Reply from 192.168.1.37 … unreachable</code> 是另一回事。</div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>宿舍Wi-Fi</b>很多学生连到同一台路由器时，DHCP地址可能用完——新设备会得到169.254.x.x。</div>
     <div><span class="e">:ik-kompyuter:</span><b>计算机教室</b>有人“为了玩游戏”设置静态IP，就会与另一台电脑发生冲突（Duplicate）。</div>
@@ -733,22 +733,22 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="ipconfig 和 ping" data-sub="主题 18.1">
   <h2>诊断网络适配器和网络连接（以ipconfig、ping程序为例）</h2>
-  <p class="lead-p">首先我们检查适配器本身，然后IP设置，然后连接. 在您的计算机上执行每个命令并将结果与标准输出进行比较.</p>
+  <p class="lead-p">先检查适配器本身，再检查 IP 设置，然后检查连接。在自己的电脑上执行每条命令，并把结果与示例输出对比。</p>
 
-  <h3>范例任务 1 ，适配器状态</h3>
+  <h3>示范任务 1. 适配器状态</h3>
   <ol class="steps">
-    <li><div class="st-title">物理标志</div><p>查看电脑的网络端口上的灯：通常是其中一个 <b>连接 （链接）</b>，第二条 <b>活动 （activity）</b> 如果灯不亮：电缆，端口或开关.</p></li>
-    <li><div class="st-title">Device Manager</div><p>Win+X → 设备管理器 → <b>网络适配器</b>适配器上不应该有黄色的提示符，也不能有关闭 （向下箭头） 的标志.驱动程序问题在实验室13中发现.</p></li>
-    <li><div class="st-title">网络连接</div><p>在 Win+R → <code>ncpa.cpl</code>. 适配器状态：网络电缆未连接，禁用或网名. 点击双击 → <b>状态</b>速度 （例如1.0 Gbps），持续时间，发送/接收字节; <b>没有详细信息</b> IP 设置</p></li>
-    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> 名字，界面描述，状态 （上线/断开连接/禁用），Mac地址，链接速度. <code>Get-NetIPConfiguration</code> IP，网关和 DNS 在一个视图中.对于 Wi-Fi： <code>netsh wlan show interfaces</code> （信号的百分比，SSID，通道）</p></li>
+    <li><div class="st-title">物理迹象</div><p>查看电脑网口上的指示灯：通常一个表示<b>连接（link）</b>，另一个闪烁表示<b>数据活动（activity）</b>。如果灯完全不亮，检查网线、端口或交换机。</p></li>
+    <li><div class="st-title">Device Manager</div><p>Win+X → Device Manager → <b>Network adapters</b>。适配器上不应有黄色感叹号，也不应有“已禁用”（向下箭头）标志。驱动问题在实验课 13 中已讲过。</p></li>
+    <li><div class="st-title">Network Connections</div><p>Win+R → <code>ncpa.cpl</code>。适配器状态为“Network cable unplugged”、“Disabled”或网络名称。双击 → <b>Status</b>：Speed（例如 1.0 Gbps）、Duration、发送/接收字节数；<b>Details</b> 中是 IP 设置。</p></li>
+    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> 显示 Name、InterfaceDescription、Status（Up / Disconnected / Disabled）、MacAddress、LinkSpeed。<code>Get-NetIPConfiguration</code> 一并显示 IP、网关和 DNS。Wi-Fi 用 <code>netsh wlan show interfaces</code>（Signal 百分比、SSID、信道）。</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>使用 PowerShell  Get-NetAdapter （标准版本）</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell — Get-NetAdapter（示例输出）</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
 ----      --------------------                ------        ----------          ---------
 Ethernet  Realtek PCIe GbE Family Controller  Up            3C-7C-3F-1A-2B-4D   1 Gbps
 Wi-Fi     Intel(R) Wi-Fi 6 AX201 160MHz       Disconnected  A4-B1-C1-22-9E-03   0 bps</pre></div>
 
-  <h3>范例任务 2. ipconfig 和 ipconfig /all</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd  ipconfig /all （缩小的样本输出）</span></div><pre>Windows IP Configuration
+  <h3>示范任务 2. ipconfig 和 ipconfig /all</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — ipconfig /all（节选示例输出）</span></div><pre>Windows IP Configuration
 
    Host Name . . . . . . . . . . . . : LAB-PC07
 
@@ -767,26 +767,26 @@ Ethernet adapter Ethernet:
    DHCP Server . . . . . . . . . . . : 192.168.1.1
    DNS Servers . . . . . . . . . . . : 192.168.1.1</pre></div>
   <ol class="steps">
-    <li><div class="st-title">哪一个适配器？</div><p>电脑可能有多个适配器 （以太网，Wi-Fi，虚拟）.请查找正在使用的适配器：它将包含IPv4和默认网关.</p></li>
-    <li><div class="st-title">IPv4 和 掩码</div><p><code>192.168.1.37</code> 和第 <code>255.255.255.0</code>： 网络 192.168.1.0/24，这个网络上有192.168.1.1254个地址. 使用的是Preferred） ; Duplicate） 冲突！</p></li>
-    <li><div class="st-title">网关</div><p>默认网关 <b>没有</b> 没有连接到互联网. 如果有，请检查与您的 IP 地址相同的网络.</p></li>
-    <li><div class="st-title">DHCP</div><p>DHCP Enabled： 是的，如果是"DHCP Server"，则会自动取消设置. Lease Obtained/Expires 租期</p></li>
+    <li><div class="st-title">哪个适配器？</div><p>电脑里可能有多个适配器（Ethernet、Wi-Fi、虚拟）。要找出当前活动连接所用的那个：它的 IPv4 和 Default Gateway 有值。</p></li>
+    <li><div class="st-title">IPv4 和掩码</div><p><code>192.168.1.37</code> 和 <code>255.255.255.0</code>：网络为 192.168.1.0/24，该网络内的地址是 192.168.1.1–254。“(Preferred)”表示地址正在使用；“(Duplicate)”表示地址冲突！</p></li>
+    <li><div class="st-title">网关</div><p>如果 Default Gateway <b>为空</b>，就没有通往互联网的路由。如果有值，检查它是否与 IP 处于同一网络。</p></li>
+    <li><div class="st-title">DHCP</div><p>如果显示“DHCP Enabled: Yes”并有“DHCP Server”地址，说明设置是自动获取的。“Lease Obtained/Expires”是租约期限。</p></li>
     <li><div class="st-title">DNS</div><p>DNS Servers——解析名称的服务器。通常是路由器地址或运营商的服务器。</p></li>
-    <li><div class="st-title">有效密钥</div><p><code>ipconfig /release</code> 释放 DHCP 地址 <code>ipconfig /renew</code> 要求一个新的， <code>ipconfig /flushdns</code> 清除DNS缓存 <code>ipconfig /displaydns</code> 查看缓冲时间</p></li>
+    <li><div class="st-title">实用参数</div><p><code>ipconfig /release</code> 释放 DHCP 地址，<code>ipconfig /renew</code> 申请新地址，<code>ipconfig /flushdns</code> 清空 DNS 缓存，<code>ipconfig /displaydns</code> 查看缓存。</p></li>
   </ol>
 
-  <h3>模范任务 3 ， 引擎链</h3>
+  <h3>示范任务 3. ping 链</h3>
   <ol class="steps">
-    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>是否在使用TCP/IP. 如果没有答案， OT网络组件 （例如 <code>netsh winsock reset</code> 和第 <code>netsh int ip reset</code> 这样一来，你就会得到更多的信息.</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.37</code> （自己的IP）</div><p>位置是否连接到适配器.</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.1</code> （一个口）</div><p>当地网络运行：电缆，交换机，路由器.这是最有信息的平台！</p></li>
-    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>通过IP （路由器 → 提供商） 访问互联网. 8.8.8.8  Google 的公共DNS服务器，可用于ping的目标.</p></li>
-    <li><div class="st-title"><code>ping google.com</code></div><p>是否使用DNS. 答案中的正方形括号显示了名称转换的IP地址.</p></li>
-    <li><div class="st-title">键</div><p><code>-n 10</code> 10个问题 <code>-t</code> 在停止之前 （Ctrl+C）， <code>-l 1400</code> 包的大小 <code>-4</code> 强制使用IPv4. <code>ping -n 50 192.168.1.1</code> 这样一来，我们可以很容易地检测出损失和时间分散.</p></li>
+    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>检查 TCP/IP 协议栈是否工作。若无回复，问题在操作系统网络组件（例如用 <code>netsh winsock reset</code> 和 <code>netsh int ip reset</code> 修复，然后重启）。</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.37</code>（本机 IP）</div><p>地址是否正确绑定到适配器。</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.1</code> （一个口）</div><p>局域网是否工作：网线、交换机、路由器。这是信息量最大的一级！</p></li>
+    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>按 IP 访问互联网（路由器 → 运营商）。8.8.8.8 是 Google 的公共 DNS 服务器，适合作为 ping 目标。</p></li>
+    <li><div class="st-title"><code>ping google.com</code></div><p>检查 DNS 是否工作。回复中方括号里显示名称解析出的 IP。</p></li>
+    <li><div class="st-title">键</div><p><code>-n 10</code> 发送 10 个请求，<code>-t</code> 持续 ping 直到中止（Ctrl+C），<code>-l 1400</code> 指定包大小，<code>-4</code> 强制使用 IPv4。用 <code>ping -n 50 192.168.1.1</code> 检查 Wi-Fi 稳定性很方便：可以看出丢包和 time 的波动。</p></li>
   </ol>
 
   <h3>实验课：终端训练器</h3>
-  <p>六台计算机，六种状态.输入命令. 支持： <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;manzil&gt;</code> （包括： <code>-n N</code>), <code>nslookup &lt;nom&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. 至少 <b>两个</b> 在诊断命令之后，选择诊断.</p>
+  <p>六台电脑，六个案例。输入命令（按 Enter）。支持：<code>ipconfig</code>、<code>ipconfig /all</code>、<code>ipconfig /release</code>、<code>ipconfig /renew</code>、<code>ipconfig /flushdns</code>、<code>ping &lt;地址&gt;</code>（含 <code>-n N</code>）、<code>nslookup &lt;名称&gt;</code>、<code>arp -a</code>、<code>cls</code>、<code>help</code>。至少执行<b>两条</b>诊断命令后再选择诊断结论。</p>
   <div class="card" id="a18-term">
     <style>
       #a18-term .a18-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -807,10 +807,10 @@ Ethernet adapter Ethernet:
     <div class="a18-case"></div>
     <div class="a18-scr" aria-live="polite"></div>
     <div class="a18-in"><span>C:\Users\talaba&gt;</span><input type="text" aria-label="命令" autocomplete="off" spellcheck="false"></div>
-    <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 是 192.168.1.1 的</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
-    <select class="a18-diag"><option value="">诊断情况</option><option value="ok">一切正常</option><option value="cable">没有物理连接 （电缆/端口）</option><option value="apipa">无法从 DHCP 中获取地址 （APIPA）</option><option value="gw">错误的主 шлюз</option><option value="dns">无法使用DNS</option><option value="dup">IP 地址冲突</option></select>
+    <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
+    <select class="a18-diag"><option value="">— 诊断 —</option><option value="ok">一切正常</option><option value="cable">没有物理连接（网线/端口）</option><option value="apipa">未从 DHCP 获得地址（APIPA）</option><option value="gw">默认网关错误</option><option value="dns">DNS 不工作</option><option value="dup">IP 地址冲突</option></select>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">:ik-tekshir: 检查诊断结果</button></div>
-    <div class="a18-out">选择状态并执行命令.</div>
+    <div class="a18-out">请选择一个案例并执行命令。</div>
   </div>
   <script>
   (function(){
@@ -912,8 +912,8 @@ Ethernet adapter Ethernet:
   })();
   </script>
 
-  <h3>实验室： IP 配置验证器</h3>
-  <p>通过输入ipconfig的值，验证器会计算网络地址，确定该地址类型并检查网关是否在这个网络中.</p>
+  <h3>实验室：IP 配置校验器</h3>
+  <p>输入从 ipconfig 得到的值：校验器会计算网络地址、判断地址类型，并检查网关是否在同一网络。自主练习中会用到它。</p>
   <div class="card" id="a18-val">
     <style>
       #a18-val .a18-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -923,12 +923,12 @@ Ethernet adapter Ethernet:
       #a18-val .a18-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.95rem}
     </style>
     <div class="a18-g">
-      <label>IPv4 地址<input class="a18-ip" value="192.168.1.37"></label>
-      <label>副网面具<input class="a18-mk" value="255.255.255.0"></label>
-      <label>默认网关<input class="a18-gw" value="192.168.1.1"></label>
+      <label>IPv4 Address<input class="a18-ip" value="192.168.1.37"></label>
+      <label>Subnet Mask<input class="a18-mk" value="255.255.255.0"></label>
+      <label>Default Gateway<input class="a18-gw" value="192.168.1.1"></label>
     </div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a18-vb" type="button">:ik-kalkulyator: 分析</button></div>
-    <div class="a18-r">输入值</div>
+    <div class="a18-r">请输入数值。</div>
   </div>
   <script>
   (function(){
@@ -962,7 +962,7 @@ Ethernet adapter Ethernet:
   </script>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="预测命令的结果"><script type="application/json">
+  <div class="w-trials" data-title="预测命令输出"><script type="application/json">
   [{"t":"Shlyuz noto‘g‘ri","task":"<p>IP 192.168.1.37/24, shlyuz qo‘lda 192.168.1.254 deb kiritilgan (bunday qurilma yo‘q). Bajarildi: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"他们的回答是什么？","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","请求无法找到主机","Javoblarning hammasi time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"计算机通过ARP询问数据包的MAC地址，以将其发送到网关上.","more":"在统计学中，这些答案可以被认为是\"收到的\"，而不是百分比."},
    {"t":"DHCP serverisiz","task":"<p>路由器已经关闭，计算机已启动DHCP模式. <code>ipconfig</code> 这样就好了.</p>","predict":{"q":"那么IPv4会是什么样子？","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","0.0.0.0 doim","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"如果DHCP没有响应，Windows将从APIPA范围中选择一个地址.不会有锁.","more":"在路由器启动时 <code>ipconfig /renew</code> 这样我们就能得到一个新的地址."},
    {"t":"Loopback","task":"<p>Tarmoq kabeli uzilgan. <code>ping 127.0.0.1</code> bajarildi.</p>","predict":{"q":"Natija?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Javoblar keladi","why":"循环数据包在计算机内运行，而不是通过电缆.","more":"因此，循环检测只检查TCP/IP插件."},
@@ -972,66 +972,66 @@ Ethernet adapter Ethernet:
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">7个任务：第一个是在训练器上完成的，第二个在验证器上;其余的都会在这里自动检查.</p>
-  <div class="callout note"><b>第一个任务.</b> 在终端练习器中解决所有6个 （6 / 6） 情况.在每个情况下，请记下哪个命令提供了决定性的证据. <b>第二个任务.</b> 在验证器中检查并写出结论： （a） 192.168.10.25 / 255.255.255.0 ，  шлюз192.168.1.1; （b） 10.0.5.200 / 255.255.0.0 ，  шлюз10.0.0.1; （c） 169.254.12.7 / 255.255. 0.0 ， 没有 шлюз; （d） 172.16.4.0 / 255.255.25.0，  шлюз172.16.4.1 .</div>
+  <p class="lead-p">共 7 个任务。任务 1 在练习器中完成，任务 2 在校验器中完成；其余任务在这里自动检查。</p>
+  <div class="callout note"><b>任务 1.</b> 解决终端练习器中的全部 6 个案例（6 / 6）。分别写明哪条命令给出了决定性证据。<b>任务 2.</b> 在校验器中检查以下各项并写出结论：(a) 192.168.10.25 / 255.255.255.0，网关 192.168.1.1；(b) 10.0.5.200 / 255.255.0.0，网关 10.0.0.1；(c) 169.254.12.7 / 255.255.0.0，无网关；(d) 172.16.4.0 / 255.255.255.0，网关 172.16.4.1。</div>
 
-  <div class="w-match" data-title="3. 标志 → 诊断"><script type="application/json">
+  <div class="w-match" data-title="3. 症状 → 诊断"><script type="application/json">
   [["媒体状态： 媒体断开","有线或端口问题"],["Autoconfiguration IPv4 Address: 169.254.x.x","无法从 DHCP 服务器获取地址"],["IPv4 地址： ... （复制）","网络上的 IP 冲突"],["ping 8.8.8.8 — OK, ping google.com — could not find host","DNS ishlamayapti"],["ping shlyuz — OK, ping 8.8.8.8 — Request timed out","在路由器/提供商端切断"],["ping 127.0.0.1 — javob yo‘q","TCP/ IP 存储器已被破坏"]]
   </script></div>
 
-  <div class="w-order" data-title="4. 从底部向上检查"><script type="application/json">
+  <div class="w-order" data-title="4. “自下而上”的检查顺序"><script type="application/json">
   ["查看端口灯和适配器的状态 （媒体状态）","ping 127.0.0.1","ipconfig /all：IPv4，掩码，网关和DNS","ping 是您的IP地址","ping 是一个主锁","ping 8.8.8.8","ping google.com (yoki nslookup)"]
   </script></div>
 
-  <div class="w-quiz" data-title="5. 读取ping数据"><script type="application/json">
+  <div class="w-quiz" data-title="5. 读懂 ping 统计"><script type="application/json">
   [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time 3 ms dan 480 ms gacha sakraydi (Wi-Fi). Xulosa?","o":["连接不稳定：检查信号质量或频道占用位置，频道，电缆","Hammasi a’lo","DNS muammosi","已确定IP冲突"],"a":0,"e":"丢失和时间分散是不稳定的无线通信的经典标志."},
    {"q":"Barcha 4 javob: <code>Reply from 192.168.1.37: Destination host unreachable.</code> Statistikada <code>Lost = 0 (0% loss)</code>. Ulanish bormi?","o":["没有 答案来自您的计算机，而不是目标","Ha, 0% loss","可以，但很慢","只有DNS"],"a":0,"e":"不可到达的答案是收到了，但没有达到目标."},
    {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. TTL nimani ko‘rsatadi?","o":["包剩余时间计数 （每一个路由器都会减少）","Tezlik Mbit/s","Paket hajmi","Javoblar soni"],"a":0,"e":"TTL har bir marshrutizatorda 1 ga kamayadi; boshlang‘ich qiymat OT ga bog‘liq. Yo‘lni batafsil tracert ko‘rsatadi (19-laboratoriya)."},
    {"q":"<code>PING: transmit failed. General failure.</code> 最可能的原因是什么？","o":["适配器没有连接/打开或路由不存在","Sayt o‘chiq","DNS 缓存已经过时","Parol noto‘g‘ri"],"a":0,"e":"包裹甚至还没有从电脑上出来 - - 一个插件和一个电缆."}]
   </script></div>
 
-  <div class="w-tf" data-title="6. ipconfig 的密钥"><script type="application/json">
+  <div class="w-tf" data-title="6. ipconfig 参数"><script type="application/json">
   [{"s":"ipconfig / renew 将静态 IP 配置的适配器提供一个新的地址.","a":false,"e":"/renew faqat DHCP adapterlar uchun ishlaydi."},
    {"s":"ipconfig /all 还可以提供MAC地址.","a":true,"e":"物理地址行"},
    {"s":"ipconfig / flushdns 将更改 IP 地址","a":false,"e":"它只是在清除DNS缓存."},
    {"s":"ping-n 发送了 20  20 次请求.","a":true,"e":"Standart — 4 ta; -t — to‘xtatilguncha."}]
   </script></div>
 
-  <h3>7. 在现实网络中 （与教师）</h3>
+  <h3>7. 在真实网络中（与教师一起）</h3>
   <ul class="checklist">
-    <li data-pts="1">编写了 Get-NetAdapter 和 ncpa. cpl 状态窗口的适配器数据</li>
-    <li data-pts="1">ipconfig / all 结果已被输入并解释</li>
-    <li data-pts="1">完成了五个阶段的平行链，结果得到保留</li>
-    <li data-pts="1">监视和记录了 ipconfig 和 ping 在线缆被断开时的变化</li>
-    <li data-pts="1">模拟错误的DNS输入情况，记录nslookup和ping结果，恢复设置</li>
+    <li data-pts="1">已根据 Get-NetAdapter 和 ncpa.cpl 的 Status 窗口记录适配器信息</li>
+    <li data-pts="1">已把 ipconfig /all 的结果填入表格并加以说明</li>
+    <li data-pts="1">已完成 ping 链的 5 级并保存结果</li>
+    <li data-pts="1">已观察并记录拔掉网线时 ipconfig 和 ping 的变化</li>
+    <li data-pts="1">已模拟填错 DNS 的情况，记录 nslookup 和 ping 结果，并恢复设置</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>立即告诉他们"没有互联网，是供应商的错".</td><td>问题实际上在于电缆或设置</td><td>从下面检查楼梯</td></tr>
-    <tr><td>仅查看 % loss</td><td>错误的是 0% 的状态是"Destination host unreachable".</td><td>读取答复的来源</td></tr>
-    <tr><td>检查错误的适配器</td><td>读取虚拟适配器的设置而不是Wi-Fi</td><td>查找具有IPv4插孔的活跃适配器</td></tr>
-    <tr><td>没有列表的静态IP</td><td>IP冲突</td><td>DHCP 或地址日志; 静态IP 在DHCP范围之外</td></tr>
-    <tr><td>如果 ping 没有回复 ，则认为服务器开放</td><td>多个服务器和防火墙故意阻止 ICMP</td><td>通过其他方法检查 （浏览器，端口）</td></tr>
-    <tr><td>没有修改 DNS 的缓存</td><td>旧错误的答案仍在使用</td><td><code>ipconfig /flushdns</code></td></tr>
+    <tr><td>一上来就说“没网了，是运营商的问题”</td><td>实际上问题仍在网线或设置上</td><td>从下往上逐级检查</td></tr>
+    <tr><td>只看“loss %”</td><td>在“Destination host unreachable”时看到 0% 而上当</td><td>看清回复是谁发来的</td></tr>
+    <tr><td>分析了错误的适配器</td><td>读的是虚拟适配器的设置而不是 Wi-Fi 的</td><td>找到带有 IPv4 和网关的活动适配器</td></tr>
+    <tr><td>不查清单就随手“挑”一个静态 IP</td><td>IP冲突</td><td>使用 DHCP 或地址登记表；静态 IP 设在 DHCP 范围之外</td></tr>
+    <tr><td>ping 不通就认定“服务器关机了”</td><td>很多服务器和 firewall 有意屏蔽 ICMP</td><td>再用其他方法检查（浏览器、端口）</td></tr>
+    <tr><td>改了 DNS 却不清缓存</td><td>继续沿用过时的错误解析结果</td><td><code>ipconfig /flushdns</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level： 计算机类 No305  半个班没有互联网</h3>
-    <p>20台计算机中有10台没有互联网，老师给了我们几台电脑的结果. <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>总结结果</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
+    <h3>终极关卡：305 号机房——“半个机房上不了网”</h3>
+    <p>20 台电脑中有 10 台上不了网。老师从几台电脑上收集了结果。请分析并回答问题。<span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>收集到的结果</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
 PC-11 (ishlamaydi): Autoconfiguration IPv4 169.254.88.3  Mask 255.255.0.0  GW (bo‘sh)
 PC-14 (ishlamaydi): Autoconfiguration IPv4 169.254.17.40 Mask 255.255.0.0  GW (bo‘sh)
 PC-14&gt; ipconfig /renew
 An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.
 Eslatma: ishlamayotgan 10 ta kompyuterning hammasi xonaning orqa qatoridagi bitta kommutatorga ulangan.
 Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘chiq.</pre></div>
-    <div class="w-quiz" data-title="主管： 诊断"><script type="application/json">
+    <div class="w-quiz" data-title="终极关卡：诊断"><script type="application/json">
     [{"q":"什么是不工作的计算机的共同特征？","o":["APIPA 地址  DHCP 服务器没有响应","DNS noto‘g‘ri","IP冲突","每个PC的电缆都已断开"],"a":0,"e":"Hammasida 169.254.x.x va /renew xatosi."},
      {"q":"问题最有可能发生在哪里？","o":["后排的交换机和它的上链接 （到顶部的交换机/路由器）","每台计算机的网卡","Provayder","Windows yangilanishi"],"a":0,"e":"10 ta PC bitta kommutatorda; uplink chirog‘i o‘chiq — kommutator DHCP server bilan bog‘lanmagan."},
      {"q":"第一个实际的步骤是什么？","o":["检查/更换上链电缆及其端口","重新安装 Windows 在 10 台计算机上","手动将静态 IP 写入所有 PC","DNS ni 8.8.8.8 ga o‘zgartirish"],"a":0,"e":"Bitta kabel/port — bitta nuqta; statik IP esa muammoni yashiradi va to‘qnashuvlar yaratadi."},
@@ -1042,7 +1042,7 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在哪个命令开始诊断是合乎逻辑的？","o":["ipconfig （以及适配器状态）","ping google.com","tracert","nslookup"],"a":0,"e":"Avval manzil bor-yo‘qligi va adapter holati; keyin ping zanjiri."},
    {"q":"Kompyuter IP si 10.1.2.30/24, shlyuz 10.1.3.1. Muammo?","o":["шлюз 在另一个分支","Hammasi to‘g‘ri","APIPA","DNS"],"a":0,"e":"10.1.2.0/24 va 10.1.3.0/24 — turli tarmoqlar."},
    {"q":"<code>ping google.com</code> → «could not find host», <code>ping 8.8.8.8</code> → javob bor. Tashxis?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"有一个IP连接，无法识别."},
@@ -1054,20 +1054,20 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>如何检查网络适配器的状态？</summary><p>端口灯，设备管理器 （网络适配器）， ncpa.cpl （状态窗口）， PowerShell <code>Get-NetAdapter</code>在 ipconfig 中的媒体状态</p></details>
-    <details class="qa"><summary>告诉我 ipconfig /all 的基本字段及其含义.</summary><p>物理地址 （MAC）， DHCP启用，IPv4地址 （优先/重复），子网掩码，默认网关，DHCP服务器，DNS服务器，租获得/到期.</p></details>
-    <details class="qa"><summary>APIPA 地址何时出现？该怎么办？</summary><p>当 DHCP 服务器没有响应时.检查有线/Wi-Fi 连接，路由器或 DHCP 服务 <code>ipconfig /renew</code>.</p></details>
-    <details class="qa"><summary>解释一下从低到高的诊断算法.</summary><p>适配器/电缆 → 循环回路 → IP 设置 → 自有 IP → 网关 → 在互联网上使用的 IP → 域名. 第一个失败端表示问题位置.</p></details>
-    <details class="qa"><summary>Request timed out和Destination host unreachable有什么区别？ 这两种情况是不同的.</summary><p>第一个电话没有回复，第二个电话说你的计算机或路由器无法到达目的地.</p></details>
-    <details class="qa"><summary>服务器在 ping 不响应的情况下还能运行吗？</summary><p>如果服务器或路线上的防火墙阻止了ICMP请求，那么你需要检查服务本身 （比如浏览器中的网站）.</p></details>
-    <details class="qa"><summary>如何证明存在DNS问题？</summary><p>通过IP使用ping （8.8.8.8），通过名称 ping返回could not find host，nslookup返回 timeout或错误. 在ipconfig /all中检查DNS服务器值</p></details>
-    <details class="qa"><summary>如果密钥是错误的，本地打印机会工作吗？为什么呢？</summary><p>是的，如果打印机在这个子网上：接入本地设备是直接的，没有 шлюз. 门只需要进入其他网络.</p></details>
+    <details class="qa"><summary>用哪些方法检查网络适配器状态？</summary><p>网口指示灯、Device Manager（Network adapters）、ncpa.cpl（状态和 Status 窗口）、PowerShell <code>Get-NetAdapter</code>、ipconfig 中的 Media State。</p></details>
+    <details class="qa"><summary>说出 ipconfig /all 的主要字段及其含义。</summary><p>Physical Address (MAC)、DHCP Enabled、IPv4 Address (Preferred/Duplicate)、Subnet Mask、Default Gateway、DHCP Server、DNS Servers、Lease Obtained/Expires。</p></details>
+    <details class="qa"><summary>APIPA 地址何时出现？该怎么办？</summary><p>当 DHCP 服务器没有响应时。检查网线/Wi-Fi 连接、路由器或 DHCP 服务，然后执行 <code>ipconfig /renew</code>。</p></details>
+    <details class="qa"><summary>解释“自下而上”诊断算法。</summary><p>适配器/网线 → loopback → IP 设置 → 本机 IP → 网关 → 互联网上的 IP → 域名。第一个失败的级别就指出了问题所在。</p></details>
+    <details class="qa"><summary>“Request timed out”和“Destination host unreachable”有什么区别？</summary><p>前者是根本没有收到回复；后者是你自己的电脑或途中的路由器告知无法送达目标地址。</p></details>
+    <details class="qa"><summary>在什么情况下，即使 ping 不通，服务器也可能正常运行？</summary><p>当服务器或途中的 firewall 屏蔽 ICMP 请求时。这时应检查服务本身（例如在浏览器中打开网站）。</p></details>
+    <details class="qa"><summary>如何证明是 DNS 问题？</summary><p>按 IP ping（8.8.8.8）能通，按名称 ping 显示“could not find host”，nslookup 超时或报错。检查 ipconfig /all 中的 DNS Servers 值。</p></details>
+    <details class="qa"><summary>如果网关错误，本地打印机还能用吗？为什么？</summary><p>能，只要打印机在同一子网内：访问本地设备是直接进行的，不经过网关。网关只在访问其他网络时才需要。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>网络适配器和以太网接口</b> （2小时） 准备一篇简短的研究报告，尽可能根据实际命令结果进行分析.</p>
+  <p>课程大纲中的自主学习主题：<b>“网络适配器与 Ethernet 接口”</b>（2 学时）。按你的分组题目准备一项简短研究，如有可能用真实命令的输出作为依据。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["您的计算机上所有网络适配器 （实体和虚拟） 的列表：Get-NetAdapter结果以及每个适配器的功能.",
    "Ethernet standartlari: Fast Ethernet, Gigabit, 2.5G/10G — kabel toifalari (Cat5e, Cat6, Cat6a) bilan bog‘liqligi.",
@@ -1083,23 +1083,23 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
    "计算机类的IP地址计划：DHCP范围，静态设备 （打印机，服务器） 的列表和文档."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>主题技术正确且完整</td><td>2</td></tr>
-    <tr><td>基于真实命令或图像的结果</td><td>1</td></tr>
-    <tr><td>诊断/调节的实用建议</td><td>1</td></tr>
-    <tr><td>官方资料</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>主题阐述在技术上正确、完整</td><td>2</td></tr>
+    <tr><td>以真实命令输出或图片作为依据</td><td>1</td></tr>
+    <tr><td>关于诊断/配置的实用建议</td><td>1</td></tr>
+    <tr><td>格式与参考资料</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>西那波亚</b>电缆 → 循环回路 → IP → шлюз → 互联网 （IP） → DNS （名称）.</div>
-    <div><b>ipconfig /all 没有</b>IPv4，DNS，MAC 这就是诊断的一半.</div>
-    <div><b>标记：</b>媒体断开电缆; 169.254  DHCP; （重复） 冲突.</div>
-    <div><b>ping 消息</b>timed out ≠不可到达 ≠一般失败 ≠无法找到主机.</div>
-    <div><b>这是谁的答案？</b>不可到达，如果来自自己的IP地址.</div>
-    <div><b>修复：</b>/release + /renew  DHCP; /flushdns  DNS缓存; 一个子网上的门.</div>
+    <div><b>阶梯</b>网线 → loopback → IP → 网关 → 互联网（IP）→ DNS（名称）。</div>
+    <div><b>ipconfig /all</b>IPv4、掩码、网关、DHCP、DNS、MAC：诊断的一半就在这里。</div>
+    <div><b>症状</b>Media disconnected 是网线问题；169.254 是 DHCP 问题；(Duplicate) 是地址冲突。</div>
+    <div><b>ping 提示</b>timed out ≠ unreachable ≠ general failure ≠ could not find host。</div>
+    <div><b>谁回复的？</b>如果“unreachable”来自本机 IP，说明没有到达目标，百分比是假象。</div>
+    <div><b>修复</b>/release + /renew 解决 DHCP；/flushdns 清 DNS 缓存；网关须在同一子网。</div>
   </div>
 </section>
 <section class="final" id="natija">

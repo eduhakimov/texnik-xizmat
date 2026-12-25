@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "检查BIOS/UEFI设置并识别启动问题", "lead": "从开机到出现Windows徽标的短短几秒里发生了很多事：POST自检、设备初始化、选择启动设备。今天你将学习进入<b>BIOS/UEFI</b>，检查启动顺序以及XMP/EXPO、Secure Boot和TPM设置，在模拟器中修改它们，并解决诸如“Reboot and Select proper Boot device”之类的启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["您可以解释BIOS和UEFI的区别，以及POST和加载序列", "您可以通过多种方式访问BIOS/UEFI设置 （按，Windows，命令）", "您可以更改下载顺序并使用一次性下载菜单", "您可以通过检查并恢复 XMP/EXPO，安全引导，CSM 和 fTPM/PTT 的设置", "能在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果", "根据加载错误的信息，您可以查找并解决问题"], "plan": ["检查BIOS/UEFI设置并识别启动问题"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "检查BIOS/UEFI设置并识别启动问题", "lead": "从开机到出现Windows徽标的短短几秒里发生了很多事：POST自检、设备初始化、选择启动设备。今天你将学习进入<b>BIOS/UEFI</b>，检查启动顺序以及XMP/EXPO、Secure Boot和TPM设置，在模拟器中修改它们，并解决诸如“Reboot and Select proper Boot device”之类的启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["解释 BIOS 与 UEFI 的区别、POST 以及启动顺序", "用多种方式（按键、从 Windows、用命令）进入 BIOS/UEFI 设置", "修改启动顺序并使用一次性启动菜单", "检查 XMP/EXPO、Secure Boot、CSM 和 fTPM/PTT 设置并调整到正确状态", "在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果", "根据启动错误信息判断原因并排除故障"], "plan": ["检查BIOS/UEFI设置并识别启动问题"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以解释BIOS和UEFI的区别，以及POST和加载序列</li><li>您可以通过多种方式访问BIOS/UEFI设置 （按，Windows，命令）</li><li>您可以更改下载顺序并使用一次性下载菜单</li><li>您可以通过检查并恢复 XMP/EXPO，安全引导，CSM 和 fTPM/PTT 的设置</li><li>能在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果</li><li>根据加载错误的信息，您可以查找并解决问题</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>检查BIOS/UEFI设置并识别启动问题</li></ol></div></div><div class="pyto"><p>在 BIOS 登录时 <b>用手机拍摄每一页</b>任何东西坏了，你就会知道哪个设置被改变了.这也是大师们所做的.</p></div></section>
-<div class="hook"><b class="q">新安装了SSD，而Windows已经消失？</b><p>杰维安装了额外的SSD在旧电脑上. 在启动时，显示： <i>在所选的引导设备中重新启动并选择适当的引导设备或插入引导媒体 ，然后按一键</i>惊慌失措：Windows关闭了！.实际上，在 Windows 的位置上，只是 UEFI 上载顺序中的第一位的新用户， <b>没有</b> 硬盘失败了. 它的固件无法找到下载程序. 一个设置就解决了问题. 不了解BIOS/UEFI的人可能会重装Windows，丢失数据.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释 BIOS 与 UEFI 的区别、POST 以及启动顺序</li><li>用多种方式（按键、从 Windows、用命令）进入 BIOS/UEFI 设置</li><li>修改启动顺序并使用一次性启动菜单</li><li>检查 XMP/EXPO、Secure Boot、CSM 和 fTPM/PTT 设置并调整到正确状态</li><li>在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果</li><li>根据启动错误信息判断原因并排除故障</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>检查BIOS/UEFI设置并识别启动问题</li></ol></div></div><div class="pyto"><p>一进入 BIOS，就<b>用手机把每一页都拍下来</b>。万一出问题，你能确切知道哪项设置被改过。有经验的维修人员也这么做。</p></div></section>
+<div class="hook"><b class="q">装了一块新 SSD，Windows 就不见了？</b><p>贾沃希尔给旧电脑加装了一块 SSD。开机后屏幕显示：<i>“Reboot and Select proper Boot device or Insert Boot Media in selected Boot device and press a key”</i>。他慌了：“Windows 被删掉了！”其实 Windows 还在，只是在 UEFI 启动顺序中，新的<b>空</b>盘排到了第一位。固件在上面找不到引导程序。改一项设置，问题就解决了。而不懂 BIOS/UEFI 的人遇到这种情况，可能会重装 Windows 并丢失数据。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -663,59 +663,59 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">掌握进入BIOS/UEFI的设置，检查和正确配置基本参数 （加载模式，CSM，Secure Boot，TPM，XMP/EXPO，SATA模式），在操作系统中验证结果并识别并解决加载问题的原因.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">带有 UEFI 的计算机 （阅读机）; 可装载的 USB 存储器 （如 Windows 安装程序）; 主卡手册 （电子书）; Windows 工具： <code>msinfo32</code>, <code>tpm.msc</code>， PowerShell （管理员）， <code>diskpart</code>在此页面上的BIOS/UEFI模拟器.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养进入 BIOS/UEFI 设置、检查并正确配置主要参数（启动顺序、CSM、Secure Boot、TPM、XMP/EXPO、SATA 模式）、在操作系统中确认结果，以及查明并排除启动故障原因的技能。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">带 UEFI 的电脑（教学实验台）；可启动 U 盘（例如 Windows 安装盘）；主板说明书（电子版）；Windows 工具：<code>msinfo32</code>、<code>tpm.msc</code>、PowerShell（管理员）、<code>diskpart</code>；本页的 BIOS/UEFI 模拟器。</p></div>
   </div>
-  <div class="callout warn"><span class="ct">安全技术</span><p><b>1.</b> 在修改之前，请先对每一页进行截图. <b>2.</b> 避免触摸电压，频率和倍数的设置它们可能会损坏设备. <b>3.</b> 在实验室工作中使用BIOS <b>没有更新</b> （闪电）：如果在过程中断电，主机可能会故障;只需计划更新，即可使用UPS. <b>4.</b> 只有在离网的计算机上使用跳跃器或电池清理CMOS. <b>5.</b> 在启动 BitLocker 的计算机上，请在更改 TPM 或 Secure Boot 之前指定恢复密钥 ，否则磁盘可能会被锁定.</p></div>
+  <div class="callout warn"><span class="ct">安全规程</span><p><b>1.</b> 修改之前先把每一页拍下来。 <b>2.</b> 不要动电压（Voltage）、频率和倍频设置，它们可能损坏硬件。 <b>3.</b> 实验中<b>不要更新</b>（刷写）BIOS：过程中一旦断电，主板可能报废；只能按计划、配合 UPS 进行更新。 <b>4.</b> 用跳线或电池清除 CMOS 只能在电脑断开市电时进行。 <b>5.</b> 在启用了 BitLocker 的电脑上，改动 TPM 或 Secure Boot 之前要先找到恢复密钥（recovery key），否则硬盘可能被锁住。</p></div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>理论提醒：了解启动链和BIOS/UEFI之间的差异 （10分钟）.</li>
-    <li>典型任务1：通过三种方式访问BIOS/UEFI，记录下当前的设置.</li>
-    <li>模拟任务2：在模拟器 （或展台） 上设置加载过程，XMP/EXPO，安全启动和fTPM，然后在Windows中检查结果.</li>
-    <li>独立任务 （7个） 错误的诊断和计算.</li>
-    <li>主人级别：在模拟器中启动一个没有上传的计算机.</li>
+    <li>理论提示：学习启动链路以及 BIOS 与 UEFI 的区别（10 分钟）。</li>
+    <li>示范任务 1：用三种方法进入 BIOS/UEFI，记录当前设置。</li>
+    <li>示范任务 2：在模拟器（或实验台）中设置启动顺序、XMP/EXPO、Secure Boot 和 fTPM，并在 Windows 中检查结果。</li>
+    <li>自主任务（7 个）：启动错误诊断和计算。</li>
+    <li>终极关卡：在模拟器中“救活”一台无法启动的电脑。</li>
     <li>请准备好报告，并发送到 Discord 上的课程帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题;主卡型号，BIOS版本和日期 （从mclassfo32或UEFI首页）</li>
-    <li data-pts="1">当前设置表：加载模式，CSM，安全引导，TPM，SATA模式，XMP/EXPO，快速启动</li>
-    <li data-pts="1">模拟器中的场景1结果和msinfo32 / tpm. msc / PowerShell检查 （屏幕截图）</li>
-    <li data-pts="1">主人级别：错误是什么，有哪些设置可以修复</li>
-    <li data-pts="1">摘要：为什么需要安全启动和TPM，何时使用CSM （第35节）</li>
+    <li data-pts="1">封面；主板型号、BIOS 版本和日期（来自 msinfo32 或 UEFI 首页）</li>
+    <li data-pts="1">当前设置表：启动顺序、CSM、Secure Boot、TPM、SATA 模式、XMP/EXPO、Fast Boot</li>
+    <li data-pts="1">模拟器场景 1 的结果以及 msinfo32 / tpm.msc / PowerShell 检查（截图）</li>
+    <li data-pts="1">终极关卡：出了什么错误、用哪些设置修复</li>
+    <li data-pts="1">小结：Secure Boot 和 TPM 有什么用，什么时候使用 CSM（3–5 句话）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
   <figure class="fig">
-    <svg viewBox="0 0 680 170" role="img" aria-label="UEFI 启动链">
+    <svg viewBox="0 0 680 170" role="img" aria-label="UEFI 启动链路">
       <defs><marker id="a11-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4ADE80"/></marker></defs>
       <g font-size="11.5" text-anchor="middle">
-        <rect x="4" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="52" y="74" fill="#E8F6EE">功率</text><text x="52" y="92" fill="#A7C7B5" font-size="10">PWR_OK</text>
-        <rect x="116" y="50" width="96" height="58" rx="9" fill="rgba(250,204,21,.08)" stroke="#FACC15"/><text x="164" y="74" fill="#E8F6EE">POST</text><text x="164" y="92" fill="#A7C7B5" font-size="10">处理器，RAM，GPU</text>
+        <rect x="4" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="52" y="74" fill="#E8F6EE">电源</text><text x="52" y="92" fill="#A7C7B5" font-size="10">PWR_OK</text>
+        <rect x="116" y="50" width="96" height="58" rx="9" fill="rgba(250,204,21,.08)" stroke="#FACC15"/><text x="164" y="74" fill="#E8F6EE">POST</text><text x="164" y="92" fill="#A7C7B5" font-size="10">CPU、RAM、GPU</text>
         <rect x="228" y="50" width="104" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="280" y="74" fill="#E8F6EE">UEFI 设置</text><text x="280" y="92" fill="#A7C7B5" font-size="10">NVRAM</text>
-        <rect x="348" y="50" width="104" height="58" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="400" y="74" fill="#E8F6EE">启动管理器</text><text x="400" y="92" fill="#A7C7B5" font-size="10">顺序 + 安全启动</text>
-        <rect x="468" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="516" y="74" fill="#E8F6EE">ESP</text><text x="516" y="92" fill="#A7C7B5" font-size="10">bootmgfw.efi 的文件</text>
-        <rect x="580" y="50" width="96" height="58" rx="9" fill="none" stroke="#60A5FA"/><text x="628" y="74" fill="#E8F6EE">Windows</text><text x="628" y="92" fill="#A7C7B5" font-size="10">winload → 核心</text>
+        <rect x="348" y="50" width="104" height="58" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="400" y="74" fill="#E8F6EE">Boot Manager</text><text x="400" y="92" fill="#A7C7B5" font-size="10">顺序 + Secure Boot</text>
+        <rect x="468" y="50" width="96" height="58" rx="9" fill="none" stroke="#A7C7B5"/><text x="516" y="74" fill="#E8F6EE">ESP</text><text x="516" y="92" fill="#A7C7B5" font-size="10">bootmgfw.efi</text>
+        <rect x="580" y="50" width="96" height="58" rx="9" fill="none" stroke="#60A5FA"/><text x="628" y="74" fill="#E8F6EE">Windows</text><text x="628" y="92" fill="#A7C7B5" font-size="10">winload → 内核</text>
       </g>
       <g stroke="#4ADE80" stroke-width="2"><line x1="100" y1="79" x2="112" y2="79" marker-end="url(#a11-ar)"/><line x1="212" y1="79" x2="224" y2="79" marker-end="url(#a11-ar)"/><line x1="332" y1="79" x2="344" y2="79" marker-end="url(#a11-ar)"/><line x1="452" y1="79" x2="464" y2="79" marker-end="url(#a11-ar)"/><line x1="564" y1="79" x2="576" y2="79" marker-end="url(#a11-ar)"/></g>
-      <g font-size="10.5" fill="#FB7185" text-anchor="middle"><text x="164" y="132">信号 / 调试 LED</text><text x="400" y="132">重启和选择...</text><text x="400" y="148">安全启动违规</text><text x="628" y="132">没有加载错误</text></g>
+      <g font-size="10.5" fill="#FB7185" text-anchor="middle"><text x="164" y="132">蜂鸣 / debug LED</text><text x="400" y="132">“Reboot and Select…”</text><text x="400" y="148">“Secure Boot Violation”</text><text x="628" y="132">引导程序错误</text></g>
     </svg>
-    <figcaption>图11.1. UEFI加载链和可能发生的错误.</figcaption>
+    <figcaption>图 11.1 UEFI 启动链路及各阶段可能出现的错误。</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表11.1. 传统的BIOS （Legacy/CSM） 和UEFI</div>
+  <div class="table-wrap"><div class="cap">表 11.1 传统 BIOS（Legacy/CSM）与 UEFI</div>
   <table><thead><tr><th>特性</th><th>BIOS (Legacy)</th><th>UEFI</th></tr></thead><tbody>
-    <tr><td>分区表</td><td>MBR  512 字节的部门 2 TB， 4 主要部分</td><td>GPT 非常大的磁盘，通常为128个文件</td></tr>
-    <tr><td>上载者在哪里</td><td>磁盘的第一部门 （MBR） 和主动区块</td><td>在 EFI 系统分区 （ESP ， FAT32） 中的 .</td></tr>
-    <tr><td>接口</td><td>只有键盘的文本</td><td>通常是使用鼠标的图形.</td></tr>
-    <tr><td>安全启动</td><td>否</td><td>bor</td></tr>
-    <tr><td>Windows 11</td><td>没有官方支持</td><td>需要 （UEFI + 安全启动功能 + TPM 2.0）</td></tr>
+    <tr><td>分区表</td><td>MBR：512 字节扇区时最大 2 TB，4 个主分区</td><td>GPT：支持超大硬盘，通常最多 128 个分区</td></tr>
+    <tr><td>引导程序位置</td><td>硬盘第一个扇区（MBR）和活动分区</td><td>EFI 系统分区（ESP，FAT32）中的 .efi 文件</td></tr>
+    <tr><td>接口</td><td>纯文本界面，只能用键盘</td><td>通常是图形界面，支持鼠标</td></tr>
+    <tr><td>Secure Boot</td><td>否</td><td>bor</td></tr>
+    <tr><td>Windows 11</td><td>官方不支持</td><td>必须满足（UEFI + 支持 Secure Boot + TPM 2.0）</td></tr>
   </tbody></table></div>
-  <p><b>快速检测下载情况：</b> 如果屏幕上还没有显示主机卡制造商的标志，那么问题就在POST （电源，处理器，内存，显卡;请参阅信号码和调试灯，它们的含义可见于主机卡说明书中）. 标识会出现，然后如果是错误的话，则需要查看加载设备，加载器或OT阶段.</p>
+  <p><b>启动故障快速判断：</b>如果屏幕上连主板厂商的标志都不出现，问题就出在 POST 完成之前（供电、处理器、内存、显卡；查看蜂鸣代码和 debug 指示灯，其含义见主板说明书）。如果标志出现后才报错，问题在启动设备、引导程序或操作系统阶段。</p>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"当CSM已启动时，也可以启用Secure Boot.","a":false,"e":"Secure Boot faqat sof UEFI rejimida ishlaydi; avval CSM o‘chiriladi."},
    {"s":"如果每次电脑启动时都会把日期倒退到2020年，那么你就需要更换CMOS电池.","a":true,"e":"CR2032 没有保存电池时钟和 （在某些板上） 的设置."},
@@ -724,40 +724,40 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="BIOS/ UEFI 和启动" data-sub="主题 11.1">
+<section class="sec" data-toc="BIOS/UEFI 与启动" data-sub="主题 11.1">
   <h2>检查BIOS/UEFI设置并识别启动问题</h2>
-  <p class="lead-p">首先是进入BIOS/UEFI的三种方式，然后是基本设置. 然后你在模拟器上执行四个任务，并在Windows中检查结果.</p>
+  <p class="lead-p">先学进入 BIOS/UEFI 的三种方法，再看主要设置。然后在模拟器中完成四个任务，并“在 Windows 中”检查结果。</p>
 
-  <h3>示例任务 1. 进入BIOS/UEFI并记录当前状态</h3>
+  <h3>示范任务 1：进入 BIOS/UEFI 并记录当前状态</h3>
   <ol class="steps">
-    <li><div class="st-title">方法 1： 在启动时按</div><p>启动计算机并立即 <kbd>Del</kbd> （多台式计算机） 或 <kbd>F2</kbd> （多笔记本电脑） 按. 一次性下载菜单通常是 <kbd>F8</kbd>, <kbd>F11</kbd>, <kbd>F12</kbd> 或根据 <kbd>Esc</kbd> 具体的按取决于制造商，它可以在启动屏幕上或手册中显示.</p></li>
-    <li><div class="st-title">方法2： 在Windows中</div><p>设置 → 系统 → 恢复 → <b>延长运行</b> → 现在重新启动. 在蓝色菜单中： Troubleshoot → Advanced options → <b>UEFI 固件设置</b> → 重启. 由于快速开机，按不适合在计算机上使用.</p></li>
-    <li><div class="st-title">3 方法：通过命令</div><p>作为管理员打开的命令行：</p>
-      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>C:\&gt; 关闭 / r / fw / t 0</pre></div>
-      <p><code>/r</code> 重载 <code>/fw</code> 访问固件界面 （UEFI）， <code>/t 0</code> 立即. 它只能在 UEFI 上运行.</p></li>
-    <li><div class="st-title">记录当前状态</div><p>首页 （Main）：BIOS版本和日期，处理器，内存容量和频率，时间. 启动：加载顺序，CSM，快速引导. 安全或安全启动状态. 先进的：TPM （fTPM/PTT）， SATA模式 （AHCI/RAID），虚拟化. 每一页截图.</p></li>
-    <li><div class="st-title">没有任何更改退出</div><p>丢弃更改并退出 <kbd>Esc</kbd> → 出. 在第一次见面时不做任何改变是很好的习惯.</p></li>
+    <li><div class="st-title">方法 1：开机时按键</div><p>开机后立即反复按 <kbd>Del</kbd>（多数台式机）或 <kbd>F2</kbd>（多数笔记本）。一次性启动菜单键通常是 <kbd>F8</kbd>、<kbd>F11</kbd>、<kbd>F12</kbd> 或 <kbd>Esc</kbd>，具体按键因厂商而异，开机画面或说明书上会标明。</p></li>
+    <li><div class="st-title">方法 2：从 Windows 中进入</div><p>设置 → 系统 → 恢复（Recovery） → <b>高级启动</b> → “立即重新启动”。在蓝色菜单中：Troubleshoot → Advanced options → <b>UEFI Firmware Settings</b> → Restart。对因“Fast Boot”而按键“抓不住”的电脑很方便。</p></li>
+    <li><div class="st-title">方法 3：用命令</div><p>在以管理员身份打开的命令提示符中：</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt</span></div><pre>C:\&gt; shutdown /r /fw /t 0</pre></div>
+      <p><code>/r</code> 表示重启，<code>/fw</code> 表示进入固件（UEFI）界面，<code>/t 0</code> 表示立即执行。仅适用于 UEFI 系统。</p></li>
+    <li><div class="st-title">记录当前状态</div><p>首页（Main）：BIOS 版本和日期、处理器、内存容量和频率、日期时间。Boot：启动顺序、CSM、Fast Boot。Security 或 Boot：Secure Boot 状态。Advanced：TPM（fTPM/PTT）、SATA 模式（AHCI/RAID）、虚拟化。每一页都拍照。</p></li>
+    <li><div class="st-title">不做任何修改直接退出</div><p>选“Discard Changes and Exit”，或按 <kbd>Esc</kbd> → “不保存退出”。初次查看时不做任何改动是个好习惯。</p></li>
   </ol>
 
-  <h3>范例任务 2. 为安装 Windows 11 做准备</h3>
-  <p><b>条件：</b> 在下一个实验室，您将安装Windows 11. 在UEFI上： （1） 首先在加载USB硬盘的顺序中执行， （2） 启动XMP/EXPO配置文件， （3） 启用安全引导， （4） 启用fTPM/PTT. 保存并检查结果.</p>
+  <h3>示范任务 2：为安装 Windows 11 做准备</h3>
+  <p><b>题目：</b>下一个实验将在这台电脑上安装 Windows 11。请在 UEFI 中：(1) 把 U 盘设为第一启动项，(2) 开启 XMP/EXPO 配置文件，(3) 开启 Secure Boot，(4) 开启 fTPM/PTT。保存并检查结果。</p>
   <ol class="steps">
-    <li><div class="st-title">上载顺序</div><p>引导 → 启动选项 #1 → UEFI： （闪存文件名称） <b>UEFI： 没有</b> 序号重要：没有序号的条目表示传承模式下加载. 在大多数情况下，使用一次性启动菜单选择是最好的方式.</p></li>
-    <li><div class="st-title">XMP / EXPO</div><p>通常在"Ai Tweaker"，"OC""，Extreme Tweaker"或"Tweaker"部分：内存配置文件 / XMP / EXPO → <b>配置文件 1</b>保存后，计算机通常需要重启或更长时间的启动来训练内存. 如果不稳定，请删除配置文件.</p></li>
-    <li><div class="st-title">CSM → 安全启动</div><p>首先在启动部分 <b>CSM： 已关闭</b>. 接下来是安全或启动 → 安全启动 → <b>已启用</b> （在某些板上使用OS Type： Windows UEFI mode）. 注意：如果Windows目前安装在Legacy/MBR模式下，当你关闭CSM时它将停止启动. 首先检查msinfo32中的BIOS模式.</p></li>
-    <li><div class="st-title">fTPM / PTT</div><p>高级 → （AMD） fTPM 或 （Intel） PTT / 安全设备支持 → <b>已启用</b>他们的名字可能会在盘子上有所不同.</p></li>
-    <li><div class="st-title">保存和检查</div><p><kbd>F10</kbd> → 保存 &amp; 退出. 在Windows中检查：</p>
+    <li><div class="st-title">启动顺序</div><p>Boot → Boot Option #1 → “UEFI: （U 盘名称）”。U 盘名称前的 <b>UEFI:</b> 前缀很重要：没有前缀的条目表示按旧的（Legacy）模式启动。很多情况下最好通过一次性 Boot Menu 选择，这样不会打乱顺序。</p></li>
+    <li><div class="st-title">XMP / EXPO</div><p>通常在“Ai Tweaker”、“OC”、“Extreme Tweaker”或“Tweaker”部分：Memory Profile / XMP / EXPO → <b>Profile 1</b>。保存后，电脑为“训练”内存而重启几次或开机变慢是正常的。如果不稳定，就关闭该配置文件。</p></li>
+    <li><div class="st-title">CSM → Secure Boot</div><p>先在 Boot 部分设置 <b>CSM: Disabled</b>。然后在 Security 或 Boot → Secure Boot → <b>Enabled</b>（部分主板为“OS Type: Windows UEFI mode”）。注意：如果 Windows 当前是以 Legacy/MBR 模式安装的，关闭 CSM 后就无法启动，所以要先在 msinfo32 中查看 BIOS Mode。</p></li>
+    <li><div class="st-title">fTPM / PTT</div><p>Advanced → （AMD）fTPM 或（Intel）PTT / Security Device Support → <b>Enabled</b>。不同主板上的名称可能不同。</p></li>
+    <li><div class="st-title">保存并检查</div><p><kbd>F10</kbd> → Save &amp; Exit。在 Windows 中检查：</p>
       <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS&gt; Confirm-SecureBootUEFI
 True
 PS&gt; Get-Tpm | Select-Object TpmPresent, TpmReady
 TpmPresent TpmReady
 ---------- --------
       True     True</pre></div>
-      <p>在图形形式： <code>msinfo32</code> → BIOS 模式： <b>UEFI</b>安全启动状态： <b>十个</b>; <code>tpm.msc</code> → The TPM is ready for use，规格版本： <b>2.0</b>; 任务管理器 → 内存 → 速度：配置文件的频率.</p></li>
+      <p>图形界面方法：<code>msinfo32</code> → BIOS Mode：<b>UEFI</b>，Secure Boot State：<b>On</b>；<code>tpm.msc</code> → “The TPM is ready for use”，Specification Version：<b>2.0</b>；Task Manager → Memory → Speed：配置文件频率。</p></li>
   </ol>
 
-  <h3>实验室：BIOS/UEFI模拟器</h3>
-  <p>模拟器是真实 UEFI 菜单的简化版本.从上面的标签中选择部分，在列表中更改值.仅可修改 <b>保存一个 &amp; 退出 （F10）</b> 按下后，任务将被检查. Load Defaults （F9） 返回原始情景状态.</p>
+  <h3>实验室：BIOS/UEFI 模拟器</h3>
+  <p>模拟器是真实 UEFI 菜单的简化版。在上方标签页选择各部分，在列表中修改数值。只有按下 <b>Save &amp; Exit (F10)</b> 后修改才生效，任务也在此时判定。“Load Defaults (F9)”恢复场景的初始状态。</p>
   <div class="card" id="a11-bios">
     <style>
       #a11-bios .a11-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -790,16 +790,16 @@ TpmPresent TpmReady
       #a11-bios .a11-task li.ok{color:var(--ok)}
       #a11-bios .a11-task li.ok:before{content:"✓ "}
     </style>
-    <div class="a11-top"><select class="a11-scn" aria-label="场景"><option value="0">场景 1： 准备安装 Windows 11</option><option value="1">主机： 没有启动</option></select><span class="a11-sc" style="margin-left:auto;font-family:var(--f-mono)">0 / 4</span></div>
+    <div class="a11-top"><select class="a11-scn" aria-label="场景"><option value="0">场景 1：为安装 Windows 11 做准备</option><option value="1">Boss：无法启动的电脑</option></select><span class="a11-sc" style="margin-left:auto;font-family:var(--f-mono)">0 / 4</span></div>
     <div class="a11-scr">
-      <div class="a11-hd"><span>UEFI BIOS 实用程序 · 高级模式 （学习模式）</span><span class="a11-clk"></span></div>
+      <div class="a11-hd"><span>UEFI BIOS Utility · Advanced Mode（教学模型）</span><span class="a11-clk"></span></div>
       <div class="a11-tabs"></div>
-      <div class="a11-body"><div class="a11-list"></div><div class="a11-help">选择一个设置 这里是说明.</div></div>
-      <div class="a11-ft"><button type="button" data-a="f9">F9 负载默认</button><button type="button" data-a="f10">F10 保存 &amp; 退出</button><button type="button" data-a="esc">删除 &amp; 退出</button></div>
+      <div class="a11-body"><div class="a11-list"></div><div class="a11-help">选择一项设置，这里会显示说明。</div></div>
+      <div class="a11-ft"><button type="button" data-a="f9">F9 Load Defaults</button><button type="button" data-a="f10">F10 Save &amp; Exit</button><button type="button" data-a="esc">Esc Discard &amp; Exit</button></div>
     </div>
     <div class="a11-msg"></div>
     <pre class="a11-out"></pre>
-    <div class="a11-task"><b>任务：</b> （存储后进行检查）<ul class="a11-tl"></ul></div>
+    <div class="a11-task"><b>任务</b>（保存后判定）<ul class="a11-tl"></ul></div>
   </div>
   <script>
   (function(){
@@ -884,7 +884,7 @@ TpmPresent TpmReady
     reset();
   })();
   </script>
-  <div class="callout tip"><span class="ct">提供专业建议</span><p>如果真实计算机上有 Secure Boot Enabled，但 msinfo32 表示 Secure Boot State： Off，则通常没有安装安全引导密钥 （Setup Mode）. 在这种情况下，请在 安全启动部分执行 Install default Secure Boot keys （或类似的） . 名字因牌子而异. 请参阅指南.</p></div>
+  <div class="callout tip"><span class="ct">专业建议</span><p>在真实电脑上，如果 Secure Boot 已设为“Enabled”，而 msinfo32 显示“Secure Boot State: Off”，通常是没有安装 Secure Boot 密钥（“Setup Mode”）。这时在 Secure Boot 部分执行“Install default Secure Boot keys”（或类似项目）。名称因主板而异，请查阅说明书。</p></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
@@ -897,26 +897,26 @@ TpmPresent TpmReady
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">7个任务，简单 → 难度.模拟器和计算任务会被自动检查.</p>
+  <p class="lead-p">7 个任务，由易到难。模拟器任务和计算任务自动判定。</p>
 
-  <div class="card"><h4 style="margin-top:0">1. 模拟器： 第一个场景</h4><p style="margin:0">在BIOS/UEFI模拟器上执行第1场景中的4个任务 （计算器 <b>4 / 4 ✓</b>） 添加下面的msinfo32 / tpm.msc结果到报告中</p></div>
+  <div class="card"><h4 style="margin-top:0">1. 模拟器：场景 1</h4><p style="margin:0">在 BIOS/UEFI 模拟器中完成场景 1 的 4 个任务（计数器 <b>4 / 4 ✓</b>）。把下方出现的“msinfo32 / tpm.msc”结果附到报告中。</p></div>
 
-  <div class="w-match" data-title="2 ， 消息原因" data-desc="根据最可能的原因，将上传消息或标记定制为正确."><script type="application/json">
+  <div class="w-match" data-title="2. 提示信息 ↔ 原因" data-desc="把启动时的提示信息或现象与最可能的原因配对。"><script type="application/json">
   [["重启并选择适当的引导设备","在上传顺序中没有加载器 设备或磁盘未显示为首位"],["每次返回 2020 年 1 月 1 日","CMOS 电池 （CR2032） 在位"],["Secure Boot Violation","运行未签名的加载程序"],["主卡的 DRAM 调试灯正在点亮","存储模块安装不当或有故障"],["BOOTMGR 没有了","没有在Legacy/MBR模式下活跃的分区上的Windows安装程序"],["没有标志，也没有旋转.","在 POST 阶段的问题：CPU，RAM，GPU或功率"]]
   </script></div>
 
-  <div class="w-order" data-title="3 ， 单次从闪存上下载" data-desc="在不更改上传顺序的情况下，可以在Flash中排列下载的步骤."><script type="application/json">
+  <div class="w-order" data-title="3. 从 U 盘一次性启动" data-desc="把在不改动启动顺序的情况下从 U 盘启动的步骤排好顺序。"><script type="application/json">
   ["将闪存卡连接到后面的 USB 端口","重启计算机","在启动屏幕上按住引导菜单键 （F8/F11/F12/Esc  ，取决于盘）","从列表中选择带有UEFI： ...前的字符串","检查闪存安装或恢复环境是否已加载"]
   </script></div>
 
-  <div class="w-quiz" data-title="4. 关于BIOS/UEFI的问题"><script type="application/json">
+  <div class="w-quiz" data-title="4. BIOS/UEFI 问题"><script type="application/json">
   [{"q":"在Windows中直接重启 UEFI 设置的命令是什么？","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — keyingi yuklanishda firmware interfeysiga kirish."},
    {"q":"在 PowerShell 中，哪个命令可以显示安全启动状态？","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Administrator sifatida bajariladi; True — yoqilgan."},
    {"q":"哪个文件系统是 EFI 的 ESP？","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"UEFI spetsifikatsiyasi FAT asosidagi fayl tizimini talab qiladi; amalda FAT32."},
    {"q":"在AMD平台上的软件叫什么TPM？","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel’da — PTT (Platform Trust Technology); SVM — AMD virtualizatsiyasi."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5. 什么是MBR和GPT？" data-desc="磁盘容量以千兆字节 （1 GB = 109 字节，整数） 表示. MBR 在 512 字节的部门中最多可使用 232 × 512 字节. 将此限制计算为GB （109 分成下一个整数）. 如果磁盘不大于那个值，则MBR：将完全被用掉，否则MBR：只能使用 X GB，丢失 Y GB. 第二行始终是GPT： 完全使用." data-stdin="4000">
+  <div class="w-py" id="py-1" data-title="5. MBR 还是 GPT？" data-desc="输入硬盘容量（单位 GB，1 GB = 10⁹ 字节，整数）。在 512 字节扇区下，MBR 最多支持 2³² × 512 字节。计算这一上限的 GB 数（除以 10⁹ 后向下取整）。如果硬盘不超过该上限，输出“MBR: to‘liq ishlatiladi”，否则输出“MBR: faqat X GB ishlatiladi, Y GB yo‘qoladi”。第二行固定输出“GPT: to‘liq ishlatiladi”。" data-stdin="4000">
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
@@ -931,7 +931,7 @@ else:
 print("GPT: to‘liq ishlatiladi")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6. 它从哪个设备上下载？" data-desc="首行安全启动状态：on或off. 第二行是N，接下来是加载顺序中的N行 号状态. 状态：开启 （未开启），头 （没有上传器），签名，无签名. 固件按顺序运行：开启和头被跳过; 签名被加载; 如果没有签名，则会启动 安全引导关闭;如果有十个，则会删除 安全引导违规：名称并转到下一个. 如果是 安装了：名称，如果没有，则会重新启动 并选择合适的启动设备." data-stdin="on\n3\nfleshka imzosiz\nSSD imzoli\nPXE bosh">
+  <div class="w-py" id="py-2" data-title="6. 从哪个设备启动？" data-desc="第一行是 Secure Boot 状态：“on”或“off”。第二行是 N，随后按启动顺序给出 N 行“nom holat”。状态有：yoq（未连接）、bosh（无引导程序）、imzoli、imzosiz。固件按顺序依次尝试：yoq 和 bosh 跳过；imzoli 可启动；imzosiz 在 Secure Boot 为 off 时可启动，为 on 时输出“Secure Boot Violation: nom”并转到下一个。启动成功输出“Yuklandi: nom”，全部无法启动则输出“Reboot and Select proper Boot device”。" data-stdin="on\n3\nfleshka imzosiz\nSSD imzoli\nPXE bosh">
   <script type="text/plain" class="kod">
 sb = input().strip()
 n = int(input())
@@ -958,40 +958,40 @@ else:
     print("Reboot and Select proper Boot device")
   </script></div>
 
-  <div class="card"><h4 style="margin-top:0">7 ， 在真实计算机上 （学习台）</h4>
+  <div class="card"><h4 style="margin-top:0">7. 在真实电脑上（教学实验台）</h4>
   <ul class="checklist">
-    <li data-pts="1">至少有两种方式登录BIOS/UEFI （按和从Windows / 命令）</li>
-    <li data-pts="1">我已经截图了所有主页，并填写了当前设置表</li>
-    <li data-pts="1">通过单次启动菜单从闪存上试载 （不改变顺序）</li>
-    <li data-pts="1">在msinfo32中检查了BIOS模式和安全启动状态，在tpm.msc中检查了TPM版本</li>
-    <li data-pts="1">在CPU-Z或任务管理器中比较XMP/EXPO状态 （当前和配置文件频率）</li>
+    <li data-pts="1">已用至少两种方式进入 BIOS/UEFI（按键以及从 Windows / 用命令）</li>
+    <li data-pts="1">已拍下所有主要页面并填写当前设置表</li>
+    <li data-pts="1">已通过一次性 Boot Menu 尝试从 U 盘启动（未改动顺序）</li>
+    <li data-pts="1">已在 msinfo32 中查看 BIOS Mode 和 Secure Boot State，在 tpm.msc 中查看 TPM 版本</li>
+    <li data-pts="1">已在 CPU-Z 或 Task Manager 中对比 XMP/EXPO 状态（当前频率与配置文件频率）</li>
   </ul></div>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>在Windows安装了Legacy/MBR的情况下删除CSM</td><td>无法启动Windows</td><td>首先在msinfo32中设置BIOS模式;如果需要则使用 mbr2gpt （备份）</td></tr>
-    <tr><td>在已安装的 Windows 中切换 SATA 模式为 AHCI  RAID</td><td>在下载时蓝屏</td><td>在安装模式之前选择或通过特殊准备</td></tr>
-    <tr><td>在没有BitLocker的计算机上更改TPM/安全启动</td><td>请求重置密钥，如果没有密钥，就无法访问数据</td><td>首先保存恢复密钥或暂停 BitLocker</td></tr>
-    <tr><td>从没有前的字符串记录下载</td><td>将安装转换为传统/ MBR 模式</td><td>UEFI： ...字体的选择</td></tr>
-    <tr><td>调整电压和频率以加速</td><td>不稳定性，过热，设备损坏</td><td>仅在任务中的设置; 其余内容：  Auto</td></tr>
-    <tr><td>没有UPS或使用不正确的文件进行BIOS更新</td><td>没有启动主卡</td><td>只有在制造商网站上找到一张电路板的文件，</td></tr>
+    <tr><td>在以 Legacy/MBR 方式安装的 Windows 上关闭 CSM</td><td>Windows 无法启动</td><td>先在 msinfo32 中查看 BIOS Mode；必要时用 mbr2gpt（先备份）</td></tr>
+    <tr><td>在已安装的 Windows 上切换 SATA 模式 AHCI ↔ RAID</td><td>启动时蓝屏</td><td>在安装前选好模式，或做专门准备后再切换</td></tr>
+    <tr><td>在开启 BitLocker 的电脑上改动 TPM/Secure Boot</td><td>会要求输入恢复密钥，没有密钥就无法访问数据</td><td>先保存恢复密钥，或暂时挂起 BitLocker</td></tr>
+    <tr><td>从不带“UEFI:”前缀的 U 盘条目启动</td><td>安装会以 Legacy/MBR 模式进行</td><td>选择“UEFI: …”条目</td></tr>
+    <tr><td>为了“提速”而改电压和频率</td><td>不稳定、过热、硬件损坏</td><td>只改任务要求的设置，其余保持 Auto</td></tr>
+    <tr><td>不接 UPS 或用错误的文件更新 BIOS</td><td>主板无法启动</td><td>只用厂商网站上针对该型号主板的文件，并保证供电稳定</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主机级： 恢复未启动的计算机</h3>
-    <p>在私人诊所的计算机上安装了额外的SSD，然后在清理过程中更换CMOS电池，设置零. 现在电脑显示"重新启动并选择正确的引导设备"，即使打开它，时间也错误. <b>Boss： 没有启动的电脑</b> 选择一个脚本，然后执行 4 个任务：首先安装正确的启动程序，修复日期，重新启动安全引导并完成 Windows 的加载. <span class="xp">+ 50 XP 的时间</span></p>
-    <p>在报告中，你会发现： （1） 每个标志的原因; （2） 变化的顺序; （3） 为什么要用一个F10来有意识地检查变化而不是一下子全部.</p>
+    <h3>终极关卡：救活无法启动的电脑</h3>
+    <p>一家私立诊所的电脑加装了一块 SSD，后来清洁时更换了 CMOS 电池，设置全部“清零”。现在电脑提示“Reboot and Select proper Boot device”，即使能启动，时间也不对。在模拟器中选择<b>“Boss：无法启动的电脑”</b>场景，完成 4 个任务：把正确的引导项设为第一、校正日期、重新开启 Secure Boot，并让 Windows 成功启动。 <span class="xp">+50 XP</span></p>
+    <p>在报告中写明：(1) 每个现象的原因；(2) 按什么顺序改了什么；(3) 谈谈为什么应当有意识地逐项检查后再保存修改，而不是一次 F10 全部保存。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在启动 Secure Boot 之前，需要删除哪些设置？","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM — Legacy moslik rejimi; u yoqiq bo‘lsa Secure Boot ishlamaydi."},
    {"q":"在 UEFI 系统中，Windows 安装程序在哪里？","o":["在 EFI 系统分区 （ESP） 中作为 .","在磁盘的第一个部门","BIOS mikrosxemasida","RAM’da"],"a":0,"e":"Windows Boot Manager — ESP’dagi bootmgfw.efi."},
    {"q":"如果计算机启动了Fast Boot，Del按无法使用，如何访问 UEFI？","o":["开启Windows → 扩展运行 → UEFI固件设置","Kompyuterni ochib","仅使用CMOS清理","Klaviaturani almashtirib"],"a":0,"e":"或使用 /r /fw /t0 命令."},
@@ -1003,20 +1003,20 @@ else:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>列出BIOS和UEFI的几个主要区别.</summary><p>支持UEFI GPT磁盘，ESP中的.efi加载器，安全启动，图形界面和更快的加载;与Legacy BIOS MBR 和第一部门加载器兼容.</p></details>
-    <details class="qa"><summary>什么是POST，它如何显示错误？</summary><p>错误时自检 （CPU，RAM，GPU）. 错误可能是信号代码，主板上的调试灯或显示屏消息的形式;在主板说明书中的含义.</p></details>
-    <details class="qa"><summary>如何进入BIOS/UEFI？</summary><p>启动时 Del/F2; 在 Windows 中运行高级 → UEFI 固件设置; <code>shutdown /r /fw /t 0</code>.</p></details>
-    <details class="qa"><summary>什么是CSM，何时需要它？</summary><p>旧BIOS兼容模式. 只适用于不支持OT或UEFI的老扩展卡，且已安装了Legacy/MBR. 必须为现代Windows打开.</p></details>
-    <details class="qa"><summary>安全启动和 TPM 提供了哪些保护？</summary><p>安全启动只运行已签名的加载程序，保护其免受引导工具攻击. TPM 存储安全密钥 （比特锁定器，Windows Hello） 并测量加载完整性.</p></details>
-    <details class="qa"><summary>如何在 Windows 中验证设置结果？</summary><p>msinfo32 （BIOS模式，安全启动状态），tpm.msc （TPM 2.0 准备好了），PowerShell （确认-安全引导UEFI，Get-Tpm），任务管理器 （RAM速度）.</p></details>
-    <details class="qa"><summary>你怎么知道CMOS电池已经耗尽了，你会怎么做？</summary><p>每次加油时都会返回工厂值，设置被删除，CMOS checksum等消息. 脱离网络，更换CR2032并重新输入设置.</p></details>
-    <details class="qa"><summary>为什么会出现"重新启动并选择正确的引导设备"？</summary><p>没有加载器的加载顺序设备不兼容第一，磁盘 （有线，SATA模式），ESP或加载器损坏了，安装CSM/UEFI模式的OT.</p></details>
+    <details class="qa"><summary>列举 BIOS 与 UEFI 的主要区别。</summary><p>UEFI 支持 GPT 硬盘、ESP 中的 .efi 引导程序、Secure Boot、图形界面和更快的启动；Legacy BIOS 使用 MBR 和第一扇区中的引导程序。</p></details>
+    <details class="qa"><summary>什么是 POST？它的错误如何表现？</summary><p>开机自检（CPU、RAM、GPU）。错误表现为蜂鸣代码、主板上的 debug 指示灯或屏幕提示，含义见主板说明书。</p></details>
+    <details class="qa"><summary>进入 BIOS/UEFI 有哪些方法？</summary><p>开机按 Del/F2；在 Windows 中用高级启动 → UEFI Firmware Settings；<code>shutdown /r /fw /t 0</code>。</p></details>
+    <details class="qa"><summary>什么是 CSM？什么时候需要？</summary><p>与旧式 BIOS 兼容的模式。只用于以 Legacy/MBR 方式安装的系统，或不支持 UEFI 的旧扩展卡。现代 Windows 应将其关闭。</p></details>
+    <details class="qa"><summary>Secure Boot 和 TPM 提供什么保护？</summary><p>Secure Boot 只运行经过签名的引导程序，可防范 bootkit。TPM 安全存储密钥（BitLocker、Windows Hello）并度量启动过程的完整性。</p></details>
+    <details class="qa"><summary>如何在 Windows 中确认设置结果？</summary><p>msinfo32（BIOS Mode、Secure Boot State）、tpm.msc（TPM 2.0 就绪）、PowerShell（Confirm-SecureBootUEFI、Get-Tpm）、Task Manager（内存速度）。</p></details>
+    <details class="qa"><summary>如何判断 CMOS 电池没电了？该怎么办？</summary><p>每次开机日期时间都恢复出厂值、设置被“忘掉”、出现“CMOS checksum”之类的提示。断开市电，更换 CR2032 电池并重新设置。</p></details>
+    <details class="qa"><summary>出现“Reboot and Select proper Boot device”提示有哪些原因？</summary><p>启动顺序第一位是没有引导程序的设备；硬盘检测不到（线缆、SATA 模式）；ESP 或引导程序损坏；CSM/UEFI 模式与已安装的系统不匹配。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>BIOS和UEFI技术的发展</b> 写一篇2/3页的分析报告，描述你想讲的话题：什么技术可以解决问题？它是如何工作的？对于服务工程师来说有什么实用意义？以及检查方法.</p>
+  <p>课程大纲中的自主学习题目：<b>“BIOS 与 UEFI 技术的发展”</b>（2 学时）。按你编号对应的题目写一篇 2–3 页的分析报告：该技术解决什么问题、如何工作、对维修工程师的实际意义以及检查方法。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["从Legacy BIOS切换到UEFI：原因和主要差异",
    "MBR 和 GPT 分区表：结构，限制和 mbr2gpt 工具.",
@@ -1032,24 +1032,24 @@ else:
    "笔记本电脑的 UEFI特性：密码，设备关闭和恢复模式."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>主题准确而全面，术语明确</td><td>2</td></tr>
-    <tr><td>显示服务实践的意义和检查方法</td><td>1</td></tr>
-    <tr><td>用图表或表解释</td><td>1</td></tr>
-    <tr><td>引用可靠的来源 （制造商文件，标准）</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>主题阐述正确、完整，术语准确</td><td>2</td></tr>
+    <tr><td>说明了对维修实践的意义和检查方法</td><td>1</td></tr>
+    <tr><td>配有示意图或表格说明</td><td>1</td></tr>
+    <tr><td>引用可靠来源（厂商文档、标准）</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>上传链</b>电源 → POST → UEFI设置 → 引导管理器 → ESP → Windows.</div>
-    <div><b>输入</b>在 Windows 中使用 Del/F2， UEFI 固件设置或 shutdown /r /fw /t 0.</div>
-    <div><b>上载顺序</b>常见的在启动区;一次性的启动菜单.请参阅UEFI：前.</div>
-    <div><b>安全启动</b>之前的CSM是 Disabled;验证： msinfo32 和 Confirm-SecureBootUEFI.</div>
-    <div><b>在 TPM 2.0</b>AMD  fTPM，英特尔  PTT;检查： tpm.msc 和 Get-Tpm.</div>
-    <div><b>在XMP/EXPO</b>如果RAM不加载，则会变慢;如果它不稳定，那么就掉并试用.</div>
-    <div><b>谨慎使用</b>拍摄图片，不要触摸电源，保留BitLocker的密钥.</div>
+    <div><b>启动链路</b>供电 → POST → UEFI 设置 → Boot Manager → ESP → Windows。</div>
+    <div><b>进入方式</b>Del/F2、Windows 中的 UEFI Firmware Settings，或 shutdown /r /fw /t 0。</div>
+    <div><b>启动顺序</b>永久修改在 Boot 部分；一次性用 Boot Menu。注意“UEFI:”前缀。</div>
+    <div><b>Secure Boot</b>先将 CSM 设为 Disabled；用 msinfo32 和 Confirm-SecureBootUEFI 检查。</div>
+    <div><b>TPM 2.0</b>AMD 为 fTPM，Intel 为 PTT；用 tpm.msc 和 Get-Tpm 检查。</div>
+    <div><b>XMP/EXPO</b>不开启则内存速度较低；如不稳定，关闭后测试。</div>
+    <div><b>谨慎操作</b>先拍照、不碰电压、保存 BitLocker 密钥。</div>
   </div>
 </section>
 <section class="final" id="natija">

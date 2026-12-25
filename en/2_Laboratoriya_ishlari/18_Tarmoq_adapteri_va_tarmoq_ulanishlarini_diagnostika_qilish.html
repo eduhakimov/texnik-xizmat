@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)", "lead": "“There's no Internet!” is the sentence a service technician hears most. But what exactly is missing: the cable, the IP address, the gateway or only DNS? Today, with two simple but powerful commands, <b>ipconfig</b> and <b>ping</b>, you check the network adapter and the connection level by level. And in the terminal trainer you diagnose six differently “sick” computers.", "duration": "2 academic hours (80 minutes)", "goals": ["You can check the status of your network adapter using Device Manager, Network Connections and PowerShell (Get-NetAdapter)", "You can read each field (IPv4, mask, gateway, DHCP, DNS, MAC) in the result of ipconfig and ipconfig /all", "can recognise the signs APIPA (169.254.x.x), “Media disconnected” and “(Duplicate)”", "You can tell the difference between ping results (Reply, Request timed out, Destination host unreachable, General failure, could not find host)", "You can use a bottom-up diagnostic algorithm to determine the stage of failure .", "You can use the ipconfig /release, /renew, /flushdns commands to troubleshoot common problems"], "plan": ["Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)", "lead": "“There's no Internet!” is the sentence a service technician hears most. But what exactly is missing: the cable, the IP address, the gateway or only DNS? Today, with two simple but powerful commands, <b>ipconfig</b> and <b>ping</b>, you check the network adapter and the connection level by level. And in the terminal trainer you diagnose six differently “sick” computers.", "duration": "2 academic hours (80 minutes)", "goals": ["check the state of a network adapter using Device Manager, Network Connections and PowerShell (Get-NetAdapter)", "read every field in the output of ipconfig and ipconfig /all (IPv4, mask, gateway, DHCP, DNS, MAC)", "recognise the signs APIPA (169.254.x.x), “Media disconnected” and “(Duplicate)”", "tell apart ping results (Reply, Request timed out, Destination host unreachable, General failure, could not find host)", "determine at which step a fault lies using the “bottom-up” diagnostic algorithm", "fix simple faults with the ipconfig /release, /renew and /flushdns commands"], "plan": ["Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -642,34 +642,34 @@ code{color:var(--accent)}
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can check the status of your network adapter using Device Manager, Network Connections and PowerShell (Get-NetAdapter)</li><li>You can read each field (IPv4, mask, gateway, DHCP, DNS, MAC) in the result of ipconfig and ipconfig /all</li><li>can recognise the signs APIPA (169.254.x.x), “Media disconnected” and “(Duplicate)”</li><li>You can tell the difference between ping results (Reply, Request timed out, Destination host unreachable, General failure, could not find host)</li><li>You can use a bottom-up diagnostic algorithm to determine the stage of failure .</li><li>You can use the ipconfig /release, /renew, /flushdns commands to troubleshoot common problems</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)</li></ol></div></div><div class="pyto"><p>The golden rule of network diagnostics is: <b>don't go to the next step without checking one</b>There's no point in tweaking the DNS settings if there isn't a ping to the gateway.</p></div></section>
-<div class="hook"><b class="q">Telegram is working, so why isn't the website opening?</b><p>A student complains in his dorm room, "I get a telegram message, but no website opens up on my browser". <b>DNS</b>da: the computer can go to the Internet, but it cannot convert google.com into an IP address. applications sometimes have a way around this problem, while browsers don't. <code>ping 8.8.8.8</code> It works. <code>ping google.com</code> Today, we're going to talk about one minute of proof.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>check the state of a network adapter using Device Manager, Network Connections and PowerShell (Get-NetAdapter)</li><li>read every field in the output of ipconfig and ipconfig /all (IPv4, mask, gateway, DHCP, DNS, MAC)</li><li>recognise the signs APIPA (169.254.x.x), “Media disconnected” and “(Duplicate)”</li><li>tell apart ping results (Reply, Request timed out, Destination host unreachable, General failure, could not find host)</li><li>determine at which step a fault lies using the “bottom-up” diagnostic algorithm</li><li>fix simple faults with the ipconfig /release, /renew and /flushdns commands</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)</li></ol></div></div><div class="pyto"><p>The golden rule of network diagnostics: <b>do not move to the next step without checking the current one</b>. If the gateway cannot be pinged, there is no point fiddling with DNS settings, because the problem is lower down.</p></div></section>
+<div class="hook"><b class="q">Telegram works, so why won't websites open?</b><p>A student in the dormitory complains: “Telegram messages arrive, but no website opens in the browser.” Both the cable and Wi-Fi are fine. The cause is often <b>DNS</b>: the computer can reach the Internet but cannot turn the name “google.com” into an IP address. Apps can sometimes get around this another way, but the browser cannot. You can prove it in one minute: <code>ping 8.8.8.8</code> works, while <code>ping google.com</code> says “could not find host”. Today we learn such “one-minute proofs”.</p></div>
 
 <section class="sec" data-toc="About the lab" data-sub="Instructions">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">To determine the state of a network adapter and IP settings, to perform step-by-step diagnostics of network connections using ipconfig and ping tools, to identify and resolve typical failures (cable, DHCP, gateway, DNS, IP collision).</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computers connected to the local network; patch cord (UTP cable), switch or Wi-Fi router; command line (cmd) and PowerShell; Device Manager (<code>devmgmt.msc</code>), and Network Connections (<code>ncpa.cpl</code>); the terminal trainer and configuration validator on this page.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Develop the skill of determining the state of a network adapter and IP settings, diagnosing a network connection step by step with the ipconfig and ping tools, and identifying and fixing typical faults (cable, DHCP, gateway, DNS, IP conflict).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Windows 10/11 computers connected to a local network; a patch cord (UTP cable), a switch or Wi-Fi router; the command prompt (cmd) and PowerShell; Device Manager (<code>devmgmt.msc</code>), Network Connections (<code>ncpa.cpl</code>); the terminal trainer and configuration validator on this page.</p></div>
   </div>
-  <div class="callout warn"><b>Security equipment.</b> Change the settings of the lab network (static IP, DNS, router) only on the computer that your teacher has specified and with the values indicated; restore to its original state (usually Automatic DHCP) when finished. Don't take someone else's IP address as your own it will disconnect their connection. Send ping only to authorized addresses and in the norm: it is forbidden to "bombard" foreign networks with multiple requests.</div>
+  <div class="callout warn"><b>Safety rules.</b> Change the laboratory network settings (static IP, DNS, router) only on the computer the teacher specifies and with the values given; when you finish, return them to the original state (usually “automatic — DHCP”). Do not assign yourself someone else's IP address, as that cuts off their connection. Send pings only to permitted addresses and in moderation: “bombarding” other people's networks with many requests is forbidden. When connecting cables, do not break the connector latch, and do not force plugs into sockets or switch ports.</div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Learn about the theoretical note and the bottom-up algorithm (10 minutes).</li>
-    <li>Check the status of the adapter in Device Manager, ncpa.cpl and PowerShell (example task 1).</li>
-    <li>Analyze the result of ipconfig / all and write it to a table (example task 2).</li>
-    <li>Perform the following ping sequence: 127.0.0.1 → own IP → gateway → 8.8.8.8 → domain name (example assignment 3).</li>
-    <li>Model the failure with a teacher (cable breaking, incorrect DNS) and recover.</li>
-    <li>Perform the 6 states in the Terminal Trainer and the configuration validator tasks.</li>
-    <li>Boss level and Consolidation; send the report to the class post on Discord.</li>
+    <li>Get acquainted with the theory note and the “bottom-up” algorithm (10 minutes).</li>
+    <li>Check the adapter state in Device Manager, ncpa.cpl and PowerShell (sample task 1).</li>
+    <li>Analyse the ipconfig /all output and enter it in a table (sample task 2).</li>
+    <li>Run the ping chain: 127.0.0.1 → own IP → gateway → 8.8.8.8 → domain name (sample task 3).</li>
+    <li>Model a fault with the teacher (unplugging a cable, wrong DNS) and restore normal operation.</li>
+    <li>Complete the 6 cases in the terminal trainer and the configuration validator tasks.</li>
+    <li>Boss level and Reinforcement; send your report to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title: F.I.S., group, job title, date, name of computer (Host Name)</li>
-    <li data-pts="1">Adapter data: name, description, MAC address, status, speed (Get-NetAdapter or ncpa.cpl screenshot)</li>
-    <li data-pts="2">ipconfig /all parsing table: IPv4, mask, gateway, DHCP server, DNS, lease term commentary for each</li>
-    <li data-pts="1">Ping Chain Results (5 points) and Conclusion</li>
-    <li data-pts="1">Modeled failure: signs, diagnosis and commands to eliminate</li>
-    <li data-pts="1">Trainer score (6/6) and one sentence of evidence for each case</li>
+    <li data-pts="1">Title page: full name, group, work title, date, computer name (Host Name)</li>
+    <li data-pts="1">Adapter data: name, description, MAC, status, speed (screenshot of Get-NetAdapter or ncpa.cpl)</li>
+    <li data-pts="2">ipconfig /all analysis table: IPv4, mask, gateway, DHCP server, DNS, lease time, with a comment on each</li>
+    <li data-pts="1">Ping chain results (5 steps) and conclusion</li>
+    <li data-pts="1">The modelled fault: symptoms, diagnosis, commands used to fix it</li>
+    <li data-pts="1">Trainer result (6/6) and a one-sentence piece of evidence for each case</li>
   </ul>
 </section>
 
@@ -692,31 +692,31 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>You've seen the network architecture and devices in Module 14. <b>the staircase</b> So we can imagine that each step builds on the one below it, starting from the bottom and finding the first step that fell.</p>
+  <p>In Lecture 14 you saw network structure and devices. In diagnostics we picture the network as a <b>staircase</b>: each step rests on the one below. Starting from the bottom, we find the first “broken” step.</p>
   <figure class="fig">
-    <svg viewBox="0 0 760 230" role="img" aria-label="Diagnostic stairs" style="width:100%;height:auto">
+    <svg viewBox="0 0 760 230" role="img" aria-label="The diagnostic staircase" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12">
-        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1 Adapter or cable</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, State of the Media</text>
-        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2 . Ping is 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">TCP/IP stack</text>
-        <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3 . ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP, mask and gate</text>
-        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. ping lock</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">local network</text>
-        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. ping is 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">Internet (IP)</text>
-        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6 . ping google.com DNS is the</text>
-        <text x="10" y="40" fill="currentColor" opacity=".75">Which step falls first</text>
-        <text x="10" y="58" fill="currentColor" opacity=".75">The problem is there or below.</text>
+        <rect x="10" y="180" width="140" height="40" rx="8" fill="rgba(251,113,133,.15)" stroke="#FB7185"/><text x="80" y="198" text-anchor="middle" fill="currentColor">1. Adapter/cable</text><text x="80" y="213" text-anchor="middle" fill="#FB7185" font-size="10">LED, Media State</text>
+        <rect x="160" y="145" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="230" y="163" text-anchor="middle" fill="currentColor">2. ping 127.0.0.1</text><text x="230" y="178" text-anchor="middle" fill="#FACC15" font-size="10">TCP/IP stack</text>
+        <rect x="310" y="110" width="140" height="40" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="380" y="128" text-anchor="middle" fill="currentColor">3. ipconfig</text><text x="380" y="143" text-anchor="middle" fill="#FACC15" font-size="10">IP, mask, gateway</text>
+        <rect x="460" y="75" width="140" height="40" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="530" y="93" text-anchor="middle" fill="currentColor">4. ping the gateway</text><text x="530" y="108" text-anchor="middle" fill="#4ADE80" font-size="10">local network</text>
+        <rect x="610" y="40" width="140" height="40" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="680" y="58" text-anchor="middle" fill="currentColor">5. ping 8.8.8.8</text><text x="680" y="73" text-anchor="middle" fill="#60A5FA" font-size="10">Internet (IP)</text>
+        <rect x="610" y="5" width="140" height="30" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="680" y="25" text-anchor="middle" fill="currentColor">6. ping google.com — DNS</text>
+        <text x="10" y="40" fill="currentColor" opacity=".75">Whichever step “breaks” first,</text>
+        <text x="10" y="58" fill="currentColor" opacity=".75">the problem is there or below it.</text>
       </g>
     </svg>
-    <figcaption>Figure 18.1 Diagnostic ladder from the bottom up</figcaption>
+    <figcaption>Figure 18.1. The “bottom-up” diagnostic staircase</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 18.1 Ping messages and their meaning</div>
+  <div class="table-wrap"><div class="cap">Table 18.1. ping messages and their meaning</div>
   <table><thead><tr><th>Message</th><th>Meaning</th><th>Where to check</th></tr></thead><tbody>
-    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>received a response; time round trip</td><td>all good (time changes drastically download, Wi-Fi)</td></tr>
-    <tr><td><code>Request timed out.</code></td><td>the request went, the response did not arrive in time</td><td>address open, blocked by ICMP firewall, disconnected on the way</td></tr>
-    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>the answer <b>your computer</b> (or on-board router) gave: could not reach the destination</td><td>the gate is invalid or there are no such devices on the local network</td></tr>
-    <tr><td><code>PING: transmit failed. General failure.</code></td><td>Could not send the packet at all</td><td>cable is disconnected, adapter is open, there is no gateway</td></tr>
-    <tr><td><code>Ping request could not find host …</code></td><td>Could not convert name to IP</td><td>DNS settings or DNS server</td></tr>
+    <tr><td><code>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117</code></td><td>a reply arrived; time is the round-trip time</td><td>everything is fine (if time varies sharply: load, Wi-Fi)</td></tr>
+    <tr><td><code>Request timed out.</code></td><td>the request was sent, but no reply arrived in the allotted time</td><td>the address is switched off, ICMP is blocked by a firewall, or there is a break along the way</td></tr>
+    <tr><td><code>Reply from 192.168.1.37: Destination host unreachable.</code></td><td>the reply came from <b>your own computer</b> (or a router along the way): the address could not be reached</td><td>wrong gateway, or there is no such device on the local network</td></tr>
+    <tr><td><code>PING: transmit failed. General failure.</code></td><td>the packet could not be sent at all</td><td>cable unplugged, adapter disabled, no route (gateway)</td></tr>
+    <tr><td><code>Ping request could not find host …</code></td><td>the name could not be turned into an IP address</td><td>DNS settings or the DNS server</td></tr>
   </tbody></table></div>
-  <div class="callout info"><b>An important detail:</b> Destination host unreachable answers in statistics <b>Received</b> Windows sometimes shows Lost = 0 (0% loss) ! So the answer is not just a percentage, it's <b>from whom</b> the following shall be considered: <code>Reply from 8.8.8.8</code> other, <code>Reply from 192.168.1.37 … unreachable</code> other.</div>
+  <div class="callout info"><b>An important subtlety:</b> “Destination host unreachable” replies are counted as <b>“Received”</b> in the statistics, so Windows sometimes shows “Lost = 0 (0% loss)”! So do not look only at the percentage but at <b>who</b> the reply came from: <code>Reply from 8.8.8.8</code> is one thing, <code>Reply from 192.168.1.37 … unreachable</code> is quite another.</div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>Dormitory Wi-Fi</b>When many students connect to one router, DHCP addresses can run out — new devices get 169.254.x.x.</div>
     <div><span class="e">:ik-kompyuter:</span><b>Computer classroom</b>If someone sets a static IP “for gaming”, a conflict (Duplicate) with another computer arises.</div>
@@ -733,22 +733,22 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="ipconfig and ping" data-sub="Topic 18.1">
   <h2>Diagnosing the Network Adapter and Network Connections. (Using the Ipconfig and Ping Programs as an Example)</h2>
-  <p class="lead-p">We'll check the adapter itself, then its IP settings, and finally the connection. Perform each command on your PC and compare it to standard output.</p>
+  <p class="lead-p">First we check the adapter itself, then the IP settings, then the connection. Run every command on your own computer and compare the result with the sample output.</p>
 
-  <h3>Model assignment 1 . The state of the adapter</h3>
+  <h3>Sample task 1. Adapter state</h3>
   <ol class="steps">
-    <li><div class="st-title">Physical signs</div><p>Check the lights on your computer ' s network port: usually one <b>connection (link)</b>, the second <b>activity (activity)</b> If the light doesn't go on at all: cable, port or switch.</p></li>
-    <li><div class="st-title">Device Manager</div><p>Win + X → Device Manager is used to create the following: <b>The network adapters</b>There should be no yellow exclamation mark on the adapter, and there should not be an off (down arrow) sign.</p></li>
-    <li><div class="st-title">Network Connections</div><p>Win+R → <code>ncpa.cpl</code>. Adapter status: Network cable unplugged, Disabled or network name. Double click → <b>The status</b>: Speed (for example, 1.0 Gbps), Duration, bytes sent/received; <b>It is ... Details</b> IP settings</p></li>
-    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> Name, InterfaceDescription, Status (Up / Disconnected / Disabled), MacAddress, LinkSpeed. This is the name of the device that you are trying to connect to. <code>Get-NetIPConfiguration</code> IP, gateway and DNS in one view. <code>netsh wlan show interfaces</code> (Percentage of signal, SSID, channel)</p></li>
+    <li><div class="st-title">Physical signs</div><p>Look at the lights on the computer's network port: usually one shows the <b>link</b> and the other blinks to show <b>activity</b>. If neither lights up at all, suspect the cable, port or switch.</p></li>
+    <li><div class="st-title">Device Manager</div><p>Win+X → Device Manager → <b>Network adapters</b>. The adapter should have neither a yellow exclamation mark nor a “disabled” (down arrow) icon. Driver problems were covered in Lab work 13.</p></li>
+    <li><div class="st-title">Network Connections</div><p>Win+R → <code>ncpa.cpl</code>. The adapter status is “Network cable unplugged”, “Disabled” or the network name. Double-click → <b>Status</b>: Speed (for example, 1.0 Gbps), Duration, bytes sent/received; <b>Details</b> shows the IP settings.</p></li>
+    <li><div class="st-title">PowerShell</div><p><code>Get-NetAdapter</code> shows Name, InterfaceDescription, Status (Up / Disconnected / Disabled), MacAddress, LinkSpeed. <code>Get-NetIPConfiguration</code> shows IP, gateway and DNS in one view. For Wi-Fi: <code>netsh wlan show interfaces</code> (Signal percentage, SSID, channel).</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell Get-NetAdapter (standard output) is used to</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>PowerShell — Get-NetAdapter (sample output)</span></div><pre>Name      InterfaceDescription                Status        MacAddress          LinkSpeed
 ----      --------------------                ------        ----------          ---------
 Ethernet  Realtek PCIe GbE Family Controller  Up            3C-7C-3F-1A-2B-4D   1 Gbps
 Wi-Fi     Intel(R) Wi-Fi 6 AX201 160MHz       Disconnected  A4-B1-C1-22-9E-03   0 bps</pre></div>
 
-  <h3>Example task 2 . ipconfig and ipconfig /all</h3>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd ipconfig /all (reduced sample output)</span></div><pre>Windows IP Configuration
+  <h3>Sample task 2. ipconfig and ipconfig /all</h3>
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — ipconfig /all (abridged sample output)</span></div><pre>Windows IP Configuration
 
    Host Name . . . . . . . . . . . . : LAB-PC07
 
@@ -767,26 +767,26 @@ Ethernet adapter Ethernet:
    DHCP Server . . . . . . . . . . . : 192.168.1.1
    DNS Servers . . . . . . . . . . . : 192.168.1.1</pre></div>
   <ol class="steps">
-    <li><div class="st-title">What adapter?</div><p>The computer may have multiple adapters (Ethernet, Wi-Fi, virtual). Find the one that is used for an active connection: it has IPv4 and Default Gateway loaded.</p></li>
-    <li><div class="st-title">IPv4 and mask</div><p><code>192.168.1.37</code> and <code>255.255.255.0</code>: the network 192.168.1.0/24 has 254 addresses in this network. (Preferred) Address is being used; (Duplicate) Collision!</p></li>
-    <li><div class="st-title">Gateway</div><p>Default Gateway <b>empty</b> No Internet connection. If there is, check that it's on the same network as your IP address.</p></li>
-    <li><div class="st-title">DHCP</div><p>DHCP Enabled: Yes and the settings are automatically downloaded if DHCP Server is the address. Lease Obtained/Expires Lease term</p></li>
+    <li><div class="st-title">Which adapter?</div><p>A computer may have several adapters (Ethernet, Wi-Fi, virtual). Find the one in use for the active connection: it has IPv4 and Default Gateway filled in.</p></li>
+    <li><div class="st-title">IPv4 and mask</div><p><code>192.168.1.37</code> and <code>255.255.255.0</code>: the network is 192.168.1.0/24, with addresses 192.168.1.1–254 in it. “(Preferred)” means the address is in use; “(Duplicate)” means a conflict!</p></li>
+    <li><div class="st-title">Gateway</div><p>If Default Gateway is <b>empty</b>, there is no route to the Internet. If it is there, check that it is on the same network as the IP.</p></li>
+    <li><div class="st-title">DHCP</div><p>If there is “DHCP Enabled: Yes” and a “DHCP Server” address, the settings were obtained automatically. “Lease Obtained/Expires” is the lease period.</p></li>
     <li><div class="st-title">DNS</div><p>DNS Servers — the server(s) that resolve names. Often the router's address or the provider's server.</p></li>
-    <li><div class="st-title">Useful keys</div><p><code>ipconfig /release</code> Release the DHCP address, <code>ipconfig /renew</code> to ask for a new one, <code>ipconfig /flushdns</code> Clearing the DNS cache <code>ipconfig /displaydns</code> See the cache.</p></li>
+    <li><div class="st-title">Useful switches</div><p><code>ipconfig /release</code> releases the DHCP address, <code>ipconfig /renew</code> requests a new one, <code>ipconfig /flushdns</code> clears the DNS cache, <code>ipconfig /displaydns</code> shows the cache.</p></li>
   </ol>
 
-  <h3>Sample assignment 3 Ping chain</h3>
+  <h3>Sample task 3. The ping chain</h3>
   <ol class="steps">
-    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>Is the TCP/IP stack running? If not, the OT network components (e.g., <code>netsh winsock reset</code> and <code>netsh int ip reset</code> restore, then reload).</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.37</code> (your own IP)</div><p>Whether the address is correctly connected to the adapter.</p></li>
-    <li><div class="st-title"><code>ping 192.168.1.1</code> (the lock)</div><p>Local network uptime: cable, switch, router.</p></li>
-    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>Going to the Internet by IP (router → provider). 8.8.8.8 Google's public DNS server, a useful destination for ping.</p></li>
-    <li><div class="st-title"><code>ping google.com</code></div><p>DNS is used. The square parentheses in the answer show the IP address with the name converted.</p></li>
-    <li><div class="st-title">Keys</div><p><code>-n 10</code> 10 of the questions, <code>-t</code> until stopped (Ctrl+C), <code>-l 1400</code> the size of the packet, <code>-4</code> Mandatory IPv4 and Wi-Fi stability <code>ping -n 50 192.168.1.1</code> It's a good way to look at the loss and time dispersion.</p></li>
+    <li><div class="st-title"><code>ping 127.0.0.1</code></div><p>Whether the TCP/IP stack works. If there is no reply, it is the OS network components (repair them, for example, with <code>netsh winsock reset</code> and <code>netsh int ip reset</code>, then restart).</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.37</code> (own IP)</div><p>Is the address correctly bound to the adapter?</p></li>
+    <li><div class="st-title"><code>ping 192.168.1.1</code> (the lock)</div><p>Is the local network working: cable, switch, router? This is the most informative step!</p></li>
+    <li><div class="st-title"><code>ping 8.8.8.8</code></div><p>Reaching the Internet by IP (router → provider). 8.8.8.8 is Google's public DNS server, a convenient target for ping.</p></li>
+    <li><div class="st-title"><code>ping google.com</code></div><p>Is DNS working? The reply shows the IP the name was resolved to in square brackets.</p></li>
+    <li><div class="st-title">Keys</div><p><code>-n 10</code> sends 10 requests, <code>-t</code> pings until stopped (Ctrl+C), <code>-l 1400</code> sets the packet size, <code>-4</code> forces IPv4. It is handy to check Wi-Fi stability with <code>ping -n 50 192.168.1.1</code>: you see losses and the spread of time.</p></li>
   </ol>
 
   <h3>Lab: terminal trainer</h3>
-  <p>Six computers, six states. type commands (Enter). supported: <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;manzil&gt;</code> (including <code>-n N</code>), <code>nslookup &lt;nom&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. Not less than <b>two</b> After the diagnostic command, select a diagnosis.</p>
+  <p>Six computers, six cases. Type commands (Enter). Supported: <code>ipconfig</code>, <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /flushdns</code>, <code>ping &lt;address&gt;</code> (including <code>-n N</code>), <code>nslookup &lt;name&gt;</code>, <code>arp -a</code>, <code>cls</code>, <code>help</code>. Choose a diagnosis after at least <b>two</b> diagnostic commands.</p>
   <div class="card" id="a18-term">
     <style>
       #a18-term .a18-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -807,10 +807,10 @@ Ethernet adapter Ethernet:
     <div class="a18-case"></div>
     <div class="a18-scr" aria-live="polite"></div>
     <div class="a18-in"><span>C:\Users\talaba&gt;</span><input type="text" aria-label="Command" autocomplete="off" spellcheck="false"></div>
-    <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping is 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
-    <select class="a18-diag"><option value="">Diagnosis</option><option value="ok">All in good condition</option><option value="cable">No physical connection (cable / port)</option><option value="apipa">Could not get the address from DHCP (APIPA)</option><option value="gw">Incorrect main gate</option><option value="dns">DNS not working</option><option value="dup">Conflicts between IP addresses</option></select>
+    <div class="a18-q"><button class="btn sm" type="button" data-c="ipconfig">ipconfig</button><button class="btn sm" type="button" data-c="ipconfig /all">ipconfig /all</button><button class="btn sm" type="button" data-c="ping 127.0.0.1">ping 127.0.0.1</button><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="ping google.com">ping google.com</button></div>
+    <select class="a18-diag"><option value="">— Diagnosis —</option><option value="ok">Everything is normal</option><option value="cable">No physical connection (cable/port)</option><option value="apipa">No address obtained from DHCP (APIPA)</option><option value="gw">Wrong default gateway</option><option value="dns">DNS is not working</option><option value="dup">IP address conflict</option></select>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a18-chk" type="button">:ik-tekshir: Check the diagnosis</button></div>
-    <div class="a18-out">Select a state and run the commands.</div>
+    <div class="a18-out">Choose a case and run commands.</div>
   </div>
   <script>
   (function(){
@@ -912,8 +912,8 @@ Ethernet adapter Ethernet:
   })();
   </script>
 
-  <h3>This is the IP configuration validator</h3>
-  <p>validator calculates the network address, determines the type of address and verifies that the gateway is on that network.</p>
+  <h3>Lab: IP configuration validator</h3>
+  <p>Enter the values obtained from ipconfig: the validator calculates the network address, identifies the address type and checks whether the gateway is on the same network. You will use it in the independent tasks.</p>
   <div class="card" id="a18-val">
     <style>
       #a18-val .a18-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -923,8 +923,8 @@ Ethernet adapter Ethernet:
       #a18-val .a18-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.95rem}
     </style>
     <div class="a18-g">
-      <label>IPv4 Address is<input class="a18-ip" value="192.168.1.37"></label>
-      <label>The Subnet Mask<input class="a18-mk" value="255.255.255.0"></label>
+      <label>IPv4 Address<input class="a18-ip" value="192.168.1.37"></label>
+      <label>Subnet Mask<input class="a18-mk" value="255.255.255.0"></label>
       <label>Default Gateway<input class="a18-gw" value="192.168.1.1"></label>
     </div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a18-vb" type="button">:ik-kalkulyator: Analyse</button></div>
@@ -962,7 +962,7 @@ Ethernet adapter Ethernet:
   </script>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Predict the result of a command"><script type="application/json">
+  <div class="w-trials" data-title="Predict the command output"><script type="application/json">
   [{"t":"Shlyuz noto‘g‘ri","task":"<p>IP 192.168.1.37/24, shlyuz qo‘lda 192.168.1.254 deb kiritilgan (bunday qurilma yo‘q). Bajarildi: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"What is the answer?","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","Ping request could not find host","Javoblarning hammasi time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"The computer asks for the MAC address of a packet via ARP to send it through the gateway, and receives no response cannot be reached.","more":"In statistics, these responses can be considered \"Received\" by looking at who the response came from rather than the percentage."},
    {"t":"DHCP serverisiz","task":"<p>The router is turned off, and the computer is in DHCP mode. <code>ipconfig</code> It was done.</p>","predict":{"q":"What will IPv4 look like?","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","0.0.0.0 doim","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"If DHCP is not responding, Windows will select an address from the APIPA range.","more":"When the router is turned on <code>ipconfig /renew</code> This is a new address."},
    {"t":"Loopback","task":"<p>Tarmoq kabeli uzilgan. <code>ping 127.0.0.1</code> bajarildi.</p>","predict":{"q":"Natija?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Javoblar keladi","why":"Loopback packets run inside the computer, not connected to a cable.","more":"Therefore, loopback testing only checks the TCP/IP stack."},
@@ -972,66 +972,66 @@ Ethernet adapter Ethernet:
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks: Task 1 is performed on the simulator, task 2 on the validator; all other tasks are automatically checked there.</p>
-  <div class="callout note"><b>The first task.</b> Solve all 6 (6/6) of the statements in the Terminal Trainer. Write down which command in each case provided the deciding argument. <b>Task two.</b> Check the following in the Validator and write a conclusion: (a) 192.168.10.25 / 255.255.255.0 with lock 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0 with lock 10.0.0.1; (c) 169.254.12.7 / 255.255.0 without lock; (d) 172.16.4.0 / 255.255.25.0 with lock 172.16.4.1 .</div>
+  <p class="lead-p">7 tasks. Task 1 is done in the trainer, task 2 in the validator; the rest are checked automatically here.</p>
+  <div class="callout note"><b>Task 1.</b> Solve all 6 cases in the terminal trainer (6 / 6). For each, write which command gave the decisive evidence. <b>Task 2.</b> Check the following in the validator and write a conclusion: (a) 192.168.10.25 / 255.255.255.0, gateway 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0, gateway 10.0.0.1; (c) 169.254.12.7 / 255.255.0.0, no gateway; (d) 172.16.4.0 / 255.255.255.0, gateway 172.16.4.1.</div>
 
-  <div class="w-match" data-title="3 . The sign → the diagnosis"><script type="application/json">
+  <div class="w-match" data-title="3. Symptom → diagnosis"><script type="application/json">
   [["Media State: Media disconnected","Cable or port problem"],["Autoconfiguration IPv4 Address: 169.254.x.x","No address from DHCP server"],["IPv4 Address: ... is duplicate","IP conflict on the network"],["ping 8.8.8.8 — OK, ping google.com — could not find host","DNS ishlamayapti"],["ping shlyuz — OK, ping 8.8.8.8 — Request timed out","Disconnect on the router/provider side"],["ping 127.0.0.1 — javob yo‘q","TCP/IP stack is corrupted"]]
   </script></div>
 
-  <div class="w-order" data-title="4. Procedure of inspection from the bottom up"><script type="application/json">
+  <div class="w-order" data-title="4. The “bottom-up” checking order"><script type="application/json">
   ["View port lights and adapter state (Media State)","ping 127.0.0.1","ipconfig /all: IPv4, mask, gateway and DNS","ping your IP address","ping main gate","ping 8.8.8.8","ping google.com (yoki nslookup)"]
   </script></div>
 
-  <div class="w-quiz" data-title="5. read ping statistics"><script type="application/json">
+  <div class="w-quiz" data-title="5. Read the ping statistics"><script type="application/json">
   [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time 3 ms dan 480 ms gacha sakraydi (Wi-Fi). Xulosa?","o":["Connection unstable: check signal quality or channel bandwidth location, channel, cable","Hammasi a’lo","DNS muammosi","IP collision detected"],"a":0,"e":"Loss and time dispersion is a classic sign of unstable wireless."},
    {"q":"Barcha 4 javob: <code>Reply from 192.168.1.37: Destination host unreachable.</code> Statistikada <code>Lost = 0 (0% loss)</code>. Ulanish bormi?","o":["No Your computer gave you the answers, not the target","Ha, 0% loss","Yes, but slowly","Not DNS only"],"a":0,"e":"Unreachable responses are considered to be Received, but not reached."},
    {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. TTL nimani ko‘rsatadi?","o":["Packet remainder count (decreases with each router)","Tezlik Mbit/s","Paket hajmi","Javoblar soni"],"a":0,"e":"TTL har bir marshrutizatorda 1 ga kamayadi; boshlang‘ich qiymat OT ga bog‘liq. Yo‘lni batafsil tracert ko‘rsatadi (19-laboratoriya)."},
    {"q":"<code>PING: transmit failed. General failure.</code> What's the most likely cause?","o":["Adapter not connected/open or no router","Sayt o‘chiq","DNS cache is out of date","Parol noto‘g‘ri"],"a":0,"e":"The package doesn't even come out of the computer -- it starts with an adapter and a cable."}]
   </script></div>
 
-  <div class="w-tf" data-title="6. ipconfig keys"><script type="application/json">
+  <div class="w-tf" data-title="6. ipconfig switches"><script type="application/json">
   [{"s":"ipconfig /renew gives a new address to the adapter that has been configured with static IP.","a":false,"e":"/renew faqat DHCP adapterlar uchun ishlaydi."},
    {"s":"ipconfig /all also indicates the MAC address.","a":true,"e":"The row Physical Address."},
    {"s":"ipconfig /flushdns will change the IP address.","a":false,"e":"It just clears the DNS cache."},
    {"s":"ping -n is going to send 20 20 requests.","a":true,"e":"Standart — 4 ta; -t — to‘xtatilguncha."}]
   </script></div>
 
-  <h3>7 . In the real world (with a teacher)</h3>
+  <h3>7. On a real network (with the teacher)</h3>
   <ul class="checklist">
-    <li data-pts="1">Get-NetAdapter and ncpa.cpl status window adapter data are written</li>
-    <li data-pts="1">ipconfig / all result entered and annotated</li>
-    <li data-pts="1">Five stages of the ping chain have been completed, results preserved</li>
-    <li data-pts="1">Tracked and logged how ipconfig and ping changed when the cable was disconnected</li>
-    <li data-pts="1">DNS incorrectly entered state modeled, nslookup and ping result recorded, setting restored</li>
+    <li data-pts="1">Adapter data recorded from Get-NetAdapter and the ncpa.cpl Status window</li>
+    <li data-pts="1">The ipconfig /all output entered in a table and commented</li>
+    <li data-pts="1">The 5 steps of the ping chain completed and the results saved</li>
+    <li data-pts="1">Observed and recorded how ipconfig and ping change when the cable is unplugged</li>
+    <li data-pts="1">A wrong DNS entry modelled, the nslookup and ping results written down, the setting restored</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Immediately say No Internet, the ISP is to blame</td><td>the problem is really in the cable or configuration</td><td>check the stairs from below</td></tr>
-    <tr><td>Only look at loss %</td><td>Deception by seeing 0% as Destination host unreachable</td><td>read who the reply came from</td></tr>
-    <tr><td>Analyzing an incorrect adapter</td><td>Read virtual adapter settings instead of Wi-Fi</td><td>Find an active IPv4 adapter with a gateway</td></tr>
-    <tr><td>Identify static IP without listing</td><td>IP conflict</td><td>DHCP or address log; static IP outside the DHCP range</td></tr>
-    <tr><td>When ping does not respond , consider the server open</td><td>multiple servers and firewalls intentionally block ICMP</td><td>check by another method (browser, port)</td></tr>
-    <tr><td>Change DNS without clearing cache</td><td>old incorrect answers will be used</td><td><code>ipconfig /flushdns</code></td></tr>
+    <tr><td>Saying at once “No Internet, it's the provider's fault”</td><td>the problem actually stays in the cable or the settings</td><td>checking the staircase from the bottom</td></tr>
+    <tr><td>Looking only at “loss %”</td><td>being fooled by 0% in a “Destination host unreachable” case</td><td>read who the reply came from</td></tr>
+    <tr><td>Analysing the wrong adapter</td><td>the virtual adapter's settings get read instead of Wi-Fi's</td><td>find the active adapter that has IPv4 and a gateway</td></tr>
+    <tr><td>“Picking” a static IP without any list</td><td>IP conflict</td><td>DHCP or an address register; a static IP outside the DHCP range</td></tr>
+    <tr><td>Assuming “the server is down” if ping gets no reply</td><td>many servers and firewalls block ICMP deliberately</td><td>check by another method too (browser, port)</td></tr>
+    <tr><td>Changing DNS without clearing the cache</td><td>old wrong answers keep being used</td><td><code>ipconfig /flushdns</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: computer class No.305 Half of the class has no Internet</h3>
-    <p>The teacher has given us the results from several computers, and we have to analyze them and answer questions. <span class="xp">+ 50 of XP</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Aggregated Results</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
+    <h3>Boss level: computer room No. 305 — “half the room has no Internet”</h3>
+    <p>10 of the 20 computers have no Internet. The teacher has collected results from several computers for you. Analyse them and answer the questions. <span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Collected results</span></div><pre>PC-02 (ishlaydi):  IPv4 192.168.5.12  Mask 255.255.255.0  GW 192.168.5.1  DHCP Server 192.168.5.1
 PC-11 (ishlamaydi): Autoconfiguration IPv4 169.254.88.3  Mask 255.255.0.0  GW (bo‘sh)
 PC-14 (ishlamaydi): Autoconfiguration IPv4 169.254.17.40 Mask 255.255.0.0  GW (bo‘sh)
 PC-14&gt; ipconfig /renew
 An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.
 Eslatma: ishlamayotgan 10 ta kompyuterning hammasi xonaning orqa qatoridagi bitta kommutatorga ulangan.
 Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘chiq.</pre></div>
-    <div class="w-quiz" data-title="Boss: Diagnosis is"><script type="application/json">
+    <div class="w-quiz" data-title="Boss: diagnosis"><script type="application/json">
     [{"q":"What's a common sign of computers that don't work?","o":["The APIPA address DHCP server is not responding","DNS noto‘g‘ri","IP conflict","The cable is disconnected on each PC"],"a":0,"e":"Hammasida 169.254.x.x va /renew xatosi."},
      {"q":"What's the most likely location of the problem?","o":["Back row commutator and its uplink (to the top commuter/router)","Network card for each computer","Provayder","Windows yangilanishi"],"a":0,"e":"10 ta PC bitta kommutatorda; uplink chirog‘i o‘chiq — kommutator DHCP server bilan bog‘lanmagan."},
      {"q":"The first practical step?","o":["Check/replace the uplink cable and its ports","Reinstalling Windows on up to 10 computers","Manually write static IPs to all PCs","DNS ni 8.8.8.8 ga o‘zgartirish"],"a":0,"e":"Bitta kabel/port — bitta nuqta; statik IP esa muammoni yashiradi va to‘qnashuvlar yaratadi."},
@@ -1054,20 +1054,20 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are some ways you can check the status of a network adapter?</summary><p>Port lights, Device Manager (Network adapters), ncpa.cpl (state and status window), PowerShell <code>Get-NetAdapter</code>Media State in the ipconfig.</p></details>
-    <details class="qa"><summary>Name the main fields of ipconfig /all and their meaning.</summary><p>The IP address is the physical address (MAC), DHCP Enabled, IPv4 Address (Preferred/Duplicate), Subnet Mask, Default Gateway, DHCP Server, DNS Servers, and Lease Obtained/Expires.</p></details>
-    <details class="qa"><summary>When does an APIPA address appear and what should you do?</summary><p>When the DHCP server is not responding. Check your cable/Wi-Fi connection, router or DHCP service and then <code>ipconfig /renew</code>.</p></details>
-    <details class="qa"><summary>Explain the From low to high diagnostic algorithm.</summary><p>Adapter/cable → loopback → IP settings → own IP → gateway → Internet IP → domain name. The first failed port indicates the location of the problem.</p></details>
-    <details class="qa"><summary>What is the difference between "Request timed out" and "Destination host unreachable"?</summary><p>On the first, there was no response at all; on the second, it said that your computer or a router on the way could not be delivered to the destination.</p></details>
-    <details class="qa"><summary>In what situation could the server be running even if ping is not responding?</summary><p>If the ICMP requests are blocked by a firewall on the server or path, then you should check the service itself (e.g., site in browser).</p></details>
-    <details class="qa"><summary>How would you prove a DNA problem?</summary><p>Ping by IP (8.8.8.8) works, ping by name returns could not find host, nslookup timeout or error. check the DNS Servers value in ipconfig /all</p></details>
-    <details class="qa"><summary>Will the local printer work if the lock is faulty?</summary><p>Yes, if the printer is on this subnet: access to local devices will be done directly without a gateway.</p></details>
+    <details class="qa"><summary>What methods do you use to check the state of a network adapter?</summary><p>Port lights, Device Manager (Network adapters), ncpa.cpl (state and Status window), PowerShell <code>Get-NetAdapter</code>, Media State in ipconfig.</p></details>
+    <details class="qa"><summary>Name the main fields of ipconfig /all and their meaning.</summary><p>Physical Address (MAC), DHCP Enabled, IPv4 Address (Preferred/Duplicate), Subnet Mask, Default Gateway, DHCP Server, DNS Servers, Lease Obtained/Expires.</p></details>
+    <details class="qa"><summary>When does an APIPA address appear and what should you do?</summary><p>When the DHCP server does not respond. Check the cable/Wi-Fi connection, the router or the DHCP service, then run <code>ipconfig /renew</code>.</p></details>
+    <details class="qa"><summary>Explain the “bottom-up” diagnostic algorithm.</summary><p>Adapter/cable → loopback → IP settings → own IP → gateway → an IP on the Internet → domain name. The first step that fails shows where the problem is.</p></details>
+    <details class="qa"><summary>What is the difference between “Request timed out” and “Destination host unreachable”?</summary><p>In the first case no reply came at all; in the second, your own computer or a router along the way reported that the address cannot be reached.</p></details>
+    <details class="qa"><summary>When can a server be working even though ping gets no reply?</summary><p>When the server or a firewall along the way blocks ICMP requests. Then you need to check the service itself (for example, open the site in a browser).</p></details>
+    <details class="qa"><summary>How do you prove a DNS problem?</summary><p>Ping by IP (8.8.8.8) works, ping by name gives “could not find host”, nslookup gives a timeout or an error. Check the DNS Servers value in ipconfig /all.</p></details>
+    <details class="qa"><summary>If the gateway is wrong, will a local printer work? Why?</summary><p>Yes, if the printer is on the same subnet: local devices are reached directly, without the gateway. The gateway is needed only to get to other networks.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Network adapters and Ethernet interface</b> Prepare a short study of your option and, if possible, base it on the results of real commands.</p>
+  <p>Independent study topic from the course syllabus: <b>“Network adapters and the Ethernet interface”</b> (2 hours). Prepare a short study for your variant and, if possible, support it with the output of real commands.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["A list of all network adapters (physical and virtual) on your computer: Get-NetAdapter output and the function of each.",
    "Ethernet standartlari: Fast Ethernet, Gigabit, 2.5G/10G — kabel toifalari (Cat5e, Cat6, Cat6a) bilan bog‘liqligi.",
@@ -1084,22 +1084,22 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The subject is technically correct and fully covered</td><td>2</td></tr>
-    <tr><td>Results from real commands or based on images</td><td>1</td></tr>
-    <tr><td>Practical recommendations for diagnosis and treatment</td><td>1</td></tr>
-    <tr><td>Formalisation and sources</td><td>1</td></tr>
+    <tr><td>The topic is covered correctly and completely from a technical point of view</td><td>2</td></tr>
+    <tr><td>Supported by the output of real commands or by pictures</td><td>1</td></tr>
+    <tr><td>Practical recommendations on diagnostics/configuration</td><td>1</td></tr>
+    <tr><td>Formatting, sources</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Zinedine</b>Cable → loopback → IP → gateway → Internet (IP) → DNS (name of the network).</div>
-    <div><b>ipconfig / all</b>IPv4, mask, gateway, DHCP, DNS, MAC is where half of the diagnostics are.</div>
-    <div><b>The characters</b>Media disconnected cable; 169.254 DHCP; (Duplicate) clash.</div>
+    <div><b>The staircase</b>Cable → loopback → IP → gateway → Internet (IP) → DNS (name).</div>
+    <div><b>ipconfig /all</b>IPv4, mask, gateway, DHCP, DNS, MAC: half the diagnosis is here.</div>
+    <div><b>Symptoms</b>Media disconnected means the cable; 169.254 means DHCP; (Duplicate) means a conflict.</div>
     <div><b>ping messages</b>timed out ≠ unreachable ≠ general failure ≠ could not find host.</div>
-    <div><b>From whom?</b>If Unreachable comes from your own IP address, then is unreachable.</div>
-    <div><b>Fixed</b>/release + /renew DHCP; /flushdns DNS cache; gateway in a subnet.</div>
+    <div><b>Who replied?</b>If “unreachable” comes from your own IP, the target was not reached and the percentage misleads.</div>
+    <div><b>Fixing</b>/release + /renew for DHCP; /flushdns for the DNS cache; the gateway must be in the same subnet.</div>
   </div>
 </section>
 <section class="final" id="natija">

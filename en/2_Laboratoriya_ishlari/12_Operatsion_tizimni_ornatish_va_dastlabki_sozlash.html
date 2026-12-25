@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "laboratoriya", "num": 12, "prog": "ktx", "title": "Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)", "lead": "Installing an operating system is a service engineer's most frequent job, and also the most dangerous: choosing the wrong drive wipes a client's entire archive in one second. Today you learn <b>Windows 11</b> step by step, from checking the system requirements to the installation USB drive, disk partitioning, OOBE and initial setup, and practise safely in an installation wizard simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["can list the Windows 11 system requirements and check them on a computer (TPM 2.0, Secure Boot, UEFI)", "You can create an installation note using Media Creation Tool or ISO and Rufus", "you can explain the partitions that Windows creates (EFI, MSR, Basic, Recovery) in a clean install to make sure the disks are safe", "You can configure the OOBE steps (domain, keyboard, network, device name, account, privacy)", "you can perform the initial setup list (update, drivers, activation, restore point) after installation", "you can classify the fleet of computers according to their compatibility with Windows 11"], "plan": ["Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)"], "file": "12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "laboratoriya", "num": 12, "prog": "ktx", "title": "Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)", "lead": "Installing an operating system is a service engineer's most frequent job, and also the most dangerous: choosing the wrong drive wipes a client's entire archive in one second. Today you learn <b>Windows 11</b> step by step, from checking the system requirements to the installation USB drive, disk partitioning, OOBE and initial setup, and practise safely in an installation wizard simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["list the Windows 11 system requirements and check them on a computer (TPM 2.0, Secure Boot, UEFI)", "prepare an installation flash drive with the Media Creation Tool, or with an ISO and Rufus", "partition disks safely during a clean installation and explain the partitions Windows creates (EFI, MSR, primary, Recovery)", "correctly set up the OOBE stages (region, keyboard, network, device name, account, privacy)", "carry out the initial post-installation checklist (updates, drivers, activation, restore point)", "classify a fleet of computers by Windows 11 compatibility"], "plan": ["Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)"], "file": "12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>Computer Maintenance and Repair</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>can list the Windows 11 system requirements and check them on a computer (TPM 2.0, Secure Boot, UEFI)</li><li>You can create an installation note using Media Creation Tool or ISO and Rufus</li><li>you can explain the partitions that Windows creates (EFI, MSR, Basic, Recovery) in a clean install to make sure the disks are safe</li><li>You can configure the OOBE steps (domain, keyboard, network, device name, account, privacy)</li><li>you can perform the initial setup list (update, drivers, activation, restore point) after installation</li><li>you can classify the fleet of computers according to their compatibility with Windows 11</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)</li></ol></div></div><div class="pyto"><p>Before installation <b>two rules</b>If the data disk is physically disconnected, it cannot be erased by mistake.</p></div></section>
-<div class="hook"><b class="q">This PC can't run Windows 11 Is the computer really old?</b><p>On new computers brought to the department , Windows 11 installer showed a red message: <i>This PC does not currently meet Windows 11 system requirements</i>Someone immediately said, "These computers don't fit and they need to be replaced". <b>fTPM is open</b> We're going to go through the process of implementing this knowledge in its entirety today.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>list the Windows 11 system requirements and check them on a computer (TPM 2.0, Secure Boot, UEFI)</li><li>prepare an installation flash drive with the Media Creation Tool, or with an ISO and Rufus</li><li>partition disks safely during a clean installation and explain the partitions Windows creates (EFI, MSR, primary, Recovery)</li><li>correctly set up the OOBE stages (region, keyboard, network, device name, account, privacy)</li><li>carry out the initial post-installation checklist (updates, drivers, activation, restore point)</li><li>classify a fleet of computers by Windows 11 compatibility</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)</li></ol></div></div><div class="pyto"><p>Before installing, follow the <b>“two rules”</b>: 1) is there a backup of the client's data? 2) are the other disks disconnected? If the data disk is physically disconnected, it cannot be erased by mistake.</p></div></section>
+<div class="hook"><b class="q">“This PC can’t run Windows 11” — is the computer really too old?</b><p>On new computers brought to the department, the Windows 11 installer showed a red message: <i>“This PC doesn’t currently meet Windows 11 system requirements”</i>. Someone immediately said “the computers are incompatible, they must be replaced.” In fact both the processor and the memory were far above the requirements: <b>fTPM was simply off</b> in UEFI. One setting learned in Lab work 11 “saved” dozens of computers. Today we connect this knowledge to the whole installation process.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -666,51 +666,51 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Work procedure" data-sub="Lab">
   <h2>About the lab work</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">Preparing to install the Windows 11 operating system (checking requirements, creating an installation environment), performing a clean installation with safe disks, and gaining skills in OOBE and initial post-installation configuration.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">Training computer or virtual machine (Hyper-V 2nd generation VM or other hypervisor that supports TPM 2.0); USB flash drive of at least 8 GB; Media Creation Tool from Microsoft official site or Windows 11 ISO; Rufus (optional); PC Health Check; license (departmental or training license).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: Aim of the work</h4><p style="margin:0">To build the skill of preparing to install the Windows 11 operating system (checking requirements, creating installation media), performing a clean installation while keeping disks safe, and carrying out OOBE and the initial post-installation setup.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: Equipment and software</h4><p style="margin:0">A training computer or virtual machine (a Hyper-V Generation 2 VM or another hypervisor that supports TPM 2.0); a USB flash drive of at least 8 GB; the Media Creation Tool or a Windows 11 ISO from the official Microsoft website; Rufus (optional); PC Health Check; a license (the department's or an educational license).</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Security equipment</span><p><b>1.</b> Clean installation on the selected disk <b>deletes everything</b> Back up first. <b>2.</b> Physically disconnect other drives (data disk, external disks) before installation. <b>3.</b> Only use Microsoft's official ISO or Media Creation Tool: the " ready-made " images on the Internet often come with malicious code and weakened protection. <b>4.</b> Plug the laptop into a charger; do not disconnect power during installation. <b>5.</b> Do not use unlicensed activators they are illegal and dangerous.</p></div>
+  <div class="callout warn"><span class="ct">Safety rules</span><p><b>1.</b> A clean installation <b>erases everything</b> on the selected disk, so back up first. <b>2.</b> Before installing, physically disconnect other disks (the data disk, external drives). <b>3.</b> Use only Microsoft's official ISO or Media Creation Tool: “ready-made build” images from the Internet often come with malware and disabled protection. <b>4.</b> Keep the laptop on its charger; do not cut the power during installation. <b>5.</b> Do not use unlicensed activation tools (activators): they are illegal and dangerous.</p></div>
   <h3>Procedure</h3>
   <ol class="num-list">
-    <li>Go through the requirements table and check your computer with PC Health Check, msinfo32, tpm.msc (10 minutes).</li>
-    <li>Example task 1: Prepare the installation notebook.</li>
-    <li>Model task 2: Install and run OOBE on a virtual machine or training computer; simultaneously practice in the simulator.</li>
-    <li>Sample task 3: Perform the initial setup list after installation.</li>
-    <li>Independent assignments (7 items) and Boss level.</li>
+    <li>Study the requirements table and check your computer with PC Health Check, msinfo32 and tpm.msc (10 minutes).</li>
+    <li>Worked task 1: prepare an installation flash drive.</li>
+    <li>Worked task 2: perform the installation and OOBE in a virtual machine or on a training computer; practise in the simulator at the same time.</li>
+    <li>Worked task 3: go through the initial post-installation checklist.</li>
+    <li>Independent tasks (7) and the Boss level.</li>
     <li>Prepare the report and submit it to the lesson post on Discord.</li>
   </ol>
   <h3>Report format</h3>
   <ul class="checklist">
-    <li data-pts="1">Title; computer or VM configuration and compliance table (how each requirement was checked)</li>
-    <li data-pts="1">How to create an installation environment (Media Creation Tool or Rufus) and its settings</li>
-    <li data-pts="1">Partition: disk state before and after installation (Disk Management screenshot)</li>
-    <li data-pts="1">OOBE and initial setup: device name, account type, privacy options, updates, activation status</li>
-    <li data-pts="1">Simulator result (6 / 6) and conclusion: the most dangerous step in installation and how you were protected from it</li>
+    <li data-pts="1">Title page; computer or VM configuration and a table of compliance with the requirements (for each requirement, how it was checked)</li>
+    <li data-pts="1">Method of creating the installation media (Media Creation Tool or Rufus) and its settings</li>
+    <li data-pts="1">Partitioning: disk state before and after installation (Disk Management screenshot)</li>
+    <li data-pts="1">OOBE and initial setup: device name, account type, privacy choices, updates, activation state</li>
+    <li data-pts="1">Simulator result (6 / 6) and summary: the most dangerous step of installation and how you protected yourself against it</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 12.1 - Minimum system requirements for Windows 11 and their verification</div>
+  <div class="table-wrap"><div class="cap">Table 12.1. Minimum system requirements for Windows 11 and how to check them</div>
   <table><thead><tr><th>Requirement</th><th>Minimum value</th><th>How to check</th></tr></thead><tbody>
-    <tr><td>Processor</td><td>1 GHz and above, at least 2 cores, compatible 64-bit processor (listed by Microsoft)</td><td>PC Health Check; Task Manager is the CPU</td></tr>
-    <tr><td>RAM</td><td>4 GB</td><td>Settings → About the system</td></tr>
-    <tr><td>Disk</td><td>64 GB or more</td><td>Disk Management</td></tr>
-    <tr><td>The system application</td><td>UEFI and Secure Boot capability</td><td>msinfo32: BIOS Mode, Secure Boot State (also known as</td></tr>
+    <tr><td>Processor</td><td>1 GHz or faster, at least 2 cores, a compatible 64-bit processor (on Microsoft's list)</td><td>PC Health Check; Task Manager → CPU</td></tr>
+    <tr><td>RAM</td><td>4 GB</td><td>Settings → System → About</td></tr>
+    <tr><td>Disk</td><td>64 GB or larger</td><td>Disk Management</td></tr>
+    <tr><td>System firmware</td><td>UEFI, Secure Boot capable</td><td>msinfo32: BIOS Mode, Secure Boot State</td></tr>
     <tr><td>TPM</td><td>TPM 2.0</td><td>tpm.msc or <code>Get-Tpm</code></td></tr>
-    <tr><td>Graphics</td><td>DirectX 12 and WDDM 2.0 driver</td><td>dxdiag → Display</td></tr>
-    <tr><td>Display</td><td>Greater than 9 inches, HD (720p)</td><td>Settings → Display</td></tr>
-    <tr><td>Internet and account</td><td>Internet and Microsoft account required for initial setup on the Home (and Pro) editions</td><td>—</td></tr>
+    <tr><td>Graphics</td><td>DirectX 12, WDDM 2.0 driver</td><td>dxdiag → Display</td></tr>
+    <tr><td>Display</td><td>Larger than 9 inches, HD (720p)</td><td>Settings → Display</td></tr>
+    <tr><td>Internet and account</td><td>Home editions (and Pro for personal use) require the Internet and a Microsoft account for the initial setup</td><td>—</td></tr>
   </tbody></table></div>
   <figure class="fig">
-    <svg viewBox="0 0 660 120" role="img" aria-label="Windows partitions on the GPT disk">
-      <rect x="10" y="30" width="60" height="50" fill="rgba(250,204,21,.18)" stroke="#FACC15"/><text x="40" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">EFI</text><text x="40" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">100 MB or more</text>
+    <svg viewBox="0 0 660 120" role="img" aria-label="Windows partitions on a GPT disk">
+      <rect x="10" y="30" width="60" height="50" fill="rgba(250,204,21,.18)" stroke="#FACC15"/><text x="40" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">EFI</text><text x="40" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">100 MB</text>
       <rect x="70" y="30" width="44" height="50" fill="rgba(167,199,181,.15)" stroke="#A7C7B5"/><text x="92" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">MSR</text><text x="92" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">16 MB</text>
-      <rect x="114" y="30" width="460" height="50" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="344" y="52" text-anchor="middle" fill="#E8F6EE" font-size="12">Windows (C:) the main partition, NTFS</text><text x="344" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">nearly all of the remaining</text>
-      <rect x="574" y="30" width="76" height="50" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="612" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">Recovery</text><text x="612" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">The WinRE</text>
-      <text x="330" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">The installer creates these partitions automatically by clicking Next on an Unallocated disk</text>
+      <rect x="114" y="30" width="460" height="50" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="344" y="52" text-anchor="middle" fill="#E8F6EE" font-size="12">Windows (C:): primary partition, NTFS</text><text x="344" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">almost all the remaining space</text>
+      <rect x="574" y="30" width="76" height="50" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="612" y="52" text-anchor="middle" fill="#E8F6EE" font-size="11">Recovery</text><text x="612" y="68" text-anchor="middle" fill="#A7C7B5" font-size="10">WinRE</text>
+      <text x="330" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">If you click “Next” on an empty (Unallocated) disk, the installer creates these partitions itself</text>
     </svg>
-    <figcaption>Figure 12.1. The typical structure of a cleanly installed Windows disk in UEFI/GPT mode (approximate size).</figcaption>
+    <figcaption>Figure 12.1. The usual layout of a disk with Windows cleanly installed in UEFI/GPT mode (sizes are approximate).</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"You must be able to support Secure Boot as a requirement of Windows 11.","a":true,"e":"Requirement Secure Boot capable. It is recommended that you turn it on for security reasons."},
@@ -720,48 +720,48 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="How to install Windows 11" data-sub="Topic 12.1">
+<section class="sec" data-toc="Installing Windows 11" data-sub="Topic 12.1">
   <h2>Installing the Operating System and Initial Configuration. (Using Windows 11 OS as an Example)</h2>
-  <p class="lead-p">There are three steps: preparation (flash), installation (partitioning and OOBE), initial setup. The installer interface may vary slightly depending on the version of Windows, but the logic behind the steps is the same.</p>
+  <p class="lead-p">Three stages: preparation (flash drive), installation (partitioning and OOBE), initial setup. The installer interface may differ slightly between Windows versions, but the logic of the stages is the same.</p>
 
-  <h3>Sample assignment 1 . Preparation of the installation batch</h3>
+  <h3>Worked task 1. Preparing the installation flash drive</h3>
   <div class="tabs">
     <div class="tab" data-label="Media Creation Tool">
       <ol class="num-list">
-        <li>Download and run the Media Creation Tool from Microsoft's official Windows 11 download page (administrator permissions are required).</li>
-        <li>Accept the license terms; select a language and publisher (the current computer is usually suggested).</li>
-        <li>Select USB flash drive. Note: all data on the flash drive will be deleted.</li>
-        <li>Select the correct folder from the list (specify by size) and wait for the process to finish files are downloaded from the Internet.</li>
-        <li>Ready: the flash drive is loaded in UEFI mode.</li>
+        <li>Download the Media Creation Tool from Microsoft's official “Download Windows 11” page and run it (it asks for administrator rights).</li>
+        <li>Accept the license terms; choose the language and edition (those of the current computer are usually suggested).</li>
+        <li>Choose “USB flash drive”. Note: all data on the flash drive will be erased.</li>
+        <li>Select the correct flash drive from the list (identify it by its size) and wait for the process to finish: the files are downloaded from the Internet.</li>
+        <li>Done: the flash drive boots in UEFI mode.</li>
       </ol>
     </div>
     <div class="tab" data-label="ISO + Rufus">
       <ol class="num-list">
-        <li>Download the Windows 11 disk image (ISO) from the official site.</li>
-        <li>Launch Rufus now. <b>The Device</b>: fleshka; <b>Boot selection</b>Loaded ISO:</li>
-        <li><b>Partition scheme</b>: the GPT; <b>Target system</b>: UEFI (not CSM). File system Rufus selects by itself.</li>
-        <li>START. Rufus may offer additional options for installing Windows (such as bypassing requirements) such methods are not supported by Microsoft, it is not used in the lab.</li>
-        <li>When you're done, remove the flask safely.</li>
+        <li>Download the Windows 11 disk image (ISO) from the official page.</li>
+        <li>Run Rufus. <b>Device</b>: the flash drive; <b>Boot selection</b>: the downloaded ISO.</li>
+        <li><b>Partition scheme</b>: GPT; <b>Target system</b>: UEFI (non CSM). Rufus chooses the file system itself.</li>
+        <li>START. Rufus may offer extra options for installing Windows (for example, bypassing requirements): such methods are not supported by Microsoft and are not used in this lab.</li>
+        <li>When it finishes, safely eject the flash drive.</li>
       </ol>
     </div>
     <div class="tab" data-label="Virtual mashina">
-      <p>In the Hyper-V: <b>2nd generation</b> (Generation 2) Create a VM, memory at least 4 GB, disk at least 64 GB. VM settings → Security: <b>Enable Secure Boot</b> and <b>Enable Trusted Platform Module</b>. Plug the ISO file into the DVD drive. In other hypervisors, EFI, Secure Boot and virtual TPM 2.0 must also be enabled otherwise the installer will give a requirements error.</p>
+      <p>In Hyper-V, create a <b>Generation 2</b> VM with at least 4 GB of memory and at least 64 GB of disk. VM settings → Security: <b>Enable Secure Boot</b> and <b>Enable Trusted Platform Module</b>. Attach the ISO file to the DVD drive. In other hypervisors you also need to enable EFI, Secure Boot and virtual TPM 2.0, otherwise the installer will report a requirements error.</p>
     </div>
   </div>
 
-  <h3>Sample assignment 2 . Installation and OOBE</h3>
+  <h3>Worked task 2. Installation and OOBE</h3>
   <ol class="steps">
-    <li><div class="st-title">Load from the flash drive</div><p>One-time Boot Menu → UEFI: (fleshka). Press any key to boot from CD or DVD when it comes out Any button.</p></li>
-    <li><div class="st-title">Language, time format and keyboard</div><p>The language to be installed, the time and currency format (e.g., Uzbek), a keyboard layout.</p></li>
-    <li><div class="st-title">Product key and publication</div><p>Enter if key is present; digitally licensed when reinstalled <b>I don ' t have a product key</b>. Select the edition that matches your license (Home or Pro) otherwise it will not be activated.</p></li>
-    <li><div class="st-title">Installation type</div><p><b>Custom: Install only Windows (advanced)</b> Clean installation. Upgrade won't work when loaded from the flash drive.</p></li>
-    <li><div class="st-title">Selecting a disk the most risky step</div><p>The disks are displayed as Drive 0, Drive 1. <b>the system disk</b> specify . Delete only the partitions on this disk that were created <b>Unallocated Space</b> Next. Do not touch the data disk!</p></li>
-    <li><div class="st-title">Copy and reload files</div><p>The installer will reload a few times. If the Boot Menu was used during the first reboot to prevent it from loading again, there's no problem; otherwise remove the flash drive.</p></li>
-    <li><div class="st-title">OOBE</div><p>Country or region (Uzbekistan), keyboard layout (you can add the second one), network, <b>name of the installation</b> (Up to 15 characters, including Latin letters, numbers and dashes), account (Microsoft account or organization account), Windows Hello PIN, privacy settings.</p></li>
+    <li><div class="st-title">Booting from the flash drive</div><p>One-time Boot Menu → “UEFI: (flash drive)”. If “Press any key to boot from CD or DVD” appears, press any key.</p></li>
+    <li><div class="st-title">Language, time format, keyboard</div><p>The language to install, the time and currency format (for example, Uzbek) and the keyboard layout. Then “Install now”.</p></li>
+    <li><div class="st-title">Product key and edition</div><p>If you have a key, enter it; if you are reinstalling and have a digital license, choose <b>“I don’t have a product key”</b>. Choose the edition that matches your license (Home or Pro), otherwise it will not activate.</p></li>
+    <li><div class="st-title">Installation type</div><p><b>Custom: Install Windows only (advanced)</b> is a clean installation. “Upgrade” does not work when booting from a flash drive.</p></li>
+    <li><div class="st-title">Selecting the disk: the most dangerous step</div><p>Disks are shown as “Drive 0”, “Drive 1”. Identify the <b>system disk</b> precisely by its size and partitions. Delete the partitions of that disk only, select the resulting <b>Unallocated Space</b> and click “Next”. Do not touch the data disk!</p></li>
+    <li><div class="st-title">Copying files and restarts</div><p>The installer restarts several times. If you used the Boot Menu, it will not boot from the flash drive again at the first restart; otherwise remove the flash drive.</p></li>
+    <li><div class="st-title">OOBE</div><p>Country or region (Uzbekistan), keyboard layout (a second one can be added), network, <b>device name</b> (up to 15 characters: Latin letters, digits and hyphen), account (Microsoft or organization account), Windows Hello PIN, privacy settings.</p></li>
   </ol>
 
-  <h3>Lab: Windows 11 installation wizard simulator is installed</h3>
-  <p>The simulator replicates the main installer screens. <b>two disks</b> has: Drive 0 system drive (old Windows), Drive 1 client <b>the data disk</b>Perform six tasks; missteps are recorded just like in real life.</p>
+  <h3>Lab: Windows 11 setup wizard simulator</h3>
+  <p>The simulator reproduces the installer's main screens. The computer in it has <b>two disks</b>: Drive 0 is the system disk (old Windows), Drive 1 is the client's <b>data disk</b>. Complete the six tasks; wrong steps are also “recorded”, just as in real life.</p>
   <div class="card" id="a12-ins">
     <style>
       #a12-ins .a12-scr{background:#0B1F3A;border:1px solid #2C4A7A;border-radius:10px;min-height:330px;color:#E6EEF9;font:14px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -798,15 +798,15 @@ code{color:var(--accent)}
       #a12-ins .a12-task li.bad{color:var(--bad)}
       #a12-ins .a12-task li.bad:before{content:"✗ "}
     </style>
-    <div class="a12-scr"><div class="a12-bar"><span class="a12-ttl">How to install Windows 11 (learning simulator)</span><span class="a12-stp"></span></div><div class="a12-in"></div><div class="a12-nav"></div></div>
+    <div class="a12-scr"><div class="a12-bar"><span class="a12-ttl">Windows 11 installation (training simulator)</span><span class="a12-stp"></span></div><div class="a12-in"></div><div class="a12-nav"></div></div>
     <div class="a12-task"><b>Tasks</b> <span class="a12-sc" style="float:right;font-family:var(--f-mono)">0 / 6</span>
       <ul>
-        <li data-t="req">Requests error correction and verification through UEFI settings (fTPM and Secure Boot)</li>
-        <li data-t="custom">Select a clean installation type</li>
-        <li data-t="disk">Set Windows to a blank location with only Drive 0 (don't touch Drive 1!)</li>
-        <li data-t="pro">Select the Windows 11 Pro edition that is compatible with departmental licenses</li>
-        <li data-t="name">Name of the unit: departmental standard TX-LAB-NN (for example, TX-LAB-07)</li>
-        <li data-t="priv">Privacy: opt-in diagnostics, customized experiences and turn off advertising ID</li>
+        <li data-t="req">Fix the requirements error through the UEFI settings and pass the check (fTPM and Secure Boot)</li>
+        <li data-t="custom">Choose the clean installation type</li>
+        <li data-t="disk">Partition only Drive 0 and install Windows on the empty space (do not touch Drive 1!)</li>
+        <li data-t="pro">Choose the “Windows 11 Pro” edition that matches the department's license</li>
+        <li data-t="name">Device name: the department standard TX-LAB-NN (for example, TX-LAB-07)</li>
+        <li data-t="priv">Privacy: turn off optional diagnostics, tailored experiences and the advertising ID</li>
       </ul>
     </div>
     <div class="row" style="margin-top:8px"><button class="btn sm a12-rst" type="button">:ik-takror: Restart the simulator</button></div>
@@ -940,16 +940,16 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Sample assignment 3. Initial setup after installation</h3>
+  <h3>Worked task 3. Initial post-installation setup</h3>
   <ol class="steps">
-    <li><div class="st-title">Updates</div><p>Settings → Windows Update → Check for updates. You may need to reload a few times Repeat until there are no more updates. The Optional Updates section also contains drivers.</p></li>
-    <li><div class="st-title">Drivers</div><p>Do not leave devices marked in yellow in Device Manager (details in Lab 13). Install chipsets, video cards and network drivers from the manufacturer's website.</p></li>
-    <li><div class="st-title">Activation and version</div><p>Settings → System → Activation: Windows is activated with a digital license. <code>winver</code> version and build; <code>slmgr /xpr</code> the activation state.</p></li>
-    <li><div class="st-title">Region and time</div><p>Time zone: (UTC+05:00) Tashkent; automatic time synchronization is enabled; regional formats; keyboard layouts (US + Russian or Uzbek).</p></li>
-    <li><div class="st-title">Protect and Restore</div><p>Windows Security: protection turned on; device encryption or BitLocker status (save the recovery key!); <b>recovery point</b>: <kbd>Win</kbd>+<kbd>R</kbd> → <code>sysdm.cpl</code> → System Protection → Configure for C: is turned on → Create.</p></li>
-    <li><div class="st-title">Documentation</div><p>Write the device name, edition, build, installation date, user and custom settings in the service log.</p></li>
+    <li><div class="st-title">Updates</div><p>Settings → Windows Update → “Check for updates”. Several restarts may be needed: repeat until there are no more updates. The “Optional updates” section also contains drivers.</p></li>
+    <li><div class="st-title">Drivers</div><p>No devices with a yellow mark should remain in Device Manager (details in Lab work 13). Chipset, graphics and network drivers are best installed from the manufacturer's website.</p></li>
+    <li><div class="st-title">Activation and version</div><p>Settings → System → Activation: “Windows is activated with a digital license”. Commands: <code>winver</code> shows version and build; <code>slmgr /xpr</code> shows activation status.</p></li>
+    <li><div class="st-title">Region and time</div><p>Time zone: (UTC+05:00) Tashkent; automatic time synchronization on; regional formats; keyboard layouts (US + Russian or Uzbek).</p></li>
+    <li><div class="st-title">Protection and recovery</div><p>Windows Security: protection is on; device encryption or BitLocker status (save the recovery key!); <b>restore point</b>: <kbd>Win</kbd>+<kbd>R</kbd> → <code>sysdm.cpl</code> → System Protection → Configure for C: → Turn on → Create.</p></li>
+    <li><div class="st-title">Documentation</div><p>Write the device name, edition, build, installation date, user and special settings in the service log.</p></li>
   </ol>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt quick lookup</span></div><pre>C:\&gt; winver
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Command Prompt — quick check</span></div><pre>C:\&gt; winver
 C:\&gt; slmgr /xpr
 C:\&gt; powershell -command "Get-ComputerInfo -Property OsName,OsDisplayVersion,CsName,BiosFirmwareType"
 C:\&gt; powershell -command "Get-Tpm | Select TpmPresent,TpmReady"
@@ -966,26 +966,26 @@ C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks, easy → difficult. The simulator and code tasks are checked automatically.</p>
+  <p class="lead-p">7 tasks, from easy to hard. Simulator and code tasks are checked automatically.</p>
 
-  <div class="card"><h4 style="margin-top:0">1 . Installer: 6 / 6 (Included)</h4><p style="margin:0">Perform all 6 tasks in the simulator at once. If there is an error, start from scratch and write down the reason (especially on disk) in your report.</p></div>
+  <div class="card"><h4 style="margin-top:0">1. Setup wizard: 6 / 6</h4><p style="margin:0">Complete all 6 tasks in the simulator in one attempt. If there is an error, “start over” and write the reason in the report (especially about disks).</p></div>
 
-  <div class="w-match" data-title="2 . Requirement means of verification" data-desc="Configure each Windows 11 requirement with a tool that checks it."><script type="application/json">
+  <div class="w-match" data-title="2. Requirement ↔ checking tool" data-desc="Match each Windows 11 requirement with the tool that checks it."><script type="application/json">
   [["TPM 2.0","tpm.msc yoki Get-Tpm"],["UEFI and Secure Boot","msinfo32 (BIOS Mode, Secure Boot State) is not supported"],["Protsessor mosligi","Check the health of your PC"],["DirectX 12 and WDDM driver","dxdiag"],["Disk size and partitions","Disk Management"],["Faollashtirish holati","slmgr / xpr or Settings → Activate"]]
   </script></div>
 
-  <div class="w-order" data-title="3 . Clean installation procedure" data-desc="Put the steps in the correct order."><script type="application/json">
+  <div class="w-order" data-title="3. Order of a clean installation" data-desc="Put the steps in the correct order."><script type="application/json">
   ["Backup the client data and disconnect the data disk","Verify TPM and Secure Boot status in UEFI","Creating an installation folder with the official tool","Load from UEFI: fleshka via the Boot Menu","Select language, edition and custom installation type","Delete and reinstall partitions on system disk","OOBE: location, name, account, privacy","Updates, drivers, activation and restore point"]
   </script></div>
 
-  <div class="w-quiz" data-title="4 . Questions about the installation"><script type="application/json">
+  <div class="w-quiz" data-title="4. Questions on installation"><script type="application/json">
   [{"q":"Which scheme will be selected for Windows 11 in Rufus?","o":["GPT and UEFI (not CSM)","MBR and BIOS (or UEFI-CSM)","GPT and BIOS","FAT16 and CSM"],"a":0,"e":"Windows 11 UEFI rejimini talab qiladi; UEFI esa GPT disk bilan ishlaydi."},
    {"q":"The restored computer has a digital license. What is selected in the lock window?","o":["I don’t have a product key","Istalgan kalit","Found on the Internet","Home release key"],"a":0,"e":"The activation is automatically restored when you connect to the Internet just keep your publication the same."},
    {"q":"How do you check if Windows is activated on the command line?","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr displays the activation status and expiry date."},
    {"q":"One of the first things you do after cleaning?","o":["Install all updates through the Windows Update","Antivirusni o‘chirish","Delete the recovery section","Disable the Secure Boot"],"a":0,"e":"Security fixes and drivers come first."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="5 . Windows 11 requirements checker" data-desc="row 7: number of cores, frequency (GHz, fraction), RAM (GB), disk (GB), TPM (2.0 / 1.2 / off), Secure Boot capability (on / off), firmware mode (UEFI / Legacy). Draw a row in order for each requirement that does not match: - processor (core &lt; 2 or more &lt; 1.0), - RAM, - disk, - TPM, - Secure Boot, - UEFI. The last row is either: Result: Compatible with Windows 11 or Result: not compatible (K) ." data-stdin="4\n2.5\n8\n256\n1.2\nbor\nLegacy">
+  <div class="w-py" id="py-1" data-title="5. Windows 11 requirements checker" data-desc="7 lines: number of cores, frequency (GHz, decimal), RAM (GB), disk (GB), TPM (2.0 / 1.2 / yoq), Secure Boot capability (bor / yoq), firmware mode (UEFI / Legacy). For each unmet requirement print a line, in order: “- protsessor” (cores &lt; 2 or frequency &lt; 1.0), “- RAM”, “- disk”, “- TPM”, “- Secure Boot”, “- UEFI”. Last line: “Natija: Windows 11 ga mos” or “Natija: mos emas (K ta)”." data-stdin="4\n2.5\n8\n256\n1.2\nbor\nLegacy">
   <script type="text/plain" class="kod">
 yadro = int(input())
 ghz = float(input())
@@ -1025,7 +1025,7 @@ else:
     print("Natija: Windows 11 ga mos")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="6 . Validator of device name" data-desc="One-line suggested name. Checking order: blank or longer than 15 characters → Error: length; Latin letter, number and other symbols besides dashes → Err: not allowed character; consists of numbers only → Err.: starts or ends with a digit; dashes → ERR: marginal line. Otherwise Correct: NOM (in capital letters)." data-stdin="tx-lab-07">
+  <div class="w-py" id="py-2" data-title="6. Device name validator" data-desc="One line: the proposed name. Order of checks: empty or longer than 15 characters → “Xato: uzunlik”; contains a character other than a Latin letter, digit or hyphen → “Xato: ruxsat etilmagan belgi”; consists of digits only → “Xato: faqat raqam”; begins or ends with a hyphen → “Xato: chiziqcha chetda”. Otherwise “To‘g‘ri: NOM” (in capital letters)." data-stdin="tx-lab-07">
   <script type="text/plain" class="kod">
 nom = input().strip()
   </script>
@@ -1045,40 +1045,40 @@ else:
     print("To‘g‘ri: " + nom.upper())
   </script></div>
 
-  <div class="card"><h4 style="margin-top:0">7 . Initial setup (VM or training computer)</h4>
+  <div class="card"><h4 style="margin-top:0">7. Initial setup (VM or training computer)</h4>
   <ul class="checklist">
-    <li data-pts="1">Windows Update: all updates installed and reloaded</li>
-    <li data-pts="1">No unknown or corrupted device left in Device Manager</li>
-    <li data-pts="1">Downloaded activation status and version (winver, slmgr /xpr)</li>
-    <li data-pts="1">Time zone Tashkent, keyboard schemes and regional formats are set</li>
-    <li data-pts="1">System protection enabled and first restore point created</li>
+    <li data-pts="1">Windows Update: all updates installed, computer restarted</li>
+    <li data-pts="1">No unknown or faulty devices remain in Device Manager</li>
+    <li data-pts="1">Activation status and version (winver, slmgr /xpr) recorded</li>
+    <li data-pts="1">Time zone set to Tashkent; keyboard layouts and regional formats configured</li>
+    <li data-pts="1">System protection turned on and the first restore point created</li>
   </ul></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Set up with a data disk connected</td><td>Risk of erasing the wrong disk; loader is written to another disk</td><td>unplug other disks before installing</td></tr>
-    <tr><td>Select disks by Drive 0/1 number only</td><td>numbers vary from computer to computer</td><td>volume and available sections</td></tr>
-    <tr><td>Select a version that is not compatible with the license</td><td>Windows will not activate</td><td>Determine which edition was licensed earlier</td></tr>
-    <tr><td>Use the collection ISO from the Internet</td><td>malicious software, updates that have been deleted</td><td>only official ISO or Media Creation Tool</td></tr>
-    <tr><td>Updating and delivering to the client without drivers</td><td>safety holes, defective devices</td><td>complete the initial configuration list</td></tr>
-    <tr><td>Do not save the BitLocker recovery key</td><td>not be able to access the disk later</td><td>Keeping the key on account or in a safe place</td></tr>
+    <tr><td>Installing with the data disk connected</td><td>risk of erasing the wrong disk; the bootloader may be written to another disk</td><td>disconnect other disks before installing</td></tr>
+    <tr><td>Choosing disks only by the “Drive 0/1” number</td><td>numbering differs from computer to computer</td><td>identify by size and existing partitions</td></tr>
+    <tr><td>Choosing an edition that does not match the license</td><td>Windows will not activate</td><td>first find out which edition is licensed</td></tr>
+    <tr><td>Using a “repackaged” ISO from the Internet</td><td>malware, disabled updates</td><td>only the official ISO or Media Creation Tool</td></tr>
+    <tr><td>Handing over to the client without updates and drivers</td><td>security holes, devices not working</td><td>complete the whole initial setup checklist</td></tr>
+    <tr><td>Not saving the BitLocker recovery key</td><td>access to the disk may later be impossible</td><td>keep the key in the account or a safe place</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: a plan to prepare the fleet of computers for Windows 11</h3>
-    <p>Here is a list of computers in the department. <code>N</code>, then <code>N</code> row:<code>name core ghz ram disk tpm sb mode</code>, where <code>tpm</code> ∈ {<code>2.0</code>, <code>2.0-ochiq</code> (there is, but UEFI has deleted it), <code>1.2</code>, <code>yoq</code>}, <code>sb</code> ∈ {<code>bor</code>, <code>yoq</code>}, <code>rejim</code> ∈ {<code>UEFI</code>, <code>Legacy</code>} . One row for each computer:</p>
+    <h3>Boss level: plan for preparing a fleet of computers for Windows 11</h3>
+    <p>A list of the department's computers is given. The first line is <code>N</code>, then <code>N</code> lines “<code>nom yadro ghz ram disk tpm sb rejim</code>”, where <code>tpm</code> ∈ {<code>2.0</code>, <code>2.0-ochiq</code> (present but disabled in UEFI), <code>1.2</code>, <code>yoq</code>}, <code>sb</code> ∈ {<code>bor</code>, <code>yoq</code>}, <code>rejim</code> ∈ {<code>UEFI</code>, <code>Legacy</code>}. Print one line for each computer:</p>
     <ul>
-      <li>if there is a hardware limitation (processor: core &lt; 2 or GHz &lt; 1.0; and RAM &lt; 4; disc &lt; 64; TPM 1.2 or not; Secure Boot not enabled)<code>nom: yangilash kerak (protsessor, RAM, …)</code>(the reasons in this order);</li>
-      <li>otherwise, if you need to adjust<code>nom: sozlash kerak (fTPM yoqish, UEFI rejimi)</code>(only the necessary items, in that order);</li>
-      <li>otherwise<code>name: ready</code>».</li>
+      <li>if there is a hardware limitation (processor: cores &lt; 2 or ghz &lt; 1.0; RAM &lt; 4; disk &lt; 64; TPM 1.2 or yoq; Secure Boot yoq), print “<code>nom: yangilash kerak (protsessor, RAM, …)</code>” (reasons in this order);</li>
+      <li>otherwise, if configuration is needed, print “<code>nom: sozlash kerak (fTPM yoqish, UEFI rejimi)</code>” (only the necessary items, in this order);</li>
+      <li>otherwise print “<code>nom: tayyor</code>”.</li>
     </ul>
-    <p>At the end:<code>Ready: a, setting: b, updating: c</code>». <span class="xp">+ 50 of XP</span></p>
-    <div class="w-py" id="py-3" data-title="Plan of the park" data-stdin="4\nPC-01 6 3.6 16 256 2.0 bor UEFI\nPC-02 6 3.6 16 256 2.0-ochiq bor Legacy\nPC-03 2 3.0 4 500 1.2 bor Legacy\nPC-04 4 2.8 8 240 2.0-ochiq bor UEFI" data-rows="18">
+    <p>At the end print “<code>Tayyor: a, sozlash: b, yangilash: c</code>”. <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-3" data-title="Fleet plan" data-stdin="4\nPC-01 6 3.6 16 256 2.0 bor UEFI\nPC-02 6 3.6 16 256 2.0-ochiq bor Legacy\nPC-03 2 3.0 4 500 1.2 bor Legacy\nPC-04 4 2.8 8 240 2.0-ochiq bor UEFI" data-rows="18">
     <script type="text/plain" class="kod">
 n = int(input())
 # har bir kompyuterni tasniflang
@@ -1135,20 +1135,20 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>List the basic system requirements of Windows 11.</summary><p>It is equipped with a compatible 64-bit processor (1 GHz+, 2+ core), 4 GB RAM, 64 GB disk, UEFI and Secure Boot capability, TPM 2.0, DirectX 12/WDDM 2.0 graphics, HD display; Internet and Microsoft account for initial setup in the Home edition.</p></details>
-    <details class="qa"><summary>What are the ways to create an installation folder?</summary><p>Media Creation Tool (which loads files by itself) or the official ISO + Rufus (GPT, UEFI non CSM).</p></details>
-    <details class="qa"><summary>What's the difference between a clean install and an on-site upgrade?</summary><p>Clean Installation cleans the disk and installs from scratch (from a flash drive); an on-premises update is run from within Windows, and saves files, applications.</p></details>
-    <details class="qa"><summary>What security precautions are used in the disk selection step?</summary><p>Backup, disconnect other drives, identify the disk by size and partitions, only delete partitions on a system drive.</p></details>
-    <details class="qa"><summary>Count the number of OOBE steps.</summary><p>The country/region, keyboard layout, network, device name, account (Microsoft or organization), Windows Hello PIN, and privacy settings.</p></details>
-    <details class="qa"><summary>How does a digital license work?</summary><p>Activation is tied to the device's hardware; if the same edition is reinstalled, it will be activated without a key when connected to the Internet.</p></details>
-    <details class="qa"><summary>Specify the initial configuration list after installation.</summary><p>Updates, drivers, activation status, time zone and keyboard, security and the BitLocker key, restore point, documentation.</p></details>
-    <details class="qa"><summary>How would you classify a computer that doesn't meet the requirements?</summary><p>Situations that can be resolved by configuring (fTPM open, Legacy mode GPT/UEFI with mbr2gpt) and requiring hardware upgrades (old processor, TPM 1.2 or not, low RAM or disk).</p></details>
+    <details class="qa"><summary>List the main system requirements of Windows 11.</summary><p>A compatible 64-bit processor (1 GHz+, 2+ cores), 4 GB RAM, 64 GB disk, UEFI and Secure Boot capability, TPM 2.0, DirectX 12/WDDM 2.0 graphics, an HD display; for the Home edition, the Internet and a Microsoft account for initial setup.</p></details>
+    <details class="qa"><summary>What are the ways to create an installation flash drive?</summary><p>The Media Creation Tool (downloads the files itself) or the official ISO + Rufus (GPT, UEFI non CSM).</p></details>
+    <details class="qa"><summary>What is the difference between a clean installation and an in-place upgrade?</summary><p>A clean installation wipes the disk and installs from scratch (from a flash drive); an in-place upgrade is started from within Windows and keeps files and programs.</p></details>
+    <details class="qa"><summary>What safety measures are taken at the disk selection stage?</summary><p>A backup, disconnecting other disks, identifying the disk by size and partitions, and deleting partitions only on the system disk.</p></details>
+    <details class="qa"><summary>List the stages of OOBE.</summary><p>Country/region, keyboard layout, network, device name, account (Microsoft or organization), Windows Hello PIN, privacy settings.</p></details>
+    <details class="qa"><summary>How does a digital license work?</summary><p>Activation is tied to the device's hardware; if the same edition is reinstalled, it activates without a key once connected to the Internet.</p></details>
+    <details class="qa"><summary>Name the items of the initial post-installation checklist.</summary><p>Updates, drivers, activation status, time zone and keyboard, protection and the BitLocker key, a restore point, documentation.</p></details>
+    <details class="qa"><summary>How do you classify a computer that does not meet the requirements?</summary><p>Cases solved by configuration (fTPM off, Legacy mode: GPT/UEFI via mbr2gpt) and cases that require a hardware upgrade (old processor, TPM 1.2 or none, too little RAM or disk).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Complex maintenance of the computer: hardware diagnostics, cleaning, BIOS / UEFI, drivers, disks and operating system service</b> (4 hours) Create a comprehensive service technology map by reinstalling OT for your situation: preparation, backup, UEFI inspection, installation, drivers, initial setup, submission and documentation with tools and control criteria for each step.</p>
+  <p>Independent work topic from the course syllabus: <b>“Comprehensive computer maintenance: hardware diagnostics, cleaning, BIOS/UEFI, drivers, disks and operating system servicing”</b> (4 hours). For the situation in your variant, draw up a process chart for “comprehensive service with OS reinstallation”: preparation, backup, UEFI check, installation, drivers, initial setup, handover and documentation, with a tool and a control criterion for each step.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Office PC: Cleanly migrate from Windows 10 to Windows 11, save user documentation.",
    "Student notebook: reinstall after virus, BitLocker is enabled.",
@@ -1165,23 +1165,23 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Complete technological map: from preparation to delivery, tools and criteria at every step</td><td>2</td></tr>
-    <tr><td>Data security (backup, disks, BitLocker) is properly accounted for</td><td>1</td></tr>
-    <tr><td>Windows 11 requirements and UEFI settings correctly analyzed</td><td>1</td></tr>
-    <tr><td>Formalisation, diagram or table, specific terms</td><td>1</td></tr>
+    <tr><td>The process chart is complete: from preparation to handover, with a tool and criterion at every step</td><td>2</td></tr>
+    <tr><td>Data safety (backup, disks, BitLocker) is properly taken into account</td><td>1</td></tr>
+    <tr><td>Windows 11 requirements and UEFI settings are analyzed correctly</td><td>1</td></tr>
+    <tr><td>Formatting, a diagram or table, precise terms</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Requirements</b>TPM 2.0, UEFI, Secure Boot capability, 4 GB of RAM, 64 GB of hard drive, and a compatible processor are also included.</div>
-    <div><b>Frequency setting</b>The cause of the Incompatible message is often an open fTPM/PTT or Legacy mode.</div>
-    <div><b>The official source</b>Media Creation Tool or the official ISO; GPT + UEFI in Rufus.</div>
-    <div><b>Security of the disk</b>Backup, unplug other disks, identify by volume.</div>
-    <div><b>Automatic sections</b>If set to empty EFI, MSR, C:, Recovery</div>
-    <div><b>OOBE</b>The region, the keyboard, the name of the default device, the account, minimal privacy.</div>
-    <div><b>Afterwards</b>Updates, drivers, activation, restore point, and documentation are all included.</div>
+    <div><b>Requirements</b>TPM 2.0, UEFI, Secure Boot capability, 4 GB RAM, 64 GB disk, a compatible processor.</div>
+    <div><b>Usually a setting</b>In many cases the “not compatible” message is caused by fTPM/PTT being off or by Legacy mode.</div>
+    <div><b>Official source</b>Media Creation Tool or the official ISO; in Rufus, GPT + UEFI.</div>
+    <div><b>Disk safety</b>Back up, disconnect other disks, identify by size.</div>
+    <div><b>Automatic partitions</b>Installing on empty space creates EFI, MSR, C: and Recovery.</div>
+    <div><b>OOBE</b>Region, keyboard, standard device name, account, minimal privacy settings.</div>
+    <div><b>Afterwards</b>Updates, drivers, activation, restore point, documentation.</div>
   </div>
 </section>
 <section class="final" id="natija">

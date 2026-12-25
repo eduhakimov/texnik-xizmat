@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "识别互联网和局域网中的主要故障（以ping、tracert程序为例）", "lead": "在实验课18中，你检查了电脑本身及其局域网。现在我们走到外面：数据包在互联网上走哪条路，又在哪里“绊倒”？你将用<b>ping</b>测量质量（延迟、丢包），用<b>tracert</b>测量路径，并学会区分真正的故障和“看似故障的正常现象”——这是维修工程师最宝贵的技能之一。", "duration": "2 个学时（80 分钟）", "goals": ["通过计算 ping 的延迟 （min/avg/max）， jitter 和数据包丢失，您可以评估连接质量.", "阅读 tracert 的结果，并解释每一个 hop，时间和* * *的含义.", "您可以确定故障的位置：本地网络/路由器，提供商通道，远程服务器或DNS", "您可以将间接路由器或服务器不响应 ICMP 与实际断开的区别", "您可以识别Wi-Fi不稳定和路径环的标志", "您可以通过简短的ping/tracert结果报告与提供商联系"], "plan": ["识别互联网和局域网中的主要故障（以ping、tracert程序为例）"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "识别互联网和局域网中的主要故障（以ping、tracert程序为例）", "lead": "在实验课18中，你检查了电脑本身及其局域网。现在我们走到外面：数据包在互联网上走哪条路，又在哪里“绊倒”？你将用<b>ping</b>测量质量（延迟、丢包），用<b>tracert</b>测量路径，并学会区分真正的故障和“看似故障的正常现象”——这是维修工程师最宝贵的技能之一。", "duration": "2 个学时（80 分钟）", "goals": ["根据 ping 结果计算延迟（min/avg/max）、抖动（jitter）和丢包率，并评价连接质量", "逐行解读 tracert 输出，说明每一跳、时间和“* * *”标记的含义", "确定故障位置：局域网/路由器、运营商链路、远端服务器还是 DNS", "区分中间路由器或服务器不响应 ICMP 与真正的中断", "识别 Wi-Fi 不稳定和路由环路的迹象", "写出向运营商报修用的、有证据（ping/tracert 结果）的简短报告"], "plan": ["识别互联网和局域网中的主要故障（以ping、tracert程序为例）"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -642,39 +642,39 @@ code{color:var(--accent)}
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过计算 ping 的延迟 （min/avg/max）， jitter 和数据包丢失，您可以评估连接质量.</li><li>阅读 tracert 的结果，并解释每一个 hop，时间和* * *的含义.</li><li>您可以确定故障的位置：本地网络/路由器，提供商通道，远程服务器或DNS</li><li>您可以将间接路由器或服务器不响应 ICMP 与实际断开的区别</li><li>您可以识别Wi-Fi不稳定和路径环的标志</li><li>您可以通过简短的ping/tracert结果报告与提供商联系</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>识别互联网和局域网中的主要故障（以ping、tracert程序为例）</li></ol></div></div><div class="pyto"><p>在 tracert 中 <b>一个</b> * * *并不是故障：许多路由器不会响应 ICMP 请求，但可以轻松传输数据包.关键问题是： <b>未来的希望和目标是否符合这些要求？</b></p></div></section>
-<div class="hook"><b class="q">互联网速度缓慢，但究竟在哪里？</b><p>你父母家的互联网停机了，路由器被换掉了，价格上了，没有收益.你把笔记本电脑连接到电缆上，然后发出两个命令： <code>ping -n 50 192.168.1.1</code> （至路由器） 和 <code>tracert 8.8.8.8</code> 路由器的延迟率也达到了20%，时间从2毫秒跳跃到300毫秒. 问题在于家庭Wi-Fi或路由器，而不是提供商. 这五分钟的测量节省了大量精力和金钱.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据 ping 结果计算延迟（min/avg/max）、抖动（jitter）和丢包率，并评价连接质量</li><li>逐行解读 tracert 输出，说明每一跳、时间和“* * *”标记的含义</li><li>确定故障位置：局域网/路由器、运营商链路、远端服务器还是 DNS</li><li>区分中间路由器或服务器不响应 ICMP 与真正的中断</li><li>识别 Wi-Fi 不稳定和路由环路的迹象</li><li>写出向运营商报修用的、有证据（ping/tracert 结果）的简短报告</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>识别互联网和局域网中的主要故障（以ping、tracert程序为例）</li></ol></div></div><div class="pyto"><p>tracert 中<b>单独一行</b>“* * *”还算不上故障：很多路由器不回应发给自己的 ICMP 请求，但照常转发数据包。关键问题是：<b>后面的各跳和目标是否有回应？</b></p></div></section>
+<div class="hook"><b class="q">“网速慢”——但到底慢在哪里？</b><p>父母家的网络“很慢”。换了路由器、升了套餐，都没用。你用网线接上笔记本，执行两条命令：<code>ping -n 50 192.168.1.1</code>（到路由器）和 <code>tracert 8.8.8.8</code>（到互联网）。结果是连到路由器都丢包 20%，时间在 2 ms 到 300 ms 之间跳动——问题出在家里的 Wi-Fi 或路由器，不在运营商。五分钟的测量，钱和心气都省下了。</p></div>
 
-<section class="sec" data-toc="关于实验课" data-sub="说明">
+<section class="sec" data-toc="关于实验课" data-sub="实验指导">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养使用ping和tracert工具识别本地网络和互联网连接的基本故障，对连接质量进行定量的评估 （延迟，丢失，分散），确定故障位置 （本地，提供商，远程端，DNS） 并记录结果.</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">连接到互联网的 Windows 10/11 计算机 （可通过线和 Wi-Fi）;命令行： <code>ping</code>, <code>tracert</code>, <code>pathping</code>, <code>nslookup</code>, <code>ipconfig</code>实验室的路由器，这个页面上的 tracert 训练器和 ping 分析仪.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养以下技能：用 ping 和 tracert 工具发现局域网和互联网连接的主要故障，定量评价连接质量（延迟、丢包、抖动），确定故障位置（本地、运营商、远端、DNS），并记录结果。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><p style="margin:0">接入互联网的 Windows 10/11 电脑（尽可能分别用网线和 Wi-Fi）；命令提示符：<code>ping</code>、<code>tracert</code>、<code>pathping</code>、<code>nslookup</code>、<code>ipconfig</code>；实验室路由器；本页的 tracert 练习器和 ping 分析器。</p></div>
   </div>
-  <div class="callout warn"><b>安全技术.</b> 只有在公共地址 （例如 8.8.8.8， 1.1.1.1），实验室设备和老师允许的服务器上发送 ping 和 tracert. <code>ping -t</code> 和大型包裹 （<code>-l</code> 不要把路由器的密码发送到陌生服务器上，因为这可能被视为入侵服务. 只有与老师一起访问路由器设置，不要在任何地方写下密码. 在发布结果时隐藏您的公共IP地址.</div>
+  <div class="callout warn"><b>安全须知。</b>ping 和 tracert 只能发往通用的公共地址（例如 8.8.8.8、1.1.1.1）、实验室设备和教师允许的服务器。不要向他人的服务器长时间发送 <code>ping -t</code> 或大数据包（用 <code>-l</code>），这可能被认定为试图破坏服务。只能在教师陪同下进入路由器设置，不要把密码写下来留在任何地方。在网上公布结果时要隐去自己的公网 IP 地址。</div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>理论说明：延迟，丢失，TTL和tracert的运行原理 （10分钟）.</li>
-    <li>用平衡量质量的方法：在 50 个请求中，对 8.8.8.8 和 8.8.8.8 进行锁定，并将结果输入到分析器 （示例任务1）.</li>
-    <li>通过tracert学习23个地址的路径并解释点数 （示例任务2）.</li>
-    <li>比较电缆和Wi-Fi的测量;通过路径分析单一通道 （示例任务3）.</li>
-    <li>解决七个问题.</li>
-    <li>独立任务，boss级别 （提供者），强化;将报告发送到Discord上的课件站.</li>
+    <li>理论提要：延迟、丢包、TTL 以及 tracert 的工作原理（10 分钟）。</li>
+    <li>用 ping 测质量：向网关和 8.8.8.8 各发 50 个请求，把结果输入分析器（示范任务 1）。</li>
+    <li>用 tracert 考察到 2～3 个地址的路径并解释各跳（示范任务 2）。</li>
+    <li>比较网线和 Wi-Fi 的测量结果；用 pathping 分析一条路径（示范任务 3）。</li>
+    <li>解决 tracert 练习器中的 7 个案例。</li>
+    <li>自主练习、终极关卡（“向运营商报修”）、巩固练习；把报告发到 Discord 上的本课帖子。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题：姓名，组，工作名称，日期，连接类型 （有线/Wi-Fi），提供商 （通称）</li>
-    <li data-pts="2">匹配表： 地址，发送/接收，丢失%，min/avg/max，扩散率 对于有线和Wi-Fi</li>
-    <li data-pts="1">至少有2个 tracert结果：每个节点标记 （本地路由器，提供商，主干线，目标）</li>
-    <li data-pts="1">从pathping结果中得出结论 （有/没有损失）</li>
-    <li data-pts="1">训练员成绩 （7/7） 和每个情况的证明</li>
-    <li data-pts="1">Boss level： 提供商的请求文本 （含参数）</li>
+    <li data-pts="1">封面：姓名、班级、实验名称、日期、连接方式（网线/Wi-Fi）、运营商（通称）</li>
+    <li data-pts="2">ping 测量表：地址、发送/接收数、丢包率 %、min/avg/max、抖动——网线和 Wi-Fi 分别列出</li>
+    <li data-pts="1">至少 2 个 tracert 结果：逐跳说明（本地路由器、运营商、骨干网、目标）</li>
+    <li data-pts="1">根据 pathping 结果得出的结论（哪一跳有/没有丢包）</li>
+    <li data-pts="1">练习器结果（7/7）及每个案例的证据</li>
+    <li data-pts="1">终极关卡：发给运营商的报修文本（附证据）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"延迟（latency, RTT）","d":"Paketning borib-qaytish vaqti, ms. ping’dagi <code>time=</code>. Kabel orqali routergacha odatda 1–2 ms, Internetdagi serverlargacha — o‘nlab ms."},
    {"t":"丢失数据包","d":"不被回答的请求比例. 连续几百分比的失败也会严重影响视频通话和游戏."},
@@ -690,26 +690,26 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>tracert是如何工作的？它将第一个包发送为 TTL = 1：第一个路由器将TTL降低到0，然后丢弃该包，并返回"时间过去了"，这样我们就知道它的位置和时间. 然后，TTL=2，3，......等等，直到达到目标 （或30节跳转）.</p>
+  <p>tracert 是怎么工作的？它先发送 TTL = 1 的数据包：第一个路由器把 TTL 减到 0，丢弃该包并返回“超时”消息——我们由此得知它的地址和时间。然后 TTL = 2、3……依此类推，直到到达目标（或最多 30 跳）。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 170" role="img" aria-label="tracert 的工作原理" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
         <rect x="10" y="60" width="90" height="44" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="55" y="86" fill="currentColor">你</text>
-        <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">跳转 1</text><text x="205" y="96" font-size="10" fill="#FACC15">路由器</text>
-        <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">23 跳转</text><text x="365" y="96" font-size="10" fill="#FACC15">提供程序</text>
-        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">跳转 4...N</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
+        <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">第 1 跳</text><text x="205" y="96" font-size="10" fill="#FACC15">家用/教研室路由器</text>
+        <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">第 2～3 跳</text><text x="365" y="96" font-size="10" fill="#FACC15">提供程序</text>
+        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">第 4～N 跳</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
         <rect x="630" y="60" width="120" height="44" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="690" y="86" fill="currentColor">目的</text>
         <g stroke="#FACC15" stroke-width="2"><line x1="100" y1="82" x2="148" y2="82"/><line x1="260" y1="82" x2="308" y2="82"/><line x1="420" y1="82" x2="468" y2="82"/><line x1="580" y1="82" x2="628" y2="82"/></g>
-        <text x="205" y="40" font-size="11" fill="currentColor">已过期的</text>
-        <text x="365" y="40" font-size="11" fill="currentColor">TTL=2 → 已过期</text>
-        <text x="525" y="40" font-size="11" fill="currentColor">TTL=3... → 已过期</text>
+        <text x="205" y="40" font-size="11" fill="currentColor">TTL=1 → “expired”</text>
+        <text x="365" y="40" font-size="11" fill="currentColor">TTL=2 → “expired”</text>
+        <text x="525" y="40" font-size="11" fill="currentColor">TTL=3… → “expired”</text>
         <text x="690" y="40" font-size="11" fill="currentColor">Echo Reply</text>
-        <text x="380" y="140" font-size="11" fill="currentColor" opacity=".75">每次跳转的 3 次测量： 1 ms  &lt;1 秒 2 秒. 如果没有答案，那么是 *.</text>
+        <text x="380" y="140" font-size="11" fill="currentColor" opacity=".75">每一跳测 3 次：“1 ms  &lt;1 ms  2 ms”。没有回应则显示“*”。</text>
       </g>
     </svg>
-    <figcaption>图 19.1 tracert 将 TTL 增加一个，然后逐个查询路由器.</figcaption>
+    <figcaption>图 19.1 tracert 逐次把 TTL 加 1，依次“询问”沿途的路由器</figcaption>
   </figure>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd  tracert 8.8.8.8 （样式输出;中间地址是有条件的）</span></div><pre>Tracing route to dns.google [8.8.8.8]
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd — tracert 8.8.8.8（示例输出；中间地址为虚构）</span></div><pre>Tracing route to dns.google [8.8.8.8]
 over a maximum of 30 hops:
 
   1    &lt;1 ms    &lt;1 ms    &lt;1 ms  192.168.1.1
@@ -720,15 +720,15 @@ over a maximum of 30 hops:
   6    24 ms    23 ms    24 ms  dns.google [8.8.8.8]
 
 Trace complete.</pre></div>
-  <div class="table-wrap"><div class="cap">阅读图表 19.1 的 tracert景观</div>
-  <table><thead><tr><th>景观设计</th><th>含义</th></tr></thead><tbody>
-    <tr><td>* * *，后者和目标都会在一声响应.</td><td>该路由器限制了 ICMP 响应 <b>没有故障</b></td></tr>
-    <tr><td>从第1节开始，全部是* * *</td><td>检查路由器/Wi-Fi 或计算机本身;</td></tr>
-    <tr><td>第一个节奏，第二节奏到最后的* * *</td><td>路由器与提供商之间的通道 （WAN，供应商设备）</td></tr>
-    <tr><td>目标前的跳转会响应，而不是目标; 但网站在浏览器中打开</td><td>目标服务器阻止 ICMP 的故障不是故障</td></tr>
-    <tr><td>时间从一个跳跃开始就会急剧增加 <b>保持高到最后</b></td><td>在该节点的实际延迟 （加载，远通道）</td></tr>
-    <tr><td>两个相同的地址交替重复</td><td>路由环提供方错误</td></tr>
-    <tr><td><code>Unable to resolve target system name</code></td><td>无法确定DNS的名称</td></tr>
+  <div class="table-wrap"><div class="cap">表 19.1 如何解读 tracert 结果</div>
+  <table><thead><tr><th>现象</th><th>含义</th></tr></thead><tbody>
+    <tr><td>某一跳显示“* * *”，后面各跳和目标有回应</td><td>该路由器限制了 ICMP 回应——<b>不是故障</b></td></tr>
+    <tr><td>从第 1 跳起全是“* * *”</td><td>路由器/Wi-Fi 或电脑本身；请 ping 网关检查</td></tr>
+    <tr><td>第 1 跳有回应，第 2 跳到最后都是“* * *”</td><td>路由器与运营商之间的链路（WAN、运营商设备）</td></tr>
+    <tr><td>目标之前的各跳有回应、目标没有；但网站在浏览器中能打开</td><td>目标服务器屏蔽了 ICMP——不是故障</td></tr>
+    <tr><td>从某一跳起时间急剧增大，并且<b>一直到最后都居高不下</b></td><td>该链路存在真实延迟（拥塞、长距离链路）</td></tr>
+    <tr><td>两个相同的地址交替重复</td><td>路由环路——运营商侧的错误</td></tr>
+    <tr><td><code>Unable to resolve target system name</code></td><td>DNS——名称未能解析</td></tr>
   </tbody></table></div>
   <div class="hayot">
     <div><span class="e">:ik-oyin:</span><b>网络游戏</b>遇到“ping 150”的投诉，先测到路由器为止：如果Wi-Fi上的波动换成网线后消失，问题就在家里。</div>
@@ -746,18 +746,18 @@ Trace complete.</pre></div>
 
 <section class="sec" data-toc="ping 和 tracert" data-sub="主题 19.1">
   <h2>识别互联网和局域网中的主要故障（以ping、tracert程序为例）</h2>
-  <p class="lead-p">两个尺寸两个问题： <b>这里是</b> 是什么意思？ <b>这里</b> 总是把它们放在一起，然后立即保存结果.</p>
+  <p class="lead-p">两种测量，回答两个问题：<b>ping</b> 回答“有多好？”（质量），<b>tracert</b> 回答“哪里差？”（位置）。两者要一起用，结果当场保存。</p>
 
-  <h3>样本任务 1 ，测量连接质量</h3>
+  <h3>示范任务 1. 测量连接质量</h3>
   <ol class="steps">
-    <li><div class="st-title">测量本地部分</div><p><code>ping -n 50 192.168.1.1</code> （从ipconfig中获取 шлюз地址） 对于有线，通常是0%的损失和12毫秒.对于Wi-Fi来说，这可能会更长一些并且更加普遍.</p></li>
-    <li><div class="st-title">测量网路部分</div><p><code>ping -n 50 8.8.8.8</code> 另一个公共地址 （比如 <code>1.1.1.1</code>如果两个不同的地址得到相同的结果，那么问题就在于通用路径;如果只有一个是  的方向.</p></li>
-    <li><div class="st-title">保存结果</div><p><code>ping -n 50 8.8.8.8 &gt; ping_8888.txt</code> 将结果记录在一个文件中. 你会把这条文本放到报告和分析器上.</p></li>
-    <li><div class="st-title">请分析</div><p>把结果放到下面的分析器上，它会计算损失，min/avg/max和差距并给出评价.</p></li>
+    <li><div class="st-title">测量本地段</div><p><code>ping -n 50 192.168.1.1</code>（网关地址从 ipconfig 中查）。用网线时通常丢包 0%、1～2 ms。用 Wi-Fi 时数值略高、波动略大属于正常。</p></li>
+    <li><div class="st-title">测量互联网段</div><p><code>ping -n 50 8.8.8.8</code> 以及另一个公共地址（例如 <code>1.1.1.1</code>）。两个不同地址结果相同，说明问题在共同路径上；只有一个有问题，则在该地址那一侧。</p></li>
+    <li><div class="st-title">保存结果</div><p><code>ping -n 50 8.8.8.8 &gt; ping_8888.txt</code> 会把结果写入文件。这段文本既放进报告，也贴进分析器。</p></li>
+    <li><div class="st-title">请分析</div><p>把结果粘贴到下面的分析器中：它会计算丢包率、min/avg/max 和抖动并给出评价。</p></li>
   </ol>
 
-  <h3>实验室： ping 分析</h3>
-  <p>在这个字段中，请将您的计算机 （Windows 英语或俄语） 的ping结果放入此框，或者下载其中一个样本. 分析器会读取每个答案行并计算指数.</p>
+  <h3>实验室：ping 分析器</h3>
+  <p>把自己电脑上的 ping 结果（英文版或俄文版 Windows）粘贴到此框中，或载入一个示例。分析器会读取每一行回复并计算各项指标。</p>
   <div class="card" id="a19-pa">
     <style>
       #a19-pa textarea{width:100%;min-height:150px;padding:10px;border-radius:12px;background:#05080F;color:#CFFFE3;border:1px solid var(--code-line);font:13px/1.45 var(--f-mono);resize:vertical}
@@ -769,12 +769,12 @@ Trace complete.</pre></div>
       #a19-pa svg{width:100%;height:auto;margin-top:10px;background:rgba(0,0,0,.18);border-radius:10px}
       #a19-pa .a19-v{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
     </style>
-    <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" data-s="cab">标签： 有线 → 路由器</button><button class="btn sm" type="button" data-s="wifi">样本： Wi-Fi → 路由器</button><button class="btn sm" type="button" data-s="isp">标题： 8.8.8.8 （晚上）</button></div>
-    <textarea class="a19-tx" spellcheck="false" aria-label="ping 的结果"></textarea>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" data-s="cab">示例：网线 → 路由器</button><button class="btn sm" type="button" data-s="wifi">示例：Wi-Fi → 路由器</button><button class="btn sm" type="button" data-s="isp">示例：8.8.8.8（晚间）</button></div>
+    <textarea class="a19-tx" spellcheck="false" aria-label="ping 结果"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a19-an" type="button">:ik-grafik: 分析</button></div>
     <div class="a19-st"></div>
-    <svg class="a19-gr" viewBox="0 0 400 120" aria-label="延迟时间表"></svg>
-    <div class="a19-v">放下结果，然后点击"分析".</div>
+    <svg class="a19-gr" viewBox="0 0 400 120" aria-label="延迟曲线图"></svg>
+    <div class="a19-v">粘贴结果后点击“分析”。</div>
   </div>
   <script>
   (function(){
@@ -815,24 +815,24 @@ Trace complete.</pre></div>
   })();
   </script>
 
-  <h3>模范任务 2 . 用tracert学习路径</h3>
+  <h3>示范任务 2. 用 tracert 考察路径</h3>
   <ol class="steps">
-    <li><div class="st-title">第一个观察</div><p><code>tracert 8.8.8.8</code>. 1  hop 是你的路由器. 下一个 1  3  hop 通常是供应商网络 （通常是 10.x.x.x，也可能是 100.64.x.x 等内部地址）.</p></li>
-    <li><div class="st-title">更快的选项</div><p><code>tracert -d 8.8.8.8</code> 没有名字，快点. <code>-h 15</code> 最大跳数 <code>-w 1000</code> 等待每个响应的时间 （毫秒）.</p></li>
-    <li><div class="st-title">阅读列</div><p>节点号码，三个时间表，路由器的地址 （或名称）. <b>慢慢地</b> 一个节点的时间很大，如果它在接下来的节点中消失了，那个路由器就不会优先响应.</p></li>
-    <li><div class="st-title">第二个地址</div><p>转移到另一个方向 （例如 <code>tracert 1.1.1.1</code>这两条路径的共同点是你的服务提供商.</p></li>
-    <li><div class="st-title">用名</div><p><code>tracert google.com</code>. 如果出现"无法解析目标系统名称 " ，则是DNS （请记住实验室18）.</p></li>
+    <li><div class="st-title">第一次观察</div><p><code>tracert 8.8.8.8</code>。第 1 跳是你的网关（路由器）。接下来的 1～3 跳通常是运营商网络（也常见 10.x.x.x、100.64.x.x 之类的内部地址）。</p></li>
+    <li><div class="st-title">更快的方式</div><p><code>tracert -d 8.8.8.8</code> 不解析名称，更快。<code>-h 15</code> 指定最大跳数，<code>-w 1000</code> 指定每次回复的等待时间（ms）。</p></li>
+    <li><div class="st-title">解读各列</div><p>跳数序号、三次时间测量、路由器地址（或名称）。时间通常随跳数<b>逐渐</b>增加。某一跳时间很大而后面各跳又恢复正常，说明该路由器只是不优先处理回应（属于正常）。</p></li>
+    <li><div class="st-title">第二个地址</div><p>再跟踪一个其他方向的地址（例如 <code>tracert 1.1.1.1</code>）。两条路径的共同部分就是你的运营商。</p></li>
+    <li><div class="st-title">按名称</div><p><code>tracert google.com</code>。如果出现“Unable to resolve target system name”，问题在 DNS（回想实验课 18）。</p></li>
   </ol>
 
-  <h3>模范任务 3. 路径与有线/Wi-Fi 的比较</h3>
+  <h3>示范任务 3. pathping 与网线/Wi-Fi 对比</h3>
   <ol class="steps">
-    <li><div class="st-title">pathping</div><p><code>pathping -n 8.8.8.8</code> 首先给出路径，然后在几分钟内向每个节点发送请求并生成一个表.请参见Lost/Sent：丢失仅限于中间节点，而后者为0%，该路由器只是限制了响应.</p></li>
-    <li><div class="st-title">有线和Wi-Fi</div><p>首先通过Wi-Fi，然后通过电缆发送50个ping到相同的地址 （Gateway和8.8.8）. 在分析器中比较结果：如果差异很大，问题在于无线部分 （距离，障碍，繁忙通道，邻近路由器）.</p></li>
-    <li><div class="st-title">总结表</div><p>每一个量度：从何处→向何处，损失，平均值和差异. 总结：有问题吗？ 它在哪个节点？</p></li>
+    <li><div class="st-title">pathping</div><p><code>pathping -n 8.8.8.8</code> 先显示路径，然后在几分钟内向每一跳发送请求并输出表格。看“Lost/Sent”列：如果只有某个中间跳丢包、其后各跳为 0%，说明该路由器只是限制了回应。</p></li>
+    <li><div class="st-title">网线与 Wi-Fi</div><p>向相同地址（网关和 8.8.8.8）先经 Wi-Fi、再经网线各发 50 次 ping。在分析器中比较结果：如果差别很大，问题出在无线部分（距离、遮挡、信道拥挤、邻居的路由器）。</p></li>
+    <li><div class="st-title">结论表</div><p>每次测量写明：从哪里 → 到哪里、丢包、平均值和抖动。结论：有没有问题、出在哪一段链路。</p></li>
   </ol>
 
-  <h3>实验室： 赛道训练器</h3>
-  <p>七种情况： <code>ping &lt;地址&gt; [-n N] 在</code>, <code>tracert &lt;地址&gt; [-d] 在</code>, <code>nslookup &lt;nom&gt;</code>, <code>ipconfig</code>, <code>cls</code>, <code>help</code>. 地址为： <code>192.168.1.1</code> （路由器） <code>8.8.8.8</code>, <code>1.1.1.1</code>, <code>google.com</code>, <code>lms.example.uz</code> （大学平台 有条件的名称） 在至少两条诊断命令之后选择诊断.中间地址是有条件的.</p>
+  <h3>实验室：tracert 练习器</h3>
+  <p>七个案例。命令：<code>ping &lt;地址&gt; [-n N]</code>、<code>tracert &lt;地址&gt; [-d]</code>、<code>nslookup &lt;名称&gt;</code>、<code>ipconfig</code>、<code>cls</code>、<code>help</code>。地址：<code>192.168.1.1</code>（路由器）、<code>8.8.8.8</code>、<code>1.1.1.1</code>、<code>google.com</code>、<code>lms.example.uz</code>（大学平台——虚构名称）。至少执行两条诊断命令后再选择诊断结论。中间地址为虚构。</p>
   <div class="card" id="a19-term">
     <style>
       #a19-term .a19-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -853,10 +853,10 @@ Trace complete.</pre></div>
     <div class="a19-case"></div>
     <div class="a19-scr" aria-live="polite"></div>
     <div class="a19-in"><span>C:\&gt;</span><input type="text" aria-label="命令" autocomplete="off" spellcheck="false"></div>
-    <div class="a19-q"><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 是 192.168.1.1 的</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert -d 8.8.8.8">标记 -d 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert google.com">tracert google.com</button><button class="btn sm" type="button" data-c="tracert lms.example.uz">tracert 在lms.example.uz</button></div>
-    <select class="a19-diag"><option value="">诊断情况</option><option value="ok">一切正常</option><option value="hop">中间路由器无法响应 ICMP （不是故障）</option><option value="lan">局域网/路由器 （最多 1 个）</option><option value="wifi">Wi-Fi 不稳定： 丢失和分散</option><option value="isp">提供者通道已断开 （在路由器之后）</option><option value="dst">目标服务器阻止ICMP （网站运行）</option><option value="dns">无法使用DNS</option><option value="loop">路线环 （提供方）</option></select>
+    <div class="a19-q"><button class="btn sm" type="button" data-c="ping 192.168.1.1">ping 192.168.1.1</button><button class="btn sm" type="button" data-c="ping 8.8.8.8">ping 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert -d 8.8.8.8">tracert -d 8.8.8.8</button><button class="btn sm" type="button" data-c="tracert google.com">tracert google.com</button><button class="btn sm" type="button" data-c="tracert lms.example.uz">tracert lms.example.uz</button></div>
+    <select class="a19-diag"><option value="">— 诊断 —</option><option value="ok">一切正常</option><option value="hop">中间路由器不回应 ICMP（不是故障）</option><option value="lan">局域网/路由器（第 1 跳以内）</option><option value="wifi">Wi-Fi 不稳定：丢包和抖动</option><option value="isp">运营商链路中断（路由器之后）</option><option value="dst">目标服务器屏蔽 ICMP（网站正常）</option><option value="dns">DNS 不工作</option><option value="loop">路由环路（运营商侧）</option></select>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a19-chk" type="button">:ik-tekshir: 检查诊断结果</button></div>
-    <div class="a19-out">选择状态并执行命令.</div>
+    <div class="a19-out">请选择一个案例并执行命令。</div>
   </div>
   <script>
   (function(){
@@ -961,31 +961,31 @@ Trace complete.</pre></div>
   [{"t":"慢一个跳跃","task":"<p>tracert： 3 节目 <code>180 ms 175 ms 182 ms</code>，第4期 <code>12 ms 11 ms 12 ms</code>， 目标 <code>14 ms</code>.</p>","predict":{"q":"问题在于，我们有没有3号线？","o":["是的，它会让一切变得慢一些.","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","目标服务器受损","DNS muammosi"],"a":1},"result":"没有真正的延迟","why":"如果第三节点真的很慢，那么接下来的每个节点都至少是180毫秒.路由器可以快速地传输数据包，并以较低的优先级响应到达的请求.","more":"规则：延迟从一个跳开始 <b>时间：</b> 是该关节的错误."},
    {"t":"目标没有响应","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. Brauzerda sayt ochiladi.</p>","predict":{"q":"Xulosa?","o":["Server o‘chgan","服务器阻止ICMP，网络服务正常","计算机没有连接","DNS buzilgan"],"a":1},"result":"ICMP bloklangan","why":"只检查 ICMP 的响应.服务 （HTTP/HTTPS） 在不同的协议和端口上运行.","more":"Xizmatni tekshirish uchun xizmatning o‘zidan foydalaning (brauzer, PowerShell’da <code>Test-NetConnection lms.example.uz -Port 443</code>)."},
    {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 marta)</p>","predict":{"q":"这意味着什么？","o":["一个包在路径中绕过TTL的可能路线环","服务器快速回复","Kabel uzilgan","DNS ishlamayapti"],"a":0},"result":"路线环标记","why":"包没有到达目的地，它落在了TTL0上，路由器返回了一个消息. tracert中重复的地址证实了这一点.","more":"这是一个供应商的路由错误，您无法修复它，需要提供证据."},
-   {"t":"有线和Wi-Fi","task":"<p>在Wi-Fi上： 12%的路由器损失， 2260 ms. 有线： 0%， 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","在无线部分 （Wi-Fi）","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"只是改变了连接方式，问题就消失了.所以它是无线的.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
+   {"t":"网线与 Wi-Fi","task":"<p>在Wi-Fi上： 12%的路由器损失， 2260 ms. 有线： 0%， 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","在无线部分 （Wi-Fi）","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"只是改变了连接方式，问题就消失了.所以它是无线的.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">7个任务. 一2：在模拟器上;其余的都会在这里自动检查.</p>
-  <div class="callout note"><b>第一个任务.</b> 在Tracert运动机上解决所有7个问题. <b>第二个任务.</b> 在您的计算机上，通过一个口和50个ping发送到8.8.8.8，然后将结果输入到ping分析器中;记录并比较两个结果的指数.</div>
+  <p class="lead-p">共 7 个任务。任务 1～2 在模拟器中完成，其余任务在这里自动检查。</p>
+  <div class="callout note"><b>任务 1.</b> 解决 tracert 练习器中的全部 7 个案例。<b>任务 2.</b> 在自己的电脑上向网关和 8.8.8.8 各发 50 次 ping，把结果输入 ping 分析器；将两组指标写入报告并进行比较。</div>
 
-  <div class="w-match" data-title="3. 图景 → 结论"><script type="application/json">
-  [["从第1节开始，全部是* * *","局域网或路由器"],["一个回复，然后全部* * *","路由器提供者通道"],["* * *在一个间歇跳跃中，到达目标","路由器限制了 ICMP，而不是故障"],["最后一个跳转* * *，网站在浏览器中打开","目标服务器阻止了 ICMP"],["两个地址交替重复","Marshrut halqasi"],["无法解决目标系统名称","DNS"]]
+  <div class="w-match" data-title="3. tracert 现象 → 结论"><script type="application/json">
+  [["从第 1 跳起全是“* * *”","局域网或路由器"],["一个回复，然后全部* * *","路由器提供者通道"],["* * *在一个间歇跳跃中，到达目标","路由器限制了 ICMP，而不是故障"],["最后一个跳转* * *，网站在浏览器中打开","目标服务器阻止了 ICMP"],["两个地址交替重复","Marshrut halqasi"],["无法解决目标系统名称","DNS"]]
   </script></div>
 
-  <div class="w-order" data-title="4. 检查没有互联网的投诉"><script type="application/json">
+  <div class="w-order" data-title="4. “没有网络”投诉的排查顺序"><script type="application/json">
   ["ipconfig： 检查IP和门的存在","门 （本地部分）","ping 8.8.8.8 (Internet IP bo‘yicha)","ping google.com (DNS)","tracert -d 8.8.8.8 (uzilish joyi)","调整并重新测量有线/ Wi-Fi","记录结果并与提供商联系"]
   </script></div>
 
-  <div class="w-quiz" data-title="5 ， 处理数字"><script type="application/json">
+  <div class="w-quiz" data-title="5. 数据计算"><script type="application/json">
   [{"q":"46个回复，4个请求时间过去了. 失败率是多少？","o":["8%","4%","46%","0%"],"a":0,"e":"Jami 50 ta so‘rov, 4 tasi yo‘qolgan: 4/50 = 8%."},
    {"q":"连续时间值：20 ，24 ，20 ，28秒 . 平均差距 （近邻差异的中位数）？","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
    {"q":"在tracert中，时间为：1 hop 1 ms，2hop 4 ms，3hop 95 ms，4hop 97 ms. 目标是99 ms. 延迟在哪里？","o":["在2和3节之间","1-hop’da","Faqat maqsadda","Hech qayerda"],"a":0,"e":"从第3回合开始，延迟到最后的高时是2→3."},
    {"q":"哪个命令可以统计每次跳动的损失？","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"通过对每个节点发送多个请求，pathping 会计算 Lost/Sent."}]
   </script></div>
 
-  <div class="w-tf" data-title="6. 这不是吗？"><script type="application/json">
+  <div class="w-tf" data-title="6. 对不对？"><script type="application/json">
   [{"s":"结果的时间通常会慢慢增加.","a":true,"e":"Har bir bo‘g‘in kichik kechikish qo‘shadi; keskin, lekin keyin yo‘qoladigan sakrashlar — router javob ustuvorligi."},
    {"s":"Ping 8.8.8.8 ga javob bo‘lmasa, DNS albatta buzilgan.","a":false,"e":"8.8.8.8 — IP manzil; unga ping DNS ga bog‘liq emas. Bu Internet ulanishi muammosi."},
    {"s":"在与服务提供商联系时，添加ping和tracert的结果是有用的.","a":true,"e":"证据加快了诉讼程序，并使问题变得更加具体."},
@@ -994,32 +994,32 @@ Trace complete.</pre></div>
 
   <h3>7. 实际测量</h3>
   <ul class="checklist">
-    <li data-pts="1">ping -n 50 已执行并保存到 8.8.8.8 的门和文件</li>
-    <li data-pts="1">tracert -d 8.8.8.8 和一个地址进行了tracert</li>
-    <li data-pts="1">用pathping -n解析一个路径</li>
-    <li data-pts="1">电缆和Wi-Fi的结果比较 （如果适用）</li>
-    <li data-pts="1">总结：连接质量，弱点和建议已被写入</li>
+    <li data-pts="1">已向网关和 8.8.8.8 执行 ping -n 50 并保存到文件</li>
+    <li data-pts="1">已执行 tracert -d 8.8.8.8 及另一个地址的 tracert，并说明各跳</li>
+    <li data-pts="1">已用 pathping -n 分析一条路径</li>
+    <li data-pts="1">已比较网线和 Wi-Fi 的结果（如条件允许）</li>
+    <li data-pts="1">已写出结论：连接质量、薄弱环节和建议</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>将一个* * *作为断路</td><td>错误诊断，对提供商的不合理投诉</td><td>检查下一个响应和目标</td></tr>
-    <tr><td>专注于一个间隔跳跃的高点</td><td>找到错误的罪</td><td>检查延迟是否保存到最后</td></tr>
-    <tr><td>只有4个ping的质量评价</td><td>不能看到偶尔的丢失</td><td>不少于50100个查询，不同时间</td></tr>
-    <tr><td>通过Wi-Fi测量并将其归咎于ISP</td><td>问题在于房子的无线部分</td><td>与电缆进行比较</td></tr>
-    <tr><td>如果Ping没有回复，则表示站点已关闭</td><td>错误评估 ICMP 被禁服务</td><td>检查服务本身 （浏览器， Test-NetConnection）</td></tr>
-    <tr><td>通过名称检查，忽略DNS</td><td>DNS 问题被认为是没有互联网</td><td>通过IP和名称检查</td></tr>
+    <tr><td>把单独一行“* * *”当作中断</td><td>误诊，向运营商无理投诉</td><td>检查后续各跳和目标的回应</td></tr>
+    <tr><td>只盯着某一个中间跳的高延迟</td><td>找错了“罪魁祸首”</td><td>要看延迟是否一直持续到最后</td></tr>
+    <tr><td>只凭 4 次 ping 就评价质量</td><td>间歇性丢包看不出来</td><td>至少发 50～100 个请求，并在不同时间测</td></tr>
+    <tr><td>用 Wi-Fi 测量却怪运营商</td><td>问题其实在家里的无线部分</td><td>与网线对比</td></tr>
+    <tr><td>ping 不通就说“网站挂了”</td><td>屏蔽了 ICMP 的服务会被误判</td><td>检查服务本身（浏览器、Test-NetConnection）</td></tr>
+    <tr><td>只按名称测试，忽略 DNS</td><td>把 DNS 问题当成“没有网络”</td><td>按 IP 和按名称都要测</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别： 提供商的证据</h3>
-    <p>在一个小的学习中心，每天晚上19：00到23：00之间互联网都会.你做了测量. <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>测量期刊 （通过电缆;地址有条件）</span></div><pre>15:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
+    <h3>终极关卡：有理有据地向运营商报修</h3>
+    <p>一家小型培训中心每天晚上 19:00～23:00 网络都会“变慢”。你做了测量。<span class="xp">+50 XP</span></p>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>测量日志（经网线；地址为虚构）</span></div><pre>15:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
 15:00  ping -n 100 8.8.8.8     : 0% loss, avg 23 ms, jitter ~1 ms
 21:00  ping -n 100 192.168.1.1 : 0% loss, avg 1 ms
 21:00  ping -n 100 8.8.8.8     : 9% loss, avg 145 ms, jitter ~60 ms
@@ -1029,19 +1029,19 @@ Trace complete.</pre></div>
   3   125 ms   140 ms   122 ms  203.0.113.9
   4   129 ms     *      133 ms  198.51.100.33
   5   141 ms   150 ms   138 ms  8.8.8.8</pre></div>
-    <div class="w-quiz" data-title="管理员：分析"><script type="application/json">
+    <div class="w-quiz" data-title="终极关卡：分析"><script type="application/json">
     [{"q":"什么是局域网到路由器的状态？","o":["健康：白天和晚上0分之一毫秒","Muammoli","Noma’lum","Router buzilgan"],"a":0,"e":"在路由器之前，指标没有改变."},
      {"q":"问题在哪个关节开始？","o":["从路由器 → 2-hop （提供商连接） 节点","4-hop’dan","Faqat 8.8.8.8 da","Kompyuterning o‘zida"],"a":0,"e":"从第2组开始，高延迟和损失将被保留到最后."},
      {"q":"最可能的原因是？","o":["晚间提供商频道或连接点的超负载","Kompyuterda virus","DNS buzilgan","Kabel uzilgan"],"a":0,"e":"局部时间依赖，健康，从第二节开始恶化典型的晚间交通."},
      {"q":"联系提供商的内容是什么？","o":["时间，白天和晚上的ping/tracert结果，通过电缆测量到路由器的健康","只是说\"互联网是坏的\".","仅限速度测试截图","Router paroli"],"a":0,"e":"证据：何时，从哪里来，到哪儿去，什么结果，局部部分的健康证明."}]
     </script></div>
-    <p><b>对于报告：</b> 给提供者写一篇六字八句的申请文：问题描述，测量条件，日间和晚上的结果 （有数字），你的结论和请求.</p>
+    <p><b>报告要求：</b>给运营商写一份 6～8 句的报修说明：问题描述、测量条件、白天和晚上的结果（附数字）、你的结论和诉求。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"tracert 通过什么机制来识别路由器？","o":["将 TTL 增加一个，并将答案TTL expired","DNS so‘rovlari","ARP jadvali","DHCP"],"a":0,"e":"每个路由器在达到 TTL 0 时都会返回消息."},
    {"q":"在路由器的ping中损失15%.第一步？","o":["检查本地部件： Wi-Fi/电缆，路由器位置","Provayderga qo‘ng‘iroq","替换一个DNS","Saytni o‘zgartirish"],"a":0,"e":"问题在于路由器的节点，那就是你的网络."},
    {"q":"在tracert上，第5回合* * *，69回合和目标是正常的. 结论？","o":["路由器5限制了ICMP响应，没有故障","5-hop’da uzilish","Maqsad buzilgan","DNS"],"a":0,"e":"包通过第五节点传递，后一个响应."},
@@ -1053,20 +1053,20 @@ Trace complete.</pre></div>
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>你从 ping 结果中得到的数据是什么，它们代表了什么？</summary><p>丢失率 （稳定性），min/avg/max延迟 （速度），分散度 （稳定性，对于实时服务），TTL （路径的概算长度）.</p></details>
-    <details class="qa"><summary>tracert 是如何工作的？</summary><p>每个路由器都会在 TTL 结束时发送一个数据包，从而确定它的位置和时间. 当目标响应或停止后 30 个节点.</p></details>
-    <details class="qa"><summary>什么时候* * *不是错误的？</summary><p>如果下一个Hop和目标都响应了，路由器不会对传入的ICMP做出回应，但它会转发中途数据包.</p></details>
-    <details class="qa"><summary>您如何区分局域网和ISP问题？</summary><p>到门口：如果丢失/延迟，则是局部的.门口正常，从第2个节点开始的问题是路由器供应商端或提供商.</p></details>
-    <details class="qa"><summary>如何证明Wi-Fi是不稳定的？</summary><p>输入路由器的 ping 损失和差距较大;通过电缆进行相同测量可以获得清晰的结果.</p></details>
-    <details class="qa"><summary>什么是Pathping的优势？</summary><p>通过发送每次多个请求，它可以计算丢失的统计数据并更准确地显示弱点.</p></details>
-    <details class="qa"><summary>什么是路线环的标志？</summary><p>在tracert中，相同的地址被重复一次又一次，而在ping上则是TTL expired in transit答案.</p></details>
-    <details class="qa"><summary>您如何编写服务提供商的请求？</summary><p>时间，条件 （电缆），局部设备的健康证明， ping 和 tracert 数字结果，问题开始时的跳转和具体请求.</p></details>
+    <details class="qa"><summary>你从 ping 结果中提取哪些指标？它们各表示什么？</summary><p>丢包率（稳定性）、min/avg/max 延迟（速度）、抖动（稳定性，对实时服务很重要）、TTL（路径的大致长度）。</p></details>
+    <details class="qa"><summary>tracert 是怎么工作的？</summary><p>它依次发送 TTL = 1、2、3……的数据包；每个路由器在 TTL 耗尽时返回消息，由此确定其地址和时间。当目标回应或达到 30 跳时停止。</p></details>
+    <details class="qa"><summary>中间某一跳出现“* * *”在什么情况下不算故障？</summary><p>当后续各跳和目标有回应时：该路由器不回应发给自己的 ICMP，但照常转发过路数据包。</p></details>
+    <details class="qa"><summary>如何区分局域网问题和运营商问题？</summary><p>先 ping 到网关：若有丢包/延迟，问题在本地。网关正常而从第 2 跳开始出问题，则是路由器到运营商的链路或运营商本身。</p></details>
+    <details class="qa"><summary>如何证明 Wi-Fi 不稳定？</summary><p>ping 路由器出现丢包且波动很大，而用网线做同样的测量结果干净。</p></details>
+    <details class="qa"><summary>pathping 相比 tracert 有什么优势？</summary><p>它向每一跳发送大量请求，计算丢包统计，能更准确地指出薄弱环节。</p></details>
+    <details class="qa"><summary>路由环路有哪些表现？</summary><p>tracert 中相同地址交替重复，ping 中出现“TTL expired in transit”回复。</p></details>
+    <details class="qa"><summary>如何准备给运营商的报修材料？</summary><p>时间、测试条件（网线）、本地段正常的证明、带数字的 ping 和 tracert 结果、问题从哪一跳开始，以及明确的诉求。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>网络适配器和以太网接口</b> 不同于实验室18的插件本身， <b>连接质量和故障诊断</b> 让我们看一下它.</p>
+  <p>课程大纲中的自主学习主题：<b>“网络适配器与 Ethernet 接口”</b>（2 学时）。与实验课 18 中关于适配器本身的部分不同，这次请从<b>连接质量与故障诊断</b>的角度阐述该主题。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["通过平衡您家中的连接，一天三次 （早上，下午和晚上），并创建一个质量图.",
    "Kabel (Ethernet) va Wi-Fi ulanishini kechikish, yo‘qotish va tarqoqlik bo‘yicha qiyoslang; tavsiya yozing.",
@@ -1082,24 +1082,24 @@ Trace complete.</pre></div>
    "联系提供商的模板：字段，尺寸要求，填写示例."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>测量或分析正确</td><td>2</td></tr>
-    <tr><td>结果显示在表格/图表中</td><td>1</td></tr>
+    <tr><td>结果以表格/图表呈现</td><td>1</td></tr>
     <tr><td>结论与建议有依据</td><td>1</td></tr>
-    <tr><td>正式化</td><td>1</td></tr>
+    <tr><td>格式</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>两个问题</b>ping 有多好; tracert 有多糟糕.</div>
-    <div><b>属性编号</b>损失，平均数，分散度;至少50个问题.</div>
-    <div><b>本地或外部</b>测量一下路由器的位置;然后对比电缆.</div>
-    <div><b>星号 ≠ 分离</b>路由器限制了ICMP，如果下一个Hop响应.</div>
-    <div><b>延迟到结束</b>任何一个节点的，都是错误的.</div>
-    <div><b>名称和 IP</b>通过两者进行检查：差异DNS.</div>
-    <div><b>有证据的诉求</b>数字，时间和条件是与供应商快速沟通的关键.</div>
+    <div><b>两个问题</b>ping 看有多好；tracert 看哪里差。</div>
+    <div><b>质量指标</b>丢包、平均值、抖动；至少 50 个请求。</div>
+    <div><b>本地还是外部</b>先测到路由器；并与网线对比。</div>
+    <div><b>星号 ≠ 中断</b>后续各跳有回应，说明路由器限制了 ICMP。</div>
+    <div><b>延迟持续到最后</b>从哪一跳开始持续，哪段链路就是元凶。</div>
+    <div><b>名称与 IP</b>两种都要测：结果不同就是 DNS 问题。</div>
+    <div><b>带证据报修</b>数字、时间和测试条件是与运营商快速沟通的关键。</div>
   </div>
 </section>
 <section class="final" id="natija">

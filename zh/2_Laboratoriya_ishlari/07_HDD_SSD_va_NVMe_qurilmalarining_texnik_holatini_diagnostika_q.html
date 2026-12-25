@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "laboratoriya", "num": 7, "prog": "ktx", "title": "诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）", "lead": "硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的<b>S.M.A.R.T.</b>系统一直在统计错误、工作时数和剩余寿命。今天我们用<b>CrystalDiskInfo</b>读取HDD、SATA SSD和NVMe硬盘的健康状况，换算原始（raw）值，并为每块硬盘做出正确决定：继续观察、更换线缆，还是<b>立即备份</b>。", "duration": "2 个学时（80 分钟）", "goals": ["您可以从官方网站安装CrystalDiskInfo，查看磁盘清单，状态 （Health Status） 和主要字段", "能说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义", "您可以分析硬盘的重要属性 （05，C5，C6，C7，09） 和NVMe指标 （使用百分比，可用储存量，媒体错误）", "通过将十六位数 （HEX） 的原始值转换为十位数 （DEC），您可以计算资源的百分比 （TBW）.", "您可以区分磁盘问题和电缆/连接问题 （CRC错误，转移模式）", "根据诊断结果，您可以制定安全的行动计划 （备份，更换，跟踪）"], "plan": ["诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）"], "file": "07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "laboratoriya", "num": 7, "prog": "ktx", "title": "诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）", "lead": "硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的<b>S.M.A.R.T.</b>系统一直在统计错误、工作时数和剩余寿命。今天我们用<b>CrystalDiskInfo</b>读取HDD、SATA SSD和NVMe硬盘的健康状况，换算原始（raw）值，并为每块硬盘做出正确决定：继续观察、更换线缆，还是<b>立即备份</b>。", "duration": "2 个学时（80 分钟）", "goals": ["从官方网站安装 CrystalDiskInfo，读取硬盘列表、健康状态（Health Status）和主要字段", "说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义", "分析 HDD 的重要属性（05、C5、C6、C7、09）和 NVMe 指标（Percentage Used、Available Spare、Media Errors）", "把十六进制（HEX）raw 值换算为十进制（DEC），并计算寿命（TBW）使用百分比", "区分硬盘问题与线缆/连接问题（CRC 错误、Transfer Mode）", "根据诊断结果制定安全的行动方案（备份、更换、观察）"], "plan": ["诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）"], "file": "07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以从官方网站安装CrystalDiskInfo，查看磁盘清单，状态 （Health Status） 和主要字段</li><li>能说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义</li><li>您可以分析硬盘的重要属性 （05，C5，C6，C7，09） 和NVMe指标 （使用百分比，可用储存量，媒体错误）</li><li>通过将十六位数 （HEX） 的原始值转换为十位数 （DEC），您可以计算资源的百分比 （TBW）.</li><li>您可以区分磁盘问题和电缆/连接问题 （CRC错误，转移模式）</li><li>根据诊断结果，您可以制定安全的行动计划 （备份，更换，跟踪）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）</li></ol></div></div><div class="pyto"><p>磁盘诊断的第一条规则是： <b>如果显示 Caution ，请先将重要数据复制到另一个位置</b>然后继续检查. 长时间测试一个坏的硬盘可能会让它更快地死掉.</p></div></section>
-<div class="hook"><b class="q">现在知道你的工作记录在磁盘上是不是明天就会失效吗？</b><p>在大多数情况下，是的. 硬盘将坏部门"转移到备份部门"，并计算每一个; SSD则会知道有多少数据被写入以及使用了哪些资源. 这些数字都在磁盘内 <b>没有S.M.A.R.T</b> 现在，CrystalDiskInfo可以读取这些数据并用一个简单的词来评价它们： <b>好的 很好</b>, <b>警告：</b> 或根据 <b>坏的</b>. 服务主管的任务是理解字母后面的数字，并防止客户丢失信息.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>从官方网站安装 CrystalDiskInfo，读取硬盘列表、健康状态（Health Status）和主要字段</li><li>说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义</li><li>分析 HDD 的重要属性（05、C5、C6、C7、09）和 NVMe 指标（Percentage Used、Available Spare、Media Errors）</li><li>把十六进制（HEX）raw 值换算为十进制（DEC），并计算寿命（TBW）使用百分比</li><li>区分硬盘问题与线缆/连接问题（CRC 错误、Transfer Mode）</li><li>根据诊断结果制定安全的行动方案（备份、更换、观察）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）</li></ol></div></div><div class="pyto"><p>硬盘诊断的第一条规则：<b>看到“Caution”，先把重要数据复制到别处</b>，然后再继续检查。对有故障的 HDD 做长时间测试，可能让它更快“报废”。</p></div></section>
+<div class="hook"><b class="q">存着你毕业论文的硬盘明天会不会坏，今天能知道吗？</b><p>很多情况下可以。HDD 会不断把坏扇区“搬”到备用扇区，并逐一计数；SSD 知道写入了多少数据、寿命用掉了百分之几。这些数字保存在硬盘内部的 <b>S.M.A.R.T.</b>（Self-Monitoring, Analysis and Reporting Technology）系统中。CrystalDiskInfo 读取它们并用一个词给出评价：<b>Good</b>、<b>Caution</b> 或 <b>Bad</b>。维修师傅的任务是读懂这个词背后的数字，帮客户避免数据丢失。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -663,61 +663,61 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="操作步骤" data-sub="实验室">
+<section class="sec" data-toc="操作步骤" data-sub="实验">
   <h2>关于实验课</h2>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">通过使用CrystalDiskInfo和Windows工具，根据SMART数据对HDD，SATA SSD和NVMe磁盘的技术状况进行诊断，分析关键属性，识别磁盘故障与连接问题并制定行动计划以确保数据安全.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-maqsad: 实验目的</h4><p style="margin:0">培养借助 CrystalDiskInfo 和 Windows 工具、依据 S.M.A.R.T. 数据诊断 HDD、SATA SSD 和 NVMe 硬盘技术状态，分析重要属性，区分硬盘故障与连接问题，并制定保障数据安全的行动方案的技能。</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">:ik-asbob: 设备与软件</h4><ul class="clean" style="margin:0">
-      <li>计算机安装了至少一个HDD和一个SSD （SATA或NVMe）;如果可能的话 ，请选择旧的可疑HDD （学习样本）.</li>
-      <li><b>在CrystalDiskInfo</b> 官方网站： crystalmark.info （标准版，安装器或ZIP）;</li>
-      <li>在 Windows： PowerShell （<code>Get-PhysicalDisk</code>, <code>Get-StorageReliabilityCounter</code>), <code>chkdsk</code>磁盘管理</li>
-      <li>外部备份磁盘或闪存;</li>
-      <li>这一页是CrystalDiskInfo模型和属性分析程序.</li>
+      <li>至少装有一块 HDD 和一块 SSD（SATA 或 NVMe）的电脑；如有条件，一块“可疑”的旧 HDD（教学样品）；</li>
+      <li><b>CrystalDiskInfo</b>——官方网站：crystalmark.info（Standard Edition，安装版或 ZIP）；</li>
+      <li>Windows：PowerShell（<code>Get-PhysicalDisk</code>、<code>Get-StorageReliabilityCounter</code>）、<code>chkdsk</code>、Disk Management；</li>
+      <li>用于备份的移动硬盘或 U 盘；</li>
+      <li>本页的 CrystalDiskInfo 模拟界面和“属性分析器”。</li>
     </ul></div>
   </div>
-  <div class="callout warn"><span class="ct">安全技术和信息安全</span><p><b>1)</b> 在对可疑磁盘进行任何检查之前 <b>备份重要数据</b>. <b>2)</b> 如果硬盘被维护，删除或反复停止使用，请立即关闭. <b>3)</b> 永远不要打开硬盘的密封区块，因为微小的尘埃会破坏磁盘和卡板. <b>4)</b> 避免在客户端磁盘上进行删除 （写入，破坏性） 的测试. <b>5)</b> 连接和断开磁盘只在关闭并脱离网络的计算机上，使用抗静电带 （操作规则6）. <b>6)</b> 不要动摇或撞击正在运行的硬盘.</p></div>
+  <div class="callout warn"><span class="ct">安全规程与数据安全</span><p><b>1)</b> 对可疑硬盘做任何检查之前，先<b>备份重要数据</b>。<b>2)</b> HDD 如果发出“敲击声”“尖啸声”或反复起转又停转，应立即断电——继续使用会损伤盘片；数据重要时交给专业人员。<b>3)</b> 绝不要打开 HDD 的密封盘体：一粒灰尘就能毁掉盘片和磁头。<b>4)</b> 不要在客户硬盘上运行会擦除数据的测试（写入型、“destructive”）。<b>5)</b> 只在关机并拔掉电源的电脑上、戴着防静电手环插拔硬盘（实验 6 的规则）。<b>6)</b> 不要移动或磕碰正在运行的 HDD。</p></div>
   <h3>执行步骤</h3>
   <ol class="num-list">
-    <li>在磁盘管理中查找电脑上的磁盘列表 （型号，大小，字母）.</li>
-    <li>安装CrystalDiskInfo并截图每个磁盘的状态窗口 （模拟任务 1）.</li>
-    <li>将原始值转换为 DEC 视图，并将重要属性写入表格 （示例任务2）.</li>
-    <li>使用 PowerShell 验证结果 （示例任务 3）.</li>
-    <li>在CrystalDiskInfo模型中回答四个磁盘问题，在属性分析器上练习.</li>
-    <li>完成独立任务和Boss级别 （决策），并提交报告.</li>
+    <li>在 Disk Management 中查明电脑上的硬盘清单（型号、容量、盘符）。</li>
+    <li>安装 CrystalDiskInfo，并对每块硬盘的状态面板截图（示例任务 1）。</li>
+    <li>把 raw 值转换为 DEC，并将重要属性填入表格（示例任务 2）。</li>
+    <li>用 PowerShell 核实结果（示例任务 3）。</li>
+    <li>回答 CrystalDiskInfo 模拟界面中 4 块硬盘的问题，在“属性分析器”中练习。</li>
+    <li>完成自主任务和 Boss level（“做出决策”），提交报告。</li>
   </ol>
   <h3>报告格式</h3>
   <ul class="checklist">
-    <li data-pts="1">标题;磁盘列表：类型 （HDD/SATA SSD/NVMe），模型，容量，接口和传输模式</li>
-    <li data-pts="1">每个磁盘的CrystalDiskInfo窗口 （健康，温度，启动时间，主机写作） 屏幕截图</li>
-    <li data-pts="1">关键属性表 （DEC）： HDD  05， C5， C6， C7， 09; SSD/NVMe 资源，写入容量，错误</li>
-    <li data-pts="1">计算资源 （TBW） 和剩余时间，与PowerShell结果进行比较</li>
-    <li data-pts="1">每个磁盘的总结和行动计划 （监视 / 电缆 / 备份 + 替换）</li>
+    <li data-pts="1">封面；硬盘清单：类型（HDD/SATA SSD/NVMe）、型号、容量、接口和 Transfer Mode</li>
+    <li data-pts="1">每块硬盘的 CrystalDiskInfo 窗口截图（Health、温度、Power On Hours、Host Writes）</li>
+    <li data-pts="1">重要属性表（DEC）：HDD——05、C5、C6、C7、09；SSD/NVMe——寿命、写入量、错误</li>
+    <li data-pts="1">寿命（TBW）与剩余年限计算，并与 PowerShell 结果对比</li>
+    <li data-pts="1">每块硬盘的结论和行动方案（观察 / 换线 / 备份 + 更换）</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>S.M.A.R.T.  每个磁盘都能存储的医疗卡 . <b>属性表</b> 在NVMe磁盘上，标准的数据会被使用在硬件中 （ID，名称，规范值和原始值）. <b>SMART/健康信息</b> 属性的名称和含义在一定程度上取决于制造商，但以下属性几乎是通用的.</p>
-  <div class="table-wrap"><div class="cap">表7.1 . 硬盘驱动器 （SATA） 的最重要的属性</div>
-  <table><thead><tr><th>ID</th><th>名称</th><th>什么是RAW</th><th>风险标志</th></tr></thead><tbody>
-    <tr><td>05</td><td>Reallocated Sectors Count</td><td>转移 （更换） 的部门</td><td>&gt; 0 ，尤其是当它在增长时</td></tr>
-    <tr><td>C5</td><td>当前待定部门数</td><td>没有阅读，等待部门</td><td>&gt; 0  数据丢失风险</td></tr>
-    <tr><td>C6</td><td>无法更正的字段数</td><td>没有修复的部门</td><td>&gt; 0</td></tr>
-    <tr><td>C7</td><td>UltraDMA CRC 错误数量</td><td>传输错误 （电缆，端口）</td><td>如果增长，更换电缆/端口</td></tr>
-    <tr><td>09</td><td>启动时间</td><td>工作时间</td><td>这不是危险，而是生命.</td></tr>
-    <tr><td>0C</td><td>Power Cycle Count</td><td>启动和关闭的次数</td><td>参考资料</td></tr>
-    <tr><td>C2</td><td>时间：</td><td>温度 （°C）</td><td>长时间的高温会减少资源</td></tr>
+  <p>S.M.A.R.T. 是每块硬盘自己记录的“病历”。SATA 硬盘以<b>属性表</b>的形式呈现（ID、名称、归一化值和原始值），NVMe 硬盘则以标准的<b>“SMART/Health Information”</b>日志呈现。属性名称和含义部分取决于制造商，但下面这些几乎通用。</p>
+  <div class="table-wrap"><div class="cap">表 7.1 HDD（SATA）最重要的属性</div>
+  <table><thead><tr><th>ID</th><th>名称</th><th>raw 值的含义</th><th>风险标志</th></tr></thead><tbody>
+    <tr><td>05</td><td>Reallocated Sectors Count</td><td>已重映射（替换）的扇区</td><td>&gt; 0，持续增长时尤其要注意</td></tr>
+    <tr><td>C5</td><td>Current Pending Sector Count</td><td>无法读取、待处理的扇区</td><td>&gt; 0——有数据丢失风险</td></tr>
+    <tr><td>C6</td><td>Uncorrectable Sector Count</td><td>无法纠正的扇区</td><td>&gt; 0</td></tr>
+    <tr><td>C7</td><td>UltraDMA CRC Error Count</td><td>传输错误（线缆、接口）</td><td>若持续增长——更换线缆/接口</td></tr>
+    <tr><td>09</td><td>Power-On Hours</td><td>通电工作小时数</td><td>本身不是危险信号，反映硬盘“年龄”</td></tr>
+    <tr><td>0C</td><td>Power Cycle Count</td><td>通断电次数</td><td>仅供参考</td></tr>
+    <tr><td>C2</td><td>Temperature</td><td>温度（°C）</td><td>长期高温会缩短寿命</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表7.2. NVMe SMART/Health Information的主要领域</div>
+  <div class="table-wrap"><div class="cap">表 7.2 NVMe“SMART/Health Information”主要字段</div>
   <table><thead><tr><th>字段</th><th>含义</th><th>风险标志</th></tr></thead><tbody>
-    <tr><td>Critical Warning</td><td>关键警告位</td><td>不同于0</td></tr>
-    <tr><td>可用 备份 / 门</td><td>储备区块的百分比和其限制</td><td>当备用接近极限时</td></tr>
-    <tr><td>Percentage Used</td><td>资源消耗，% （可能超过100）</td><td>计划更换高值</td></tr>
-    <tr><td>数据单位 写</td><td>写入量 （1单位 = 1000 × 512字节）</td><td>百兆瓦的比例</td></tr>
-    <tr><td>媒体和数据完整性错误</td><td>无法修复的数据错误</td><td>不同于0</td></tr>
-    <tr><td>Unsafe Shutdowns</td><td>电流突然断裂的次数</td><td>最多 检查电源</td></tr>
+    <tr><td>Critical Warning</td><td>严重警告位</td><td>不为 0</td></tr>
+    <tr><td>Available Spare / Threshold</td><td>备用块百分比及其阈值</td><td>Spare 接近阈值时</td></tr>
+    <tr><td>Percentage Used</td><td>已消耗寿命，%（可能超过 100）</td><td>数值偏高——应计划更换</td></tr>
+    <tr><td>Data Units Written</td><td>写入数据量（1 单位 = 1000 × 512 字节）</td><td>与 TBW 之比</td></tr>
+    <tr><td>Media and Data Integrity Errors</td><td>无法纠正的数据错误</td><td>不为 0</td></tr>
+    <tr><td>Unsafe Shutdowns</td><td>意外断电次数</td><td>次数多时检查供电</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">如何使用CrystalDiskInfo？</span><p>简单地说： 当一个属性的规范值达到Threshold时 <b>坏的</b>; 如果出现重新分配 ，预期或不可更改的部门 （参 &gt; 0） 或如果SSD资源不足 <b>警告：</b>在应用程序设置中可以更改警告边界. 重要的是： <b>好的 很好</b> 不是说它会永远运行;S.M.A.R.T. 并不是所有人都能预测故障 （例如电子设备的突然烧毁）.</p></div>
+  <div class="callout info"><span class="ct">CrystalDiskInfo 的评级是怎么得出的？</span><p>简单地说：只要某个属性的归一化值达到阈值（Threshold），就是 <b>Bad</b>；如果出现重映射、待处理或无法纠正的扇区（raw &gt; 0），或 SSD 剩余寿命很少，就是 <b>Caution</b>。警告阈值可以在软件设置中修改。要注意：<b>Good</b> 并不意味着“永远能用”；S.M.A.R.T. 无法预见所有故障（例如电路突然烧毁）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果UltraDMA CRC错误很常见，首先要检查SATA电缆和端口.","a":true,"e":"C7 传输错误：通常是电缆，连接器或端口造成的，而不是磁盘."},
    {"s":"原始值是0000000000A8 ，这就是8个部门.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
@@ -726,36 +726,36 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="使用 CrystalDiskInfo 进行诊断" data-sub="主题 7.1">
+<section class="sec" data-toc="用 CrystalDiskInfo 做诊断" data-sub="主题 7.1">
   <h2>诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）</h2>
-  <p class="lead-p">三个步骤： 阅读状态 （CrystalDiskInfo）， 理解数据 （原始，资源，错误） 和 做出决定 （监控，修复连接，备份和替换）.</p>
+  <p class="lead-p">三个步骤：“读状态”（CrystalDiskInfo）、“看懂数字”（raw、寿命、错误）和“做决定”（观察、修复连接、备份并更换）。</p>
 
-  <h3>范例任务 1： 使用 CrystalDiskInfo</h3>
+  <h3>示例任务 1：认识 CrystalDiskInfo</h3>
   <ol class="steps">
-    <li><div class="st-title">下载</div><p><code>crystalmark.info</code> → CrystalDiskInfo 提供信息 → <b>标准版本</b> （安装器或ZIP）. 服务支持ZIP：客户机上没有任何东西可以安装. 该程序以管理员权限运行.</p></li>
-    <li><div class="st-title">磁盘面板</div><p>上面的按 每个磁盘：颜色状态，温度和字母. 点击按选择磁盘 （或在菜单中 <b>磁盘：</b> 没有 .</p></li>
-    <li><div class="st-title">数据字段</div><p><b>健康状态</b> （百分比在SSD上） <b>时间：</b>, <b>固件：</b>, <b>序列号</b>, <b>接口：</b>, <b>传输模式</b> （目前的最大值） <b>驱动字母</b>, <b>更多功能</b> （S.M.A.R.T.，NCQ，TRIM，VolatileWriteCache），以及其他相关的数据库. <b>旋转率</b> (HDD: RPM; SSD: ---- (SSD) ), <b>在Power On Count中</b>, <b>在 Power On Hours 中</b>, <b>总主机读写</b>.</p></li>
-    <li><div class="st-title">属性表</div><p>下方：ID，属性名称，当前值，最差值，门值，原始值.每个行旁的彩色点是属性的状态.</p></li>
+    <li><div class="st-title">下载</div><p><code>crystalmark.info</code> → CrystalDiskInfo → <b>Standard Edition</b>（安装版或 ZIP）。维修服务中 ZIP 版很方便：不在客户电脑上安装任何东西。程序以管理员权限运行。</p></li>
+    <li><div class="st-title">硬盘面板</div><p>顶部的按钮代表各块硬盘：彩色状态、温度和盘符。点击按钮即可选中硬盘（或从菜单的 <b>Disk</b> 列表中选择）。</p></li>
+    <li><div class="st-title">信息字段</div><p><b>Health Status</b>（SSD 带百分比）、<b>Temperature</b>、<b>Firmware</b>、<b>Serial Number</b>、<b>Interface</b>、<b>Transfer Mode</b>（当前 | 最大）、<b>Drive Letter</b>、<b>Features</b>（S.M.A.R.T.、NCQ、TRIM、VolatileWriteCache）、<b>Rotation Rate</b>（HDD：RPM；SSD：“---- (SSD)”）、<b>Power On Count</b>、<b>Power On Hours</b>、<b>Total Host Reads/Writes</b>。</p></li>
+    <li><div class="st-title">属性表</div><p>下方是：ID、Attribute Name、Current、Worst、Threshold、Raw Values。每行旁的彩色圆点表示该属性的状态。</p></li>
   </ol>
 
-  <h3>样本任务 2. 读取原始值并保存结果</h3>
+  <h3>示例任务 2：读取 raw 值并保存结果</h3>
   <ol class="steps">
-    <li><div class="st-title">HEX → DEC</div><p>菜单： <b>函数 → 高级特征 → 原始值</b> → <b>10 [DEC] 在</b>. 现在，原始列是小数的. （手动计算：乘以HEX数字加上16的等级：A8 = 10·16 + 8 = 168.）</p></li>
-    <li><div class="st-title">Transfer Mode</div><p>SATA/600 SATA/600 当前模式和最大模式相同，不错. SATA/300 SATA/600 在磁盘上可以运行更快，但现在在缓慢模式下：端口，电缆或模式问题. 例如NVMe： PCIe 4.0 x4 PCIe 4.0 x4</p></li>
-    <li><div class="st-title">报告</div><p><b>编辑 → 拷贝</b> 将所有磁盘数据以文本形式复制到缓冲区; 将其存储在笔记本中. 还可拍摄屏幕截图.</p></li>
-    <li><div class="st-title">警告：</div><p><b>函数</b> 菜单有自动更新 （Auto Refresh），系统启动和警报设置，如果客户端的重要计算机出现恶化情况时会通知.</p></li>
+    <li><div class="st-title">HEX → DEC</div><p>菜单：<b>Function → Advanced Feature → Raw Values</b> → <b>10 [DEC]</b>。现在 raw 列以十进制显示。（手工换算：把 HEX 各位数字乘以 16 的相应次幂后相加：A8 = 10·16 + 8 = 168。）</p></li>
+    <li><div class="st-title">Transfer Mode</div><p>“SATA/600 | SATA/600”——当前模式与最大模式一致，很好。“SATA/300 | SATA/600”——硬盘本可更快，但现在处于低速模式：接口、线缆或模式有问题。NVMe 的例子：“PCIe 4.0 x4 | PCIe 4.0 x4”。</p></li>
+    <li><div class="st-title">报告</div><p><b>Edit → Copy</b>——把所有硬盘的信息以文本形式复制到剪贴板；粘贴到记事本中保存。同时也要截图。</p></li>
+    <li><div class="st-title">警告提醒</div><p><b>Function</b> 菜单中有自动刷新（Auto Refresh）、开机自启和警告（Alert）设置——在客户的重要电脑上，状态变差时会发出提示。</p></li>
   </ol>
 
-  <h3>范例任务 3. 使用Windows工具进行验证</h3>
+  <h3>示例任务 3：用 Windows 工具核实</h3>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>Administrator: Windows PowerShell</span></div><pre>PS C:\&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus
 
 PS C:\&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object DeviceId, Temperature, Wear, PowerOnHours, ReadErrorsTotal
 
-PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zgartirishlarsiz)</pre></div>
-  <div class="callout tip"><span class="ct">备注</span><p><code>HealthStatus</code> 仅提供一般状态 （健康 / 警告 / 不健康）; <code>Get-StorageReliabilityCounter</code> 根据驱动器和磁盘类型，可能会有空格. <code>chkdsk</code> — <b>文件系统</b> 不是S.M.A.R.T. 测试，而是在嫌疑人的硬盘上 <code>chkdsk /r</code> 只有在备份后才能完成.</p></div>
+PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任何更改）</pre></div>
+  <div class="callout tip"><span class="ct">备注</span><p><code>HealthStatus</code> 只给出总体状态（Healthy / Warning / Unhealthy）；<code>Get-StorageReliabilityCounter</code> 的某些字段可能因驱动和硬盘类型而为空。<code>chkdsk</code> 检查的是<b>文件系统</b>，不是 S.M.A.R.T.。对可疑的 HDD，耗时的 <code>chkdsk /r</code> 只能在备份之后执行。</p></div>
 
-  <h3>CrystalDiskInfo模型： 四个磁盘</h3>
-  <p>服务提供了一个办公电脑，里面有4个磁盘. 点击每个磁盘的按，读取数据 （如果需要的话） <b>原始： HEX/ DEC</b> 答复问题，然后按一下"转换".</p>
+  <h3>CrystalDiskInfo 模拟界面：四块硬盘</h3>
+  <p>一台装有 4 块硬盘的办公电脑被送到维修中心。点击每块硬盘的按钮，读取信息（必要时切换 <b>Raw: HEX/DEC</b> 按钮）并回答问题。</p>
   <div class="card" id="a07-cdi"></div>
   <div class="card" id="a07-q">
     <h4 style="margin-top:0">:ik-tekshir: 关于仿真界面的8个问题</h4>
@@ -765,24 +765,24 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
   </div>
 
   <h3>属性分析器</h3>
-  <p>选择属性并输入原始值 （以HEX形式） <code>0x…</code> 分析师将值传输到DEC，并从服务主人的角度解释.</p>
+  <p>选择属性并输入 raw 值（HEX 形式如 <code>0x…</code> 或 0000000000A8，或十进制数）。分析器会将其换算为 DEC，并从维修师傅的角度给出说明。</p>
   <div class="card" id="a07-an">
     <div class="row"><label>属性： <select class="a07-at">
-      <option value="05">05  真实配置的字段数</option>
-      <option value="C5">C5  当前待定部门数</option>
-      <option value="C6">C6  不可更正的字段数</option>
-      <option value="C7">C7  UltraDMA CRC错误数量</option>
-      <option value="09">09  电源启动时间</option>
-      <option value="PU">NVMe  使用百分比</option>
-      <option value="ME">NVMe 媒体和数据完整性错误</option>
+      <option value="05">05 — Reallocated Sectors Count</option>
+      <option value="C5">C5 — Current Pending Sector Count</option>
+      <option value="C6">C6 — Uncorrectable Sector Count</option>
+      <option value="C7">C7 — UltraDMA CRC Error Count</option>
+      <option value="09">09 — Power-On Hours</option>
+      <option value="PU">NVMe — Percentage Used</option>
+      <option value="ME">NVMe — Media and Data Integrity Errors</option>
     </select></label>
-    <label>在 Raw： <input class="a07-rv" value="0000000000A8" size="14" aria-label="原始值"></label>
+    <label>Raw: <input class="a07-rv" value="0000000000A8" size="14" aria-label="raw 值"></label>
     <button class="btn sm primary a07-go" type="button">分析</button></div>
     <div class="a07-out">—</div>
   </div>
 
   <h3>测试：先预测，再验证</h3>
-  <div class="w-trials" data-title="解释S.M.A.R.T"><script type="application/json">
+  <div class="w-trials" data-title="解读 S.M.A.R.T."><script type="application/json">
   [{"t":"CRC xatolari","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 va har kuni o‘smoqda. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Birinchi harakat?","o":["立即更换磁盘","换一个 SATA 电缆并连接到另一个端口","Diskni formatlash","什么都不做"],"a":1},"result":"替换电缆/端口","why":"Sektorlar sog‘lom; xatolar uzatish yo‘lida. Rejimning SATA/300 ga tushishi ham ulanish sifati past ekanini ko‘rsatadi.","more":"C7计数器不会回归零，它应该在换后不再增长."},
    {"t":"Kutilayotgan sektorlar","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Ichida buxgalteriya bazasi.</p>","predict":{"q":"To‘g‘ri tartib?","o":["首先 chkdsk /r，然后备份","首先备份 （从重要文件开始），然后更换","Defragmentatsiya","将磁盘放入冰箱"],"a":1},"result":"先备份","why":"Disk yemirilmoqda; uzoq testlar uni tezroq ishdan chiqarishi mumkin. Avval eng muhim ma’lumot ko‘chiriladi.","more":"Keyin — yangi disk va ma’lumotlarni tiklash; eski disk ishlatilmaydi."},
    {"t":"NVMe resursi","task":"<p>总主机写入： 18 432 GB 生产者TBW： 600 TB.</p>","predict":{"q":"估计TBW的资源使用了多少？","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18,4 TB; 18,4 / 600 ≈ 0,031 → 3%. Bu Percentage Used bilan mos.","more":"百分比使用率是根据制造商的算法计算，大致相当于TBW."},
@@ -792,33 +792,33 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">CrystalDiskInfo模型问题 （上方） 第1任务. 下面还有6个.</p>
-  <h3>任务二： HEX → DEC</h3>
+  <p class="lead-p">上面的 CrystalDiskInfo 模拟界面问题是任务 1。下面还有 6 项。</p>
+  <h3>任务 2：HEX → DEC</h3>
   <div class="card" id="a07-hex">
     <div class="a07-hq"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a07-hchk" type="button">:ik-tekshir: 检查</button></div>
     <div class="fb a07-hfb"></div>
   </div>
 
-  <h3>任务3 . 资源和时间计算</h3>
+  <h3>任务 3：寿命与年限计算</h3>
   <div class="card" id="a07-tbw">
     <div class="a07-tq"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm primary a07-tchk" type="button">:ik-tekshir: 检查</button></div>
     <div class="fb a07-tfb"></div>
   </div>
 
-  <h3>任务4.属性和含义</h3>
-  <div class="w-match" data-title="设置方式"><script type="application/json">
+  <h3>任务 4：属性及其含义</h3>
+  <div class="w-match" data-title="请匹配"><script type="application/json">
   [["05 真实配置的字段数","转移到储备区的部门"],["C5 当前待定部门数","尚未阅读的等待部门"],["C7 UltraDMA CRC 错误数量","电缆或端口传输错误"],["09 Power-On Hours","磁盘运行时间"],["使用百分比 （NVMe）","资源使用率"],["不安全关机 （NVMe）","突发停电次数"]]
   </script></div>
 
-  <h3>第5课 诊断算法</h3>
-  <div class="w-order" data-title="正确的顺序"><script type="application/json">
+  <h3>任务 5：诊断流程</h3>
+  <div class="w-order" data-title="正确顺序"><script type="application/json">
   ["查询客户端的特征 （缓慢，噪音，错误） 并检测磁盘列表","在 CrystalDiskInfo 中查看每个磁盘的健康状态和温度","将原始值传输到DEC并对05，C5，C6，C7 （或NVMe域） 进行分析","Caution/ 如果不好，立即备份重要数据","区分线缆/端口问题 （C7，传输模式） 和磁盘问题","通过 PowerShell 或开发人员的工具验证结果","向客户书面提交结论和行动计划"]
   </script></div>
 
-  <h3>第6课 情境问题</h3>
-  <div class="w-quiz" data-title="5个情况"><script type="application/json">
+  <h3>任务 6：情境题</h3>
+  <div class="w-quiz" data-title="5 个情境"><script type="application/json">
   [{"q":"硬盘发出音，窗户也在固化.第一动作？","o":["关闭计算机 ，并将数据置于专家或谨慎备份中","Defragmentatsiya","设置chkdsk / r为几个小时","Diskni silkitish"],"a":0,"e":"机械故障符号是，每一分钟的工作都会让剩余的数据处于危险之中."},
    {"q":"在CrystalDiskInfo中将原始值转换为小数点的位置？","o":["函数 → 高级特征 → 原始值 → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"标准格式是16 [HEX]."},
    {"q":"Transfer Mode «SATA/300 | SATA/600». Ma’nosi?","o":["磁盘支持SATA III，但现在是以SATA II速度连接","Disk nosoz","Disk NVMe","Hammasi ideal"],"a":0,"e":"Joriy | maksimal. Kabel, port yoki kontroller rejimini tekshiring."},
@@ -826,35 +826,35 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
    {"q":"为什么新的硬盘驱动器也没有0的启动时间？","o":["在工厂测试期间工作","已使用的磁盘一定是骗局","CrystalDiskInfo xato","Harorat tufayli"],"a":0,"e":"Bir necha soat — normal; yuzlab-minglab soat esa «yangi» emasligini bildiradi."}]
   </script></div>
 
-  <h3>第7个任务：在一个真实的计算机上</h3>
+  <h3>任务 7：在真实电脑上操作</h3>
   <ul class="checklist">
-    <li data-pts="1">在官方网站上启动CrystalDiskInfo （ZIP）</li>
-    <li data-pts="1">我已经为所有磁盘编写了健康，温度，传输模式，启动时间和主机的写作.</li>
-    <li data-pts="1">我将原始值传输到DEC，并创建一个关键属性表</li>
-    <li data-pts="1">在PowerShell中获取并比较Get-PhysicalDisk的结果</li>
-    <li data-pts="1">我计算了SSD/NVMe的TBW资源消耗 （从制造商网站上找到TBW）</li>
-    <li data-pts="1">通过Edit → Copy保存报告</li>
+    <li data-pts="1">我运行了从官方网站下载的 CrystalDiskInfo（ZIP）</li>
+    <li data-pts="1">我记录了所有硬盘的 Health、温度、Transfer Mode、Power On Hours、Host Writes</li>
+    <li data-pts="1">我把 raw 值换算为 DEC，并制作了重要属性表</li>
+    <li data-pts="1">我在 PowerShell 中获取了 Get-PhysicalDisk 的结果并做了对比</li>
+    <li data-pts="1">我按 TBW 计算了 SSD/NVMe 的寿命消耗（TBW 从制造商网站查得）</li>
+    <li data-pts="1">我通过 Edit → Copy 保存了报告文本</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>读取HEX raw作为一个小数 （A8 → 8）</td><td>降低风险</td><td>DEC 模式或手动计算</td></tr>
-    <tr><td>将正常化Current （100，200） 误差数理解为</td><td>错误结论</td><td>错误在Raw列中</td></tr>
-    <tr><td>替换C7增长的磁盘</td><td>浪费，问题仍然存在.</td><td>首先是电缆和端口</td></tr>
-    <tr><td>谨慎：首先长时间测试，然后备份</td><td>数据丢失</td><td>先备份</td></tr>
-    <tr><td>将 Good视为保证</td><td>没有备份</td><td>定期备份  在任何情况下</td></tr>
-    <tr><td>将 USB 盒上的磁盘的"未知"状态视为故障</td><td>丢弃一个虚拟磁盘</td><td>在 SATA 端口连接并重新检查</td></tr>
-    <tr><td>从非官方网站下载 CrystalDiskInfo Pro</td><td>恶意软件</td><td>仅使用 crystalmark.info</td></tr>
+    <tr><td>把 HEX raw 值当十进制读（A8 → “8 个”）</td><td>风险被低估</td><td>用 DEC 模式或手工换算</td></tr>
+    <tr><td>把归一化的 Current（100、200）当作“错误数”</td><td>错误结论</td><td>错误数在 Raw 列</td></tr>
+    <tr><td>因 C7 增长而换硬盘</td><td>白花钱，问题依旧</td><td>先查线缆和接口</td></tr>
+    <tr><td>对 Caution 硬盘先做长测试、后备份</td><td>数据丢失</td><td>先备份</td></tr>
+    <tr><td>把“Good”当作保证</td><td>结果没有任何备份</td><td>任何情况下都定期备份</td></tr>
+    <tr><td>把 USB 硬盘盒中硬盘显示的“Unknown”当作故障</td><td>完好的硬盘被扔掉</td><td>接到 SATA 接口上重新检查</td></tr>
+    <tr><td>从非官方网站下载“CrystalDiskInfo Pro”</td><td>恶意软件</td><td>只用 crystalmark.info</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别：决策 四个盘子，四个命运</h3>
-    <p>在模拟办公电脑的每个磁盘上 <b>正确的行动</b>和总的 <b>第一个</b> 客户预算有限：不必要的替换错误. <span class="xp">+ 50 XP 的时间</span></p>
+    <h3>Boss level：“做出决策”——四块硬盘，四种命运</h3>
+    <p>为模拟界面中办公电脑的每块硬盘选择<b>正确的处理方式</b>，并确定整机<b>首先要做</b>的事。客户预算有限：不必要的更换算错误。<span class="xp">+50 XP</span></p>
     <div class="card" id="a07-boss">
       <div class="a07-bq"></div>
       <div class="row" style="margin-top:8px"><button class="btn sm primary a07-bchk" type="button">:ik-tekshir: 检查方案</button></div>
@@ -902,13 +902,13 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
   // [ID, nom, current, worst, threshold, raw(dec), holat]
   var DK=[
     {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"1TB 的 NVMe SSD （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
-     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","可用的备用门",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","数据单位阅读",42003900,"× 512 000 bayt"],["07","数据单位 写",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","媒体和数据完整性错误",0,""],["10","错误信息日志条目数",0,""]]},
+     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","可用的备用门",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","数据单位阅读",42003900,"× 512 000 bayt"],["07","Data Units Written",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","错误信息日志条目数",0,""]]},
     {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB （阅读模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
      a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","预期的电量损失数",100,100,0,61],["E7","固态硬盘生命",8,8,5,8],["F1","总主机写入 （GB）",100,100,0,181400],["F2","总主机读数 （GB）",100,100,0,64120]]},
     {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"硬盘 1TB 7200 RPM （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
-     a:[["01","阅读错误率",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","当前待定部门数",100,100,0,8],["C6","无法更正的字段数",100,100,0,0],["C7","UltraDMA CRC 错误数量",200,200,0,0]]},
+     a:[["01","阅读错误率",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
     {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"硬盘 2TB 5400 RPM （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
-     a:[["01","阅读错误率",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","当前待定部门数",200,200,0,0],["C6","无法更正的字段数",100,253,0,0],["C7","UltraDMA CRC 错误数量",200,200,0,1543]]}
+     a:[["01","阅读错误率",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
   ];
   var cdi=document.getElementById('a07-cdi');
   if(cdi){
@@ -994,7 +994,7 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"S.M.A.R.T. jadvalida xatolarning haqiqiy soni qaysi ustunda?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"当前/最差/门  正常化值."},
    {"q":"哪个属性表明有线问题？","o":["C7 UltraDMA CRC 错误数量","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Uzatish xatolari."},
    {"q":"NVMe: Percentage Used = 12%. CrystalDiskInfo Health foizi?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
@@ -1006,21 +1006,21 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是S.M.A.R.T.，它可以存储哪些信息？</summary><p>磁盘的自我监控系统：错误 （部门，传输），运行时间，启动和关闭，温度，SSD记录的容量和资源.</p></details>
-    <details class="qa"><summary>当前，最坏的，门和原始列有什么不同？</summary><p>前三项是正常化值 （当前，最差，极限）;Current ≤ Threshold 属性已失效.</p></details>
-    <details class="qa"><summary>给出硬盘最重要的属性.</summary><p>05 实际位置，C5 当前待定，C6 不能纠正 （部门故障），C7 CRC （连接），09 电源启动时间 （年龄），C2温度.</p></details>
-    <details class="qa"><summary>如何评估NVMe磁盘的状态？</summary><p>关键警告，可用备份和门，使用百分比，媒体和数据完整性错误，已写的数据单位 （TBW 的比例），不安全停机.</p></details>
-    <details class="qa"><summary>如何区分磁盘问题和电缆问题？</summary><p>电缆/端口： C7 上升，传输模式低调，部门属性为 0. 磁盘： 05/C5/C6上升，读取错误，噪音.</p></details>
-    <details class="qa"><summary>如何计算 TBW 的资源消耗？</summary><p>已写的容量 （TB） / TBW × 100%. 在NVMe中，数据单位已写 × 512，000字节 = 已写的字节.</p></details>
-    <details class="qa"><summary>什么是CrystalDiskInfo的好/谨慎/坏评分？</summary><p>好 没有关键符号; 谨慎 危险 （重新分配/等待部门，资源不足）; 坏 属性超出了界限. 不知  S.M.A.R.T. 未读取</p></details>
-    <details class="qa"><summary>在疑似磁盘上，该如何处理？</summary><p>暂停或最小化 → 备份关键数据 → 验证诊断 → 替换和恢复. 远程测试仅在备份后进行.</p></details>
-    <details class="qa"><summary>如何记录CrystalDiskInfo的结果？</summary><p>编辑 → 复制的文本报告，每个磁盘窗口的屏幕截图，关键属性表 （DEC） 和总结.</p></details>
+    <details class="qa"><summary>什么是 S.M.A.R.T.，它保存哪些数据？</summary><p>硬盘的自我监测系统：错误（扇区、传输）、工作小时数、通断电次数、温度，SSD 还有写入量和寿命。</p></details>
+    <details class="qa"><summary>Current、Worst、Threshold 和 Raw 列有什么区别？</summary><p>前三个是归一化值（当前、最差、阈值）；Current ≤ Threshold 表示该属性不达标。Raw 是计数器的实际值。</p></details>
+    <details class="qa"><summary>说出 HDD 最重要的属性。</summary><p>05 Reallocated、C5 Current Pending、C6 Uncorrectable（扇区故障）、C7 CRC（连接）、09 Power-On Hours（使用年龄）、C2 温度。</p></details>
+    <details class="qa"><summary>NVMe 硬盘的状态如何评估？</summary><p>Critical Warning、Available Spare 与 Threshold、Percentage Used、Media and Data Integrity Errors、Data Units Written（相对 TBW）、Unsafe Shutdowns。</p></details>
+    <details class="qa"><summary>如何区分硬盘问题和线缆问题？</summary><p>线缆/接口问题：C7 增长、Transfer Mode 处于低速模式、扇区属性为 0。硬盘问题：05/C5/C6 增长、读取错误、异响。</p></details>
+    <details class="qa"><summary>如何按 TBW 计算寿命消耗？</summary><p>写入量（TB）/ TBW × 100%。NVMe 上：Data Units Written × 512,000 字节 = 已写入字节数。</p></details>
+    <details class="qa"><summary>CrystalDiskInfo 的 Good/Caution/Bad 评级是什么意思？</summary><p>Good——没有严重迹象；Caution——有危险迹象（重映射/待处理扇区、寿命偏低）；Bad——有属性超过阈值。Unknown——未能读取 S.M.A.R.T.。</p></details>
+    <details class="qa"><summary>面对可疑硬盘，正确的处理顺序是什么？</summary><p>停止或尽量减少使用 → 备份重要数据 → 确认诊断 → 更换并恢复数据。长时间测试只能在备份之后进行。</p></details>
+    <details class="qa"><summary>如何记录 CrystalDiskInfo 的结果？</summary><p>用 Edit → Copy 生成文本报告、每块硬盘窗口的截图、重要属性表（DEC）和结论。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>CrystalDiskInfo软件和磁盘状态检测</b> （2小时）. 根据您的选择进行研究：CrystalDiskInfo截图，属性表 （DEC），计算和结论.</p>
+  <p>课程大纲中的自主学习题目：<b>“CrystalDiskInfo 软件与硬盘状态诊断”</b>（2 学时）。按照你的题号开展研究：CrystalDiskInfo 截图、属性表（DEC）、计算和结论。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["您的计算机 （或笔记本电脑） 所有磁盘的完整诊断：健康，属性表，总结和备份计划.",
    "HDD va SSD ning S.M.A.R.T. atributlari to‘plamlarini solishtiring: umumiy va farqli atributlar, ularning ma’nosi.",
@@ -1036,10 +1036,10 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
    "磁盘死亡之前：根据Backblaze等开放式磁盘统计报告 ，分析哪些属性会引起更多的警报 （请注明来源）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>完整的诊断：屏幕截图，属性表 （DEC）</td><td>2</td></tr>
-    <tr><td>属性被正确解释，计算是正确的</td><td>1</td></tr>
-    <tr><td>磁盘和连接问题有所区分，行动计划是合理的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>诊断完整：截图、属性表（DEC）</td><td>2</td></tr>
+    <tr><td>属性解读正确，计算无误</td><td>1</td></tr>
+    <tr><td>区分了硬盘问题与连接问题，行动方案有依据</td><td>1</td></tr>
     <tr><td>来源与格式规范</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1047,14 +1047,14 @@ PS C:\&gt; chkdsk D: /scan        # NTFS fayl tizimini onlayn tekshirish (o‘zg
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>没有S.M.A.R.T</b>磁盘会带有自己的医疗卡，CrystalDiskInfo可以读取.</div>
-    <div><b>的真相</b>错误数在Raw列中;请将HEX转换为DEC</div>
-    <div><b>硬盘四驱</b>05，C5，C6 磁盘损坏; C7 电缆/端口.</div>
-    <div><b>没有NVMe</b>使用百分比，可用零件，媒体错误，数据单位写入.</div>
-    <div><b>资源：</b>记载量 / TBW 预计剩余寿命.</div>
-    <div><b>传输模式</b>目前的最大低功率表示连接问题.</div>
-    <div><b>首先备份</b>警告或噪音第一件事就是拯救数据.</div>
-    <div><b>好 ≠ 保证</b>任何磁盘都需要定期备份.</div>
+    <div><b>S.M.A.R.T.</b>硬盘自己记“病历”——CrystalDiskInfo 负责读取。</div>
+    <div><b>Raw 才是真相</b>错误数在 Raw 列；要把 HEX 换算成 DEC。</div>
+    <div><b>HDD 四项</b>05、C5、C6——硬盘劣化；C7——线缆/接口。</div>
+    <div><b>NVMe</b>Percentage Used、Available Spare、Media Errors、Data Units Written。</div>
+    <div><b>寿命</b>用写入量 / TBW 估算剩余寿命。</div>
+    <div><b>Transfer Mode</b>当前 | 最大——模式偏低说明连接有问题。</div>
+    <div><b>先备份</b>出现 Caution 或异响——首要任务是抢救数据。</div>
+    <div><b>Good ≠ 保证</b>无论什么硬盘都要定期备份。</div>
   </div>
 </section>
 <section class="final" id="natija">
