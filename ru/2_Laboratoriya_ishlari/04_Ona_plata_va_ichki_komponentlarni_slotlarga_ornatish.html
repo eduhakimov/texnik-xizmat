@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Ключ (ключ, выемка)","d":"Ulagichdagi kesik yoki bo‘rtiq: komponentni faqat bitta to‘g‘ri holatda o‘rnatishga imkon beradi (RAM kesigi, M.2 kaliti, protsessor uchburchagi)."},
-   {"t":"LGA и PGA","d":"Пинны LGA находятся в сокетах материнской платы (Intel LGA1700/LGA1851, AMD AM5)."},
-   {"t":"Ричаг и печатающая рамка","d":"Металлическая рама (load plate) для крепления процессора в сокете LGA и рычаг , который его нажимает ."},
-   {"t":"Лайна PCIe","d":"Ikki juft simdan iborat ketma-ket kanal. x1, x4, x8, x16 — liniyalar soni; ko‘p liniya — yuqori o‘tkazuvchanlik."},
-   {"t":"Поколение PCIe (Gen)","d":"Каждое поколение удваивает скорость линии примерно в два раза: Gen3 ≈ 1 ГБ/с, Gen4 ≈ 2 ГБ/с, Gene5 ≈ 4 ГБ/с (на одной линии, в одном направлении)."},
-   {"t":"Электрическая и механическая широта","d":"Несмотря на то, что слот имеет форму x16, к нему могут быть подключены только 4 линии в электрическом отношении."},
-   {"t":"M.2 (M key, 2280)","d":"Kichik kengaytirish ulagichi. M kaliti — NVMe (PCIe x4) SSD lar; 2280 — 22 mm eni va 80 mm uzunligi."},
-   {"t":"Разделение линий","d":"Несколько слотов или портов используют общие линии чипсета: когда один занят, другой выключается или замедляется."},
-   {"t":"Tirgak (standoff)","d":"Это винтовая колонка, которая поднимает материнскую пластинку из корпуса."},
-   {"t":"I/O plastina","d":"Порты задней панели - это металлическая крышка с отверстием. Внутри устанавливается в корпус перед материнской платой (если она не была предустановлена на платформе)."}
+   {"t":"Ключ (key, notch)","d":"Вырез или выступ на разъёме: позволяет установить компонент только в одном правильном положении (вырез ОЗУ, ключ M.2, треугольник процессора)."},
+   {"t":"LGA и PGA","d":"LGA — ножки в сокете платы (Intel LGA1700/LGA1851, AMD AM5). PGA — ножки на процессоре (AMD AM4). В обоих случаях касаться их нельзя."},
+   {"t":"Рычаг и прижимная рамка","d":"Металлическая рамка (load plate), фиксирующая процессор в LGA-сокете, и прижимающий её рычаг (lever)."},
+   {"t":"Линия PCIe (lane)","d":"Последовательный канал из двух пар проводов. x1, x4, x8, x16 — число линий; больше линий — выше пропускная способность."},
+   {"t":"Поколение PCIe (Gen)","d":"Каждое поколение примерно удваивает скорость линии: Gen3 ≈ 1 ГБ/с, Gen4 ≈ 2 ГБ/с, Gen5 ≈ 4 ГБ/с (на одну линию в одном направлении)."},
+   {"t":"Электрическая и механическая ширина","d":"Даже если слот по форме x16, электрически к нему могут быть подведены лишь 4 линии. Надпись на плате: «PCIEX16_2 (x4 mode)»."},
+   {"t":"M.2 (M key, 2280)","d":"Небольшой разъём расширения. Ключ M — SSD NVMe (PCIe x4); 2280 — 22 мм ширина и 80 мм длина."},
+   {"t":"Разделение линий (lane sharing)","d":"Несколько слотов или портов используют общие линии чипсета: если занят один, другой отключается или замедляется."},
+   {"t":"Стойка (standoff)","d":"Резьбовая стойка, приподнимающая плату над корпусом. Должна стоять только напротив отверстий платы."},
+   {"t":"Заглушка I/O","d":"Металлическая заглушка с отверстиями для задних портов. Устанавливается в корпус изнутри до платы (если не установлена на плате заранее)."}
   ]
   </script></div>
 </section>
@@ -718,10 +718,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Правило совместимости</span><p>Устройства PCIe обратно совместимы по поколениям: SSD Gen4 работает в слоте Gen3 — но <b>на скорости Gen3</b>. Скорость соединения всегда определяется «более медленной стороной»: и по поколению, и по числу линий.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Карту x1 Wi-Fi можно вставить и в слот формы x16.","a":true,"e":"Маленькая карта вмещает в себя более крупный слот и работает (карта использует только 1 линию)."},
-   {"s":"Нижний слот x16 всегда работает с той же скоростью, что и верхний.","a":false,"e":"На большинстве плат нижний слот подключен к чипсету и электрически имеет значение x4 (или меньше)."},
-   {"s":"Для размещения процессора в соке требуется несколько нажатий.","a":false,"e":"Protsessor o‘z og‘irligi bilan tushadi; mahkamlashni richag va ramka bajaradi."},
-   {"s":"PCIe 4.0 SSD ni PCIe 3.0 M.2 slotiga qo‘ysa, u ishlaydi.","a":true,"e":"Существует обратная совместимость, только скорость ограничена геном 3."}]
+  [{"s":"Wi-Fi-карту x1 можно установить и в слот формы x16.","a":true,"e":"Меньшая карта помещается в больший слот и работает (используя только 1 линию)."},
+   {"s":"Нижний слот формы x16 всегда работает с той же скоростью, что и верхний.","a":false,"e":"На многих платах нижний слот подключён к чипсету и электрически x4 (или меньше)."},
+   {"s":"При установке процессора в сокет нужно слегка надавить.","a":false,"e":"Процессор ложится под собственным весом; фиксацию выполняют рычаг и рамка."},
+   {"s":"SSD PCIe 4.0 будет работать в слоте M.2 PCIe 3.0.","a":true,"e":"Есть обратная совместимость, лишь скорость ограничена Gen3."}]
   </script></div>
 </section>
 
@@ -800,10 +800,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Назовите последствия выбора слота"><script type="application/json">
-  [{"t":"Видеокарта в нижнем слоте","task":"<p>Talaba PCIe 4.0 x16 videokartani korpusda «qulayroq» bo‘lgani uchun pastki PCIEX16_2 ga qo‘ydi. Qo‘llanma: PCIEX16_2 — chipset, PCIe 3.0 x4.</p>","predict":{"q":"В каких режимах будет работать карта?","o":["PCIe 4.0 x16","PCIe 3.0 x4","Umuman ishlamaydi","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"Ulanish ikkala tomonning eng kichik imkoniyati bilan belgilanadi: avlod 3.0 (slot), liniyalar 4 (slot).","more":"CPU-Z → Mainboard → Graphic Interface: Current Link Width x4. Карта переносится в верхний слот."},
-   {"t":"SATA M.2 va «faqat NVMe» slot","task":"<p>Mijoz M.2 SATA SSD (B+M kalitli) sotib olgan. Plata qo‘llanmasida: «M.2_1 supports PCIe 4.0 x4 mode only».</p>","predict":{"q":"Nima bo‘ladi?","o":["Работает со скоростью NVMe","Физическая емкость, но диск не распознан","Plata kuyadi","Работает на скорости SATA"],"a":1},"result":"Disk tanilmaydi","why":"SSD с ключом B+M может вместить разъем с ключем M, но в этом слоте нет подключенного контроллера SATA.","more":"SATA M.2 uchun qo‘llanmada «SATA mode» ko‘rsatilgan slotni tanlang."},
-   {"t":"Ikkinchi M.2 va SATA portlar","task":"<p>Qo‘llanma: «M.2_2 SATA rejimida ishlatilganda SATA6G_2 o‘chadi». M.2_2 ga SATA M.2 SSD o‘rnatildi, SATA6G_2 da esa HDD bor edi.</p>","predict":{"q":"А что с жестким диском?","o":["Продолжить работу","Скрывается в BIOS и Windows","Tezlashadi","Перейти в режим чтения"],"a":1},"result":"HDD «yo‘qoladi»","why":"Порт и слот делятся одним каналом SATA работает только один из них одновременно.","more":"Решение: переместить жесткий диск на другой порт SATA или вставить твердотельный накопитель как NVMe в другой слот."},
-   {"t":"Один модуль RAM","task":"<p>На 4-слотной пластинке есть один модуль 16 ГБ.</p>","predict":{"q":"Что может произойти, если я помещу модуль в A1?","o":["Никогда не работает","Ko‘pincha ishlaydi, lekin ishlab chiqaruvchi tavsiyasiga zid; ba’zi platalarda POST o‘tmasligi mumkin","Удвоение памяти","Включение двойного режима"],"a":1},"result":"Не рекомендуемый слот","why":"Signal yo‘llari (trassalari) eng uzoq slot (A2) uchun optimallashtirilgan; boshqa slot ishlashi kafolatlanmaydi.","more":"Таблица руководства всегда является первым источником."}]
+  [{"t":"Видеокарта в нижнем слоте","task":"<p>Студент поставил видеокарту PCIe 4.0 x16 в нижний PCIEX16_2, потому что в корпусе так «удобнее». Руководство: PCIEX16_2 — чипсет, PCIe 3.0 x4.</p>","predict":{"q":"В каком режиме работает карта?","o":["PCIe 4.0 x16","PCIe 3.0 x4","Вообще не работает","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"Соединение определяется меньшими возможностями двух сторон: поколение 3.0 (слот), 4 линии (слот).","more":"CPU-Z → Mainboard → Graphic Interface: Current Link Width x4. Карту переставляют в верхний слот."},
+   {"t":"SATA M.2 и слот «только NVMe»","task":"<p>Клиент купил M.2 SATA SSD (ключ B+M). В руководстве платы: «M.2_1 supports PCIe 4.0 x4 mode only».</p>","predict":{"q":"Что произойдёт?","o":["Работает на скорости NVMe","Физически входит, но диск не определяется","Плата сгорит","Работает на скорости SATA"],"a":1},"result":"Диск не определяется","why":"SATA SSD с ключом B+M входит в разъём с ключом M, но контроллер SATA к этому слоту не подведён.","more":"Для SATA M.2 выбирайте слот, у которого в руководстве указан «SATA mode»."},
+   {"t":"Второй M.2 и порты SATA","task":"<p>Руководство: «SATA6G_2 отключается, когда M.2_2 используется в режиме SATA». В M.2_2 установили SATA M.2 SSD, а на SATA6G_2 был HDD.</p>","predict":{"q":"Что будет с HDD?","o":["Продолжит работать","Пропадёт из BIOS и Windows","Ускоряется","Перейдёт в режим только чтения"],"a":1},"result":"HDD «пропадает»","why":"Порт и слот делят один канал SATA — одновременно работает только один.","more":"Решение: переставить HDD в другой порт SATA или поставить NVMe SSD в другой слот."},
+   {"t":"Один модуль ОЗУ","task":"<p>На плате с 4 слотами один модуль 16 ГБ. Руководство: «1 DIMM: A2».</p>","predict":{"q":"Что может произойти, если поставить модуль в A1?","o":["Никогда не заработает","Часто работает, но противоречит рекомендации; на некоторых платах POST может не пройти","Память удвоится","Включится режим Dual"],"a":1},"result":"Нерекомендованный слот","why":"Дорожки сигналов оптимизированы под самый дальний слот (A2); работа других слотов не гарантируется.","more":"Таблица в руководстве — всегда первый источник."}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
   <p class="lead-p">7 заданий: симулятор и калькулятор (выше) тоже учитываются.</p>
   <h3>Задание 1. Порядок установки процессора Intel</h3>
   <div class="w-order" data-title="Установка в LGA1700"><script type="application/json">
-  ["Отключить сеть, подключить ремень","Вытащить лебедку из петли, открыть коробку","Выстраивать треугольники и сечения, помещая процессор прямо вниз","Опустить рамку и вставить переднюю часть под головку винта","Снижение ричага и помещение в петлю (выходит пластиковая крышка)","Вставка термопасты и закрепление кулей по диагонали","Подключить кабель кулера к CPU_FAN"]
+  ["Отключить от сети, надеть браслет","Вывести рычаг из-за крючка и поднять, открыть рамку","Совместить треугольник и вырезы, опустить процессор строго вниз","Опустить рамку, заведя переднюю часть под головку винта","Опустить рычаг под крючок (пластиковая крышка выскочит)","Нанести термопасту и закрепить кулер по диагонали","Подключить кабель кулера к CPU_FAN"]
   </script></div>
 
   <h3>Задание 2. Порядок установки M.2 SSD</h3>
   <div class="w-order" data-title="M.2 NVMe SSD"><script type="application/json">
-  ["Qo‘llanmadan mos M.2 slotni (protsessorga ulangan, NVMe) aniqlash","Снятие радиатора слота и удаление пленки термопроклады","Вставка SSD в разъем под углом ~ 30°","Нажимая на SSD вниз, закрепить винтом или замком","Переустановка радиатора","Проверка нового вида диска в BIOS"]
+  ["Определить по руководству подходящий слот M.2 (от процессора, NVMe)","Снять радиатор слота и удалить плёнку с термопрокладки","Вставить SSD в разъём под углом ~30°","Прижать SSD и зафиксировать винтом или защёлкой","Вернуть радиатор на место","Проверить, виден ли новый диск в BIOS"]
   </script></div>
 
   <h3>Задание 3. Компонент → самый подходящий слот</h3>
   <div class="w-match" data-title="Сопоставьте"><script type="application/json">
-  [["Videokarta (PCIe 4.0 x16)","Подключен к процессору PCIEX16_1"],["Tizim NVMe SSD (PCIe 4.0)","M.2_1 — protsessorga ulangan"],["Wi-Fi kartasi (x1)","PCIEX1"],["Сетевая карта 10 Гбит / с (x4)","PCIEX16_2 (x4 rejim)"],["2 модуля RAM","A2 va B2"],["3,5″ HDD","SATA porti"]]
+  [["Видеокарта (PCIe 4.0 x16)","PCIEX16_1 — подключён к процессору"],["Системный NVMe SSD (PCIe 4.0)","M.2_1 — подключён к процессору"],["Wi-Fi-карта (x1)","PCIEX1"],["Сетевая карта 10 Гбит/с (x4)","PCIEX16_2 (x4 rejim)"],["2 модуля ОЗУ","A2 и B2"],["3,5″ HDD","Порт SATA"]]
   </script></div>
 
   <h3>Задание 4. Ситуационные вопросы</h3>
   <div class="w-quiz" data-title="5 ситуаций"><script type="application/json">
-  [{"q":"В соке LGA был найден выгнутый штифт.","o":["Platani tok berib sinamaslik; lupa ostida, qo‘llanma va tajribali usta bilan ehtiyotkorlik bilan to‘g‘rilash yoki servisga berish","Нажать на процессор и вернуть пин в свое место","Заполнение термопастой","E’tibor bermaslik"],"a":0,"e":"Склонение штифта может привести к короткому замыканию или отказу канала памяти, а применение силы только усугубляет ситуацию."},
-   {"q":"В результате, фильм на основе кулера был отменен.","o":["Процессор быстро нагревается, работает защита от температуры","Kompyuter tezlashadi","Ничего не изменится","Ventilyator ishlamaydi"],"a":0,"e":"Пленка резко ухудшает теплопроводность."},
-   {"q":"Модуль RAM не входит в слот. Что вы проверяете первым?","o":["Совместимость с модульным сечением слота и тип памяти (DDR4/DDR5)","Нажимать сильнее","Slotni kengaytirish","Перевернуть модуль"],"a":0,"e":"DDR4 и DDR5 имеют разные разрезы, они не входят в слот друг друга."},
-   {"q":"Видеокарта встроена в слот, но винт доски не поворачивается.","o":["Из-за веса карточки слот и соединитель карты сгибаются, нарушается контакт","Никакой опасности нет","Karta tezlashadi","Monitor o‘chadi"],"a":0,"e":"Винт прикрепляет карту к корпусу, снижая нагрузку в слоте."},
-   {"q":"M.2 SSD tizim diski bo‘lsin. Qaysi slot afzal?","o":["Protsessorga ulangan M.2_1","Chipsetga ulangan pastki M.2","Любой порт SATA","PCIe x1"],"a":0,"e":"Процессорные линии минимальная задержка и максимальная скорость."}]
+  [{"q":"В сокете LGA обнаружен погнутый контакт. Правильное действие?","o":["Не подавать питание на плату; аккуратно выправить под лупой по руководству с опытным мастером или сдать в сервис","Сильно прижать процессор, чтобы «вернуть» контакт на место","Залить термопастой","Не обращать внимания"],"a":0,"e":"Погнутый контакт ведёт к замыканию или неработающим каналам памяти. Усилие только усугубит."},
+   {"q":"Плёнка на подошве кулера не снята. Результат?","o":["Процессор быстро нагревается и срабатывает тепловая защита","Компьютер ускоряется","Ничего не изменится","Вентилятор не работает"],"a":0,"e":"Плёнка резко ухудшает теплопередачу."},
+   {"q":"Модуль ОЗУ не входит в слот. Что проверите сначала?","o":["Совпадает ли вырез модуля с выступом слота и тип памяти (DDR4/DDR5)","Надавить сильнее","Расширить слот","Вставить модуль наоборот"],"a":0,"e":"Вырезы DDR4 и DDR5 разные — модули не входят в чужие слоты."},
+   {"q":"Видеокарту вставили в слот, но винт планки не закрутили. Риск?","o":["Под весом карты слот и разъём карты могут перекоситься, нарушив контакт","Никакой опасности нет","Карта станет быстрее","Монитор выключается"],"a":0,"e":"Винт крепит карту к корпусу и разгружает слот."},
+   {"q":"M.2 SSD будет системным диском. Какой слот предпочтительнее?","o":["M.2_1, подключённый к процессору","Нижний M.2, подключённый к чипсету","Любой порт SATA","PCIe x1"],"a":0,"e":"Линии процессора — минимальная задержка и полная скорость."}]
   </script></div>
 
   <h3>Задание 5. Установка на настоящем стенде</h3>
@@ -908,7 +908,7 @@ code{color:var(--accent)}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   /* ---------- Slotlarga o‘rnatish simulyatori ---------- */
   var Z=[ // x,y,w,h — % (viewBox 400×420)
-    {k:'sock',n:'CPU soketi',t:'cpu',x:20,y:9,w:24,h:23},
+    {k:'sock',n:'Сокет CPU',t:'cpu',x:20,y:9,w:24,h:23},
     {k:'A1',n:'A1',t:'ram',x:52,y:7,w:4,h:36,v:1},{k:'A2',n:'A2',t:'ram',x:57.5,y:7,w:4,h:36,v:1},{k:'B1',n:'B1',t:'ram',x:63,y:7,w:4,h:36,v:1},{k:'B2',n:'B2',t:'ram',x:68.5,y:7,w:4,h:36,v:1},
     {k:'m21',n:'M.2_1 (CPU, 4.0 x4)',t:'m2',x:18,y:36,w:44,h:5},
     {k:'x161',n:'PCIEX16_1 (CPU, 4.0 x16)',t:'pcie',x:12,y:45,w:62,h:5.5},
@@ -918,35 +918,35 @@ code{color:var(--accent)}
     {k:'sata',n:'SATA 1–4',t:'sata',x:78,y:62,w:17,h:16}
   ];
   var IT=[
-    {k:'cpu',n:'Protsessor (LGA1700)',c:'#9CA3AF',t:'cpu'},
-    {k:'paste',n:'Termopasta',c:'#E5E7EB',t:'paste'},
-    {k:'cool',n:'Kuler',c:'#64748B',t:'cool'},
+    {k:'cpu',n:'Процессор (LGA1700)',c:'#9CA3AF',t:'cpu'},
+    {k:'paste',n:'Термопаста',c:'#E5E7EB',t:'paste'},
+    {k:'cool',n:'Кулер',c:'#64748B',t:'cool'},
     {k:'r1',n:'RAM 16 GB (1)',c:'#60A5FA',t:'ram'},
     {k:'r2',n:'RAM 16 GB (2)',c:'#60A5FA',t:'ram'},
-    {k:'nvme',n:'NVMe SSD Gen4 (система)',c:'#A78BFA',t:'m2'},
-    {k:'gpu',n:'Videokarta (4.0 x16)',c:'#7C3AED',t:'pcie'},
-    {k:'wifi',n:'Wi-Fi kartasi (x1)',c:'#22C55E',t:'pcie1'},
+    {k:'nvme',n:'NVMe SSD Gen4 (системный)',c:'#A78BFA',t:'m2'},
+    {k:'gpu',n:'Видеокарта (4.0 x16)',c:'#7C3AED',t:'pcie'},
+    {k:'wifi',n:'Wi-Fi-карта (x1)',c:'#22C55E',t:'pcie1'},
     {k:'sata',n:'Кабель SATA (HDD)',c:'#FACC15',t:'sata'}
   ];
   var dd=document.getElementById('a04-dd');
   if(dd){
     var tray=dd.querySelector('.a04-tray'), zw=dd.querySelector('.a04-zones'), log=dd.querySelector('.a04-log'), fb=dd.querySelector('.a04-fb'), sel=null, pos={}, zEl={}, iEl={}, ord={}, cnt=0;
-    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' Вытащили из слота и вернули обратно в коробку.'); } }); });
+    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' снят со слота и возвращён в коробку.'); } }); });
     function say(h,c){ log.innerHTML=h; }
     function zoneOf(k){ return Z.filter(function(z){return z.k===k;})[0]; }
     function occupied(zk){ return Object.keys(pos).filter(function(i){return pos[i]===zk;}); }
     function place(ik,zk){
       var it=IT.filter(function(x){return x.k===ik;})[0], z=zoneOf(zk);
       if(it.t==='paste'||it.t==='cool'){
-        if(zk!=='sock'){ say(':ik-xato: '+it.n+' только на процессор (сокет).'); return; }
-        if(pos.cpu!=='sock'){ say(':ik-xato: Avval protsessorni soketga o‘rnating.'); return; }
-        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Kulerdan oldin termopasta kerak (yoki kuler asosida oldindan surtilgan pasta bo‘lsa — u ham «pasta» qadami hisoblanadi).'); return; }
-        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: Kuler allaqachon o‘rnatilgan.'); return; }
+        if(zk!=='sock'){ say(':ik-xato: '+it.n+' ставится только на процессор (в сокете).'); return; }
+        if(pos.cpu!=='sock'){ say(':ik-xato: Сначала установите процессор в сокет.'); return; }
+        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Перед кулером нужна термопаста (или, если паста уже нанесена на подошву кулера, это тоже считается шагом «паста»).'); return; }
+        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: Кулер уже установлен.'); return; }
       } else {
-        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'RAM входит только в слот DIMM (различается по длине и резкости).',m2:'M.2 SSD faqat M.2 ulagichiga o‘rnatiladi.',pcie:'Видеокарта вмещает только слот формата PCIe x16.',pcie1:'Карта Wi-Fi вставляется в слот PCIe.',cpu:'Процессор только в соке.',sata:'Кабель SATA подключается только к порту SATA.'}; say(':ik-xato: Mos emas. '+why[it.t]); return; }
-        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' band.'); return; }
-        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 videokarta ostida qoldi — avval kartani olib (PCIEX16_1 ni bosing — karta qutiga qaytadi), keyin SSD ni o‘rnating. (Real hayotda ham shunday: M.2 ni kartadan oldin o‘rnatish qulay.)'); return; }
-        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: Soket kuler bilan yopilgan.'); return; }
+        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'ОЗУ вставляется только в слот DIMM (вырез и длина другие).',m2:'M.2 SSD устанавливается только в разъём M.2.',pcie:'Видеокарта помещается только в слот формы PCIe x16.',pcie1:'Wi-Fi-карта устанавливается в слот PCIe.',cpu:'Процессор — только в сокет.',sata:'SATA-кабель подключается только в порт SATA.'}; say(':ik-xato: Не подходит. '+why[it.t]); return; }
+        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' занято.'); return; }
+        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 оказался под видеокартой — сначала снимите карту (нажмите PCIEX16_1 — карта вернётся в коробку), затем установите SSD. (В жизни так же: M.2 удобнее ставить до карты.)'); return; }
+        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: Сокет закрыт кулером.'); return; }
       }
       pos[ik]=zk; ord[ik]=++cnt; var b=iEl[ik]; b.style.display='none'; if(sel===ik){ sel=null; }
       refresh(); say(':ik-ok: '+it.n+' → '+z.n);
@@ -960,27 +960,27 @@ code{color:var(--accent)}
         if(drag){ e.preventDefault(); ghost.style.left=(e.clientX+8)+'px'; ghost.style.top=(e.clientY+8)+'px'; var t=document.elementFromPoint(e.clientX,e.clientY); var z=t&&t.closest?t.closest('.a04-z'):null; if(hov&&hov!==z) hov.classList.remove('hov'); if(z) z.classList.add('hov'); hov=z; } }
       function up(e){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn);
         if(drag){ if(ghost) ghost.remove(); ghost=null; if(hov){ hov.classList.remove('hov'); place(it.k,hov.dataset.k); } hov=null; drag=false; }
-        else { unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } }
+        else { unsel(); sel=it.k; b.classList.add('sel'); say('Выбрано: <b>'+it.n+'</b>. Теперь нажмите на слот.'); } }
       function cn(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn); if(ghost) ghost.remove(); ghost=null; drag=false; if(hov) hov.classList.remove('hov'); hov=null; }
       b.addEventListener('pointerdown',function(e){ if(e.button>0) return; sx=e.clientX; sy=e.clientY; drag=false; document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',cn); });
-      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } });
+      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Выбрано: <b>'+it.n+'</b>. Теперь нажмите на слот.'); } });
     });
     dd.querySelector('.a04-rst').addEventListener('click',function(){ pos={}; sel=null; IT.forEach(function(it){ iEl[it.k].style.display=''; }); unsel(); refresh(); fb.className='fb a04-fb'; say('Выберите или перетащите компонент.'); });
     dd.querySelector('.a04-chk').addEventListener('click',function(){
-      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='Avval barcha '+IT.length+' (осталось: '+(IT.length-Object.keys(pos).length)+').'; return; }
+      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='Сначала все '+IT.length+' комп. нужно установить (осталось: '+(IT.length-Object.keys(pos).length)+').'; return; }
       var g=0, m=[];
       function mark(zk,c){ zEl[zk].classList.add(c); }
       // RAM
       var rs=[pos.r1,pos.r2].sort().join(',');
-      if(rs==='A2,B2'){ g+=2; m.push('✓ ОЗУ: A2 + B2 Рекомендация руководства, Двойной режим.'); mark('A2','ide'); mark('B2','ide'); }
-      else if(rs==='A1,B1'){ g+=1; m.push('~ RAM: A1 + B1 — Dual rejim bo‘ladi, lekin qo‘llanma ikki modul uchun A2/B2 ni tavsiya qiladi.'); mark('A1','mid'); mark('B1','mid'); }
-      else { m.push('✗ RAM: '+rs+' оба модуля на одном канале (A1+A2 или B1+B2): одиночный режим. Вернее A2 + B2.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
-      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — protsessorga ulangan, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 — ishlaydi, lekin chipset orqali va PCIe 3.0 x4: Gen4 SSD tezligining yarmi. Tizim diski uchun M.2_1.'); mark('m22','mid'); }
-      if(pos.gpu==='x161'){ g++; m.push('✓ Videokarta: PCIEX16_1 — to‘liq x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Videokarta: PCIEX16_2 — faqat 3.0 x4 rejim, unumdorlik sezilarli pasayadi.'); mark('x162','bad'); }
-      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi: PCIEX1_1 идеально подходит для карты x1, слот x4 остается пустым.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 — ishlaydi, lekin x4 slotni band qiladi; PCIEX1_1 bo‘sh turibdi.'); mark('x162','mid'); } else { m.push('Wi-Fi: PCIEX16_1 занял слот для видеокарты.'); mark('x161','bad'); }
-      g+=3; m.push('✓ Protsessor, termopasta va kuler to‘g‘ri tartibda o‘rnatildi; SATA kabel SATA portda.'); mark('sock','ide'); mark('sata','ide');
+      if(rs==='A2,B2'){ g+=2; m.push('✓ ОЗУ: A2 + B2 — рекомендация руководства, режим Dual.'); mark('A2','ide'); mark('B2','ide'); }
+      else if(rs==='A1,B1'){ g+=1; m.push('~ ОЗУ: A1 + B1 — режим Dual будет, но для двух модулей руководство рекомендует A2/B2.'); mark('A1','mid'); mark('B1','mid'); }
+      else { m.push('✗ ОЗУ: '+rs+' — оба модуля в одном канале (A1+A2 или B1+B2): режим Single. Правильно — A2 + B2.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
+      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — подключён к процессору, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 — работает, но через чипсет и на PCIe 3.0 x4: половина скорости SSD Gen4. Системный диск — в M.2_1.'); mark('m22','mid'); }
+      if(pos.gpu==='x161'){ g++; m.push('✓ Видеокарта: PCIEX16_1 — полноценный x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Видеокарта: PCIEX16_2 — только режим 3.0 x4, производительность заметно падает.'); mark('x162','bad'); }
+      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi: PCIEX1_1 — идеально для карты x1, слот x4 остаётся свободным.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 — работает, но занимает слот x4; PCIEX1_1 свободен.'); mark('x162','mid'); } else { m.push('✗ Wi-Fi: PCIEX16_1 — занят слот видеокарты.'); mark('x161','bad'); }
+      g+=3; m.push('✓ Процессор, термопаста и кулер установлены в правильном порядке; SATA-кабель — в порту SATA.'); mark('sock','ide'); mark('sata','ide');
       var T=8; fb.className='fb a04-fb show '+(g===T?'ok':'no');
-      fb.innerHTML=(g===T?':ik-kubok: Ideal konfiguratsiya! ':'<b>Natija: '+g+' / '+T+'</b><br>')+m.join('<br>');
+      fb.innerHTML=(g===T?':ik-kubok: Идеальная конфигурация! ':'<b>Результат: '+g+' / '+T+'</b><br>')+m.join('<br>');
       score('a04-dd',g,T,'Симулятор установки в слоты');
     });
     refresh();
@@ -990,24 +990,24 @@ code{color:var(--accent)}
   var pc=document.getElementById('a04-pc');
   if(pc){
     var gs=pc.querySelector('.a04-g'), ls=pc.querySelector('.a04-l'), out=pc.querySelector('.a04-out');
-    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' ГБ / с (в одном направлении)'; }
+    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' ГБ/с (в одном направлении)'; }
     gs.addEventListener('change',calc); ls.addEventListener('change',calc); calc();
     var Q=[
-      {q:"PCIe 4.0 x4 NVMe SSD — nazariy maksimum (GB/s, 1 xona aniqlikda)?",a:7.9,tol:0.25},
+      {q:"NVMe SSD PCIe 4.0 x4 — теоретический максимум (ГБ/с, с точностью до 1 знака)?",a:7.9,tol:0.25},
       {q:"Shu SSD PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 4.0 x16 videokarta PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 5.0 x16 slot — maksimum (GB/s, butun son)?",a:63,tol:1.5},
+      {q:"Видеокарта PCIe 4.0 x16 в слоте PCIe 3.0 x4. Максимум (ГБ/с)?",a:3.9,tol:0.2},
+      {q:"Слот PCIe 5.0 x16 — максимум (ГБ/с, целое число)?",a:63,tol:1.5},
       {q:"PCIe 4.0 x8 da ishlovchi karta 4.0 x16 slotda. Maksimum (GB/s)?",a:15.8,tol:0.4}
     ];
     var qb=pc.querySelector('.a04-qs'), pfb=pc.querySelector('.a04-pfb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a04-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='GB/s'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); qb.appendChild(r); rows.push([r,inp,d]); });
     pc.querySelector('.a04-pchk').addEventListener('click',function(){ var g=0; rows.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: Barchasi to‘g‘ri! Qoida: ulanish = min(avlodlar) × min(liniyalar).':':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. Eslatma: ikki tomonning kichik avlodi va kichik liniyalar soni olinadi; Gen3 ≈ 0,985, Gen4 ≈ 1,97, Gen5 ≈ 3,94 GB/s bir liniyaga.';
-      score('a04-pc',g,Q.length,'PCIe o‘tkazuvchanligi'); });
+      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: Всё верно! Правило: соединение = min(поколений) × min(линий).':':ik-xato: Правильно: '+g+' / '+Q.length+'. Напоминание: берутся меньшее поколение и меньшее число линий двух сторон; на линию Gen3 ≈ 0,985, Gen4 ≈ 1,97, Gen5 ≈ 3,94 ГБ/с.';
+      score('a04-pc',g,Q.length,'Пропускная способность PCIe'); });
   }
   /* ---------- Boss ---------- */
-  var OPT=["— slot —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
-  var DV=[["Videokarta (PCIe 4.0 x16)",["PCIEX16_1"]],["Карта записи видео (PCIe x4)",["PCIEX16_2"]],["Wi-Fi kartasi (x1)",["PCIEX1_1"]],["Tizim NVMe SSD (PCIe 4.0)",["M.2_1"]],["Loyihalar uchun ikkinchi NVMe SSD (PCIe 3.0)",["M.2_2"]],["Архивный жесткий диск No 1 (SATA)",["SATA6G_1","SATA6G_3"]],["Архивный жесткий диск No 2 (SATA)",["SATA6G_1","SATA6G_3"]]];
+  var OPT=["— слот —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
+  var DV=[["Видеокарта (PCIe 4.0 x16)",["PCIEX16_1"]],["Карта видеозахвата (PCIe x4)",["PCIEX16_2"]],["Wi-Fi-карта (x1)",["PCIEX1_1"]],["Системный NVMe SSD (PCIe 4.0)",["M.2_1"]],["Второй NVMe SSD для проектов (PCIe 3.0)",["M.2_2"]],["Архивный HDD №1 (SATA)",["SATA6G_1","SATA6G_3"]],["Архивный HDD №2 (SATA)",["SATA6G_1","SATA6G_3"]]];
   var bw=document.getElementById('a04-boss');
   if(bw){
     var bl=bw.querySelector('.a04-bl'), bfb=bw.querySelector('.a04-bfb'), R=[];
@@ -1016,13 +1016,13 @@ code{color:var(--accent)}
       var v=R.map(function(x){return x[1].value;}), g=0, msg=[], cnt={};
       v.forEach(function(s){ if(s!==OPT[0]) cnt[s]=(cnt[s]||0)+1; });
       R.forEach(function(x,i){ var s=v[i], ok=x[2][1].indexOf(s)>=0&&cnt[s]===1; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ M.2_3 band bo‘lsa PCIEX16_2 o‘chadi — video yozish kartasi ishlamaydi. Ikkinchi SSD — M.2_2 (NVMe rejimida SATA portlarga ta’sir qilmaydi).');
-      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' Выбранное множество устройств.'); });
-      if(v[0]!=='PCIEX16_1') msg.push('Видеокарта работает только на PCIEX16_1 в полном объеме.');
-      if(v[3]!=='M.2_1') msg.push('✗ Tizim diski (Gen4) — protsessorga ulangan M.2_1 da.');
+      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ Если занят M.2_3, PCIEX16_2 отключается — карта захвата не будет работать. Второй SSD — в M.2_2 (в режиме NVMe не влияет на порты SATA).');
+      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' выбран для нескольких устройств.'); });
+      if(v[0]!=='PCIEX16_1') msg.push('✗ Видеокарта работает в полном x16 только в PCIEX16_1.');
+      if(v[3]!=='M.2_1') msg.push('✗ Системный диск (Gen4) — должен стоять в M.2_1, подключённом к процессору.');
       bfb.className='fb a04-bfb show '+(g===DV.length?'ok':'no');
-      bfb.innerHTML=(g===DV.length?':ik-kubok: Reja mukammal: barcha qurilmalar bir vaqtda, eng yuqori tezlikda ishlaydi. HDD lar SATA6G_1 va 3 da — SATA6G_2 M.2_2 bilan umumiy, uni ehtiyot uchun bo‘sh qoldirdingiz.':':ik-xato: To‘g‘ri: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'Перечитайте комментарии о совместном использовании линий.'));
-      score('a04-boss',g,DV.length,'Настройка Boss:');
+      bfb.innerHTML=(g===DV.length?':ik-kubok: План идеален: все устройства одновременно работают на максимальной скорости. HDD — на SATA6G_1 и 3; SATA6G_2 общий с M.2_2, и вы предусмотрительно оставили его свободным.':':ik-xato: Правильно: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'Перечитайте примечания о разделении линий.'));
+      score('a04-boss',g,DV.length,'Босс: план конфигурации');
     });
   }
 })();
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Что нужно учитывать при правильном наведении процессора в сокет?","o":["Угловой треугольник и сечения","Читать запись процессора","Rangiga","Og‘irligiga"],"a":0,"e":"Треугольник и сечение механический ключ."},
-   {"q":"Самый правильный слот для видеокарты?","o":["PCIEX16_1 подключен к процессору","PCIEX16_2 с подключенным чипсетом","PCIEX1","M.2_2"],"a":0,"e":"Полная линия x16 и высшее поколение."},
-   {"q":"PCIe 4.0 SSD PCIe 3.0 slotda qanday ishlaydi?","o":["PCIe 3.0 tezligida","Ishlamaydi","PCIe 4.0 tezligida","PCIe 5.0 tezligida"],"a":0,"e":"Обратная совместимость: медленное движение в сторону."},
-   {"q":"M.2 radiatoridagi termoprokladka bilan nima qilinadi?","o":["Снимается защитная пленка","Удалить полностью","Сверху наносится термопаста","Hech narsa"],"a":0,"e":"Если плита останется, то тепло не перейдет из SSD в радиатор."},
-   {"q":"Qo‘llanmada «M.2_2 SATA rejimida SATA6G_2 o‘chadi» deyilgan. Bu qanday hodisa?","o":["Разделение линий","Nosozlik","Overklok","Dual Channel"],"a":0,"e":"Ресурсы чипсета распределяются между слотами."}]
+  [{"q":"На что смотрят, чтобы правильно сориентировать процессор в сокете?","o":["Треугольная метка в углу и вырезы","Читается ли надпись на процессоре","На цвет","На его вес"],"a":0,"e":"Треугольник и вырезы — механический ключ."},
+   {"q":"Самый правильный слот для видеокарты?","o":["PCIEX16_1, подключённый к процессору","PCIEX16_2, подключённый к чипсету","PCIEX1","M.2_2"],"a":0,"e":"Полные x16 линий и самое высокое поколение."},
+   {"q":"Как работает SSD PCIe 4.0 в слоте PCIe 3.0?","o":["На скорости PCIe 3.0","Не работает","На скорости PCIe 4.0","На скорости PCIe 5.0"],"a":0,"e":"Обратная совместимость: скорость более медленной стороны."},
+   {"q":"Что делают с термопрокладкой на радиаторе M.2?","o":["Удаляют защитную плёнку","Снимают полностью","Сверху наносят термопасту","Ничего"],"a":0,"e":"Если плёнка останется, тепло не перейдёт с SSD на радиатор."},
+   {"q":"В руководстве сказано: «SATA6G_2 отключается при M.2_2 в режиме SATA». Что это за явление?","o":["Разделение линий (lane sharing)","Неисправность","Разгон","Dual Channel"],"a":0,"e":"Ресурсы чипсета делятся между слотами."}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Интерфейс PCI Express и его поколения»</b> (4 часа). По своему варианту подготовьте аналитическую работу на 3–4 страницы, расчёты и практическую часть на основе руководства к своей (или выбранной) материнской плате.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["PCIe 1.0 dan 5.0 gacha (va keyingi avlodlar): liniya tezligi, kodlash usuli, o‘tkazuvchanlik jadvali va xulosa.",
-   "Как распределяются линии PCIe между процессором и чипсетом: схема в примере одной современной платформы Intel и одной AMD.",
-   "Mexanik va elektr kenglik: x1, x4, x8, x16 slotlar; ochiq uchli (open-ended) slotlar va riser kabellar.",
-   "Влияние поколения и количества линий PCIe на производительность видеокарты: анализ , основанный на источниках (приведите точные цифры с указанием источника).",
-   "NVMe SSD va PCIe: M.2, U.2 va PCIe kartali SSD lar; tanlash mezonlari.",
-   "Lane sharing: список всех ограничений и наиболее эффективные предложения по конфигурации в руководстве для выбранной материнской платформы.",
-   "Бифуркация PCIe: разделение одного слота x16 на x4/x4/x4/x4, поддержка и настройки BIOS.",
-   "Внешние устройства через PCIe: туннелирование PCIe на Thunderbolt и USB4, внешние коробки видеокарт.",
-   "PCIe на серверных материнских платах: многопроцессорные системы, множество линий, их техническая специфика.",
-   "Безопасность при установке и замене карты PCIe: ESD, кабели питания (6/8-пина, 12VHPWR), подшипник для тяжелых карт.",
-   "Настройки PCIe в BIOS/UEFI: ручной выбор поколения слотов, ASPM, Above 4G Decoding и Resizable BAR (подсказки и когда нужно).",
-   "PCIe nosozliklari diagnostikasi: karta tanilmaydi, link width past, beqaror ishlash; tekshirish algoritmi va vositalar (CPU-Z, Device Manager, GPU-Z)."]
+  ["От PCIe 1.0 до 5.0 (и следующих поколений): скорость линии, способ кодирования, таблица пропускной способности и вывод.",
+   "Как линии PCIe распределяются между процессором и чипсетом: схема на примере одной современной платформы Intel и одной AMD.",
+   "Механическая и электрическая ширина: слоты x1, x4, x8, x16; открытые (open-ended) слоты и райзер-кабели.",
+   "Влияние поколения PCIe и числа линий на производительность видеокарты: анализ по источникам (приводите точные цифры со ссылками).",
+   "NVMe SSD и PCIe: накопители M.2, U.2 и в виде платы PCIe; критерии выбора.",
+   "Разделение линий: таблица всех ограничений из руководства выбранной платы и предложение самой эффективной конфигурации.",
+   "Бифуркация PCIe: разделение слота x16 на x4/x4/x4/x4, применение и настройка в BIOS.",
+   "Внешние устройства по PCIe: туннелирование PCIe в Thunderbolt и USB4, внешние боксы для видеокарт.",
+   "PCIe на серверных платах: многопроцессорные системы, много линий и особенности их обслуживания.",
+   "Безопасность при установке и замене карты PCIe: ESD, кабели питания (6/8-pin, 12VHPWR), опора для тяжёлых карт.",
+   "Настройки PCIe в BIOS/UEFI: ручной выбор поколения слота, ASPM, Above 4G Decoding и Resizable BAR (понятия и когда нужны).",
+   "Диагностика неисправностей PCIe: карта не определяется, низкий link width, нестабильная работа; алгоритм проверки и инструменты (CPU-Z, Device Manager, GPU-Z)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1291,7 +1291,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1303,7 +1303,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

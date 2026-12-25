@@ -651,8 +651,8 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Operating system (OS)","d":"The main software that manages hardware resources and creates an environment for programs to run: Windows, Linux, macOS, Android."},
-   {"t":"Yadro (kernel)","d":"The central part of the OS: it manages processes, memory, devices and access to files. It runs in privileged mode."},
-   {"t":"Drayver (driver)","d":"A “translator” program between the OS and one specific device (video card, network adapter, printer)."},
+   {"t":"Kernel","d":"The central part of the OS: it manages processes, memory, devices and access to files. It runs in privileged mode."},
+   {"t":"Driver","d":"A “translator” program between the OS and one specific device (video card, network adapter, printer)."},
    {"t":"File system","d":"A way of organizing data on a disk as files and folders: NTFS, FAT32, exFAT, ext4."},
    {"t":"UEFI","d":"Unified Extensible Firmware Interface — the modern firmware interface that replaced the old BIOS. It boots from a GPT disk and supports Secure Boot."},
    {"t":"GPT / MBR","d":"Formats of the partition table on a disk. MBR is old (4 primary partitions, a limit of about 2 TiB with 512-byte sectors); GPT is modern (up to 128 partitions in Windows, very large disks)."},
@@ -717,7 +717,7 @@ code{color:var(--accent)}
 
   <h3>Popular OS families</h3>
   <div class="table-wrap"><div class="cap">Table 11.2. OSs on personal computers and devices</div>
-  <table><thead><tr><th>OS</th><th>Main file system</th><th>Where it is common</th><th>Feature</th></tr></thead><tbody>
+  <table><thead><tr><th>NOUN</th><th>Main file system</th><th>Where it is common</th><th>Feature</th></tr></thead><tbody>
     <tr><td>Windows 10 / 11</td><td>NTFS</td><td>Office, home, classrooms</td><td>The most programs and games; official support for Windows 10 ended in October 2025</td></tr>
     <tr><td>Linux (Ubuntu, Debian, Fedora…)</td><td>ext4, Btrfs</td><td>Servers, developers, old computers</td><td>Free, open source, modest in resources</td></tr>
     <tr><td>macOS</td><td>APFS</td><td>Apple computers</td><td>Officially works only on Apple hardware</td></tr>
@@ -725,7 +725,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Match the component to its function"><script type="application/json">
-  [["Yadro","Shares processor time and memory among programs"],["Drayver","A translator between a specific device and the OS"],["Fayl tizimi","Organizes files and folders on the disk"],["Yuklovchi","Loads the kernel into memory and starts it"],["Qobiq","Desktop, Start menu, windows"],["Xizmat (service)","A system process that works in the background"]]
+  [["Kernel","Shares processor time and memory among programs"],["Driver","A translator between a specific device and the OS"],["File system","Organizes files and folders on the disk"],["Boot loader","Loads the kernel into memory and starts it"],["Shell","Desktop, Start menu, windows"],["Service","A system process that works in the background"]]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-wiz'); if(!w) return;
     function v(c){return w.querySelector('.'+c).value;}
-    var ACH=[['tpm','TPM xatosi'],['ram','RAM yetmaydi'],['disk','Disk kichik'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','2 TiB chegarasi'],['ok','Muvaffaqiyatli o‘rnatish']];
+    var ACH=[['tpm','TPM error'],['ram','Not enough RAM'],['disk','The drive is small'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','The 2 TiB limit'],['ok','Successful installation']];
     var got={};
     function ach(){w.querySelector('.m11-ach').innerHTML=ACH.map(function(a){return '<span class="'+(got[a[0]]?'on':'')+'">'+(got[a[0]]?'✓ ':'')+a[1]+'</span>';}).join('');}
     function map(parts){
@@ -828,29 +828,29 @@ code{color:var(--accent)}
     }
     function run(){
       var os=v('m11-os'),fw=v('m11-fw'),sb=v('m11-sb')==='1',tpm=v('m11-tpm')==='1',ram=+v('m11-ram'),disk=+v('m11-disk'),pt=v('m11-pt'),act=v('m11-act');
-      var L=['> Fleshkadan yuklandi: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' rejimi','> Windows Setup ishga tushdi, til va klaviatura tanlandi','> Apparat talablari tekshirilmoqda…'];
+      var L=['> Booted from the flash drive: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' mode','> Windows Setup started, language and keyboard selected','> Checking hardware requirements…'];
       var need=os==='w11'?{ram:4,disk:64}:{ram:2,disk:32};
       var out=function(t,cls){w.querySelector('.m11-log').textContent=L.concat(t).join('\n');ach();};
       if(os==='w11'&&(!tpm||!sb||fw==='bios')){
-        if(!tpm)got.tpm=true; map([['tekshiruvdan o‘tmadi',1,'#FB7185']]);
-        return out(['','[XATO] This PC can’t run Windows 11','Sabab: '+(!tpm?'TPM 2.0 topilmadi. ':'')+(!sb?'Secure Boot is not supported. ':'')+(fw==='bios'?'The computer booted in Legacy BIOS (CSM) mode; Windows 11 requires UEFI. ':''),'Yechim: UEFI sozlamalarida CSM ni o‘chiring, Secure Boot va TPM (PTT/fTPM) ni yoqing; fleshkani GPT sxemasida qayta yozing.']);
+        if(!tpm)got.tpm=true; map([['did not pass the check',1,'#FB7185']]);
+        return out(['','[XATO] This PC can’t run Windows 11','Cause: '+(!tpm?'TPM 2.0 not found. ':'')+(!sb?'Secure Boot is not supported. ':'')+(fw==='bios'?'The computer booted in Legacy BIOS (CSM) mode; Windows 11 requires UEFI. ':''),'Fix: in UEFI settings disable CSM, enable Secure Boot and TPM (PTT/fTPM); rewrite the flash drive with the GPT scheme.']);
       }
-      if(ram<need.ram){got.ram=true;map([['RAM yetmaydi',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','Solution: add a RAM module or choose an OS with lower requirements.']);}
-      if(disk<need.disk){got.disk=true;map([['joy yetmaydi',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','Solution: install a larger disk (SSD).']);}
-      L.push('  ✓ talablar bajarildi');
+      if(ram<need.ram){got.ram=true;map([['Not enough RAM',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','Solution: add a RAM module or choose an OS with lower requirements.']);}
+      if(disk<need.disk){got.disk=true;map([['not enough space',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','Solution: install a larger disk (SSD).']);}
+      L.push('  ✓ requirements met');
       var table=pt;
-      if(act==='del'){L.push('> Barcha bo‘limlar o‘chirildi → «Drive 0 Unallocated Space»');table='none';}
+      if(act==='del'){L.push('> All partitions deleted → “Drive 0 Unallocated Space”');table='none';}
       if(table==='mbr'&&fw==='uefi'){got.mbr=true;map([['MBR: old partitions',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk has an MBR partition table. On EFI systems, Windows can only be installed to GPT disks.','Solution: if the data has been backed up — delete the partitions (Setup will create GPT itself) or press Shift+F10 → diskpart → clean → convert gpt. To convert while keeping the data there is the MBR2GPT tool inside Windows.']);}
       if(table==='gpt'&&fw==='bios'){got.gpt=true;map([['GPT: old partitions',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk is of the GPT partition style.','Solution: boot from the flash drive in UEFI mode (the “UEFI: …” item in the boot menu) — this is the most correct way. If it is an old BIOS, the disk must be converted to MBR (the data is erased).']);}
       var scheme=(table==='none')?(fw==='uefi'?'gpt':'mbr'):table;
       var usable=disk;
       if(scheme==='mbr'&&disk>2199){got.big=true;usable=2048;L.push('','[OGOHLANTIRISH] MBR sxemasida '+disk+' GB disk, only about 2 TiB is used, the rest is “invisible”.','Tip: use UEFI + GPT.');}
-      if(table==='none') L.push('> Ajratilmagan joy tanlandi → Setup '+scheme.toUpperCase()+' table and the system partitions');
-      else L.push('> Mavjud '+scheme.toUpperCase()+' disk (NTFS)');
-      L.push('> Fayllar nusxalanmoqda… 100%','> Komponentlar o‘rnatilmoqda… 100%','> Qayta yuklash → OOBE: hudud, klaviatura, tarmoq, hisob','  ✓ Windows installed successfully ('+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
+      if(table==='none') L.push('> Unallocated space selected → Setup '+scheme.toUpperCase()+' table and the system partitions');
+      else L.push('> Available '+scheme.toUpperCase()+' disk (NTFS)');
+      L.push('> Copying files… 100%','> Installing components… 100%','> Restart → OOBE: region, keyboard, network, account','  ✓ Windows installed successfully ('+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
       if(os==='w10') L.push('[ESLATMA] Windows 10 ning rasmiy qo‘llab-quvvatlanishi 2025-yil oktabrda tugagan — xavfsizlik yangilanishlari uchun Windows 11 yoki boshqa qo‘llab-quvvatlanadigan OT tavsiya etiladi.');
       got.ok=true;
-      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ko‘rinmaydi',20,'#475569']]:[]));
+      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['not visible',20,'#475569']]:[]));
       else map([['System Reserved',6,'#FB923C'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ishlatilmaydi',40,'#475569']]:[]));
       out([]);
     }
@@ -952,15 +952,15 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="table-wrap"><div class="cap">Table 11.7. Frequency of preventive OS maintenance (recommended)</div>
   <table><thead><tr><th>Frequency</th><th>Task</th></tr></thead><tbody>
     <tr><td>Every week (automatic)</td><td>Check the antivirus database, the Windows Update status and that the backup succeeded</td></tr>
-    <tr><td>Har oy</td><td>Install updates and restart, monitor free disk space (at least 15–20% free), remove unneeded programs</td></tr>
+    <tr><td>Every month</td><td>Install updates and restart, monitor free disk space (at least 15–20% free), remove unneeded programs</td></tr>
     <tr><td>Every quarter</td><td>Review the event log and the reliability monitor, update drivers, clean the startup list</td></tr>
     <tr><td>Every six months / year</td><td>Test restoring from a backup, feature update, hardware cleanliness and the disk’s S.M.A.R.T. status</td></tr>
   </tbody></table></div>
 
   <div class="w-trials" data-title="Predict: which tool?"><script type="application/json">
-  [{"t":"System files are damaged","task":"<p>On a customer’s computer the “Settings” window won’t open and some system programs give errors. The disk is healthy.</p>","predict":{"q":"What do you do first?","o":["Reinstall Windows right away","Run DISM as administrator, then sfc /scannow","BIOS’ni yangilayman","Diskni formatlayman"],"a":1},"result":"DISM repairs the component store and sfc repairs the system files — in most cases a reinstall is not necessary.","why":"Starting with the least “costly” method is the golden rule of service work: first the recovery tools, reinstalling last."},
+  [{"t":"System files are damaged","task":"<p>On a customer’s computer the “Settings” window won’t open and some system programs give errors. The disk is healthy.</p>","predict":{"q":"What do you do first?","o":["Reinstall Windows right away","Run DISM as administrator, then sfc /scannow","I will update the BIOS","I will format the disk"],"a":1},"result":"DISM repairs the component store and sfc repairs the system files — in most cases a reinstall is not necessary.","why":"Starting with the least “costly” method is the golden rule of service work: first the recovery tools, reinstalling last."},
    {"t":"A blue screen after a driver","task":"<p>A new video driver was installed yesterday, and today the system often gives a blue screen (BSOD).</p>","predict":{"q":"What is the fastest solution?","o":["Return the system to yesterday’s restore point or roll back the driver (Roll Back)","Buy a new video card","chkdsk /f","Replace the RAM"],"a":0},"result":"The problem clearly began after a change — that change has to be undone.","why":"The “last change” principle: what changed before the problem started? Reverting that change is the most likely cure."},
-   {"t":"Qachondan buzildi?","task":"<p>A user says “the computer sometimes switches off by itself” but does not remember since when.</p>","predict":{"q":"Which tool shows the history over time?","o":["Reliability Monitor (perfmon /rel) and the event log","Disk cleanup","Kalkulyator","winver"],"a":0},"result":"Ishonchlilik monitori har kunning xatolarini grafikda ko‘rsatadi; hodisalar jurnalida «Kernel-Power» kabi yozuvlar kutilmagan o‘chishni bildiradi.","why":"Logs are the computer’s “medical record”. They turn a suspicion into evidence."}]
+   {"t":"When did it break?","task":"<p>A user says “the computer sometimes switches off by itself” but does not remember since when.</p>","predict":{"q":"Which tool shows the history over time?","o":["Reliability Monitor (perfmon /rel) and the event log","Disk cleanup","Calculator","winver"],"a":0},"result":"Reliability Monitor shows each day's errors on a chart; in Event Viewer, entries like “Kernel-Power” indicate an unexpected shutdown.","why":"Logs are the computer’s “medical record”. They turn a suspicion into evidence."}]
   </script></div>
 
   <div class="boss">
@@ -1000,25 +1000,25 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"In UEFI mode Windows installs only to a GPT disk.","a":true,"e":"That is exactly the message Setup gives: “On EFI systems, Windows can only be installed to GPT disks”."},
    {"s":"An MBR disk supports up to 8 primary partitions.","a":false,"e":"MBR — 4 primary partitions (or 3 primary + logical drives inside an extended partition)."},
-   {"s":"sfc /scannow restores personal photos.","a":false,"e":"sfc faqat himoyalangan tizim fayllarini tekshiradi; shaxsiy fayllar zaxiradan tiklanadi."},
-   {"s":"System Restore (rstrui) usually does not touch personal documents.","a":true,"e":"U tizim fayllari, dasturlar va sozlamalarni qaytaradi; hujjatlar o‘zgarmaydi (lekin zaxirani bu o‘rnini bosmaydi)."},
-   {"s":"According to the Windows 11 requirements, at least 4 GB of RAM and a 64 GB disk are needed.","a":true,"e":"Bu rasmiy minimal talab; amalda 8 GB RAM va SSD qulayroq."}]
+   {"s":"sfc /scannow restores personal photos.","a":false,"e":"sfc checks only protected system files; personal files are restored from a backup."},
+   {"s":"System Restore (rstrui) usually does not touch personal documents.","a":true,"e":"It restores system files, programs and settings; documents are unchanged (but it does not replace a backup)."},
+   {"s":"According to the Windows 11 requirements, at least 4 GB of RAM and a 64 GB disk are needed.","a":true,"e":"This is the official minimum; in practice 8 GB of RAM and an SSD are more comfortable."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
-  [{"q":"Which part of the OS shares processor time among programs?","o":["Yadro (kernel)","Qobiq (shell)","Drayver","Fayl tizimi"],"a":0,"e":"Process scheduling is the main task of the kernel."},
-   {"q":"On a UEFI system the error “The selected disk has an MBR partition table” appeared. The data is not needed. The simplest solution?","o":["Delete the partitions and install to the unallocated space","RAM qo‘shish","Fleshkani formatlash","Turn off the TPM"],"a":0,"e":"On the unallocated space Setup creates the GPT table and the needed partitions itself."},
-   {"q":"How much of a 3 TB disk is used under Legacy BIOS + MBR (512-byte sector)?","o":["Taxminan 2 TiB","Hammasi","1 TB","64 GB"],"a":0,"e":"MBR is limited to ~2 TiB because of its 32-bit sector addresses."},
-   {"q":"Which of these is NOT a mandatory requirement for Windows 11?","o":["Diskret videokarta","TPM 2.0","UEFI and Secure Boot capability","64 GB disk"],"a":0,"e":"A DirectX 12-compatible video adapter is needed; it can also be graphics built into the processor."},
-   {"q":"Which file system is the EFI system partition in?","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"UEFI mikrodasturi FAT oilasidagi bo‘limni o‘qiydi; ESP odatda FAT32."},
-   {"q":"sfc did not help when system files were damaged. The next step?","o":["DISM /Online /Cleanup-Image /RestoreHealth, then sfc again","Diskni formatlash","BIOS’ni tiklash","Antivirusni o‘chirish"],"a":0,"e":"DISM repairs the component store, after which sfc can use the correct copy."},
-   {"q":"Where can you see which mode the computer was installed in (UEFI/Legacy)?","o":["msinfo32 → BIOS Mode","winver","Kalkulyator","cleanmgr"],"a":0,"e":"The System Information window has the “BIOS Mode” and “Secure Boot State” lines."},
-   {"q":"Which type of account is recommended for students on classroom computers?","o":["Standart foydalanuvchi","Administrator","An administrator with the Guest account disabled","Parolsiz administrator"],"a":0,"e":"A standard account does not allow changing the system settings."},
-   {"q":"How often are Windows security updates usually released?","o":["Har oy","Har 5 yilda","Only with a new version","Hech qachon"],"a":0,"e":"Every month (usually the second Tuesday), and out of schedule in urgent cases."},
-   {"q":"A blue screen started after a new driver. The most logical first step?","o":["Roll back the driver or return to a restore point","Reinstalling Windows","Diskni almashtirish","Monitorni almashtirish"],"a":0,"e":"The problem clearly began after a change — we undo that change."}]
+  [{"q":"Which part of the OS shares processor time among programs?","o":["Kernel","Shell","Driver","File system"],"a":0,"e":"Process scheduling is the main task of the kernel."},
+   {"q":"On a UEFI system the error “The selected disk has an MBR partition table” appeared. The data is not needed. The simplest solution?","o":["Delete the partitions and install to the unallocated space","Add RAM","Formatting the flash drive","Turn off the TPM"],"a":0,"e":"On the unallocated space Setup creates the GPT table and the needed partitions itself."},
+   {"q":"How much of a 3 TB disk is used under Legacy BIOS + MBR (512-byte sector)?","o":["About 2 TiB","All of them","1 TB","64 GB"],"a":0,"e":"MBR is limited to ~2 TiB because of its 32-bit sector addresses."},
+   {"q":"Which of these is NOT a mandatory requirement for Windows 11?","o":["Discrete graphics card","TPM 2.0","UEFI and Secure Boot capability","64 GB disk"],"a":0,"e":"A DirectX 12-compatible video adapter is needed; it can also be graphics built into the processor."},
+   {"q":"Which file system is the EFI system partition in?","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"The UEFI firmware reads a FAT-family partition; the ESP is usually FAT32."},
+   {"q":"sfc did not help when system files were damaged. The next step?","o":["DISM /Online /Cleanup-Image /RestoreHealth, then sfc again","Formatting a disk","Restoring the BIOS","Turn off the antivirus"],"a":0,"e":"DISM repairs the component store, after which sfc can use the correct copy."},
+   {"q":"Where can you see which mode the computer was installed in (UEFI/Legacy)?","o":["msinfo32 → BIOS Mode","winver","Calculator","cleanmgr"],"a":0,"e":"The System Information window has the “BIOS Mode” and “Secure Boot State” lines."},
+   {"q":"Which type of account is recommended for students on classroom computers?","o":["Standard user","Administrator","An administrator with the Guest account disabled","An administrator without a password"],"a":0,"e":"A standard account does not allow changing the system settings."},
+   {"q":"How often are Windows security updates usually released?","o":["Every month","Every 5 years","Only with a new version","Never"],"a":0,"e":"Every month (usually the second Tuesday), and out of schedule in urgent cases."},
+   {"q":"A blue screen started after a new driver. The most logical first step?","o":["Roll back the driver or return to a restore point","Reinstalling Windows","Replacing the drive","Replace the monitor"],"a":0,"e":"The problem clearly began after a change — we undo that change."}]
   </script></div>
 </section>
 
@@ -1270,7 +1270,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1393,7 +1393,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

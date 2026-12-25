@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "laboratoriya", "num": 16, "prog": "ktx", "title": "识别恶意程序并使用杀毒工具检查系统（以Microsoft Defender、Malwarebytes程序为例）", "lead": "一个名为“Stipendiya_royxati.pdf”的文件在Telegram群里传开了。打开过它的学生电脑变慢，浏览器里广告增多，还有人的Telegram账号被“盗”了。今天你将以维修工程师的身份用<b>Microsoft Defender</b>和<b>Malwarebytes</b>检查系统，对发现的威胁做出正确处置（隔离、删除或允许），让电脑恢复“健康”。", "duration": "2 个学时（80 分钟）", "goals": ["区分恶意软件的类型（木马、勒索软件、广告软件、PUA、间谍软件）及其症状", "检查 Microsoft Defender 的防护状态、更新病毒定义，并根据情况选择扫描类型（Quick, Full, Custom, Offline）", "用 Malwarebytes 做补充（第二意见）扫描，并将检出项移入隔离区", "对每个检出的威胁做出有依据的决定：删除、隔离或放行（误报）", "按流程处理受感染的电脑（断网、备份、扫描、更换密码）", "通过 PowerShell 查看 Defender 状态和检测历史记录"], "plan": ["识别恶意程序并使用杀毒工具检查系统（以Microsoft Defender、Malwarebytes程序为例）"], "file": "16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "laboratoriya", "num": 16, "prog": "ktx", "title": "识别恶意程序并使用杀毒工具检查系统（以Microsoft Defender、Malwarebytes程序为例）", "lead": "一个名为“Stipendiya_royxati.pdf”的文件在Telegram群里传开了。打开过它的学生电脑变慢，浏览器里广告增多，还有人的Telegram账号被“盗”了。今天你将以维修工程师的身份用<b>Microsoft Defender</b>和<b>Malwarebytes</b>检查系统，对发现的威胁做出正确处置（隔离、删除或允许），让电脑恢复“健康”。", "duration": "2课时（80分钟）", "goals": ["区分恶意软件的类型（木马、勒索软件、广告软件、PUA、间谍软件）及其症状", "检查 Microsoft Defender 的防护状态、更新病毒定义，并根据情况选择扫描类型（Quick, Full, Custom, Offline）", "用 Malwarebytes 做补充（第二意见）扫描，并将检出项移入隔离区", "对每个检出的威胁做出有依据的决定：删除、隔离或放行（误报）", "按流程处理受感染的电脑（断网、备份、扫描、更换密码）", "通过 PowerShell 查看 Defender 状态和检测历史记录"], "plan": ["识别恶意程序并使用杀毒工具检查系统（以Microsoft Defender、Malwarebytes程序为例）"], "file": "16_Zararli_dasturlarni_aniqlash_va_antivirus_vositalari_bilan_ti.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -678,15 +678,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"恶意软件（malware）","d":"在用户未经同意的情况下攻击，窃取数据或操纵系统的软件：病毒，恶意程序，木马，加密工具等."},
-   {"t":"Troyan (Trojan)","d":"恶意软件以有用程序或文件的形式. 它不会自行传播，而是由用户启动."},
-   {"t":"勒索软件（ransomware）","d":"它可以对文件进行加密，然后在付费的情况下将其恢复. 最好的保护是网络隔离的备份."},
-   {"t":"PUA / PUP","d":"潜在不需要的应用程序：显示广告，改变浏览器设置或与安装者相冲突."},
-   {"t":"Karantin (quarantine)","d":"移动可疑文件到无法启动的安全位置. 然后可以永久删除或 （如果错误） 恢复该文件."},
-   {"t":"安全情报 （security intelligence）","d":"Antivirusning tahdidlarni taniydigan ma’lumotlar bazasi (signaturalar). Muntazam yangilanadi; eskirgan ta’riflar bilan yangi tahdidlar ko‘rinmaydi."},
-   {"t":"实时保护 （real-time protection）","d":"当文件打开，下载或运行时自动检查."},
-   {"t":"错误的信号","d":"错误地将一个无害的文件识别为威胁. 通常发生在新的，不太常见的程序中或你自己编译的程序中."},
-   {"t":"微软离线保护程序","d":"在Windows启动之前重新启动并对计算机进行扫描. 针对隐藏在Windows中的rootkit威胁."}
+   {"t":"恶意软件（malware）","d":"未经用户同意造成破坏、窃取数据或控制系统的程序：病毒、蠕虫、木马、勒索软件等。"},
+   {"t":"木马（Trojan）","d":"伪装成有用程序或文档的恶意软件。它不会自行传播——是用户自己运行的。"},
+   {"t":"勒索软件（ransomware）","d":"加密文件并索要赎金才能恢复的程序。最好的防护是与网络隔离保存的备份。"},
+   {"t":"PUA / PUP","d":"Potentially Unwanted Application/Program——潜在不需要的程序：弹广告、篡改浏览器设置、随安装程序“捆绑”进来的应用。"},
+   {"t":"隔离（quarantine）","d":"将可疑文件移到无法运行的受保护位置。之后可以彻底删除，或（若属误报）还原。"},
+   {"t":"安全情报（security intelligence）","d":"杀毒软件识别威胁所用的数据库（特征码）。会定期更新；特征库过期就发现不了新威胁。"},
+   {"t":"实时保护（real-time protection）","d":"在文件打开、下载或运行时自动检查。"},
+   {"t":"误报（false positive）","d":"把无害文件错误地判定为威胁。常见于新的、少见的或你自己编译的程序。"},
+   {"t":"Microsoft Defender Offline","d":"重启电脑并在 Windows 启动前扫描。用于对付藏在 Windows 内部的威胁（rootkit）。"}
   ]
   </script></div>
 </section>
@@ -717,11 +717,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-talaba:</span><b>机房</b>一个中毒的U盘就能让整个教室染上“快捷方式病毒”。</div>
   </div>
   <div class="w-tf" data-title="热身：5 个想法"><script type="application/json">
-  [{"s":"在Windows 10/11中安装了防病毒软件，并且它可以在没有附加程序的情况下工作.","a":true,"e":"Microsoft Defender Antivirus Windows tarkibida keladi; boshqa antivirus o‘rnatilsa, u passiv rejimga o‘tishi mumkin."},
-   {"s":"快速扫描检查所有磁盘上的每一个文件.","a":false,"e":"这是一个全扫描. 快速扫描可以很快地检查隐藏的威胁."},
-   {"s":"隔离中的文件无法启动，但如果需要的话可以恢复.","a":true,"e":"隔离是安全的，它不会删除文件，但也不能造成损害."},
-   {"s":"实时同时运行两种防毒软件可以实现双重保护.","a":false,"e":"它们会相互干扰，导致系统慢下来并发生故障.第二个扫描仪只能在需要时使用."},
-   {"s":"最安全的加密保护 网络独立备份.","a":true,"e":"Antivirus har doim ham yangi shifrlovchini ushlay olmaydi; zaxira esa fayllarni qaytarish imkonini beradi (17-laboratoriya)."}]
+  [{"s":"Windows 10/11 内置杀毒软件，无需额外程序即可工作。","a":true,"e":"Microsoft Defender Antivirus 随 Windows 提供；安装其他杀毒软件后，它可能转为被动模式。"},
+   {"s":"Quick scan 会检查所有磁盘上的每个文件。","a":false,"e":"那是 Full scan。Quick scan 快速检查威胁常藏身的位置。"},
+   {"s":"隔离区中的文件无法运行，但需要时可以还原。","a":true,"e":"隔离区是安全的“隔离病房”。文件没有删除，但无法造成危害。"},
+   {"s":"同时开启两个杀毒软件的实时保护会使防护加倍。","a":false,"e":"它们会相互干扰，拖慢系统并引发故障。第二个扫描器只应按需使用。"},
+   {"s":"抵御勒索软件最可靠的办法是与网络隔离保存的备份。","a":true,"e":"杀毒软件未必总能拦住新型勒索软件，而备份能让你找回文件（实验课 17）。"}]
   </script></div>
 </section>
 
@@ -798,7 +798,7 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     <b>第 1 步：扫描类型</b>
     <div class="a16-opts"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-go" type="button">:ik-qidiruv: 扫描</button></div>
-    <div class="a16-bar"><i></i></div><div class="a16-stat">Skan kutilmoqda…</div>
+    <div class="a16-bar"><i></i></div><div class="a16-stat">等待扫描……</div>
     <div class="a16-det"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-apply" type="button" disabled>:ik-tekshir: 执行操作</button></div>
     <div class="a16-out">选择一个案例，指定扫描类型并开始扫描。</div>
@@ -806,21 +806,21 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <script>
   (function(){
     var w=document.getElementById('a16-scan'); if(!w) return;
-    var TYPES=[['quick','快速扫描'],['full','完全扫描'],['custom','自定义扫描 已选文件/磁盘'],['offline','在线扫描 Microsoft Defender']];
-    var ACT=[['','— amal —'],['remove','O‘chirish (Remove)'],['quar','Karantin (Quarantine)'],['allow','在安装中允许']];
+    var TYPES=[['quick','Quick scan——快速'],['full','Full scan——全面'],['custom','Custom scan——指定文件夹/磁盘'],['offline','Microsoft Defender Offline scan']];
+    var ACT=[['','— 操作 —'],['remove','删除（Remove）'],['quar','隔离区（Quarantine）'],['allow','允许在设备上运行（Allow）']];
     var C=[
-      {n:'Talaba noutbuki',d:'我在电报上打开奖学金，什么也没有打开. 自那以后，笔记本电脑慢了，从电报里收到一个关于新设备的消息最后一次扫描是3个月前.',scan:'full',why:'应该对所有疑似受损且未经长时间检查的磁盘进行全面扫描.',files:418230,
-        det:[{nm:'Trojan:Win32/Stealer (namuna)',sv:3,cat:'这种特洛伊木马是数据盗窃者',p:'C:\\Users\\Aziz\\Downloads\\Telegram Desktop\\Stipendiya_royxati.pdf.exe',ok:['remove','quar'],e:'这是一款经典的特洛伊木马. 删除它，然后从清洁设备上更新密码和Telegram会话.'},
-             {nm:'HackTool:Win32/AutoKMS (namuna)',sv:2,cat:'Pirat aktivator',p:'C:\\Users\\Aziz\\Desktop\\KMS_Activator\\KMSAuto.exe',ok:['remove','quar'],e:'违反许可的"激活器"包含非法且常常有恶意模块.授权是错误的.'},
-             {nm:'PUA:Win32/Bundler (namuna)',sv:1,cat:'可能是不需要的程序',p:'C:\\Users\\Aziz\\Downloads\\FreeVPN_Setup.exe',ok:['remove','quar'],e:'安装程序带有广告. 仅从官方网站获取所需的软件.'}]},
-      {n:'Laboratoriya kompyuteri',d:'学生关闭了他的磁盘，说在"Course_Shift"文件上有一个同名的标签.电脑本身没有发现问题. 磁盘是E：disk.',scan:'custom',why:'问题源于块 . 首先要使用自定义扫描检查E：磁盘 （之后还可以使用快速扫描对计算机进行检查）.',files:2140,
-        det:[{nm:'Worm:Win32/ShortcutSpread (namuna)',sv:3,cat:'，标签病毒',p:'E:\\Kurs_ishi.lnk',ok:['remove'],e:'Yorliq zararli skriptni ishga tushiradi. O‘chiring; asl papka odatda yashirin qilingan — uni keyin ko‘rinadigan qilib tiklaysiz.'},
-             {nm:'Trojan:VBS/Dropper (namuna)',sv:3,cat:'Skript-troyan',p:'E:\\$RECYCLE\\svc.vbs',ok:['remove','quar'],e:'隐藏的脚本可以启动标签. 删除或隔离'},
-             {nm:'Virus:DOS/EICAR_Test_File',sv:3,cat:'Test fayli',p:'E:\\Lab16\\eicar_test.txt',ok:['remove'],e:'这是一个无害的测试文件，是专为实验室设计的：检测到 证明保护工作. 不需要保存 删除.'}]},
-      {n:'程序员是学生的计算机',d:'Windows安全自动关闭，无法启动快速扫描，无法打开多个网站 （包括防病毒站点）.同时在Visual Studio中编写课程.',scan:'offline',why:'阻止病毒和网站的威胁在 Windows 中被激活. 在Windows启动之前，需要进行离线扫描.',files:395880,
-        det:[{nm:'Trojan:Win64/Rootkit (namuna)',sv:3,cat:'隐藏的木马 （rootkit）',p:'C:\\Windows\\System32\\drivers\\netflt64.sys',ok:['remove'],e:'离线扫描会发现类似的威胁.您需要删除并检查系统文件 （sfc /scannow）.'},
-             {nm:'Trojan:Win32/HostsHijack (namuna)',sv:2,cat:'修改了hosts文件',p:'C:\\Windows\\System32\\drivers\\etc\\hosts',ok:['remove'],e:'防病毒站点在主机文件中被阻止. Defender 将该文件恢复到默认状态.'},
-             {nm:'Trojan:Win32/Wacatac.B!ml',sv:2,cat:'机器学习概率',p:'C:\\Users\\Dilnoza\\source\\repos\\KursIshi\\bin\\Debug\\KursIshi.exe',ok:['quar'],e:'如果您编译的罕见程序标记为！ml，这可能是一个错误信号.但不要盲目Allow：将其隔离，将文件发送给微软进行分析，从项目源代码中重新组装.'}]}
+      {n:'学生的笔记本电脑',d:'“我打开了 Telegram 里的奖学金名单，什么都没打开。从那以后笔记本很慢，Telegram 还发来‘新设备登录’的消息。”上次扫描在 3 个月前。',scan:'full',why:'怀疑已感染且长期未检查——需要对所有磁盘做全面扫描。',files:418230,
+        det:[{nm:'Trojan:Win32/Stealer（示例）',sv:3,cat:'木马，窃密程序',p:'C:\\Users\\Aziz\\Downloads\\Telegram Desktop\\Stipendiya_royxati.pdf.exe',ok:['remove','quar'],e:'带双扩展名的可执行文件是典型的木马。删除它，然后用干净设备更改密码并清理 Telegram 会话。'},
+             {nm:'HackTool:Win32/AutoKMS（示例）',sv:2,cat:'盗版激活工具',p:'C:\\Users\\Aziz\\Desktop\\KMS_Activator\\KMSAuto.exe',ok:['remove','quar'],e:'绕过授权的“激活器”是非法的，且常附带恶意模块。允许运行是错误的。'},
+             {nm:'PUA:Win32/Bundler（示例）',sv:1,cat:'潜在不需要的程序',p:'C:\\Users\\Aziz\\Downloads\\FreeVPN_Setup.exe',ok:['remove','quar'],e:'安装程序捆绑了广告软件。所需软件只应从官网获取。'}]},
+      {n:'实验室计算机',d:'一名学生插入自己的 U 盘后说，“Kurs_ishi”文件夹的位置出现了一个同名快捷方式。电脑本身没有异常。U 盘是 E: 盘。',scan:'custom',why:'问题来源是 U 盘。应先用 Custom scan 检查 E: 盘（随后再对电脑做 Quick scan）。',files:2140,
+        det:[{nm:'Worm:Win32/ShortcutSpread（示例）',sv:3,cat:'蠕虫，快捷方式病毒',p:'E:\\Kurs_ishi.lnk',ok:['remove'],e:'快捷方式会运行恶意脚本。删除它；原文件夹通常被隐藏了——之后再恢复显示。'},
+             {nm:'Trojan:VBS/Dropper（示例）',sv:3,cat:'Skript-troyan',p:'E:\\$RECYCLE\\svc.vbs',ok:['remove','quar'],e:'由快捷方式启动的隐藏脚本。删除或隔离。'},
+             {nm:'Virus:DOS/EICAR_Test_File',sv:3,cat:'测试文件',p:'E:\\Lab16\\eicar_test.txt',ok:['remove'],e:'这是为实验特意放置的无害测试文件：能检测出它说明防护有效。无需保留——删除即可。'}]},
+      {n:'编程专业学生的电脑',d:'“Windows Security 总是自己关闭，Quick scan 无法启动，好几个网站（包括杀毒软件网站）打不开。”同时还在用 Visual Studio 写课程设计。',scan:'offline',why:'拦截杀毒软件和网站的威胁正在 Windows 内活动。需要在 Windows 加载前扫描的 Offline scan。',files:395880,
+        det:[{nm:'Trojan:Win64/Rootkit（示例）',sv:3,cat:'隐蔽型木马（rootkit）',p:'C:\\Windows\\System32\\drivers\\netflt64.sys',ok:['remove'],e:'脱机扫描正是针对这类威胁。需删除后再检查系统文件（sfc /scannow）。'},
+             {nm:'Trojan:Win32/HostsHijack（示例）',sv:2,cat:'篡改了 hosts 文件',p:'C:\\Windows\\System32\\drivers\\etc\\hosts',ok:['remove'],e:'杀毒软件网站在 hosts 文件中被屏蔽。Defender 会将该文件恢复为默认状态。'},
+             {nm:'Trojan:Win32/Wacatac.B!ml',sv:2,cat:'机器学习推测',p:'C:\\Users\\Dilnoza\\source\\repos\\KursIshi\\bin\\Debug\\KursIshi.exe',ok:['quar'],e:'如果你自己编译的少见程序被标记为“!ml”，可能是误报。但不要盲目点 Allow：先隔离，将文件提交给 Microsoft 分析，并从项目源码重新编译。'}]}
     ];
     var cur=0, done={}, scanned=false, timer=null;
     var tabs=w.querySelector('.a16-tabs'), opts=w.querySelector('.a16-opts'), det=w.querySelector('.a16-det'), out=w.querySelector('.a16-out'), bar=w.querySelector('.a16-bar i'), stat=w.querySelector('.a16-stat'), ap=w.querySelector('.a16-apply');
@@ -830,28 +830,28 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
       [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
       w.querySelector('.a16-case').innerHTML='<b>'+C[k].n+':</b> '+C[k].d;
       [].forEach.call(opts.querySelectorAll('input'),function(i){i.checked=false;});
-      det.innerHTML='';bar.style.width='0';stat.textContent='Skan kutilmoqda…';ap.disabled=true;out.textContent='首先选择一个扫描类型.';out.style.border='';}
+      det.innerHTML='';bar.style.width='0';stat.textContent='等待扫描……';ap.disabled=true;out.textContent='请先选择扫描类型。';out.style.border='';}
     w.querySelector('.a16-go').addEventListener('click',function(){
       var s=opts.querySelector('input:checked'); var c=C[cur];
-      if(!s){out.innerHTML=':ik-ogoh: Skan turini tanlang.';return;}
-      if(s.value!==c.scan){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu vaziyat uchun boshqa skan turi mosroq. Maslahat: muammo qayerda va antivirus o‘zi ishlay oladimi?';return;}
-      out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri tanlov: '+c.why;
+      if(!s){out.innerHTML=':ik-ogoh: 请选择扫描类型。';return;}
+      if(s.value!==c.scan){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: 此情况更适合其他扫描类型。提示：问题在哪里？杀毒软件自身能正常运行吗？';return;}
+      out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: 选择正确： '+c.why;
       var p=0,f=0; if(timer)clearInterval(timer);
-      timer=setInterval(function(){p+=4;f=Math.round(c.files*p/100);bar.style.width=p+'%';stat.textContent=(s.value==='offline'?'[qayta yuklangan muhit] ':'')+'Tekshirildi: '+f.toLocaleString('ru-RU')+' fayl · '+p+'%';
+      timer=setInterval(function(){p+=4;f=Math.round(c.files*p/100);bar.style.width=p+'%';stat.textContent=(s.value==='offline'?'[qayta yuklangan muhit] ':'')+'已扫描： '+f.toLocaleString('ru-RU')+' 个文件 · '+p+'%';
         if(p>=100){clearInterval(timer);timer=null;scanned=true;show();}},60);
     });
     function show(){var c=C[cur];
-      stat.textContent='扫描完成. 验证： '+c.files.toLocaleString('ru-RU')+' fayl. Topildi: '+c.det.length+' ta tahdid.';
+      stat.textContent='扫描完成。已检查： '+c.files.toLocaleString('ru-RU')+' 个文件。发现： '+c.det.length+' 个威胁。';
       det.innerHTML=c.det.map(function(d,i){return '<div class="a16-item"><b>'+d.nm+'</b><span class="a16-sev s'+d.sv+'">'+['','Low','Medium','Severe'][d.sv]+'</span><br><small>'+d.cat+'</small><br><code>'+d.p+'</code><br><select data-i="'+i+'">'+ACT.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>';}).join('')+'</select><div class="a16-fb"></div></div>';}).join('');
       ap.disabled=false;}
     ap.addEventListener('click',function(){ if(!scanned) return; var c=C[cur], ok=0;
       [].forEach.call(det.querySelectorAll('select'),function(s){var d=c.det[+s.getAttribute('data-i')], fb=s.parentNode.querySelector('.a16-fb');
-        if(!s.value){fb.innerHTML='<span style="color:var(--warn)">Amal tanlanmagan.</span>';return;}
+        if(!s.value){fb.innerHTML='<span style="color:var(--warn)">未选择操作。</span>';return;}
         if(d.ok.indexOf(s.value)>=0){ok++;fb.innerHTML='<span style="color:var(--ok)">✓ '+d.e+'</span>';}
-        else if(s.value==='allow'){fb.innerHTML='<span style="color:var(--bad)">允许是危险的.只要有确定的证据证明文件无害，就会使用Allow.</span>';}
-        else fb.innerHTML='<span style="color:var(--bad)">在这种情况下，另一种做法更为正确. 请查看威胁类型和文件的位置.</span>';});
-      if(ok===c.det.length){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a16-score').textContent=n+' / 3';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Barcha qarorlar to‘g‘ri! '+(n===3?'<b>三台电脑都被清除了，请将结果添加到报告中.</b>':'移动到下一个状态.');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML='To‘g‘ri qarorlar: '+ok+' / '+c.det.length+'. Izohlarni o‘qib, qayta tanlang.';}
+        else if(s.value==='allow'){fb.innerHTML='<span style="color:var(--bad)">✗ 此处放行很危险。只有确证文件无害时才能使用 Allow。</span>';}
+        else fb.innerHTML='<span style="color:var(--bad)">✗ 此处应采取其他操作。请看威胁类型和文件所在位置。</span>';});
+      if(ok===c.det.length){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a16-score').textContent=n+' / 3';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: 所有决定都正确！ '+(n===3?'<b>三台电脑都已清理干净——请将结果写入报告。</b>':'请进入下一个案例。');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML='正确判定数： '+ok+' / '+c.det.length+'。请阅读说明后重新选择。';}
     });
     pick(0);
   })();
@@ -875,23 +875,23 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <script>
   (function(){
     var w=document.getElementById('a16-file'); if(!w) return;
-    var F=[['Stipendiya_royxati.pdf.exe',1,'第二个扩展名是 .exe 这个程序.'],['Dars_jadvali.pdf',0,'简单的 PDF （请使用最新的 PDF 阅读器）.'],['Rasm_2026.jpg.scr',1,'.scr — ekran saqlovchi, aslida bajariladigan fayl.'],['Hisobot.docm',1,'m 宏. 如果提示启用宏，请小心'],['Kurs_ishi.docx',0,'没有宏的Word文档'],['Bepul_GTA.zip',1,'盗版游戏档案是窃者和矿工的主要途径.'],['Taqdimot.pptx',0,'没有宏的 PowerPoint 文件.'],['Yangilanish.bat',1,'.bat — buyruqlar skripti, istalgan buyruqni bajarishi mumkin.'],['Musiqa.mp3',0,'Audio fayl.'],['Invoice.pdf.lnk',1,'.lnk yorliq istalgan buyruqni ishga tushira oladi.']];
+    var F=[['Stipendiya_royxati.pdf.exe',1,'第二个扩展名是 .exe——这是个程序。'],['Dars_jadvali.pdf',0,'普通 PDF（打开时仍应使用已更新的 PDF 阅读器）。'],['Rasm_2026.jpg.scr',1,'.scr — ekran saqlovchi, aslida bajariladigan fayl.'],['Hisobot.docm',1,'m 表示宏。若要求启用宏，请小心。'],['Kurs_ishi.docx',0,'不含宏的 Word 文档。'],['Bepul_GTA.zip',1,'盗版游戏压缩包是窃密程序和挖矿程序的主要传播途径。'],['Taqdimot.pptx',0,'不含宏的 PowerPoint 文件。'],['Yangilanish.bat',1,'.bat — buyruqlar skripti, istalgan buyruqni bajarishi mumkin.'],['Musiqa.mp3',0,'音频文件。'],['Invoice.pdf.lnk',1,'.lnk yorliq istalgan buyruqni ishga tushira oladi.']];
     var st=F.map(function(){return -1;}), ul=w.querySelector('.a16-fl');
     function draw(){ul.innerHTML=F.map(function(f,i){var c=st[i]===1?'bad':st[i]===0?'good':'';return '<li data-i="'+i+'" class="'+c+'"><code>'+f[0]+'</code><span class="t">'+(st[i]===1?'xavfli':st[i]===0?'xavfsiz':'?')+'</span></li>';}).join('');
       [].forEach.call(ul.children,function(li){li.addEventListener('click',function(){var i=+li.getAttribute('data-i');st[i]=st[i]===1?0:1;draw();});});}
     w.querySelector('.a16-fc').addEventListener('click',function(){var ok=0,r=[];F.forEach(function(f,i){if(st[i]===f[1])ok++;else r.push('✗ '+f[0]+' — '+f[2]);});
       var m=w.querySelector('.a16-fm');m.style.border='1px solid '+(ok===F.length?'var(--ok)':'var(--bad)');
-      m.innerHTML='<b>'+ok+' / '+F.length+'</b>'+(ok===F.length?' :ik-ok: Ajoyib! Explorer’da «View → Show → File name extensions» ni yoqib qo‘ying — kengaytmalar doim ko‘rinadi.':'<br>'+r.join('<br>'));});
+      m.innerHTML='<b>'+ok+' / '+F.length+'</b>'+(ok===F.length?' :ik-ok: 很好！请在 Explorer 中启用“View → Show → File name extensions”，让扩展名始终可见。':'<br>'+r.join('<br>'));});
     draw();
   })();
   </script>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="杀毒软件如何应对？"><script type="application/json">
-  [{"t":"Eskirgan ta’riflar","task":"<p>计算机没有上网4个月，Defender的规范也没有更新.</p>","predict":{"q":"Ehtimoliy natija?","o":["守护者一定会抓住","基于签名的识别可能无法工作 威胁传递风险较高","计算机将关闭","Fleshka formatlanadi"],"a":1},"result":"威胁可能会过去","why":"Yangi tahdidlar ta’riflarga keyinroq qo‘shiladi; bulutli himoya ham internetsiz ishlamaydi. Evristik usullar qisman yordam berishi mumkin, lekin kafolat yo‘q.","more":"对于没有网络的计算机，有方法可以将定义更新为离线包."},
-   {"t":"在设备上允许","task":"<p>由于用户被Defender阻止了游戏的破解，已在Protection历史中 <b>在设备上允许</b> ni bosdi.</p>","predict":{"q":"接下来会发生什么？","o":["Defender 不能再检测该文件 ，因此它可以自由运行","文件仍然会被锁定","永久关闭 Defender","将文件置于隔离状态"],"a":0},"result":"排除文件并运行","why":"允许的威胁将在后续扫描中被忽略.如果它是盗窃者，密码会被偷走和防病毒jim.","more":"已获准的列表： 病毒 &amp; 威胁保护 → 允许的威胁. 请务必在服务运行时检查它！"},
-   {"t":"Tamper Protection","task":"<p>一个恶意脚本试图通过注册表去除Defender的实时保护. 已启用Tamper Protection.</p>","predict":{"q":"Natija?","o":["O‘zgartirish bloklanadi","Himoya o‘chadi","计算机会重启","Defender o‘chiriladi"],"a":0},"result":"O‘zgartirish bloklanadi","why":"修改保护可以防止您在 Windows 安全界面之外更改重要安全设置.","more":"所以在服务检查中，你也应该检查损保护的状态."},
-   {"t":"加密器和备份","task":"<p>Fayllar shifrlangan, «README_RESTORE.txt» paydo bo‘lgan. Defender keyin tahdidni o‘chirdi.</p>","predict":{"q":"文件可以自动恢复吗？","o":["是的，当你关闭了防病毒软件后","没有 删除威胁不会返回加密的文件","仅在重新加载后","是的，如果他从隔离中恢复过来"],"a":1},"result":"Yo‘q","why":"杀毒软件会阻止加密程序，但无法打开已加密的文件.它们将从备份中恢复 （或者如果启用了控制文件访问，则从保护文件）.","more":"在 Windows 安全中 <b>勒索软件保护 → 可控文件访问</b> 防止未经授权的用户修改重要文件."}]
+  [{"t":"过期的特征库","task":"<p>一台电脑 4 个月未联网，Defender 特征库未更新。一名学生从 U 盘打开了新近流行的木马。</p>","predict":{"q":"可能的结果是？","o":["Defender 一定能拦截","基于特征码的检测可能失效——威胁漏过的风险很高","电脑自动关机","U 盘被格式化"],"a":1},"result":"威胁极有可能漏过","why":"新威胁要晚些才收入特征库；没有网络时云保护也无法工作。启发式方法或许能部分奏效，但没有保证。","more":"对无网络的电脑，可用脱机包更新特征库。"},
+   {"t":"“Allow on device”","task":"<p>因为 Defender 拦截了游戏“破解补丁”，用户在 Protection history 中点击了 <b>Allow on device</b>。</p>","predict":{"q":"接下来会怎样？","o":["Defender 不再检测该文件，它可以自由运行","文件仍然被拦截","Defender 彻底关闭","文件进入隔离区"],"a":0},"result":"文件被排除检测并运行","why":"被放行的威胁在之后的扫描中会被忽略。如果它是窃密程序，密码会被盗——而杀毒软件“毫无声响”。","more":"放行列表位置：Virus &amp; threat protection → Allowed threats。维护时务必检查！"},
+   {"t":"Tamper Protection","task":"<p>恶意脚本试图通过注册表关闭 Defender 的实时保护。Tamper Protection 处于开启状态。</p>","predict":{"q":"结果是什么？","o":["更改被阻止","防护被关闭","计算机会重启","Defender 被删除"],"a":0},"result":"更改被阻止","why":"Tamper Protection 防止在 Windows Security 界面之外篡改重要安全设置。","more":"因此维护检查时也要查看 Tamper Protection 的状态。"},
+   {"t":"勒索软件与备份","task":"<p>文件被加密，出现了“README_RESTORE.txt”。随后 Defender 清除了威胁。</p>","predict":{"q":"文件会自行恢复吗？","o":["会，杀毒软件清除后即可","不会——清除威胁并不能还原被加密的文件","重启后才会","会，从隔离区还原即可"],"a":1},"result":"否","why":"杀毒软件能阻止勒索软件，但无法解开已加密的文件。需从备份恢复（或者，若启用了 Controlled folder access，受保护文件夹中的文件得以保全）。","more":"Windows Security 中的 <b>Ransomware protection → Controlled folder access</b> 可防止重要文件夹被未授权修改。"}]
   </script></div>
 </section>
 
@@ -901,25 +901,25 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <div class="callout note"><b>任务 1.</b> 在“Defender 扫描模拟器”中用正确的扫描类型和正确的操作清理全部三台电脑。<b>任务 2.</b> 在“文件探测器”中把 10 个文件全部标记正确。</div>
 
   <div class="w-order" data-title="3. 处理受感染电脑的流程"><script type="application/json">
-  ["连接计算机 （Wi-Fi/有线）","将重要文件复制到单独的载体 （不含可执行文件）","更新 Defender 的描述 （可能是短暂的连接）","执行全扫描","检测结果进行分析，删除或隔离","用 Malwarebytes 进行第二次扫描","如果需要 Microsoft Defender 线下扫描","从干净的设备中更改密码并启动2FA"]
+  ["断开电脑网络（Wi-Fi/网线）","将重要文档复制到单独的存储设备（不含可执行文件）","更新 Defender 特征库（必要时短暂联网）","执行 Full scan","分析检测结果并删除或隔离","用 Malwarebytes 二次扫描","必要时执行 Microsoft Defender Offline scan","在干净设备上更改密码并启用 2FA"]
   </script></div>
 
   <div class="w-match" data-title="4. 威胁名称 → 含义"><script type="application/json">
-  [["Trojan:Win32/…","恶意软件伪装成有用的程序"],["PUA:Win32/…","可能不需要的 （广告，捆绑软件）"],["HackTool:Win32/…","破解/突破工具 （例如盗版激活器）"],["…!ml","基于机器学习模型的定义"],["PUP.Optional.… (Malwarebytes)","选择不需要的程序"],["Virus:DOS/EICAR_Test_File","无害的测试文件用于检查防病毒"]]
+  [["Trojan:Win32/…","伪装成有用软件的恶意程序"],["PUA:Win32/…","潜在不需要的程序（广告、捆绑安装器）"],["HackTool:Win32/…","破解/绕过工具（如盗版激活器）"],["…!ml","基于机器学习模型的检测"],["PUP.Optional.… (Malwarebytes)","非必要的多余程序"],["Virus:DOS/EICAR_Test_File","用于测试杀毒软件的无害文件"]]
   </script></div>
 
   <div class="w-quiz" data-title="5. 读懂 PowerShell 输出"><script type="application/json">
-  [{"q":"<code>RealTimeProtectionEnabled : False</code>这意味着什么？","o":["在关闭实时保护的 文件打开时无法检查","Ta’riflar eskirgan","计算机没有病毒","完成全扫描"],"a":0,"e":"找出原因：是否安装了其他防病毒软件，用户已关闭或恶意程序已经被删除."},
-   {"q":"<code>AntivirusSignatureLastUpdated</code> 显示三个月前的日期. 第一个操作？","o":["使用 Update- MpSignature 更新并查找原因","Full scan","Kompyuterni formatlash","Hech narsa"],"a":0,"e":"使用过时的定义进行扫描是无效的.先更新，然后扫描."},
-   {"q":"哪个命令是正确的，只检查 （F：） 的字符串？","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","启动MpScan - ScanType 快速扫描","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"CustomScan 和 ScanPath 参数检查所选的路径."},
-   {"q":"哪个命令显示了发现的威胁以及对它们采取的行动？","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection返回检测事件 （时间，文件，操作结果）."}]
+  [{"q":"<code>RealTimeProtectionEnabled : False</code>。这表示什么？","o":["实时保护已关闭——打开文件时不做检查","特征库已过期","电脑中没有病毒","Full scan 已完成"],"a":0,"e":"查明原因：是装了其他杀毒软件、用户自己关闭，还是被恶意软件关闭。"},
+   {"q":"<code>AntivirusSignatureLastUpdated</code> 显示的是 3 个月前的日期。首先该做什么？","o":["用 Update-MpSignature 更新并查明原因","Full scan","格式化电脑","什么都没有"],"a":0,"e":"用过期的特征库扫描效果很差。先更新，再扫描。"},
+   {"q":"只检查 U 盘（F:）应使用哪条命令？","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","Start-MpScan -ScanType QuickScan","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"带 ScanPath 参数的 CustomScan 检查指定路径。"},
+   {"q":"哪条命令显示检测到的威胁及所执行的处置？","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection 返回检测事件（时间、文件、处置结果）。"}]
   </script></div>
 
   <div class="w-tf" data-title="6. 安全习惯"><script type="application/json">
-  [{"s":"Explorer’da fayl kengaytmalarini ko‘rsatishni yoqish «pdf.exe» kabi hiylalarni sezishga yordam beradi.","a":true,"e":"查看 → 显示 → 文件名扩展"},
-   {"s":"如果您的防病毒软件已经清除了威胁，则无需更改密码.","a":false,"e":"窃取者可能已经发送了数据，直到被删除.密码将在清洁设备中更换."},
-   {"s":"如果宏文件请求\"启用内容\"，这始终是安全的.","a":false,"e":"宏可能会运行恶意代码. 如果源不可靠，请勿启动."},
-   {"s":"保持Windows和应用程序更新也可以防止恶意软件.","a":true,"e":"许多攻击都利用已知但未被发现的漏洞."}]
+  [{"s":"在 Explorer 中显示文件扩展名有助于识破“pdf.exe”这类花招。","a":true,"e":"View → Show → File name extensions。"},
+   {"s":"如果杀毒软件已清除威胁，就不必更改密码。","a":false,"e":"窃密程序在被清除前可能已把数据发走。应在干净设备上更改密码。"},
+   {"s":"带宏文档提示“Enable content”时，启用总是安全的。","a":false,"e":"恶意代码可通过宏运行。来源不可信就不要启用。"},
+   {"s":"及时更新 Windows 和软件也能防范恶意软件。","a":true,"e":"许多攻击利用的是已知但尚未修补的漏洞。"}]
   </script></div>
 
   <h3>7. 在真实电脑上检查</h3>
@@ -952,7 +952,7 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     <h3>终极关卡：院办公室里“被加密”的电脑</h3>
     <p>院办公室秘书打来电话：“电脑上的 Excel 文件打不开了，每个文件夹里都出现了 <code>README_RESTORE.txt</code>。这台电脑连着局域网，共享文件夹里存有全院的文件。”你是值班技术员。请把各项操作排成正确顺序。<span class="xp">+50 XP</span></p>
     <div class="w-order" data-title="事件处置顺序"><script type="application/json">
-    ["立即连接计算机 （有线或 Wi-Fi），但不关机","通知管理层和网络管理员，检查共享文件","记录 （不更改） 的请求文本和加密文件样本","执行 Microsoft Defender 在线扫描并更新定义","使用 Malwarebytes 进行第二次扫描和自动加载检查","从最近的安全备份恢复已加密文件","修改密码，启用控制文件访问并重新查看备份表","编写事故报告：原因，损害，所做的工作和建议"]
+    ["立即断开电脑网络（网线和 Wi-Fi），但不要关机","通知领导和网络管理员，安排检查共享文件夹","记录勒索信内容和加密文件样本（不做改动）","更新特征库并执行 Microsoft Defender Offline scan","用 Malwarebytes 二次扫描并检查开机启动项","从最近一份干净备份恢复被加密的文件","更改密码，启用 Controlled folder access 并重新审视备份计划","撰写事件报告：原因、损失、已做工作、建议"]
     </script></div>
     <p><b>报告思考题：</b>为什么建议不要立即关机，而是断开网络？为什么不建议支付赎金？实验课 17 中的“3-2-1”规则在这种情况下能起什么作用？</p>
   </div>
@@ -961,11 +961,11 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪个扫描程序可以检查 Windows 中隐藏的威胁，从而阻止病毒防护？","o":["在线扫描 Microsoft Defender","Quick scan","Custom scan","Hech qaysi"],"a":0,"e":"离线扫描可以在Windows启动之前运行，并绕过隐藏的威胁."},
-   {"q":"隔离和删除的主要区别？","o":["隔离文件可以在以后恢复","启动隔离文件","已删除的文件可以从 Recycle Bin 中恢复","Farqi yo‘q"],"a":0,"e":"Karantin — zararsizlantirilgan saqlash; shubhali, lekin balki kerakli fayllar uchun."},
-   {"q":"如何使用免费版本的Malwarebytes？","o":["作为一个随需的附加扫描 （二次思考）","作为唯一的实时保护 ，而不是 Defender","Faqat Linux’da","仅用于标签"],"a":0,"e":"免费版本可以在需要时进行扫描，并可与基本的防毒软件配合使用."},
-   {"q":"<code>Rasm.jpg.scr</code> fayli nima?","o":["执行文件 （以屏幕保存器格式）","Oddiy rasm","Matnli fayl","Arxiv"],"a":0,"e":"最后一个扩展名： .scr 程序."},
-   {"q":"当你清理一个受损的计算机后， 你首先要做的是什么？","o":["从清洁的设备中更改重要密码并启动2FA","Antivirusni o‘chirish","将所有内容添加到允许威胁中","Hech narsa"],"a":0,"e":"账户可能已经被盗，需要保护."}]
+  [{"q":"对付藏在 Windows 内并拦截杀毒软件的威胁，应使用哪种扫描？","o":["Microsoft Defender Offline scan","Quick scan","Custom scan","都不是"],"a":0,"e":"脱机扫描在 Windows 启动前运行，能绕过隐藏的威胁。"},
+   {"q":"“隔离”与“删除”的主要区别是什么？","o":["隔离区中的文件日后可以还原","隔离会运行该文件","删除的文件可从 Recycle Bin 还原","没有区别"],"a":0,"e":"隔离区是使文件失效的存放处，用于可疑但可能有用的文件。"},
+   {"q":"Malwarebytes 免费版怎么用？","o":["作为按需使用的辅助扫描器（第二意见）","代替 Defender 作为唯一的实时防护","只在 Linux 上使用","只用于 U 盘"],"a":0,"e":"免费版按需扫描，可与主杀毒软件并存。"},
+   {"q":"<code>Rasm.jpg.scr</code> 是什么文件？","o":["可执行文件（屏幕保护程序格式）","普通图片","文本文件","归档"],"a":0,"e":"以最后一个扩展名为准：.scr 是程序。"},
+   {"q":"感染的电脑清理完毕后首先做什么？","o":["在干净设备上更改重要密码并启用 2FA","关闭杀毒软件","把所有项目加入 Allowed threats","什么都没有"],"a":0,"e":"数据可能已经被盗——必须保护账户。"}]
   </script></div>
 </section>
 
@@ -987,18 +987,18 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“计算机综合技术维护：硬件诊断、清灰、BIOS/UEFI、驱动程序、磁盘及操作系统维护”</b>（4 学时）。在本实验范围内，按你的分组题目阐述该主题中的<b>操作系统维护——安全</b>部分。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["在您的家电脑上对 Defender 设置进行审计并编写报告 （状态，定义，扫描，允许威胁）.",
-   "为计算机类 （20 台 PC） 创建一个每周的防病毒服务计划：扫描表，更新表，日志表.",
-   "保护您免受加密程序的攻击：编写控制文件访问，备份和用户权限指南.",
-   "通过Flash卡传播的病毒：标志，清除和恢复隐藏文件的程序 （带字符串）.",
-   "比较微软Defender和Malwarebytes：功能，免费/付费的区别以及何时使用.",
-   "浏览器威胁：恶意扩展程序，通知垃圾邮件和\"鱼指南\"的识别与清除.",
-   "社交工程实例 （电报，短信，聊）： 6个现实的场景，每个都有一个保护规则.",
-   "创建受损计算机的事件响应图.",
-   "使用 PowerShell 描述如何在多台计算机上汇集 Defender 的状态 （命令和结果表）.",
-   "盗版软件和\"激活器\"的危险性：法律和技术方面的简要说明.",
-   "在Windows安全应用程序中 &amp; 了解浏览器控制和设备安全，并解释每个设置的功能.",
-   "通过特征识别矿工程序：根据Task Manager，温度和网络指标进行检查计划."]
+  ["审查家用电脑的 Defender 设置并撰写报告（状态、特征库、扫描、Allowed threats）。",
+   "为机房（20 台 PC）制订每周杀毒维护计划：扫描时间表、更新、记录表格式。",
+   "防范勒索软件：编写关于 Controlled folder access、备份和用户权限的指南。",
+   "通过 U 盘传播的“快捷方式病毒”：症状、清除方法及恢复隐藏文件夹的步骤（使用 attrib 命令）。",
+   "比较 Microsoft Defender 与 Malwarebytes：功能、免费版与付费版区别，以及各自适用场合。",
+   "来自浏览器的威胁：恶意扩展、通知垃圾信息、网络钓鱼——识别与清理指南。",
+   "社会工程学示例（Telegram、短信、“中奖”）：6 个逼真场景，每个配一条防范规则。",
+   "为受感染电脑绘制事件响应（incident response）流程图。",
+   "描述用 PowerShell 收集多台电脑 Defender 状态的思路（命令及结果表）。",
+   "盗版软件和“激活器”的危害：从法律和技术两方面撰写简短综述。",
+   "研究 Windows Security 中的 App &amp; browser control 和 Device security 部分，说明每项设置的作用。",
+   "根据症状识别挖矿程序：依据 Task Manager、温度和网络指标制订排查方案。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1195,7 +1195,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1209,7 +1209,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1218,7 +1218,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1230,7 +1230,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1341,7 +1341,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

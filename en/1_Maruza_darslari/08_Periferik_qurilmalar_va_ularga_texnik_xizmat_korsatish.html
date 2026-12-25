@@ -652,14 +652,14 @@ code{color:var(--accent)}
   [
    {"t":"Peripheral device","d":"A device outside the main unit of the computer (processor, memory) that connects to it: keyboard, monitor, printer, scanner, etc."},
    {"t":"HID (Human Interface Device)","d":"The USB class of human-interface devices: keyboard, mouse, gamepad. Works with the standard driver, without a special driver."},
-   {"t":"Scan matrix (key matrix)","d":"Klaviatura tugmalari qator va ustunlar to‘rida joylashgan; kontroller qatorlarni navbat bilan tekshirib, qaysi tugma bosilganini aniqlaydi."},
+   {"t":"Scan matrix (key matrix)","d":"Keyboard keys are arranged in a grid of rows and columns; the controller scans the rows in turn to find which key is pressed."},
    {"t":"Ghosting / Rollover (NKRO)","d":"Ghosting — detection of a \"phantom\" key that was not pressed. N-key rollover — correct detection of any number of keys pressed at the same time."},
    {"t":"DPI / CPI","d":"For a mouse: the number of counts per inch of movement (sensitivity). For a printer and scanner: the number of dots per inch (resolution)."},
    {"t":"Polling rate","d":"The frequency at which a mouse or keyboard sends data to the computer: 125 Hz (8 ms), 1000 Hz (1 ms)."},
-   {"t":"Fyuzer (fuser)","d":"The heating and pressing roller in a laser printer: it melts the toner onto the paper and \"bakes\" it."},
-   {"t":"Fotobaraban (drum)","d":"The light-sensitive cylinder in a laser printer: the laser \"draws\" the electrostatic image of the page on it."},
+   {"t":"Fuser","d":"The heating and pressing roller in a laser printer: it melts the toner onto the paper and \"bakes\" it."},
+   {"t":"Photoconductor drum","d":"The light-sensitive cylinder in a laser printer: the laser \"draws\" the electrostatic image of the page on it."},
    {"t":"Print spooler","d":"The Windows service that manages the print queue. When the queue freezes, restarting this service often helps."},
-   {"t":"Drayver (driver)","d":"A program that teaches the operating system to \"talk\" to a device (in detail in Lecture 12)."}
+   {"t":"Driver","d":"A program that teaches the operating system to \"talk\" to a device (in detail in Lecture 12)."}
   ]
   </script></div>
 </section>
@@ -694,7 +694,7 @@ code{color:var(--accent)}
   <p>An important feature of USB is <b>"hot plugging"</b> (hot plug) and <b>Plug and Play</b>: you can connect a device while the computer is on, and Windows detects it and installs the driver itself. An external drive, however, must be "Safely Removed" before you unplug it — otherwise data left in the cache may not be written.</p>
 
   <div class="w-match" data-title="Device and its group"><script type="application/json">
-  [["Webcam","kiritish"],["Proyektor","chiqarish"],["Sensorli ekran","kiritish-chiqarish"],["Kartrider","tashqi xotira"],["USB Wi-Fi adapter","aloqa"],["Plotter","output (large-format drawings)"]]
+  [["Webcam","input"],["Projector","output"],["Touchscreen","input/output"],["Card reader","external storage"],["USB Wi-Fi adapter","communication"],["Plotter","output (large-format drawings)"]]
   </script></div>
 </section>
 
@@ -757,7 +757,7 @@ code{color:var(--accent)}
       w.querySelectorAll('.m08-k').forEach(function(b){var k=b.getAttribute('data-r')+','+b.getAttribute('data-c'),pr=!!P[k],dt=D.indexOf(k)>=0;b.className='m08-k'+(pr?' p':(dt?' g':''));if(dt&&!pr)ghosts.push(b.textContent);});
       var pressed=Object.keys(P).filter(function(k){return P[k];}).map(function(k){var a=k.split(',');return L[a[0]][a[1]];});
       o.className='m08-o'+(ghosts.length?' bad':'');
-      o.innerHTML='Bosilgan: <b>'+(pressed.join(' ')||'—')+'</b><br>Kontroller «ko‘rdi»: <b>'+(D.map(function(k){var a=k.split(',');return L[a[0]][a[1]];}).join(' ')||'—')+'</b>'+(ghosts.length?'<br>:ik-ogoh: Arvoh tugma(lar): <b>'+ghosts.join(' ')+'</b> — the current found a "sneak path" through the pressed keys. Try switching on the diodes.':(pressed.length>=3&&!d.checked?'<br>No phantoms: the pressed keys do not form a right angle.':''))+(d.checked&&pressed.length?'<br>:ik-ok: Diodlar tufayli tok faqat bir yo‘nalishda o‘tadi — har bir tugma alohida aniqlanadi (NKRO ga yo‘l).':'');
+      o.innerHTML='Pressed: <b>'+(pressed.join(' ')||'—')+'</b><br>The controller “saw”: <b>'+(D.map(function(k){var a=k.split(',');return L[a[0]][a[1]];}).join(' ')||'—')+'</b>'+(ghosts.length?'<br>:ik-ogoh: Ghost key(s): <b>'+ghosts.join(' ')+'</b> — the current found a "sneak path" through the pressed keys. Try switching on the diodes.':(pressed.length>=3&&!d.checked?'<br>No phantoms: the pressed keys do not form a right angle.':''))+(d.checked&&pressed.length?'<br>:ik-ok: Thanks to the diodes, current flows in one direction only — each key is detected separately (the way to NKRO).':'');
     }
     w.querySelectorAll('.m08-k').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-r')+','+b.getAttribute('data-c');P[k]=!P[k];draw();});});
     d.addEventListener('change',draw);
@@ -794,7 +794,7 @@ code{color:var(--accent)}
     <li><span class="st-title">Cleaning</span>The residual toner on the drum is removed by the cleaning blade and the charge is erased — ready for the next rotation.</li>
   </ol>
   <div class="w-order" data-title="Stages of the laser printer" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Processing","Zaryadlash (charging)","Yoritish (exposing)","Ochiltirish (developing)","Ko‘chirish (transferring)","Mahkamlash (fusing)","Tozalash (cleaning)"]
+  ["Processing","Charging","Exposing","Developing","Transferring","Fusing","Cleaning"]
   </script></div>
 
   <h3>Scanner: a line of light</h3>
@@ -820,8 +820,8 @@ code{color:var(--accent)}
     function f(){
       var p=w.querySelector('.m08-p').value.split('x').map(Number), d=+w.querySelector('.m08-d').value, b=+w.querySelector('.m08-b').value;
       var px=Math.round(p[0]*d), py=Math.round(p[1]*d), mb=px*py*b/8/1048576, mp=px*py/1e6;
-      var tip=d>=600&&b===24&&p[0]>5?':ik-ogoh: Hujjat uchun ortiqcha: fayl katta, skanlash sekin. Matnli hujjat va OCR uchun odatda 300 DPI yetadi.':(d<=150?':ik-info: Ekranda ko‘rish uchun yetarli, lekin chop etish va matnni tanib olish (OCR) uchun past.':':ik-ok: Yaxshi muvozanat. Foto va nozik detallar uchun 600 DPI, matn uchun 300 DPI tavsiya etiladi.');
-      w.querySelector('.m08-o').innerHTML='Tasvir: <b>'+px+' × '+py+'</b> piksel (≈ '+mp.toFixed(1)+' Mpx)<br>Uncompressed size: <b>'+(mb>=1?mb.toFixed(1)+' MB':(mb*1024).toFixed(0)+' KB')+'</b> (JPEG/PDF siqishda bir necha baravar kamayadi)<br>'+tip;
+      var tip=d>=600&&b===24&&p[0]>5?':ik-ogoh: Excessive for a document: the file is large and scanning is slow. 300 DPI is usually enough for text documents and OCR.':(d<=150?':ik-info: Enough for viewing on screen, but low for printing and text recognition (OCR).':':ik-ok: A good balance. 600 DPI is recommended for photos and fine details, 300 DPI for text.');
+      w.querySelector('.m08-o').innerHTML='Image: <b>'+px+' × '+py+'</b> pixels (≈ '+mp.toFixed(1)+' Mpx)<br>Uncompressed size: <b>'+(mb>=1?mb.toFixed(1)+' MB':(mb*1024).toFixed(0)+' KB')+'</b> (JPEG/PDF compression reduces it several times)<br>'+tip;
     }
     w.querySelectorAll('select').forEach(function(x){x.addEventListener('change',f);});
     f();
@@ -836,11 +836,11 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="Quick check: Topic 8.2"><script type="application/json">
-  [{"s":"Which letter appears on a keyboard is decided by the keyboard itself.","a":false,"e":"Klaviatura faqat skan-kod yuboradi; harfni OT dagi klaviatura tartibi belgilaydi."},
+  [{"s":"Which letter appears on a keyboard is decided by the keyboard itself.","a":false,"e":"The keyboard sends only a scan code; the letter is determined by the keyboard layout in the OS."},
    {"s":"There is no ghosting in a matrix with a diode at every key.","a":true,"e":"A diode passes current in one direction and closes the sneak path."},
    {"s":"A mouse with a 1000 Hz polling rate sends data to the computer every 1 ms.","a":true,"e":"1 / 1000 s = 1 ms; 125 Hz da — 8 ms."},
-   {"s":"In a laser printer, toner is sprayed onto the paper as ink droplets.","a":false,"e":"Toner — kukun; u elektrostatik tortiladi va fyuzerda eritiladi."},
-   {"s":"An A4 sheet in 300 DPI color mode is more than 20 MB uncompressed.","a":true,"e":"2480 × 3508 × 3 bayt ≈ 24,9 MB."}]
+   {"s":"In a laser printer, toner is sprayed onto the paper as ink droplets.","a":false,"e":"Toner is a powder; it is attracted electrostatically and melted in the fuser."},
+   {"s":"An A4 sheet in 300 DPI color mode is more than 20 MB uncompressed.","a":true,"e":"2480 × 3508 × 3 bytes ≈ 24.9 MB."}]
   </script></div>
 </section>
 
@@ -883,9 +883,9 @@ C:\&gt; ping 192.168.1.50</div>
   </ol>
 
   <div class="w-trials" data-title="Predict: where is the problem?"><script type="application/json">
-  [{"t":"Code 43","task":"<p>When a USB flash drive is connected, a yellow mark and the \"Code 43\" error appear in Device Manager. The same happens on another computer.</p>","predict":{"q":"Ehtimoliy aybdor?","o":["Windows drayveri","The flash drive itself (hardware fault)","Monitor","BIOS sozlamasi"],"a":1},"result":"The flash drive is faulty — it was not recognized on another computer either.","why":"Code 43 — \"the device reported a problem, Windows stopped it\". The fact that it repeats on two computers points to the device or its cable."},
-   {"t":"Old panel","task":"<p>A wireless mouse \"jumps\" in a front-panel USB port, but runs smoothly when connected to the back panel.</p>","predict":{"q":"Sabab?","o":["Sichqoncha nosoz","Front-panel cable/interference or the receiver being far away","Drayver yo‘q","DPI is too high"],"a":1},"result":"The receiver was moved onto the desk with a USB extension — the problem disappeared.","why":"Old panel porti korpus ichidan uzun kabel bilan ulanadi va metall korpus signalni to‘sishi mumkin; yonidagi USB 3.0 qurilmalar ham 2,4 GHz da xalaqit berishi ma’lum."},
-   {"t":"Navbat qotdi","task":"<p>The printer prints its own test report, but documents sent from the computer are sitting in the queue in \"Error\" state.</p>","predict":{"q":"Birinchi qadam?","o":["Printerni almashtirish","Clear the queue and restart Print spooler","Kartrijni almashtirish","Kompyuterni formatlash"],"a":1},"result":"After the spooler was restarted, the queue emptied and printing was restored.","why":"The printer works without a computer — so the hardware is fine. The problem is in the software chain on the computer side."}]
+  [{"t":"Code 43","task":"<p>When a USB flash drive is connected, a yellow mark and the \"Code 43\" error appear in Device Manager. The same happens on another computer.</p>","predict":{"q":"Likely culprit?","o":["Windows driver","The flash drive itself (hardware fault)","Monitor","BIOS setting"],"a":1},"result":"The flash drive is faulty — it was not recognized on another computer either.","why":"Code 43 — \"the device reported a problem, Windows stopped it\". The fact that it repeats on two computers points to the device or its cable."},
+   {"t":"Old panel","task":"<p>A wireless mouse \"jumps\" in a front-panel USB port, but runs smoothly when connected to the back panel.</p>","predict":{"q":"The reason?","o":["The mouse is faulty","Front-panel cable/interference or the receiver being far away","No driver","DPI is too high"],"a":1},"result":"The receiver was moved onto the desk with a USB extension — the problem disappeared.","why":"A front-panel port is connected by a long cable inside the case, and a metal case can block the signal; nearby USB 3.0 devices are also known to interfere at 2.4 GHz."},
+   {"t":"The queue is stuck","task":"<p>The printer prints its own test report, but documents sent from the computer are sitting in the queue in \"Error\" state.</p>","predict":{"q":"First step?","o":["Replacing the printer","Clear the queue and restart Print spooler","Replacing the cartridge","Formatting the computer"],"a":1},"result":"After the spooler was restarted, the queue emptied and printing was restored.","why":"The printer works without a computer — so the hardware is fine. The problem is in the software chain on the computer side."}]
   </script></div>
 </section>
 
@@ -947,22 +947,22 @@ C:\&gt; ping 192.168.1.50</div>
       s2:{q:'Is the sensor light on (if wireless — are the batteries new)?',y:'r1',n:'r2'},
       s3:{q:'Does the cursor jump, jitter or "float"?',y:'r3',n:'s4'},
       s4:{q:'Does one click register as two (double click by itself)?',y:'r4',n:'r5'},
-      r1:{r:'Link or port problem',f:['Boshqa portga ulang; simsizda qabul qilgichni qayta juftlang','Device Manager → Mice and other pointing devices','If Bluetooth — remove the device and add it again']},
-      r2:{r:'Quvvat yo‘q',f:['Replace or charge the battery','If wired — check the cable and the port','If the light does not come on on another computer either — the mouse is faulty']},
-      r3:{r:'Surface, dirt or interference',f:['Clean the sensor window, remove dirt from the feet','Use a mouse pad instead of a glass/shiny desk','Simsizda qabul qilgichni uzaytirgich bilan yaqinlashtiring, USB 3.0 qurilmalardan uzoqlashtiring']},
-      r4:{r:'Button switch is worn ("chatter")',f:['This is wear of the microswitch contact — a classic fault','Kafolatda bo‘lsa almashtiring; bo‘lmasa, kalitni kavsharlab almashtirish mumkin','Temporary: increase the "debounce" time in the manufacturer\'s software (if available)']},
-      r5:{r:'Sozlama masalasi',f:['Settings → Mouse: cursor speed','Try turning off "Enhance pointer precision" (acceleration)','Change the DPI in the manufacturer\'s software']}}},
+      r1:{r:'Link or port problem',f:['Connect to another port; for wireless, pair the receiver again','Device Manager → Mice and other pointing devices','If Bluetooth — remove the device and add it again']},
+      r2:{r:'No power',f:['Replace or charge the battery','If wired — check the cable and the port','If the light does not come on on another computer either — the mouse is faulty']},
+      r3:{r:'Surface, dirt or interference',f:['Clean the sensor window, remove dirt from the feet','Use a mouse pad instead of a glass/shiny desk','For wireless, bring the receiver closer with an extension cable and keep it away from USB 3.0 devices']},
+      r4:{r:'Button switch is worn ("chatter")',f:['This is wear of the microswitch contact — a classic fault','If under warranty, replace it; if not, the switch can be replaced by soldering','Temporary: increase the "debounce" time in the manufacturer\'s software (if available)']},
+      r5:{r:'A settings issue',f:['Settings → Mouse: cursor speed','Try turning off "Enhance pointer precision" (acceleration)','Change the DPI in the manufacturer\'s software']}}},
      pr:{n:'Printer',s:'p1',N:{
       p1:{q:'Is the printer not receiving the job from the computer (the document is stuck in the queue)?',y:'p2',n:'p3'},
       p2:{q:'Can the printer print a test/configuration page by itself?',y:'r1',n:'r2'},
       p3:{q:'Is paper jamming (paper jam)?',y:'r3',n:'p4'},
-      p4:{q:'Printer lazerlimi?',y:'p5',n:'p6'},
+      p4:{q:'Is the printer a laser one?',y:'p5',n:'p6'},
       p5:{q:'Is there a spot or line repeating at the same interval on every sheet?',y:'r4',n:'p7'},
       p7:{q:'Does the toner smear off when rubbed with a finger?',y:'r5',n:'r6'},
       p6:{q:'Are there white streaks in the print, or are some colors missing?',y:'r7',n:'r8'},
       r1:{r:'A problem on the computer side (link, driver, spooler)',f:['Clear the queue and restart Print spooler','If it is a network printer — check the IP address with ping and see that the address has not changed','Reinstall the driver from the manufacturer\'s site']},
       r2:{r:'A hardware fault in the printer',f:['Look up the error code on the display in the manual','Check that the cartridges and covers are closed properly','If the code points to a hardware error — to the service center']},
-      r3:{r:'Qog‘oz tiqilishi',f:['O‘chirib, qo‘llanmadagi yo‘nalish bo‘yicha qog‘ozni ikki qo‘l bilan sekin torting; yirtilgan bo‘laklarni qoldirmang','Mos zichlikdagi, quruq qog‘oz; pachkani yelpig‘ichdek varaqlab soling, laganni to‘ldirib yubormang','Takrorlansa — tutib oluvchi roliklarni tozalash yoki almashtirish; lazerda fyuzer sovishini kuting']},
+      r3:{r:'Paper jam',f:['Switch off and pull the paper slowly with both hands in the direction shown in the manual; leave no torn pieces','Dry paper of suitable weight; fan the stack before loading and do not overfill the tray','If it recurs, clean or replace the pickup rollers; on a laser printer, wait for the fuser to cool']},
       r4:{r:'A drum or roller defect',f:['Measure the repeat interval: the manufacturer\'s "repetitive defects" table shows which roller it is','Most often the photodrum is scratched or dirty','Replace the cartridge/drum']},
       r5:{r:'The fuser is not heating enough',f:['Check the paper type setting (a different mode for thick paper)','The fuser may have reached the end of its life — look at the counter','Replace the fuser (a hot part, be careful)']},
       r6:{r:'Faint or pale print',f:['Toner is running out: shake the cartridge, then replace it','Check whether economy mode is turned on','Increase the density setting']},
@@ -975,7 +975,7 @@ C:\&gt; ping 192.168.1.50</div>
       r1:{r:'Connection, driver or transport lock',f:['Many flatbed scanners have a transport lock — set it to the unlocked position','Check that the manufacturer\'s driver (WIA/TWAIN) is installed','If it is an MFP — even if the printer works, the scanner driver may be separate']},
       r2:{r:'The narrow ADF glass strip is dirty',f:['Clean the narrow glass strip under the ADF — the main cause of a vertical streak','Clean the feeder rollers','Do not put documents with staples or paper clips into the ADF']},
       r3:{r:'The main glass is dirty or scratched',f:['Clean the glass the right way (spray the wipe)','Run the calibration program','A scratched glass — replace it']},
-      r4:{r:'Sifat sozlamalari',f:['Match the resolution and color mode to the purpose (text — 300 DPI)','File format: text — PDF, photo — JPEG/TIFF','If there is moiré — turn on the "descreen" function']}}},
+      r4:{r:'Quality settings',f:['Match the resolution and color mode to the purpose (text — 300 DPI)','File format: text — PDF, photo — JPEG/TIFF','If there is moiré — turn on the "descreen" function']}}},
      mn:{n:'Monitor',s:'d1',N:{
       d1:{q:'Does the screen show "No signal"?',y:'d3',n:'d2'},
       d3:{q:'Does the computer have a separate graphics card?',y:'r1',n:'r2'},
@@ -990,13 +990,13 @@ C:\&gt; ping 192.168.1.50</div>
     function cur(){return path.length?path[path.length-1].to:T[dev].s;}
     function draw(){
       dv.querySelectorAll('button').forEach(function(b){b.className='btn sm'+(b.getAttribute('data-d')===dev?' on':'');});
-      ph.innerHTML='<span>'+T[dev].n+'</span>'+path.map(function(p){return '<span>'+(p.a?'Ha':'Yo‘q')+'</span>';}).join('');
+      ph.innerHTML='<span>'+T[dev].n+'</span>'+path.map(function(p){return '<span>'+(p.a?'Ha':'No')+'</span>';}).join('');
       var nd=T[dev].N[cur()];
       if(!nd){path=[];nd=T[dev].N[T[dev].s];}
-      if(nd.q){ body.innerHTML='<div class="m08-q">'+nd.q+'</div><div class="m08-ans"><button type="button" class="btn sm primary m08-y">Ha</button><button type="button" class="btn sm m08-n">Yo‘q</button></div>';
+      if(nd.q){ body.innerHTML='<div class="m08-q">'+nd.q+'</div><div class="m08-ans"><button type="button" class="btn sm primary m08-y">Yes</button><button type="button" class="btn sm m08-n">No</button></div>';
         body.querySelector('.m08-y').addEventListener('click',function(){path.push({a:1,to:nd.y});draw();});
         body.querySelector('.m08-n').addEventListener('click',function(){path.push({a:0,to:nd.n});draw();}); }
-      else body.innerHTML='<div class="m08-res"><h5>:ik-asbob: Tashxis: '+nd.r+'</h5><b>Harakatlar:</b><ol><li>'+nd.f.join('</li><li>')+'</li></ol></div>';
+      else body.innerHTML='<div class="m08-res"><h5>:ik-asbob: Diagnosis: '+nd.r+'</h5><b>Actions:</b><ol><li>'+nd.f.join('</li><li>')+'</li></ol></div>';
     }
     w.querySelector('.m08-back').addEventListener('click',function(){path.pop();draw();});
     w.querySelector('.m08-rst').addEventListener('click',function(){path=[];draw();});
@@ -1049,26 +1049,26 @@ C:\&gt; ping 192.168.1.50</div>
     <div><span class="e">:ik-hujjat:</span><b>Public service center</b>Scanning documents to PDF at 300 DPI — accurate and small in size.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Any cable with a USB-C connector supports a speed of 40 Gbit/s.","a":false,"e":"USB-C — shakl; kabel USB 2.0 darajasida ham bo‘lishi mumkin."},
+  [{"s":"Any cable with a USB-C connector supports a speed of 40 Gbit/s.","a":false,"e":"USB-C is a shape; the cable may still be only USB 2.0 level."},
    {"s":"If a printer prints its own test page but does not print from the computer, the problem is most likely on the computer side.","a":true,"e":"The hardware is fine — so it is the link, the driver or the spooler."},
-   {"s":"It is useful to clean the nozzles of an inkjet printer dozens of times a day.","a":false,"e":"Siyoh isrof bo‘ladi va taglik to‘ladi; 1–2 marta yetarli."},
+   {"s":"It is useful to clean the nozzles of an inkjet printer dozens of times a day.","a":false,"e":"Ink is wasted and the waste pad fills up; 1–2 times are enough."},
    {"s":"In a laser printer, the distance between repeating defects helps to find which roller is to blame.","a":true,"e":"It equals the circumference of the roller."},
-   {"s":"If the keyboard layout is wrong, the keyboard has to be replaced.","a":false,"e":"Bu OT sozlamasi; apparat soz."}]
+   {"s":"If the keyboard layout is wrong, the keyboard has to be replaced.","a":false,"e":"This is an OS setting; the hardware is fine."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
-  [{"q":"Which of the following is an input-output device?","o":["Sensorli ekran","Proyektor","Keyboard","Karnay"],"a":0,"e":"It outputs the image and takes touch input."},
+  [{"q":"Which of the following is an input-output device?","o":["Touchscreen","Projector","Keyboard","Speaker"],"a":0,"e":"It outputs the image and takes touch input."},
    {"q":"When does ghosting occur in a keyboard matrix?","o":["When 3 keys forming a right angle are pressed, a 4th unpressed key is detected","When a key is pressed twice","When the keyboard layout is wrong","When the USB port is slow"],"a":0,"e":"The current finds a sneak path through the pressed keys."},
    {"q":"What interval does a 125 Hz polling rate correspond to?","o":["8 ms","1 ms","125 ms","0,8 ms"],"a":0,"e":"1/125 s = 8 ms."},
-   {"q":"In a laser printer, which part melts the toner onto the paper and fixes it?","o":["Fyuzer","Fotobaraban","Ko‘chirish vali","Lazer bloki"],"a":0,"e":"The fuser heats and presses."},
-   {"q":"In the working stages of a laser printer, which stage comes after \"exposing\"?","o":["Ochiltirish (developing)","Mahkamlash (fusing)","Zaryadlash (charging)","Tozalash (cleaning)"],"a":0,"e":"The toner sticks to the exposed areas."},
-   {"q":"USB 3.2 Gen 1 (oldingi USB 3.0) ning nazariy tezligi?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","40 Gbit/s"],"a":0,"e":"Gen 2 — 10, Gen 2×2 — 20 Gbit/s."},
+   {"q":"In a laser printer, which part melts the toner onto the paper and fixes it?","o":["Fuser","Photoconductor drum","Transfer roller","Laser unit"],"a":0,"e":"The fuser heats and presses."},
+   {"q":"In the working stages of a laser printer, which stage comes after \"exposing\"?","o":["Developing","Fusing","Charging","Cleaning"],"a":0,"e":"The toner sticks to the exposed areas."},
+   {"q":"The theoretical speed of USB 3.2 Gen 1 (formerly USB 3.0)?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","40 Gbit/s"],"a":0,"e":"Gen 2 — 10, Gen 2×2 — 20 Gbit/s."},
    {"q":"When the print queue freezes, which service is restarted in Windows?","o":["Print Spooler","Windows Update","DHCP Client","Plug and Play"],"a":0,"e":"net stop spooler / net start spooler."},
-   {"q":"An inkjet printer that has stood idle for a long time does not print some colors. The first step?","o":["Nozzle check and head cleaning","Fyuzerni almashtirish","Drayverni o‘chirish","Barabanni almashtirish"],"a":0,"e":"The nozzles may have dried out."},
-   {"q":"When scanning through the ADF, one vertical streak appears on every sheet; when scanning from the glass — none. The cause?","o":["The narrow glass strip under the ADF is dirty","Drayver eskirgan","DPI is too high","The computer has little RAM"],"a":0,"e":"The document moves in the ADF and the sensor stays in place — a single spot comes out as a whole line."},
+   {"q":"An inkjet printer that has stood idle for a long time does not print some colors. The first step?","o":["Nozzle check and head cleaning","Replacing the fuser","Uninstall the driver","Replacing the drum"],"a":0,"e":"The nozzles may have dried out."},
+   {"q":"When scanning through the ADF, one vertical streak appears on every sheet; when scanning from the glass — none. The cause?","o":["The narrow glass strip under the ADF is dirty","The driver is outdated","DPI is too high","The computer has little RAM"],"a":0,"e":"The document moves in the ADF and the sensor stays in place — a single spot comes out as a whole line."},
    {"q":"What does a yellow exclamation mark in Device Manager mean?","o":["There is a problem with the device or its driver","The device is the newest","The device is disabled but fine","The device is connected to the network"],"a":0,"e":"The error code is shown in Properties."}]
   </script></div>
 </section>
@@ -1319,7 +1319,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

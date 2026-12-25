@@ -677,13 +677,13 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Core and thread","d":"Yadro — mustaqil hisoblash bloki. Oqim — yadro bir vaqtda bajara oladigan buyruqlar ketma-ketligi; SMT/Hyper-Threading bitta yadroda ikki oqimga imkon beradi."},
+   {"t":"Core and thread","d":"A core is an independent processing unit. A thread is a sequence of instructions a core can execute at once; SMT/Hyper-Threading allows two threads on one core."},
    {"t":"Clock frequency","d":"The processor’s operating speed, in GHz. There are base and automatically boosted (boost/turbo) frequencies."},
-   {"t":"Kesh (cache)","d":"Fast memory inside the processor: levels L1, L2, L3. It reduces the need to access RAM."},
+   {"t":"Cache","d":"Fast memory inside the processor: levels L1, L2, L3. It reduces the need to access RAM."},
    {"t":"TDP (Thermal Design Power)","d":"The rated heat output (W) that the cooling system must be able to remove over the long term. Real consumption may exceed it."},
    {"t":"Tjmax","d":"The maximum permitted temperature of the processor die. As it is approached, throttling begins; if exceeded, an emergency shutdown occurs."},
    {"t":"Throttling","d":"The processor automatically lowering its frequency because of overheating or a power limit."},
-   {"t":"Termointerfeys (termopasta)","d":"A material that fills the microscopic air gaps between the processor lid and the heatsink and improves heat conduction."},
+   {"t":"Thermal interface (thermal paste)","d":"A material that fills the microscopic air gaps between the processor lid and the heatsink and improves heat conduction."},
    {"t":"AIO (All-in-One)","d":"Closed-loop liquid cooling: a water block with a pump, tubes and a radiator with fans — filled at the factory."},
    {"t":"DRAM and refresh","d":"A RAM cell is a capacitor plus a transistor. Because the charge slowly leaks away, cells are refreshed regularly."},
    {"t":"Dual-channel mode","d":"When memory modules are spread across two channels, bandwidth increases. For this, the modules go into the correct slots according to the manual."}
@@ -705,7 +705,7 @@ code{color:var(--accent)}
         <rect x="280" y="40" width="110" height="80" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="335" y="72" font-weight="700">Core …</text><text class="m" x="335" y="90" font-size="11">ALU · control</text><text class="m" x="335" y="106" font-size="11">L1 + L2 cache</text>
         <rect x="40" y="132" width="350" height="40" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="215" y="157" font-weight="700">Shared L3 cache</text>
         <rect x="410" y="40" width="130" height="132" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="475" y="98" font-weight="700">Graphics core</text><text class="m" x="475" y="116" font-size="11">(in many models)</text>
-        <rect x="560" y="40" width="120" height="60" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="620" y="66" font-weight="700">Memory</text><text class="t" x="620" y="84">kontrolleri</text>
+        <rect x="560" y="40" width="120" height="60" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="620" y="66" font-weight="700">Memory</text><text class="t" x="620" y="84">controller</text>
         <rect x="560" y="112" width="120" height="60" rx="10" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text class="t" x="620" y="138" font-weight="700">PCIe and</text><text class="t" x="620" y="156">chipset link</text>
         <text class="m" x="360" y="208" font-size="12">On top — a metal lid (IHS): transfers heat to the cooler base</text>
       </g>
@@ -727,7 +727,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Where is it in CPU-Z?</span><p>On the <b>CPU</b> tab: name, socket (Package), technology, core voltage, current frequency (Core Speed), number of cores and threads, cache. On the <b>Caches</b> tab, the caches in detail. In Lab work 1 you will find this on your own computer.</p></div>
   <div class="w-match" data-title="Specification and its meaning"><script type="application/json">
-  [["Boost chastota","The maximum speed automatically raised when load and temperature allow"],["TDP","The rated heat output for the cooling system"],["Tjmax","The maximum permitted temperature of the die"],["L3 kesh","Fast memory shared by all cores"],["Oqim (thread)","A sequence of instructions executed by a core"]]
+  [["Boost frequency","The maximum speed automatically raised when load and temperature allow"],["TDP","The rated heat output for the cooling system"],["Tjmax","The maximum permitted temperature of the die"],["L3 cache","Fast memory shared by all cores"],["Thread","A sequence of instructions executed by a core"]]
   </script></div>
 </section>
 
@@ -821,13 +821,13 @@ code{color:var(--accent)}
       fill.style.height=pct+'%'; fill.style.background=r.T<70?'var(--ok)':(r.T<88?'var(--warn)':'var(--bad)');
       w.querySelector('.m05-read').textContent=(r.shut?'>'+TJ:Math.round(r.T))+' °C'; w.querySelector('.m05-read').style.color=fill.style.background;
       w.querySelector('.m05-p').textContent=Math.round(r.P)+' Vt';
-      w.querySelector('.m05-f').textContent=r.shut?'—':(r.L>0?r.f.toFixed(1)+' GGs':'1,2 GGs (bo‘sh)');
+      w.querySelector('.m05-f').textContent=r.shut?'—':(r.L>0?r.f.toFixed(1)+' GGs':'1.2 GHz (idle)');
       var st,msg;
-      if(r.shut){st='Avariyali o‘chish';msg=':ik-xato: Sovutish deyarli ishlamayapti — protsessor himoya uchun kompyuterni o‘chiradi. Kuler ventilyatori va termopastani darhol tekshiring!';}
-      else if(r.thr&&r.f<FBASE){st='Kuchli throttling';msg=':ik-ogoh: Harorat Tjmax ga yetdi va chastota bazaviy ('+FBASE+' GHz) — the user notices this as “the computer is freezing”. Find the factor with the greatest effect.';}
-      else if(r.thr){st='Throttling';msg=':ik-info: Protsessor maksimal chastotani ushlab turolmayapti — boost chastota qisman yo‘qoldi. Sovutishni yaxshilash unumdorlikni qaytaradi.';}
-      else if(r.T>=85){st='Yuqori';msg=':ik-info: Hali chegara ichida, lekin zaxira kam: yozda yoki chang to‘planganda throttling boshlanishi mumkin.';}
-      else {st='Me’yorda';msg=':ik-ok: Harorat yaxshi, protsessor to‘liq chastotada ishlaydi.';}
+      if(r.shut){st='Emergency shutdown';msg=':ik-xato: Cooling is hardly working — the computer shuts down to protect the processor. Check the cooler fan and thermal paste immediately!';}
+      else if(r.thr&&r.f<FBASE){st='Strong throttling';msg=':ik-ogoh: The temperature reached Tjmax and the frequency dropped to base ('+FBASE+' GHz) — the user notices this as “the computer is freezing”. Find the factor with the greatest effect.';}
+      else if(r.thr){st='Throttling';msg=':ik-info: The processor cannot sustain the maximum frequency — part of the boost clock is lost. Better cooling will restore performance.';}
+      else if(r.T>=85){st='High';msg=':ik-info: Still within limits, but the margin is small: in summer or with dust build-up, throttling may start.';}
+      else {st='Normal';msg=':ik-ok: The temperature is good; the processor runs at full frequency.';}
       w.querySelector('.m05-st').textContent=st; w.querySelector('.m05-msg').innerHTML=msg;
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(i){i.addEventListener('input',upd);i.addEventListener('change',upd);});
@@ -837,9 +837,9 @@ code{color:var(--accent)}
   })();
   </script>
   <div class="w-trials" data-title="Try it in the simulator: predict"><script type="application/json">
-  [{"t":"Room temperature only","task":"<p>In the simulator set load 100 %, tower cooler, new paste, dust 1, good airflow. Raise the room temperature from 25 °C to 35 °C.</p>","predict":{"q":"How much does the processor temperature change?","o":["Deyarli o‘zgarmaydi","Rises by roughly as much as the room temperature","Doubles","Pasayadi"],"a":1},"result":"The processor temperature also rose by about 10 °C.","why":"The cooling system gives heat off to the surrounding air: temperature = “room temperature + heat power × thermal resistance”. If the room warms up, the whole curve shifts upward."},
-   {"t":"Himoya plyonkasi","task":"<p>From the “Thermal paste” list choose “None (or the protective film not removed!)”.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","The temperature rises slightly","The temperature jumps and throttling or shutdown occurs","Kompyuter tezlashadi"],"a":2},"result":"Under load the temperature reached Tjmax and the processor lowered its frequency (throttling) — even a powerful cooler did not help.","why":"The plastic film on the base of a new cooler, or installing without paste, is a classic assembler’s mistake. Air gaps sharply worsen heat transfer."},
-   {"t":"Ventilyator to‘xtadi","task":"<p>From the cooler list choose “Cooler fan stopped” and slide the load from 20 % to 100 %.</p>","predict":{"q":"At what load does the problem begin?","o":["Faqat 100 % da","The temperature reaches the limit even at moderate load","Hech qachon","Only at idle"],"a":1},"result":"Already at moderate load the temperature reached the limit, and at high load there is heavy throttling: the frequency fell even below the base value.","why":"A heatsink without airflow can hardly give off any heat. That is why boards warn you if CPU_FAN does not spin."}]
+  [{"t":"Room temperature only","task":"<p>In the simulator set load 100 %, tower cooler, new paste, dust 1, good airflow. Raise the room temperature from 25 °C to 35 °C.</p>","predict":{"q":"How much does the processor temperature change?","o":["It hardly changes at all","Rises by roughly as much as the room temperature","Doubles","It will fall"],"a":1},"result":"The processor temperature also rose by about 10 °C.","why":"The cooling system gives heat off to the surrounding air: temperature = “room temperature + heat power × thermal resistance”. If the room warms up, the whole curve shifts upward."},
+   {"t":"Protective film","task":"<p>From the “Thermal paste” list choose “None (or the protective film not removed!)”.</p>","predict":{"q":"What happens?","o":["Nothing","The temperature rises slightly","The temperature jumps and throttling or shutdown occurs","The computer gets faster"],"a":2},"result":"Under load the temperature reached Tjmax and the processor lowered its frequency (throttling) — even a powerful cooler did not help.","why":"The plastic film on the base of a new cooler, or installing without paste, is a classic assembler’s mistake. Air gaps sharply worsen heat transfer."},
+   {"t":"The fan stopped","task":"<p>From the cooler list choose “Cooler fan stopped” and slide the load from 20 % to 100 %.</p>","predict":{"q":"At what load does the problem begin?","o":["Only at 100 %","The temperature reaches the limit even at moderate load","Never","Only at idle"],"a":1},"result":"Already at moderate load the temperature reached the limit, and at high load there is heavy throttling: the frequency fell even below the base value.","why":"A heatsink without airflow can hardly give off any heat. That is why boards warn you if CPU_FAN does not spin."}]
   </script></div>
 </section>
 
@@ -854,7 +854,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 5.4. DDR generations (nominal voltages — per the standard)</div>
   <table><thead><tr><th>Generation</th><th>Nominal voltage</th><th>Features</th><th>Where it is found</th></tr></thead><tbody>
     <tr><td>DDR3</td><td>1.5 V (DDR3L — 1.35 V)</td><td>Older platforms</td><td>Old office computers, laptops</td></tr>
-    <tr><td>DDR4</td><td>1,2 V</td><td>The main standard for many years</td><td>Many computers in use</td></tr>
+    <tr><td>DDR4</td><td>1.2 V</td><td>The main standard for many years</td><td>Many computers in use</td></tr>
     <tr><td>DDR5</td><td>1.1 V</td><td>Voltage control on the module (PMIC), two independent 32-bit subchannels per module, higher frequencies</td><td>Modern platforms</td></tr>
   </tbody></table></div>
   <p>Generations are <b>not compatible with one another</b>: the key notch is in a different place. Desktops use long <b>DIMM</b> modules, laptops use short <b>SO-DIMM</b> modules.</p>
@@ -900,14 +900,14 @@ code{color:var(--accent)}
       w.querySelector('.m05-task').textContent=t.t; w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' pts'; out.textContent='Click the slots.'; }
     S.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on');});});
     w.querySelector('.m05-ck').addEventListener('click',function(){ var t=TK[ti],o=on(),a=o.filter(function(x){return x[0]==='A';}).length,b=o.length-a;
-      var mode=o.length===0?'modul yo‘q':(a&&b?(a===b?'dual-channel':'mixed (Flex) mode'):'single-channel');
+      var mode=o.length===0?'no module':(a&&b?(a===b?'dual-channel':'mixed (Flex) mode'):'single-channel');
       var ok,msg;
-      if(o.length!==t.n){ok=false;msg='Modullar soni '+t.n+' (currently'+o.length+').';}
+      if(o.length!==t.n){ok=false;msg='Number of modules '+t.n+' (currently'+o.length+').';}
       else if(t.n===1){ok=o[0]==='A2';msg=ok?'Correct: single-channel mode with one module is the norm in diagnostics.':'It may work, but many manuals recommend A2 for a single module.';}
       else if(t.n===4){ok=true;msg='All slots are filled: two channels, 2 modules per channel. Note: with 4 modules the maximum stable frequency is sometimes lower.';}
       else{ var best=o.sort().join()==='A2,B2'; ok=a===1&&b===1; msg=best?'Perfect: A2 + B2 — one per channel, as the manual recommends.':(ok?'Dual-channel mode works, but many boards recommend A2 + B2 for two modules (for signal quality).':'Both modules are on one channel — single-channel mode, lower bandwidth.'); }
       if(ok&&!done[ti]){done[ti]=1;got++;}
-      out.innerHTML=(ok?':ik-ok: ':':ik-yoq: ')+'<b>Rejim: '+mode+'.</b> '+msg;
+      out.innerHTML=(ok?':ik-ok: ':':ik-yoq: ')+'<b>Mode: '+mode+'.</b> '+msg;
       w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' pts';
       if(window.KG) window.KG.setScore('m05-ram',got,TK.length,'RAM slot puzzle'); });
     w.querySelector('.m05-nx').addEventListener('click',function(){ ti=(ti+1)%TK.length; load(); });
@@ -991,10 +991,10 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>A render farm</b>Hours of 100 % load — an AIO or a powerful tower cooler, clean filters and a temperature log are a must.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The thicker the thermal paste, the better the cooling.","a":false,"e":"Pasta faqat mikro-bo‘shliqlarni to‘ldirishi kerak; qalin qatlam issiqlik qarshiligini oshiradi."},
+  [{"s":"The thicker the thermal paste, the better the cooling.","a":false,"e":"The paste only needs to fill micro-gaps; a thick layer increases thermal resistance."},
    {"s":"Throttling is the processor’s self-protection mechanism.","a":true,"e":"The frequency drops when the temperature or power limit is reached."},
    {"s":"A DDR5 module can be installed in a DDR4 slot.","a":false,"e":"The key notch is different — they are not compatible."},
-   {"s":"If two modules are on different channels, dual-channel mode works.","a":true,"e":"Masalan, A2 + B2."},
+   {"s":"If two modules are on different channels, dual-channel mode works.","a":true,"e":"For example, A2 + B2."},
    {"s":"If the AIO pump stops, the temperature rises slowly and unnoticeably.","a":false,"e":"If the liquid does not circulate, heat does not reach the radiator — the temperature rises very quickly."},
    {"s":"A liquid metal thermal interface conducts electricity.","a":true,"e":"That is why working with it requires special care."}]
   </script></div>
@@ -1003,14 +1003,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
-  [{"q":"What does TDP mean?","o":["The rated heat output for the cooling system","The processor’s maximum frequency","Kesh hajmini","Uya turini"],"a":0,"e":"Thermal Design Power — in watts."},
-   {"q":"What does the processor do as it nears Tjmax?","o":["Lowers its frequency (throttling), and shuts down if exceeded","Chastotani oshiradi","Yadrolarni qo‘shadi","Keshni tozalaydi"],"a":0,"e":"A self-protection mechanism."},
-   {"q":"The role of thermal paste in the heat path:","o":["Fill the micro-gaps between the lid and the heatsink","Supply the processor with electricity","Ventilyatorni moylash","Radiatorni mahkamlash"],"a":0,"e":"Air conducts heat poorly — the paste squeezes it out."},
+  [{"q":"What does TDP mean?","o":["The rated heat output for the cooling system","The processor’s maximum frequency","The cache size","The slot type"],"a":0,"e":"Thermal Design Power — in watts."},
+   {"q":"What does the processor do as it nears Tjmax?","o":["Lowers its frequency (throttling), and shuts down if exceeded","Raises the frequency","Adds cores","Clears the cache"],"a":0,"e":"A self-protection mechanism."},
+   {"q":"The role of thermal paste in the heat path:","o":["Fill the micro-gaps between the lid and the heatsink","Supply the processor with electricity","Lubricating the fan","Mounting the heatsink"],"a":0,"e":"Air conducts heat poorly — the paste squeezes it out."},
    {"q":"The classic case airflow scheme:","o":["Intake front/bottom, exhaust rear/top","All fans blowing inward","All fans blowing outward","Only the side panel"],"a":0,"e":"Hot air rises — matches natural convection."},
-   {"q":"In a newly built computer the processor reaches the limit immediately under load. The most likely cause:","o":["The protective film on the cooler base was not removed, or there is no paste","The monitor resolution is high","Klaviatura simli","Disk to‘la"],"a":0,"e":"A classic assembly mistake."},
-   {"q":"Why is DRAM refreshed regularly?","o":["The charge in the capacitor slowly leaks away","Disk sekin","Protsessor qiziydi","To save power"],"a":0,"e":"Dynamic memory — the charge leaks away."},
-   {"q":"The nominal voltage of DDR4:","o":["1,2 V","1,5 V","3,3 V","12 V"],"a":0,"e":"DDR3 — 1.5 V, DDR4 — 1.2 V, DDR5 — 1.1 V."},
-   {"q":"The slots many manuals recommend for two modules (in the order A1, A2, B1, B2):","o":["A2 va B2","A1 va A2","B1 va B2","A1 va B1 faqat"],"a":0,"e":"One per channel, the slots farther from the processor."},
+   {"q":"In a newly built computer the processor reaches the limit immediately under load. The most likely cause:","o":["The protective film on the cooler base was not removed, or there is no paste","The monitor resolution is high","The keyboard is wired","The drive is full"],"a":0,"e":"A classic assembly mistake."},
+   {"q":"Why is DRAM refreshed regularly?","o":["The charge in the capacitor slowly leaks away","The disk is slow","The processor overheats","To save power"],"a":0,"e":"Dynamic memory — the charge leaks away."},
+   {"q":"The nominal voltage of DDR4:","o":["1.2 V","1,5 V","3,3 V","12 V"],"a":0,"e":"DDR3 — 1.5 V, DDR4 — 1.2 V, DDR5 — 1.1 V."},
+   {"q":"The slots many manuals recommend for two modules (in the order A1, A2, B1, B2):","o":["A2 and B2","A1 and A2","B1 and B2","A1 and B1 only"],"a":0,"e":"One per channel, the slots farther from the processor."},
    {"q":"The most suitable tool for a deep RAM check:","o":["MemTest86","CrystalDiskMark","Paint","ping"],"a":0,"e":"It boots outside the OS and checks the memory thoroughly."},
    {"q":"On an idle computer the processor load and temperature are high. The first step:","o":["Check processes in Task Manager","Replace the thermal paste right away","Buy a new cooler","Remove the RAM"],"a":0,"e":"First rule out a software load (a hidden process, malware)."}]
   </script></div>
@@ -1262,7 +1262,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

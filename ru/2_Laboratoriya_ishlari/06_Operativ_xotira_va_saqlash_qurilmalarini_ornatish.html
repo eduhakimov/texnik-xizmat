@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"DIMM и SO-DIMM","d":"DIMM - модуль настольного компьютера (длинный). SO-DIMM - модуль ноутбука и мини-компьютера (короткий). Они не входят в слот друг друга."},
-   {"t":"Kontaktlar soni","d":"SO-DIMM: DDR3 204, DDR4 260, DDR5 262. количество контактов в DDR4 и DDR5 одинаковое, но разное место пересечения."},
-   {"t":"Kesik (notch)","d":"Модуль - это отверстие в ряду контактов. В каждом поколении не фиксируется в слоте неправильного типа в другом месте."},
-   {"t":"PMIC","d":"Микросхема управления питанием в модуле DDR5: напряжение стабилизируется самим модулем (в DDR4 это было задачей материнской платы)."},
-   {"t":"Данные SATA и мощность SATA","d":"Диск соединяется двумя кабелями: 7-контактным кабелем данных (к материнской плате) и 15-контактным кабелью питания (от источника питания)."},
-   {"t":"M.2 kalitlari","d":"M kaliti — NVMe (PCIe x4) va ba’zi SATA SSD lar; B+M kaliti — odatda SATA M.2 SSD. Slot qo‘llab-quvvatlaydigan protokolni qo‘llanmadan tekshiring."},
-   {"t":"Form-faktor 2280","d":"M.2 o‘lchami: eni 22 mm, uzunligi 80 mm. Boshqalari: 2230, 2242, 22110."},
-   {"t":"Инициализация диска","d":"Записать таблицу разделов на новый диск. Не инициализированный в дисковом менеджменте и не показан в Explorer"},
-   {"t":"GPT и MBR","d":"Типы таблиц разделов. GPT современный (UEFI, диски больше 2 ТиБ, много разделов). MBR старый (Legacy BIOS до 2 ТиБ)."},
-   {"t":"GB и GiB","d":"GB = 10⁹ bayt (ishlab chiqaruvchi), GiB = 2³⁰ bayt (Windows hisobi). Shuning uchun 1 TB disk Windows’da ~931 «GB» bo‘lib ko‘rinadi."}
+   {"t":"DIMM и SO-DIMM","d":"DIMM — модуль настольного компьютера (длинный). SO-DIMM — модуль ноутбука и мини-ПК (короткий). В чужие слоты они не входят."},
+   {"t":"Число контактов","d":"DIMM: DDR3 — 240, DDR4 — 288, DDR5 — 288. SO-DIMM: DDR3 — 204, DDR4 — 260, DDR5 — 262. У DDR4 и DDR5 число контактов одинаковое, но вырез в разных местах."},
+   {"t":"Вырез (notch)","d":"Вырез в ряду контактов модуля. В каждом поколении в другом месте — неподходящий тип физически не войдёт в слот."},
+   {"t":"PMIC","d":"Микросхема управления питанием на модуле DDR5: напряжение стабилизирует сам модуль (в DDR4 это делала материнская плата)."},
+   {"t":"SATA данные и SATA питание","d":"Диск подключается двумя кабелями: 7-pin кабель данных (к плате) и 15-pin кабель питания (от блока питания). У обоих ключ в форме «L»."},
+   {"t":"Ключи M.2","d":"Ключ M — NVMe (PCIe x4) и некоторые SATA SSD; ключ B+M — обычно SATA M.2 SSD. Проверьте по руководству, какой протокол поддерживает слот."},
+   {"t":"Форм-фактор 2280","d":"Размер M.2: ширина 22 мм, длина 80 мм. Другие: 2230, 2242, 22110."},
+   {"t":"Инициализация диска (Initialize)","d":"Запись таблицы разделов на новый диск. Без этого диск в Disk Management отображается как «Not Initialized», а в Проводнике не виден вовсе."},
+   {"t":"GPT и MBR","d":"Типы таблиц разделов. GPT — современная (UEFI, диски больше 2 ТиБ, много разделов). MBR — старая (Legacy BIOS, до 2 ТиБ)."},
+   {"t":"ГБ и ГиБ","d":"GB = 10⁹ байт (производитель), GiB = 2³⁰ байт (так считает Windows). Поэтому диск 1 ТБ в Windows виден как ~931 «ГБ»."}
   ]
   </script></div>
 </section>
@@ -716,10 +716,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>В части ноутбуков оперативная память <b>припаяна</b> к плате (soldered) и не заменяется; в некоторых остаётся один свободный слот. Перед апгрейдом проверьте сервисное руководство или характеристики модели ноутбука.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"У модулей DIMM DDR4 и DDR5 одинаковое количество контактов, поэтому они используются взаимозаменяемо.","a":false,"e":"Количество контактов одинаковое (288), однако разрыв и электрические требования не входят в слот DDR4 другого модуля DDR5."},
-   {"s":"Для работы SATA-диска нужны два кабеля: для передачи данных и питания.","a":true,"e":"Данные - на материнскую плату, мощность - на ПЭС."},
-   {"s":"Если вновь установленный SSD не отображается в Explorer, то он может быть поврежден.","a":false,"e":"Возможно, диск еще не запущен и нет раздела. Посмотрите в \"Управлении дисками\"."},
-   {"s":"Если установить два модуля с разной частотой, они обычно будут работать на меньшей из них.","a":true,"e":"Контроллер памяти выбирает один режим для всех модулей."}]
+  [{"s":"У модулей DIMM DDR4 и DDR5 одинаковое число контактов, поэтому они взаимозаменяемы.","a":false,"e":"Число контактов одинаковое (288), но вырез и электрические требования другие — модуль DDR5 не войдёт в слот DDR4."},
+   {"s":"Для работы SATA-диска нужны два кабеля: данных и питания.","a":true,"e":"Данные — к плате, питание — к блоку питания."},
+   {"s":"Если новый SSD не виден в Проводнике, он точно неисправен.","a":false,"e":"Чаще всего диск ещё не инициализирован и без раздела. Проверьте в Disk Management."},
+   {"s":"Если стоят два модуля с разной частотой, они обычно работают на частоте более медленного.","a":true,"e":"Контроллер памяти выбирает один режим для всех модулей."}]
   </script></div>
 </section>
 
@@ -793,10 +793,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат установки"><script type="application/json">
-  [{"t":"Две разные частоты","task":"<p>Компьютер имеет 8 GB DDR4-3200. дополнительно установлено 8 GB DDR4-2666 (на B2).</p>","predict":{"q":"Natija?","o":["Ikkalasi 3200 da","Оба они обычно работают на 2666 (или ниже)","Kompyuter yonmaydi","Показывать только 8 ГБ"],"a":1},"result":"Общая частота вторая","why":"Контроллер выбирает один режим для всех модулей адаптируется к наиболее слабому модулю.","more":"Поэтому рекомендуется приобрести пакет, соответствующий существующему модулю (или тот же набор)."},
-   {"t":"Новый SSD не показан","task":"<p>M.2 SSD o‘rnatildi, BIOS uni ko‘rsatadi, Explorer’da esa yangi disk yo‘q.</p>","predict":{"q":"Что нужно делать?","o":["Восстановление SSD","Запустить в GPT и создать раздел","Обновление BIOS","Drayverni o‘chirish"],"a":1},"result":"Необходимо подготовить диск","why":"На новом диске нет таблицы разделов и файловой системы Explorer показывает только отделы с указанными буквами.","more":"BIOS показывает , что означает аппаратное подключение."},
-   {"t":"HDD без кабеля питания","task":"<p>К 3,5′′ HDD подключен только SATA-кабель данных.</p>","predict":{"q":"Будет ли диск отображаться в BIOS","o":["Да, достаточно кабеля передачи данных","Нет диск без питания, не вращается","Да, но медленно","Faqat Windows’da"],"a":1},"result":"Ko‘rinmaydi","why":"SATA ma’lumot kabeli quvvat uzatmaydi; disk elektronikasi va dvigateli PSU dan quvvat oladi.","more":"Оба кабеля обязательны."},
-   {"t":"1 TB = ?","task":"<p>Производитель: 1 ТБ (1012 байт). Windows показывает объем, разделенный на 230, как GB.</p>","predict":{"q":"Сколько покажет Explorer (приблизительно)?","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"Объем не потерян , только единица измерения другая."}]
+  [{"t":"Две разные частоты","task":"<p>В компьютере 8 ГБ DDR4-3200. Добавили 8 ГБ DDR4-2666 (в B2).</p>","predict":{"q":"Результат?","o":["Обе на 3200","Оба обычно работают на 2666 (или ниже)","Компьютер не запускается","Видно только 8 ГБ"],"a":1},"result":"Общая частота — по более медленному","why":"Контроллер выбирает один режим для всех модулей — подстраивается под самый «слабый».","more":"Поэтому при апгрейде советуют брать модуль под уже имеющийся (или одинаковый комплект)."},
+   {"t":"Новый SSD не виден","task":"<p>Установили M.2 SSD, BIOS его показывает, а в Проводнике нового диска нет.</p>","predict":{"q":"Что нужно делать?","o":["Вернуть SSD","Инициализировать в Disk Management (GPT) и создать раздел","Обновить BIOS","Удалить драйвер"],"a":1},"result":"Диск нужно подготовить","why":"На новом диске нет таблицы разделов и файловой системы — Проводник показывает только разделы с буквой.","more":"BIOS его показывает — значит, аппаратно подключено правильно."},
+   {"t":"HDD без кабеля питания","task":"<p>К 3,5″ HDD подключили только SATA-кабель данных.</p>","predict":{"q":"Виден ли диск в BIOS?","o":["Да, кабеля данных достаточно","Нет — диск без питания и не вращается","Да, но медленно","Только в Windows"],"a":1},"result":"Не отображается","why":"Кабель данных SATA не передаёт питание; электроника и двигатель диска питаются от блока питания.","more":"Оба кабеля обязательны."},
+   {"t":"1 TB = ?","task":"<p>Производитель: 1 ТБ (10¹² байт). Windows делит объём на 2³⁰ и показывает как «ГБ».</p>","predict":{"q":"Сколько покажет Проводник (примерно)?","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"Объём не пропал — отличается только единица измерения."}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
 
   <h3>Задание 4. Порядок замены SO-DIMM в ноутбуке</h3>
   <div class="w-order" data-title="Правильный порядок"><script type="application/json">
-  ["Полное отключение ноутбука и разъединение зарядного устройства","Открытие крышки с помощью пластикового открывателя","Отключение аккумуляторного разъема (по инструкции сервиса)","Переместить резьбу в сторону и вытащить старый модуль","Вставьте новый модуль по сечению 3045° и нажмите, пока крепежи не разорвутся","Подключить аккумулятор и закрыть крышку","Запись и проверка объема, скорости и ПОДВИЖЕННОСТИ в Менеджере задач"]
+  ["Полностью выключить ноутбук и отсоединить зарядное устройство","Выкрутить винты нижней крышки и открыть её пластиковой лопаткой","Отключить разъём батареи (по сервисному руководству)","Развести защёлки в стороны и вынуть старый модуль","Вставить новый модуль по вырезу под 30–45° и прижать до щелчка защёлок","Подключить батарею и закрыть крышку","Включить и проверить в Task Manager объём, скорость и SODIMM"]
   </script></div>
 
   <h3>Задание 5. Порядок установки 2,5″ SSD</h3>
   <div class="w-order" data-title="Настольный компьютер"><script type="application/json">
-  ["Выключить компьютер, отключиться и надеть ремень","Закрепление SSD на 2,5′′ (или адаптерную коробку) 4 винтами","Подключить кабель данных SATA к порту SATA на SSD и материнскую плату","Подключение кабеля питания SATA от PSU к SSD","Включить компьютер и проверить диск в BIOS","Создать раздел GPT и NTFS с помощью управления дисками в Windows"]
+  ["Выключить компьютер, отсоединить от сети и надеть браслет","Закрепить SSD в отсеке 2,5″ (или салазках адаптера) 4 винтами","Подключить SATA-кабель данных к SSD и порту SATA платы","Подключить к SSD кабель питания SATA от блока питания","Включить компьютер и проверить диск в BIOS","В Windows через Disk Management создать GPT и раздел NTFS"]
   </script></div>
 
   <h3>Задание 6. Разъём и назначение</h3>
   <div class="w-match" data-title="Сопоставьте"><script type="application/json">
-  [["SATA 7-pin","Кабель данных диска на материнскую плату"],["SATA 15-pin","Дисковый кабель питания от ПСУ"],["M.2 M kaliti","SSD NVMe (PCIe x4)"],["M.2 B+M kaliti","Odatda SATA M.2 SSD"],["SO-DIMM 262-pin","Модуль ноутбука DDR5"],["DIMM с пин-кодом 288, PMIC","Настольный компьютер модуль DDR5"]]
+  [["SATA 7-pin","Кабель данных диска — к плате"],["SATA 15-pin","Кабель питания диска — от блока питания"],["Ключ M.2 M","NVMe SSD (PCIe x4)"],["Ключ M.2 B+M","Обычно SATA M.2 SSD"],["SO-DIMM 262-pin","Модуль DDR5 для ноутбука"],["DIMM 288-pin, с PMIC","Модуль DDR5 настольного компьютера"]]
   </script></div>
 
   <h3>Задание 7. Ситуации</h3>
   <div class="w-quiz" data-title="5 ситуаций"><script type="application/json">
-  [{"q":"После ввода новой оперативной памяти монитор темнеет на 30/60 секунд, а затем загружается как обычно.","o":["Память training (первая настройка) normal","Videokarta kuygan","BIOS buzildi","Disk nosoz"],"a":0,"e":"На системах DDR4/DDR5 первая загрузка в новой конфигурации может быть длиннее."},
-   {"q":"Task Manager: Slots used: 1 of 2, но установлены два модуля. Почему?","o":["Один из модулей не установлен до конца или поврежден","Windows litsenziyasi","Videokarta xotirasi","Disk to‘lgan"],"a":0,"e":"Modulni qayta o‘rnating; muammo qolsa — modulni alohida sinang."},
-   {"q":"Какая таблица разделов для 3 ТБ жесткого диска?","o":["GPT","MBR","Farqi yo‘q","FAT32"],"a":0,"e":"MBR не может полностью использовать объем больше 2 ТиБ."},
-   {"q":"В Disk Management есть два диска Unallocated: Диск 0 (существующий C) и Диск 1 (новый). Какой из них будет отформатирован?","o":["Проверить только новый диск 1 , модель и размер","Disk 0","Ikkalasi","Hech biri"],"a":0,"e":"Система не поддерживает диски и диски с данными."},
-   {"q":"В слот ноутбука не входит DDR4 SO-DIMM, старый модуль был DDR5 SO-DIMM.","o":["Покупка SO-DIMM DDR5","Нажимать силой","Kesikni egovlash","Slotni kesish"],"a":0,"e":"Поколения не совпадают разрез в другом месте."}]
+  [{"q":"После установки новой ОЗУ монитор 30–60 секунд был тёмным, потом всё загрузилось нормально. Что это?","o":["«Тренировка» памяти (первая подстройка) — норма","Видеокарта сгорела","BIOS повреждён","Неисправный диск"],"a":0,"e":"В системах DDR4/DDR5 первый запуск с новой конфигурацией может быть дольше."},
+   {"q":"Task Manager: «Slots used: 1 of 2», а модулей установлено два. Причина?","o":["Один модуль вставлен не до конца или неисправен","Лицензия Windows","Память видеокарты","Диск переполнен"],"a":0,"e":"Переустановите модуль; если проблема останется — проверьте его отдельно."},
+   {"q":"Какая таблица разделов для HDD 3 ТБ?","o":["GPT","MBR","Нет разницы","FAT32"],"a":0,"e":"MBR не может полностью использовать объём больше 2 ТиБ."},
+   {"q":"В Disk Management два диска с «Unallocated»: Disk 0 (есть C:) и Disk 1 (новый). Какой форматировать?","o":["Только новый Disk 1, проверив модель и объём","Disk 0","Оба","Ни один из них"],"a":0,"e":"Системный диск и диски с данными не трогают."},
+   {"q":"В слот ноутбука не входит DDR4 SO-DIMM, старый модуль был DDR5 SO-DIMM. Что делать?","o":["Купить DDR5 SO-DIMM","Надавить с силой","Подпилить вырез","Подрезать слот"],"a":0,"e":"Поколения несовместимы — вырез в другом месте."}]
   </script></div>
 
   <h3>Задание 8. Работа на настоящем стенде</h3>
@@ -916,27 +916,27 @@ code{color:var(--accent)}
       if(M.pmic) gm.appendChild(sv('rect',{x:x0+M.len/2-14,y:52,width:28,height:14,rx:2,fill:'#F59E0B'}));
       gm.appendChild(sv('rect',{x:x0+4,y:70,width:M.len-8,height:10,fill:'#FACC15'}));
       var kx=x0+M.len*M.k; gm.appendChild(sv('rect',{x:kx-4,y:68,width:8,height:14,fill:'#0B1020'}));
-      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Фира Код, монокосмическое','font-size':'10',fill:'#E5E7EB'}); t.textContent='Modul: '+M.n+(M.pmic?' (PMIC — sariq)':''); gm.appendChild(t);
+      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='Модуль: '+M.n+(M.pmic?' (PMIC — жёлтый)':''); gm.appendChild(t);
       var sx0=(520-S.len)/2; gs.appendChild(sv('rect',{x:sx0-8,y:96,width:S.len+16,height:34,rx:4,fill:'#1F2937',stroke:'#9CA3AF'}));
       gs.appendChild(sv('rect',{x:sx0,y:100,width:S.len,height:10,fill:'#374151'}));
       var bx=sx0+S.len*S.k; gs.appendChild(sv('rect',{x:bx-3,y:96,width:6,height:16,fill:'#F87171'}));
-      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Фира Код, монокосмическое','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (bo‘rtiq — qizil)'; gs.appendChild(t2);
+      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (выступ — красный)'; gs.appendChild(t2);
       var same=ss.value===ms.value, sizeOk=(S.len===M.len);
-      ver.innerHTML=same?':ik-ok: Mos keladi: kesik bo‘rtiq ustiga tushadi, uzunlik bir xil. Ikkala chetidan bosing — qulflar yopiladi.':(!sizeOk?':ik-xato: Mos emas: uzunligi boshqa ('+(M.len>S.len?'В слот ноутбука DIMM':'В слот настольного компьютера SO-DIMM')+' to‘g‘ri kelmaydi).':':ik-xato: Mos emas: kesik bo‘rtiqqa to‘g‘ri kelmaydi — boshqa avlod. Kuch ishlatmang!');
+      ver.innerHTML=same?':ik-ok: Подходит: вырез садится на выступ, длина совпадает. Нажмите с обоих концов — фиксаторы закроются.':(!sizeOk?':ik-xato: Не подходит: другая длина ('+(M.len>S.len?'DIMM в слот ноутбука':'SO-DIMM в слот настольного ПК')+' не подходит).':':ik-xato: Не подходит: вырез не совпадает с выступом — другое поколение. Не применяйте силу!');
     }
     ss.addEventListener('change',draw); ms.addEventListener('change',draw); draw();
     var FQ=[
-      {q:"DDR5 DIMM → материнская плата с слотом DDR4",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"Ноутбук со слотом DDR4 SO-DIMM → DDR4 SO- DIMM",o:["Mos","Mos emas"],a:"Mos"},
-      {q:"Слот DDR3 DIMM → DDR4",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"Количество контактов DDR5 SO-DIMM",o:["204","260","262","288"],a:"262"},
-      {q:"В каком поколении находится модуль управления напряжением (PMIC)?",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
+      {q:"DDR5 DIMM → плата со слотами DDR4",o:["Mos","Не подходит"],a:"Не подходит"},
+      {q:"DDR4 SO-DIMM → ноутбук со слотами DDR4 SO-DIMM",o:["Mos","Не подходит"],a:"Mos"},
+      {q:"DDR3 DIMM → слот DDR4",o:["Mos","Не подходит"],a:"Не подходит"},
+      {q:"Число контактов DDR5 SO-DIMM",o:["204","260","262","288"],a:"262"},
+      {q:"В каком поколении управление напряжением (PMIC) на самом модуле?",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
       {q:"Стандартное напряжение DDR4",o:["1,5 V","1,35 V","1,2 V","1,1 V"],a:"1,2 V"}
     ];
     var fq=fit.querySelector('.a06-qs'), ffb=fit.querySelector('.a06-ffb'), fr=[];
-    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
+    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— выберите —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
     fit.querySelector('.a06-fchk').addEventListener('click',function(){ var g=0; fr.forEach(function(x){ var ok=x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: Hammasi to‘g‘ri!':':ik-xato: To‘g‘ri: '+g+' / '+FQ.length+'. 6.1-jadvalga qarang.'; score('a06-fit',g,FQ.length,'Xotira mosligi'); });
+      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: Всё верно!':':ik-xato: Правильно: '+g+' / '+FQ.length+'. См. таблицу 6.1.'; score('a06-fit',g,FQ.length,'Совместимость памяти'); });
   }
   /* ---------- Disk Management simulyatori ---------- */
   var dm=document.getElementById('a06-dm');
@@ -944,13 +944,13 @@ code{color:var(--accent)}
     var vol=dm.querySelector('.a06-vol'), dk=dm.querySelector('.a06-disks'), menu=dm.querySelector('.a06-menu'), log=dm.querySelector('.a06-log'), dst=dm.querySelector('.a06-dst');
     var st, err;
     function reset(){ st={init:null,vol:false,letter:null,fs:null,label:''}; err=0; render(); log.innerHTML='Выберите диск.'; menu.className='a06-menu'; }
-    function upd(){ dst.textContent='Xatolar: '+err; }
+    function upd(){ dst.textContent='Ошибки: '+err; }
     function bad(m){ err++; upd(); log.innerHTML=':ik-xato: '+m; }
     function render(){
-      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'Yangi tom')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Базовый раздел данных)':'');
+      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'Новый том')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Basic Data Partition)':'');
       dk.innerHTML='';
-      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Диск 0</b><br>Basic<br>476,92 ГБ<br>Онлайн</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 МБ<br>EFI</div><div class="a06-pt" data-d="0c"><b>(С:)</b><br>476,82 ГБ NTFS<br>Здоровый (Boot)</div></div>');
-      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'Yangi tom')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
+      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Disk 0</b><br>Basic<br>476,92 GB<br>Online</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB<br>EFI</div><div class="a06-pt" data-d="0c"><b>(C:)</b><br>476,82 GB NTFS<br>Healthy (Boot)</div></div>');
+      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'Новый том')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
       dk.appendChild(d0); dk.appendChild(d1);
       [].forEach.call(dk.querySelectorAll('[data-d]'),function(x){ x.addEventListener('click',function(){ open(x.dataset.d); }); });
       upd();
@@ -958,37 +958,37 @@ code{color:var(--accent)}
     function btn(t,f){ var b=el('button','',t); b.type='button'; b.addEventListener('click',f); menu.appendChild(b); return b; }
     function open(d){
       menu.innerHTML=''; menu.className='a06-menu on';
-      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Диск 0</b> системный диск (C:)')); btn('Format…',function(){ bad('Это <b>системный диск</b> (C:, Boot). Форматирование удалит Windows и все данные! Новый диск Диск 1 (931,51 ГБ, не инициализированный).'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('Невозможно удалить системный раздел и это опасно. Попробуйте работать с диском 1.'); menu.className='a06-menu'; }); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Disk 0</b> — системный диск (C:)')); btn('Format…',function(){ bad('Это <b>системный диск</b> (C:, Boot). Форматирование удалит Windows и все данные! Новый диск — Disk 1 (931,51 ГБ, Not Initialized).'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('Удалить системный раздел нельзя и опасно. Работайте с Disk 1.'); menu.className='a06-menu'; }); btn('Отмена',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1'){
         menu.appendChild(el('div','','<b>Disk 1</b>'));
-        if(!st.init){ var lb=el('label','','Bo‘limlar jadvali: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
-          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: Disk MBR bilan ishga tushirildi. 1 TB uchun ishlaydi, lekin zamonaviy UEFI tizimlarda <b>GPT</b> tavsiya etiladi (bu xato hisoblanadi). «↻ Qaytadan» bilan GPT ni sinang.'; err++; } else log.innerHTML=':ik-ok: Disk 1 GPT bilan ishga tushirildi: endi «Basic, Online». Keyingi qadam — «Unallocated» maydonida yangi tom.'; menu.className='a06-menu'; render(); }); }
+        if(!st.init){ var lb=el('label','','Таблица разделов: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
+          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: Диск инициализирован как MBR. Для 1 ТБ это работает, но на современных UEFI-системах рекомендуется <b>GPT</b> (это считается ошибкой). Нажмите «↻ Заново» и попробуйте GPT.'; err++; } else log.innerHTML=':ik-ok: Disk 1 инициализирован как GPT: теперь «Basic, Online». Следующий шаг — новый том в области «Unallocated».'; menu.className='a06-menu'; render(); }); }
         else btn('Properties',function(){ log.innerHTML='Disk 1: Basic, '+st.init+', 931,51 GB.'; menu.className='a06-menu'; });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('Отмена',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1u'){
         menu.appendChild(el('div','','<b>Unallocated, 931,51 GB</b>'));
         btn('New Simple Volume…',function(){
-          if(!st.init){ bad('Диск ещё не запущен Нажмите имя диска 1 <b>Инициализировать диск</b> Сделайте это.'); menu.className='a06-menu'; return; }
-          menu.innerHTML='<div><b>Мастер объема New Simple</b></div>';
-          var a=el('label','','Hajm (MB): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
-          var b=el('label','','Harf: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
-          var c=el('label','','Fayl tizimi: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
-          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Malumotlar'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
-          var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' Выполнить быстрый формат')); menu.appendChild(f);
+          if(!st.init){ bad('Диск ещё не инициализирован — сначала нажмите на имя Disk 1 и выполните <b>Initialize Disk</b>.'); menu.className='a06-menu'; return; }
+          menu.innerHTML='<div><b>New Simple Volume Wizard</b></div>';
+          var a=el('label','','Объём (МБ): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
+          var b=el('label','','Буква: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
+          var c=el('label','','Файловая система: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
+          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Данные'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
+          var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' Perform a quick format')); menu.appendChild(f);
           menu.appendChild(el('br'));
           btn('Finish',function(){
-            if(lt.value==='C'){ bad('C: выберите другую букву в разделе системных букв.'); return; }
-            if(fs.value==='FAT32'){ bad('FAT32 не может хранить файл размером более 4 ГБ, и Windows Disk Management не поддерживает его для дисков с объемом больше 32 ГБ. Для внутреннего диска <b>NTFS</b>.'); return; }
-            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT — fleshka va tashqi disklar uchun qulay, lekin ichki Windows diskida ruxsatlar va jurnal yo‘q. NTFS tanlang.'; err++; upd(); return; }
-            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Diskning bir qismi «Unallocated» qolardi. Mijoz bitta to‘liq bo‘lim so‘ragan — maksimal hajmni qoldiring.'; err++; upd(); return; }
+            if(lt.value==='C'){ bad('Буква C: занята системным разделом — выберите другую.'); return; }
+            if(fs.value==='FAT32'){ bad('FAT32 не может хранить файл больше 4 ГБ, а Disk Management в Windows не предлагает её для томов больше 32 ГБ. Для внутреннего диска — <b>NTFS</b>.'); return; }
+            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT удобна для флешек и внешних дисков, но на внутреннем диске Windows у неё нет прав доступа и журнала. Выберите NTFS.'; err++; upd(); return; }
+            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Часть диска осталась бы «Unallocated». Клиент просил один полный раздел — оставьте максимальный размер.'; err++; upd(); return; }
             st.vol=true; st.letter=lt.value; st.fs=fs.value; st.label=nm.value; render(); menu.className='a06-menu';
-            log.innerHTML=':ik-kubok: Tayyor! ('+st.letter+':) NTFS, 931,51 GB — Explorer’da ko‘rinadi. Xatolar: <b>'+err+'</b>.'+(q.checked?'':' (To‘liq formatlash uzoq davom etardi; yangi SSD uchun tezkor formatlash yetarli.)');
-            score('a06-dm',Math.max(0,4-err),4,'Симулятор управления дисками');
+            log.innerHTML=':ik-kubok: Готово! ('+st.letter+':) NTFS, 931,51 ГБ — виден в Проводнике. Ошибок: <b>'+err+'</b>.'+(q.checked?'':' (Полное форматирование заняло бы много времени; для нового SSD достаточно быстрого.)');
+            score('a06-dm',Math.max(0,4-err),4,'Симулятор Disk Management');
           });
-          btn('Bekor qilish',function(){ menu.className='a06-menu'; });
+          btn('Отмена',function(){ menu.className='a06-menu'; });
         });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
-      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — tayyor tom')); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('Отмена',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — том готов')); btn('Отмена',function(){ menu.className='a06-menu'; }); return; }
       if(d==='0p'||d==='0c'){ open('0'); }
     }
     dm.querySelector('.a06-drst').addEventListener('click',reset); reset();
@@ -996,28 +996,28 @@ code{color:var(--accent)}
   /* ---------- GiB kalkulyatori ---------- */
   var gw=document.getElementById('a06-gib');
   if(gw){
-    var GQ=[{q:"Сколько GB в Windows на 480 ГБ SSD? (на точность 1 квадрата)",a:447.0,tol:0.15},{q:"Сколько GB в Windows на 2 ТБ жестких дисках? (полное число)",a:1863,tol:1},{q:"Сколько ГБ по производителю SSD, показанных в Windows 238,47 GB? (полное число)",a:256,tol:1},{q:"Сколько процентов на 1 ТБ дискета, кажется, пропало? (1 комната)",a:6.9,tol:0.15}];
+    var GQ=[{q:"Сколько «ГБ» покажет Windows для SSD 480 ГБ? (с точностью до 1 знака)",a:447.0,tol:0.15},{q:"Сколько «ГБ» покажет Windows для HDD 2 ТБ? (целое число)",a:1863,tol:1},{q:"В Windows SSD виден как 238,47 ГБ. Сколько ГБ по производителю? (целое число)",a:256,tol:1},{q:"Сколько процентов на диске 1 ТБ как будто «пропадает»? (1 знак)",a:6.9,tol:0.15}];
     var gq=gw.querySelector('.a06-gq'), gfb=gw.querySelector('.a06-gfb'), gr=[];
-    gq.appendChild(el('p','','Formula: <code>GiB = bayt / 1 073 741 824</code>, ishlab chiqaruvchi <code>GB = 10⁹ bayt</code>. Ya’ni GiB ≈ GB × 0,9313.'));
+    gq.appendChild(el('p','','Формула: <code>GiB = байты / 1 073 741 824</code>, у производителя <code>GB = 10⁹ байт</code>. То есть GiB ≈ GB × 0,9313.'));
     GQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); gq.appendChild(r); gr.push([r,inp,d]); });
     gw.querySelector('.a06-gchk').addEventListener('click',function(){ var g=0; gr.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: To‘g‘ri! 480 GB → 447,0; 2 TB → 1862,6; 256 GB → 238,4; farq ≈ 6,9%.':':ik-xato: To‘g‘ri: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB и GiB'); });
+      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: Верно! 480 ГБ → 447,0; 2 ТБ → 1862,6; 256 ГБ → 238,4; разница ≈ 6,9%.':':ik-xato: Правильно: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'ГБ и ГиБ'); });
   }
   /* ---------- Boss ---------- */
   var BQ=[
-    {q:"Какой модуль памяти вы покупаете?",o:["8 GB DDR4-3200 CL16 (то же , что и нынешний)","8 GB DDR5-5600","8 GB DDR4-2666","8 ГБ DDR4 SO-DIMM 3200"],a:0,e:"Одинаковые типы и параметры сохраняются в Dual Mode и 3200."},
-    {q:"В какой слот новый модуль?",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","Заменить слотом #2"],a:0,e:"Существующая модель A2 имеет пару в B2."},
-    {q:"Какой SSD для системного диска?",o:["M.2 NVMe 2280 (PCIe 3.0 yoki 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","Ikkinchi HDD"],a:0,e:"Slot faqat NVMe — SATA M.2 tanilmaydi; NVMe eng tez. Gen4 SSD ham ishlaydi, faqat Gen3 tezligida."},
-    {q:"Таблица разделов на новом диске?",o:["GPT","MBR"],a:0,e:"Для UEFI и современных дисков."},
-    {q:"Какой осмотр после работы является обязательным?",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 MHz; BIOS va Disk Management’da SSD","Показывать только при запуске компьютера","Только обновление Windows","Форматировать только жесткий диск"],a:0,e:"Правило сервиса измерение и подтверждение результата."}
+    {q:"Какой модуль памяти купите?",o:["8 ГБ DDR4-3200 CL16 (как имеющийся)","8 GB DDR5-5600","8 GB DDR4-2666","8 ГБ DDR4 SO-DIMM 3200"],a:0,e:"Тот же тип и параметры — режим Dual и 3200 сохраняются."},
+    {q:"В какой слот ставить новый модуль?",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","Поменяв местами со Slot #2"],a:0,e:"Имеющийся модуль в A2 — его пара B2."},
+    {q:"Какой SSD для системного диска?",o:["M.2 NVMe 2280 (PCIe 3.0 или 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","Второй HDD"],a:0,e:"Слот только NVMe — SATA M.2 не определится; NVMe самый быстрый. SSD Gen4 тоже заработает, только на скорости Gen3."},
+    {q:"Таблица разделов на новом диске?",o:["GPT","MBR"],a:0,e:"Для UEFI-системы и современных дисков."},
+    {q:"Какая проверка обязательна после работы?",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 МГц; SSD в BIOS и Disk Management","Лишь убедиться, что компьютер включается","Только обновление Windows","Только форматирование HDD"],a:0,e:"Подтверждать результат измерением — правило сервиса."}
   ];
   var bw=document.getElementById('a06-boss');
   if(bw){
     var bq=bw.querySelector('.a06-bq'), bfb=bw.querySelector('.a06-bfb'), br=[];
-    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— tanlang —'; op0.value=''; s.appendChild(op0);
+    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— выберите —'; op0.value=''; s.appendChild(op0);
       d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; s.appendChild(op); }); r.appendChild(s); bq.appendChild(r); br.push([r,s,d]); });
     bw.querySelector('.a06-bchk').addEventListener('click',function(){ var g=0, m=[]; br.forEach(function(x,i){ var ok=x[1].value!==''&&+x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else m.push((i+1)+') '+x[2].o[x[2].a]+' — '+x[2].e); });
-      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: Loyiha mukammal: 16 GB Dual, NVMe tizim diski, eski HDD — arxiv. Mijoz kompyuteri soniyalarda yuklanadi.':':ik-xato: To‘g‘ri: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'Босс: проект обновления'); });
+      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: Проект идеален: 16 ГБ Dual, системный диск NVMe, старый HDD — архив. Компьютер клиента загружается за секунды.':':ik-xato: Правильно: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'Босс: проект апгрейда'); });
   }
 })();
 </script>
@@ -1026,11 +1026,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Как называется модуль памяти ноутбука?","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM короткий модуль."},
-   {"q":"Сколько кабелей подключается к SATA-диску?","o":["2 штуки: данные и мощность","1 ta","3 ta","Kabelsiz"],"a":0,"e":"7-пинные данные + 15-пинная мощность."},
-   {"q":"Новый диск не инициализирован в управлении дисками. Первое действие?","o":["Инициализация диска (GPT)","Format","Delete Volume","Изменить букву диска"],"a":0,"e":"Сначала таблица разделов, потом крыша."},
-   {"q":"Рекомендуемые слоты для двух модулей (на нескольких пластинах)?","o":["A2 va B2","A1 va A2","B1 va B2","Istalgan ikkitasi"],"a":0,"e":"Двойной режим на разных каналах."},
-   {"q":"Сколько примерно занимает 2 ТБ диск в Windows?","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
+  [{"q":"Как называется модуль памяти ноутбука?","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM — короткий модуль."},
+   {"q":"Сколько кабелей подключают к SATA-диску?","o":["2: данных и питания","1 ta","3 ta","Без кабелей"],"a":0,"e":"7-pin данных + 15-pin питания."},
+   {"q":"Новый диск в Disk Management «Not Initialized». Первое действие?","o":["Initialize Disk (GPT)","Формат","Delete Volume","Change Drive Letter"],"a":0,"e":"Сначала таблица разделов, затем том."},
+   {"q":"Рекомендуемые слоты для двух модулей (на многих платах)?","o":["A2 и B2","A1 и A2","B1 и B2","Любые два"],"a":0,"e":"В разных каналах — режим Dual."},
+   {"q":"Сколько примерно покажет Windows для диска 2 ТБ?","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
   </script></div>
 </section>
 
@@ -1053,18 +1053,18 @@ code{color:var(--accent)}
   <h2>Самостоятельная работа</h2>
   <p>Темы самостоятельной работы из программы дисциплины: <b>«Типы RAM: DDR3, DDR4 и DDR5»</b> (2 часа) и <b>«Интерфейс M.2 и технология NVMe»</b> (2 часа). По своему варианту подготовьте аналитическую работу на 3–4 страницы, сравнительную таблицу и практическую часть.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["DDR3, DDR4, DDR5: напряжение, частота, контакты, разрыв, PMIC сравнительная таблица и заключение по совместимости.",
-   "Noutbuklarda xotira: SO-DIMM, kavsharlangan (soldered) xotira, LPDDR — upgrade imkoniyatlari; 3 ta noutbuk modeli misolida.",
-   "Профили XMP и EXPO: что это, как они включаются, риски и методы проверки устойчивости.",
-   "Xotira kanallari: Single, Dual, Quad; to‘g‘ri slotlarni tanlash, aralash hajmli modullar (flex rejim — ishlab chiqaruvchi hujjatlari asosida).",
-   "M.2 form-faktorlari va kalitlari (B, M, B+M; 2230, 2242, 2280): qaysi qurilmalarda qaysi biri ishlatiladi.",
-   "NVMe protokoli: AHCI bilan farqi, navbatlar (queues), kechikish; nima uchun SSD lar uchun yaratilgan.",
-   "PCIe 3.0, 4.0 va 5.0 NVMe SSD lar: o‘tkazuvchanlik chegaralari, qizish va radiator zarurati.",
-   "SATA SSD и NVMe SSD: разница в реальном использовании (загрузка, копирование файлов) измерение на вашем компьютере (с дополнительной программой тестирования).",
-   "Noutbukka ikkinchi disk qo‘shish: M.2 slot, 2,5″ joy yoki optik diskovod o‘rniga adapter — variantlar tahlili.",
-   "Управление диском и diskpart: руководство с командами по созданию нового диска, изменению буквы, расширению раздела (только на тестовом диске!).",
-   "Миграция (клонирование) системы с жесткого диска на SSD: подготовка, риски, вопросы GPT/UEFI пошаговый план.",
-   "Проверка сбоев памяти: признаки (BSOD, застой), порядок проверки MemTest86 и Windows Memory Diagnostic."]
+  ["DDR3, DDR4, DDR5: напряжение, частота, контакты, вырез, PMIC — сравнительная таблица и вывод о совместимости.",
+   "Память в ноутбуках: SO-DIMM, припаянная (soldered) память, LPDDR — возможности апгрейда; на примере 3 моделей.",
+   "Профили XMP и EXPO: что это, как включаются, риски и способы проверки стабильности.",
+   "Каналы памяти: Single, Dual, Quad; выбор правильных слотов, модули разного объёма (flex-режим — по документам производителя).",
+   "Форм-факторы и ключи M.2 (B, M, B+M; 2230, 2242, 2280): в каких устройствах что используется.",
+   "Протокол NVMe: отличие от AHCI, очереди (queues), задержки; почему создан именно для SSD.",
+   "NVMe SSD PCIe 3.0, 4.0 и 5.0: пределы пропускной способности, нагрев и необходимость радиатора.",
+   "SATA SSD и NVMe SSD: разница в реальном использовании (загрузка, копирование файлов) — измерьте на своём компьютере (любой тестовой программой).",
+   "Второй диск в ноутбук: слот M.2, отсек 2,5″ или адаптер вместо оптического привода — анализ вариантов.",
+   "Disk Management и diskpart: подготовка нового диска, смена буквы, расширение раздела — инструкция с командами (только на тестовом диске!).",
+   "Перенос системы с HDD на SSD (клонирование): подготовка, риски, вопросы GPT/UEFI — пошаговый план.",
+   "Неисправности памяти: признаки (BSOD, зависания), порядок проверки с MemTest86 и Windows Memory Diagnostic."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1285,7 +1285,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1297,7 +1297,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1408,7 +1408,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

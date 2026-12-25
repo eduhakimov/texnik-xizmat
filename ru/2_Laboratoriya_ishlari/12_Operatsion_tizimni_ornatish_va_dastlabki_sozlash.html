@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Чистая установка","d":"Удалить старую систему с диска и установить Windows с нуля. Самый \"чистый\" результат, но необходимо сначала получить резервную копию данных."},
-   {"t":"Обновление на месте (in-place upgrade)","d":"Запустить установщик из текущей Windows и обновлять при сохранении файлов и приложений."},
-   {"t":"Media Creation Tool","d":"Официальный инструмент Microsoft: создает установку или загружает файл ISO."},
-   {"t":"ISO и Rufus","d":"ISO изображение диска установки в одном файле. Rufus - бесплатная программа для создания флешки загрузки с ISO (можно выбрать схему GPT/UEFI)."},
-   {"t":"MSR bo‘limi","d":"Microsoft Reserved — GPT diskda Windows uchun xizmat maqsadidagi kichik (16 MB) bo‘lim; Disk Management’da ko‘rinmaydi."},
-   {"t":"Recovery bo‘limi","d":"Подкатегория, в которой расположена среда восстановления Windows (WinRE): здесь запускается автоматическое восстановление при отсутствии системы."},
-   {"t":"OOBE (выход из коробки)","d":"Первые настройки после установки: область, клавиатура, сеть, имя устройства, учетная запись, конфиденциальность."},
-   {"t":"Цифровая лицензия (digital license)","d":"Активация при подключении к устройству. Автоматически активируется после подключения к Интернету, без необходимости ввода ключа во время переустановки."},
-   {"t":"Проверка здоровья ПК","d":"Официальное приложение Microsoft для проверки компьютера на соответствие требованиям Windows 11."},
-   {"t":"Точка восстановления","d":"Изображение состояния системных файлов и реестра. В случае возникновения проблемы с драйвером или приложением, можно вернуться к этому состоянию."}
+   {"t":"Чистая установка (clean install)","d":"Удалить старую систему с диска и установить Windows с нуля. Самый «чистый» результат, но обязательна предварительная резервная копия данных."},
+   {"t":"Обновление поверх (in-place upgrade)","d":"Запуск установщика из работающей Windows и обновление с сохранением файлов и программ."},
+   {"t":"Media Creation Tool","d":"Официальное средство Microsoft: создаёт установочную флешку или скачивает ISO-файл."},
+   {"t":"ISO и Rufus","d":"ISO — образ установочного диска в одном файле. Rufus — бесплатная программа, создающая загрузочную флешку из ISO (можно выбрать схему GPT/UEFI)."},
+   {"t":"Раздел MSR","d":"Microsoft Reserved — небольшой (16 МБ) служебный раздел Windows на GPT-диске; в Disk Management не отображается."},
+   {"t":"Раздел Recovery","d":"Небольшой раздел со средой восстановления Windows (WinRE): если система не загружается, отсюда запускается автоматическое восстановление."},
+   {"t":"OOBE (Out-Of-Box Experience)","d":"Мастер первоначальной настройки после установки: регион, клавиатура, сеть, имя устройства, учётная запись, конфиденциальность."},
+   {"t":"Цифровая лицензия (digital license)","d":"Активация, привязанная к оборудованию устройства. При переустановке активируется автоматически после подключения к Интернету, без ввода ключа."},
+   {"t":"PC Health Check","d":"Официальное приложение Microsoft для проверки соответствия компьютера требованиям Windows 11."},
+   {"t":"Точка восстановления (restore point)","d":"Снимок состояния системных файлов и реестра. Если драйвер или программа вызовут проблемы, можно вернуться к этому состоянию."}
   ]
   </script></div>
 </section>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
     <figcaption>Рис. 12.1. Обычная структура диска с Windows после чистой установки в режиме UEFI/GPT (размеры приблизительные).</figcaption>
   </figure>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Поддержка Secure Boot должна быть включена по требованию Windows 11.","a":true,"e":"Требование Secure Boot capable. Рекомендуется включить его для безопасности."},
-   {"s":"При чистой установке необходимо вручную создать разделы EFI и MSR на свободном диске.","a":false,"e":"Выбрав место и нажав Next, установщик создаст необходимые разделы."},
-   {"s":"На компьютере с цифровой лицензией переустановка может продолжаться без ввода ключа.","a":true,"e":"«Mahsulot kalitim yo‘q» tanlanadi; Internetga ulanganda faollashtirish avtomatik tiklanadi (nashr bir xil bo‘lsa)."},
-   {"s":"Вы можете загрузить локальное обновление из установки.","a":false,"e":"Joyida yangilash ishlab turgan Windows ichidan setup.exe ni ishga tushirib bajariladi; fleshkadan yuklanganda faqat toza o‘rnatish."}]
+  [{"s":"По требованиям Windows 11 должна быть возможность поддержки Secure Boot.","a":true,"e":"Требование — «Secure Boot capable». Для безопасности его рекомендуется включить."},
+   {"s":"При чистой установке на пустой диск разделы EFI и MSR обязательно нужно создавать вручную.","a":false,"e":"Если выбрать незанятое пространство и нажать «Далее», установщик сам создаст нужные разделы."},
+   {"s":"При переустановке на компьютере с цифровой лицензией можно продолжить без ввода ключа.","a":true,"e":"Выбирают «У меня нет ключа продукта»; после подключения к Интернету активация восстановится автоматически (если редакция та же)."},
+   {"s":"Обновление поверх можно выполнить, загрузившись с установочной флешки.","a":false,"e":"Обновление поверх выполняется запуском setup.exe из работающей Windows; при загрузке с флешки возможна только чистая установка."}]
   </script></div>
 </section>
 
@@ -817,8 +817,8 @@ code{color:var(--accent)}
     function $(s){ return w.querySelector(s); }
     var S, IN=$('.a12-in'), NAV=$('.a12-nav');
     function init(){
-      S={s:0,tpm:false,sb:false,bios:false,fail:false,lang:'English (Соединенные Штаты)',fmt:'English (Соединенные Штаты)',kb:'US',key:null,ed:null,lic:false,type:null,
-        d0:[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (запасный)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3: Windows',sz:'237.4 GB',t:'Primary'},{n:'Partition 4: Recovery',sz:'0.9 GB',t:'Recovery'}],
+      S={s:0,tpm:false,sb:false,bios:false,fail:false,lang:'English (United States)',fmt:'English (United States)',kb:'US',key:null,ed:null,lic:false,type:null,
+        d0:[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3: Windows',sz:'237.4 GB',t:'Primary'},{n:'Partition 4: Recovery',sz:'0.9 GB',t:'Recovery'}],
         d1:[{n:'Partition 1: Данные (архив)',sz:'931.5 GB',t:'Primary'}],sel:null,newd0:false,loss:false,wrong:false,pct:0,cty:'Uzbekistan',okb:'US',name:'',acc:'ms',pin:'',
         pv:{loc:true,find:true,diag:true,ink:true,tail:true,ad:true},done:{},bad:{},note:''};
       ['req','custom','disk','pro','name','priv'].forEach(function(t){ var li=w.querySelector('li[data-t="'+t+'"]'); li.className=''; });
@@ -831,107 +831,107 @@ code{color:var(--accent)}
     function go(s){ S.s=s; S.note=''; draw(); }
     function opts(a,v){ return a.map(function(o){ return '<option'+(o===v?' selected':'')+'>'+o+'</option>'; }).join(''); }
     function draw(){
-      var s=S.s, h=''; $('.a12-stp').textContent=['Talablar','Til','Faollashtirish','Nashr','Litsenziya','Тип установки','Диск','O‘rnatilmoqda','OOBE: hudud','OOBE: nom','OOBE: hisob','OOBE: maxfiylik','Tayyor'][s];
+      var s=S.s, h=''; $('.a12-stp').textContent=['Требования','Til','Faollashtirish','Nashr','Лицензия','Тип установки','Диск','Идёт установка','OOBE: регион','OOBE: nom','OOBE: учётная запись','OOBE: конфиденциальность','Готово'][s];
       if(s===0){
         var cpuOk=true;
-        h='<h5>PC Health Check Требования для Windows 11</h5><div class="a12-req">'+
-          '<div class="y">✓ Процессор: 6-ядерный, 64-битный, модель из списка</div><div class="y">✓ Память: 16 ГБ</div><div class="y">✓ Диск: 256 ГБ (Диск 0)</div><div class="y">✓ Система: UEFI</div>'+
-          '<div class="'+(S.tpm?'y':'n')+'">'+(S.tpm?'✓ TPM 2.0 yoqilgan':'✗ TPM 2.0 topilmadi (fTPM/PTT UEFI’da o‘chiq)')+'</div>'+
-          '<div class="'+(S.sb?'y':'wr')+'">'+(S.sb?'✓ включена Secure Boot':'! Secure Boot доступен, но рекомендуется включить открытый')+'</div></div>'+
-          (S.bios?'<div class="a12-note"><b>UEFI sozlamalari (soddalashtirilgan):</b><br><label><input type="checkbox" class="a12-tpm"'+(S.tpm?' checked':'')+'> fTPM / PTT — Enabled</label><br><label><input type="checkbox" class="a12-sb"'+(S.sb?' checked':'')+'> CSM — Disabled, Secure Boot — Enabled</label></div>':'')+
+        h='<h5>PC Health Check — требования Windows 11</h5><div class="a12-req">'+
+          '<div class="y">✓ Процессор: 6 ядер, 64-bit, модель из списка</div><div class="y">✓ Память: 16 ГБ</div><div class="y">✓ Диск: 256 ГБ (Drive 0)</div><div class="y">✓ Система: UEFI</div>'+
+          '<div class="'+(S.tpm?'y':'n')+'">'+(S.tpm?'✓ TPM 2.0 включён':'✗ TPM 2.0 не найден (fTPM/PTT отключён в UEFI)')+'</div>'+
+          '<div class="'+(S.sb?'y':'wr')+'">'+(S.sb?'✓ Secure Boot включён':'! Secure Boot поддерживается, но отключён — рекомендуется включить')+'</div></div>'+
+          (S.bios?'<div class="a12-note"><b>Настройки UEFI (упрощённо):</b><br><label><input type="checkbox" class="a12-tpm"'+(S.tpm?' checked':'')+'> fTPM / PTT — Enabled</label><br><label><input type="checkbox" class="a12-sb"'+(S.sb?' checked':'')+'> CSM — Disabled, Secure Boot — Enabled</label></div>':'')+
           (S.note?'<div class="a12-note">'+S.note+'</div>':'');
         IN.innerHTML=h;
         if(S.bios){ $('.a12-tpm').addEventListener('change',function(){ S.tpm=this.checked; draw(); }); $('.a12-sb').addEventListener('change',function(){ S.sb=this.checked; draw(); }); }
-        nav([[S.bios?'UEFI’dan chiqish (F10)':'Доступ к настройкам UEFI',function(){ S.bios=!S.bios; draw(); },1],['Начать установку с флешки',function(){
-          if(!S.tpm){ S.note='<span class="n"><b>This PC can’t run Windows 11.</b> This PC doesn’t currently meet Windows 11 system requirements.</span><br>Sabab: TPM 2.0. Kompyuter eski emas — UEFI’da fTPM/PTT ni yoqing.'; draw(); return; }
+        nav([[S.bios?'Выйти из UEFI (F10)':'Войти в настройки UEFI',function(){ S.bios=!S.bios; draw(); },1],['Начать установку с флешки',function(){
+          if(!S.tpm){ S.note='<span class="n"><b>This PC can’t run Windows 11.</b> This PC doesn’t currently meet Windows 11 system requirements.</span><br>Причина: TPM 2.0. Компьютер не устарел — включите fTPM/PTT в UEFI.'; draw(); return; }
           mark('req',S.tpm&&S.sb); if(!S.sb){ S.note=''; } go(1); }]]);
       }
       if(s===1){
-        IN.innerHTML='<h5>Настройка Windows</h5><div class="a12-f"><span>Язык установки</span><select class="a12-l">'+opts(['English (Соединенные Штаты)','Русский'],S.lang)+'</select><span>Формат времени и валюты</span><select class="a12-fm">'+opts(['English (Соединенные Штаты)','Узбекский (латинский, Uzbekistan)','Russian (Russia)'],S.fmt)+'</select><span>Keyboard or input method (Ключ или метод ввода)</span><select class="a12-k">'+opts(['US','Russian','Uzbek Latin'],S.kb)+'</select></div><div class="a12-note">Maslahat: vaqt va valyuta formati — o‘zbekcha; klaviatura — US (ikkinchi sxemani OOBE’da qo‘shish mumkin).</div>';
+        IN.innerHTML='<h5>Windows Setup</h5><div class="a12-f"><span>Language to install</span><select class="a12-l">'+opts(['English (United States)','Русский'],S.lang)+'</select><span>Time and currency format</span><select class="a12-fm">'+opts(['English (United States)','Uzbek (Latin, Uzbekistan)','Russian (Russia)'],S.fmt)+'</select><span>Keyboard or input method</span><select class="a12-k">'+opts(['US','Russian','Uzbek Latin'],S.kb)+'</select></div><div class="a12-note">Совет: формат времени и валюты — узбекский; клавиатура — US (вторую раскладку можно добавить в OOBE).</div>';
         $('.a12-l').addEventListener('change',function(){ S.lang=this.value; }); $('.a12-fm').addEventListener('change',function(){ S.fmt=this.value; }); $('.a12-k').addEventListener('change',function(){ S.kb=this.value; });
-        nav([['Следующий → Install now',function(){ go(2); }]]);
+        nav([['Next → Install now',function(){ go(2); }]]);
       }
       if(s===2){
-        IN.innerHTML='<h5>Активировать Windows</h5><p>Если вы впервые устанавливаете Windows на этот ПК, введите действительный ключ продукта.</p><div class="a12-f"><span>Ключ продукта</span><input type="text" class="a12-key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'')+'<div class="a12-note">На компьютерах кафедры имеется цифровая лицензия ввод ключа не требуется.</div>';
-        nav([['I don’t have a product key',function(){ S.key=false; go(3); },1],['Next',function(){ var v=$('.a12-key').value.trim(); if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(v)){ S.note='<span class="n">This product key didn\'t work. Формат ключа: 5 групп по 5 символов каждая.</span>'; draw(); return; } S.note='<span class="n">Это не учебный ключ. I don\'t have a product key Выберите Лицензия связана с устройством.</span>'; draw(); }]]);
+        IN.innerHTML='<h5>Activate Windows</h5><p>If this is the first time you’re installing Windows on this PC, enter a valid product key.</p><div class="a12-f"><span>Product key</span><input type="text" class="a12-key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'')+'<div class="a12-note">На компьютерах кафедры есть цифровая лицензия — вводить ключ не нужно.</div>';
+        nav([['I don’t have a product key',function(){ S.key=false; go(3); },1],['Next',function(){ var v=$('.a12-key').value.trim(); if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(v)){ S.note='<span class="n">This product key didn’t work. Формат ключа: 5 групп по 5 символов.</span>'; draw(); return; } S.note='<span class="n">Это не учебный ключ. Выберите «I don’t have a product key» — лицензия привязана к устройству.</span>'; draw(); }]]);
       }
       if(s===3){
         var E=['Windows 11 Home','Windows 11 Education','Windows 11 Pro','Windows 11 Pro N'];
-        IN.innerHTML='<h5>Выберите операционную систему , которую вы хотите установить</h5><div class="a12-ed">'+E.map(function(e){ return '<label><input type="radio" name="a12-ed" value="'+e+'"'+(S.ed===e?' checked':'')+'> '+e+'</label>'; }).join('')+'</div><div class="a12-note">Некоторые мультимедийные компоненты не установлены в версиях N.</div>';
+        IN.innerHTML='<h5>Select the operating system you want to install</h5><div class="a12-ed">'+E.map(function(e){ return '<label><input type="radio" name="a12-ed" value="'+e+'"'+(S.ed===e?' checked':'')+'> '+e+'</label>'; }).join('')+'</div><div class="a12-note">В редакциях «N» некоторые мультимедийные компоненты не установлены заранее.</div>';
         nav([['Next',function(){ var r=w.querySelector('input[name=a12-ed]:checked'); if(!r) return; S.ed=r.value; mark('pro',S.ed==='Windows 11 Pro'); go(4); }]]);
       }
       if(s===4){
-        IN.innerHTML='<h5>Applicable notices and license terms</h5><p style="font-size:13px;opacity:.85">Litsenziya shartlari matni (qisqartirilgan)… Windows’dan foydalanish litsenziya shartlariga rioya qilishni anglatadi.</p><label><input type="checkbox" class="a12-ac"'+(S.lic?' checked':'')+'> I accept the Microsoft Software License Terms</label>';
+        IN.innerHTML='<h5>Applicable notices and license terms</h5><p style="font-size:13px;opacity:.85">Текст условий лицензии (сокращённо)… Использование Windows означает соблюдение условий лицензии.</p><label><input type="checkbox" class="a12-ac"'+(S.lic?' checked':'')+'> I accept the Microsoft Software License Terms</label>';
         $('.a12-ac').addEventListener('change',function(){ S.lic=this.checked; draw(); });
         nav([['Next',function(){ if(S.lic) go(5); }]]); if(!S.lic) NAV.querySelector('button').disabled=true;
       }
       if(s===5){
-        IN.innerHTML='<h5>Which type of installation do you want? (Какой тип установки вы хотите?)</h5><div class="a12-ed"><label><input type="radio" name="a12-ty" value="up"> <span><b>Обновление:</b> Установка Windows и сохранение файлов, настроек и приложений</span></label><label><input type="radio" name="a12-ty" value="cu"> <span><b>Custom: % 1</b> Установка только для Windows (advanced)</span></label></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
-        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ty]:checked'); if(!r) return; if(r.value==='up'){ S.note='<span class="n">Опция обновления недоступна, если вы запускаете свой компьютер с помощью инсталляционной среды Windows.</span> Обновить локально запускается внутри Windows.'; S.type='up'; draw(); return; } S.type='cu'; mark('custom',true); go(6); }]]);
+        IN.innerHTML='<h5>Which type of installation do you want?</h5><div class="a12-ed"><label><input type="radio" name="a12-ty" value="up"> <span><b>Upgrade:</b> Install Windows and keep files, settings, and applications</span></label><label><input type="radio" name="a12-ty" value="cu"> <span><b>Custom:</b> Install Windows only (advanced)</span></label></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ty]:checked'); if(!r) return; if(r.value==='up'){ S.note='<span class="n">The upgrade option isn’t available if you start your computer using Windows installation media.</span> Обновление поверх запускается из самой Windows.'; S.type='up'; draw(); return; } S.type='cu'; mark('custom',true); go(6); }]]);
       }
       if(s===6){
         var rows=[], i;
         if(S.d0.length===0) rows.push({d:0,i:-1,n:'Drive 0 Unallocated Space',sz:'238.5 GB',t:''}); else for(i=0;i<S.d0.length;i++) rows.push({d:0,i:i,n:'Drive 0 '+S.d0[i].n,sz:S.d0[i].sz,t:S.d0[i].t});
         if(S.d1.length===0) rows.push({d:1,i:-1,n:'Drive 1 Unallocated Space',sz:'931.5 GB',t:''}); else for(i=0;i<S.d1.length;i++) rows.push({d:1,i:i,n:'Drive 1 '+S.d1[i].n,sz:S.d1[i].sz,t:S.d1[i].t});
         var key=function(r){ return r.d+':'+r.i; };
-        IN.innerHTML='<h5>Где вы хотите установить Windows?</h5><div style="overflow-x:auto"><table class="a12-dt"><thead><tr><th>Название</th><th>Общая величина</th><th>Тип файла</th></tr></thead><tbody>'+rows.map(function(r){ return '<tr data-k="'+key(r)+'" class="'+(S.sel===key(r)?'sel':'')+'"><td>'+r.n+'</td><td>'+r.sz+'</td><td>'+r.t+'</td></tr>'; }).join('')+'</tbody></table></div>'+
-          '<div class="a12-tools"><button type="button" class="a12-b g" data-x="del">Удалить ...</button><button type="button" class="a12-b g" data-x="new">Новый ...</button><button type="button" class="a12-b g" data-x="fmt">Формат</button></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        IN.innerHTML='<h5>Where do you want to install Windows?</h5><div style="overflow-x:auto"><table class="a12-dt"><thead><tr><th>Name</th><th>Total size</th><th>Type</th></tr></thead><tbody>'+rows.map(function(r){ return '<tr data-k="'+key(r)+'" class="'+(S.sel===key(r)?'sel':'')+'"><td>'+r.n+'</td><td>'+r.sz+'</td><td>'+r.t+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+          '<div class="a12-tools"><button type="button" class="a12-b g" data-x="del">Delete</button><button type="button" class="a12-b g" data-x="new">New</button><button type="button" class="a12-b g" data-x="fmt">Format</button></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
         IN.querySelectorAll('tbody tr').forEach(function(tr){ tr.addEventListener('click',function(){ S.sel=tr.getAttribute('data-k'); S.note=''; draw(); }); });
         IN.querySelectorAll('.a12-tools button').forEach(function(b){ b.addEventListener('click',function(){
           if(!S.sel){ S.note='Сначала выберите строку.'; draw(); return; }
           var p=S.sel.split(':'), d=+p[0], ix=+p[1], arr=d===0?S.d0:S.d1, x=b.getAttribute('data-x');
-          if(x==='del'){ if(ix<0){ S.note='Невозможно удалить пробел.'; draw(); return; }
+          if(x==='del'){ if(ix<0){ S.note='Незанятое пространство удалить нельзя.'; draw(); return; }
             var nm=arr[ix].n; arr.splice(ix,1); S.sel=null;
-            if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n"><b>Diqqat!</b> «'+nm+'удалено архив клиента исчез. Возможно, в реальной жизни его не удастся восстановить. Поэтому перед установкой необходимо отключить диск данных.</span>'; }
-            else S.note='Раздел удален. (Предупреждение Windows: этот раздел может содержать файлы восстановления.)';
+            if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n"><b>Внимание!</b> «'+nm+'» удалён — архив клиента потерян. В реальной жизни это может быть необратимо. Поэтому диск с данными нужно отключать перед установкой.</span>'; }
+            else S.note='Раздел удалён. (Windows предупреждает: в этом разделе могут быть файлы восстановления.)';
             draw(); return; }
-          if(x==='new'){ if(ix>=0){ S.note='New работает только в пустом пространстве.'; draw(); return; }
-            if(d===0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (запасный)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary',fresh:true},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; S.newd0=true; S.sel='0:2'; S.note='To ensure that all Windows features work correctly, Windows might create additional partitions for system files. EFI, MSR и Recovery создаются автоматически.'; }
-            else { S.d1=[{n:'Partition 1',sz:'931.5 GB',t:'Primary'}]; S.note='Новый пустой раздел создан на диске 1 (старые данные не возвращены).'; }
+          if(x==='new'){ if(ix>=0){ S.note='«New» работает только на незанятом пространстве.'; draw(); return; }
+            if(d===0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary',fresh:true},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; S.newd0=true; S.sel='0:2'; S.note='To ensure that all Windows features work correctly, Windows might create additional partitions for system files. — EFI, MSR и Recovery созданы автоматически.'; }
+            else { S.d1=[{n:'Partition 1',sz:'931.5 GB',t:'Primary'}]; S.note='На Drive 1 создан новый пустой раздел (старые данные не вернулись).'; }
             draw(); return; }
-          if(x==='fmt'){ if(ix<0){ S.note='Выберите раздел для форматирования.'; draw(); return; } if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n">Диск с данными отформатирован архив отсутствует!</span>'; } else S.note='Bo‘lim formatlandi.'; draw(); }
+          if(x==='fmt'){ if(ix<0){ S.note='Выберите раздел для форматирования.'; draw(); return; } if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n">Диск с данными отформатирован — архив потерян!</span>'; } else S.note='Раздел отформатирован.'; draw(); }
         }); });
         nav([['Next',function(){
           if(!S.sel){ S.note='Выберите место установки.'; draw(); return; }
           var p=S.sel.split(':'), d=+p[0], ix=+p[1];
-          if(d===1){ S.wrong=true; S.note='<span class="n">Это Диск 1 - клиентский диск данных! Если вы устанавливаете его здесь, то система находится на неправильном диске и архив будет удален. Выберите диск 0.</span>'; draw(); return; }
+          if(d===1){ S.wrong=true; S.note='<span class="n">Это Drive 1 — диск с данными клиента! Если установить сюда, система окажется не на том диске, а архив сотрётся. Выберите Drive 0.</span>'; draw(); return; }
           var target=ix<0?null:S.d0[ix];
-          if(ix>=0&&!(target.fresh)){ S.note='<span class="wr">В этом блоке находится устаревшая часть Windows. Чтобы установить новую установку, удалите все блоки диска 0 и выберите свободное место.</span>'; draw(); return; }
-          if(ix<0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (запасный)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary'},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; }
+          if(ix>=0&&!(target.fresh)){ S.note='<span class="wr">В этом разделе находится старая Windows. Для чистой установки удалите разделы Drive 0 и выберите незанятое пространство.</span>'; draw(); return; }
+          if(ix<0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary'},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; }
           mark('disk',!S.loss&&!S.wrong); go(7); run(); }]]);
       }
       if(s===7){
         var ph=['Copying Windows files','Getting files ready for installation','Installing features','Installing updates','Finishing up'], k=Math.min(4,Math.floor(S.pct/20));
-        IN.innerHTML='<h5>Installing Windows</h5><div class="a12-pb"><i style="width:'+S.pct+'%"></i></div>'+ph.map(function(p,i){ return '<div class="'+(i<k?'y':'')+'">'+(i<k?'✓ ':(i===k?'▸ ':'  '))+p+(i===k?' ('+S.pct+'%)':'')+'</div>'; }).join('')+'<div class="a12-note">Компьютер перезагружается несколько раз.</div>';
+        IN.innerHTML='<h5>Installing Windows</h5><div class="a12-pb"><i style="width:'+S.pct+'%"></i></div>'+ph.map(function(p,i){ return '<div class="'+(i<k?'y':'')+'">'+(i<k?'✓ ':(i===k?'▸ ':'  '))+p+(i===k?' ('+S.pct+'%)':'')+'</div>'; }).join('')+'<div class="a12-note">Компьютер несколько раз перезагрузится.</div>';
         NAV.innerHTML='';
       }
       if(s===8){
-        IN.innerHTML='<h5>Это правильная страна или регион?</h5><div class="a12-f"><span>Страна</span><select class="a12-c">'+opts(['Uzbekistan','Kazakhstan','Russia','United States'],S.cty)+'</select><span>Klaviatura sxemasi</span><select class="a12-ok">'+opts(['US','Uzbek Latin','Russian'],S.okb)+'</select></div><div class="a12-note">Вторую схему (например, Russian) можно добавить позже.</div>';
+        IN.innerHTML='<h5>Is this the right country or region?</h5><div class="a12-f"><span>Страна</span><select class="a12-c">'+opts(['Uzbekistan','Kazakhstan','Russia','United States'],S.cty)+'</select><span>Схема клавиатуры</span><select class="a12-ok">'+opts(['US','Uzbek Latin','Russian'],S.okb)+'</select></div><div class="a12-note">Вторую раскладку (например, Russian) можно добавить позже. Сеть: подключено к «Lab-WiFi».</div>';
         $('.a12-c').addEventListener('change',function(){ S.cty=this.value; }); $('.a12-ok').addEventListener('change',function(){ S.okb=this.value; });
         nav([['Yes / Next',function(){ go(9); }]]);
       }
       if(s===9){
-        IN.innerHTML='<h5>Let’s name your device</h5><div class="a12-f"><span>Qurilma nomi</span><input type="text" class="a12-nm" value="'+S.name+'" maxlength="20" autocomplete="off" placeholder="TX-LAB-07"></div><div class="a12-note">Qoida: 15 belgigacha, faqat lotin harflari, raqamlar va chiziqcha; faqat raqamlardan iborat bo‘lmasin. Probel va maxsus belgilar mumkin emas.'+(S.note?'<br>'+S.note:'')+'</div>';
-        nav([['Скинуть сейчас',function(){ S.name=''; mark('name',false); go(10); },1],['Next',function(){ var v=$('.a12-nm').value.trim(); S.name=v;
-          if(!v||v.length>15||!/^[A-Za-z0-9-]+$/.test(v)||/^[0-9]+$/.test(v)){ S.note='<span class="n">Название не соответствует правилам.</span>'; draw(); return; }
-          mark('name',/^TX-LAB-\d{2}$/.test(v)); if(!/^TX-LAB-\d{2}$/.test(v)){ S.note='<span class="wr">Название верно, но стандарт кафедры не TX-LAB-NN.</span>'; } go(10); }]]);
+        IN.innerHTML='<h5>Let’s name your device</h5><div class="a12-f"><span>Имя устройства</span><input type="text" class="a12-nm" value="'+S.name+'" maxlength="20" autocomplete="off" placeholder="TX-LAB-07"></div><div class="a12-note">Правило: до 15 символов, только латинские буквы, цифры и дефис; имя не должно состоять из одних цифр. Пробелы и спецсимволы запрещены.'+(S.note?'<br>'+S.note:'')+'</div>';
+        nav([['Skip for now',function(){ S.name=''; mark('name',false); go(10); },1],['Next',function(){ var v=$('.a12-nm').value.trim(); S.name=v;
+          if(!v||v.length>15||!/^[A-Za-z0-9-]+$/.test(v)||/^[0-9]+$/.test(v)){ S.note='<span class="n">Имя не соответствует правилам.</span>'; draw(); return; }
+          mark('name',/^TX-LAB-\d{2}$/.test(v)); if(!/^TX-LAB-\d{2}$/.test(v)){ S.note='<span class="wr">Имя допустимо, но не соответствует стандарту кафедры TX-LAB-NN.</span>'; } go(10); }]]);
       }
       if(s===10){
-        IN.innerHTML='<h5>Hisob va PIN</h5><div class="a12-ed"><label><input type="radio" name="a12-ac" value="ms" '+(S.acc==='ms'?'checked':'')+'> Microsoft hisobi bilan kirish (o‘quv hisobi)</label><label><input type="radio" name="a12-ac" value="org" '+(S.acc==='org'?'checked':'')+'> Ish yoki o‘qish hisobi (tashkilot)</label></div><div class="a12-f"><span>Windows Hello PIN</span><input type="password" class="a12-pin" inputmode="numeric" autocomplete="off" placeholder="kamida 4 raqam"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
-        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ac]:checked'); S.acc=r?r.value:'ms'; var p=$('.a12-pin').value; if(!/^\d{4,}$/.test(p)){ S.note='<span class="n">PIN должен состоять как минимум из 4 цифр.</span>'; draw(); return; } go(11); }]]);
+        IN.innerHTML='<h5>Учётная запись и PIN</h5><div class="a12-ed"><label><input type="radio" name="a12-ac" value="ms" '+(S.acc==='ms'?'checked':'')+'> Войти с учётной записью Microsoft (учебной)</label><label><input type="radio" name="a12-ac" value="org" '+(S.acc==='org'?'checked':'')+'> Рабочая или учебная учётная запись (организация)</label></div><div class="a12-f"><span>Windows Hello PIN</span><input type="password" class="a12-pin" inputmode="numeric" autocomplete="off" placeholder="kamida 4 raqam"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ac]:checked'); S.acc=r?r.value:'ms'; var p=$('.a12-pin').value; if(!/^\d{4,}$/.test(p)){ S.note='<span class="n">PIN должен состоять минимум из 4 цифр.</span>'; draw(); return; } go(11); }]]);
       }
       if(s===11){
-        var P=[['loc','Joylashuv (Location)'],['find','Найти мое устройство'],['diag','Отправка диагностических данных'],['ink','Улучшение ввода текста и записи вручную'],['tail','Настраиваемый опыт (tailored experiences)'],['ad','Идентификатор рекламы (advertising ID)']];
-        IN.innerHTML='<h5>Выберите настройки конфиденциальности для вашего устройства</h5><div class="a12-pv">'+P.map(function(p){ return '<label><input type="checkbox" data-p="'+p[0]+'"'+(S.pv[p[0]]?' checked':'')+'> '+p[1]+'</label>'; }).join('')+'</div><div class="a12-note">Политика кафедры: минимизировать сбор информации. Найти структуру и Обращаться Выбирайте сами.</div>';
+        var P=[['loc','Расположение (Location)'],['find','Поиск устройства (Find my device)'],['diag','Отправлять необязательные диагностические данные'],['ink','Улучшать рукописный ввод и набор текста'],['tail','Персонализированные возможности (tailored experiences)'],['ad','Идентификатор рекламы (advertising ID)']];
+        IN.innerHTML='<h5>Choose privacy settings for your device</h5><div class="a12-pv">'+P.map(function(p){ return '<label><input type="checkbox" data-p="'+p[0]+'"'+(S.pv[p[0]]?' checked':'')+'> '+p[1]+'</label>'; }).join('')+'</div><div class="a12-note">Политика кафедры: свести сбор данных к минимуму. «Поиск устройства» и «Расположение» — решайте сами.</div>';
         IN.querySelectorAll('input[data-p]').forEach(function(c){ c.addEventListener('change',function(){ S.pv[c.getAttribute('data-p')]=c.checked; }); });
         nav([['Accept',function(){ mark('priv',!S.pv.diag&&!S.pv.tail&&!S.pv.ad); go(12); }]]);
       }
       if(s===12){
         var n=Object.keys(S.done).length;
-        IN.innerHTML='<h5>'+(n===6?'Все готово! Стол загружен.':'Установка завершена, но некоторые задачи не выполнены.')+'</h5>'+
-          '<div class="a12-req"><div>Nashr: <b>'+(S.ed||'—')+'</b></div><div>Qurilma nomi: <b>'+(S.name||'(avtomatik nom)')+'</b></div><div>Drive 0: EFI 100 MB · MSR 16 MB · C: 237.4 GB · Recovery</div><div class="'+(S.loss?'n':'y')+'">Drive 1 (ma’lumotlar): '+(S.loss?'удалённый архив пропал!':'saqlangan, tegilmagan')+'</div><div>TPM: '+(S.tpm?'2.0 ready':'—')+' · Secure Boot: '+(S.sb?'On':'Off')+'</div></div>'+
-          '<div class="a12-note"><b>Следующие шаги:</b> Windows Update → драйверы (Управляющий устройствами) → состояние активации → точка восстановления.</div>';
-        nav([['Qaytadan',init,1]]);
+        IN.innerHTML='<h5>'+(n===6?'Всё готово! Рабочий стол загрузился.':'Установка завершена, но некоторые задания не выполнены.')+'</h5>'+
+          '<div class="a12-req"><div>Редакция: <b>'+(S.ed||'—')+'</b></div><div>Имя устройства: <b>'+(S.name||'(автоматическое имя)')+'</b></div><div>Drive 0: EFI 100 MB · MSR 16 MB · C: 237.4 GB · Recovery</div><div class="'+(S.loss?'n':'y')+'">Drive 1 (данные): '+(S.loss?'удалён — архив потерян!':'сохранён, не тронут')+'</div><div>TPM: '+(S.tpm?'2.0 ready':'—')+' · Secure Boot: '+(S.sb?'On':'Off')+'</div></div>'+
+          '<div class="a12-note"><b>Следующие шаги:</b> Windows Update → драйверы (Device Manager) → состояние активации → точка восстановления. Это типовое задание 3.</div>';
+        nav([['Заново',init,1]]);
       }
     }
     function run(){ S.pct=0; var t=setInterval(function(){ S.pct+=5; if(S.s!==7){ clearInterval(t); return; } if(S.pct>=100){ clearInterval(t); go(8); return; } draw(); },120); }
@@ -957,10 +957,10 @@ C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"fTPM o‘chiq","task":"<p>Нажмите Начать установку из флашка в симуляторе без доступа к UEFI.</p>","predict":{"q":"Nima bo‘ladi?","o":["O‘rnatish boshlanadi","Этот компьютер не может запускать Windows 11","Компьютер перезагрузится","Приглашается только домашнее издание"],"a":1},"result":"Talablar xatosi.","why":"TPM 2.0 talabi bajarilmagan — modul bor, lekin o‘chiq.","more":"Когда fTPM/PTT включен, тот же компьютер проходит проверку."},
-   {"t":"Upgrade fleshkadan","task":"<p>Выберите тип Upgrade при загрузке флешки.</p>","predict":{"q":"Natija?","o":["Сохранить и обновить файлы","Сообщение о недоступности обновления в этом случае","Начать чистую установку","Ошибка перезагрузки"],"a":1},"result":"«The upgrade option isn’t available…»","why":"Обновить локально только из текущей Windows.","more":"Fayllar va dasturlarni saqlash kerak bo‘lsa — Windows ichida ISO’ni ochib setup.exe."},
-   {"t":"На свободное место Next","task":"<p>Удалить все разделы диска 0, выбрав Unallocated Space и нажав Next.</p>","predict":{"q":"Сколько разделов будет создано на диске?","o":["1 ta","2 ta","4 типа: EFI, MSR, основной, Recovery","Bo‘lim yaratilmaydi"],"a":2},"result":"EFI, MSR, Primary, Recovery.","why":"При установке UEFI/GPT устанавливающий автоматически создает системные разделы.","more":"MSR не отображается в дисковом управлении это нормально."},
-   {"t":"Пробел в имени устройства","task":"<p>Введите TX LAB 07 в имя.</p>","predict":{"q":"Qabul qilinadimi?","o":["Ha","Нет не допускается пробел","Да, пробки удаляются автоматически","Сохранить только 8 символов"],"a":1},"result":"Имя отклонено.","why":"Название компьютера используется в сети: латинские буквы, цифры и запятая, до 15 символов.","more":"Стандартное название позволяет легко управлять компьютерами в отделе удаленно."}]
+  [{"t":"fTPM отключён","task":"<p>В симуляторе, не заходя в UEFI, нажмите «Начать установку с флешки».</p>","predict":{"q":"Что произойдёт?","o":["Начнётся установка","This PC can’t run Windows 11","Компьютер перезагрузится","Будет предложена только редакция Home"],"a":1},"result":"Ошибка несоответствия требованиям.","why":"Требование TPM 2.0 не выполнено — модуль есть, но отключён.","more":"После включения fTPM/PTT тот же компьютер проходит проверку."},
+   {"t":"Upgrade с флешки","task":"<p>Загрузитесь с флешки и выберите тип «Upgrade».</p>","predict":{"q":"Результат?","o":["Обновление с сохранением файлов","Сообщение о том, что Upgrade здесь недоступен","Начнётся чистая установка","Перезагрузка с ошибкой"],"a":1},"result":"«The upgrade option isn’t available…»","why":"Обновление поверх — только из работающей Windows.","more":"Если нужно сохранить файлы и программы — откройте ISO в Windows и запустите setup.exe."},
+   {"t":"Next на незанятом пространстве","task":"<p>Удалите все разделы Drive 0, выберите «Unallocated Space» и нажмите Next.</p>","predict":{"q":"Сколько разделов появится на диске?","o":["1 ta","2 ta","4: EFI, MSR, основной, Recovery","Разделы не создаются"],"a":2},"result":"EFI, MSR, Primary, Recovery.","why":"При установке UEFI/GPT установщик создаёт системные разделы автоматически.","more":"MSR не виден в Disk Management — это нормально."},
+   {"t":"Пробел в имени устройства","task":"<p>Введите в качестве имени «TX LAB 07».</p>","predict":{"q":"Принимается ли?","o":["Ha","Нет — пробелы не допускаются","Да, пробелы удаляются автоматически","Сохранятся только 8 символов"],"a":1},"result":"Имя отклоняется.","why":"Имя компьютера используется в сети: латинские буквы, цифры и дефис, до 15 символов.","more":"Стандартное имя облегчает удалённое управление компьютерами кафедры."}]
   </script></div>
 </section>
 
@@ -971,18 +971,18 @@ C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
   <div class="card"><h4 style="margin-top:0">1. Мастер установки: 6 / 6</h4><p style="margin:0">Выполните в симуляторе все 6 заданий за одну попытку. Если ошиблись — «начните заново» и запишите причину в отчёте (особенно по дискам).</p></div>
 
   <div class="w-match" data-title="2. Требование ↔ средство проверки" data-desc="Сопоставьте каждое требование Windows 11 со средством, которым его проверяют."><script type="application/json">
-  [["TPM 2.0","tpm.msc yoki Get-Tpm"],["UEFI и Secure Boot","msinfo32 (режим BIOS, безопасное состояние загрузки)"],["Protsessor mosligi","Проверка здоровья ПК"],["Драйвер DirectX 12 и WDDM","dxdiag"],["Размер диска и разделы","Disk Management"],["Faollashtirish holati","slmgr / xpr или Настройки → Активировать"]]
+  [["TPM 2.0","tpm.msc или Get-Tpm"],["UEFI и Secure Boot","msinfo32 (BIOS Mode, Secure Boot State)"],["Совместимость процессора","PC Health Check"],["DirectX 12 и драйвер WDDM","dxdiag"],["Объём диска и разделы","Disk Management"],["Состояние активации","slmgr /xpr или Параметры → Активация"]]
   </script></div>
 
   <div class="w-order" data-title="3. Порядок чистой установки" data-desc="Расставьте этапы в правильном порядке."><script type="application/json">
-  ["Резервное копирование данных клиента и отключение диска с данными","Проверка состояния TPM и Secure Boot в UEFI","Создание установки с помощью официальных инструментов","Загрузка из UEFI: fleshka через меню запуска","Выбрать язык, издание и пользовательский тип установки","Удалить и установить разделы на системном диске","OOBE: адрес, имя, учетная запись, конфиденциальность","Обновления, драйверы, активация и точка восстановления"]
+  ["Сделать резервную копию данных клиента и отключить диск с данными","Проверить состояние TPM и Secure Boot в UEFI","Создать установочную флешку официальным средством","Загрузиться с «UEFI: флешка» через Boot Menu","Выбрать язык, редакцию и тип установки Custom","Удалить разделы системного диска и установить на незанятое пространство","OOBE: регион, имя, учётная запись, конфиденциальность","Обновления, драйверы, активация и точка восстановления"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Вопросы по установке"><script type="application/json">
-  [{"q":"Какую схему для Windows 11 выберет Rufus?","o":["GPT и UEFI (не CSM)","MBR и BIOS (или UEFI-CSM)","GPT и BIOS","FAT16 и CSM"],"a":0,"e":"Windows 11 UEFI rejimini talab qiladi; UEFI esa GPT disk bilan ishlaydi."},
-   {"q":"На восстановленном компьютере есть цифровая лицензия. Что выбирается в окне ключа?","o":["I don’t have a product key","Istalgan kalit","Ключ , найденный в Интернете","Ключ домашнего издания"],"a":0,"e":"Активация автоматически восстанавливается при подключении к Интернету только в том же издании."},
-   {"q":"Как проверить, что Windows is activated на командной строке?","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr показывает состояние и срок активации."},
-   {"q":"Первое, что вы делаете после уборки?","o":["Установить все обновления через Windows Update","Antivirusni o‘chirish","Удалить раздел восстановления","Отключить Secure Boot"],"a":0,"e":"Ремонт безопасности и драйверы на первом месте."}]
+  [{"q":"Какую схему выбирают в Rufus для Windows 11?","o":["GPT и UEFI (non CSM)","MBR и BIOS (or UEFI-CSM)","GPT и BIOS","FAT16 и CSM"],"a":0,"e":"Windows 11 требует режим UEFI, а UEFI работает с диском GPT."},
+   {"q":"У переустанавливаемого компьютера есть цифровая лицензия. Что выбрать в окне ключа?","o":["I don’t have a product key","Любой ключ","Ключ, найденный в Интернете","Ключ редакции Home"],"a":0,"e":"Активация восстановится автоматически после подключения к Интернету — главное, чтобы редакция совпадала."},
+   {"q":"Как в командной строке проверить, что «Windows is activated»?","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr показывает состояние активации и её срок."},
+   {"q":"Что нужно сделать в числе первого после чистой установки?","o":["Установить все обновления через Windows Update","Отключить антивирус","Удалить раздел восстановления","Отключить Secure Boot"],"a":0,"e":"Исправления безопасности и драйверы — в первую очередь."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Проверка требований Windows 11" data-desc="7 строк: число ядер, частота (GHz, дробное), RAM (GB), диск (GB), TPM (2.0 / 1.2 / yoq), возможность Secure Boot (bor / yoq), режим прошивки (UEFI / Legacy). Для каждого невыполненного требования по порядку выведите строку: «- protsessor» (ядер &lt; 2 или частота &lt; 1.0), «- RAM», «- disk», «- TPM», «- Secure Boot», «- UEFI». Последняя строка: «Natija: Windows 11 ga mos» или «Natija: mos emas (K ta)»." data-stdin="4\n2.5\n8\n256\n1.2\nbor\nLegacy">
@@ -995,7 +995,7 @@ tpm = input().strip()
 sb = input().strip()
 rejim = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n2.5\n8\n256\n1.2\nbor\nLegacy","out":"- TPM\n- UEFI\nNatija: mos emas (2 ta)"},{"in":"6\n3.6\n16\n512\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos"},{"in":"1\n3.0\n2\n32\nyoq\nyoq\nLegacy","out":"- protsessor\n- RAM\n- disk\n- TPM\n- Secure Boot\n- UEFI\nNatija: mos emas (6 ta)"},{"in":"2\n1.0\n4\n64\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos","nom":"aynan minimal"},{"in":"4\n0.9\n4\n128\n2.0\nbor\nUEFI","out":"- protsessor\nNatija: mos emas (1 ta)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n2.5\n8\n256\n1.2\nbor\nLegacy","out":"- TPM\n- UEFI\nNatija: mos emas (2 ta)"},{"in":"6\n3.6\n16\n512\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos"},{"in":"1\n3.0\n2\n32\nyoq\nyoq\nLegacy","out":"- protsessor\n- RAM\n- disk\n- TPM\n- Secure Boot\n- UEFI\nNatija: mos emas (6 ta)"},{"in":"2\n1.0\n4\n64\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos","nom":"ровно минимум"},{"in":"4\n0.9\n4\n128\n2.0\nbor\nUEFI","out":"- protsessor\nNatija: mos emas (1 ta)"}]</script>
   <script type="text/plain" class="yechim">
 yadro = int(input())
 ghz = float(input())
@@ -1029,7 +1029,7 @@ else:
   <script type="text/plain" class="kod">
 nom = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"tx-lab-07","out":"To‘g‘ri: TX-LAB-07"},{"in":"TX LAB 07","out":"Xato: ruxsat etilmagan belgi"},{"in":"KOMPYUTER-SINFI-214","out":"Xato: uzunlik"},{"in":"2026","out":"Xato: faqat raqam"},{"in":"-PC07","out":"Xato: chiziqcha chetda"},{"in":"Dars_xona","out":"Xato: ruxsat etilmagan belgi"},{"in":"PC-O‘QUV","out":"Xato: ruxsat etilmagan belgi","nom":"o‘ harfi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"tx-lab-07","out":"To‘g‘ri: TX-LAB-07"},{"in":"TX LAB 07","out":"Xato: ruxsat etilmagan belgi"},{"in":"KOMPYUTER-SINFI-214","out":"Xato: uzunlik"},{"in":"2026","out":"Xato: faqat raqam"},{"in":"-PC07","out":"Xato: chiziqcha chetda"},{"in":"Dars_xona","out":"Xato: ruxsat etilmagan belgi"},{"in":"PC-O‘QUV","out":"Xato: ruxsat etilmagan belgi","nom":"буква o‘"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip()
 ruxsat = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-"
@@ -1124,11 +1124,11 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какова минимальная оперативная память для Windows 11?","o":["4 GB","2 GB","8 GB","16 GB"],"a":0,"e":"Minimal talab — 4 GB; qulay ishlash uchun ko‘proq tavsiya etiladi."},
-   {"q":"Какой самый опасный шаг в уборке?","o":["Выбор диска для установки и удаление разделов","Tilni tanlash","Принятие лицензии","Ввести имя устройства"],"a":0,"e":"Выбор неправильного диска может привести к необратимой потере данных."},
-   {"q":"Какие разделы Windows создает автоматически при установке UEFI/GPT?","o":["EFI, MSR, основное (C:), Recovery","Faqat C:","C: va D:","Обмен и загрузка"],"a":0,"e":"Восстановление для EFI (загрузчик), MSR (сервис), Basic и WinRE."},
-   {"q":"This PC canʼt run Windows 11 вышел, но процессора и оперативной памяти хватает. Что вы проверяете в первую очередь?","o":["Установка состояния fTPM/PTT и Secure Boot в UEFI","Disk hajmini","Monitor ruxsatini","Klaviaturani"],"a":0,"e":"Обычно TPM отключен или CSM/Legacy включен."},
-   {"q":"Какое имя устройства правильное?","o":["TX-LAB-07","TX LAB 07","Kompyuter_sinf_214","12345"],"a":0,"e":"Lotin harflari, raqamlar va chiziqcha; probel, pastki chiziq va faqat raqam — mumkin emas."}]
+  [{"q":"Какой минимальный объём оперативной памяти нужен для Windows 11?","o":["4 GB","2 GB","8 GB","16 GB"],"a":0,"e":"Минимальное требование — 4 ГБ; для комфортной работы рекомендуется больше."},
+   {"q":"Какой шаг чистой установки самый опасный?","o":["Выбор диска для установки и удаление разделов","Выбор языка","Принятие лицензии","Ввод имени устройства"],"a":0,"e":"Если выбрать не тот диск, данные могут быть потеряны безвозвратно."},
+   {"q":"Какие разделы Windows создаёт автоматически при установке UEFI/GPT?","o":["EFI, MSR, основной (C:), Recovery","Только C:","C: и D:","Swap и boot"],"a":0,"e":"EFI (загрузчик), MSR (служебный), основной и Recovery для WinRE."},
+   {"q":"Появилось «This PC can’t run Windows 11», но процессора и RAM достаточно. Что проверить в первую очередь?","o":["Состояние fTPM/PTT и Secure Boot в UEFI","Объём диска","Разрешение монитора","Клавиатуру"],"a":0,"e":"Чаще всего отключён TPM или включён режим CSM/Legacy."},
+   {"q":"Какое имя устройства допустимо?","o":["TX-LAB-07","TX LAB 07","Kompyuter_sinf_214","12345"],"a":0,"e":"Латинские буквы, цифры и дефис; пробел, подчёркивание и одни только цифры недопустимы."}]
   </script></div>
 </section>
 
@@ -1150,18 +1150,18 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Комплексное техническое обслуживание компьютера: диагностика оборудования, чистка, BIOS/UEFI, драйверы, обслуживание дисков и операционной системы»</b> (4 часа). Для ситуации из своего варианта составьте технологическую карту «комплексное обслуживание с переустановкой ОС»: подготовка, резервное копирование, проверка UEFI, установка, драйверы, первичная настройка, сдача и документирование — для каждого шага с инструментом и критерием контроля.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Офисный компьютер: чистый переход с Windows 10 на Windows 11, сохранение пользовательских документов.",
-   "Студенческий ноутбук: реинсталляция после вируса, BitLocker включен.",
-   "Компьютерный класс кафедры: 20 одинаковых компьютеров с одинаковыми настройками.",
-   "Eski kompyuter: TPM 1.2 — Windows 11 o‘rnatib bo‘lmaydi; muqobil yechimlar tahlili.",
-   "Windows 10 в режиме Legacy/MBR: перевести на UEFI с mbr2gpt, а затем обновить.",
-   "Сборочная станция: двухдисковая система (NVMe системы, HDD проектов), безопасная переустановка.",
-   "Обучающий стенд в виртуальной машине: Hyper-V 2-го поколения, виртуальный TPM и Secure Boot.",
-   "Клиентская жалоба \"Windows работает медленно\": алгоритм принятия решения о необходимости переустановки или восстановления.",
-   "Компьютер с двумя операционными системами (Windows + Linux): порядок разделения и загрузки.",
-   "Невозможность активации Windows после переустановки: причины и решения (издание, цифровая лицензия).",
-   "Малый офис: Pro Edition, локальная сеть, общий принтер Список настроек после установки.",
-   "Параметры восстановления Windows: Reset this PC, точка восстановления и изображение системы в каком состоянии."]
+  ["Офисный компьютер: чистый переход с Windows 10 на Windows 11 с сохранением документов пользователя.",
+   "Ноутбук студента: переустановка после вируса, BitLocker включён.",
+   "Компьютерный класс кафедры: план установки с одинаковыми настройками на 20 одинаковых компьютеров.",
+   "Старый компьютер: TPM 1.2 — Windows 11 установить нельзя; разбор альтернативных решений.",
+   "Windows 10 в режиме Legacy/MBR: перевести на UEFI с помощью mbr2gpt, затем обновить.",
+   "Монтажная станция: система с двумя дисками (NVMe — система, HDD — проекты), безопасная переустановка.",
+   "Учебный стенд на виртуальной машине: Hyper-V 2-го поколения, виртуальный TPM и Secure Boot.",
+   "Жалоба клиента «Windows работает медленно»: нужна ли переустановка или достаточно восстановления — алгоритм принятия решения.",
+   "Компьютер с двумя операционными системами (Windows + Linux): разметка разделов и порядок загрузчиков.",
+   "Неактивированная Windows после переустановки: причины и решение (редакция, цифровая лицензия).",
+   "Небольшой офис: редакция Pro, локальная сеть, общий принтер — список настроек после установки.",
+   "Возможности восстановления Windows: «Reset this PC», точка восстановления и образ системы — что и в каком случае."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1381,7 +1381,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1504,7 +1504,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

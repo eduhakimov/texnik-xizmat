@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"Источник питания (PSU, Power Supply Unit)","d":"Tarmoqdagi 220–230 V o‘zgaruvchan tokni kompyuter uchun past kuchlanishli o‘zgarmas tokka (+12V, +5V, +3.3V) aylantiruvchi blok."},
-   {"t":"Liniya (rail)","d":"Одна линия напряжения на выходе ПСУ. Самая тяжелая нагрузка - это линия +12В: от неё питаются процессор и видеокарта."},
-   {"t":"Tolerans ±5%","d":"ATX talablariga ko‘ra asosiy liniyalar nominaldan ko‘pi bilan 5% chetlashishi mumkin: +12V uchun 11.40–12.60 V."},
-   {"t":"Pulsatsiya (ripple)","d":"O‘zgarmas kuchlanish ustidagi mayda tebranishlar. Faqat ossillograf bilan aniq o‘lchanadi; dasturiy monitoring uni ko‘rmaydi."},
-   {"t":"+5VSB (standby)","d":"Дежурное напряжение, которое работает даже при включенном компьютере. обеспечивает нажатие кнопки и зарядку через USB."},
-   {"t":"PS_ON# и PWR_OK","d":"PS_ON# (зеленый провод) подключает материнскую плату к земле для включения ПЗУ. PWR_OK (цветный) сигнализирует о стабильном напряжении ПЗУ."},
-   {"t":"ОCP / OPP / OVP","d":"Схемы защиты: по току (OCP), по мощности (OPP), по повышенному напряжению (OVP)."},
-   {"t":"80 PLUS","d":"Сертификат коэффициента полезной работы (FIK): White, Bronze, Silver, Gold, Platinum, Titanium. Гарантия не качества мощности или надежности только эффективность."},
-   {"t":"OCCT","d":"Программное обеспечение для стресс-тестирования компонентов и одновременного мониторинга датчиков. Тест мощности загружает процессор и видеокарту вместе, подвергая PSU тяжелым условиям."}
+   {"t":"Блок питания (PSU, Power Supply Unit)","d":"Блок, преобразующий переменный ток сети 220–230 В в низковольтный постоянный для компьютера (+12V, +5V, +3.3V)."},
+   {"t":"Линия (rail)","d":"Один канал напряжения на выходе блока. Самая большая нагрузка — на линии +12V: от неё питаются процессор и видеокарта."},
+   {"t":"Допуск ±5%","d":"По требованиям ATX основные линии могут отклоняться от номинала не более чем на 5%: для +12V — 11,40–12,60 В."},
+   {"t":"Пульсация (ripple)","d":"Мелкие колебания поверх постоянного напряжения. Точно измеряются только осциллографом; программный мониторинг их не видит."},
+   {"t":"+5VSB (дежурное питание)","d":"Дежурное напряжение, работающее даже при выключенном компьютере (фиолетовый провод). Обеспечивает реакцию на кнопку и зарядку по USB."},
+   {"t":"PS_ON# и PWR_OK","d":"PS_ON# (зелёный провод) — плата замыкает его на землю, чтобы включить блок. PWR_OK (серый) — блок сигналит «напряжения стабильны»."},
+   {"t":"OCP / OPP / OVP","d":"Схемы защиты: по току (OCP), по мощности (OPP), от превышения напряжения (OVP). При срабатывании блок сразу отключается."},
+   {"t":"80 PLUS","d":"Сертификат КПД: White, Bronze, Silver, Gold, Platinum, Titanium. Это не гарантия качества питания или надёжности — только эффективности."},
+   {"t":"OCCT","d":"Программа, которая нагружает компоненты стресс-тестом и одновременно следит за датчиками. Power-тест грузит процессор и видеокарту вместе, ставя блок в тяжёлые условия."}
   ]
   </script></div>
 </section>
@@ -694,9 +694,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Таблица 8.1. Основные линии блока питания ATX</div>
   <table><thead><tr><th>Линия</th><th>Цвет провода</th><th>Допустимый диапазон</th><th>Что питает</th></tr></thead><tbody>
     <tr><td><b>+12V</b></td><td>жёлтый</td><td>11,40 – 12,60 В (±5%)</td><td>CPU (EPS 4+4 pin), видеокарта (PCIe 6+2 pin, 12V-2x6), кулеры, мотор HDD</td></tr>
-    <tr><td><b>+ 5 В</b></td><td>красный</td><td>4,75 – 5,25 В (±5%)</td><td>Порты USB, электроника SATA-дисков, логика материнской платы</td></tr>
+    <tr><td><b>+5В</b></td><td>красный</td><td>4,75 – 5,25 В (±5%)</td><td>Порты USB, электроника SATA-дисков, логика материнской платы</td></tr>
     <tr><td><b>+3.3V</b></td><td>оранжевый</td><td>3,135 – 3,465 В (±5%)</td><td>материнская плата, M.2 SSD, некоторые карты расширения</td></tr>
-    <tr><td><b>+5VSB</b></td><td>binafsha</td><td>4,75 – 5,25 В (±5%)</td><td>дежурный режим: кнопка, Wake-on-LAN, USB в выключенном состоянии</td></tr>
+    <tr><td><b>+5VSB</b></td><td>фиолетовый</td><td>4,75 – 5,25 В (±5%)</td><td>дежурный режим: кнопка, Wake-on-LAN, USB в выключенном состоянии</td></tr>
     <tr><td><b>−12V</b></td><td>синий</td><td>±10%</td><td>старые интерфейсы (на практике почти не используются)</td></tr>
     <tr><td>COM (земля)</td><td>чёрный</td><td>0 В</td><td>общий обратный провод для всех линий</td></tr>
     <tr><td>PS_ON#</td><td>зелёный</td><td>сигнал</td><td>при замыкании на землю PSU включается</td></tr>
@@ -707,7 +707,7 @@ code{color:var(--accent)}
       <defs><marker id="a08-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4ADE80"/></marker></defs>
       <rect x="10" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="60" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">Розетка</text><text x="60" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">220–230 В ~</text>
       <rect x="150" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="200" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">ИБП / фильтр</text><text x="200" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">необязательный</text>
-      <rect x="290" y="56" width="120" height="84" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="350" y="88" text-anchor="middle" fill="#E8F6EE" font-size="14" font-weight="700">PSU</text><text x="350" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">AC → DC</text><text x="350" y="122" text-anchor="middle" fill="#A7C7B5" font-size="11">himoyalar</text>
+      <rect x="290" y="56" width="120" height="84" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="350" y="88" text-anchor="middle" fill="#E8F6EE" font-size="14" font-weight="700">PSU</text><text x="350" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">AC → DC</text><text x="350" y="122" text-anchor="middle" fill="#A7C7B5" font-size="11">защиты</text>
       <line x1="110" y1="98" x2="146" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
       <line x1="250" y1="98" x2="286" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
       <line x1="410" y1="72" x2="476" y2="30" stroke="#FACC15" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="34" fill="#FACC15" font-size="12">+12V → CPU, GPU</text>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   </figure>
   <p><b>Важный нюанс:</b> такие программы, как OCCT и HWiNFO, считывают напряжения через микросхему мониторинга на материнской плате (Super I/O). Это измерение приблизительное: если производитель платы неверно задал коэффициент делителя, можно увидеть пугающее, но ложное значение вроде «+12V = 10.9 V». Поэтому, если показание программы вызывает сомнения, подтвердите его <b>мультиметром</b>. Зато <b>изменение показаний программы под нагрузкой</b> (разница с простоем) — очень полезная информация.</p>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Yuklama ostida +12V liniya 11.55 V ko‘rsatsa, bu ATX tolerans ichida.","a":true,"e":"Ruxsat etilgan pastki chegara 11.40 V. 11.55 V — nominaldan −3.75%."},
-   {"s":"Сертификат 80 PLUS Gold гарантирует надежность и качество блока.","a":false,"e":"80 плюс оценивает только коэффициент полезной работы. Устойчивость напряжения, качество защит и компонентов - отдельные вопросы."},
-   {"s":"Напряжение на линии +5VSB возможно даже при включенном компьютере.","a":true,"e":"Кабель будет подключен к сети, поэтому перед работой внутри необходимо промыть его."},
-   {"s":"Значение +12В в HWiNFO более точное, чем у мультиметра.","a":false,"e":"Программное обеспечение считывает датчик материнской карты, то есть приблизительное точное измерение при помощи калиброванного мультиметра в самом моем устройстве."}]
+  [{"s":"Если под нагрузкой линия +12V показывает 11,55 В, это в пределах допуска ATX.","a":true,"e":"Допустимая нижняя граница — 11,40 В. 11,55 В — это −3,75% от номинала."},
+   {"s":"Сертификат 80 PLUS Gold гарантирует, что блок надёжный и качественный.","a":false,"e":"80 PLUS оценивает только КПД. Стабильность напряжений, защиты и качество компонентов — отдельный вопрос."},
+   {"s":"Даже при выключенном компьютере на линии +5VSB есть напряжение.","a":true,"e":"Дежурное напряжение появляется сразу при подключении к сети. Поэтому перед работой внутри обязательно вынимать кабель."},
+   {"s":"Значение +12V в HWiNFO даже точнее мультиметра.","a":false,"e":"Программа читает датчик платы, он приблизителен. Точное измерение — калиброванным мультиметром прямо на разъёме."}]
   </script></div>
 </section>
 
@@ -806,7 +806,7 @@ code{color:var(--accent)}
     <div class="a08-leg"><span><i style="background:#FACC15"></i>+12V</span><span><i style="background:#F87171"></i>+5V</span><span><i style="background:#FB923C"></i>+3.3V</span><span><i style="background:#60A5FA"></i>мощность (правая ось, 0–700 Вт)</span><span><i style="background:rgba(74,222,128,.5)"></i>полоса ±5%</span></div>
     <div class="a08-read">
       <div class="a08-rd" style="border-color:#FACC15"><small>+12V</small><b class="a08-r0">—</b></div>
-      <div class="a08-rd" style="border-color:#F87171"><small>+ 5 В</small><b class="a08-r1">—</b></div>
+      <div class="a08-rd" style="border-color:#F87171"><small>+5В</small><b class="a08-r1">—</b></div>
       <div class="a08-rd" style="border-color:#FB923C"><small>+3.3V</small><b class="a08-r2">—</b></div>
       <div class="a08-rd" style="border-color:#60A5FA"><small>Мощность / время</small><b class="a08-r3">—</b></div>
     </div>
@@ -835,10 +835,10 @@ code{color:var(--accent)}
       {w:550,idle:[12.10,5.07,3.36],load:[11.86,5.34,3.50],ld:370,v:2},
       {w:450,idle:[12.06,5.04,3.34],load:[11.78,4.99,3.30],ld:540,v:3}
     ];
-    var EXP=['Barcha liniyalar butun test davomida yashil yo‘lak ichida qoldi; eng katta chetlanish 1% atrofida. Blok bu yuklamani bemalol ko‘taradi — nosozlikni boshqa joydan qidiring (harorat, RAM, drayver).',
-      'Yuklama oshgach +12V 11.2 V atrofiga tushdi (−6% dan ko‘p) va vaqti-vaqti bilan yana «cho‘kdi». Bu eskirgan blok belgisi (masalan, quriydigan kondensatorlar). Render paytidagi o‘chishlar shundan. Tavsiya — almashtirish.',
-      'Bu blokda +12V me’yorda, lekin +5V va +3.3V yuklama ostida yuqoriga og‘ib, +5% dan oshdi. Arzon «guruhli stabilizatsiya» (group regulation) sxemalarida bir liniya og‘ir yuklansa, qolganlari ko‘tarilib ketadi. Disklar va anakart uchun xavfli — almashtirish kerak.',
-      'Защита от превышения мощности блока (OPP/OCP) была включена, и все линии сократились до 0 Компьютер выключен. Напряжения были нормальными перед отключением, то есть блок был не плохим, а просто слабым для этой конфигурации. Рекомендуемый блок - 650 Вт и выше.'];
+    var EXP=['Все линии весь тест оставались в зелёной полосе; наибольшее отклонение около 1%. Блок легко держит эту нагрузку — ищите неисправность в другом (температура, ОЗУ, драйвер).',
+      'С ростом нагрузки +12V упало примерно до 11,2 В (больше −6%) и время от времени снова «проседало». Это признак изношенного блока (например, высыхающих конденсаторов). Отсюда отключения при рендере. Рекомендация — заменить.',
+      'У этого блока +12V в норме, но +5V и +3.3V под нагрузкой уходят вверх, превышая +5%. В дешёвых схемах с групповой стабилизацией (group regulation) при сильной нагрузке одной линии остальные поднимаются. Это опасно для дисков и платы — нужна замена.',
+      'Когда потребление превысило мощность блока, сработала защита (OPP/OCP), все линии упали до 0 — компьютер выключился. До отключения напряжения были в норме, то есть блок не «плохой», просто слаб для этой конфигурации. Рекомендация — блок 650 Вт и выше.'];
     var data=[], timer=null, run=-1, fin={}, solved={}, seed=7, off=false;
     function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647-0.5; }
     function phase(t){ return t<10?0:t<30?(t-10)/20:t<50?1:t<54?1-(t-50)/4:0; }
@@ -874,9 +874,9 @@ code{color:var(--accent)}
         var mn=Infinity,mx=-Infinity; good.forEach(function(d){ mn=Math.min(mn,d.v[k]); mx=Math.max(mx,d.v[k]); });
         var dv=Math.abs(pct(mn,k))>Math.abs(pct(mx,k))?pct(mn,k):pct(mx,k), bad=Math.abs(dv)>5;
         var lo=(NOM[k]*0.95).toFixed(k===2?3:2), hi=(NOM[k]*1.05).toFixed(k===2?3:2);
-        rows+='<tr><td><b style="color:'+COL[k]+'">'+NM[k]+'</b></td><td>'+lo+'–'+hi+'</td><td>'+mn.toFixed(2)+'</td><td>'+mx.toFixed(2)+'</td><td>'+(dv>0?'+':'')+dv.toFixed(1)+'%</td><td><span class="a08-st '+(bad?'bad':'ok')+'">'+(bad?'✗ tashqarida':'✓ me’yorda')+'</span></td></tr>';
+        rows+='<tr><td><b style="color:'+COL[k]+'">'+NM[k]+'</b></td><td>'+lo+'–'+hi+'</td><td>'+mn.toFixed(2)+'</td><td>'+mx.toFixed(2)+'</td><td>'+(dv>0?'+':'')+dv.toFixed(1)+'%</td><td><span class="a08-st '+(bad?'bad':'ok')+'">'+(bad?'✗ вне допуска':'✓ в норме')+'</span></td></tr>';
       }
-      if(off) rows+='<tr><td colspan="6"><span class="a08-st bad">✗ '+data.filter(function(d){return !d.off;}).length+'- защитная работа: все выходы 0 В, система отключена</span></td></tr>';
+      if(off) rows+='<tr><td colspan="6"><span class="a08-st bad">✗ '+data.filter(function(d){return !d.off;}).length+'-й секунде сработала защита: все выходы 0 В, система отключилась</span></td></tr>';
       $('.a08-body').innerHTML=rows;
     }
     function readout(d){
@@ -889,19 +889,19 @@ code{color:var(--accent)}
       msg.className='a08-msg';
       timer=setInterval(function(){
         var d=sample(p,t); data.push(d); readout(d); draw(); table();
-        t++; if(t>60){ stop(); fin[run]=true; msg.className='a08-msg on'; msg.innerHTML=':ik-info: Test tugadi. Jadvalni tahlil qiling va pastdan tashxisni tanlang.'; }
+        t++; if(t>60){ stop(); fin[run]=true; msg.className='a08-msg on'; msg.innerHTML=':ik-info: Тест окончен. Проанализируйте таблицу и выберите диагноз внизу.'; }
       },90);
     }
     $('.a08-go').addEventListener('click',start);
     $('.a08-stop').addEventListener('click',function(){ stop(); });
-    psu.addEventListener('change',function(){ stop(); data=[]; off=false; draw(); $('.a08-body').innerHTML='<tr><td colspan="6">Testni boshlang…</td></tr>'; msg.className='a08-msg'; });
+    psu.addEventListener('change',function(){ stop(); data=[]; off=false; draw(); $('.a08-body').innerHTML='<tr><td colspan="6">Начните тест…</td></tr>'; msg.className='a08-msg'; });
     $('.a08-chk').addEventListener('click',function(){
       var i=+psu.value, v=+vs.value;
-      if(!fin[i]||run!==i){ msg.className='a08-msg on bad'; msg.innerHTML=':ik-ogoh: Avval shu blok uchun testni oxirigacha o‘tkazing — tashxis dalilga tayanishi kerak.'; return; }
-      if(v<0){ msg.className='a08-msg on bad'; msg.innerHTML='Tashxis tanlanmagan.'; return; }
-      if(v===P[i].v){ solved[i]=true; msg.className='a08-msg on ok'; msg.innerHTML=':ik-ok: To‘g‘ri! '+EXP[i]; }
-      else { msg.className='a08-msg on bad'; msg.innerHTML=':ik-xato: Dalillarga mos emas. Jadvaldagi «Maks. chetlanish» ustunini va testning oxirigacha borgan-bormaganini qayta ko‘ring.'; }
-      var n=Object.keys(solved).length; $('.a08-sc').textContent='Tashxis: '+n+' / 4'+(n===4?' ✓':'');
+      if(!fin[i]||run!==i){ msg.className='a08-msg on bad'; msg.innerHTML=':ik-ogoh: Сначала проведите тест этого блока до конца — диагноз должен опираться на доказательства.'; return; }
+      if(v<0){ msg.className='a08-msg on bad'; msg.innerHTML='Диагноз не выбран.'; return; }
+      if(v===P[i].v){ solved[i]=true; msg.className='a08-msg on ok'; msg.innerHTML=':ik-ok: Верно! '+EXP[i]; }
+      else { msg.className='a08-msg on bad'; msg.innerHTML=':ik-xato: Не соответствует данным. Ещё раз посмотрите на столбец «Макс. отклонение» и на то, дошёл ли тест до конца.'; }
+      var n=Object.keys(solved).length; $('.a08-sc').textContent='Диагноз: '+n+' / 4'+(n===4?' ✓':'');
     });
     window.addEventListener('resize',draw); draw();
   })();
@@ -909,10 +909,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Размер в пустом состоянии","task":"<p>Kompyuter faqat yuklama paytida o‘chadi. Bo‘sh holatda multimetr +12V = 12.05 V ko‘rsatdi.</p>","predict":{"q":"Доказывает ли этот результат, что ПСУ неисправен?","o":["Ha, 12.05 V ideal","Нет, сбой может проявляться под нагрузкой","Ha, chunki chetlanish 0.4%","Нет, не может быть измерено мультиметром"],"a":1},"result":"Isbotlamaydi.","why":"Изношенный блок поддерживает номинальный ток при низком токе, а при высоком токе напряжение падает.","more":"Simulyatordagi PSU-2 aynan shunday: bo‘sh holatda 12.04 V, yuklamada 11.2 V."},
-   {"t":"Тест бумажной скребки","task":"<p>На моем 24-м пин-коле есть зеленые и чёрные контуры, PSU крутится в сером цвете.</p>","predict":{"q":"Какой вывод верный?","o":["Полное настройка PSU","PSU заряжается, но его состояние под нагрузкой неизвестно","Anakart nosoz","+5VSB ishlamayapti"],"a":1},"result":"Только вывод, что \"блок горит\".","why":"Этот тест проходит без нагрузки: он ничего не говорит о качестве напряжений и запасе энергии.","more":"Следующий шаг: измерение линий с помощью мультиметра или PSU-тестера."},
-   {"t":"Необычное значение в программе","task":"<p>HWiNFO bo‘sh holatda ham +12V = 10.6 V ko‘rsatyapti, lekin kompyuter hech qachon o‘chmaydi. Multimetr 12.08 V ko‘rsatdi.</p>","predict":{"q":"В какое значение мы верим?","o":["HWiNFO","Multimetr","Оба неверны","O‘rtachasiga"],"a":1},"result":"Multimetrga.","why":"Анакардный датчик может ошибаться с распределённым коэффициентом. Прямое измерение в области более надежно.","more":"В этом случае значение в программе <b>изменение</b>Но не полагайтесь на абсолютные значения."},
-   {"t":"Kuchsiz blok","task":"<p>Испытайте PSU-4 в симуляторе (450 Вт, игровой компьютер).</p>","predict":{"q":"Nima bo‘ladi?","o":["Напряжения постепенно снижаются","Автоматическое отключение при перегрузке","+5V ko‘tariladi","Ничего не изменится"],"a":1},"result":"Примерно через 28 секунд защитные элементы будут включены, и все линии станут нулевыми.","why":"Если потребление превышает 495 Вт, OPP будет работать. Прежде чем отключить - напряжения были нормальными блок не сбойный, а слабый.","more":"В реальной жизни это приходит в виде жалобы на то, что \"игра отключается с самого начала\"."}]
+  [{"t":"Измерение в простое","task":"<p>Компьютер выключается только под нагрузкой. В простое мультиметр показал +12V = 12,05 В.</p>","predict":{"q":"Доказывает ли это исправность блока питания?","o":["Ha, 12.05 V ideal","Нет, неисправность может проявляться под нагрузкой","Да, ведь отклонение всего 0,4%","Нет, мультиметром это не измерить"],"a":1},"result":"Isbotlamaydi.","why":"Изношенный блок держит номинал при малом токе, а при большом напряжение проседает. Поэтому нужен Power-тест или измерение под нагрузкой.","more":"PSU-2 в симуляторе именно такой: в простое 12,04 В, под нагрузкой 11,2 В."},
+   {"t":"Тест скрепкой","task":"<p>В 24-pin разъёме замкнули зелёный и чёрный контакты, вентилятор блока крутится.</p>","predict":{"q":"Какой вывод верный?","o":["Блок полностью исправен","Блок хотя бы включается, но поведение под нагрузкой неизвестно","Неисправная материнская плата","+5VSB не работает"],"a":1},"result":"Лишь вывод «блок включается».","why":"Тест проходит без нагрузки: о качестве напряжений и запасе мощности он ничего не говорит.","more":"Следующий шаг: измерить линии мультиметром или PSU-тестером."},
+   {"t":"Странное значение в программе","task":"<p>HWiNFO даже в простое показывает +12V = 10,6 В, но компьютер никогда не выключается. Мультиметр показал 12,08 В.</p>","predict":{"q":"Какому значению верить?","o":["HWiNFO","Мультиметр","Оба неверны","Среднему"],"a":1},"result":"Multimetrga.","why":"Датчик платы может считать неверно из-за коэффициента делителя. Прямое измерение на разъёме надёжнее.","more":"В таком случае можно следить за <b>изменением</b> программного значения, но не полагайтесь на абсолютную величину."},
+   {"t":"Слабый блок","task":"<p>Испытайте PSU-4 в симуляторе (450 Вт, игровой компьютер).</p>","predict":{"q":"Что произойдёт?","o":["Напряжения плавно снижаются","С ростом нагрузки система внезапно выключается","+5V растёт","Ничего не изменится"],"a":1},"result":"Примерно на 28-й секунде срабатывает защита, все линии 0 В.","why":"OPP срабатывает при потреблении выше 495 Вт. До отключения напряжения были в норме — блок не неисправен, а слаб.","more":"В жизни это проявляется жалобой «выключается, как только начинается игра»."}]
   </script></div>
 </section>
 
@@ -921,7 +921,7 @@ code{color:var(--accent)}
   <p class="lead-p">7 заданий от простого к сложному. В расчётных заданиях пишите <code>input()</code> без текста-приглашения и проверяйте кнопкой «Проверить».</p>
 
   <div class="w-match" data-title="1. Цвет провода ↔ назначение" data-desc="Сопоставьте цвета проводов разъёма ATX с их назначением."><script type="application/json">
-  [["Sariq","+12V — CPU va videokarta"],["Qizil","+5V — USB, SATA elektronikasi"],["To‘q sariq","+3.3V — anakart, M.2"],["Binafsha","+5VSB — navbatchi kuchlanish"],["Yashil","Сигнал запуска блока PS_ON#"],["Kulrang","PWR_OK Подготовка к подключению"],["Qora","COM общая площадь"]]
+  [["Жёлтый","+12V — CPU и видеокарта"],["Красный","+5V — USB, электроника SATA"],["Оранжевый","+3.3V — материнская плата, M.2"],["Фиолетовый","+5VSB — дежурное напряжение"],["Зелёный","PS_ON# — сигнал включения блока"],["Серый","PWR_OK — «напряжения готовы»"],["Чёрный","COM — общая земля"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Проверка допуска" data-desc="Две строки: номинальное напряжение (12, 5 или 3.3) и измеренное значение. В первой строке выведите «Chetlanish: +1.5%» (со знаком, с точностью до 1 знака), во второй — «Me’yorda», если модуль отклонения не больше 5, иначе «Nosoz». Совет: округлите отклонение через round(…, 2), затем сравните с 5 (ровно 5% — это норма)." data-stdin="12\n12.18">
@@ -929,7 +929,7 @@ code{color:var(--accent)}
 nominal = float(input())
 olchangan = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n12.18","out":"Chetlanish: +1.5%\nMe’yorda"},{"in":"12\n11.22","out":"Chetlanish: -6.5%\nNosoz","nom":"+12V cho‘kkan"},{"in":"5\n5.25","out":"Chetlanish: +5.0%\nMe’yorda","nom":"aynan chegara"},{"in":"3.3\n3.12","out":"Chetlanish: -5.5%\nNosoz"},{"in":"3.3\n3.3","out":"Chetlanish: +0.0%\nMe’yorda"},{"in":"12\n11.4","out":"Chetlanish: -5.0%\nMe’yorda","nom":"pastki chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n12.18","out":"Chetlanish: +1.5%\nMe’yorda"},{"in":"12\n11.22","out":"Chetlanish: -6.5%\nNosoz","nom":"+12V cho‘kkan"},{"in":"5\n5.25","out":"Chetlanish: +5.0%\nMe’yorda","nom":"ровно граница"},{"in":"3.3\n3.12","out":"Chetlanish: -5.5%\nNosoz"},{"in":"3.3\n3.3","out":"Chetlanish: +0.0%\nMe’yorda"},{"in":"12\n11.4","out":"Chetlanish: -5.0%\nMe’yorda","nom":"нижняя граница"}]</script>
   <script type="text/plain" class="yechim">
 nominal = float(input())
 olchangan = float(input())
@@ -948,7 +948,7 @@ cpu = int(input())
 gpu = int(input())
 boshqa = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"65\n200\n80","out":"Yuklama: 345 W\nZaxira bilan: 449 W\nTavsiya: 450 W"},{"in":"125\n320\n90","out":"Yuklama: 535 W\nZaxira bilan: 696 W\nTavsiya: 750 W"},{"in":"65\n0\n60","out":"Yuklama: 125 W\nZaxira bilan: 163 W\nTavsiya: 400 W","nom":"integrallashgan grafika"},{"in":"250\n600\n150","out":"Yuklama: 1000 W\nZaxira bilan: 1300 W\nTavsiya: maxsus blok kerak"},{"in":"105\n285\n110","out":"Yuklama: 500 W\nZaxira bilan: 650 W\nTavsiya: 650 W","nom":"aynan standart qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"65\n200\n80","out":"Yuklama: 345 W\nZaxira bilan: 449 W\nTavsiya: 450 W"},{"in":"125\n320\n90","out":"Yuklama: 535 W\nZaxira bilan: 696 W\nTavsiya: 750 W"},{"in":"65\n0\n60","out":"Yuklama: 125 W\nZaxira bilan: 163 W\nTavsiya: 400 W","nom":"интегрированная графика"},{"in":"250\n600\n150","out":"Yuklama: 1000 W\nZaxira bilan: 1300 W\nTavsiya: maxsus blok kerak"},{"in":"105\n285\n110","out":"Yuklama: 500 W\nZaxira bilan: 650 W\nTavsiya: 650 W","nom":"ровно стандартное значение"}]</script>
   <script type="text/plain" class="yechim">
 import math
 cpu = int(input())
@@ -972,14 +972,14 @@ else:
   <div class="card"><h4 style="margin-top:0">4. Четыре диагноза на симуляторе</h4><p style="margin:0">В симуляторе теста Power выше протестируйте до конца каждый из PSU-1 … PSU-4 и поставьте верный диагноз. Счётчик должен показать <b>«Диагноз: 4 / 4 ✓»</b>. Добавьте снимок экрана в отчёт.</p></div>
 
   <div class="w-order" data-title="5. Порядок теста скрепкой" data-desc="Расставьте в правильном порядке шаги безопасного пробного запуска блока питания без материнской платы."><script type="application/json">
-  ["Выключить компьютер и вытащить кабель из розетки","Снятие разрешения с материнской карты","Подключить зеленый (PS_ON#) и любой черный (COM) контакт к изолированной проволоке","Подключение силового кабеля и переключение ключа за PSU в положение I","Наблюдение за вращением коллеров PSU и измерение линий с помощью мультиметра","Отключить замок, промыть кабель и снять скобку"]
+  ["Выключить компьютер и вынуть кабель питания из розетки","Отсоединить 24-pin разъём от платы","Замкнуть изолированным проводом зелёный (PS_ON#) и любой чёрный (COM) контакт","Подключить кабель питания и перевести выключатель на задней стенке блока в положение «I»","Проследить за вращением вентилятора блока и измерить линии мультиметром","Выключить тумблер, вынуть кабель и убрать перемычку"]
   </script></div>
 
   <div class="w-quiz" data-title="6. От жалобы к диагнозу"><script type="application/json">
-  [{"q":"Клиент: \"Когда я нажимаю на кнопку, кулер крутится секунду и останавливается\".","o":["Запустить в минимальной конфигурации и проверить соединения","Переустанавливать Windows","Сразу куплю новый ПСУ","BIOS’ni yangilayman"],"a":0,"e":"Одномоментное перегорание часто является защитной реакцией на короткое замыкание или не подключенный 8-пиновый процессор."},
-   {"q":"Что именно означает событие Kernel-Power 41 в просмотре событий?","o":["Система перезагружена без правильного закрытия","Неисправность PSU","Drayver yangilangan","Диск переполнен"],"a":0,"e":"Bu hodisa faqat «kutilmagan o‘chish» faktini qayd etadi; sababini boshqa dalillar bilan aniqlash kerak."},
-   {"q":"В тесте Power, когда температура поднялась до 100 °C, компьютер выключился и напряжение было нормальным.","o":["Проблема системы сварки (термозащита)","+12V cho‘kishi","+5VSB nosozligi","Tarmoq kuchlanishi"],"a":0,"e":"Переход зависит от температуры, напряжения чистые это тепловая защита."},
-   {"q":"Флэш-накопители и внешний диск отключаются сами по себе. Какую линию вы измеряете?","o":["+5V","+12V","−12V","+3.3V"],"a":0,"e":"USB portlar +5V dan oziqlanadi; u past bo‘lsa yoki port ortiqcha yuklansa, qurilmalar uziladi."}]
+  [{"q":"Клиент: «Нажимаю кнопку — кулеры крутятся секунду и останавливаются». Что сделаете в первую очередь?","o":["Попробую включить минимальную конфигурацию и проверю соединения","Переустановлю Windows","Сразу куплю новый блок питания","Обновлю BIOS"],"a":0,"e":"Мгновенное включение и выключение — часто реакция защиты на замыкание или неподключённый CPU 8-pin. Сначала минимальная конфигурация и соединения."},
+   {"q":"Что именно означает событие «Kernel-Power 41» в Event Viewer?","o":["Система перезагрузилась без корректного завершения","Блок питания точно неисправен","Драйвер обновлён","Диск переполнен"],"a":0,"e":"Это событие фиксирует лишь факт неожиданного выключения; причину определяют по другим данным."},
+   {"q":"В Power-тесте компьютер выключился, как только температура достигла 100 °C, а напряжения были в норме. Наиболее вероятная причина?","o":["Проблема охлаждения (тепловая защита)","Просадка +12V","Неисправность +5VSB","Сетевое напряжение"],"a":0,"e":"Выключение связано с температурой, напряжения чистые — это тепловая защита. Проверяют кулер, термопасту, пыль."},
+   {"q":"USB-флешки и внешний диск сами отключаются. Какую линию измерять?","o":["+5V","+12V","−12V","+3.3V"],"a":0,"e":"Порты USB питаются от +5V; при низком напряжении или перегрузке порта устройства отключаются."}]
   </script></div>
 
   <div class="card"><h4 style="margin-top:0">7. Измерение на настоящем компьютере (на лабораторном стенде)</h4>
@@ -1014,7 +1014,7 @@ else:
 n = int(input())
 # har bir qatorni o‘qing va tahlil qiling
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21","out":"PC-02: +12V -6.2%\nPC-03: +5V +6.6%, +3.3V +5.8%\nAlmashtirish: 2 ta"},{"in":"2\nA 12.1 5.0 3.3\nB 11.4 4.75 3.465","out":"Barcha bloklar me’yorda","nom":"chegaralar me’yorda"},{"in":"3\nK1 10.9 5.6 3.0\nK2 12.0 5.0 3.3\nK3 12.7 5.0 3.3","out":"K1: +12V -9.2%, +5V +12.0%, +3.3V -9.1%\nK3: +12V +5.8%\nAlmashtirish: 2 ta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21","out":"PC-02: +12V -6.2%\nPC-03: +5V +6.6%, +3.3V +5.8%\nAlmashtirish: 2 ta"},{"in":"2\nA 12.1 5.0 3.3\nB 11.4 4.75 3.465","out":"Barcha bloklar me’yorda","nom":"границы в норме"},{"in":"3\nK1 10.9 5.6 3.0\nK2 12.0 5.0 3.3\nK3 12.7 5.0 3.3","out":"K1: +12V -9.2%, +5V +12.0%, +3.3V -9.1%\nK3: +12V +5.8%\nAlmashtirish: 2 ta"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 nominal = [12, 5, 3.3]
@@ -1041,11 +1041,11 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"+12V liniya uchun ATX bo‘yicha ruxsat etilgan oraliq qaysi?","o":["11.40 – 12.60 V","11.00 – 13.00 V","11.80 – 12.20 V","10.80 – 13.20 V"],"a":0,"e":"±5%: 12 × 0.95 = 11.40, 12 × 1.05 = 12.60."},
-   {"q":"Каким образом тест Power OCCT является самым сложным для PSU?","o":["Одновременно загружает процессор и видеокарту","Загружать только оперативную память","Diskni to‘ldiradi","Tarmoqni yuklaydi"],"a":0,"e":"Самые большие потребляющие (CPU и GPU) работают вместе, получая максимальный ток +12В."},
-   {"q":"Для чего нужен зеленый провод (PS_ON#)?","o":["Материнская плата запускает PSU , присоединяя ее к земле","+12V ni uzatadi","Управляет скоростью кулера","Придает очередное напряжение"],"a":0,"e":"Когда сигнал #PS_ON# приземляется, PSU включает основные линии."},
-   {"q":"Напряжения нормальные, но когда потребление превышает мощность блока, компьютер выключается.","o":["Защита (OPP/OCP) работает блок неактивен","Блок прост и достаточен","+3.3V nosoz","Drayver xatosi"],"a":0,"e":"Напряжения перед отключением чистые , то есть это предел мощности."},
-   {"q":"Какой блок из стандартной линии с конфигурационной нагрузкой 420 Вт и запасом 30% соответствует?","o":["550 W","450 W","500 W","400 W"],"a":0,"e":"420 × 1.3 = 546 W → 550 W."}]
+  [{"q":"Какой диапазон по ATX допустим для линии +12V?","o":["11.40 – 12.60 V","11.00 – 13.00 V","11.80 – 12.20 V","10.80 – 13.20 V"],"a":0,"e":"±5%: 12 × 0.95 = 11.40, 12 × 1.05 = 12.60."},
+   {"q":"Чем Power-тест OCCT самый тяжёлый для блока питания?","o":["Одновременно нагружает процессор и видеокарту","Нагружает только ОЗУ","Заполняет диск","Нагружает сеть"],"a":0,"e":"Когда крупнейшие потребители (CPU и GPU) работают вместе, по +12V идёт наибольший ток."},
+   {"q":"Зачем нужен зелёный провод (PS_ON#)?","o":["Плата замыкает его на землю, включая блок","Передаёт +12V","Управляет оборотами кулера","Даёт дежурное напряжение"],"a":0,"e":"Если сигнал PS_ON# притянуть к земле, блок включает основные линии. На этом основан тест скрепкой."},
+   {"q":"Напряжения в норме, но компьютер выключился, когда потребление превысило мощность блока. Что это?","o":["Сработала защита (OPP/OCP) — блок слаб","Блок исправен и достаточен","Неисправна линия +3.3V","Ошибка драйвера"],"a":0,"e":"Перед выключением напряжения были чистыми — значит, причина в пределе мощности. Нужен блок помощнее."},
+   {"q":"Нагрузка конфигурации 420 Вт. С запасом 30% какой блок из стандартного ряда подойдёт?","o":["550 W","450 Вт","500 W","400 W"],"a":0,"e":"420 × 1.3 = 546 W → 550 W."}]
   </script></div>
 </section>
 
@@ -1067,18 +1067,18 @@ else:
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Стресс-тестирование компонентов компьютера с помощью программы OCCT»</b> (2 часа). Проанализируйте конфигурацию по своему варианту: рассчитайте нужную мощность блока питания, составьте план теста Power (длительность, отслеживаемые датчики, критерии остановки) и подготовьте таблицу ожидаемых результатов. По возможности выполните план на настоящем компьютере.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Офисный компьютер: 6-ядерный процессор (65 Вт), интегральная графика, 1 SSD.",
-   "Монтажная станция: 8-ядерный процессор (105 Вт), видеокарта (220 Вт), 2 SSD, 1 HDD, 5 кулеров.",
-   "Игровой компьютер: процессор (125 Вт), видеокарта (320 Вт). отключается во время рендеринга, блок 550 Вт. обосновать причину и составить план.",
-   "Компьютерный класс университета: 20 одинаковых компьютеров (каждый нагрузкой 180 Вт). Напишите общую мощность и критерии выбора UPS для одной комнаты.",
-   "Eski kompyuter: HWiNFO +12V = 11.31 V (yuklamada). Chetlanishni hisoblang, xulosa va keyingi tekshiruv qadamlarini yozing.",
-   "Arzon blok: yuklamada +12V = 11.90 V, +5V = 5.29 V, +3.3V = 3.47 V. Har bir liniya bo‘yicha xulosa va sabab (guruhli stabilizatsiya) haqida yozing.",
-   "Стриминговый компьютер: процессор (125 Вт), видеокарта (285 Вт), видеокамера (15 Вт), 3 диска. Выберите PSU и основывайте уровень 80 PLUS.",
-   "Маленький корпусный (мини-ITX) компьютер: блок SFX 450 Вт, процессор 65 Вт, видеокарта 200 Вт.",
-   "В офисе компьютеры выключаются по вечерам, только в одном здании.",
-   "Компьютер не запускается вообще: нарисуйте диагностическое дерево (от планшета до ПСУ) и запишите метод проверки для каждого узла.",
-   "План обновления видеокарты: старая видеокарта 150 Вт, новая 300 Вт, блок 500 Вт.",
-   "Читать этикетку ПЭС: +12 В, линия 45 А. Сколько ватт она дает? Если указана общая мощность в 650 Вт, то соответствуют ли эти цифры? Проанализируйте."]
+  ["Офисный компьютер: 6-ядерный процессор (65 Вт), встроенная графика, 1 SSD. Имеющийся блок — 400 Вт. Достаточно ли? Составьте план Power-теста.",
+   "Монтажная станция: 8-ядерный процессор (105 Вт), видеокарта (220 Вт), 2 SSD, 1 HDD, 5 вентиляторов. Подберите мощность блока.",
+   "Игровой компьютер: процессор (125 Вт), видеокарта (320 Вт). Выключается при рендере, блок 550 Вт. Обоснуйте причину и составьте план.",
+   "Компьютерный класс университета: 20 одинаковых компьютеров (по 180 Вт под нагрузкой). Напишите общую мощность на кабинет и критерии выбора ИБП.",
+   "Старый компьютер: HWiNFO +12V = 11,31 В (под нагрузкой). Посчитайте отклонение, напишите вывод и следующие шаги проверки.",
+   "Дешёвый блок: под нагрузкой +12V = 11,90 В, +5V = 5,29 В, +3.3V = 3,47 В. Напишите вывод по каждой линии и причину (групповая стабилизация).",
+   "Стриминговый компьютер: процессор (125 Вт), видеокарта (285 Вт), карта захвата (15 Вт), 3 диска. Подберите блок и обоснуйте уровень 80 PLUS.",
+   "Компьютер в малом корпусе (mini-ITX): блок SFX 450 Вт, процессор 65 Вт, видеокарта 200 Вт. Проанализируйте по мощности и теплу.",
+   "В офисе вечером выключаются компьютеры, только в одном здании. Составьте план, как отличить проблему сети от неисправности блока питания.",
+   "Компьютер совсем не включается: нарисуйте дерево диагностики (от розетки до блока) и напишите способ проверки каждого узла.",
+   "План апгрейда видеокарты: старая 150 Вт, новая 300 Вт, блок 500 Вт. Можно ли обновить? Обоснуйте расчётом.",
+   "Чтение этикетки блока: линия +12V — 45 А. Сколько ватт она даёт? Если указана общая мощность 650 Вт, согласуются ли эти цифры? Проанализируйте."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1298,7 +1298,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1421,7 +1421,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

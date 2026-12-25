@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Tj. Max (TjMax)","d":"Максимальная допустимая температура кристалла процессора, установленная производителем. Когда она достигает этой температуры, процессор начинает защищать себя."},
-   {"t":"Расстояние до TjMax","d":"Joriy harorat TjMax dan necha gradus pastda ekani. Ba’zi dasturlar haroratni shu ko‘rinishda ko‘rsatadi: 25 → harorat = TjMax − 25."},
-   {"t":"CPU Package","d":"Температура или мощность по всему корпусу процессора (пакету), как правило, близка к самому горячему ядру или немного выше."},
-   {"t":"Core Temperatures","d":"Показатель внутреннего датчика (DTS) каждого ядра. Большая разница между ядрами может быть признаком неравенства кулерного давления."},
-   {"t":"Thermal Throttling","d":"Процессор снижает частоту и напряжение, когда достигает TjMax."},
-   {"t":"Idle / Load","d":"Нагрузка на холодильную систему оценивается как минимальная, так и полная (стресс-тест, рендер, игра)."},
-   {"t":"Stress-test","d":"Специальное приложение или режим, который максимально нагружает процессор (например, CPU-Z → Bench → Stress CPU, OCCT, Prime95) Проверяет стабильность и охлаждение."},
-   {"t":"RPM","d":"Количество оборотов вентилятора в минуту. под нагрузкой 0 RPM опасный знак (вентилятор остановился или не включен)."},
-   {"t":"Sensors-only rejimi","d":"Режим HWiNFO, открывающий только окно датчиков: температура, напряжение, мощность, частота, вентилятор с столбцами Current/Minimum/Maximum/Average."},
-   {"t":"Log (jurnal)","d":"Запись ценностей датчика в файл (обычно CSV) с указанием времени. Затем можно начертить график в Excel и определить время события."}
+   {"t":"Tj. Max (TjMax)","d":"Максимально допустимая температура кристалла, заданная производителем. При её достижении процессор начинает защищаться. У многих процессоров Intel — 100 °C."},
+   {"t":"Distance to TjMax","d":"На сколько градусов текущая температура ниже TjMax. Некоторые программы показывают её именно так: 25 → температура = TjMax − 25."},
+   {"t":"CPU Package","d":"Температура или мощность по всему корпусу (пакету) процессора. Обычно близка к самому горячему ядру или чуть выше."},
+   {"t":"Core Temperatures","d":"Показания собственного датчика каждого ядра (DTS). Большая разница между ядрами может означать неравномерный прижим кулера."},
+   {"t":"Тепловой троттлинг (Thermal Throttling)","d":"Защита от перегрева: при достижении TjMax процессор снижает частоту и напряжение. Компьютер работает, но замедляется."},
+   {"t":"Простой / нагрузка (Idle / Load)","d":"Простой (минимальная нагрузка) и полная нагрузка (стресс-тест, рендер, игра). Систему охлаждения оценивают именно в режиме Load."},
+   {"t":"Стресс-тест","d":"Специальная программа или режим, максимально нагружающий процессор (например, CPU-Z → Bench → Stress CPU, OCCT, Prime95). Проверяет стабильность и охлаждение."},
+   {"t":"RPM","d":"Число оборотов вентилятора в минуту. 0 RPM под нагрузкой — опасный признак (вентилятор остановился или не подключён)."},
+   {"t":"Режим Sensors-only","d":"Режим HWiNFO, открывающий только окно датчиков: температура, напряжение, мощность, частота, вентиляторы — со столбцами Current/Minimum/Maximum/Average."},
+   {"t":"Журнал (log)","d":"Запись значений датчиков во времени в файл (обычно CSV). Затем можно построить график в Excel и определить время события."}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">Важное примечание</span><p>Границы в таблице — ориентировочные критерии из сервисной практики, а не официальный стандарт. Для каждого процессора приоритет имеет спецификация производителя (TjMax, лимиты TDP/мощности). Некоторые современные процессоры под нагрузкой намеренно повышают частоту вплоть до высокой температуры (близко к TjMax); ноутбуки тоже греются сильнее настольных ПК. Поэтому главный критерий — <b>есть ли throttling</b>, стабильность частоты и ухудшение со временем.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Core Temp’da «Distance to TjMax» rejimida 30 ko‘rsatilsa va TjMax = 100 °C bo‘lsa, haqiqiy harorat 70 °C.","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
-   {"s":"Во время троллинга компьютер автоматически отключается.","a":false,"e":"Замедление - это снижение частоты. компьютер работает, но замедляется. переключение - это еще один, более острый уровень защиты."},
-   {"s":"Оценить систему охлаждения можно только по температуре пустого состояния.","a":false,"e":"Проблемы возникают в основном при нагрузке. Компьютер с температурой простоя 40 °C может затормозить при высокой нагрузке."},
-   {"s":"В HWiNFO столбец Maximum показывает наибольшее значение, зарегистрированное с момента запуска программы.","a":true,"e":"Поэтому перед тестом нужно сбросить Min/Max на нуль (кнопка со знаком часа)."}]
+  [{"s":"Если в Core Temp в режиме «Distance to TjMax» показано 30, а TjMax = 100 °C, реальная температура 70 °C.","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
+   {"s":"При троттлинге компьютер обязательно выключается.","a":false,"e":"Троттлинг — это снижение частоты. Компьютер работает, лишь медленнее. Выключение — следующая, более жёсткая ступень защиты."},
+   {"s":"Достаточно оценивать охлаждение только по температуре в простое.","a":false,"e":"Проблемы видны в основном под нагрузкой. Компьютер с 40 °C в простое может троттлить под нагрузкой."},
+   {"s":"Столбец Maximum в HWiNFO показывает наибольшее значение с момента запуска программы.","a":true,"e":"Поэтому перед тестом нужно обнулить Min/Max (кнопка со значком часов)."}]
   </script></div>
 </section>
 
@@ -786,10 +786,10 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Истолкуйте показатели мониторинга"><script type="application/json">
-  [{"t":"Tez ko‘tarilish","task":"<p>Idle: 48 °C. После начала стресс-теста, через 810 секунд Package падает на 99 °C и частоту впрыска.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Термопаста высохла или кулерная основа плохо соприкасается с процессором","Xona salqin","Слишком мощный процессор","Windows yangilanishi"],"a":0},"result":"Тепло не переходит из кристалла в пепел","why":"Радиатор и вентилятор работают (высокие обороты), но температура поднимается до границы за считанные секунды то есть между процессором и кулером.","more":"В пыльном радиаторе температура поднимается медленнее, в течение нескольких минут."},
-   {"t":"Yadrolar farqi","task":"<p>В загрузке Core #0#2: 7880 °C, Core #3#5: 9496 °C.</p>","predict":{"q":"Nima tekshiriladi?","o":["Плоскость кулерного давления (винты, ноги пуш-пина) и распределение пасты","Videokarta drayveri","Disk holati","Monitor kabeli"],"a":0},"result":"Кулер установлен неравномерно","why":"Группа ядра гораздо теплее чем кулер, сжатый в одну сторону или пустой соединитель.","more":"Возьмите коллер и посмотрите на отпечаток пасты: неровный отпечаток неровное давление."},
-   {"t":"0 RPM","task":"<p>HWiNFO: CPU fan 0 RPM, температура около 60 °C и в режиме холостого хода, 100 °C при быстрой загрузке.</p>","predict":{"q":"Birinchi harakat?","o":["Прекратить тестирование, выключить компьютер и проверить подключение вентилятора и CPU_FAN","Продолжить тестирование","Termopastani surtish","Обновление BIOS"],"a":0},"result":"Ventilyator ishlamayapti","why":"Кабель вырван, неправильно подключен к заголовку или вентилятор неисправный.","more":"В некоторых настройках BIOS при низкой температуре вентилятор останавливается (режим нулевого оборота) , но должен включаться при загрузке."},
-   {"t":"Расстояние до TjMax","task":"<p>Dastur «Distance to TjMax» rejimida: Core #0 — 12, Core #1 — 14. TjMax = 100 °C.</p>","predict":{"q":"Самая горячая температура ядра?","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"Kichik masofa — yuqori harorat: 100 − 12 = 88.","more":"Этот режим может вводить в заблуждение В отчете всегда записывайте фактическую температуру."}]
+  [{"t":"Быстрый рост","task":"<p>Idle: 48 °C. После начала стресс-теста за 8–10 секунд Package 99 °C, частота скачками падает. Вентилятор 2200 RPM (максимум).</p>","predict":{"q":"Наиболее вероятная причина?","o":["Высохла термопаста или подошва кулера плохо прилегает к процессору","В комнате прохладно","Процессор слишком мощный","Обновление Windows"],"a":0},"result":"Тепло не переходит с кристалла на кулер","why":"Радиатор и вентилятор работают (высокие RPM), но температура за секунды доходит до предела — значит, «пробка» между процессором и кулером.","more":"А с запылённым радиатором температура растёт медленнее, «ползёт» минутами."},
+   {"t":"Разница между ядрами","task":"<p>Под нагрузкой Core #0–#2: 78–80 °C, Core #3–#5: 94–96 °C.</p>","predict":{"q":"Что проверяется?","o":["Равномерность прижима кулера (винты, ножки push-pin) и распределение пасты","Драйвер видеокарты","Состояние диска","Кабель монитора"],"a":0},"result":"Кулер установлен неравномерно","why":"Группа ядер заметно горячее — кулер перекошен в одну сторону или один крепёж ослаблен.","more":"Снимите кулер и посмотрите на след пасты: неровный след — неравномерный прижим."},
+   {"t":"0 RPM","task":"<p>HWiNFO: CPU fan — 0 RPM, температура около 60 °C даже в простое, под нагрузкой быстро 100 °C.</p>","predict":{"q":"Первое действие?","o":["Остановить тест, выключить компьютер и проверить вентилятор и подключение к CPU_FAN","Продолжить тест","Нанести термопасту","Обновить BIOS"],"a":0},"result":"Вентилятор не крутится","why":"Кабель оборван, подключён не в тот разъём или вентилятор неисправен.","more":"В некоторых настройках BIOS при низкой температуре вентилятор останавливается (режим zero RPM), но под нагрузкой обязан запускаться."},
+   {"t":"Distance to TjMax","task":"<p>Программа в режиме «Distance to TjMax»: Core #0 — 12, Core #1 — 14. TjMax = 100 °C.</p>","predict":{"q":"Температура самого горячего ядра?","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"Малое расстояние — высокая температура: 100 − 12 = 88.","more":"Этот режим может сбить с толку — в отчёте всегда пишите реальную температуру."}]
   </script></div>
 </section>
 
@@ -819,29 +819,29 @@ code{color:var(--accent)}
 
   <h3>Задание 3. Признак → причина</h3>
   <div class="w-match" data-title="Сопоставьте признак мониторинга с причиной"><script type="application/json">
-  [["TjMax в секундах при загрузке, RPM максимум","Не касается сушащего термопаста / кулерной основы"],["Температура медленно повышается в течение нескольких минут, и наконец","Радиатор и фильтры полны пыли"],["Урок о процессоре 0 RPM","Вентилятор отключен или не подключен"],["Разница между ядрами более 15 °C","Неравномерно напечатанная оболочка"],["Тепло при закрытом корпусе, нормально при открытом","Недостаточный воздушный поток корпуса"],["Максимальная частота в Идле, высокая температура","Фонный процесс или энергетический режим Высокая производительность"]]
+  [["Под нагрузкой TjMax за секунды, RPM максимальные","Высохшая термопаста / подошва кулера не прилегает"],["Температура минутами медленно растёт, в конце троттлинг","Радиатор и фильтры забиты пылью"],["CPU fan 0 RPM","Вентилятор остановился или не подключён"],["Разница между ядрами больше 15 °C","Кулер прижат неравномерно"],["С закрытым корпусом горячо, с открытым — норма","Недостаточный поток воздуха в корпусе"],["Даже в простое частота максимальная, температура высокая","Фоновый процесс или режим питания «Высокая производительность»"]]
   </script></div>
 
   <h3>Задание 4. Порядок протокола стресс-теста</h3>
   <div class="w-order" data-title="Правильный порядок"><script type="application/json">
-  ["Загрузка комнатной температуры и закрытие тяжелых приложений","Запустить Core Temp и HWiNFO (только для датчиков)","Запись показателей 5 минут простоя","Онулить Min/Max и включить журнал в HWiNFO","Запустить стресс-тест и наблюдать 10 минут","Немедленная остановка при троллинге или опасной температуре","Следить за скоростью охлаждения и останавливать регистрацию после окончания теста","Сравнение результатов с критериями и составление заключения"]
+  ["Записать температуру помещения и закрыть тяжёлые программы","Запустить Core Temp и HWiNFO (Sensors-only)","Записать показания в простое за 5 минут","Обнулить Min/Max в HWiNFO и включить лог","Запустить стресс-тест и наблюдать 10 минут","Немедленно остановить при троттлинге или опасной температуре","Завершить тест, проследить скорость остывания и остановить лог","Сравнить результаты с критериями и написать вывод"]
   </script></div>
 
   <h3>Задание 5. Вопросы по настройкам программ</h3>
   <div class="w-quiz" data-title="Core Temp и HWiNFO"><script type="application/json">
-  [{"q":"Что вы устанавливаете для открытия HWiNFO только в окне сенсоров?","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"Знак Sensors-only в окне запуска."},
-   {"q":"Что делается в HWiNFO перед тестом?","o":["Сбросить на нуль Min/Max/Average","Отключить все датчики","Переустановить приложение","Ventilyatorni to‘xtatish"],"a":0,"e":"В противном случае в столбце Max останутся случайные значения перед тестом."},
-   {"q":"Где включить ведение журнала в Core Temp?","o":["Options → Settings (Enable logging on start-up)","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"Настройки в разделе General."},
-   {"q":"Что означает столбец Load в Core Temp?","o":["Yadro yuklamasi, %","Ventilyator tezligi","Kuchlanish","Kesh hajmi"],"a":0,"e":"Насколько занят каждый из них."},
-   {"q":"Откуда вы знаете, что в HWiNFO был тротлинг?","o":["В строках Thermal Throttling Yes (также в столбце Maximum)","Только от шума вентилятора","По строке температуры диска","Monitor chastotasidan"],"a":0,"e":"Core/Package Thermal Throttling Да/Нет показатели."}]
+  [{"q":"Что отмечают, чтобы открыть HWiNFO только с окном датчиков?","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"Флажок «Sensors-only» в окне запуска."},
+   {"q":"Что делают в HWiNFO перед тестом?","o":["Обнулить Min/Max/Average","Отключить все датчики","Переустановить программу","Остановить вентилятор"],"a":0,"e":"Иначе в столбце Max останутся случайные значения до теста."},
+   {"q":"Где в Core Temp включается запись журнала?","o":["Options → Settings (Enable logging on start-up)","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"В разделе General настроек."},
+   {"q":"Что показывает столбец «Load» в Core Temp?","o":["Загрузка ядер, %","Скорость вентилятора","Напряжение","Объём кеша"],"a":0,"e":"Насколько загружено каждое ядро."},
+   {"q":"Как понять в HWiNFO, что был троттлинг?","o":["«Yes» в строках Thermal Throttling (и в столбце Maximum)","Только по шуму вентилятора","По строке температуры диска","По частоте монитора"],"a":0,"e":"Показатели Core/Package Thermal Throttling — Yes/No."}]
   </script></div>
 
   <h3>Задание 6. Верно или неверно?</h3>
   <div class="w-tf" data-title="Мифы об охлаждении"><script type="application/json">
-  [{"s":"Чем быстрее вентилятор будет вращаться, тем лучше термопаста сможет покрыть сухость.","a":false,"e":"Проблема в пределах кристаллов: неважно, насколько сильно вы вздуваете радиатор, тепло до него не доходит."},
-   {"s":"Очистка пыли часто значительно снижает температуру и шум.","a":true,"e":"Радиаторные ребра открываются, воздушный поток восстанавливается."},
-   {"s":"Высокая температура под нагрузкой в ноутбуке всегда является признаком неисправности.","a":false,"e":"Noutbuklar ixcham va issiqroq ishlaydi; asosiy mezon — throttling va vaqt o‘tib yomonlashish."},
-   {"s":"Вы можете оставить стресс-тест без присмотра в течение нескольких часов.","a":false,"e":"В лаборатории тестирование проводится под постоянным наблюдением и в ограниченное время."}]
+  [{"s":"Чем быстрее крутится вентилятор, тем лучше он компенсирует высохшую термопасту.","a":false,"e":"Проблема на границе кристалл–кулер: как ни обдувай радиатор, тепло до него не доходит."},
+   {"s":"Чистка от пыли часто заметно снижает температуру и шум.","a":true,"e":"Рёбра радиатора освобождаются, поток воздуха восстанавливается."},
+   {"s":"Высокая температура ноутбука под нагрузкой всегда признак неисправности.","a":false,"e":"Ноутбуки компактны и греются сильнее; главный критерий — троттлинг и ухудшение со временем."},
+   {"s":"Безопасно оставить стресс-тест без присмотра на несколько часов.","a":false,"e":"В лаборатории тест проводят под постоянным наблюдением и ограниченное время."}]
   </script></div>
 
   <h3>Задание 7. Измерение на настоящем компьютере</h3>
@@ -920,11 +920,11 @@ code{color:var(--accent)}
   /* ---------- Termomonitor ---------- */
   // idle: bo‘sh harorat; R: °C/W (issiqlik qarshiligi); tau: s; fanI/fanL: RPM; sp: yadrolar farqi (°C, yuklamada)
   var S=[
-    {n:"Система охлаждения соль",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
-    {n:"Радиатор полон пыли",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
-    {n:"Осушенные термопасты",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
-    {n:"Вентилятор процессора отключен",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
-    {n:"Установка кулера узкой / пустой",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
+    {n:"Исправная система охлаждения",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
+    {n:"Радиатор забит пылью",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
+    {n:"Высохшая термопаста",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
+    {n:"Вентилятор CPU остановился",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
+    {n:"Кулер установлен криво / неплотно",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
   ];
   var TJ=100, AMB=25, PMAX=65, FMAX=3990, FIDLE=1100;
   var tm=document.getElementById('a05-tm');
@@ -935,7 +935,7 @@ code{color:var(--accent)}
     var mystery=false, mIdx=0, mRound=0, mGood=0, mAns=false, order=[];
     var cores=[0,1,2,3,4,5], offs=[0,0.3,0.6,0.15,0.8,0.45];
     for(var i=0;i<6;i++){ ctb.appendChild(el('tr','','<td>Core #'+i+'</td><td></td><td></td><td></td><td></td>')); }
-    var HW=["CPU Package [°C]","Core Max [°C]","Часы ядра (первоначально) [ МГц ]","Мощность пакета процессора [W]","Core Thermal Throttling","Наука о процессоре [RPM]"];
+    var HW=["CPU Package [°C]","Core Max [°C]","Core Clocks (avg) [MHz]","CPU Package Power [W]","Core Thermal Throttling","CPU fan [RPM]"];
     HW.forEach(function(h){ hwb.appendChild(el('tr','','<td>'+h+'</td><td></td><td></td><td></td><td></td>')); });
     function resetStats(){ mn={}; mx={}; sum={}; n=0; everThr=false; }
     function setSc(s){ cur=s; T=s.idle; fan=s.fanI; f=FIDLE; P=9; t=0; loadT=0; thr=false; hist=[]; resetStats(); stop(); render(); }
@@ -959,7 +959,7 @@ code{color:var(--accent)}
     }
     function cls(v){ return v>=95?'hot':(v>=85?'warm':''); }
     function render(){
-      tEl.textContent='Vaqt: '+t+' s'+(load?' · yuklama: '+loadT+' s':'');
+      tEl.textContent='Время: '+t+' s'+(load?' · нагрузка: '+loadT+' s':'');
       fEl.textContent=(f/1000).toFixed(2)+' GHz (x '+(f/99.76).toFixed(1)+')'; pEl.textContent=P.toFixed(1)+' W';
       cores.forEach(function(i){ var v=coreT(i), td=ctb.rows[i].cells; stat('c'+i,v); td[1].textContent=Math.round(v)+'°C'; td[1].className=cls(v); td[2].textContent=Math.round(mn['c'+i])+'°C'; td[3].textContent=Math.round(mx['c'+i])+'°C'; td[4].textContent=(load?(97+Math.round(Math.random()*3)):(2+Math.round(Math.random()*5)))+'%'; });
       var cm=Math.max.apply(null,cores.map(coreT));
@@ -980,13 +980,13 @@ code{color:var(--accent)}
     }
     function start(){ if(timer) return; timer=setInterval(step,250); }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: To‘xtatish'; } else { go.innerHTML=':ik-ijro: Нагрузка'; } start(); });
+    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: Остановить'; } else { go.innerHTML=':ik-ijro: Нагрузка'; } start(); });
     rs.addEventListener('click',function(){ resetStats(); render(); });
     function newRound(){ mAns=false; var k=order[mRound]; setSc(S[k]); mIdx=k; dx.style.display='none'; fb.className='fb a05-fb'; rnd.textContent=(mRound+1)+'-raund / 3'; start(); load=false; go.innerHTML=':ik-ijro: Нагрузка'; }
     S.forEach(function(s,i){ var b=el('button','btn sm',s.n); b.type='button'; b.addEventListener('click',function(){ if(mAns) return; mAns=true; var ok=i===mIdx; if(ok) mGood++;
-      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Noto‘g‘ri. Bu — <b>'+S[mIdx].n+'</b>. ')+['Температура нормальная, нет дросселирования.','Признаки: температура медленно поднимается, RPM максимальный, в конечном итоге близко к пределу.','Знаки: тепло в режиме idle, TjMax в секундах при нагрузке, RPM максимум.','Знаки: 0 оборотов в минуту, горячее на ходу.','Признаки: разница между ядрами более 15 °C.'][mIdx]+(mRound<2?' Нажмите кнопку Следующий раунд.':' Natija: '+mGood+' / 3.');
-      if(mRound<2){ var nb=el('button','btn sm primary','Keyingi raund →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
-      else { score('a05-tm',mGood,3,'Таинственная диагностика компьютера'); }
+      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: Верно! ':':ik-xato: Неверно. Это — <b>'+S[mIdx].n+'</b>. ')+['Температура в норме, троттлинга нет.','Признаки: температура медленно «ползёт» вверх, RPM максимальные, в конце близко к пределу.','Признаки: тёплый даже в простое, под нагрузкой TjMax за секунды, RPM максимальные.','Признаки: 0 RPM, горячо даже в простое.','Признаки: разница между ядрами больше 15 °C.'][mIdx]+(mRound<2?' Нажмите кнопку «Следующий раунд».':' Natija: '+mGood+' / 3.');
+      if(mRound<2){ var nb=el('button','btn sm primary','Следующий раунд →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
+      else { score('a05-tm',mGood,3,'Диагноз таинственного компьютера'); }
     }); ans.appendChild(b); });
     scSel.addEventListener('change',function(){
       if(scSel.value==='x'){ mystery=true; mRound=0; mGood=0; order=[0,1,2,3,4].sort(function(){return Math.random()-.5;}).slice(0,3); newRound(); }
@@ -999,32 +999,32 @@ code{color:var(--accent)}
   function numq(rootId,Q,id,label){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector('div'), b=w.querySelector('button'), fb=w.querySelector('.fb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a05-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
+      if(d.o){ inp=el('select'); ['— выберите —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     b.addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var v=x[1].value, ok; if(x[2].o) ok=v===x[2].a; else { var nv=parseFloat(String(v).replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-x[2].a)<=(x[2].tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+x[2].a); });
-      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: Hammasi to‘g‘ri! '+(Q.done||''):':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. To‘g‘ri javoblar — '+wr.join('; ')+'.';
+      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: Всё верно! '+(Q.done||''):':ik-xato: Правильно: '+g+' / '+Q.length+'. Правильные ответы — '+wr.join('; ')+'.';
       score(id,g,Q.length,label); });
   }
   var LQ=[
-    {q:"Когда было впервые зарегистрировано тротлинг?",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
-    {q:"Throttling’gacha (00:30–01:30) o‘rtacha chastota, MHz?",a:3990,tol:5},
-    {q:"03:00 dagi chastota maksimaldan necha foiz past? (butun son)",a:19,tol:1},
-    {q:"Как работал вентилятор при нагрузке?",o:["To‘xtagan","Около максимального вращения","Umuman o‘zgarmagan","Pasaygan"],a:"Около максимального вращения"},
-    {q:"Самый вероятный вывод?",o:["Ventilyator nosoz","Тепловой провод заглушен: пыль и / или высохшая термопаста","Protsessor soxta","Hammasi normal"],a:"Тепловой провод заглушен: пыль и / или высохшая термопаста"}
+    {q:"Когда впервые зафиксирован троттлинг?",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
+    {q:"Средняя частота до троттлинга (00:30–01:30), МГц?",a:3990,tol:5},
+    {q:"На сколько процентов частота в 03:00 ниже максимальной? (целое число)",a:19,tol:1},
+    {q:"Как работал вентилятор под нагрузкой?",o:["Остановился","Крутился почти на максимуме","Совсем не менялся","Pasaygan"],a:"Крутился почти на максимуме"},
+    {q:"Наиболее вероятный вывод?",o:["Вентилятор неисправен","Путь тепла перекрыт: пыль и/или высохшая термопаста","Процессор поддельный","Всё нормально"],a:"Путь тепла перекрыт: пыль и/или высохшая термопаста"}
   ];
-  LQ.done='Throttling 02:00 da boshlangan; 3990 → 3250 MHz ≈ 19% yo‘qotish. Ventilyator ishlayapti — demak, muammo issiqlik o‘tkazishda.';
-  numq('a05-log',LQ,'a05-log','Анализ копии журнала');
+  LQ.done='Троттлинг начался в 02:00; 3990 → 3250 МГц ≈ потеря 19%. Вентилятор работает — значит, проблема в передаче тепла.';
+  numq('a05-log',LQ,'a05-log','Анализ выписки из лога');
   var BQ=[
-    {q:"Максимальная температура упаковки перед ремонтом, °C",a:100,tol:0},
-    {q:"Максимальная температура упаковки после ремонта, °C",a:71,tol:0},
-    {q:"На сколько градусов температура опускается?",a:29,tol:0},
-    {q:"03:00 dagi chastota necha MHz ga oshdi?",a:740,tol:5},
-    {q:"Сколько процентов вентилятор RPM снизился на загрузке? (полное число, 2160 → 1450)",a:33,tol:1},
-    {q:"Yakuniy xulosa",o:["Восстановлена система охлаждения: нет тротлинга, температура ниже TjMax 29 °C","Не удалось исправить","Необходимо заменить процессор","Необходимо выключить вентилятор"],a:"Восстановлена система охлаждения: нет тротлинга, температура ниже TjMax 29 °C"}
+    {q:"Максимальная температура Package до ремонта, °C",a:100,tol:0},
+    {q:"Максимальная температура Package после ремонта, °C",a:71,tol:0},
+    {q:"На сколько градусов снизилась температура?",a:29,tol:0},
+    {q:"На сколько МГц выросла частота в 03:00?",a:740,tol:5},
+    {q:"На сколько процентов уменьшились RPM вентилятора под нагрузкой? (целое число, 2160 → 1450)",a:33,tol:1},
+    {q:"Итоговый вывод",o:["Система охлаждения восстановлена: троттлинга нет, температура на 29 °C ниже TjMax","Ремонт не дал результата","Нужно заменить процессор","Нужно отключить вентилятор"],a:"Система охлаждения восстановлена: троттлинга нет, температура на 29 °C ниже TjMax"}
   ];
-  BQ.done='Ваш отчет подтвержден: температура 100 → 71 °C, частота 3250 → 3990 МГц, шум снизился (RPM ≈ 33% ниже).';
-  numq('a05-boss',BQ,'a05-boss','Босс: отчет до/после');
+  BQ.done='Ваш отчёт обоснован: температура 100 → 71 °C, частота 3250 → 3990 МГц, шум снизился (RPM ниже ≈ на 33%).';
+  numq('a05-boss',BQ,'a05-boss','Босс: отчёт «до/после»');
 })();
 </script>
 </section>
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Что такое терморегулирование?","o":["Снижение частоты и напряжения для защиты от притяжения","Ventilyatorni o‘chirish","Очистить кэш","Overklok"],"a":0,"e":"Процессор замедляется, когда достигает TjMax."},
-   {"q":"TjMax = 100 °C, Distance to TjMax = 20. Harorat?","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
-   {"q":"Какой признак характеризует термопасту?","o":["TjMax в секундах при нагрузке, максимальная","0 RPM","Только для графических процессоров","Idle’da 30 °C, yuklamada 65 °C"],"a":0,"e":"Тепло не переходит из кристалла в кулер резкий прыжок."},
-   {"q":"Что делать перед тестом в HWiNFO?","o":["Сбросить минимальный/максимальный/средний уровень и включить журнал","Dasturni yopish","Sensorlarni yashirish","Ventilyatorni to‘xtatish"],"a":0,"e":"Для чистой статистики и доказательств по времени."},
-   {"q":"Что означает разница в температуре 17 градусов между ядрами?","o":["Кулер установлен неравномерно","Normal holat","Disk nosozligi","RAM yetishmaydi"],"a":0,"e":"С одной стороны, плохое давление плохой контакт."}]
+  [{"q":"Что такое thermal throttling?","o":["Снижение частоты и напряжения для защиты от перегрева","Отключение вентилятора","Очистка кэш-памяти","Разгон"],"a":0,"e":"Процессор сам замедляется при достижении TjMax."},
+   {"q":"TjMax = 100 °C, Distance to TjMax = 20. Температура?","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
+   {"q":"Какой признак характерен для высохшей термопасты?","o":["Под нагрузкой TjMax за секунды, вентилятор на максимуме","0 RPM","Греется только GPU","В простое 30 °C, под нагрузкой 65 °C"],"a":0,"e":"Тепло не переходит с кристалла на кулер — резкий скачок."},
+   {"q":"Что делают в HWiNFO перед тестом?","o":["Обнулить Min/Max/Average и включить лог","Закрыть программу","Скрыть датчики","Остановить вентилятор"],"a":0,"e":"Для чистой статистики и доказательства по времени."},
+   {"q":"На что указывает разница 17 °C между ядрами?","o":["Кулер установлен неравномерно","Нормальное состояние","Неисправность диска","Не хватает RAM"],"a":0,"e":"С одной стороны слабый прижим — плохой контакт."}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Программа Core Temp и мониторинг температуры процессора»</b> (4 часа). Проведите исследование по своему варианту: таблица измерений, график в Excel и аналитический вывод на 1–2 страницы.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["O‘z kompyuteringizda idle, brauzer (10 ta vkladka), video va stress-test rejimlarida protsessor haroratini o‘lchang; 4 rejimni solishtiring.",
-   "Ноутбук: сравнивайте температуру и частоту при разряжении, когда он работает от электрического тока и батареи.",
-   "Изучите влияние энергоэффективных режимов Windows (экономичный, сбалансированный, высокопроизводительный) на температуру простоя и загрузку.",
-   "Noutbukni stolda, tagiga tirgak qo‘yib va yumshoq yuzada (qisqa vaqt, kuzatuv ostida) ishlatganda harorat farqini o‘lchang; xulosa.",
-   "Сравните показатели Core Temp и HWiNFO одновременно: одинаковые или разные, объясните причину.",
-   "Запишите 30-минутный дневник Core Temp (читание, видео, игры) и нарисуйте график в Excel, чтобы определить самые горячие моменты.",
-   "Korpus yon qopqog‘i yopiq va ochiq holatda yuklama ostidagi haroratni solishtiring; korpus havo oqimi haqida xulosa.",
-   "Кривая вентилятора (fan curve): изучите настройки BIOS и составьте таблицу зависимости температурыRPM (без изменения настроек).",
-   "Найдите значения TjMax для различных процессоров на сайтах производителей (не менее 5 моделей) и составьте таблицу.",
-   "Kompyuter xonasidagi 5 ta kompyuterning idle va qisqa yuklamadagi haroratini solishtiring; eng ko‘p profilaktika talab qiladiganini aniqlang.",
-   "Влияние комнатной температуры: сравните измерения утром и днем (или с кондиционером и без него).",
-   "Ознакомьтесь с функцией защиты от перегрева Core Temp: как настроить, когда она полезна, какие опасности есть Напишите краткое руководство."]
+  ["Измерьте температуру процессора на своём компьютере: простой, браузер (10 вкладок), видео и стресс-тест; сравните 4 режима.",
+   "Ноутбук: сравните температуру и частоту под нагрузкой от сети и от батареи.",
+   "Изучите влияние режимов питания Windows (экономичный, сбалансированный, высокая производительность) на температуру в простое и под нагрузкой.",
+   "Измерьте разницу температур: ноутбук на столе, на подставке и на мягкой поверхности (кратко, под наблюдением); вывод.",
+   "Сравните показания Core Temp и HWiNFO одновременно: совпадают ли они; если нет — объясните причину.",
+   "Запишите журнал Core Temp за 30 минут (чтение, видео, игра), постройте график в Excel и определите самые горячие минуты.",
+   "Сравните температуру под нагрузкой с закрытой и открытой боковой крышкой; вывод о потоке воздуха в корпусе.",
+   "Кривая вентилятора (fan curve): изучите настройки BIOS и составьте таблицу зависимости температуры и RPM (не меняя настроек).",
+   "Найдите на сайтах производителей значения TjMax для разных процессоров (не менее 5 моделей) и составьте таблицу.",
+   "Сравните температуру в простое и при краткой нагрузке у 5 компьютеров кабинета; определите, какому больше всего нужна профилактика.",
+   "Влияние температуры в помещении: сравните измерения утром и днём (или с кондиционером и без).",
+   "Изучите функцию Core Temp Overheat Protection: как настроить, когда полезна, какие риски — напишите краткую инструкцию."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1302,7 +1302,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

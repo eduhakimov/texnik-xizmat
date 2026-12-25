@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Konfiguratsiya","d":"The set of all the components in a computer and their parameters."},
-   {"t":"Socket (processor cage)","d":"The type of socket in which the processor is installed on the motherboard: e.g., AM5 or LGA1700."},
-   {"t":"Chipset","d":"The motherboard's chipset set is dependent on which processors, how many USB, SATA and PCIe lines, overclock capability ."},
-   {"t":"Core and thread","d":"The kernel is a self-contained computing block. The flow is the stream of commands that the kernel can execute simultaneously (with SMT/Hyper-Threading, 2 in one core)."},
-   {"t":"TDP","d":"Heat pack: the amount of heat a cooling system needs to release over a long load (in W)."},
-   {"t":"Dual channel mode","d":"Two RAM modules operating in separate channels double the bandwidth."},
-   {"t":"XMP / EXPO","d":"RAM is a pre-built fast profile, so if it's not loaded, the memory will typically run at a lower standard frequency."},
-   {"t":"Form-faktor","d":"The motherboard and case sizes are standard: ATX, Micro-ATX (mATX), Mini-ITX."},
-   {"t":"PCIe generation and lines","d":"PCI Express versiyasi (3.0, 4.0, 5.0) va liniyalar soni (x4, x16) — videokarta va NVMe SSD tezligining shifti."},
-   {"t":"SPD","d":"A small chip in the RAM module that contains manufacturer, volume, frequency and timings is what the CPU-Z's SPD sheet reads."}
+   {"t":"Configuration","d":"The set of all components in a computer and their parameters. A technical passport is the written form of this configuration."},
+   {"t":"Socket (processor socket)","d":"The type of socket on the motherboard where the processor sits: for example AM5 or LGA1700. The processor and motherboard sockets must match."},
+   {"t":"Chipset","d":"The set of chips on the motherboard: it determines which processors, how many USB, SATA and PCIe lanes and whether overclocking is possible."},
+   {"t":"Core and thread (core / thread)","d":"A core is an independent computing unit. A thread is a stream of instructions a core can run at once (with SMT/Hyper-Threading, 2 per core)."},
+   {"t":"TDP","d":"The thermal package: the heat output (W) the cooling system must remove under sustained load. Close to power draw but not exactly equal to it."},
+   {"t":"Dual-channel mode","d":"Two RAM modules work in separate channels and double the bandwidth. One large module means single-channel mode."},
+   {"t":"XMP / EXPO","d":"Ready-made “fast” profiles on the RAM module. If not enabled, memory usually runs at a lower standard frequency."},
+   {"t":"Form factor","d":"A size standard for motherboards and cases: ATX, Micro-ATX (mATX), Mini-ITX. A large board will not fit a small case."},
+   {"t":"PCIe generation and lanes","d":"PCI Express version (3.0, 4.0, 5.0) and number of lanes (x4, x16) — the speed ceiling of the graphics card and NVMe SSD."},
+   {"t":"SPD","d":"A small chip on the RAM module holding the maker, size, frequency and timings. CPU-Z's SPD tab reads exactly this."}
   ]
   </script></div>
 </section>
@@ -720,10 +720,10 @@ code{color:var(--accent)}
     <figcaption>Figure 10.1. The four main “locks” of compatibility: socket, memory type, form factor and power.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A DDR4 module is inserted into a DDR5 slot, only it runs slower.","a":false,"e":"DDR4 and DDR5 modules have different key sizes - they're not physically compatible."},
-   {"s":"One 16 GB module and two 8 GB modules always run at the same speed.","a":false,"e":"Ikki modul ikki kanalli rejimda o‘tkazuvchanlikni ikki barobar oshiradi; bitta modul — bir kanalli."},
-   {"s":"The Performance → Memory window in Task Manager displays the number of slots used.","a":true,"e":"There's also Speed, Slots used, Form factor and Hardware reserved."},
-   {"s":"Software can accurately display the model and power of a PSU.","a":false,"e":"A typical PSU doesn't have an interface to communicate with the computer."}]
+  [{"s":"A DDR4 module fits a DDR5 slot, it just runs slower.","a":false,"e":"The key notches of DDR4 and DDR5 modules are in different places — they are physically incompatible."},
+   {"s":"One 16 GB module and two 8 GB modules always run at the same speed.","a":false,"e":"Two modules in dual-channel mode double the bandwidth; one module is single-channel."},
+   {"s":"Task Manager's Performance → Memory view shows the number of occupied slots (Slots used).","a":true,"e":"It also shows Speed, Slots used, Form factor and Hardware reserved."},
+   {"s":"Programs can show the PSU's model and wattage precisely.","a":false,"e":"An ordinary PSU has no interface for exchanging data with the computer. You have to read the label."}]
   </script></div>
 </section>
 
@@ -776,10 +776,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     </div>
   </div>
   <div class="w-quiz" data-title="Read the sample windows"><script type="application/json">
-  [{"q":"Core Speed = Multiplier × Bus Speed. Namunada bu qanday hisoblanadi?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"The multiplier is multiplied by the base tire frequency, which varies with load Core Speed."},
-   {"q":"The memory card has a DRAM frequency of 2,400 MHz, an SPD profile of 6,000 MT/s.","o":["4 800 MT/s XMP/EXPO not turned on","6 000 MT / s all in place","2 400 MT/s not working","In single channel mode"],"a":0,"e":"DDR: haqiqiy takt × 2 = 4 800 MT/s. Profil 6 000 MT/s, demak u BIOS’da yoqilmagan."},
-   {"q":"For DDR5, Channel # 4 x 32-bit is shown, modules are two.","o":["Har bir DDR5 modulida ikkita 32 bitli quyi kanal bor: 2 modul × 2 = 4 — bu ikki kanalli rejimning DDR5 dagi ko‘rinishi","Four channel server mode","Xotira nosoz","Only 32-bit mode is supported"],"a":0,"e":"DDR5 divides each module into two 32-bit subchannels, so the CPU-Z shows 4 x 32-bit in both modules."},
-   {"q":"Modules #1 and #3 are in cells.","o":["On most motherboards , modules for two channels are installed with one space (A2/B2 or 1/3)","This error should be #1 and #2","The cell number is irrelevant","#3 uya — zaxira uya"],"a":0,"e":"Qaysi uyalar ishlatilishi anakart qo‘llanmasida ko‘rsatiladi; odatda ikki kanal uchun modullar «bittadan sakrab» o‘rnatiladi."}]
+  [{"q":"Core Speed = Multiplier × Bus Speed. How is this calculated in the sample?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"The multiplier is multiplied by the base bus frequency. The multiplier changes with load — so Core Speed changes too."},
+   {"q":"The Memory tab shows DRAM Frequency 2 400 MHz; the SPD profile is 6 000 MT/s. How is the memory running now?","o":["At 4 800 MT/s — XMP/EXPO is not enabled","At 6 000 MT/s — everything is fine","At 2 400 MT/s — faulty","In single-channel mode"],"a":0,"e":"DDR: real clock × 2 = 4 800 MT/s. The profile is 6 000 MT/s, so it is not enabled in BIOS."},
+   {"q":"For DDR5 Channel # shows “4 x 32-bit”, with two modules. What does this mean?","o":["Each DDR5 module has two 32-bit sub-channels: 2 modules × 2 = 4 — this is how dual-channel mode looks on DDR5","Quad-channel server mode","The memory is faulty","Only 32-bit mode is working"],"a":0,"e":"DDR5 splits each module into two 32-bit sub-channels. So CPU-Z shows “4 x 32-bit” with two modules."},
+   {"q":"The modules are in slots #1 and #3. Why can this be correct?","o":["On many motherboards modules for two channels are installed with one gap (A2/B2 or 1/3)","This is a mistake — it should be #1 and #2","The slot numbers do not matter","Slot #3 is a spare slot"],"a":0,"e":"The motherboard manual states which slots to use; usually modules for two channels go in every other slot."}]
   </script></div>
 
   <h3>Lab 1: specification comparer</h3>
@@ -801,18 +801,18 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     var w=document.getElementById('a10-cmp'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var E=[
-      {n:'A · notebook (for reading)',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
-      {n:'B · noutbuk (ijodkor)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
-      {n:'C · stol kompyuteri',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD and HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'monitor alohida'},
-      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'monitor alohida'}
+      {n:'A · laptop (for study)',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
+      {n:'B · laptop (creator)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
+      {n:'C · desktop computer',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'separate monitor'},
+      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'separate monitor'}
     ];
-    var R=[['Yadro / oqim',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
-      ['RAM hajmi',function(e){return e.ram+' GB';},function(e){return e.ram;}],
-      ['RAM rejimi',function(e){return e.ch===2?'two channels (2 modules)':'single channel (1 module)';},function(e){return e.ch;}],
-      ['Disk turi',function(e){return e.dt;},function(e){return e.ds;}],
-      ['Disk hajmi',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
-      ['Grafika (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
-      ['Ekran',function(e){return e.scr;},null]];
+    var R=[['Cores / threads',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
+      ['RAM capacity',function(e){return e.ram+' GB';},function(e){return e.ram;}],
+      ['RAM mode',function(e){return e.ch===2?'dual-channel (2 modules)':'single-channel (1 module)';},function(e){return e.ch;}],
+      ['Disk type',function(e){return e.dt;},function(e){return e.ds;}],
+      ['Disk size',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
+      ['Graphics (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
+      ['Screen',function(e){return e.scr;},null]];
     var a=$('.a10-a'), b=$('.a10-b');
     E.forEach(function(e,i){ a.add(new Option(e.n,i)); b.add(new Option(e.n,i)); }); a.value='0'; b.value='1';
     function draw(){
@@ -826,9 +826,9 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   })();
   </script>
   <div class="w-quiz" data-title="Listing that suits the task"><script type="application/json">
-  [{"q":"A student who's doing 4K video editing and 3D graphics, needs a laptop.","o":["B 8 cores, two channel RAM, NVMe, separate graphics","A Cheap and light","D — mini PC","C the maximum RAM"],"a":0,"e":"Must be portable C and D are out. B is strong in all parameters important to the assembly."},
-   {"q":"What does the difference between D (mini PC) and C (desktop computer) in RAM row mean in assembly?","o":["D single-channel memory throughput is lower, and integrated graphics also use memory","It doesn't matter, it's just not the same size.","D is faster because it's DDR5.","C is slower because it's 32 GB."],"a":0,"e":"Integrated graphics use a lot of RAM This is especially noticeable in single-channel mode."},
-   {"q":"The department needs 20 computers for paperwork and online classes, and we're short on space.","o":["D — kichik, NVMe, yetarli quvvat; RAM’ni ikkinchi modul bilan to‘ldirish mumkin","B — eng kuchli","C Maximum number of disks","A — noutbuk"],"a":0,"e":"You don't need powerful graphics for office tasks, so adding a second module and switching to two-channel mode is an inexpensive improvement."}]
+  [{"q":"A student does 4K video editing and 3D graphics and needs a portable computer. Which listing fits?","o":["B — 8 cores, dual-channel RAM, NVMe, discrete graphics","A — cheap and light","D — mini PC","C — the most RAM"],"a":0,"e":"It must be portable — C and D drop out. B is strong in all parameters important for editing."},
+   {"q":"What does the difference in the RAM line between D (mini PC) and C (desktop) lead to in video editing?","o":["D is single-channel — memory bandwidth is lower, and integrated graphics uses the memory too","No difference, only the capacity differs","D is faster because it is DDR5","C is slower because it has 32 GB"],"a":0,"e":"Integrated graphics uses the shared RAM — in single-channel mode this is especially noticeable."},
+   {"q":"A department needs 20 computers for documents and online classes, space is tight. The most sensible choice?","o":["D — small, NVMe, enough power; RAM can be topped up with a second module","B — the most powerful","C — the most storage","A — laptop"],"a":0,"e":"Office tasks do not need powerful graphics. Adding a second module to get dual-channel mode is a cheap improvement."}]
   </script></div>
 
   <h3>Lab 2: configurator — building from compatible parts</h3>
@@ -861,76 +861,76 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     function $(s){ return w.querySelector(s); }
     var D={
       cpu:{t:'Processor',o:[
-        {n:'CPU-1 · AM5 · 6 cores / 12 currents · 65 W · with graphics',sock:'AM5',c:6,w:65,ig:1},
-        {n:'CPU-2 · AM5 · 8 cores / 16 currents · 120 W · with graphics',sock:'AM5',c:8,w:120,ig:1},
-        {n:'CPU-3 · LGA1700 · 6 cores / 12 currents · 65 W · with graphics',sock:'LGA1700',c:6,w:65,ig:1},
-        {n:'CPU-4 · LGA1700 · 14 cores / 20 currents · 125 W · without graphics',sock:'LGA1700',c:14,w:125,ig:0}]},
-      mb:{t:'Anakart',o:[
+        {n:'CPU-1 · AM5 · 6 cores / 12 threads · 65 W · with graphics',sock:'AM5',c:6,w:65,ig:1},
+        {n:'CPU-2 · AM5 · 8 cores / 16 threads · 120 W · with graphics',sock:'AM5',c:8,w:120,ig:1},
+        {n:'CPU-3 · LGA1700 · 6 cores / 12 threads · 65 W · with graphics',sock:'LGA1700',c:6,w:65,ig:1},
+        {n:'CPU-4 · LGA1700 · 14 cores / 20 threads · 125 W · no graphics',sock:'LGA1700',c:14,w:125,ig:0}]},
+      mb:{t:'Motherboard',o:[
         {n:'A620 · AM5 · DDR5 · Micro-ATX',sock:'AM5',ram:'DDR5',ff:'mATX'},
         {n:'B650 · AM5 · DDR5 · ATX',sock:'AM5',ram:'DDR5',ff:'ATX'},
         {n:'B760 · LGA1700 · DDR4 · Micro-ATX',sock:'LGA1700',ram:'DDR4',ff:'mATX'},
         {n:'Z790 · LGA1700 · DDR5 · ATX',sock:'LGA1700',ram:'DDR5',ff:'ATX'}]},
-      ram:{t:'Operativ xotira',o:[
+      ram:{t:'RAM',o:[
         {n:'DDR4 · 2 × 8 GB · 3200 MT/s',ty:'DDR4',m:2,gb:16},
         {n:'DDR4 · 2 × 16 GB · 3200 MT/s',ty:'DDR4',m:2,gb:32},
-        {n:'DDR5 · 1 × 32 GB · 5600 Mbit/s',ty:'DDR5',m:1,gb:32},
-        {n:'DDR5 · 2 × 8 GB · 5600 Mbit / s',ty:'DDR5',m:2,gb:16},
-        {n:'DDR5 · 2 × 16 GB · 6000 Mbit / s',ty:'DDR5',m:2,gb:32}]},
+        {n:'DDR5 · 1 × 32 GB · 5600 MT/s',ty:'DDR5',m:1,gb:32},
+        {n:'DDR5 · 2 × 8 GB · 5600 MT/s',ty:'DDR5',m:2,gb:16},
+        {n:'DDR5 · 2 × 16 GB · 6000 MT/s',ty:'DDR5',m:2,gb:32}]},
       gpu:{t:'Video card',o:[
-        {n:'No (processor graphics)',w:0,v:0},
+        {n:'None (processor graphics)',w:0,v:0},
         {n:'GPU-8 · 8 GB · 160 W',w:160,v:8},
         {n:'GPU-12 · 12 GB · 220 W',w:220,v:12},
         {n:'GPU-16 · 16 GB · 320 W',w:320,v:16}]},
-      ssd:{t:'Asosiy disk',o:[
+      ssd:{t:'Main disk',o:[
         {n:'HDD · 2 TB · 7200 rpm',ty:'HDD'},
-        {n:'SATA SSD with 1 TB',ty:'SATA'},
+        {n:'SATA SSD · 1 TB',ty:'SATA'},
         {n:'NVMe SSD · PCIe 4.0 · 1 TB',ty:'NVMe'}]},
       psu:{t:'Power supply',o:[{n:'450 W',w:450},{n:'550 W',w:550},{n:'650 W',w:650},{n:'750 W',w:750},{n:'850 W',w:850}]},
       cs:{t:'Case',o:[
-        {n:'Mini-ITX korpus',ok:['ITX']},
-        {n:'Micro-ATX korpus',ok:['mATX','ITX']},
+        {n:'Mini-ITX case',ok:['ITX']},
+        {n:'Micro-ATX case',ok:['mATX','ITX']},
         {n:'ATX Midi-tower',ok:['ATX','mATX','ITX']}]}
     };
     var K=['cpu','mb','ram','gpu','ssd','psu','cs'];
     var S=[
-      {n:'1. video assembly station (4K)',d:'Kamida 8 yadro; kamida 32 GB RAM ikki kanalli rejimda; NVMe disk; videokarta kamida 12 GB; barcha qismlar mos va PSU yetarli.',
-       f:function(c,need){ return [[c.cpu.c>=8,'kamida 8 yadro'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
-      {n:'Office and study computer',d:'Kamida 6 yadro; kamida 16 GB ikki kanalli; SSD (SATA yoki NVMe); alohida videokarta shart emas; PSU yetarli, lekin 550 W dan oshmasin (ortiqcha xarajat).',
-       f:function(c){ return [[c.cpu.c>=6,'kamida 6 yadro'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB, 2 modul'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
-      {n:'3 . Multimedia with small body',d:'Micro-ATX korpus; kamida 32 GB ikki kanalli; NVMe; videokarta iste’moli 220 W dan oshmasin (kichik korpusda issiqlik).',
-       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX korpus'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
-      {n:'Boss. Streaming + editing, the most powerful',d:'Eng ko‘p yadroli protsessor; 32 GB DDR5 ikki kanalli; 16 GB videokarta; NVMe; ATX korpus; PSU — yetarli bo‘lganlar ichida <b>eng kichigi</b> (ortiqcha zaxirasiz).',
-       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14 yadroli protsessor'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 GB DDR5, 2 modules are included'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX korpus'],[c.psu.w===min,'the smallest sufficient PSU ('+(min||'—')+' W)']]; }}
+      {n:'1. Video editing station (4K)',d:'At least 8 cores; at least 32 GB RAM in dual-channel mode; NVMe disk; graphics card with at least 12 GB; all parts compatible and the PSU sufficient.',
+       f:function(c,need){ return [[c.cpu.c>=8,'at least 8 cores'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modules'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
+      {n:'2. Office and study computer',d:'At least 6 cores; at least 16 GB dual-channel; SSD (SATA or NVMe); discrete graphics not required; PSU sufficient but no more than 550 W (extra cost).',
+       f:function(c){ return [[c.cpu.c>=6,'at least 6 cores'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB, 2 modules'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
+      {n:'3. Small-case multimedia',d:'Micro-ATX case; at least 32 GB dual-channel; NVMe; graphics card power draw no more than 220 W (heat in a small case).',
+       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX case'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modules'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
+      {n:'Boss. Streaming + editing, the most powerful',d:'The processor with the most cores; 32 GB DDR5 dual-channel; 16 GB graphics card; NVMe; ATX case; PSU — the <b>smallest</b> of the sufficient ones (no excess margin).',
+       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14-core processor'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 GB DDR5, 2 modules'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX case'],[c.psu.w===min,'smallest sufficient PSU ('+(min||'—')+' W)']]; }}
     ];
     var g=$('.a10-g'), sel={}, solved={}, ss=$('.a10-s');
     S.forEach(function(s,i){ ss.add(new Option(s.n,i)); });
     K.forEach(function(k){ var d=document.createElement('div'); var l=document.createElement('label'); l.textContent=D[k].t; var s=document.createElement('select'); s.setAttribute('aria-label',D[k].t);
-      s.add(new Option('— tanlang —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
+      s.add(new Option('— choose —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
     function cur(){ var c={}; for(var i=0;i<K.length;i++){ var v=+sel[K[i]].value; if(v<0) return null; c[K[i]]=D[K[i]].o[v]; } return c; }
     function need(c){ return Math.ceil((c.cpu.w+c.gpu.w+80)*1.3); }
     function compat(c){
-      return [[c.cpu.sock===c.mb.sock,'Socket: protsessor '+c.cpu.sock+', anakart '+c.mb.sock],
-        [c.ram.ty===c.mb.ram,'Type of memory: module '+c.ram.ty+', anakart '+c.mb.ram],
-        [c.cs.ok.indexOf(c.mb.ff)>=0,'Form-faktor: '+c.mb.ff+' plata → '+c.cs.n],
-        [c.gpu.w>0||c.cpu.ig===1,'Tasvir chiqishi: '+(c.gpu.w>0?'videokarta bor':(c.cpu.ig?'protsessor grafikasi':'without a graphics processor and video card no images!'))],
-        [c.psu.w>=need(c),'Quvvat: kerak ≥ '+need(c)+' W, tanlangan '+c.psu.w+' W']];
+      return [[c.cpu.sock===c.mb.sock,'Socket: processor '+c.cpu.sock+', motherboard '+c.mb.sock],
+        [c.ram.ty===c.mb.ram,'Memory type: module '+c.ram.ty+', motherboard '+c.mb.ram],
+        [c.cs.ok.indexOf(c.mb.ff)>=0,'Form factor: '+c.mb.ff+' board → '+c.cs.n],
+        [c.gpu.w>0||c.cpu.ig===1,'Video output: '+(c.gpu.w>0?'has a graphics card':(c.cpu.ig?'processor graphics':'processor without graphics and no graphics card — no picture!'))],
+        [c.psu.w>=need(c),'Wattage: need ≥ '+need(c)+' W, selected '+c.psu.w+' W']];
     }
     function upd(){
-      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Talablar:</b> '+sc.d;
+      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Requirements:</b> '+sc.d;
       var lines=K.map(function(k){ var v=+sel[k].value; return (D[k].t+':                 ').slice(0,18)+(v<0?'—':D[k].o[v].n); });
-      if(c) lines.push('','Hisobiy iste’mol: '+(c.cpu.w+c.gpu.w+80)+' W  →  zaxira bilan '+need(c)+' W');
+      if(c) lines.push('','Estimated draw: '+(c.cpu.w+c.gpu.w+80)+' W  →  with margin '+need(c)+' W');
       $('.a10-sheet').textContent=lines.join('\n');
-      if(!c){ $('.a10-ck').innerHTML='<div>Select all 7 components then check for compatibility.</div>'; return; }
-      $('.a10-ck').innerHTML='<b>Moslik</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
+      if(!c){ $('.a10-ck').innerHTML='<div>Select all 7 components — compatibility is checked after that.</div>'; return; }
+      $('.a10-ck').innerHTML='<b>Compatibility</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
     }
     ss.addEventListener('change',upd);
     $('.a10-go').addEventListener('click',function(){
       var c=cur(), box=$('.a10-ck'); if(!c){ upd(); return; }
       var i=+ss.value, comp=compat(c), req=S[i].f(c,need(c)), all=comp.concat(req).every(function(r){ return r[0]; });
-      box.innerHTML='<b>Moslik</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<b style="display:block;margin-top:6px">Ssenariy talablari</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Konfiguratsiya qabul qilindi!':':ik-xato: Hali hammasi bajarilmagan — qizil qatorlarni tuzating.')+'</div>';
-      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Yechilgan: '+n+' / 4'+(n===4?' ✓':''); }
+      box.innerHTML='<b>Compatibility</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<b style="display:block;margin-top:6px">Scenario requirements</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Configuration accepted!':':ik-xato: Not everything is done yet — fix the red rows.')+'</div>';
+      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Solved: '+n+' / 4'+(n===4?' ✓':''); }
     });
     upd();
   })();
@@ -938,10 +938,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Grafikasiz protsessor","task":"<p>In the configurator, select CPU-4 (graphics) and Videocard: no.</p>","predict":{"q":"What happens when the computer collapses?","o":["Hammasi ishlaydi","The computer turns on, but no image appears on the monitor","Protsessor kuyadi","Windows won't install, but there is an image"],"a":1},"result":"Warning of no image in compatibility block","why":"If the processor doesn't have a graphics core, video outputs on the motherboard won't work A separate video card is required.","more":"Bunday protsessorlar odatda nomidagi maxsus harf bilan belgilanadi; spetsifikatsiyani o‘qing."},
-   {"t":"One large module","task":"<p>Select DDR5 · 1 × 32 GB as the RAM in the installation script, everything else is fine.</p>","predict":{"q":"Will the scenario be accepted?","o":["Yes, 32 GB is enough","No One-channel mode is not required","No Not compatible with DDR5","Yes, but not enough PSU"],"a":1},"result":"≥ 32 GB, with 2 modules in red.","why":"The volume is good, but one module halves the capacity.","more":"You can then add a second, identical module and switch to two-channel mode."},
-   {"t":"Slots used in Task Manager","task":"<p>Task Manager → Memory: Slots used: 1 of 2, size 16 GB.</p>","predict":{"q":"Qanday xulosa?","o":["Bitta 16 GB modul, bir kanalli rejim; ikkinchi uya bo‘sh","Two modules, two channels","Xotira nosoz","Unknown number of cells"],"a":0},"result":"One module is installed.","why":"The number of busy cells the number of modules.","more":"Modernization: Adding a second module with the same parameters."},
-   {"t":"The video card is in the wrong slot","task":"<p>GPU-Z: Bus Interface «PCIe x16 4.0 @ x4 4.0», karta to‘liq yuklamada.</p>","predict":{"q":"Ehtimoliy sabab?","o":["The card is inserted into a low, x4 linear slot","This is the energy saving, normal.","Drayver eskirgan","PSU kuchsiz"],"a":0},"result":"Karta yuqori x16 slotga ko‘chirilganda «@ x16 4.0» bo‘ldi.","why":"If the number of lines in a load is reduced, it's not energy saving slot capacity is limited.","more":"Bo‘sh turganda <b>avlod</b> (4.0 → 1.1) pasayishi esa energiya tejash uchun normal."}]
+  [{"t":"Processor without graphics","task":"<p>In the configurator choose CPU-4 (no graphics) and “Graphics card: none”.</p>","predict":{"q":"What happens if the computer is assembled?","o":["Everything works","The computer powers on, but no picture appears on the monitor","The processor burns out","Windows will not install, but there is a picture"],"a":1},"result":"A “no picture” warning in the compatibility block.","why":"If the processor has no graphics core, the motherboard video outputs do not work — a discrete graphics card is mandatory.","more":"Such processors are usually marked with a special letter in the name; read the specification."},
+   {"t":"One large module","task":"<p>In the editing scenario choose “DDR5 · 1 × 32 GB” as RAM; the rest is correct.</p>","predict":{"q":"Is the scenario accepted?","o":["Yes, 32 GB is enough","No — single-channel mode breaks the requirement","No — DDR5 is incompatible","Yes, but the PSU is not enough"],"a":1},"result":"The “≥ 32 GB, 2 modules” line is red.","why":"The capacity is enough, but one module halves the bandwidth.","more":"You can later add a second identical module and switch to dual-channel mode."},
+   {"t":"Slots used in Task Manager","task":"<p>Task Manager → Memory: “Slots used: 1 of 2”, capacity 16 GB.</p>","predict":{"q":"What is the conclusion?","o":["One 16 GB module, single-channel mode; the second slot is empty","Two modules, dual-channel","The memory is faulty","The number of slots is unknown"],"a":0},"result":"One module is installed.","why":"Slots used is the number of modules. One module means single-channel mode.","more":"Upgrade: add a second module with the same parameters."},
+   {"t":"Graphics card in the wrong slot","task":"<p>GPU-Z: Bus Interface “PCIe x16 4.0 @ x4 4.0”, the card is under full load.</p>","predict":{"q":"Likely cause?","o":["The card is installed in a lower slot with x4 lanes","This is power saving, normal","The driver is outdated","The PSU is weak"],"a":0},"result":"When the card was moved to the top x16 slot it became “@ x16 4.0”.","why":"If the lane count is reduced under load, that is not power saving — the slot's capability is limited.","more":"A drop in <b>generation</b> (4.0 → 1.1) at idle is normal power saving."}]
   </script></div>
 </section>
 
@@ -950,7 +950,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   <p class="lead-p">7 tasks, from easy to hard. The configurator and comparer check automatically; in calculation tasks use the “Check” button.</p>
 
   <div class="w-match" data-title="1. Parameter ↔ where it is shown" data-desc="Match each parameter with the place where it is easiest to see."><script type="application/json">
-  [["BIOS Mode (UEFI or Legacy)","msinfo32 → Summary of the system"],["Number of slots used","Task Manager → Performance → Memory"],["Graphics card driver and DirectX","dxdiag → Display"],["Part Number and XMP profiles of the RAM module","CPU-Z → SPD"],["Bus Interface slot mode for video cards","GPU-Z"],["The interface of the disk (BusType: NVMe/SATA) is","PowerShell: Get-PhysicalDisk"],["PSU quvvati","In-body label of the PSU"]]
+  [["BIOS Mode (UEFI or Legacy)","msinfo32 → System Summary"],["Number of RAM modules (Slots used)","Task Manager → Performance → Memory"],["Graphics card driver and DirectX","dxdiag → Display"],["RAM module Part Number and XMP profiles","CPU-Z → SPD"],["Graphics card slot mode (Bus Interface)","GPU-Z"],["Disk interface (BusType: NVMe/SATA)","PowerShell: Get-PhysicalDisk"],["PSU wattage","PSU label inside the case"]]
   </script></div>
 
   <div class="card"><h4 style="margin-top:0">2–4. Configurator scenarios</h4><p style="margin:0">Solve scenarios 1, 2 and 3 in the configurator (each is a separate task). Add a screenshot of the specification sheet of each solution to your report and justify it in one sentence: why exactly this processor and graphics card?</p></div>
@@ -960,7 +960,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 tezlik = int(input())
 kanal = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"bir kanalli"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"single-channel"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
   <script type="text/plain" class="yechim">
 tezlik = int(input())
 kanal = int(input())
@@ -972,7 +972,7 @@ print(f"O‘tkazuvchanlik: {gbs:.1f} GB/s")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"har xil hajm"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"different capacities"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"odd number"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 hajmlar = []
@@ -1023,11 +1023,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the first requirement for CPU-motherboard compatibility?","o":["Socket must be the same","Color consistency","Same manufacturer","TDP to be the same"],"a":0,"e":"Socket mos bo‘lmasa protsessor fizik jihatdan o‘rnatilmaydi; keyin chipset va BIOS qo‘llab-quvvatlashi tekshiriladi."},
-   {"q":"How much memory capacity does the DDR4-3200 have in dual-channel mode, theoretically?","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
-   {"q":"Which standard tool can view BIOS mode (UEFI or Legacy) and Secure Boot status?","o":["msinfo32","dxdiag","Task Manager","Device Manager"],"a":0,"e":"The System Summary section contains the BIOS Mode and Secure Boot State rows."},
-   {"q":"Can the micro-ATX motherboard be installed in an ATX enclosure?","o":["Yes the large body also accepts smaller plates","No, only Micro-ATX is supported","Only with adapter","Only for the Mini-ITX"],"a":0,"e":"The ATX body also has mounting holes for the mATX and Mini-ITX, which otherwise would not fit."},
-   {"q":"Which tool is best for viewing video card memory (VRAM) and driver version without installing it?","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag is a graphical representation of the device name, memory and driver information."}]
+  [{"q":"What is the first condition for processor and motherboard compatibility?","o":["The same socket","The same colour","The same manufacturer","The same TDP"],"a":0,"e":"If the socket does not match, the processor physically cannot be installed; then chipset and BIOS support are checked."},
+   {"q":"What theoretical bandwidth does DDR4-3200 memory have in dual-channel mode?","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
+   {"q":"In which built-in tool can you see the BIOS mode (UEFI or Legacy) and the Secure Boot state?","o":["msinfo32","dxdiag","Task Manager","Device Manager"],"a":0,"e":"The System Summary section has BIOS Mode and Secure Boot State lines."},
+   {"q":"Can a Micro-ATX motherboard be installed in an ATX case?","o":["Yes — a large case also accepts smaller boards","No, only in a Micro-ATX case","Only with an adapter","Only in a Mini-ITX case"],"a":0,"e":"An ATX case also has mounting holes for mATX and Mini-ITX. The reverse does not fit."},
+   {"q":"Which tool is handy for viewing graphics memory (VRAM) and driver version without installing anything?","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag shows the graphics device's name, memory and driver details."}]
   </script></div>
 </section>
 
@@ -1049,18 +1049,18 @@ else:
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Main features of Intel and AMD processors”</b> (6 hours). For the task in your variant, choose one suitable model from each maker's current processor line (from the maker's official specification page), compare their parameters in a table, relate them to a suitable motherboard (socket, chipset, memory type) and write a conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["An inexpensive computer for office and document work (processor with graphics is required).",
-   "4K video editing station: multi-core and memory bandwidth are important.",
-   "Game computer: analyze the performance and critical importance of a single core.",
-   "Student notebook: energy efficiency and integrated graphics.",
-   "A small server (file server, virtual machines): number of cores, memory capacity and virtualization.",
-   "A node for a 3D rendering farm: multiflow throughput and TDP.",
-   "Streaming computer: compare the capabilities of video coders.",
-   "Mini PC (small case): TDP boundary and cooling.",
-   "A workstation for programming and compilation: cores, cache and RAM.",
-   "Analyze whether there are neural processing units (NPUs) in an AI laptop.",
-   "Computer class of the department (20 identical computers): cost/efficiency and reliability.",
-   "Modernizing an old computer: finding the most powerful processor in a current socket."]
+  ["A cheap computer for office and document work (a processor with graphics is required).",
+   "A 4K video editing station: many cores and memory bandwidth matter.",
+   "Gaming computer: analyse the importance of single-core performance and cache.",
+   "Student laptop: energy efficiency and integrated graphics.",
+   "Small server (file server, virtual machines): core count, memory size and virtualisation.",
+   "A node for a 3D render farm: multi-threaded performance and TDP.",
+   "Streaming computer: compare video encoding capabilities (hardware encoders).",
+   "Mini PC (small case): TDP limit and cooling.",
+   "Workstation for programming and compilation: cores, cache and RAM.",
+   "Laptop for artificial intelligence work: analyse whether the processor has neural units (NPU).",
+   "Department computer class (20 identical computers): price/performance and reliability.",
+   "Upgrading an old computer: finding the most powerful processor within the existing socket."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1280,7 +1280,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1403,7 +1403,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

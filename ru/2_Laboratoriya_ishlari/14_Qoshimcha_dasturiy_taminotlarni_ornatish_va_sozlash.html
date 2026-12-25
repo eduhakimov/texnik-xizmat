@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Свободный и открытый исход","d":"Freeware — bepul, lekin kodi yopiq bo‘lishi mumkin. Open source — ochiq kodli, litsenziyasi (GPL, MIT va h.k.) foydalanish va tarqatish shartlarini belgilaydi."},
-   {"t":"Пробная и коммерческая лицензии","d":"Trial Пробная версия с ограниченным временем или возможностями. Коммерческая Лицензия на основе покупки или подписки."},
-   {"t":"O‘rnatuvchi (installer)","d":"Программное обеспечение для копирования файлов программного обеспечения, настройки реестра, ярлыков и сервисов: MSI, EXE (Inno Setup, NSIS, InstallShield), MSIX."},
-   {"t":"Установка Джима (тихая установка)","d":"Установка с помощью командных ключей: msiexec /qn, /VERYSILENT, /S. Основа массовой установки."},
-   {"t":"Portable dastur","d":"Программа, которая работает без установки: запускается из папки или флешке, не оставляет следа в системе (или оставляет мало)."},
-   {"t":"winget","d":"Менеджер пакетов Windows: поиск, установка, обновление и удаление приложений с командной строки."},
-   {"t":"Paket ID","d":"winget’dagi dasturning noyob nomi: masalan, VideoLAN.VLC, 7zip.7zip. -e (--exact) kaliti aynan shu ID ni tanlaydi."},
-   {"t":"SHA-256 xesh","d":"64-значный отпечаток пальца файла. Если изменится один байт, хеш полностью изменится способом убедиться, что загруженный файл не был поврежден или перезагружен."},
-   {"t":"Цифровая подпись","d":"Подпись сертификата, подтверждающая авторство файла и то, что он не был изменен. Файл → Properties → Digital Signatures"},
-   {"t":"Scope: пользователь / машина","d":"Установка: только для текущего пользователя или для всех пользователей на компьютере (требуются права администратора)."}
+   {"t":"Freeware и open source","d":"Freeware — бесплатно, но код может быть закрытым. Open source — открытый код, условия использования и распространения задаёт лицензия (GPL, MIT и т. п.)."},
+   {"t":"Trial и коммерческая лицензия","d":"Trial — пробная копия с ограничением по времени или возможностям. Коммерческая — покупаемая лицензия или по подписке."},
+   {"t":"Установщик (installer)","d":"Программа, которая копирует файлы приложения и настраивает реестр, ярлыки и службы: MSI, EXE (Inno Setup, NSIS, InstallShield), MSIX."},
+   {"t":"Тихая установка (silent install)","d":"Установка с ключами командной строки без окон и вопросов: msiexec /qn, /VERYSILENT, /S. Основа массовой установки."},
+   {"t":"Portable-программа","d":"Программа, работающая без установки: запускается из папки или с флешки и не оставляет (или почти не оставляет) следов в системе."},
+   {"t":"winget","d":"Диспетчер пакетов Windows: поиск, установка, обновление и удаление программ из командной строки. Поставляется в составе App Installer."},
+   {"t":"ID пакета","d":"Уникальное имя программы в winget, например VideoLAN.VLC, 7zip.7zip. Ключ -e (--exact) выбирает именно этот ID."},
+   {"t":"Хеш SHA-256","d":"64-символьный «отпечаток» файла. Изменение хотя бы одного байта полностью меняет хеш — так проверяют, что скачанный файл не повреждён и не подменён."},
+   {"t":"Цифровая подпись","d":"Подпись сертификата, подтверждающая, кто выпустил файл и что он не изменён. Файл → Properties → Digital Signatures."},
+   {"t":"Scope: user / machine","d":"Область установки: только для текущего пользователя или для всех пользователей компьютера (нужны права администратора)."}
   ]
   </script></div>
 </section>
@@ -712,10 +712,10 @@ code{color:var(--accent)}
     <tr><td>Экспорт набора в файл / импорт из файла</td><td><code>winget export -o lab.json</code> / <code>winget import -i lab.json</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Для установщика NSIS также работает ключ тишины /s (маленькая буква).","a":false,"e":"В NSIS ключ заглавлен: /S. Маленький /s игнорируется, и в результате появляются окна."},
-   {"s":"сверяет кэш файла, загруженного перед установкой виджета, с кэшем из манифеста.","a":true,"e":"Если хеши не совпадают, установка будет остановлена это защита от замены файлов."},
-   {"s":"Программное обеспечение Freeware всегда будет открытым исходным кодом.","a":false,"e":"Свободный и открытый код - это разные понятия."},
-   {"s":"winget install требует точного совпадения идентификатора ключа da -e.","a":true,"e":"В противном случае вы можете выбрать другой пакет с таким же именем."}]
+  [{"s":"Для установщика NSIS тихий ключ /s (строчная буква) тоже работает.","a":false,"e":"В NSIS ключ пишется заглавной буквой: /S. Строчный /s игнорируется, и появляются окна."},
+   {"s":"Перед установкой winget сравнивает хеш скачанного файла с указанным в манифесте.","a":true,"e":"Если хеш не совпадает, установка прерывается — это защита от подменённых файлов."},
+   {"s":"Freeware-программы всегда имеют открытый код.","a":false,"e":"Быть бесплатной и иметь открытый код — разные понятия."},
+   {"s":"В winget install ключ -e требует точного совпадения ID.","a":true,"e":"Иначе может быть выбран другой пакет с похожим названием."}]
   </script></div>
 </section>
 
@@ -803,9 +803,9 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
   (function(){
     var w=document.getElementById('a14-wg'); if(!w) return;
     function $(s){ return w.querySelector(s); }
-    var P=[['7zip.7zip','7-Zip','arxivator'],['VideoLAN.VLC','VLC медиаплеер','media pleyer'],['OBSProject.OBSStudio','OBS Studio','запись экрана, стриминг'],['Audacity.Audacity','Audacity','audio muharrir'],
-      ['KDE.Krita','Krita','rastr grafika'],['Inkscape.Inkscape','Inkscape','vektor grafika'],['BlenderFoundation.Blender','Blender','3D modellash'],['HandBrake.HandBrake','HandBrake','video konvertor'],
-      ['REALiX.HWiNFO','HWiNFO','apparat monitoringi'],['CPUID.CPU-Z','CPU-Z','protsessor ma’lumoti'],['Notepad++.Notepad++','Notepad++','matn muharriri'],['Telegram.TelegramDesktop','Telegram Desktop','messenjer'],['Valve.Steam','Steam','o‘yin platformasi'],['Mozilla.Firefox','Firefox','brauzer']];
+    var P=[['7zip.7zip','7-Zip','arxivator'],['VideoLAN.VLC','VLC media player','медиаплеер'],['OBSProject.OBSStudio','OBS Studio','запись экрана, стриминг'],['Audacity.Audacity','Audacity','аудиоредактор'],
+      ['KDE.Krita','Krita','растровая графика'],['Inkscape.Inkscape','Inkscape','векторная графика'],['BlenderFoundation.Blender','Blender','3D-моделирование'],['HandBrake.HandBrake','HandBrake','видеоконвертер'],
+      ['REALiX.HWiNFO','HWiNFO','мониторинг оборудования'],['CPUID.CPU-Z','CPU-Z','сведения о процессоре'],['Notepad++.Notepad++','Notepad++','текстовый редактор'],['Telegram.TelegramDesktop','Telegram Desktop','messenjer'],['Valve.Steam','Steam','игровая платформа'],['Mozilla.Firefox','Firefox','brauzer']];
     var LAB=['7zip.7zip','VideoLAN.VLC','OBSProject.OBSStudio','Audacity.Audacity','KDE.Krita','BlenderFoundation.Blender','HandBrake.HandBrake','REALiX.HWiNFO'];
     var on={}, F={}, done={};
     var g=$('.a14-g');
@@ -817,10 +817,10 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
     function mode(){ return w.querySelector('input[name=a14-m]:checked').value; }
     function build(){
       var s=sel(), o=$('.a14-out');
-      if(!s.length){ o.textContent='# Paketlarni tanlang…'; return; }
+      if(!s.length){ o.textContent='# Выберите пакеты…'; return; }
       if(mode()==='json'){
         var j={'$schema':'https://aka.ms/winget-packages.schema.2.0.json',Sources:[{Packages:s.map(function(id){ return {PackageIdentifier:id}; }),SourceDetails:{Name:'winget'}}]};
-        o.textContent='# lab.json (soddalashtirilgan)\n'+JSON.stringify(j,null,2)+'\n\n# Boshqa kompyuterda:\nwinget import -i D:\\lab.json --accept-package-agreements --accept-source-agreements'; return; }
+        o.textContent='# lab.json (soddalashtirilgan)\n'+JSON.stringify(j,null,2)+'\n\n# На другом компьютере:\nwinget import -i D:\\lab.json --accept-package-agreements --accept-source-agreements'; return; }
       var fl=(F.e?' -e':'')+(F.silent?' --silent':'')+(F.pa?' --accept-package-agreements':'')+(F.sa?' --accept-source-agreements':'')+(F.mach?' --scope machine':'');
       o.textContent='# lab-ornatish.ps1 — administrator PowerShell’da ishga tushiring\n'+s.map(function(id){ return 'winget install --id '+id+fl; }).join('\n');
     }
@@ -832,12 +832,12 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
         if(s.length===1&&s[0]==='VideoLAN.VLC'&&full){ mark('t1'); got.push('1-topshiriq'); }
         if(same(s,LAB)&&full){ mark('t2'); got.push('2-topshiriq'); if(F.mach){ mark('t3'); got.push('3-topshiriq'); } }
       } else if(same(s,LAB)){ mark('t4'); got.push('4-topshiriq'); }
-      if(!full&&m==='ps') hint.push('Джим, для установки "без вопросов" вам понадобятся клавиши -e, --silent и оба ключа --accept.');
+      if(!full&&m==='ps') hint.push('Для тихой установки без вопросов нужны -e, --silent и оба ключа --accept.');
       if(s.length>1&&!same(s,LAB)){ var miss=LAB.filter(function(x){ return s.indexOf(x)<0; }), extra=s.filter(function(x){ return LAB.indexOf(x)<0; });
-        if(miss.length) hint.push('To‘plamda yetishmayapti: '+miss.join(', ')+'.'); if(extra.length) hint.push('Излишки (не нужны для лабораторных целей): '+extra.join(', ')+'.'); }
-      $('.a14-msg').innerHTML=(got.length?'<span style="color:var(--ok)">:ik-ok: Qabul qilindi: '+got.join(', ')+'.</span> ':'')+(hint.length?'<span style="color:var(--warn)">'+hint.join(' ')+'</span>':(got.length?'':'Нынешняя ситуация не подходит ни для одной задачи.'));
+        if(miss.length) hint.push('Не хватает в наборе: '+miss.join(', ')+'.'); if(extra.length) hint.push('Лишнее (не нужно для лабораторного задания): '+extra.join(', ')+'.'); }
+      $('.a14-msg').innerHTML=(got.length?'<span style="color:var(--ok)">:ik-ok: Принято: '+got.join(', ')+'.</span> ':'')+(hint.length?'<span style="color:var(--warn)">'+hint.join(' ')+'</span>':(got.length?'':'Текущее состояние не соответствует полностью ни одному условию задания.'));
     });
-    $('.a14-cp').addEventListener('click',function(){ var t=$('.a14-out').textContent; try{ navigator.clipboard.writeText(t).then(function(){ $('.a14-msg').textContent='Nusxa olindi.'; },function(){ $('.a14-msg').textContent='Браузер не разрешает копирование Отметьте текст вручную.'; }); }catch(e){ $('.a14-msg').textContent='Переключите текст вручную и скопируйте его.'; } });
+    $('.a14-cp').addEventListener('click',function(){ var t=$('.a14-out').textContent; try{ navigator.clipboard.writeText(t).then(function(){ $('.a14-msg').textContent='Копия сделана.'; },function(){ $('.a14-msg').textContent='Браузер не разрешил копирование — выделите текст вручную.'; }); }catch(e){ $('.a14-msg').textContent='Выделите текст вручную и скопируйте.'; } });
     $('.a14-clr').addEventListener('click',function(){ on={}; w.querySelectorAll('.a14-g input').forEach(function(c){ c.checked=false; c.parentNode.className='a14-p'; }); build(); });
     build();
   })();
@@ -845,10 +845,10 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Kalitsiz winget","task":"<p>Birinchi marta ishga tushirilgan winget’da: <code>winget install --id VideoLAN.VLC -e</code> (accept kalitlarisiz).</p>","predict":{"q":"Nima bo‘ladi?","o":["Установка без запросов","Может попросить принять условия источника или пакета скрипт остановится","Ошибка закрытия","Установка нового пакета"],"a":1},"result":"Запрос на принятие условий (Н/П).","why":"Avtomatik skriptda bunday savol «osib» qo‘yadi; --accept-… kalitlari kerak.","more":"Эти ключи являются обязательными в скриптах для компьютерного класса."},
-   {"t":"NSIS’da kichik /s","task":"<p>NSIS o‘rnatuvchisini <code>setup.exe /s</code> bilan ishga tushirish.</p>","predict":{"q":"Natija?","o":["Jim o‘rnatiladi","Открывается в обычном окне установщика","Возвращает код ошибки","Компьютер перезагрузится"],"a":1},"result":"Oynalar chiqadi.","why":"Ключи NSIS чувствительны к регистру: только /S.","more":"В случае сомнения программный документ или винегтинговый манифест."},
-   {"t":"Несовместимый кэш","task":"<p>Сайт показал SHA-256 A1B2..., а Get-FileHash - 7F3C....</p>","predict":{"q":"To‘g‘ri harakat?","o":["Baribir o‘rnatish","Удалить файл, перезагрузить его из официального источника и проверить снова","Удалить и установить антивирус","Игнорировать кэш"],"a":1},"result":"Fayl ishlatilmaydi.","why":"Разница в хеше Файл поврежден или заменен. Оба варианта опасны для установки.","more":"Bir xil xato takrorlansa — ehtimol saytdagi qiymat boshqa versiyaga tegishli; versiyani solishtiring."},
-   {"t":"Hammasini yangilash","task":"<p><code>winget upgrade --all --silent</code> Это было сделано, но в списке есть еще одна программа, которая не была установлена с помощью вингета.</p>","predict":{"q":"U ham yangilanadimi?","o":["Hech qachon","Обновление возможно, если вингет сможет сопоставить его с пакетом из каталога","Обновлять только приложения Store","Только после перезагрузки"],"a":1},"result":"В большинстве случаев - да.","why":"winget list/upgrade tizimdagi dasturlarni katalog bilan solishtiradi; mos kelganlarini yangilay oladi.","more":"Для важных приложений <code>winget upgrade</code> Перечислите список."}]
+  [{"t":"winget без ключей","task":"<p>В winget, запущенном впервые: <code>winget install --id VideoLAN.VLC -e</code> (без ключей accept).</p>","predict":{"q":"Что произойдёт?","o":["Установит, ничего не спрашивая","Может запросить принятие условий источника или пакета — скрипт остановится","Закроется с ошибкой","Установится другой пакет"],"a":1},"result":"Запрос на принятие условий (Y/N).","why":"В автоматическом скрипте такой вопрос «подвешивает» его; нужны ключи --accept-….","more":"В скриптах для компьютерного класса эти ключи обязательны."},
+   {"t":"Строчный /s в NSIS","task":"<p>Запуск установщика NSIS командой <code>setup.exe /s</code>.</p>","predict":{"q":"Результат?","o":["Установится тихо","Установщик откроется с обычными окнами","Вернёт код ошибки","Компьютер перезагрузится"],"a":1},"result":"Появятся окна.","why":"Ключи NSIS чувствительны к регистру: только /S.","more":"Если сомневаетесь — документация программы или манифест winget."},
+   {"t":"Хеш не совпадает","task":"<p>На сайте SHA-256 «A1B2…», а Get-FileHash показал «7F3C…».</p>","predict":{"q":"Правильное действие?","o":["Всё равно установить","Удалить файл, скачать заново из официального источника и перепроверить","Отключить антивирус и установить","Не обращать внимания на хеш"],"a":1},"result":"Файл не используется.","why":"Разница в хеше — файл повреждён или подменён. И то и другое опасно для установки.","more":"Если расхождение повторяется — возможно, значение на сайте относится к другой версии; сравните версии."},
+   {"t":"Обновление всего","task":"Выполнена <p><code>winget upgrade --all --silent</code>; в списке была и программа, установленная не через winget.</p>","predict":{"q":"Обновится ли и она?","o":["Никогда","Может обновиться, если winget сопоставит её с пакетом из каталога","Обновляются только приложения из Store","Только после перезагрузки"],"a":1},"result":"В большинстве случаев — да.","why":"winget list/upgrade сопоставляет программы в системе с каталогом и может обновить совпавшие.","more":"Для важных программ сначала просмотрите список <code>winget upgrade</code>."}]
   </script></div>
 </section>
 
@@ -859,15 +859,15 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
   <div class="card"><h4 style="margin-top:0">1. Конструктор команд: 4 / 4</h4><p style="margin:0">Выполните в конструкторе winget все четыре задания. Приложите к отчёту текст скрипта и JSON.</p></div>
 
   <div class="w-match" data-title="2. Установщик ↔ ключ тихой установки" data-desc="Сопоставьте тип установщика с правильной командой тихой установки."><script type="application/json">
-  [["MSI paket","msiexec /i app.msi /qn /norestart"],["Inno Setup","setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"],["NSIS","setup.exe /S"],["MSIX paket","Add-AppxPackage .\\app.msix"],["winget paketi","winget install --id … -e --silent"]]
+  [["MSI-пакет","msiexec /i app.msi /qn /norestart"],["Inno Setup","setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"],["NSIS","setup.exe /S"],["MSIX-пакет","Add-AppxPackage .\\app.msix"],["пакет winget","winget install --id … -e --silent"]]
   </script></div>
 
   <div class="w-match" data-title="3. Тип лицензии ↔ значение" data-desc="Сопоставьте тип лицензии с описанием."><script type="application/json">
-  [["Открытый исходный код (GPL)","Kod ochiq; o‘zgartirib tarqatsangiz, kodni ham ochishingiz shart"],["Freeware","Бесплатное использование, но код может быть закрытым"],["Trial","Пробный экземпляр с ограничением времени или возможности"],["Obuna (subscription)","Право пользования с регулярной оплатой"],["Ta’lim litsenziyasi","Специальная условная лицензия для учебных заведений"]]
+  [["Open source (GPL)","Код открыт; изменив и распространяя, вы обязаны открыть и свой код"],["Freeware","Бесплатное использование, но код может быть закрытым"],["Trial","Пробная копия с ограничением по времени или возможностям"],["Подписка (subscription)","Право пользования за регулярную плату"],["Образовательная лицензия","Лицензия на особых условиях для учебных заведений"]]
   </script></div>
 
   <div class="w-order" data-title="4. Безопасная установка вручную" data-desc="Расставьте по порядку шаги безопасной ручной установки программы."><script type="application/json">
-  ["Создать точку восстановления","Загрузить версию с официального сайта","Проверка цифровой подписи и хеша SHA-256","Прочитать и начать установку издателя в окне UAC","Удалить ненужные компоненты и предложения в пользовательском режиме","Первый запуск и выполнение основных настроек","Проверить в списке установленных приложений и на ходу"]
+  ["Создать точку восстановления","Скачать с официального сайта версию, подходящую системе","Проверить цифровую подпись и хеш SHA-256","Прочитать издателя в окне UAC и начать установку","В режиме Custom отключить ненужные компоненты и предложения","Выполнить первый запуск и основные настройки","Проверить в списке установленных приложений и на деле"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Проверка хеша" data-desc="Две строки: «содержимое файла» (текст) и опубликованный на сайте SHA-256 (регистр букв и крайние пробелы не важны). Вычислите SHA-256 содержимого с помощью hashlib. Вывод: «Hisoblangan: » + первые 16 знаков хеша + «...», затем «Natija: mos» или «Natija: mos emas — faylni ishlatmang»." data-stdin="setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4">
@@ -876,7 +876,7 @@ import hashlib
 mazmun = input()
 eon = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: db711b5045e5cb35...\nNatija: mos"},{"in":"setup-v2\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: 280e127fd4fd5b0a...\nNatija: mos emas — faylni ishlatmang","nom":"almashtirilgan fayl"},{"in":"obs-installer\n  D3EBBD46FC6799D8C0A6F3E9FE5FD09505304D56D26E36291BEB4D5087329F9D  ","out":"Hisoblangan: d3ebbd46fc6799d8...\nNatija: mos","nom":"katta harf va probellar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: db711b5045e5cb35...\nNatija: mos"},{"in":"setup-v2\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: 280e127fd4fd5b0a...\nNatija: mos emas — faylni ishlatmang","nom":"подменённый файл"},{"in":"obs-installer\n  D3EBBD46FC6799D8C0A6F3E9FE5FD09505304D56D26E36291BEB4D5087329F9D  ","out":"Hisoblangan: d3ebbd46fc6799d8...\nNatija: mos","nom":"заглавные буквы и пробелы"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 mazmun = input()
@@ -894,7 +894,7 @@ else:
 doira = input().strip()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip","out":"winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements --scope machine\nwinget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements --scope machine\n# Jami: 2 ta paket"},{"in":"user\n1\nKDE.Krita","out":"winget install --id KDE.Krita -e --silent --accept-package-agreements --accept-source-agreements\n# Jami: 1 ta paket"},{"in":"user\n0","out":"# Jami: 0 ta paket","nom":"bo‘sh ro‘yxat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip","out":"winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements --scope machine\nwinget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements --scope machine\n# Jami: 2 ta paket"},{"in":"user\n1\nKDE.Krita","out":"winget install --id KDE.Krita -e --silent --accept-package-agreements --accept-source-agreements\n# Jami: 1 ta paket"},{"in":"user\n0","out":"# Jami: 0 ta paket","nom":"пустой список"}]</script>
   <script type="text/plain" class="yechim">
 doira = input().strip()
 n = int(input())
@@ -987,11 +987,11 @@ print(f"Muvofiq: {k} / {m}")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какая команда устанавливает пакеты MSI без звука?","o":["msiexec /i app.msi /qn","app.msi /S","msiexec /x app.msi","app.msi /VERYSILENT"],"a":0,"e":"/i — o‘rnatish, /qn — interfeyssiz; /x — o‘chirish."},
-   {"q":"Какой ключ для выбора идентификатора, указанного в вингете?","o":["-e (--exact)","--silent","--all","--force"],"a":0,"e":"В противном случае может быть выбран другой пакет с аналогичным названием."},
-   {"q":"Команды winget для перемещения пакета программ с одного компьютера на другой?","o":["экспортировать и импортировать вингет","список вингетов и показ вингета","winget search и winget hash","winget upgrade и winget pin"],"a":0,"e":"export создает JSON-файл, а import устанавливает его на другом компьютере."},
-   {"q":"Какой командой вы хотите проверить целостность загруженного файла?","o":["Файл Get-FileHash -Algorithm SHA256","Get-Process","Test-Connection","Get-Service"],"a":0,"e":"Сравните результат с официально объявленным хешем."},
-   {"q":"Какой пакет для мультимедийной лаборатории содержит только бесплатные и легальные программы?","o":["Krita, Audacity, Blender, OBS Studio (на английском языке)","Коммерческие редакторы с Crack","Ежемесячно переустанавливать пробные копии","Коллекции portable с неизвестного сайта"],"a":0,"e":"Эти программы являются открытым исходным кодом и полностью подходят для обучения."}]
+  [{"q":"Какая команда тихо устанавливает MSI-пакет?","o":["msiexec /i app.msi /qn","app.msi /S","msiexec /x app.msi","app.msi /VERYSILENT"],"a":0,"e":"/i — установка, /qn — без интерфейса; /x — удаление."},
+   {"q":"Какой ключ в winget выбирает именно указанный ID?","o":["-e (--exact)","--silent","--all","--force"],"a":0,"e":"Иначе может быть выбран другой пакет с похожим названием."},
+   {"q":"Какими командами winget «перенести» набор программ с одного компьютера на другой?","o":["winget export и winget import","winget list и winget show","winget search и winget hash","winget upgrade и winget pin"],"a":0,"e":"export создаёт JSON-файл, import устанавливает по нему программы на другом компьютере."},
+   {"q":"Какой командой проверить целостность скачанного файла?","o":["Get-FileHash файл -Algorithm SHA256","Get-Process","Test-Connection","Get-Service"],"a":0,"e":"Сравните результат с официально опубликованным хешем."},
+   {"q":"Какой набор для мультимедийной лаборатории состоит только из бесплатных и легальных программ?","o":["Krita, Audacity, Blender, OBS Studio","«Взломанные» коммерческие редакторы","Ежемесячная переустановка пробных версий","«Portable»-сборки с неизвестного сайта"],"a":0,"e":"Эти программы с открытым кодом и полностью достаточны для учёбы."}]
   </script></div>
 </section>
 
@@ -1013,18 +1013,18 @@ print(f"Muvofiq: {k} / {m}")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Использование HWiNFO, AIDA64, CPU-Z и других утилит в диагностике компьютера»</b> (2 часа). Составьте «диагностический набор» сервисного инженера: выберите утилиты под задачу своего варианта, для каждой укажите тип лицензии, официальный источник и способ установки (winget ID, проверенный через <code>winget search</code>, или portable), напишите скрипт установки набора и раскройте основную возможность каждой утилиты на одном примере.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Прием нового компьютера (проверка конфигурации): CPU-Z, GPU-Z, HWiNFO.",
-   "Диск диагностика: CrystalDiskInfo и CrystalDiskMark состояние и скорость.",
-   "Интересная проблема: датчики HWiNFO, Core Temp и тест нагрузки.",
-   "Источник питания: журнал напряжения OCCT и HWiNFO.",
-   "Подозрение на сбой памяти: MemTest86 (загрузочная флешка) и диагностика памяти Windows.",
-   "Сравнение возможностей AIDA64 (с испытательными ограничениями) и бесплатных альтернатив.",
-   "Портативная диагностическая панель: какие утилиты можно использовать без установки.",
-   "Пакет сетевой диагностики: ipconfig, ping, tracert и графические утилиты.",
+  ["Приёмка нового компьютера (проверка конфигурации): CPU-Z, GPU-Z, HWiNFO.",
+   "Диагностика дисков: CrystalDiskInfo и CrystalDiskMark — состояние и скорость.",
+   "Проблема перегрева: датчики HWiNFO, Core Temp и нагрузочный тест.",
+   "Подозрение на блок питания: OCCT и журнал напряжений HWiNFO.",
+   "Подозрение на неисправность памяти: MemTest86 (загрузочная флешка) и средство проверки памяти Windows.",
+   "Возможности AIDA64 (с ограничениями trial) и сравнение с бесплатными аналогами.",
+   "Портативная диагностическая флешка: какие утилиты работают без установки.",
+   "Набор сетевой диагностики: ipconfig, ping, tracert и графические утилиты.",
    "Батарея ноутбука: powercfg /batteryreport и дополнительные утилиты.",
-   "Запись в журнале мониторинга: HWiNFO logging и анализ результатов на таблице.",
-   "Распространение диагностического пакета для компьютерного класса с помощью скриптов вингета.",
-   "Отчетность клиенту: составление одностраничного технического заключения по результатам утилит."]
+   "Ведение журнала мониторинга: HWiNFO logging и анализ результата в таблице.",
+   "Распространение диагностического набора на компьютерный класс скриптом winget.",
+   "Отчёт клиенту: одностраничное техническое заключение по результатам утилит."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1244,7 +1244,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1367,7 +1367,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Konfiguratsiya","d":"Совокупность всех компонентов компьютера и их параметров. Технический паспорт представляет собой запись этой конфигурации."},
-   {"t":"Сокет (процессорный ящик)","d":"Тип ячейки, в которую устанавливается процессор на материнской карте: например AM5 или LGA1700. Процессор и сокет для материнской карты должны быть одинаковыми."},
-   {"t":"Chipset","d":"Набор микросхем на материнской плате зависит от того, какие процессоры, сколько линий USB, SATA и PCIe, возможности оверклока."},
-   {"t":"Ядро и поток (core / thread)","d":"Ядро независимый вычислительный блок. Поток поток команд, которые ядро может выполнять одновременно (2 в одном ядре с SMT/Hyper-Threading)."},
-   {"t":"TDP","d":"Тепловой пакет: тепловая мощность (Вт), которую система охлаждения должна выпустить при длительной нагрузке, близка к потребляемой мощности, но не равна ей."},
-   {"t":"Двухканальный режим (dual channel)","d":"Два модуля оперативной памяти работают в отдельных каналах, что удваивает пропускную способность."},
-   {"t":"XMP / EXPO","d":"Встроенные \"быстрые\" профили в модуле RAM. Память обычно работает на более низкой стандартной частоте, если она не загружена."},
-   {"t":"Form-faktor","d":"Стандарт размеров материнской платы и корпуса: ATX, Micro-ATX (mATX), Mini-ITX. Большая плата не вмещает маленький корпус."},
-   {"t":"Поколение и линии PCIe","d":"PCI Express versiyasi (3.0, 4.0, 5.0) va liniyalar soni (x4, x16) — videokarta va NVMe SSD tezligining shifti."},
-   {"t":"SPD","d":"На маленькой схеме в модуле RAM указаны производитель, объем, частота и тайминг, а на SPD-листе CPU-Z - именно это."}
+   {"t":"Конфигурация","d":"Набор всех компонентов компьютера и их параметров. Технический паспорт — письменное представление этой конфигурации."},
+   {"t":"Socket (гнездо процессора)","d":"Тип гнезда на материнской плате для процессора: например, AM5 или LGA1700. Socket процессора и платы обязан совпадать."},
+   {"t":"Чипсет","d":"Набор микросхем на плате: от него зависит, какие процессоры поддерживаются, сколько USB, SATA и линий PCIe и возможен ли разгон."},
+   {"t":"Ядро и поток (core / thread)","d":"Ядро — самостоятельный вычислительный блок. Поток — последовательность команд, выполняемая ядром одновременно (с SMT/Hyper-Threading — 2 на ядро)."},
+   {"t":"TDP","d":"Тепловой пакет: тепловая мощность (Вт), которую система охлаждения должна отводить при длительной нагрузке. Близка к потребляемой, но не равна ей."},
+   {"t":"Двухканальный режим (dual channel)","d":"Два модуля ОЗУ работают в разных каналах и удваивают пропускную способность. Один большой модуль — одноканальный режим."},
+   {"t":"XMP / EXPO","d":"Готовые «быстрые» профили в модуле ОЗУ. Если не включить, память обычно работает на более низкой стандартной частоте."},
+   {"t":"Форм-фактор","d":"Стандарт размеров платы и корпуса: ATX, Micro-ATX (mATX), Mini-ITX. Большая плата не войдёт в маленький корпус."},
+   {"t":"Поколение и линии PCIe","d":"Версия PCI Express (3.0, 4.0, 5.0) и число линий (x4, x16) — потолок скорости видеокарты и NVMe SSD."},
+   {"t":"SPD","d":"Маленькая микросхема на модуле ОЗУ с данными о производителе, объёме, частоте и таймингах. Именно её читает вкладка SPD в CPU-Z."}
   ]
   </script></div>
 </section>
@@ -720,10 +720,10 @@ code{color:var(--accent)}
     <figcaption>Рис. 10.1. Четыре главных «замка» совместимости: сокет, тип памяти, форм-фактор и питание.</figcaption>
   </figure>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Модуль DDR4 устанавливается в ячейку DDR5, только работает медленнее.","a":false,"e":"Ключевые сечения модулей DDR4 и DDR5 находятся в разных местах - они физически несовместимы."},
-   {"s":"Один модуль 16 ГБ и два модуля 8 ГБ всегда работают на одинаковой скорости.","a":false,"e":"Ikki modul ikki kanalli rejimda o‘tkazuvchanlikni ikki barobar oshiradi; bitta modul — bir kanalli."},
-   {"s":"В окне Performance → Memory Task Manager отображается количество используемых слотов.","a":true,"e":"Есть также Speed, Slots used, Form factor и Hardware reserved."},
-   {"s":"Программное обеспечение может точно указывать модель и мощность ПЭС.","a":false,"e":"Обычные ПЗУ не имеют интерфейса для обмена данными с компьютером."}]
+  [{"s":"Модуль DDR4 устанавливается в слот DDR5, только работает медленнее.","a":false,"e":"Ключевые вырезы модулей DDR4 и DDR5 расположены по-разному — физически они несовместимы."},
+   {"s":"Один модуль 16 ГБ и два по 8 ГБ всегда работают с одинаковой скоростью.","a":false,"e":"Два модуля в двухканальном режиме удваивают пропускную способность; один модуль — одноканальный режим."},
+   {"s":"В Task Manager на вкладке Performance → Memory видно число занятых слотов (Slots used).","a":true,"e":"Там же есть Speed, Slots used, Form factor и Hardware reserved."},
+   {"s":"Программы могут точно показать модель и мощность блока питания.","a":false,"e":"У обычного блока питания нет интерфейса обмена данными с компьютером. Нужно читать этикетку."}]
   </script></div>
 </section>
 
@@ -776,10 +776,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     </div>
   </div>
   <div class="w-quiz" data-title="Прочитайте образцы окон"><script type="application/json">
-  [{"q":"Core Speed = Multiplier × Bus Speed. Namunada bu qanday hisoblanadi?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"Умножитель умножается на базовую частоту шины. В зависимости от загрузки множитель изменяется Core Speed также меняется."},
-   {"q":"На листе памяти DRAM Frequency 2400 МГц, профиль SPD 6 000 Тт/с. Как работает память сейчас?","o":["4 800 Мт / с XMP/EXPO не включен","6 000 Мт / с все на месте","2 400 Мт / с неисправно","В одноканальном режиме"],"a":0,"e":"DDR: haqiqiy takt × 2 = 4 800 MT/s. Profil 6 000 MT/s, demak u BIOS’da yoqilmagan."},
-   {"q":"Для DDR5 показан канал # 4 х 32-бит, модули два.","o":["Har bir DDR5 modulida ikkita 32 bitli quyi kanal bor: 2 modul × 2 = 4 — bu ikki kanalli rejimning DDR5 dagi ko‘rinishi","Режим четырехканального сервера","Xotira nosoz","Работает только в 32-битном режиме"],"a":0,"e":"DDR5 разделяет каждый модуль на два 32-битных подканала, поэтому CPU-Z показывает 4 х 32-битный в двух модулях."},
-   {"q":"Модули #1 и #3 находятся в ячейках.","o":["На большинстве материнских карт модули для двух каналов устанавливаются с одним промежутком (A2/B2 или 1/3)","Эта ошибка должна быть #1 и #2","Номер ячейки неактуален","#3 uya — zaxira uya"],"a":0,"e":"Qaysi uyalar ishlatilishi anakart qo‘llanmasida ko‘rsatiladi; odatda ikki kanal uchun modullar «bittadan sakrab» o‘rnatiladi."}]
+  [{"q":"Core Speed = Multiplier × Bus Speed. Как это вычисляется в примере?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"Множитель умножается на базовую частоту шины. Множитель меняется в зависимости от нагрузки — меняется и Core Speed."},
+   {"q":"На вкладке Memory DRAM Frequency 2 400 МГц, профиль SPD — 6 000 MT/s. Как сейчас работает память?","o":["На 4 800 MT/s — XMP/EXPO не включён","На 6 000 MT/s — всё в порядке","На 2 400 MT/s — неисправна","В одноканальном режиме"],"a":0,"e":"DDR: реальная частота × 2 = 4 800 MT/s. Профиль — 6 000 MT/s, значит, в BIOS он не включён."},
+   {"q":"Для DDR5 в Channel # указано «4 x 32-bit», модулей два. Что это значит?","o":["У каждого модуля DDR5 два 32-битных подканала: 2 модуля × 2 = 4 — так выглядит двухканальный режим на DDR5","Четырёхканальный серверный режим","Память неисправна","Работает только 32-битный режим"],"a":0,"e":"DDR5 делит каждый модуль на два 32-битных подканала. Поэтому при двух модулях CPU-Z показывает «4 x 32-bit»."},
+   {"q":"Модули стоят в слотах #1 и #3. Почему это может быть правильно?","o":["На многих платах модули для двух каналов ставятся через один слот (A2/B2 или 1/3)","Это ошибка — должно быть #1 и #2","Номера слотов не важны","Слот #3 — запасной"],"a":0,"e":"Какие слоты использовать, указано в руководстве платы; обычно для двух каналов модули ставят «через один»."}]
   </script></div>
 
   <h3>Лаборатория 1: сравнитель спецификаций</h3>
@@ -801,18 +801,18 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     var w=document.getElementById('a10-cmp'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var E=[
-      {n:'Ноутбук A · (для чтения)',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
-      {n:'B · noutbuk (ijodkor)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
-      {n:'C · stol kompyuteri',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'monitor alohida'},
-      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'monitor alohida'}
+      {n:'A · ноутбук (для учёбы)',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
+      {n:'B · ноутбук (креатор)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
+      {n:'C · настольный компьютер',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'отдельный монитор'},
+      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'отдельный монитор'}
     ];
-    var R=[['Yadro / oqim',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
-      ['RAM hajmi',function(e){return e.ram+' GB';},function(e){return e.ram;}],
-      ['RAM rejimi',function(e){return e.ch===2?'двухканальный (2 модуля)':'одноканальный (1 модуль)';},function(e){return e.ch;}],
-      ['Disk turi',function(e){return e.dt;},function(e){return e.ds;}],
-      ['Disk hajmi',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
-      ['Grafika (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
-      ['Ekran',function(e){return e.scr;},null]];
+    var R=[['Ядра / потоки',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
+      ['Объём ОЗУ',function(e){return e.ram+' GB';},function(e){return e.ram;}],
+      ['Режим ОЗУ',function(e){return e.ch===2?'двухканальный (2 модуля)':'одноканальный (1 модуль)';},function(e){return e.ch;}],
+      ['Тип диска',function(e){return e.dt;},function(e){return e.ds;}],
+      ['Объём диска',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
+      ['Графика (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
+      ['Экран',function(e){return e.scr;},null]];
     var a=$('.a10-a'), b=$('.a10-b');
     E.forEach(function(e,i){ a.add(new Option(e.n,i)); b.add(new Option(e.n,i)); }); a.value='0'; b.value='1';
     function draw(){
@@ -826,9 +826,9 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   })();
   </script>
   <div class="w-quiz" data-title="Объявление, подходящее задаче"><script type="application/json">
-  [{"q":"Студент занимается монтажом видео 4K и 3D-графикой, ему нужен ноутбук.","o":["B 8-ядерная, двухканальная оперативная память, NVMe, отдельная графика","A дешевый и легкий","D — mini PC","C Максимальная ОЗУ"],"a":0,"e":"Должен быть подвижным C и D выходят. B силен во всех параметрах, важных для монтажа."},
-   {"q":"К чему приводит разница в количестве оперативной памяти между мини-ПК D и настольным компьютером C?","o":["D одноканальный с более низкой пропускной способностью памяти, интегральная графика также использует память","Не важно, просто размеры не одинаковы","D быстрее, потому что это DDR5.","C медленнее, потому что 32 ГБ."],"a":0,"e":"Интегрированная графика использует общую оперативную память в одноканальном режиме это особенно заметно."},
-   {"q":"Кафедра нуждается в 20 компьютерах для ведения документации и онлайн-классов, и у нас мало места.","o":["D — kichik, NVMe, yetarli quvvat; RAM’ni ikkinchi modul bilan to‘ldirish mumkin","B — eng kuchli","C Максимальное количество дисков","A — noutbuk"],"a":0,"e":"Для офисных задач не нужны мощные графики. Добавление второго модуля, переход на двухканальный режим - это экономичное улучшение."}]
+  [{"q":"Студент занимается монтажом 4K-видео и 3D-графикой, нужен переносной компьютер. Какое объявление подходит?","o":["B — 8 ядер, двухканальная ОЗУ, NVMe, дискретная графика","A — дешёвый и лёгкий","D — mini PC","C — больше всего ОЗУ"],"a":0,"e":"Нужна переносимость — C и D отпадают. B силён по всем важным для монтажа параметрам."},
+   {"q":"К чему приводит при монтаже разница в строке ОЗУ между D (mini PC) и C (настольный ПК)?","o":["D одноканальный — пропускная способность памяти ниже, а встроенная графика тоже использует эту память","Разницы нет, просто объём разный","D быстрее, потому что DDR5","C медленнее, потому что 32 ГБ"],"a":0,"e":"Встроенная графика использует общую ОЗУ — в одноканальном режиме это особенно заметно."},
+   {"q":"Кафедре нужно 20 компьютеров для документов и онлайн-занятий, места мало. Самый разумный выбор?","o":["D — компактный, NVMe, мощности достаточно; ОЗУ можно дополнить вторым модулем","B — самый мощный","C — больше всего дисков","A — ноутбук"],"a":0,"e":"Для офисных задач мощная графика не нужна. Добавить второй модуль и перейти в двухканальный режим — недорогое улучшение."}]
   </script></div>
 
   <h3>Лаборатория 2: конфигуратор — сборка из совместимых частей</h3>
@@ -861,76 +861,76 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     function $(s){ return w.querySelector(s); }
     var D={
       cpu:{t:'Процессор',o:[
-        {n:'CPU-1 · AM5 · 6 ядер / 12 токов · 65 Вт · графический',sock:'AM5',c:6,w:65,ig:1},
-        {n:'CPU-2 · AM5 · 8 ядер / 16 токов · 120 Вт · графический',sock:'AM5',c:8,w:120,ig:1},
-        {n:'CPU-3 · LGA1700 · 6 ядер / 12 токов · 65 Вт · графический',sock:'LGA1700',c:6,w:65,ig:1},
-        {n:'CPU-4 · LGA1700 · 14 ядер / 20 токов · 125 Вт · без графики',sock:'LGA1700',c:14,w:125,ig:0}]},
-      mb:{t:'Anakart',o:[
+        {n:'CPU-1 · AM5 · 6 ядер / 12 потоков · 65 Вт · с графикой',sock:'AM5',c:6,w:65,ig:1},
+        {n:'CPU-2 · AM5 · 8 ядер / 16 потоков · 120 Вт · с графикой',sock:'AM5',c:8,w:120,ig:1},
+        {n:'CPU-3 · LGA1700 · 6 ядер / 12 потоков · 65 Вт · с графикой',sock:'LGA1700',c:6,w:65,ig:1},
+        {n:'CPU-4 · LGA1700 · 14 ядер / 20 потоков · 125 Вт · без графики',sock:'LGA1700',c:14,w:125,ig:0}]},
+      mb:{t:'Материнская плата',o:[
         {n:'A620 · AM5 · DDR5 · Micro-ATX',sock:'AM5',ram:'DDR5',ff:'mATX'},
         {n:'B650 · AM5 · DDR5 · ATX',sock:'AM5',ram:'DDR5',ff:'ATX'},
         {n:'B760 · LGA1700 · DDR4 · Micro-ATX',sock:'LGA1700',ram:'DDR4',ff:'mATX'},
         {n:'Z790 · LGA1700 · DDR5 · ATX',sock:'LGA1700',ram:'DDR5',ff:'ATX'}]},
-      ram:{t:'Operativ xotira',o:[
-        {n:'DDR4 · 2 × 8 ГБ · 3200 Мт / с',ty:'DDR4',m:2,gb:16},
-        {n:'DDR4 · 2 × 16 ГБ · 3200 Мт / с',ty:'DDR4',m:2,gb:32},
-        {n:'DDR5 · 1 × 32 ГБ · 5600 Мт / с',ty:'DDR5',m:1,gb:32},
-        {n:'DDR5 · 2 × 8 ГБ · 5600 Мт / с',ty:'DDR5',m:2,gb:16},
-        {n:'DDR5 · 2 × 16 ГБ · 6000 Мт / с',ty:'DDR5',m:2,gb:32}]},
+      ram:{t:'Оперативная память',o:[
+        {n:'DDR4 · 2 × 8 ГБ · 3200 MT/s',ty:'DDR4',m:2,gb:16},
+        {n:'DDR4 · 2 × 16 ГБ · 3200 MT/s',ty:'DDR4',m:2,gb:32},
+        {n:'DDR5 · 1 × 32 ГБ · 5600 MT/s',ty:'DDR5',m:1,gb:32},
+        {n:'DDR5 · 2 × 8 ГБ · 5600 MT/s',ty:'DDR5',m:2,gb:16},
+        {n:'DDR5 · 2 × 16 ГБ · 6000 MT/s',ty:'DDR5',m:2,gb:32}]},
       gpu:{t:'Видеокарта',o:[
-        {n:'Нет (процессорная графика)',w:0,v:0},
+        {n:'Нет (графика процессора)',w:0,v:0},
         {n:'GPU-8 · 8 GB · 160 W',w:160,v:8},
         {n:'GPU-12 · 12 GB · 220 W',w:220,v:12},
         {n:'GPU-16 · 16 GB · 320 W',w:320,v:16}]},
-      ssd:{t:'Asosiy disk',o:[
-        {n:'Диск жесткого диска · 2 ТБ · 7200 оборотов в минуту',ty:'HDD'},
-        {n:'SSD SATA · 1 ТБ',ty:'SATA'},
+      ssd:{t:'Основной диск',o:[
+        {n:'HDD · 2 ТБ · 7200 об/мин',ty:'HDD'},
+        {n:'SATA SSD · 1 ТБ',ty:'SATA'},
         {n:'NVMe SSD · PCIe 4.0 · 1 TB',ty:'NVMe'}]},
       psu:{t:'Блок питания',o:[{n:'450 W',w:450},{n:'550 W',w:550},{n:'650 W',w:650},{n:'750 W',w:750},{n:'850 W',w:850}]},
       cs:{t:'Корпус',o:[
-        {n:'Mini-ITX korpus',ok:['ITX']},
-        {n:'Micro-ATX korpus',ok:['mATX','ITX']},
+        {n:'Корпус Mini-ITX',ok:['ITX']},
+        {n:'Корпус Micro-ATX',ok:['mATX','ITX']},
         {n:'ATX Midi-tower',ok:['ATX','mATX','ITX']}]}
     };
     var K=['cpu','mb','ram','gpu','ssd','psu','cs'];
     var S=[
-      {n:'1.Станция видеомонтажа (4К)',d:'Kamida 8 yadro; kamida 32 GB RAM ikki kanalli rejimda; NVMe disk; videokarta kamida 12 GB; barcha qismlar mos va PSU yetarli.',
-       f:function(c,need){ return [[c.cpu.c>=8,'kamida 8 yadro'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
-      {n:'2 . Офисный и учебный компьютер',d:'Kamida 6 yadro; kamida 16 GB ikki kanalli; SSD (SATA yoki NVMe); alohida videokarta shart emas; PSU yetarli, lekin 550 W dan oshmasin (ortiqcha xarajat).',
-       f:function(c){ return [[c.cpu.c>=6,'kamida 6 yadro'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB, 2 modul'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
-      {n:'3 . Мультимедиа с малым корпусом',d:'Micro-ATX korpus; kamida 32 GB ikki kanalli; NVMe; videokarta iste’moli 220 W dan oshmasin (kichik korpusda issiqlik).',
-       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX korpus'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
-      {n:'Босс. Стриминг + монтаж, самый мощный',d:'Eng ko‘p yadroli protsessor; 32 GB DDR5 ikki kanalli; 16 GB videokarta; NVMe; ATX korpus; PSU — yetarli bo‘lganlar ichida <b>eng kichigi</b> (ortiqcha zaxirasiz).',
-       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14 yadroli protsessor'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 ГБ DDR5, модуль 2'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX korpus'],[c.psu.w===min,'минимально достаточный ПСУ ('+(min||'—')+' W)']]; }}
+      {n:'1. Станция видеомонтажа (4K)',d:'Не менее 8 ядер; не менее 32 ГБ ОЗУ в двухканальном режиме; диск NVMe; видеокарта не менее 12 ГБ; все части совместимы, блок питания достаточен.',
+       f:function(c,need){ return [[c.cpu.c>=8,'не менее 8 ядер'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 ГБ, 2 модуля'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
+      {n:'2. Офисный и учебный компьютер',d:'Не менее 6 ядер; не менее 16 ГБ в двухканальном режиме; SSD (SATA или NVMe); дискретная видеокарта не обязательна; блок достаточный, но не более 550 Вт (лишние расходы).',
+       f:function(c){ return [[c.cpu.c>=6,'не менее 6 ядер'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 ГБ, 2 модуля'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
+      {n:'3. Мультимедиа в малом корпусе',d:'Корпус Micro-ATX; не менее 32 ГБ в двухканальном режиме; NVMe; потребление видеокарты не более 220 Вт (нагрев в малом корпусе).',
+       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Корпус Micro-ATX'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 ГБ, 2 модуля'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
+      {n:'Босс. Стриминг + монтаж, самый мощный',d:'Процессор с наибольшим числом ядер; 32 ГБ DDR5 в двухканальном режиме; видеокарта 16 ГБ; NVMe; корпус ATX; блок питания — <b>наименьший</b> из достаточных (без лишнего запаса).',
+       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14-ядерный процессор'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 ГБ DDR5, 2 модуля'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'Корпус ATX'],[c.psu.w===min,'наименьший достаточный блок ('+(min||'—')+' W)']]; }}
     ];
     var g=$('.a10-g'), sel={}, solved={}, ss=$('.a10-s');
     S.forEach(function(s,i){ ss.add(new Option(s.n,i)); });
     K.forEach(function(k){ var d=document.createElement('div'); var l=document.createElement('label'); l.textContent=D[k].t; var s=document.createElement('select'); s.setAttribute('aria-label',D[k].t);
-      s.add(new Option('— tanlang —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
+      s.add(new Option('— выберите —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
     function cur(){ var c={}; for(var i=0;i<K.length;i++){ var v=+sel[K[i]].value; if(v<0) return null; c[K[i]]=D[K[i]].o[v]; } return c; }
     function need(c){ return Math.ceil((c.cpu.w+c.gpu.w+80)*1.3); }
     function compat(c){
-      return [[c.cpu.sock===c.mb.sock,'Socket: protsessor '+c.cpu.sock+', anakart '+c.mb.sock],
-        [c.ram.ty===c.mb.ram,'Тип памяти: модуль '+c.ram.ty+', anakart '+c.mb.ram],
-        [c.cs.ok.indexOf(c.mb.ff)>=0,'Form-faktor: '+c.mb.ff+' plata → '+c.cs.n],
-        [c.gpu.w>0||c.cpu.ig===1,'Tasvir chiqishi: '+(c.gpu.w>0?'videokarta bor':(c.cpu.ig?'protsessor grafikasi':'без графического процессора и видеокарты никаких изображений!'))],
-        [c.psu.w>=need(c),'Quvvat: kerak ≥ '+need(c)+' W, tanlangan '+c.psu.w+' W']];
+      return [[c.cpu.sock===c.mb.sock,'Сокет: процессор '+c.cpu.sock+', материнская плата '+c.mb.sock],
+        [c.ram.ty===c.mb.ram,'Тип памяти: модуль '+c.ram.ty+', материнская плата '+c.mb.ram],
+        [c.cs.ok.indexOf(c.mb.ff)>=0,'Форм-фактор: '+c.mb.ff+' плата → '+c.cs.n],
+        [c.gpu.w>0||c.cpu.ig===1,'Вывод изображения: '+(c.gpu.w>0?'есть видеокарта':(c.cpu.ig?'графика процессора':'процессор без графики и без видеокарты — изображения нет!'))],
+        [c.psu.w>=need(c),'Мощность: нужно ≥ '+need(c)+' Вт, выбран '+c.psu.w+' W']];
     }
     function upd(){
-      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Talablar:</b> '+sc.d;
+      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Требования:</b> '+sc.d;
       var lines=K.map(function(k){ var v=+sel[k].value; return (D[k].t+':                 ').slice(0,18)+(v<0?'—':D[k].o[v].n); });
-      if(c) lines.push('','Hisobiy iste’mol: '+(c.cpu.w+c.gpu.w+80)+' W  →  zaxira bilan '+need(c)+' W');
+      if(c) lines.push('','Расчётное потребление: '+(c.cpu.w+c.gpu.w+80)+' Вт  →  с запасом '+need(c)+' W');
       $('.a10-sheet').textContent=lines.join('\n');
-      if(!c){ $('.a10-ck').innerHTML='<div>Выберите все 7 компонентов совместимость будет проверена после этого.</div>'; return; }
-      $('.a10-ck').innerHTML='<b>Moslik</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
+      if(!c){ $('.a10-ck').innerHTML='<div>Выберите все 7 компонентов — после этого проверится совместимость.</div>'; return; }
+      $('.a10-ck').innerHTML='<b>Совместимость</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
     }
     ss.addEventListener('change',upd);
     $('.a10-go').addEventListener('click',function(){
       var c=cur(), box=$('.a10-ck'); if(!c){ upd(); return; }
       var i=+ss.value, comp=compat(c), req=S[i].f(c,need(c)), all=comp.concat(req).every(function(r){ return r[0]; });
-      box.innerHTML='<b>Moslik</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<b style="display:block;margin-top:6px">Ssenariy talablari</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Konfiguratsiya qabul qilindi!':':ik-xato: Hali hammasi bajarilmagan — qizil qatorlarni tuzating.')+'</div>';
-      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Yechilgan: '+n+' / 4'+(n===4?' ✓':''); }
+      box.innerHTML='<b>Совместимость</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<b style="display:block;margin-top:6px">Требования сценария</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Конфигурация принята!':':ik-xato: Пока выполнено не всё — исправьте красные строки.')+'</div>';
+      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Решено: '+n+' / 4'+(n===4?' ✓':''); }
     });
     upd();
   })();
@@ -938,10 +938,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Grafikasiz protsessor","task":"<p>В конфигураторе выберите CPU-4 (без графики) и Видеокарта: нет.</p>","predict":{"q":"Что происходит, когда компьютер собирается?","o":["Hammasi ishlaydi","Компьютер включается, но на монитор изображения не отображаются","Protsessor kuyadi","Не удалось установить Windows, но есть изображение"],"a":1},"result":"Предупреждение о отсутствии изображения в блоке совместимости.","why":"Если процессор не имеет графического ядра, то видео выходы на материнской карте не работают требуется отдельная видеокарта.","more":"Bunday protsessorlar odatda nomidagi maxsus harf bilan belgilanadi; spetsifikatsiyani o‘qing."},
-   {"t":"Один большой модуль","task":"<p>В сценарии монтажа выберите DDR5 · 1 × 32 GB в качестве оперативной памяти, все остальное нормально.</p>","predict":{"q":"Сценарий будет принят?","o":["Да, достаточно 32 ГБ","Нет одноканальный режим не требуется","Нет Несовместимость с DDR5","Да, но не хватает PSU"],"a":1},"result":"≥ 32 ГБ, 2 модуля красный.","why":"Объем достаточный, но один модуль уменьшает пропускную способность вдвое.","more":"Затем можно добавить второй аналогичный модуль и перейти в двухканальный режим."},
-   {"t":"Slots used в менеджере задач","task":"<p>Task Manager → Память: Slots used: 1 of 2, объем 16 ГБ.</p>","predict":{"q":"Qanday xulosa?","o":["Bitta 16 GB modul, bir kanalli rejim; ikkinchi uya bo‘sh","Двухмодульный, двухканальный","Xotira nosoz","Неизвестное количество ячеек"],"a":0},"result":"Один модуль установлен.","why":"Количество загруженных ячеек количество модулей.","more":"Модернизация: добавление второго модуля с такими же параметрами."},
-   {"t":"Видеокарта не в правильном слоте","task":"<p>GPU-Z: Bus Interface «PCIe x16 4.0 @ x4 4.0», karta to‘liq yuklamada.</p>","predict":{"q":"Ehtimoliy sabab?","o":["Карта установлена в нижний, x4-линейный слот","Это энергосбережение, нормальное.","Drayver eskirgan","PSU kuchsiz"],"a":0},"result":"Karta yuqori x16 slotga ko‘chirilganda «@ x16 4.0» bo‘ldi.","why":"Если количество линий в загрузке уменьшается, это не энергосбережение возможности слотов ограничены.","more":"Bo‘sh turganda <b>avlod</b> (4.0 → 1.1) pasayishi esa energiya tejash uchun normal."}]
+  [{"t":"Процессор без графики","task":"<p>В конфигураторе выберите CPU-4 (без графики) и «Видеокарта: нет».</p>","predict":{"q":"Что будет, если собрать такой компьютер?","o":["Всё работает","Компьютер включится, но изображения на мониторе не будет","Процессор сгорит","Windows не установится, но изображение есть"],"a":1},"result":"В блоке совместимости предупреждение «нет изображения».","why":"Если в процессоре нет графического ядра, видеовыходы платы не работают — нужна дискретная видеокарта.","more":"Такие процессоры обычно помечают особой буквой в названии; читайте спецификацию."},
+   {"t":"Один большой модуль","task":"<p>В сценарии монтажа выберите в качестве ОЗУ «DDR5 · 1 × 32 ГБ», остальное верно.</p>","predict":{"q":"Примется ли сценарий?","o":["Да, 32 ГБ достаточно","Нет — одноканальный режим нарушает требование","Нет — DDR5 несовместима","Да, но не хватит блока питания"],"a":1},"result":"Строка «≥ 32 ГБ, 2 модуля» красная.","why":"Объёма хватает, но один модуль вдвое снижает пропускную способность.","more":"Позже можно добавить второй такой же модуль и перейти в двухканальный режим."},
+   {"t":"Slots used в Task Manager","task":"<p>Task Manager → Memory: «Slots used: 1 of 2», объём 16 ГБ.</p>","predict":{"q":"Какой вывод?","o":["Один модуль 16 ГБ, одноканальный режим; второй слот пуст","Два модуля, двухканальный режим","Память неисправна","Число слотов неизвестно"],"a":0},"result":"Установлен один модуль.","why":"Число занятых слотов — это число модулей. Один модуль — одноканальный режим.","more":"Модернизация: добавить второй модуль с такими же параметрами."},
+   {"t":"Видеокарта не в том слоте","task":"<p>GPU-Z: Bus Interface «PCIe x16 4.0 @ x4 4.0», карта под полной нагрузкой.</p>","predict":{"q":"Вероятная причина?","o":["Карта стоит в нижнем слоте с линиями x4","Это энергосбережение, норма","Драйвер устарел","Блок питания слабый"],"a":0},"result":"После переноса карты в верхний слот x16 стало «@ x16 4.0».","why":"Если под нагрузкой линий меньше, это не энергосбережение — ограничены возможности слота.","more":"А снижение <b>поколения</b> (4.0 → 1.1) в простое — нормальное энергосбережение."}]
   </script></div>
 </section>
 
@@ -950,7 +950,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   <p class="lead-p">7 заданий, от простого к сложному. Конфигуратор и сравнитель проверяют сами; в расчётных заданиях — кнопка «Проверить».</p>
 
   <div class="w-match" data-title="1. Параметр ↔ где его видно" data-desc="Сопоставьте каждый параметр с местом, где его проще всего посмотреть."><script type="application/json">
-  [["Режим BIOS (UEFI или Legacy)","msinfo32 → System Summary"],["Количество модулей оперативной памяти (Slots used)","Task Manager → Performance → Memory"],["Драйвер видеокарты и DirectX","dxdiag → Display"],["Профили части и XMP модуля RAM","CPU-Z → SPD"],["Режим слота видеокарты (Bus Interface)","GPU-Z"],["Интерфейс диска (BusType: NVMe/SATA)","PowerShell: Get-PhysicalDisk"],["PSU quvvati","Внутрикорпусная метка PSU"]]
+  [["BIOS Mode (UEFI или Legacy)","msinfo32 → System Summary"],["Число модулей ОЗУ (Slots used)","Task Manager → Performance → Memory"],["Драйвер видеокарты и DirectX","dxdiag → Display"],["Part Number модуля ОЗУ и профили XMP","CPU-Z → SPD"],["Режим слота видеокарты (Bus Interface)","GPU-Z"],["Интерфейс диска (BusType: NVMe/SATA)","PowerShell: Get-PhysicalDisk"],["Мощность PSU","Этикетка блока питания внутри корпуса"]]
   </script></div>
 
   <div class="card"><h4 style="margin-top:0">2–4. Сценарии конфигуратора</h4><p style="margin:0">Решите в конфигураторе сценарии 1, 2 и 3 (каждый — отдельное задание). Добавьте в отчёт снимок листа спецификации каждого решения и обоснуйте одним предложением: почему именно этот процессор и эта видеокарта?</p></div>
@@ -960,7 +960,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 tezlik = int(input())
 kanal = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"bir kanalli"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"одноканальный"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
   <script type="text/plain" class="yechim">
 tezlik = int(input())
 kanal = int(input())
@@ -972,7 +972,7 @@ print(f"O‘tkazuvchanlik: {gbs:.1f} GB/s")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"har xil hajm"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"разный объём"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"нечётное число"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 hajmlar = []
@@ -1023,11 +1023,11 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Каково первое условие совместимости процессора и материнской платы?","o":["Одинаковые сокеты","Одинаковый цвет","То же производитель","Одинаковый TDP"],"a":0,"e":"Socket mos bo‘lmasa protsessor fizik jihatdan o‘rnatilmaydi; keyin chipset va BIOS qo‘llab-quvvatlashi tekshiriladi."},
-   {"q":"Какая теоретическая пропускная способность памяти DDR4-3200 в двухканальном режиме?","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
-   {"q":"В каком стандартном инструменте можно увидеть режим BIOS (UEFI или Legacy) и состояние Secure Boot?","o":["msinfo32","dxdiag","Task Manager","Device Manager"],"a":0,"e":"В разделе \" Резюме системы\" есть строки BIOS Mode и Secure Boot State."},
-   {"q":"Встраивается ли материнская карта Micro-ATX в корпус ATX?","o":["Да большой корпус принимает и более мелкие плиты","Нет, только в корпус Micro-ATX","Только с адаптером","Только для корпуса Mini-ITX"],"a":0,"e":"В корпусе ATX также есть отверстия для крепления mATX и Mini-ITX."},
-   {"q":"Какой инструмент удобен для просмотра памяти видеокарты (VRAM) и версии драйвера без установки?","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag показывает название устройства, память и данные драйвера."}]
+  [{"q":"Каково первое условие совместимости процессора и платы?","o":["Одинаковый socket","Одинаковый цвет","Один производитель","Одинаковый TDP"],"a":0,"e":"Если socket не совпадает, процессор физически не установить; затем проверяют поддержку чипсетом и BIOS."},
+   {"q":"Какова теоретическая пропускная способность памяти DDR4-3200 в двухканальном режиме?","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
+   {"q":"В каком штатном средстве можно увидеть режим BIOS (UEFI или Legacy) и состояние Secure Boot?","o":["msinfo32","dxdiag","Task Manager","Диспетчер устройств (Device Manager)"],"a":0,"e":"В разделе System Summary есть строки BIOS Mode и Secure Boot State."},
+   {"q":"Можно ли установить плату Micro-ATX в корпус ATX?","o":["Да — большой корпус принимает и платы меньшего размера","Нет, только в корпус Micro-ATX","Только с переходником","Только в корпус Mini-ITX"],"a":0,"e":"В корпусе ATX есть крепёжные отверстия и под mATX, и под Mini-ITX. Наоборот — не войдёт."},
+   {"q":"Каким средством удобно без установки узнать объём видеопамяти (VRAM) и версию драйвера?","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag показывает название графического устройства, его память и сведения о драйвере."}]
   </script></div>
 </section>
 
@@ -1049,18 +1049,18 @@ else:
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Основные характеристики процессоров Intel и AMD»</b> (6 часов). Для задачи из своего варианта выберите по одной подходящей модели из современных линеек обоих производителей (с официальной страницы спецификаций), сравните параметры в таблице, увяжите с подходящей материнской платой (сокет, чипсет, тип памяти) и напишите вывод.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Дешевый компьютер для работы с офисом и документами (необходим процессор с графикой).",
-   "Станция монтажа видео 4K: многоядерная пропускная способность и память.",
-   "Игровой компьютер: проанализируйте производительность и критическую важность одного ядра.",
-   "Студенческий ноутбук: энергоэффективность и интегральная графика.",
-   "Маленький сервер (файловый сервер, виртуальные машины): количество ядра, объем памяти и виртуализация.",
-   "Узел для 3D-рендеринговой фермы: многопоточная производительность и TDP.",
-   "Стриминговый компьютер: сравните возможности кодирования видео (кодировщики устройств).",
-   "Мини-ПК (маленький корпус): лимит TDP и охлаждение.",
-   "Рабочая станция для программирования и компиляции: ядра, кэш и оперативная память.",
-   "Ноутбук для работы с искусственным интеллектом: проанализируйте наличие нейронных блоков в процессоре (NPU).",
-   "Компьютерный класс кафедры (20 одинаковых компьютеров): цена/эффективность и надежность.",
-   "Модернизация старого компьютера: поиск самого мощного процессора в пределах существующего сокета."]
+  ["Недорогой компьютер для офиса и работы с документами (обязателен процессор с графикой).",
+   "Станция монтажа 4K-видео: важны многоядерность и пропускная способность памяти.",
+   "Игровой компьютер: проанализируйте важность производительности одного ядра и кэша.",
+   "Студенческий ноутбук: энергоэффективность и встроенная графика.",
+   "Небольшой сервер (файловый, виртуальные машины): число ядер, объём памяти и виртуализация.",
+   "Узел для фермы 3D-рендеринга: многопоточная производительность и TDP.",
+   "Стриминговый компьютер: сравните возможности кодирования видео (аппаратные кодировщики).",
+   "Mini PC (малый корпус): ограничение TDP и охлаждение.",
+   "Рабочая станция для программирования и компиляции: ядра, кэш и ОЗУ.",
+   "Ноутбук для работы с искусственным интеллектом: проанализируйте наличие в процессоре нейроблоков (NPU).",
+   "Компьютерный класс кафедры (20 одинаковых компьютеров): цена/производительность и надёжность.",
+   "Модернизация старого компьютера: найти самый мощный процессор в рамках имеющегося socket."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1280,7 +1280,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1403,7 +1403,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

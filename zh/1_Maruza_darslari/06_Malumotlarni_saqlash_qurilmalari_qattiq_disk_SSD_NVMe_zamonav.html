@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ktx", "title": "数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护", "lead": "课程论文、毕业设计、全家福、剪好的视频——这一切都存在某块硬盘上。电脑里最宝贵的其实不是处理器，而是<b>硬盘上的数据</b>：它在商店里买不到。本课你将在维修车间模拟器中学习HDD、SSD和NVMe如何工作、如何根据S.M.A.R.T.指标判读它们的“健康状况”，以及如何在硬盘报废前“治疗”它。", "duration": "2 个学时（80 分钟）", "goals": ["按物理原理（磁、闪存、光）和用途对数据存储设备进行分类", "比较HDD、SATA SSD和NVMe SSD的结构、接口和主要特性（RPM、IOPS、TBW、M.2 Key）", "通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB", "读取S.M.A.R.T.属性（05、C5、C6、C7、09、温度、Percentage Used）并判断硬盘状况", "选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具", "为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）"], "plan": ["数据存储设备的类型和工作原理", "HDD、SSD和NVMe设备的结构和技术特点", "诊断数据存储设备技术状态的方法", "HDD、SSD和NVMe设备的技术维护及故障预防"], "file": "06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "ktx", "title": "数据存储设备、硬盘（HDD）、SSD、NVMe及现代存储技术的诊断与技术维护", "lead": "课程论文、毕业设计、全家福、剪好的视频——这一切都存在某块硬盘上。电脑里最宝贵的其实不是处理器，而是<b>硬盘上的数据</b>：它在商店里买不到。本课你将在维修车间模拟器中学习HDD、SSD和NVMe如何工作、如何根据S.M.A.R.T.指标判读它们的“健康状况”，以及如何在硬盘报废前“治疗”它。", "duration": "2课时（80分钟）", "goals": ["按物理原理（磁、闪存、光）和用途对数据存储设备进行分类", "比较HDD、SATA SSD和NVMe SSD的结构、接口和主要特性（RPM、IOPS、TBW、M.2 Key）", "通过计算解释为什么“1 TB”的磁盘在 Windows 中显示为 931 GB", "读取S.M.A.R.T.属性（05、C5、C6、C7、09、温度、Percentage Used）并判断硬盘状况", "选择何时使用 CrystalDiskInfo、CrystalDiskMark、chkdsk 和 PowerShell 工具", "为 HDD 和 SSD 制定正确的预防维护方案（碎片整理、TRIM、温度、备份）"], "plan": ["数据存储设备的类型和工作原理", "HDD、SSD和NVMe设备的结构和技术特点", "诊断数据存储设备技术状态的方法", "HDD、SSD和NVMe设备的技术维护及故障预防"], "file": "06_Malumotlarni_saqlash_qurilmalari_qattiq_disk_SSD_NVMe_zamonav.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -650,15 +650,15 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回忆术语，然后点击卡片检查。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"HDD (Hard Disk Drive)","d":"硬磁盘：数据通过磁头写入旋转的磁性盘片。容量大、价格低，但属于机械式，速度慢。"},
-   {"t":"SSD (Solid State Drive)","d":"固态存储器：数据存储在 NAND 闪存芯片中，没有活动部件。"},
-   {"t":"NVMe (Non-Volatile Memory Express)","d":"在 PCI Express 总线上运行的 SSD 高速协议。比旧的 SATA/AHCI 快许多倍，延迟更低。"},
-   {"t":"M.2","d":"Kichik plata ko‘rinishidagi to‘plovchilar uchun ulagich (form-faktor). M.2 disk SATA ham, NVMe ham bo‘lishi mumkin — bu muhim!"},
-   {"t":"RPM (revolutions per minute)","d":"HDD 盘片每分钟的转数：5400、7200，服务器中为 10 000–15 000。"},
+   {"t":"机械硬盘（HDD，Hard Disk Drive）","d":"硬磁盘：数据通过磁头写入旋转的磁性盘片。容量大、价格低，但属于机械式，速度慢。"},
+   {"t":"固态硬盘（SSD，Solid State Drive）","d":"固态存储器：数据存储在 NAND 闪存芯片中，没有活动部件。"},
+   {"t":"NVMe（Non-Volatile Memory Express）","d":"在 PCI Express 总线上运行的 SSD 高速协议。比旧的 SATA/AHCI 快许多倍，延迟更低。"},
+   {"t":"M.2","d":"用于小型电路板式存储器的接口（外形规格）。M.2硬盘可能是SATA，也可能是NVMe——这一点很重要！"},
+   {"t":"每分钟转数（RPM，revolutions per minute）","d":"HDD 盘片每分钟的转数：5400、7200，服务器中为 10 000–15 000。"},
    {"t":"IOPS","d":"Input/Output Operations Per Second — 磁盘每秒执行的读/写操作次数。处理小文件时的主要指标。"},
    {"t":"S.M.A.R.T.","d":"Self-Monitoring, Analysis and Reporting Technology — 磁盘的自我监测系统：错误、温度、工作小时数和磨损计数器。"},
    {"t":"TRIM","d":"操作系统向 SSD 发出的命令，告知“这些块现在空闲了”。有助于保持 SSD 的速度和寿命。"},
-   {"t":"TBW (Terabytes Written)","d":"厂商保证的写入量：SSD 在整个寿命期内设计可写入多少 TB。"},
+   {"t":"总写入字节数（TBW，Terabytes Written）","d":"厂商保证的写入量：SSD 在整个寿命期内设计可写入多少 TB。"},
    {"t":"扇区与 LBA","d":"磁盘最小的可寻址单位（512 字节或 4 KB）。LBA (Logical Block Address) 是按扇区序号寻址。"}
   ]
   </script></div>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
       var b=v*Math.pow(10,p), gib=b/Math.pow(2,30), tib=b/Math.pow(2,40);
       var big=gib>=1024, shown=big?(tib.toFixed(2)+' “TB”（实际是 TiB）'):(gib.toFixed(1)+' “GB”（实际是 GiB）');
       var r=b>0?(big?tib/(b/1e12):gib/(b/1e9)):1;
-      out.innerHTML='Baytlarda: <b>'+b.toLocaleString('ru-RU')+'</b> 字节<br>Windows 显示：<b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>数字上“消失”的比例：<b>'+((1-r)*100).toFixed(1)+'%</b> — disk to‘liq, faqat o‘lchov birligi boshqa.<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">Eslatma: formatlangandan keyin fayl tizimi va tiklash bo‘limi (Recovery) ham bir oz joy egallaydi.</small>';
+      out.innerHTML='以字节计：<b>'+b.toLocaleString('ru-RU')+'</b> 字节<br>Windows显示：<b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>数字上“消失”的比例：<b>'+((1-r)*100).toFixed(1)+'%</b>——硬盘容量并未缺失，只是计量单位不同。<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">注意：格式化后，文件系统和恢复分区（Recovery）也会占用少量空间。</small>';
     }
     w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
     f();
@@ -774,9 +774,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 6.2. NAND 单元类型</div>
   <table><thead><tr><th>类型</th><th>每单元位数</th><th>耐久性</th><th>价格 / 容量</th><th>应用场合</th></tr></thead><tbody>
     <tr><td>SLC</td><td>1</td><td>最高</td><td>最贵</td><td>工业、缓存层</td></tr>
-    <tr><td>MLC</td><td>2</td><td>高</td><td>qimmat</td><td>旧款高端 SSD</td></tr>
+    <tr><td>MLC</td><td>2</td><td>高</td><td>昂贵</td><td>旧款高端 SSD</td></tr>
     <tr><td>TLC</td><td>3</td><td>中等</td><td>中等</td><td>如今大多数主流 SSD</td></tr>
-    <tr><td>QLC</td><td>4</td><td>pastroq</td><td>便宜、大容量</td><td>便宜的大容量 SSD</td></tr>
+    <tr><td>QLC</td><td>4</td><td>更低</td><td>便宜、大容量</td><td>便宜的大容量 SSD</td></tr>
   </tbody></table></div>
   <p>单元里放的位数越多，电荷级别就越密集：磁盘变便宜，但写入更慢，可承受的重写次数更少。因此 SSD 的包装盒上会标出<b>TBW</b>（例如“600 TBW”）或<b>DWPD</b>（每天可整盘重写多少次）。</p>
 
@@ -828,13 +828,13 @@ code{color:var(--accent)}
     function tm(d,t){return t.f*d.lat/1000 + t.mb/d.seq;}
     function fmt(s){return s>=60?(Math.floor(s/60)+' daq '+Math.round(s%60)+' s'):(s>=10?s.toFixed(0)+' s':s.toFixed(1)+' s');}
     var raf=null;
-    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='Tayyor: «'+T[cur].n+'”。请点击 Start。';}
+    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='完成：“'+T[cur].n+'”。请点击 Start。';}
     w.querySelector('.m06-go').addEventListener('click',function(){
       reset(); var t=T[cur], ts=D.map(function(d){return tm(d,t);}), mx=Math.max.apply(null,ts), dur=6000, st=null;
       var bars=ln.querySelectorAll('i'), lab=ln.querySelectorAll('.m06-t');
       function step(){ var now=Date.now(); if(!st) st=now; var e=(now-st)/dur*mx;
         ts.forEach(function(x,i){var p=Math.min(1,e/x);bars[i].style.width=(p*100)+'%'; if(p>=1&&lab[i].textContent==='—') lab[i].textContent=fmt(x);});
-        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: Natija: HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — taxminan <b>'+(r>=10?Math.round(r):r.toFixed(1))+' marta</b> farq.<br>'+t.why; }
+        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: 结果：HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — 约 <b>'+(r>=10?Math.round(r):r.toFixed(1))+' 倍</b>差距。<br>'+t.why; }
       }
       raf=setTimeout(step,30);
     });
@@ -964,31 +964,31 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
       var t=q('m06-type').value, a=n('m06-a05'), p=n('m06-c5'), u=n('m06-c6'), crc=n('m06-c7'), h=n('m06-poh'), tm=n('m06-tmp'), pu=n('m06-pu'), sp=q('m06-sp').value===''?100:n('m06-sp');
       var lvl=0, L=[], act=[];
       function up(x){if(x>lvl)lvl=x;}
-      if(a===0) L.push(':ik-ok: 05 = 0 — ko‘chirilgan sektorlar yo‘q.');
+      if(a===0) L.push(':ik-ok: 05 = 0——没有重映射扇区。');
       else if(a<10){up(1);L.push(':ik-ogoh: 05 = '+a+' ——有少量扇区被替换。继续观察：如果不再增长，磁盘还能使用很久。');}
-      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' ——表面/存储器有明显损耗。');act.push('har hafta qayta tekshiring; o‘sishda davom etsa — almashtiring');}
+      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' ——表面/存储器有明显损耗。');act.push('每周复查；如果持续增长，就更换硬盘');}
       else {up(2);L.push(':ik-xato: 05 = '+a+' ——被重映射的扇区非常多，备用区域即将耗尽。');}
       if(p>0){up(p>=10?2:1);L.push((p>=10?':ik-xato: ':':ik-ogoh: ')+'C5 = '+p+' ——存在无法读取的“可疑”扇区。这些扇区中的文件可能已损坏。');act.push('<b>立即</b>把重要文件复制到另一块磁盘');}
       if(u>0){up(u>=10?2:1);L.push(':ik-xato: C6 = '+u+' ——无法纠正的错误。');}
-      if(crc>0){L.push(':ik-info: C7 = '+crc+' ——传输（接口）错误。这通常是<b>SATA 数据线、接口或接头</b>的问题，而不是盘片的问题。计数器自己不会归零——更换数据线后，观察它是否<b>不再增长</b>。');act.push('SATA kabelni yangisiga, boshqa portga almashtiring; quvvat ulagichini tekshiring');}
+      if(crc>0){L.push(':ik-info: C7 = '+crc+' ——传输（接口）错误。这通常是<b>SATA 数据线、接口或接头</b>的问题，而不是盘片的问题。计数器自己不会归零——更换数据线后，观察它是否<b>不再增长</b>。');act.push('更换 SATA 线和端口；检查电源接头');}
       if(t==='hdd'){
-        if(h>35000){L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' 年连续工作。HDD 已经“老了”：机械部件磨损，即使没有错误也应计划更换。');act.push('把购买新磁盘和迁移数据纳入计划');if(lvl<1)up(1);}
-        else L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' 年——年龄指标。');
+        if(h>35000){L.push(':ik-soat: '+h+' 小时 ≈ '+(h/8760).toFixed(1)+' 年连续工作。HDD 已经“老了”：机械部件磨损，即使没有错误也应计划更换。');act.push('把购买新磁盘和迁移数据纳入计划');if(lvl<1)up(1);}
+        else L.push(':ik-soat: '+h+' 小时 ≈ '+(h/8760).toFixed(1)+' 年——年龄指标。');
         if(tm>=55){up(1);L.push(':ik-olov: '+tm+' °C——对 HDD 来说偏热。通常 25–45 °C 算舒适。');act.push('检查机箱散热和磁盘前方的风扇');}
       } else {
-        L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' yil.');
+        L.push(':ik-soat: '+h+' 小时 ≈ '+(h/8760).toFixed(1)+' yil.');
         if(pu>=100){up(2);L.push(':ik-xato: Percentage Used = '+pu+'%——厂商估算的寿命已耗尽。');}
         else if(pu>=80){up(1);L.push(':ik-ogoh: Percentage Used = '+pu+'%——寿命已消耗大半。');act.push('计划更换，更新备份');}
-        else L.push(':ik-ok: Percentage Used = '+pu+'% — eskirish normada.');
+        else L.push(':ik-ok: Percentage Used = '+pu+'%——磨损正常。');
         if(sp<=10){up(2);L.push(':ik-xato: Available Spare = '+sp+'%——备用块几乎耗尽。');}
         else if(sp<50){up(1);L.push(':ik-ogoh: Available Spare = '+sp+'%——备用块在减少。');}
-        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C — NVMe uchun yuqori; disk tezligini pasaytirishi (throttling) mumkin.');act.push('安装散热片（heatsink），改善机箱风道');}
+        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C对NVMe偏高；可能导致硬盘降速（throttling）。');act.push('安装散热片（heatsink），改善机箱风道');}
       }
-      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05 va C5 birga o‘smoqda — klassik «o‘layotgan disk» manzarasi.');}
+      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05和C5同时增长——典型的“濒死硬盘”表现。');}
       if(lvl===2) act.unshift('<b>不要再使用</b>该磁盘：先备份（必要时用专用复制工具克隆），然后更换');
       if(lvl===0&&!act.length) act.push('无需任何操作——日常预防和定期备份即可');
-      var cls=['g','c','b'][lvl], nm=['YAXSHI','EHTIYOT','YOMON'][lvl];
-      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo 也用类似的颜色显示：蓝/绿——Good，黄——Caution，红——Bad。</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: Usta tavsiyasi:</b> '+act.join('; ')+'.</div>';
+      var cls=['g','c','b'][lvl], nm=['良好','注意','差'][lvl];
+      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo 也用类似的颜色显示：蓝/绿——Good，黄——Caution，红——Bad。</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: 维修师傅的建议：</b> '+act.join('; ')+'.</div>';
     }
     w.querySelector('.m06-go').addEventListener('click',go);
     sync(); go();
@@ -999,10 +999,10 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
   <p>CrystalDiskMark 会进行四种测试。<b>SEQ1M Q8T1</b>——大块、深队列：“包装盒上”的峰值速度。<b>RND4K Q1T1</b>——4 KB 小块、队列深度为 1：最接近普通用户的日常使用。如果新的 NVMe 磁盘在 SEQ 中只有 SATA 水平（~500 MB/s），原因往往不在磁盘：它可能插在<b>通过芯片组连接的慢速 M.2 插槽</b>中，或 PCIe 通道少的插槽中，或者已经过热。</p>
 
   <div class="w-trials" data-title="预测一下：技师会怎么说？"><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>CrystalDiskInfo: 05 = 0, C5 = 0, C7 = 2 400. Disk vaqti-vaqti bilan «yo‘qolib» qoladi.</p>","predict":{"q":"你首先更换什么？","o":["Diskni","SATA 数据线和接口","Ona platani","Operatsion tizimni"],"a":1},"result":"数据线已更换，C7 不再增长，磁盘工作稳定。","why":"C7 是磁盘与控制器之间的传输错误。盘面是干净的（05 和 C5 为零），所以问题出在通信链路上。"},
-   {"t":"Pending sektorlar","task":"<p>HDD: 05 = 0, C5 = 8. Foydalanuvchi bitta papka ochilmayotganidan shikoyat qilyapti.</p>","predict":{"q":"Birinchi qadam?","o":["立即运行 chkdsk /r","把重要数据复制到另一块磁盘","Defragmentatsiya qilish","Diskni formatlash"],"a":1},"result":"备份之后对磁盘做了测试，并决定更换。","why":"C5 表示无法读取的扇区。任何重负载操作（碎片整理、长时间的 chkdsk /r）都会给故障磁盘增加额外负担。数据第一！"},
-   {"t":"Sekin NVMe","task":"<p>Yangi PCIe 4.0 NVMe disk CrystalDiskMark’da SEQ o‘qish ≈ 1 600 MB/s ko‘rsatdi (qutida ~7 000 MB/s).</p>","predict":{"q":"最可能的原因是？","o":["Disk soxta","Disk PCIe 3.0 ×2 yoki chipset orqali ulangan sekin uyada turibdi","Windows eskirgan","磁盘已满"],"a":1},"result":"Disk protsessorga ulangan asosiy M.2_1 uyasiga ko‘chirildi — SEQ ≈ 6 800 MB/s.","why":"Ona platadagi M.2 uyalari bir xil emas: ba’zilari kamroq PCIe liniyasiga yoki eski avlodga ega. Ona plata qo‘llanmasidagi «M.2 slot specifications» jadvaliga qarang."},
-   {"t":"Issiq SSD","task":"<p>导出视频时，NVMe 的速度起初很高，30 秒后下降数倍。温度为 81 °C。</p>","predict":{"q":"Nima bo‘lyapti?","o":["Disk buzilmoqda","Thermal throttling——控制器因过热而降低速度","Internet sekin","RAM yetmaydi"],"a":1},"result":"安装了散热片——温度约 60 °C，速度稳定。","why":"NVMe 控制器超过一定温度时会降低速度以保护自己。散热片和风道就是解决办法。（长时间写入时 SLC 缓存写满也会让速度下降——那是另一种正常现象。）"}]
+  [{"t":"CRC 错误","task":"<p>CrystalDiskInfo：05 = 0，C5 = 0，C7 = 2 400。硬盘时不时“消失”。</p>","predict":{"q":"你首先更换什么？","o":["磁盘","SATA 数据线和接口","主板","操作系统"],"a":1},"result":"数据线已更换，C7 不再增长，磁盘工作稳定。","why":"C7 是磁盘与控制器之间的传输错误。盘面是干净的（05 和 C5 为零），所以问题出在通信链路上。"},
+   {"t":"待映射扇区","task":"<p>机械硬盘：05 = 0，C5 = 8。用户反映有一个文件夹打不开。</p>","predict":{"q":"第一步做什么？","o":["立即运行 chkdsk /r","把重要数据复制到另一块磁盘","进行碎片整理","格式化磁盘"],"a":1},"result":"备份之后对磁盘做了测试，并决定更换。","why":"C5 表示无法读取的扇区。任何重负载操作（碎片整理、长时间的 chkdsk /r）都会给故障磁盘增加额外负担。数据第一！"},
+   {"t":"NVMe 速度慢","task":"<p>一块新的PCIe 4.0 NVMe硬盘在CrystalDiskMark中SEQ读取≈1 600 MB/s（包装标称约7 000 MB/s）。</p>","predict":{"q":"最可能的原因是？","o":["磁盘是假货","硬盘插在经PCIe 3.0 ×2或芯片组连接的慢速插槽上","Windows 版本过旧","磁盘已满"],"a":1},"result":"把硬盘移到与处理器直连的主M.2_1插槽后，SEQ≈6 800 MB/s。","why":"主板上的M.2插槽并不相同：有些PCIe通道较少或代次较旧。请查看主板手册中的“M.2 slot specifications”表格。"},
+   {"t":"SSD 过热","task":"<p>导出视频时，NVMe 的速度起初很高，30 秒后下降数倍。温度为 81 °C。</p>","predict":{"q":"发生了什么？","o":["硬盘正在损坏","Thermal throttling——控制器因过热而降低速度","网速慢","内存不足"],"a":1},"result":"安装了散热片——温度约 60 °C，速度稳定。","why":"NVMe 控制器超过一定温度时会降低速度以保护自己。散热片和风道就是解决办法。（长时间写入时 SLC 缓存写满也会让速度下降——那是另一种正常现象。）"}]
   </script></div>
 </section>
 
@@ -1057,7 +1057,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
       var tb=parseFloat(t.value)||0, gb=parseFloat(g.value)||0;
       if(gb<=0){o.textContent='请输入每天的写入量。';return;}
       var days=tb*1000/gb, y=days/365;
-      o.innerHTML='Resurs taxminan <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' 年</b> 。<br>'+(y>10?':ik-ok: Amalda disk yozish resursi tugashidan ancha oldin ma’naviy eskiradi.':(y>4?':ik-info: Yaxshi zaxira bor, lekin Percentage Used ni yiliga kuzatib boring.':':ik-ogoh: Og‘ir yuk: yuqori TBW li (yoki MLC/TLC, katta hajmli) disk tanlash va ish fayllarini alohida diskka chiqarish ma’qul.'))+'<br><small style="color:var(--muted)">TBW — kafolat chegarasi; ko‘p disklar undan ko‘proq ishlaydi, lekin kafolat shu hajm yoki muddat (qaysi biri oldin kelsa) bilan tugaydi.</small>';
+      o.innerHTML='寿命约为 <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' 年</b> 。<br>'+(y>10?':ik-ok: 实际上，早在写入寿命耗尽之前硬盘就已过时。':(y>4?':ik-info: 余量充足，但请每年查看一次Percentage Used。':':ik-ogoh: 负载很重：建议选用高TBW（或MLC/TLC、大容量）硬盘，并将工作文件放到单独的硬盘上。'))+'<br><small style="color:var(--muted)">TBW是质保上限；很多硬盘实际能用更久，但质保以该写入量或年限（先到者为准）终止。</small>';
     }
     u.addEventListener('change',function(){if(u.value!=='0') g.value=u.value; f();});
     [t,g].forEach(function(x){x.addEventListener('input',function(){if(x===g)u.value='0';f();});});
@@ -1071,7 +1071,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 
   <h3>发现“黄色”磁盘时的操作顺序</h3>
   <div class="w-order" data-title="还原正确的顺序" data-desc="CrystalDiskInfo 在教研室电脑上显示“Caution”（C5 &gt; 0）。请把技师的操作按正确顺序排列。"><script type="application/json">
-  ["提醒用户，并停止向磁盘写入新数据","把最重要的文件复制到另一块磁盘或云端","必要时把整块磁盘克隆到新磁盘","安装新磁盘并检查系统能否启动","用厂商工具检测旧磁盘，并决定保修或报废处理","Xizmat jurnaliga S.M.A.R.T. qiymatlari va bajarilgan ishlarni yozish"]
+  ["提醒用户，并停止向磁盘写入新数据","把最重要的文件复制到另一块磁盘或云端","必要时把整块磁盘克隆到新磁盘","安装新磁盘并检查系统能否启动","用厂商工具检测旧磁盘，并决定保修或报废处理","在维护日志中记录S.M.A.R.T.数值和已完成的工作"]
   </script></div>
 
   <h3>安全擦除与报废处理</h3>
@@ -1111,10 +1111,10 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <div><span class="e">:ik-bino:</span><b>教研室机房</b>每学期开始时用 CrystalDiskInfo 做一次“检查”：黄色磁盘记入日志并更换。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"C7（UDMA CRC Error）增长通常说明数据线或接口有问题。","a":true,"e":"Bu uzatish xatolari hisoblagichi; disk sirtiga bevosita aloqasi yo‘q."},
+  [{"s":"C7（UDMA CRC Error）增长通常说明数据线或接口有问题。","a":true,"e":"这是传输错误计数器；与盘片表面没有直接关系。"},
    {"s":"定期对 SSD 做碎片整理能明显提高其速度。","a":false,"e":"SSD 的随机访问很快——碎片几乎没有影响，而多余的写入会消耗寿命。"},
    {"s":"7200 转/分 HDD 的平均旋转延迟 ≈ 4.17 ms。","a":true,"e":"转一圈 60/7200 ≈ 8.33 ms，平均等待是其一半。"},
-   {"s":"Har qanday M.2 uyasiga har qanday M.2 SSD mos keladi.","a":false,"e":"键位（M、B+M）、接口（SATA/PCIe）和长度（2242/2280）必须匹配。"},
+   {"s":"任何M.2固态硬盘都适配任何M.2插槽。","a":false,"e":"键位（M、B+M）、接口（SATA/PCIe）和长度（2242/2280）必须匹配。"},
    {"s":"QLC 存储器比 TLC 便宜，但通常可承受的重写次数更少。","a":true,"e":"每单元 4 位——更密、更便宜，但耐久性更低。"}]
   </script></div>
 </section>
@@ -1122,16 +1122,16 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
-  [{"q":"下列哪一种是<b>易失性</b>（volatile）存储器？","o":["DDR5 内存","NVMe SSD","HDD","microSD karta"],"a":0,"e":"RAM tok o‘chishi bilan tozalanadi; qolganlari ma’lumotni saqlab qoladi."},
+  [{"q":"下列哪一种是<b>易失性</b>（volatile）存储器？","o":["DDR5 内存","NVMe SSD","HDD","microSD 卡"],"a":0,"e":"内存断电后数据清空；其他器件能保存数据。"},
    {"q":"HDD 随机读取慢的主要原因是什么？","o":["移动磁头并等待盘片旋转（机械延迟）","SATA 数据线速度低","NTFS 文件系统","没有缓存"],"a":0,"e":"Seek time + 旋转延迟加起来是毫秒级。"},
-   {"q":"«M.2 2280» yozuvi nimani bildiradi?","o":["宽 22 mm，长 80 mm","PCIe 2.0, 280 MB/s","22 个 NAND 芯片，80 GB","2280 TBW"],"a":0,"e":"M.2 dagi raqam — o‘lcham (mm)."},
+   {"q":"“M.2 2280”这一标识表示什么？","o":["宽 22 mm，长 80 mm","PCIe 2.0, 280 MB/s","22 个 NAND 芯片，80 GB","2280 TBW"],"a":0,"e":"M.2后的数字是尺寸（mm）。"},
    {"q":"NVMe 相对于 AHCI 的主要优势之一是什么？","o":["大量并行命令队列和低延迟","数据线可以更长","只能用于 HDD","不需要碎片整理，而 AHCI 需要"],"a":0,"e":"NVMe 为闪存而设计：最多 65 535 个队列。"},
-   {"q":"S.M.A.R.T. da C5 (Current Pending Sector) xom qiymati 15. Birinchi harakat?","o":["立即把重要数据复制到别处","磁盘碎片整理","更新 BIOS","什么都不用做——这是正常的"],"a":0,"e":"可疑扇区——有丢失数据的风险。"},
-   {"q":"C7 UDMA CRC Error Count 快速增长，05 和 C5 为零。最可能的原因是？","o":["SATA 数据线或接口","Magnit plastina","NAND xotira","Operatsion tizim"],"a":0,"e":"这是通过接口传输的错误。"},
+   {"q":"S.M.A.R.T. 中 C5（Current Pending Sector）的原始值为 15。首先应做什么？","o":["立即把重要数据复制到别处","磁盘碎片整理","更新 BIOS","什么都不用做——这是正常的"],"a":0,"e":"可疑扇区——有丢失数据的风险。"},
+   {"q":"C7 UDMA CRC Error Count 快速增长，05 和 C5 为零。最可能的原因是？","o":["SATA 数据线或接口","磁性盘片","NAND 闪存","操作系统"],"a":0,"e":"这是通过接口传输的错误。"},
    {"q":"一块 500 GB（按厂商标称）的磁盘在 Windows 中大约显示多少？","o":["≈ 465 GB","≈ 500 GB","≈ 512 GB","≈ 476 GB"],"a":0,"e":"500·10⁹ / 2³⁰ ≈ 465,7."},
-   {"q":"SSD 为什么需要 TRIM？","o":["告诉控制器哪些块已被释放，以保持速度和寿命","让磁盘转得更快","加密文件","S.M.A.R.T. ni nolga qaytarish uchun"],"a":0,"e":"TRIM 是操作系统关于已删除数据的通知。"},
+   {"q":"SSD 为什么需要 TRIM？","o":["告诉控制器哪些块已被释放，以保持速度和寿命","让磁盘转得更快","加密文件","为了将S.M.A.R.T.清零"],"a":0,"e":"TRIM 是操作系统关于已删除数据的通知。"},
    {"q":"CrystalDiskMark 中哪项测试最接近普通日常使用（操作系统、程序）？","o":["RND4K Q1T1","SEQ1M Q8T1","SEQ128K Q32T1","都一样"],"a":0,"e":"小块、队列深度为 1——典型的用户负载。"},
-   {"q":"把 SSD 交给别人之前，可靠销毁数据的正确方法是什么？","o":["厂商工具中的 Secure Erase / Sanitize","Tezkor formatlash","把文件拖进回收站","磁盘碎片整理"],"a":0,"e":"Wear leveling tufayli oddiy ustidan yozish hamma hujayraga yetmasligi mumkin; Secure Erase kontroller darajasida tozalaydi."}]
+   {"q":"把 SSD 交给别人之前，可靠销毁数据的正确方法是什么？","o":["厂商工具中的 Secure Erase / Sanitize","快速格式化","把文件拖进回收站","磁盘碎片整理"],"a":0,"e":"由于磨损均衡，简单覆写可能无法覆盖所有存储单元；Secure Erase在主控层面擦除。"}]
   </script></div>
 </section>
 
@@ -1160,7 +1160,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <li>针对你所选方案中的情境，按至少 6 项标准（速度、IOPS、容量、每 1 GB 价格、耐久性、接口兼容性）制作 HDD、SATA SSD 和 NVMe SSD 的对比表，并给出有依据的建议。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["Talaba noutbuki (2,5″ HDD, bitta M.2 uyasi bor): qanday yangilash eng foydali?","视频剪辑工作站：4K 项目，每天写入约 200 GB。","教研室机房：20 台旧办公电脑，预算有限。","家庭媒体存档：6 TB 家庭照片和视频，很少改动。","游戏电脑：15 款大型游戏，加载速度很重要。","小型办公室文件服务器（NAS）：5 名员工，日常文档。","视频监控录像机：8 个摄像头，24/7 不间断录像。","开发者笔记本：容器、编译、大量小文件。","设计师电脑：大型 PSD/AI 文件，字体和插件集合。","会计电脑：1C 数据库，可靠性第一。","Ixcham mini-PC (faqat M.2 2242 uyasi): ofis ishi uchun.","大学服务器：虚拟机和数据库。"]
+  ["学生的笔记本（2.5″ HDD，有一个 M.2 插槽）：哪种升级最有用？","视频剪辑工作站：4K 项目，每天写入约 200 GB。","教研室机房：20 台旧办公电脑，预算有限。","家庭媒体存档：6 TB 家庭照片和视频，很少改动。","游戏电脑：15 款大型游戏，加载速度很重要。","小型办公室文件服务器（NAS）：5 名员工，日常文档。","视频监控录像机：8 个摄像头，24/7 不间断录像。","开发者笔记本：容器、编译、大量小文件。","设计师电脑：大型 PSD/AI 文件，字体和插件集合。","会计电脑：1C 数据库，可靠性第一。","紧凑型迷你电脑（仅有M.2 2242插槽）：用于办公。","大学服务器：虚拟机和数据库。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1358,7 +1358,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1372,7 +1372,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1381,7 +1381,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1504,7 +1504,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

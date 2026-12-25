@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "laboratoriya", "num": 12, "prog": "ktx", "title": "安装操作系统并进行初始配置（以Windows 11操作系统为例）", "lead": "安装操作系统是维修工程师做得最多的工作，也是最危险的：选错硬盘，一秒钟就能抹掉客户的全部资料。今天你将一步步学习<b>Windows 11</b>的安装——从检查系统要求，到制作安装U盘、磁盘分区、OOBE和初始设置，并在安装向导模拟器中安全地练习。", "duration": "2 个学时（80 分钟）", "goals": ["列出Windows 11的系统要求并在电脑上检查（TPM 2.0、Secure Boot、UEFI）", "用 Media Creation Tool 或 ISO 加 Rufus 制作安装 U 盘", "在全新安装时安全地划分硬盘，并解释 Windows 创建的分区（EFI、MSR、主分区、Recovery）", "正确设置 OOBE 各步骤（地区、键盘、网络、设备名称、账户、隐私）", "完成安装后的初始设置清单（更新、驱动、激活、还原点）", "按 Windows 11 兼容性对一批电脑进行分类"], "plan": ["安装操作系统并进行初始配置（以Windows 11操作系统为例）"], "file": "12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "laboratoriya", "num": 12, "prog": "ktx", "title": "安装操作系统并进行初始配置（以Windows 11操作系统为例）", "lead": "安装操作系统是维修工程师做得最多的工作，也是最危险的：选错硬盘，一秒钟就能抹掉客户的全部资料。今天你将一步步学习<b>Windows 11</b>的安装——从检查系统要求，到制作安装U盘、磁盘分区、OOBE和初始设置，并在安装向导模拟器中安全地练习。", "duration": "2课时（80分钟）", "goals": ["列出Windows 11的系统要求并在电脑上检查（TPM 2.0、Secure Boot、UEFI）", "用 Media Creation Tool 或 ISO 加 Rufus 制作安装 U 盘", "在全新安装时安全地划分硬盘，并解释 Windows 创建的分区（EFI、MSR、主分区、Recovery）", "正确设置 OOBE 各步骤（地区、键盘、网络、设备名称、账户、隐私）", "完成安装后的初始设置清单（更新、驱动、激活、还原点）", "按 Windows 11 兼容性对一批电脑进行分类"], "plan": ["安装操作系统并进行初始配置（以Windows 11操作系统为例）"], "file": "12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"清洁安装","d":"删除磁盘上的旧系统并重新安装Windows.这是最干净的结果，但必须先备份数据."},
-   {"t":"在位升级","d":"在当前运行的 Windows 中运行安装程序，并保存文件和应用程序进行更新."},
-   {"t":"Media Creation Tool","d":"微软官方工具：创建安装文件或下载ISO文件."},
-   {"t":"ISO 和 Rufus 的","d":"ISO 安装磁盘的单个文件图像. Rufus 是免费的ISO加载软件 （可选择GPT/UEFI模式）."},
-   {"t":"MSR bo‘limi","d":"Microsoft Reserved — GPT diskda Windows uchun xizmat maqsadidagi kichik (16 MB) bo‘lim; Disk Management’da ko‘rinmaydi."},
-   {"t":"Recovery bo‘limi","d":"这是一个 Windows 恢复环境 （WinRE） 的子部分：如果系统无法启动，自动恢复就会从这里开始."},
-   {"t":"提供了OBE （盒外体验）","d":"安装后的第一个设置大师：区域，键盘，网络，设备名称，帐户，隐私."},
-   {"t":"数字许可证 （digital license）","d":"连接到设备的激活. 在重置时不需要输入密钥，当您连接到互联网时会自动激活."},
-   {"t":"检查电脑健康","d":"这是微软官方的应用程序，用于检查计算机是否符合Windows 11的要求."},
-   {"t":"恢复点 （restore point）","d":"系统文件和注册表状态的图片. 如果驱动程序或应用程序出现问题，可以恢复到此状态."}
+   {"t":"全新安装（clean install）","d":"删除磁盘上的旧系统，从零安装 Windows。结果最“干净”，但必须事先备份数据。"},
+   {"t":"就地升级（in-place upgrade）","d":"在正常运行的 Windows 中启动安装程序，保留文件和程序进行升级。"},
+   {"t":"Media Creation Tool","d":"微软官方工具：制作安装 U 盘或下载 ISO 文件。"},
+   {"t":"ISO 与 Rufus","d":"ISO 是保存在单个文件中的安装光盘映像。Rufus 是用 ISO 制作启动 U 盘的免费软件（可选择 GPT/UEFI 方案）。"},
+   {"t":"MSR 分区","d":"Microsoft Reserved——GPT 磁盘上供 Windows 内部使用的小分区（16 MB）；在 Disk Management 中不显示。"},
+   {"t":"Recovery 分区","d":"存放 Windows 恢复环境（WinRE）的小分区：系统无法启动时，自动修复从这里运行。"},
+   {"t":"OOBE（Out-Of-Box Experience，开箱体验）","d":"安装后的首次设置向导：地区、键盘、网络、设备名称、账户、隐私。"},
+   {"t":"数字许可证（digital license）","d":"与设备硬件绑定的激活。重装后联网即自动激活，无需输入密钥。"},
+   {"t":"PC Health Check","d":"微软官方应用，用于检查电脑是否符合 Windows 11 要求。"},
+   {"t":"还原点（restore point）","d":"系统文件和注册表状态的快照。若驱动或程序引发问题，可回到这一状态。"}
   ]
   </script></div>
 </section>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
     <figcaption>图 12.1 在 UEFI/GPT 模式下全新安装 Windows 后硬盘的典型结构（容量为近似值）。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"必须支持 Windows 11 的安全启动.","a":true,"e":"要求：  安全启动能力. 为您的安全，建议关闭此功能."},
-   {"s":"在清洁安装时，必须手动在空盘上创建 EFI 和 MSR 分区.","a":false,"e":"选择一个空格，然后点击\"下一步\"，安装器会自动创建您想要的分区."},
-   {"s":"在拥有数字许可证的计算机上，您可以在不输入密钥的情况下继续重置.","a":true,"e":"«Mahsulot kalitim yo‘q» tanlanadi; Internetga ulanganda faollashtirish avtomatik tiklanadi (nashr bir xil bo‘lsa)."},
-   {"s":"您可以从安装文件下载本地更新.","a":false,"e":"Joyida yangilash ishlab turgan Windows ichidan setup.exe ni ishga tushirib bajariladi; fleshkadan yuklanganda faqat toza o‘rnatish."}]
+  [{"s":"按照 Windows 11 的要求，设备须具备支持 Secure Boot 的能力。","a":true,"e":"要求是“Secure Boot capable”。出于安全考虑，建议将其启用。"},
+   {"s":"全新安装时，必须在空磁盘上手动创建 EFI 和 MSR 分区。","a":false,"e":"选中未分配空间后点击“下一步”，安装程序会自行创建所需分区。"},
+   {"s":"在拥有数字许可证的电脑上重装时，可以不输入密钥继续安装。","a":true,"e":"选择“我没有产品密钥”；联网后激活会自动恢复（前提是版本相同）。"},
+   {"s":"可以从安装 U 盘启动来执行就地升级。","a":false,"e":"就地升级要在正常运行的 Windows 中运行 setup.exe；从 U 盘启动时只能全新安装。"}]
   </script></div>
 </section>
 
@@ -817,9 +817,9 @@ code{color:var(--accent)}
     function $(s){ return w.querySelector(s); }
     var S, IN=$('.a12-in'), NAV=$('.a12-nav');
     function init(){
-      S={s:0,tpm:false,sb:false,bios:false,fail:false,lang:'英语 （美国）',fmt:'英语 （美国）',kb:'US',key:null,ed:null,lic:false,type:null,
-        d0:[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'分区 2： MSR （保留）',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3: Windows',sz:'237.4 GB',t:'Primary'},{n:'Partition 4: Recovery',sz:'0.9 GB',t:'Recovery'}],
-        d1:[{n:'分区 1： 数据 （档案）',sz:'931.5 GB',t:'Primary'}],sel:null,newd0:false,loss:false,wrong:false,pct:0,cty:'Uzbekistan',okb:'US',name:'',acc:'ms',pin:'',
+      S={s:0,tpm:false,sb:false,bios:false,fail:false,lang:'English (United States)',fmt:'English (United States)',kb:'US',key:null,ed:null,lic:false,type:null,
+        d0:[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3: Windows',sz:'237.4 GB',t:'Primary'},{n:'Partition 4: Recovery',sz:'0.9 GB',t:'Recovery'}],
+        d1:[{n:'Partition 1: 数据（归档）',sz:'931.5 GB',t:'Primary'}],sel:null,newd0:false,loss:false,wrong:false,pct:0,cty:'Uzbekistan',okb:'US',name:'',acc:'ms',pin:'',
         pv:{loc:true,find:true,diag:true,ink:true,tail:true,ad:true},done:{},bad:{},note:''};
       ['req','custom','disk','pro','name','priv'].forEach(function(t){ var li=w.querySelector('li[data-t="'+t+'"]'); li.className=''; });
       $('.a12-sc').textContent='0 / 6';
@@ -831,107 +831,107 @@ code{color:var(--accent)}
     function go(s){ S.s=s; S.note=''; draw(); }
     function opts(a,v){ return a.map(function(o){ return '<option'+(o===v?' selected':'')+'>'+o+'</option>'; }).join(''); }
     function draw(){
-      var s=S.s, h=''; $('.a12-stp').textContent=['Talablar','Til','Faollashtirish','Nashr','Litsenziya','安装类型','磁盘','O‘rnatilmoqda','OOBE: hudud','OOBE: nom','OOBE: hisob','OOBE: maxfiylik','Tayyor'][s];
+      var s=S.s, h=''; $('.a12-stp').textContent=['需求','Til','Faollashtirish','Nashr','许可证','安装类型','磁盘','正在安装','OOBE：区域','OOBE: nom','OOBE：账户','OOBE：隐私','就绪'][s];
       if(s===0){
         var cpuOk=true;
-        h='<h5>电脑健康检查 Windows 11 的要求</h5><div class="a12-req">'+
-          '<div class="y">✓处理器：6核，64位，列表中的型号</div><div class="y">✓ 内存： 16 GB</div><div class="y">✓磁盘： 256 GB （驱动器为0）</div><div class="y">✓ 系统： UEFI</div>'+
-          '<div class="'+(S.tpm?'y':'n')+'">'+(S.tpm?'✓ TPM 2.0 yoqilgan':'✗ TPM 2.0 topilmadi (fTPM/PTT UEFI’da o‘chiq)')+'</div>'+
-          '<div class="'+(S.sb?'y':'wr')+'">'+(S.sb?'✓ 启用安全引导':'支持安全启动，但建议使用开放的')+'</div></div>'+
-          (S.bios?'<div class="a12-note"><b>UEFI sozlamalari (soddalashtirilgan):</b><br><label><input type="checkbox" class="a12-tpm"'+(S.tpm?' checked':'')+'> fTPM / PTT — Enabled</label><br><label><input type="checkbox" class="a12-sb"'+(S.sb?' checked':'')+'> CSM — Disabled, Secure Boot — Enabled</label></div>':'')+
+        h='<h5>PC Health Check — Windows 11 要求</h5><div class="a12-req">'+
+          '<div class="y">✓ 处理器：6 核，64-bit，型号在支持列表中</div><div class="y">✓ 内存：16 GB</div><div class="y">✓ 磁盘：256 GB（Drive 0）</div><div class="y">✓ 系统：UEFI</div>'+
+          '<div class="'+(S.tpm?'y':'n')+'">'+(S.tpm?'✓ TPM 2.0 已启用':'✗ 未找到 TPM 2.0（UEFI 中 fTPM/PTT 已关闭）')+'</div>'+
+          '<div class="'+(S.sb?'y':'wr')+'">'+(S.sb?'✓ Secure Boot 已启用':'! 支持 Secure Boot 但未启用——建议开启')+'</div></div>'+
+          (S.bios?'<div class="a12-note"><b>UEFI 设置（简化版）：</b><br><label><input type="checkbox" class="a12-tpm"'+(S.tpm?' checked':'')+'> fTPM / PTT — Enabled</label><br><label><input type="checkbox" class="a12-sb"'+(S.sb?' checked':'')+'> CSM — Disabled, Secure Boot — Enabled</label></div>':'')+
           (S.note?'<div class="a12-note">'+S.note+'</div>':'');
         IN.innerHTML=h;
         if(S.bios){ $('.a12-tpm').addEventListener('change',function(){ S.tpm=this.checked; draw(); }); $('.a12-sb').addEventListener('change',function(){ S.sb=this.checked; draw(); }); }
-        nav([[S.bios?'UEFI’dan chiqish (F10)':'访问 UEFI 的设置',function(){ S.bios=!S.bios; draw(); },1],['从闪存开始安装',function(){
-          if(!S.tpm){ S.note='<span class="n"><b>This PC can’t run Windows 11.</b> This PC doesn’t currently meet Windows 11 system requirements.</span><br>Sabab: TPM 2.0. Kompyuter eski emas — UEFI’da fTPM/PTT ni yoqing.'; draw(); return; }
+        nav([[S.bios?'退出 UEFI（F10）':'进入 UEFI 设置',function(){ S.bios=!S.bios; draw(); },1],['从 U 盘开始安装',function(){
+          if(!S.tpm){ S.note='<span class="n"><b>This PC can’t run Windows 11.</b> This PC doesn’t currently meet Windows 11 system requirements.</span><br>原因：TPM 2.0。电脑并不旧——请在 UEFI 中启用 fTPM/PTT。'; draw(); return; }
           mark('req',S.tpm&&S.sb); if(!S.sb){ S.note=''; } go(1); }]]);
       }
       if(s===1){
-        IN.innerHTML='<h5>在 Windows 设置中</h5><div class="a12-f"><span>需要安装的语言</span><select class="a12-l">'+opts(['英语 （美国）','Русский'],S.lang)+'</select><span>时间和货币格式</span><select class="a12-fm">'+opts(['英语 （美国）','乌兹别克 （拉丁语，乌兹别克斯坦）','Russian (Russia)'],S.fmt)+'</select><span>键盘或输入方法</span><select class="a12-k">'+opts(['US','Russian','Uzbek Latin'],S.kb)+'</select></div><div class="a12-note">Maslahat: vaqt va valyuta formati — o‘zbekcha; klaviatura — US (ikkinchi sxemani OOBE’da qo‘shish mumkin).</div>';
+        IN.innerHTML='<h5>Windows Setup</h5><div class="a12-f"><span>Language to install</span><select class="a12-l">'+opts(['English (United States)','Русский'],S.lang)+'</select><span>Time and currency format</span><select class="a12-fm">'+opts(['English (United States)','Uzbek (Latin, Uzbekistan)','Russian (Russia)'],S.fmt)+'</select><span>Keyboard or input method</span><select class="a12-k">'+opts(['US','Russian','Uzbek Latin'],S.kb)+'</select></div><div class="a12-note">提示：时间和货币格式——乌兹别克语；键盘——US（第二种布局可在 OOBE 中添加）。</div>';
         $('.a12-l').addEventListener('change',function(){ S.lang=this.value; }); $('.a12-fm').addEventListener('change',function(){ S.fmt=this.value; }); $('.a12-k').addEventListener('change',function(){ S.kb=this.value; });
-        nav([['下一个 → 现在安装',function(){ go(2); }]]);
+        nav([['Next → Install now',function(){ go(2); }]]);
       }
       if(s===2){
-        IN.innerHTML='<h5>启动Windows</h5><p>如果这是你第一次在这个PC上安装Windows，请输入有效的产品密钥.</p><div class="a12-f"><span>产品密钥</span><input type="text" class="a12-key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'')+'<div class="a12-note">没有必要输入密钥，因为我们有数字许可证.</div>';
-        nav([['I don’t have a product key（我没有产品密钥）',function(){ S.key=false; go(3); },1],['Next',function(){ var v=$('.a12-key').value.trim(); if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(v)){ S.note='<span class="n">这个产品密钥没有工作. 密钥格式： 5组，每组5个字符.</span>'; draw(); return; } S.note='<span class="n">这不是一个学习密钥. I don\'t have a product key请选择许可证与设备相关联.</span>'; draw(); }]]);
+        IN.innerHTML='<h5>Activate Windows</h5><p>If this is the first time you’re installing Windows on this PC, enter a valid product key.</p><div class="a12-f"><span>Product key</span><input type="text" class="a12-key" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'')+'<div class="a12-note">教研室的电脑有数字许可证——无需输入密钥。</div>';
+        nav([['I don’t have a product key',function(){ S.key=false; go(3); },1],['Next',function(){ var v=$('.a12-key').value.trim(); if(!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/i.test(v)){ S.note='<span class="n">This product key didn’t work. 密钥格式：5 组，每组 5 个字符。</span>'; draw(); return; } S.note='<span class="n">这不是教学用密钥。请选择“I don’t have a product key”——许可证已与设备绑定。</span>'; draw(); }]]);
       }
       if(s===3){
         var E=['Windows 11 Home','Windows 11 Education','Windows 11 Pro','Windows 11 Pro N'];
-        IN.innerHTML='<h5>选择要安装的操作系统</h5><div class="a12-ed">'+E.map(function(e){ return '<label><input type="radio" name="a12-ed" value="'+e+'"'+(S.ed===e?' checked':'')+'> '+e+'</label>'; }).join('')+'</div><div class="a12-note">在N版本中，有些多媒体组件未预装.</div>';
+        IN.innerHTML='<h5>Select the operating system you want to install</h5><div class="a12-ed">'+E.map(function(e){ return '<label><input type="radio" name="a12-ed" value="'+e+'"'+(S.ed===e?' checked':'')+'> '+e+'</label>'; }).join('')+'</div><div class="a12-note">“N”版本未预装部分多媒体组件。</div>';
         nav([['Next',function(){ var r=w.querySelector('input[name=a12-ed]:checked'); if(!r) return; S.ed=r.value; mark('pro',S.ed==='Windows 11 Pro'); go(4); }]]);
       }
       if(s===4){
-        IN.innerHTML='<h5>Applicable notices and license terms</h5><p style="font-size:13px;opacity:.85">Litsenziya shartlari matni (qisqartirilgan)… Windows’dan foydalanish litsenziya shartlariga rioya qilishni anglatadi.</p><label><input type="checkbox" class="a12-ac"'+(S.lic?' checked':'')+'> I accept the Microsoft Software License Terms</label>';
+        IN.innerHTML='<h5>Applicable notices and license terms</h5><p style="font-size:13px;opacity:.85">许可条款正文（节选）……使用 Windows 即表示遵守许可条款。</p><label><input type="checkbox" class="a12-ac"'+(S.lic?' checked':'')+'> I accept the Microsoft Software License Terms</label>';
         $('.a12-ac').addEventListener('change',function(){ S.lic=this.checked; draw(); });
         nav([['Next',function(){ if(S.lic) go(5); }]]); if(!S.lic) NAV.querySelector('button').disabled=true;
       }
       if(s===5){
-        IN.innerHTML='<h5>您想要的安装类型是什么？</h5><div class="a12-ed"><label><input type="radio" name="a12-ty" value="up"> <span><b>升级：</b> 安装Windows并保留文件，设置和应用程序</span></label><label><input type="radio" name="a12-ty" value="cu"> <span><b>自定义：</b> 仅安装Windows （高级）</span></label></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
-        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ty]:checked'); if(!r) return; if(r.value==='up'){ S.note='<span class="n">如果您使用 Windows 安装媒体启动计算机，则没有升级选项.</span> 本地更新将从Windows中运行.'; S.type='up'; draw(); return; } S.type='cu'; mark('custom',true); go(6); }]]);
+        IN.innerHTML='<h5>Which type of installation do you want?</h5><div class="a12-ed"><label><input type="radio" name="a12-ty" value="up"> <span><b>Upgrade:</b> Install Windows and keep files, settings, and applications</span></label><label><input type="radio" name="a12-ty" value="cu"> <span><b>Custom:</b> Install Windows only (advanced)</span></label></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ty]:checked'); if(!r) return; if(r.value==='up'){ S.note='<span class="n">The upgrade option isn’t available if you start your computer using Windows installation media.</span> 就地升级要在 Windows 中启动。'; S.type='up'; draw(); return; } S.type='cu'; mark('custom',true); go(6); }]]);
       }
       if(s===6){
         var rows=[], i;
         if(S.d0.length===0) rows.push({d:0,i:-1,n:'Drive 0 Unallocated Space',sz:'238.5 GB',t:''}); else for(i=0;i<S.d0.length;i++) rows.push({d:0,i:i,n:'Drive 0 '+S.d0[i].n,sz:S.d0[i].sz,t:S.d0[i].t});
         if(S.d1.length===0) rows.push({d:1,i:-1,n:'Drive 1 Unallocated Space',sz:'931.5 GB',t:''}); else for(i=0;i<S.d1.length;i++) rows.push({d:1,i:i,n:'Drive 1 '+S.d1[i].n,sz:S.d1[i].sz,t:S.d1[i].t});
         var key=function(r){ return r.d+':'+r.i; };
-        IN.innerHTML='<h5>您想要在哪里安装Windows？</h5><div style="overflow-x:auto"><table class="a12-dt"><thead><tr><th>名字：</th><th>总体大小</th><th>类型：</th></tr></thead><tbody>'+rows.map(function(r){ return '<tr data-k="'+key(r)+'" class="'+(S.sel===key(r)?'sel':'')+'"><td>'+r.n+'</td><td>'+r.sz+'</td><td>'+r.t+'</td></tr>'; }).join('')+'</tbody></table></div>'+
-          '<div class="a12-tools"><button type="button" class="a12-b g" data-x="del">删除</button><button type="button" class="a12-b g" data-x="new">新的</button><button type="button" class="a12-b g" data-x="fmt">格式：</button></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        IN.innerHTML='<h5>Where do you want to install Windows?</h5><div style="overflow-x:auto"><table class="a12-dt"><thead><tr><th>Name</th><th>Total size</th><th>Type</th></tr></thead><tbody>'+rows.map(function(r){ return '<tr data-k="'+key(r)+'" class="'+(S.sel===key(r)?'sel':'')+'"><td>'+r.n+'</td><td>'+r.sz+'</td><td>'+r.t+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+          '<div class="a12-tools"><button type="button" class="a12-b g" data-x="del">Delete</button><button type="button" class="a12-b g" data-x="new">New</button><button type="button" class="a12-b g" data-x="fmt">Format</button></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
         IN.querySelectorAll('tbody tr').forEach(function(tr){ tr.addEventListener('click',function(){ S.sel=tr.getAttribute('data-k'); S.note=''; draw(); }); });
         IN.querySelectorAll('.a12-tools button').forEach(function(b){ b.addEventListener('click',function(){
-          if(!S.sel){ S.note='首先选择一个行.'; draw(); return; }
+          if(!S.sel){ S.note='请先选择一行。'; draw(); return; }
           var p=S.sel.split(':'), d=+p[0], ix=+p[1], arr=d===0?S.d0:S.d1, x=b.getAttribute('data-x');
-          if(x==='del'){ if(ix<0){ S.note='无法删除空格.'; draw(); return; }
+          if(x==='del'){ if(ix<0){ S.note='无法删除未分配空间。'; draw(); return; }
             var nm=arr[ix].n; arr.splice(ix,1); S.sel=null;
-            if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n"><b>Diqqat!</b> «'+nm+'删除了客户端的存档. 在现实生活中可能无法恢复，因此在安装之前需要切断数据磁盘.</span>'; }
-            else S.note='删除了该分区. （Windows警告：此分区可能包含恢复文件.）';
+            if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n"><b>注意！</b> “'+nm+'»已删除——客户的归档资料丢失了。现实中这可能无法挽回。因此安装前必须断开数据盘。</span>'; }
+            else S.note='分区已删除。（Windows 警告：该分区可能包含恢复文件。）';
             draw(); return; }
-          if(x==='new'){ if(ix>=0){ S.note='New只能在真空中运行.'; draw(); return; }
-            if(d===0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'分区 2： MSR （保留）',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary',fresh:true},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; S.newd0=true; S.sel='0:2'; S.note='为了确保所有 Windows 功能正确工作，Windows 可能会为系统文件创建额外的分区.'; }
-            else { S.d1=[{n:'Partition 1',sz:'931.5 GB',t:'Primary'}]; S.note='在驱动器 1 中创建了一个新的空分区 （没有返回旧数据）.'; }
+          if(x==='new'){ if(ix>=0){ S.note='“New”只能用于未分配空间。'; draw(); return; }
+            if(d===0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary',fresh:true},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; S.newd0=true; S.sel='0:2'; S.note='To ensure that all Windows features work correctly, Windows might create additional partitions for system files. — 已自动创建 EFI、MSR 和 Recovery。'; }
+            else { S.d1=[{n:'Partition 1',sz:'931.5 GB',t:'Primary'}]; S.note='已在 Drive 1 上新建空分区（旧数据并未恢复）。'; }
             draw(); return; }
-          if(x==='fmt'){ if(ix<0){ S.note='选择一个要格式化的分区.'; draw(); return; } if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n">数据磁盘被格式化了 档案丢失！</span>'; } else S.note='Bo‘lim formatlandi.'; draw(); }
+          if(x==='fmt'){ if(ix<0){ S.note='请选择要格式化的分区。'; draw(); return; } if(d===1){ S.loss=true; mark('disk',false); S.note='<span class="n">数据盘已被格式化——归档资料丢失！</span>'; } else S.note='分区已格式化。'; draw(); }
         }); });
         nav([['Next',function(){
-          if(!S.sel){ S.note='选择一个安装位置'; draw(); return; }
+          if(!S.sel){ S.note='请选择安装位置。'; draw(); return; }
           var p=S.sel.split(':'), d=+p[0], ix=+p[1];
-          if(d===1){ S.wrong=true; S.note='<span class="n">这里是驱动器 1，客户端的数据盘！如果安装在这里，则系统将会在错误的磁盘上并且删除档案.请选择驱动器 0.</span>'; draw(); return; }
+          if(d===1){ S.wrong=true; S.note='<span class="n">这是 Drive 1，客户的数据盘！装到这里会使系统位于错误的磁盘，归档资料也会被删除。请选择 Drive 0。</span>'; draw(); return; }
           var target=ix<0?null:S.d0[ix];
-          if(ix>=0&&!(target.fresh)){ S.note='<span class="wr">这个分支是旧的 Windows. 为了进行清洁安装，请删除驱动器 0 的分支并选择一个空白位置.</span>'; draw(); return; }
-          if(ix<0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'分区 2： MSR （保留）',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary'},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; }
+          if(ix>=0&&!(target.fresh)){ S.note='<span class="wr">此分区中有旧版 Windows。要全新安装，请删除 Drive 0 的分区并选择未分配空间。</span>'; draw(); return; }
+          if(ix<0){ S.d0=[{n:'Partition 1: System',sz:'100 MB',t:'System'},{n:'Partition 2: MSR (Reserved)',sz:'16 MB',t:'MSR (Reserved)'},{n:'Partition 3',sz:'237.4 GB',t:'Primary'},{n:'Partition 4',sz:'0.9 GB',t:'Recovery'}]; }
           mark('disk',!S.loss&&!S.wrong); go(7); run(); }]]);
       }
       if(s===7){
         var ph=['Copying Windows files','Getting files ready for installation','Installing features','Installing updates','Finishing up'], k=Math.min(4,Math.floor(S.pct/20));
-        IN.innerHTML='<h5>Installing Windows</h5><div class="a12-pb"><i style="width:'+S.pct+'%"></i></div>'+ph.map(function(p,i){ return '<div class="'+(i<k?'y':'')+'">'+(i<k?'✓ ':(i===k?'▸ ':'  '))+p+(i===k?' ('+S.pct+'%)':'')+'</div>'; }).join('')+'<div class="a12-note">电脑重启了好几次.</div>';
+        IN.innerHTML='<h5>Installing Windows</h5><div class="a12-pb"><i style="width:'+S.pct+'%"></i></div>'+ph.map(function(p,i){ return '<div class="'+(i<k?'y':'')+'">'+(i<k?'✓ ':(i===k?'▸ ':'  '))+p+(i===k?' ('+S.pct+'%)':'')+'</div>'; }).join('')+'<div class="a12-note">电脑会重启多次。</div>';
         NAV.innerHTML='';
       }
       if(s===8){
-        IN.innerHTML='<h5>这是正确的国家或地区吗？</h5><div class="a12-f"><span>国家</span><select class="a12-c">'+opts(['Uzbekistan','Kazakhstan','Russia','United States'],S.cty)+'</select><span>Klaviatura sxemasi</span><select class="a12-ok">'+opts(['US','Uzbek Latin','Russian'],S.okb)+'</select></div><div class="a12-note">第二个方案 （例如，Russian） 可以稍后添加. 网络：已连接到Lab-WiFi.</div>';
+        IN.innerHTML='<h5>Is this the right country or region?</h5><div class="a12-f"><span>国家</span><select class="a12-c">'+opts(['Uzbekistan','Kazakhstan','Russia','United States'],S.cty)+'</select><span>键盘示意图</span><select class="a12-ok">'+opts(['US','Uzbek Latin','Russian'],S.okb)+'</select></div><div class="a12-note">第二种布局（例如 Russian）可稍后添加。网络：已连接到“Lab-WiFi”。</div>';
         $('.a12-c').addEventListener('change',function(){ S.cty=this.value; }); $('.a12-ok').addEventListener('change',function(){ S.okb=this.value; });
         nav([['Yes / Next',function(){ go(9); }]]);
       }
       if(s===9){
-        IN.innerHTML='<h5>Let’s name your device</h5><div class="a12-f"><span>Qurilma nomi</span><input type="text" class="a12-nm" value="'+S.name+'" maxlength="20" autocomplete="off" placeholder="TX-LAB-07"></div><div class="a12-note">Qoida: 15 belgigacha, faqat lotin harflari, raqamlar va chiziqcha; faqat raqamlardan iborat bo‘lmasin. Probel va maxsus belgilar mumkin emas.'+(S.note?'<br>'+S.note:'')+'</div>';
-        nav([['现在跳过',function(){ S.name=''; mark('name',false); go(10); },1],['Next',function(){ var v=$('.a12-nm').value.trim(); S.name=v;
-          if(!v||v.length>15||!/^[A-Za-z0-9-]+$/.test(v)||/^[0-9]+$/.test(v)){ S.note='<span class="n">这个名字不符合规则.</span>'; draw(); return; }
-          mark('name',/^TX-LAB-\d{2}$/.test(v)); if(!/^TX-LAB-\d{2}$/.test(v)){ S.note='<span class="wr">这个名字是正确的，但它不是TX-LAB-NN.</span>'; } go(10); }]]);
+        IN.innerHTML='<h5>Let’s name your device</h5><div class="a12-f"><span>设备名称</span><input type="text" class="a12-nm" value="'+S.name+'" maxlength="20" autocomplete="off" placeholder="TX-LAB-07"></div><div class="a12-note">规则：最多 15 个字符，只能用拉丁字母、数字和连字符；不能全是数字。不允许空格和特殊字符。'+(S.note?'<br>'+S.note:'')+'</div>';
+        nav([['Skip for now',function(){ S.name=''; mark('name',false); go(10); },1],['Next',function(){ var v=$('.a12-nm').value.trim(); S.name=v;
+          if(!v||v.length>15||!/^[A-Za-z0-9-]+$/.test(v)||/^[0-9]+$/.test(v)){ S.note='<span class="n">名称不符合规则。</span>'; draw(); return; }
+          mark('name',/^TX-LAB-\d{2}$/.test(v)); if(!/^TX-LAB-\d{2}$/.test(v)){ S.note='<span class="wr">名称有效，但不符合教研室标准 TX-LAB-NN。</span>'; } go(10); }]]);
       }
       if(s===10){
-        IN.innerHTML='<h5>Hisob va PIN</h5><div class="a12-ed"><label><input type="radio" name="a12-ac" value="ms" '+(S.acc==='ms'?'checked':'')+'> Microsoft hisobi bilan kirish (o‘quv hisobi)</label><label><input type="radio" name="a12-ac" value="org" '+(S.acc==='org'?'checked':'')+'> Ish yoki o‘qish hisobi (tashkilot)</label></div><div class="a12-f"><span>Windows Hello PIN</span><input type="password" class="a12-pin" inputmode="numeric" autocomplete="off" placeholder="kamida 4 raqam"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
-        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ac]:checked'); S.acc=r?r.value:'ms'; var p=$('.a12-pin').value; if(!/^\d{4,}$/.test(p)){ S.note='<span class="n">您的密码至少有4个数字.</span>'; draw(); return; } go(11); }]]);
+        IN.innerHTML='<h5>账户和 PIN</h5><div class="a12-ed"><label><input type="radio" name="a12-ac" value="ms" '+(S.acc==='ms'?'checked':'')+'> 使用 Microsoft 账户登录（教学账户）</label><label><input type="radio" name="a12-ac" value="org" '+(S.acc==='org'?'checked':'')+'> 工作或学校账户（组织）</label></div><div class="a12-f"><span>Windows Hello PIN</span><input type="password" class="a12-pin" inputmode="numeric" autocomplete="off" placeholder="kamida 4 raqam"></div>'+(S.note?'<div class="a12-note">'+S.note+'</div>':'');
+        nav([['Next',function(){ var r=w.querySelector('input[name=a12-ac]:checked'); S.acc=r?r.value:'ms'; var p=$('.a12-pin').value; if(!/^\d{4,}$/.test(p)){ S.note='<span class="n">PIN 至少须为 4 位数字。</span>'; draw(); return; } go(11); }]]);
       }
       if(s===11){
-        var P=[['loc','Joylashuv (Location)'],['find','查找我的设备'],['diag','发送可选诊断数据'],['ink','优化手写和输入'],['tail','定制体验 （tailored experiences）'],['ad','广告标识符 （广告ID）']];
-        IN.innerHTML='<h5>选择您设备的隐私设置</h5><div class="a12-pv">'+P.map(function(p){ return '<label><input type="checkbox" data-p="'+p[0]+'"'+(S.pv[p[0]]?' checked':'')+'> '+p[1]+'</label>'; }).join('')+'</div><div class="a12-note">该部门的政策：尽量减少数据收集. 寻找机构和沟通由你自己决定.</div>';
+        var P=[['loc','位置（Location）'],['find','查找我的设备（Find my device）'],['diag','发送可选诊断数据'],['ink','改进手写与键入'],['tail','量身定制的体验（tailored experiences）'],['ad','广告 ID（advertising ID）']];
+        IN.innerHTML='<h5>Choose privacy settings for your device</h5><div class="a12-pv">'+P.map(function(p){ return '<label><input type="checkbox" data-p="'+p[0]+'"'+(S.pv[p[0]]?' checked':'')+'> '+p[1]+'</label>'; }).join('')+'</div><div class="a12-note">教研室规定：尽量减少数据收集。“查找我的设备”和“定位”由你自行决定。</div>';
         IN.querySelectorAll('input[data-p]').forEach(function(c){ c.addEventListener('change',function(){ S.pv[c.getAttribute('data-p')]=c.checked; }); });
         nav([['Accept',function(){ mark('priv',!S.pv.diag&&!S.pv.tail&&!S.pv.ad); go(12); }]]);
       }
       if(s===12){
         var n=Object.keys(S.done).length;
-        IN.innerHTML='<h5>'+(n===6?'桌面已经上传了.':'已完成安装，但有些任务未能执行.')+'</h5>'+
-          '<div class="a12-req"><div>Nashr: <b>'+(S.ed||'—')+'</b></div><div>Qurilma nomi: <b>'+(S.name||'(avtomatik nom)')+'</b></div><div>Drive 0: EFI 100 MB · MSR 16 MB · C: 237.4 GB · Recovery</div><div class="'+(S.loss?'n':'y')+'">Drive 1 (ma’lumotlar): '+(S.loss?'已删除的档案丢失了！':'saqlangan, tegilmagan')+'</div><div>TPM: '+(S.tpm?'2.0 ready':'—')+' · Secure Boot: '+(S.sb?'On':'Off')+'</div></div>'+
-          '<div class="a12-note"><b>接下来的步骤：</b> Windows Update → 驱动程序 （设备管理器） → 激活状态 → 恢复点. 这是一个模范任务 3.</div>';
-        nav([['Qaytadan',init,1]]);
+        IN.innerHTML='<h5>'+(n===6?'全部完成！桌面已加载。':'安装已结束，但有些任务尚未完成。')+'</h5>'+
+          '<div class="a12-req"><div>版本：<b>'+(S.ed||'—')+'</b></div><div>设备名称：<b>'+(S.name||'（自动命名）')+'</b></div><div>Drive 0: EFI 100 MB · MSR 16 MB · C: 237.4 GB · Recovery</div><div class="'+(S.loss?'n':'y')+'">Drive 1（数据）： '+(S.loss?'已删除——归档资料丢失！':'已保存，未改动')+'</div><div>TPM: '+(S.tpm?'2.0 ready':'—')+' · Secure Boot: '+(S.sb?'On':'Off')+'</div></div>'+
+          '<div class="a12-note"><b>后续步骤：</b> Windows Update → 驱动程序（Device Manager）→ 激活状态 → 还原点。这是示例任务 3。</div>';
+        nav([['重新开始',init,1]]);
       }
     }
     function run(){ S.pct=0; var t=setInterval(function(){ S.pct+=5; if(S.s!==7){ clearInterval(t); return; } if(S.pct>=100){ clearInterval(t); go(8); return; } draw(); },120); }
@@ -957,10 +957,10 @@ C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"fTPM o‘chiq","task":"<p>在模拟器中，单击\"在不登录 UEFI 的情况下从Flash 开始安装\".</p>","predict":{"q":"Nima bo‘ladi?","o":["O‘rnatish boshlanadi","这个PC不能运行Windows 11","计算机会重启","仅支持主页版本"],"a":1},"result":"Talablar xatosi.","why":"TPM 2.0 talabi bajarilmagan — modul bor, lekin o‘chiq.","more":"当 fTPM/PTT 启动时，同一个计算机也会进行检查."},
-   {"t":"Upgrade fleshkadan","task":"<p>在Flash上下载，选择\"升级\".</p>","predict":{"q":"Natija?","o":["保存并更新文件","在此情况下 ， 更新不可用","开始清洁安装","错误重载"],"a":1},"result":"«The upgrade option isn’t available…»（升级选项不可用…）","why":"只有在当前运行的 Windows 中进行本地更新.","more":"Fayllar va dasturlarni saqlash kerak bo‘lsa — Windows ichida ISO’ni ochib setup.exe."},
-   {"t":"在空格中Next","task":"<p>删除0驱动器上的所有分区，选择\"未分配空间\"，然后单击下一步.</p>","predict":{"q":"磁盘可以创建多少个分区？","o":["1 ta","2 ta","4 种： EFI， MSR，基本，恢复","Bo‘lim yaratilmaydi"],"a":2},"result":"现在，我们可以使用 EFI，MSR，Primary和 Recovery.","why":"在安装 UEFI/GPT 时，安装程序会自动创建系统分区.","more":"磁盘管理没有显示 MSR 这是正常的."},
-   {"t":"在设备名称中 probel","task":"<p>输入一个名字：TX LAB 07.</p>","predict":{"q":"Qabul qilinadimi?","o":["Ha","不允许使用 probel","是的，它们会自动被删除.","只有8个字符保存"],"a":1},"result":"这个名字被拒绝了.","why":"电脑的名称是网络上的：拉丁字母，数字和线，最多15个字符.","more":"标准化名称使得我们可以更轻松地在办公室里远程控制计算机."}]
+  [{"t":"fTPM 已关闭","task":"<p>在模拟器中不进入 UEFI，直接点击“从 U 盘开始安装”。</p>","predict":{"q":"会发生什么？","o":["开始安装","This PC can’t run Windows 11","计算机会重启","只提供 Home 版本"],"a":1},"result":"系统要求错误。","why":"未满足 TPM 2.0 要求——模块存在但已关闭。","more":"启用 fTPM/PTT 后，同一台电脑即可通过检查。"},
+   {"t":"从 U 盘执行 Upgrade","task":"<p>从 U 盘启动并选择“Upgrade”类型。</p>","predict":{"q":"结果是什么？","o":["保留文件完成升级","提示此情况下无法使用 Upgrade","开始全新安装","出错并重新启动"],"a":1},"result":"“The upgrade option isn’t available…”","why":"就地升级只能在运行中的 Windows 内进行。","more":"如需保留文件和程序——在 Windows 中打开 ISO 并运行 setup.exe。"},
+   {"t":"选中未分配空间后点 Next","task":"<p>删除 Drive 0 的全部分区，选中“Unallocated Space”后点击 Next。</p>","predict":{"q":"磁盘上会生成几个分区？","o":["1 ta","2 ta","4 个：EFI、MSR、主分区、Recovery","不会创建分区"],"a":2},"result":"EFI、MSR、Primary、Recovery。","why":"在 UEFI/GPT 安装中，安装程序会自动创建系统分区。","more":"Disk Management 中看不到 MSR——这是正常的。"},
+   {"t":"设备名称中的空格","task":"<p>在名称中输入“TX LAB 07”。</p>","predict":{"q":"是否接受？","o":["Ha","不能——不允许空格","能，空格会被自动删除","只保存 8 个字符"],"a":1},"result":"名称会被拒绝。","why":"计算机名用于网络中：拉丁字母、数字和连字符，最多 15 个字符。","more":"标准化命名便于远程管理教研室的电脑。"}]
   </script></div>
 </section>
 
@@ -971,18 +971,18 @@ C:\&gt; powershell -command "Confirm-SecureBootUEFI"</pre></div>
   <div class="card"><h4 style="margin-top:0">1. 安装向导：6 / 6</h4><p style="margin:0">在模拟器中一次性完成全部 6 个任务。如果出错，就“重新开始”，并在报告中写明原因（尤其是硬盘方面的）。</p></div>
 
   <div class="w-match" data-title="2. 要求 ↔ 检查工具" data-desc="把每项 Windows 11 要求与检查它的工具配对。"><script type="application/json">
-  [["TPM 2.0","tpm.msc yoki Get-Tpm"],["UEFI 和安全启动","msinfo32 （BIOS 模式，安全启动状态）"],["Protsessor mosligi","检查电脑健康"],["DirectX 12 和 WDDM 驱动程序","dxdiag"],["磁盘容量和分区","Disk Management"],["Faollashtirish holati","slmgr / xpr 或 设置 → 激活"]]
+  [["TPM 2.0","tpm.msc 或 Get-Tpm"],["UEFI 和 Secure Boot","msinfo32（BIOS Mode、Secure Boot State）"],["处理器兼容性","PC Health Check"],["DirectX 12 和 WDDM 驱动","dxdiag"],["磁盘容量与分区","Disk Management"],["激活状态","slmgr /xpr 或 设置 → 激活"]]
   </script></div>
 
   <div class="w-order" data-title="3. 全新安装的步骤顺序" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
-  ["备份客户端数据并断开数据磁盘","在 UEFI 中检查 TPM 和 Secure Boot 状态","使用官方工具创建安装文件","从 UEFI： fleshka 的启动菜单上加载","选择语言，版本和自定义安装","删除并将系统磁盘的分区置为空白","OOBE： 域名，账号，隐私","更新，驱动程序，激活和恢复点"]
+  ["备份客户数据并断开数据盘","在 UEFI 中检查 TPM 和 Secure Boot 状态","用官方工具制作安装 U 盘","通过启动菜单从“UEFI: U 盘”启动","选择语言、版本和 Custom 安装类型","删除系统盘上的分区并安装到未分配空间","OOBE：地区、名称、账户、隐私","更新、驱动、激活和还原点"]
   </script></div>
 
   <div class="w-quiz" data-title="4. 安装相关问题"><script type="application/json">
-  [{"q":"在Rufus上选择哪个Windows 11协议？","o":["GPT 和 UEFI （非 CSM）","MBR 和 BIOS （或 UEFI-CSM）","GPT 和 BIOS","FAT16 和 CSM"],"a":0,"e":"Windows 11 UEFI rejimini talab qiladi; UEFI esa GPT disk bilan ishlaydi."},
-   {"q":"重建的计算机上有一个数字许可证. 在密钥窗口中选择什么？","o":["I don’t have a product key（我没有产品密钥）","Istalgan kalit","在网上找到的密钥","首页版本密钥"],"a":0,"e":"当您连接到互联网时，激活会自动恢复 只要保持相同的版本."},
-   {"q":"如何在命令行上检查\"Windows is activated\"？","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr 表示激活状态和时间."},
-   {"q":"清理完后，你首先要做的事情之一？","o":["通过 Windows Update 安装所有更新","Antivirusni o‘chirish","删除恢复分区","关闭安全启动"],"a":0,"e":"安全修复和驱动程序是第一位的."}]
+  [{"q":"为 Windows 11 制作时，Rufus 中应选哪种方案？","o":["GPT 和 UEFI (non CSM)","MBR 和 BIOS (or UEFI-CSM)","GPT 和 BIOS","FAT16 和 CSM"],"a":0,"e":"Windows 11 要求 UEFI 模式，而 UEFI 配合 GPT 磁盘使用。"},
+   {"q":"重装的电脑拥有数字许可证。在密钥窗口应选择什么？","o":["I don’t have a product key","任意密钥","网上找到的密钥","Home 版本的密钥"],"a":0,"e":"联网后激活自动恢复——只要版本相同即可。"},
+   {"q":"如何在命令行中确认“Windows is activated”？","o":["slmgr /xpr","ipconfig /all","chkdsk","sfc /scannow"],"a":0,"e":"slmgr /xpr 显示激活状态和期限。"},
+   {"q":"全新安装后首先要做的事情之一是什么？","o":["通过 Windows Update 安装所有更新","关闭杀毒软件","删除恢复分区","关闭Secure Boot"],"a":0,"e":"安全补丁和驱动程序最优先。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Windows 11 要求检查器" data-desc="输入 7 行：核心数、频率（GHz，小数）、内存（GB）、硬盘（GB）、TPM（2.0 / 1.2 / yoq）、是否支持 Secure Boot（bor / yoq）、固件模式（UEFI / Legacy）。对每项不满足的要求按顺序输出一行：“- protsessor”（核心数 &lt; 2 或频率 &lt; 1.0）、“- RAM”、“- disk”、“- TPM”、“- Secure Boot”、“- UEFI”。最后一行输出“Natija: Windows 11 ga mos”或“Natija: mos emas (K ta)”。" data-stdin="4\n2.5\n8\n256\n1.2\nbor\nLegacy">
@@ -995,7 +995,7 @@ tpm = input().strip()
 sb = input().strip()
 rejim = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n2.5\n8\n256\n1.2\nbor\nLegacy","out":"- TPM\n- UEFI\nNatija: mos emas (2 ta)"},{"in":"6\n3.6\n16\n512\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos"},{"in":"1\n3.0\n2\n32\nyoq\nyoq\nLegacy","out":"- protsessor\n- RAM\n- disk\n- TPM\n- Secure Boot\n- UEFI\nNatija: mos emas (6 ta)"},{"in":"2\n1.0\n4\n64\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos","nom":"aynan minimal"},{"in":"4\n0.9\n4\n128\n2.0\nbor\nUEFI","out":"- protsessor\nNatija: mos emas (1 ta)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n2.5\n8\n256\n1.2\nbor\nLegacy","out":"- TPM\n- UEFI\nNatija: mos emas (2 ta)"},{"in":"6\n3.6\n16\n512\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos"},{"in":"1\n3.0\n2\n32\nyoq\nyoq\nLegacy","out":"- protsessor\n- RAM\n- disk\n- TPM\n- Secure Boot\n- UEFI\nNatija: mos emas (6 ta)"},{"in":"2\n1.0\n4\n64\n2.0\nbor\nUEFI","out":"Natija: Windows 11 ga mos","nom":"恰好满足最低要求"},{"in":"4\n0.9\n4\n128\n2.0\nbor\nUEFI","out":"- protsessor\nNatija: mos emas (1 ta)"}]</script>
   <script type="text/plain" class="yechim">
 yadro = int(input())
 ghz = float(input())
@@ -1029,7 +1029,7 @@ else:
   <script type="text/plain" class="kod">
 nom = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"tx-lab-07","out":"To‘g‘ri: TX-LAB-07"},{"in":"TX LAB 07","out":"Xato: ruxsat etilmagan belgi"},{"in":"KOMPYUTER-SINFI-214","out":"Xato: uzunlik"},{"in":"2026","out":"Xato: faqat raqam"},{"in":"-PC07","out":"Xato: chiziqcha chetda"},{"in":"Dars_xona","out":"Xato: ruxsat etilmagan belgi"},{"in":"PC-O‘QUV","out":"Xato: ruxsat etilmagan belgi","nom":"o‘ harfi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"tx-lab-07","out":"To‘g‘ri: TX-LAB-07"},{"in":"TX LAB 07","out":"Xato: ruxsat etilmagan belgi"},{"in":"KOMPYUTER-SINFI-214","out":"Xato: uzunlik"},{"in":"2026","out":"Xato: faqat raqam"},{"in":"-PC07","out":"Xato: chiziqcha chetda"},{"in":"Dars_xona","out":"Xato: ruxsat etilmagan belgi"},{"in":"PC-O‘QUV","out":"Xato: ruxsat etilmagan belgi","nom":"字母 o‘"}]</script>
   <script type="text/plain" class="yechim">
 nom = input().strip()
 ruxsat = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-"
@@ -1124,11 +1124,11 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在Windows 11中使用的最小存储空间是多少？","o":["4 GB","2 GB","8 GB","16 GB"],"a":0,"e":"Minimal talab — 4 GB; qulay ishlash uchun ko‘proq tavsiya etiladi."},
-   {"q":"清洁过程中最危险的步骤是什么？","o":["选择安装磁盘并删除分区","Tilni tanlash","接受许可证","输入设备名称"],"a":0,"e":"选择错误的磁盘可能会导致无法恢复的数据丢失."},
-   {"q":"在安装 UEFI/GPT 时，Windows 会自动创建哪些部分？","o":["EFI，MSR，基本 （C：），恢复","Faqat C:","C: va D:","交换和启动"],"a":0,"e":"对于 EFI （加载器）， MSR （服务），基本和 WinRE 的恢复."},
-   {"q":"This PC can't run Windows 11已经出来了，但是处理器和RAM还不够.你首先检查的是什么？","o":["在 UEFI 中使用 fTPM/PTT 和 Secure Boot 状态","Disk hajmini","Monitor ruxsatini","Klaviaturani"],"a":0,"e":"通常是关闭TPM或启动CSM/Legacy模式."},
-   {"q":"什么是正确的设备名称？","o":["TX-LAB-07","TX LAB 07","Kompyuter_sinf_214","12345"],"a":0,"e":"Lotin harflari, raqamlar va chiziqcha; probel, pastki chiziq va faqat raqam — mumkin emas."}]
+  [{"q":"Windows 11 的最低内存要求是多少？","o":["4 GB","2 GB","8 GB","16 GB"],"a":0,"e":"最低要求为 4 GB；要流畅使用建议更大容量。"},
+   {"q":"全新安装中最危险的步骤是哪一步？","o":["选择安装磁盘并删除分区","选择语言","接受许可协议","输入设备名称"],"a":0,"e":"如果选错磁盘，数据可能永久丢失。"},
+   {"q":"UEFI/GPT 安装时，Windows 会自动创建哪些分区？","o":["EFI、MSR、主分区（C:）、Recovery","只有 C:","C: 和 D:","swap 和 boot"],"a":0,"e":"EFI（引导程序）、MSR（系统保留）、主分区以及供 WinRE 使用的 Recovery。"},
+   {"q":"出现“This PC can’t run Windows 11”，但处理器和内存都达标。首先检查什么？","o":["UEFI 中 fTPM/PTT 和 Secure Boot 的状态","磁盘容量","显示器分辨率","键盘"],"a":0,"e":"多半是 TPM 被关闭，或启用了 CSM/Legacy 模式。"},
+   {"q":"哪个设备名称是正确的？","o":["TX-LAB-07","TX LAB 07","Kompyuter_sinf_214","12345"],"a":0,"e":"只能用拉丁字母、数字和连字符；不允许空格、下划线和纯数字。"}]
   </script></div>
 </section>
 
@@ -1150,18 +1150,18 @@ print(f"Tayyor: {a}, sozlash: {b}, yangilash: {c}")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“计算机综合技术维护：硬件诊断、清洁、BIOS/UEFI、驱动程序、硬盘及操作系统维护”</b>（4 学时）。针对你编号对应的情景，编制“含重装系统的综合服务”工艺卡：准备、备份、UEFI 检查、安装、驱动、初始设置、交付和记录，每一步注明工具和检验标准。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["办公电脑：从Windows 10到Windows 11进行清洁的迁移，保存用户文件.",
-   "学生笔记本电脑：病毒后重置，BitLocker已经启用.",
-   "计算机课堂： 20 台相同的电脑，同样的设置.",
-   "Eski kompyuter: TPM 1.2 — Windows 11 o‘rnatib bo‘lmaydi; muqobil yechimlar tahlili.",
-   "在Legacy/MBR模式下的Windows 10：将 mbr2gpt转换为UEFI，然后进行更新.",
-   "组装站：双盘系统 （NVMe 系统，HDD 项目），安全重置.",
-   "虚拟机上的训练站：第二代Hyper-V，虚拟TPM和安全启动.",
-   "客户的Windows运行缓慢投诉：是否需要重新安装或恢复足以决定算法.",
-   "两种操作系统 （Windows + Linux） 的计算机：分区和加载顺序.",
-   "重新安装后无法激活 Windows：原因和解决方案 （印刷版，数字许可）.",
-   "小办公室： 专业版，本地网络，通用打印机安装后的设置列表.",
-   "Windows 恢复选项： Reset this PC，恢复点和系统图像在哪一个状态."]
+  ["办公电脑：从 Windows 10 全新迁移到 Windows 11，保留用户文档。",
+   "学生笔记本：中病毒后重装，BitLocker 已启用。",
+   "教研室机房：为 20 台相同电脑按统一设置进行安装的方案。",
+   "旧电脑：TPM 1.2——无法安装 Windows 11；分析替代方案。",
+   "Legacy/MBR 模式的 Windows 10：用 mbr2gpt 转为 UEFI 后再升级。",
+   "剪辑工作站：双硬盘系统（NVMe 装系统，HDD 存项目），安全重装。",
+   "虚拟机教学环境：Hyper-V 第 2 代、虚拟 TPM 与 Secure Boot。",
+   "客户抱怨“Windows 运行很慢”：需要重装还是修复即可——决策流程。",
+   "双系统电脑（Windows + Linux）：分区与引导程序顺序。",
+   "重装后 Windows 未激活：原因与解决办法（版本、数字许可证）。",
+   "小型办公室：Pro 版本、局域网、共享打印机——安装后配置清单。",
+   "Windows 恢复手段：“Reset this PC”、还原点和系统映像——各适用于什么情况。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1358,7 +1358,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1372,7 +1372,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1381,7 +1381,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1504,7 +1504,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала вспомните термин сами, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Konfiguratsiya","d":"Набор компонентов, из которых состоит компьютер, и их параметры: процессор, материнская плата, память, диски, видеокарта, блок питания, корпус, охлаждение."},
-   {"t":"Moslik (compatibility)","d":"Способность компонентов работать вместе — физически, электрически и программно."},
-   {"t":"Soket (socket)","d":"Гнездо процессора на материнской плате: AM5, LGA1700, LGA1851 и другие. Сокет процессора и платы должен совпадать."},
-   {"t":"Form-faktor","d":"Ona plata, korpus yoki quvvat manbaining standart o‘lcham va mahkamlash nuqtalari: ATX, micro-ATX, Mini-ITX; SFX blok."},
-   {"t":"QVL (Qualified Vendor List)","d":"Список модулей памяти и других устройств, проверенных производителем материнской платы."},
-   {"t":"ESD (electrostatic discharge)","d":"Электростатический разряд: «перескок» статического заряда, накопленного на теле, на компонент. Даже разряд, которого человек не чувствует, может повредить микросхему."},
+   {"t":"Конфигурация","d":"Набор компонентов, из которых состоит компьютер, и их параметры: процессор, материнская плата, память, диски, видеокарта, блок питания, корпус, охлаждение."},
+   {"t":"Совместимость (compatibility)","d":"Способность компонентов работать вместе — физически, электрически и программно."},
+   {"t":"Сокет (socket)","d":"Гнездо процессора на материнской плате: AM5, LGA1700, LGA1851 и другие. Сокет процессора и платы должен совпадать."},
+   {"t":"Форм-фактор","d":"Стандартные размеры и точки крепления материнской платы, корпуса или блока питания: ATX, micro-ATX, Mini-ITX; блок SFX."},
+   {"t":"Список совместимого оборудования (QVL, Qualified Vendor List)","d":"Список модулей памяти и других устройств, проверенных производителем материнской платы."},
+   {"t":"Электростатический разряд (ESD, electrostatic discharge)","d":"Электростатический разряд: «перескок» статического заряда, накопленного на теле, на компонент. Даже разряд, которого человек не чувствует, может повредить микросхему."},
    {"t":"Термопаста (thermal paste)","d":"Вещество, заполняющее микроскопические зазоры между крышкой процессора и основанием кулера и улучшающее теплопередачу."},
-   {"t":"Стойки (standoffs)","d":"Ona platani korpusdan ko‘tarib turuvchi metall tirgaklar; plata korpusga tegib qisqa tutashmasligi uchun kerak."},
+   {"t":"Стойки (standoffs)","d":"Металлические стойки, приподнимающие плату над корпусом; нужны, чтобы плата не касалась корпуса и не замкнула."},
    {"t":"POST (Power-On Self-Test)","d":"Самотестирование, которое BIOS/UEFI выполняет при включении: процессор, память, видеокарта и др."},
-   {"t":"XMP / EXPO","d":"Xotira modulining zavod tomonidan sinalgan yuqori chastota va kechikish profillari; BIOS da yoqilmasa, xotira odatda sekinroq standart rejimda ishlaydi."}
+   {"t":"XMP / EXPO","d":"Проверенные на заводе профили повышенной частоты и таймингов модуля памяти; если не включить в BIOS, память обычно работает в более медленном стандартном режиме."}
   ]
   </script></div>
 </section>
@@ -758,27 +758,27 @@ code{color:var(--accent)}
     function go(){
       var c=CPU[v('m09-cpu')], m=MB[v('m09-mb')], r=RAM[v('m09-ram')], g=GPU[v('m09-gpu')], k=CASE[v('m09-case')], p=PSU[v('m09-psu')], o=CO[v('m09-cool')], L=[], bad=0, warn=0;
       function add(cls,t){L.push('<div class="'+cls+'">'+t+'</div>'); if(cls==='no')bad++; if(cls==='wr')warn++;}
-      if(c.s===m.s) add('ok','✓ Сокет: процессор и плата — '+c.s+'. (Plataning CPU Support List va BIOS versiyasini baribir tekshiring.)'); else add('no','✕ Сокет не совпадает: процессор '+c.s+', plata '+m.s+'. Protsessor jismonan o‘rnatilmaydi.');
-      if(r.m===m.m) add('ok','✓ Xotira turi: '+r.m+'.'); else add('no','✕ Тип памяти не совпадает: плата поддерживает '+m.m+', модуль — '+r.m+'. O‘yiq boshqa joyda — modul slotga kirmaydi.');
-      if(r.n===1) add('wr',':ik-ogoh: Bitta modul — xotira bir kanalli rejimda ishlaydi; ikki modul (to‘plam) o‘tkazish qobiliyatini oshiradi, ayniqsa integrallashgan grafikada.');
-      if(k.mb.indexOf(m.f)>=0) add('ok','✓ Form-faktor: '+FN[m.f]+' — плата помещается в корпус.'); else add('no','✕ '+FN[m.f]+' — плата не помещается в этот корпус.');
-      if(g.l){ if(g.l<=k.g) add('ok','✓ Videokarta uzunligi '+g.l+' мм ≤ предел корпуса '+k.g+' mm.'); else add('no','✕ Videokarta '+g.l+' мм, корпус принимает не более '+k.g+' мм.'); }
+      if(c.s===m.s) add('ok','✓ Сокет: процессор и плата — '+c.s+'. (Всё равно проверьте CPU Support List платы и версию BIOS.)'); else add('no','✕ Сокет не совпадает: процессор '+c.s+', плата '+m.s+'. Процессор физически не устанавливается.');
+      if(r.m===m.m) add('ok','✓ Тип памяти: '+r.m+'.'); else add('no','✕ Тип памяти не совпадает: плата поддерживает '+m.m+', модуль — '+r.m+'. Вырез в другом месте — модуль не войдёт в слот.');
+      if(r.n===1) add('wr',':ik-ogoh: Один модуль — память работает в одноканальном режиме; два модуля (комплект) повышают пропускную способность, особенно при встроенной графике.');
+      if(k.mb.indexOf(m.f)>=0) add('ok','✓ Форм-фактор: '+FN[m.f]+' — плата помещается в корпус.'); else add('no','✕ '+FN[m.f]+' — плата не помещается в этот корпус.');
+      if(g.l){ if(g.l<=k.g) add('ok','✓ Длина видеокарты '+g.l+' мм ≤ предел корпуса '+k.g+' mm.'); else add('no','✕ Видеокарта '+g.l+' мм, корпус принимает не более '+k.g+' мм.'); }
       if(!g.l&&!c.ig) add('no','✕ У процессора нет графического ядра, и видеокарта не выбрана — изображения на мониторе не будет.');
       if(!g.l&&c.ig) add('ok','✓ Изображение идёт через встроенную графику — подключите монитор к порту материнской платы.');
-      if(k.p.indexOf(p.f)>=0) add('ok','✓ Blok form-faktori ('+p.f.toUpperCase()+') korpusga mos.'); else add('no','✕ Корпус принимает только блок SFX, а выбран ATX.');
-      if(p.f==='sfx'&&k.p.indexOf('atx')>=0) add('wr',':ik-ogoh: SFX blok ATX korpusga maxsus o‘tkazgich (bracket) bilan o‘rnatiladi — u to‘plamda bormi, tekshiring.');
+      if(k.p.indexOf(p.f)>=0) add('ok','✓ Форм-фактор блока ('+p.f.toUpperCase()+') помещается в корпус.'); else add('no','✕ Корпус принимает только блок SFX, а выбран ATX.');
+      if(p.f==='sfx'&&k.p.indexOf('atx')>=0) add('wr',':ik-ogoh: Блок SFX устанавливается в корпус ATX через специальный переходник (bracket) — проверьте, есть ли он в комплекте.');
       var load=c.t+g.w+90, need=load/0.65;
-      if(p.w>=need) add('ok','✓ Мощность: под нагрузкой ~'+Math.round(load)+' W, blok '+p.w+' W (yuklama ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Quvvat: ~'+Math.round(load)+' W ga '+p.w+' Вт — работает, но запас мал ('+Math.round(load/p.w*100)+'%). Лучше блок побольше.'); else add('no','✕ Quvvat yetmaydi: ~'+Math.round(load)+' W ga '+p.w+' W.');
-      if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ Разъёмы питания видеокарты на блоке есть.'); else if(g.c==='hp') add('wr',':ik-ogoh: Videokarta 12V-2x6 talab qiladi, blokda yo‘q — faqat karta bilan kelgan adapter orqali, yetarli sondagi alohida PCIe kabellar bilan. Yangi ATX 3.x blok afzal.'); else add('no','✕ Видеокарта требует 2 разъёма PCIe 8-pin, а на блоке только один.'); }
-      if(o.s.indexOf(c.s)>=0) add('ok','✓ Кулер поддерживает сокет.'); else add('no','✕ Kuler '+c.s+' сокет не поддерживается (нет крепёжного комплекта).');
-      if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' мм радиатор помещается в корпус.'); else add('no','✕ Korpusda '+o.r+' мм.'); }
-      else { if(o.h<=k.k) add('ok','✓ Kuler balandligi '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Kuler '+o.h+' мм, корпус принимает не более '+k.k+' мм — боковая крышка не закроется.'); }
-      if(o.t>=c.t) add('ok','✓ Sovutish quvvati (~'+o.t+' W) protsessor issiqligiga ('+c.t+' W) yetadi.'); else add('wr',':ik-ogoh: Kuler (~'+o.t+' W) '+c.t+' Вт процессор — слишком много для него: под нагрузкой он перегревается, и частота падает (throttling).');
+      if(p.w>=need) add('ok','✓ Мощность: под нагрузкой ~'+Math.round(load)+' Вт, БП '+p.w+' Вт (нагрузка ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Мощность: ~'+Math.round(load)+' W ga '+p.w+' Вт — работает, но запас мал ('+Math.round(load/p.w*100)+'%). Лучше блок побольше.'); else add('no','✕ Мощности не хватает: ~'+Math.round(load)+' W ga '+p.w+' W.');
+      if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ Разъёмы питания видеокарты на блоке есть.'); else if(g.c==='hp') add('wr',':ik-ogoh: Видеокарте нужен 12V-2x6, а в блоке его нет — только через переходник из комплекта карты, с достаточным числом отдельных кабелей PCIe. Лучше новый блок ATX 3.x.'); else add('no','✕ Видеокарта требует 2 разъёма PCIe 8-pin, а на блоке только один.'); }
+      if(o.s.indexOf(c.s)>=0) add('ok','✓ Кулер поддерживает сокет.'); else add('no','✕ Кулер '+c.s+' сокет не поддерживается (нет крепёжного комплекта).');
+      if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' мм радиатор помещается в корпус.'); else add('no','✕ В корпусе '+o.r+' мм.'); }
+      else { if(o.h<=k.k) add('ok','✓ Высота кулера '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Кулер '+o.h+' мм, корпус принимает не более '+k.k+' мм — боковая крышка не закроется.'); }
+      if(o.t>=c.t) add('ok','✓ Мощности охлаждения (~'+o.t+' Вт) для тепла процессора ('+c.t+' Вт) достаточно.'); else add('wr',':ik-ogoh: Кулер (~'+o.t+' W) '+c.t+' Вт процессор — слишком много для него: под нагрузкой он перегревается, и частота падает (throttling).');
       w.querySelector('.m09-l').innerHTML=L.join('');
       var s=w.querySelector('.m09-sum');
       if(bad){s.style.background='rgba(251,113,133,.12)';s.innerHTML=':ik-xato: '+bad+' шт. серьёзных несоответствий — эта конфигурация не соберётся или не будет работать.';}
-      else if(warn){s.style.background='rgba(250,204,21,.12)';s.innerHTML=':ik-ogoh: Yig‘iladi va ishlaydi, lekin '+warn+').';}
-      else {s.style.background='rgba(74,222,128,.12)';s.innerHTML=':ik-ok: Konfiguratsiya mos — yig‘ishga tayyor!';}
+      else if(warn){s.style.background='rgba(250,204,21,.12)';s.innerHTML=':ik-ogoh: Соберётся и будет работать, но '+warn+').';}
+      else {s.style.background='rgba(74,222,128,.12)';s.innerHTML=':ik-ok: Конфигурация совместима — можно собирать!';}
     }
     w.querySelectorAll('select').forEach(function(x){x.addEventListener('change',go);});
     w.querySelector('.m09-go').addEventListener('click',go);
@@ -852,28 +852,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-asm'); if(!w) return;
     var E=[{t:'Вилка компьютера вынута из розетки',ok:1},{t:'Антистатический браслет подключён к некрашеной металлической части корпуса',ok:1},{t:'Работа на ковре в шерстяном свитере — удобно и тепло',ok:0},{t:'Компоненты лежат в антистатических пакетах, карты берут за край',ok:1},{t:'Прикоснуться пальцем к контактам процессора, чтобы проверить, чистые ли они',ok:0},{t:'Пропылесосить материнскую плату обычным пылесосом, чтобы убрать пыль',ok:0}];
-    var S=[{t:'Защита от ESD и подготовка рабочего места',g:1},{t:'Установка процессора в сокет (вне корпуса)',g:2},{t:'Установка модулей RAM в слоты A2/B2',g:3},{t:'M.2 SSD ni o‘rnatish',g:3},{t:'Установка термопасты и кулера процессора',g:4},{t:'Размещение в корпусе стоек, I/O shield и блока питания',g:5},{t:'Крепление материнской платы в корпусе',g:6},{t:'Подключение кабелей 24-pin, EPS12V и передней панели',g:7},{t:'Установка и подключение SATA-дисков',g:7},{t:'Установка видеокарты и подключение питания PCIe',g:8},{t:'Упорядочивание кабелей и итоговый осмотр',g:9},{t:'Первое включение: проверка POST и BIOS',g:10}];
+    var S=[{t:'Защита от ESD и подготовка рабочего места',g:1},{t:'Установка процессора в сокет (вне корпуса)',g:2},{t:'Установка модулей RAM в слоты A2/B2',g:3},{t:'Установить M.2 SSD',g:3},{t:'Установка термопасты и кулера процессора',g:4},{t:'Размещение в корпусе стоек, I/O shield и блока питания',g:5},{t:'Крепление материнской платы в корпусе',g:6},{t:'Подключение кабелей 24-pin, EPS12V и передней панели',g:7},{t:'Установка и подключение SATA-дисков',g:7},{t:'Установка видеокарты и подключение питания PCIe',g:8},{t:'Упорядочивание кабелей и итоговый осмотр',g:9},{t:'Первое включение: проверка POST и BIOS',g:10}];
     var es=w.querySelector('.m09-esd'), pool=w.querySelector('.m09-pool'), seq=w.querySelector('.m09-seq'), so=w.querySelector('.m09-so'), eo=w.querySelector('.m09-eo'), chosen=[];
     es.innerHTML=E.map(function(e,i){return '<label><input type="checkbox" data-i="'+i+'"> <span>'+e.t+'</span></label>';}).join('');
     w.querySelector('.m09-start').addEventListener('click',function(){
       var wrong=0;
       es.querySelectorAll('label').forEach(function(l,i){var c=l.querySelector('input').checked;l.className=(c===!!E[i].ok)?'ok':'no';if(c!==!!E[i].ok)wrong++;});
       if(wrong){eo.innerHTML=':ik-xato: '+wrong+' отмечено неверно. Ковёр и шерстяная одежда накапливают статический заряд, прикосновение к контактам процессора загрязняет их и несёт риск ESD, а насадка пылесоса тоже может создавать статический заряд. Исправьте красные строки.';w.className='card';}
-      else {eo.innerHTML=':ik-ok: Ish joyi xavfsiz. Yig‘ishni boshlashingiz mumkin!';w.className='card go';}
+      else {eo.innerHTML=':ik-ok: Рабочее место безопасно. Можно начинать сборку!';w.className='card go';}
     });
     function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
     var order=shuffle(S.map(function(_,i){return i;}));
     function draw(){
       pool.innerHTML=order.filter(function(i){return chosen.indexOf(i)<0;}).map(function(i){return '<button type="button" class="m09-ch" data-i="'+i+'">'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Все шаги выбраны.</span>';
-      seq.innerHTML=chosen.map(function(i,k){return '<button type="button" class="m09-ch" data-i="'+i+'"><b>'+(k+1)+'.</b>'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Bo‘sh</span>';
+      seq.innerHTML=chosen.map(function(i,k){return '<button type="button" class="m09-ch" data-i="'+i+'"><b>'+(k+1)+'.</b>'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Пусто</span>';
       pool.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){chosen.push(+b.getAttribute('data-i'));draw();});});
       seq.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');chosen.splice(chosen.indexOf(i),1);draw();});});
     }
     w.querySelector('.m09-chk').addEventListener('click',function(){
-      if(chosen.length<S.length){so.innerHTML=':ik-ogoh: Avval barcha '+S.length+' шагов (выбрано'+chosen.length+' ta tanlandi).';return;}
+      if(chosen.length<S.length){so.innerHTML=':ik-ogoh: Сначала все '+S.length+' шагов (выбрано'+chosen.length+' шт. выбрано).';return;}
       var err=0, mx=0, items=seq.querySelectorAll('.m09-ch');
       chosen.forEach(function(i,k){var g=S[i].g, ok=g>=mx; if(ok) mx=g; else err++; items[k].className='m09-ch '+(ok?'ok':'no');});
-      so.innerHTML=err?':ik-xato: '+err+' шаг(ов) не на месте (красные). Подумайте: не выполнено ли до этого шага что-то, что ему мешает или делает его невозможным? Например, после установки видеокарты добраться до кабелей 24-pin и EPS становится трудно.':':ik-tabrik: Ajoyib! Ketma-ketlik to‘g‘ri — kompyuter birinchi urinishda yoqiladi.';
+      so.innerHTML=err?':ik-xato: '+err+' шаг(ов) не на месте (красные). Подумайте: не выполнено ли до этого шага что-то, что ему мешает или делает его невозможным? Например, после установки видеокарты добраться до кабелей 24-pin и EPS становится трудно.':':ik-tabrik: Отлично! Последовательность верна — компьютер включится с первой попытки.';
     });
     w.querySelector('.m09-rs').addEventListener('click',function(){chosen=[];order=shuffle(order);so.textContent='Нажимайте на шаги.';draw();});
     draw();
@@ -892,10 +892,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 9.2"><script type="application/json">
-  [{"s":"Процессор нужно вдавливать в сокет с усилием.","a":false,"e":"Protsessor belgi bo‘yicha erkin tushadi; kuch — pin yoki kontaktlarni bukadi."},
+  [{"s":"Процессор нужно вдавливать в сокет с усилием.","a":false,"e":"Процессор по меткам свободно ложится на место; усилие гнёт ножки или контакты."},
    {"s":"Если не снять защитную плёнку с основания кулера, процессор будет перегреваться.","a":true,"e":"Плёнка мешает теплопередаче — классическая ошибка новичков."},
    {"s":"Если под платой остаётся лишняя стойка (standoff), может возникнуть короткое замыкание.","a":true,"e":"Металл касается проводников под платой."},
-   {"s":"Если подключить разъём PWR_SW наоборот, компьютер не включится.","a":false,"e":"Tugma qutbsiz; teskari ulanish faqat LED larga ta’sir qiladi."}]
+   {"s":"Если подключить разъём PWR_SW наоборот, компьютер не включится.","a":false,"e":"Кнопка не имеет полярности; обратное подключение влияет только на светодиоды."}]
   </script></div>
 </section>
 
@@ -918,9 +918,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Гарантия и документирование</span><p>Перед заменой проверьте гарантийные пломбы и условия (на ноутбуках и брендовых компьютерах вскрытие может аннулировать гарантию). Серийный номер старой детали, модель и дата новой записываются <b>в журнал обслуживания</b>. Снятый процессор храните с защитной крышкой над контактами или в упаковке.</p></div>
 
   <div class="w-trials" data-title="Предскажите: что будет после замены?"><script type="application/json">
-  [{"t":"Новый процессор, старый BIOS","task":"<p>Студент поставил в свою старую плату процессор более нового поколения под тот же сокет. BIOS не обновлён.</p>","predict":{"q":"Наиболее вероятный результат?","o":["Всё работает как обычно","POST не проходит — нет изображения, Debug LED останавливается на «CPU»","Protsessor kuyadi","Не будет только звука"],"a":1},"result":"Старый процессор вернули на место, обновили BIOS, и после этого новый процессор заработал. У некоторых плат есть кнопка обновления BIOS без процессора (BIOS Flashback).","why":"BIOS должен знать микрокод, чтобы запустить новый процессор. Одинаковый сокет — ещё не полная совместимость."},
+  [{"t":"Новый процессор, старый BIOS","task":"<p>Студент поставил в свою старую плату процессор более нового поколения под тот же сокет. BIOS не обновлён.</p>","predict":{"q":"Наиболее вероятный результат?","o":["Всё работает как обычно","POST не проходит — нет изображения, Debug LED останавливается на «CPU»","Процессор сгорит","Не будет только звука"],"a":1},"result":"Старый процессор вернули на место, обновили BIOS, и после этого новый процессор заработал. У некоторых плат есть кнопка обновления BIOS без процессора (BIOS Flashback).","why":"BIOS должен знать микрокод, чтобы запустить новый процессор. Одинаковый сокет — ещё не полная совместимость."},
    {"t":"Разные модули памяти","task":"<p>К модулю 8 ГБ DDR4-3200 добавили модуль 8 ГБ DDR4-2666 другого производителя.</p>","predict":{"q":"Как будет работать система?","o":["Оба на 3200","Обычно оба подстраиваются под более медленный модуль (2666 или ниже)","Компьютер вообще не включится","Работает только новый модуль"],"a":1},"result":"16 ГБ, 2666 MT/s. Иногда смешанные модули дают нестабильность — проверка MemTest86 обязательна.","why":"Все модули должны работать на одной общей частоте и задержках — они подстраиваются под самый медленный."},
-   {"t":"Videokarta almashtirildi","task":"<p>Старую видеокарту заменили новой, старые драйверы не удалили. В Windows изображение есть, но игры закрываются с ошибкой.</p>","predict":{"q":"Birinchi qadam?","o":["Videokartani qaytarish","Полностью удалить старые драйверы и выполнить чистую установку нового","Blokni almashtirish","Переустановить Windows"],"a":1},"result":"После чистой установки драйверов игры заработали стабильно.","why":"Остатки старого драйвера могут конфликтовать с новой картой — особенно при смене производителя."}]
+   {"t":"Видеокарта заменена","task":"<p>Старую видеокарту заменили новой, старые драйверы не удалили. В Windows изображение есть, но игры закрываются с ошибкой.</p>","predict":{"q":"Первый шаг?","o":["Вернуть видеокарту","Полностью удалить старые драйверы и выполнить чистую установку нового","Заменить блок","Переустановить Windows"],"a":1},"result":"После чистой установки драйверов игры заработали стабильно.","why":"Остатки старого драйвера могут конфликтовать с новой картой — особенно при смене производителя."}]
   </script></div>
 </section>
 
@@ -1001,7 +1001,7 @@ code{color:var(--accent)}
   [{"s":"Модуль DDR4 нельзя вставить в слот DDR5.","a":true,"e":"Выемка (ключ) находится в другом месте."},
    {"s":"Процессор и память удобнее ставить после того, как материнская плата установлена в корпус.","a":false,"e":"Удобнее и безопаснее на столе, вне корпуса."},
    {"s":"Оперативную память можно заменять при работающем компьютере.","a":false,"e":"RAM заменяется только в холодном режиме."},
-   {"s":"Для новой системы с DDR5 нормально дольше ждать при первом включении, прежде чем появится изображение.","a":true,"e":"Xotira treningi."},
+   {"s":"Для новой системы с DDR5 нормально дольше ждать при первом включении, прежде чем появится изображение.","a":true,"e":"Тренировка памяти."},
    {"s":"Перед установкой новой видеокарты обязательно проверить мощность и разъёмы блока питания.","a":true,"e":"Иначе под нагрузкой он может отключиться или карта может вообще не работать."}]
   </script></div>
 </section>
@@ -1010,14 +1010,14 @@ code{color:var(--accent)}
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
   [{"q":"Первое условие совместимости процессора и материнской платы?","o":["Сокеты совпадают (и BIOS поддерживает процессор)","Одинаковый цвет","Один производитель","Одинаковая цена"],"a":0,"e":"Сокет + CPU Support List + версия BIOS."},
-   {"q":"В какой корпус нельзя установить материнскую плату ATX?","o":["Mini-ITX korpus","ATX Mid-tower","Full-tower","Корпус с поддержкой E-ATX"],"a":0,"e":"Корпус Mini-ITX только для плат 170 × 170 мм."},
-   {"q":"Основное средство защиты от ESD?","o":["Антистатический браслет, подключённый к металлической части корпуса","Rezina qo‘lqop","Jun gilam","Magnitli otvyortka"],"a":0,"e":"Он выравнивает потенциалы тела и корпуса."},
-   {"q":"В какие слоты обычно рекомендуется ставить два модуля RAM на плате с четырьмя слотами?","o":["A2 и B2 (по руководству)","A1 va A2","Istalgan ikkitasiga","B1 va B2"],"a":0,"e":"Для двухканального режима — пара, указанная в руководстве."},
+   {"q":"В какой корпус нельзя установить материнскую плату ATX?","o":["Корпус Mini-ITX","ATX Mid-tower","Full-tower","Корпус с поддержкой E-ATX"],"a":0,"e":"Корпус Mini-ITX только для плат 170 × 170 мм."},
+   {"q":"Основное средство защиты от ESD?","o":["Антистатический браслет, подключённый к металлической части корпуса","Резиновые перчатки","Шерстяной ковёр","Магнитная отвёртка"],"a":0,"e":"Он выравнивает потенциалы тела и корпуса."},
+   {"q":"В какие слоты обычно рекомендуется ставить два модуля RAM на плате с четырьмя слотами?","o":["A2 и B2 (по руководству)","A1 и A2","В любые два","B1 и B2"],"a":0,"e":"Для двухканального режима — пара, указанная в руководстве."},
    {"q":"Самая распространённая ошибка при установке кулера?","o":["Не снять защитную плёнку с основания кулера","Затягивать винты по диагонали","Подключить вентилятор к CPU_FAN","Нанести меньше термопасты"],"a":0,"e":"Плёнка мешает теплопередаче."},
    {"q":"На каком разъёме передней панели важна полярность (+/−)?","o":["PLED (индикатор питания)","PWR_SW","RESET_SW","Ни на одном не важна"],"a":0,"e":"Светодиод — это диод, ток течёт только в одном направлении."},
-   {"q":"На Debug LED горит индикатор «CPU». Что вы проверите в первую очередь?","o":["Кабель EPS12V и установку процессора","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"Питание или установка процессора."},
+   {"q":"На Debug LED горит индикатор «CPU». Что вы проверите в первую очередь?","o":["Кабель EPS12V и установку процессора","Кабель монитора","Клавиатура","Антенна Wi-Fi"],"a":0,"e":"Питание или установка процессора."},
    {"q":"Какой компонент можно заменять при работающей системе?","o":["Внешний диск USB","Оперативная память","Видеокарта","Процессор"],"a":0,"e":"USB поддерживает горячее подключение."},
-   {"q":"Что часто делают перед использованием процессора нового поколения на старой плате?","o":["BIOS yangilanadi","Переустанавливают Windows","RAM almashtiriladi","Blok almashtiriladi"],"a":0,"e":"BIOS должен знать микрокод процессора."},
+   {"q":"Что часто делают перед использованием процессора нового поколения на старой плате?","o":["Обновляется BIOS","Переустанавливают Windows","Заменяется ОЗУ","Заменяется блок"],"a":0,"e":"BIOS должен знать микрокод процессора."},
    {"q":"Какая пара подходит для проверки стабильности после сборки компьютера?","o":["OCCT (стресс) и MemTest86 (память)","Word и Excel","Paint и Notepad","Браузер и проигрыватель"],"a":0,"e":"Стабильность под нагрузкой и ошибки памяти."}]
   </script></div>
 </section>
@@ -1268,7 +1268,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1391,7 +1391,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

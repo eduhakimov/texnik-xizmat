@@ -677,15 +677,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"Адаптер сети (NIC)","d":"Устройство, подключающее компьютер к сети: Ethernet (кабель) или Wi-Fi."},
-   {"t":"MAC manzil","d":"48-битный аппаратный адрес адаптера, например <code>3C-7C-3F-1A-2B-4D</code>. ipconfig /all на Physical Address."},
-   {"t":"Адрес IPv4 и маска","d":"Kompyuterning tarmoqdagi manzili (192.168.1.37) va qaysi qismi tarmoq ekanini ko‘rsatuvchi maska (255.255.255.0 = /24)."},
-   {"t":"Вход по умолчанию","d":"Порт-оф в другие сети (Интернет) обычно является адресом маршрутизатора. <b>в одной ветке</b> Это должно быть так."},
-   {"t":"DHCP","d":"Служба, которая автоматически предоставляет IP-адрес, маску, шлюз и DNS (обычно на маршрутизаторе). ipconfig /all: DHCP Enabled, DHCP Server, Lease Obtained."},
-   {"t":"DNS","d":"Domen nomlarini (google.com) IP manzillarga aylantiruvchi tizim. DNS ishlamasa, IP bo‘yicha ping ketadi, nom bo‘yicha — yo‘q."},
-   {"t":"APIPA (169.254.x.x)","d":"Автоматический адрес, который Windows устанавливает себе в случае отказа DHCP-сервера. Без шлюза вы не можете подключиться к Интернету. Это диагностический знак ."},
-   {"t":"Loopback (127.0.0.1)","d":"Адрес компьютера \"на себя\". Если он получает пинг, то TCP/IP-пакет работает программно."},
-   {"t":"ICMP и ping","d":"ping ICMP отправляет Echo Request и ожидает ответ от Echo. Результат: время (time, ms), TTL и процент потерь."}
+   {"t":"Сетевой адаптер (NIC)","d":"Устройство, подключающее компьютер к сети: Ethernet (кабель) или Wi-Fi. У каждого есть уникальный физический адрес — MAC."},
+   {"t":"MAC-адрес","d":"48-битный аппаратный адрес адаптера, например <code>3C-7C-3F-1A-2B-4D</code>. В ipconfig /all — «Physical Address»."},
+   {"t":"IPv4-адрес и маска","d":"Адрес компьютера в сети (192.168.1.37) и маска, показывающая, какая часть — сеть (255.255.255.0 = /24)."},
+   {"t":"Основной шлюз (Default Gateway)","d":"Дверь в другие сети (в Интернет) — обычно адрес роутера. Он должен быть <b>в одной сети</b> с компьютером."},
+   {"t":"DHCP","d":"Служба, автоматически выдающая IP-адрес, маску, шлюз и DNS (обычно на роутере). ipconfig /all: «DHCP Enabled», «DHCP Server», «Lease Obtained»."},
+   {"t":"DNS","d":"Система, превращающая доменные имена (google.com) в IP-адреса. Если DNS не работает, ping по IP проходит, а по имени — нет."},
+   {"t":"APIPA (169.254.x.x)","d":"Автоматический адрес, который Windows назначает себе, не получив ответа от DHCP-сервера. Без шлюза — в Интернет не выйти. Это диагностический признак."},
+   {"t":"Петлевой интерфейс (Loopback, 127.0.0.1)","d":"Адрес компьютера «самому себе». Если ping до него проходит, программный стек TCP/IP работает."},
+   {"t":"ICMP и ping","d":"ping отправляет ICMP Echo Request и ждёт Echo Reply. Результат: есть ли ответ, время (time, ms), TTL и процент потерь."}
   ]
   </script></div>
 </section>
@@ -723,11 +723,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-karta:</span><b>Платёжный терминал в магазине</b>Ping доходит до шлюза, но не до 8.8.8.8 — проблема на стороне провайдера; кассир может сообщить об этом за минуту.</div>
   </div>
   <div class="w-tf" data-title="Разминка: 5 утверждений"><script type="application/json">
-  [{"s":"169.254.x.x manzil — DHCP serverdan javob olinmaganining belgisi.","a":true,"e":"Windows bunday holatda APIPA manzilini o‘zi tanlaydi; shlyuz bo‘lmaydi."},
-   {"s":"ping 127.0.0.1 muvaffaqiyatli bo‘lsa, kabel ham albatta ulangan.","a":false,"e":"Loopback пакеты не выходят из адаптера. Он только проверяет TCP/IP стек программного обеспечения."},
-   {"s":"Шлюз должен быть в одной сети (одной подсети) с компьютером.","a":true,"e":"Компьютер обращается к шлюзу напрямую через локальную сеть."},
-   {"s":"ping 8.8.8.8 ishlab, ping google.com ishlamasa — muammo DNS da.","a":true,"e":"Есть доступ к Интернету по IP-адресу, только анонимность."},
-   {"s":"Команда ipconfig /release удаляет все сетевые драйверы на компьютере.","a":false,"e":"U faqat DHCP orqali olingan manzilni bo‘shatadi; /renew bilan yangisi so‘raladi."}]
+  [{"s":"Адрес 169.254.x.x — признак того, что от DHCP-сервера не получен ответ.","a":true,"e":"В этом случае Windows сама выбирает APIPA-адрес; шлюза не будет."},
+   {"s":"Если ping 127.0.0.1 успешен, значит, и кабель точно подключён.","a":false,"e":"Пакеты loopback не выходят за пределы адаптера. Он проверяет только программный стек TCP/IP."},
+   {"s":"Шлюз должен быть в одной сети (одной подсети) с компьютером.","a":true,"e":"Компьютер обращается к шлюзу напрямую, по локальной сети."},
+   {"s":"Если ping 8.8.8.8 проходит, а ping google.com — нет, проблема в DNS.","a":true,"e":"Выход в Интернет по IP есть, не определяются только имена."},
+   {"s":"Команда ipconfig /release удаляет все сетевые драйверы компьютера.","a":false,"e":"Она лишь освобождает адрес, полученный по DHCP; новый запрашивается через /renew."}]
   </script></div>
 </section>
 
@@ -818,19 +818,19 @@ Ethernet adapter Ethernet:
     var scr=w.querySelector('.a18-scr'), inp=w.querySelector('input'), out=w.querySelector('.a18-out'), sel=w.querySelector('.a18-diag'), tabs=w.querySelector('.a18-tabs');
     var MAC='3C-7C-3F-1A-2B-4D';
     var C=[
-      {n:'Образец: здоровый ПК',t:'LAB-PC07. Пользователь: Все работает, только проверьте.',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:true,a:'ok',e:'Barcha pog‘onalar javob berdi: shlyuz, 8.8.8.8 va nom bo‘yicha ping.'},
-      {n:'Kabel',t:'LAB-PC12. Сегодня утром я сбросил столик, и с тех пор нет интернета.',ip:'',media:true,a:'cable',e:'Media State: Media disconnected и General failure пакет даже не выходит из адаптера. Проверьте разъем кабеля, розетку и порт коммутатора.'},
-      {n:'169.254',t:'Это ноутбук в спальне. Он подключен к Wi-Fi, но говорит: "Нет интернета".',ip:'169.254.37.112',m:'255.255.0.0',gw:'',dns:'',dhcp:true,apipa:true,a:'apipa',e:'Autoconfiguration IPv4 169.254.x.x, shlyuz bo‘sh, /renew — «unable to contact your DHCP server». Router/DHCP xizmatini tekshiring, keyin ipconfig /renew.'},
-      {n:'Shlyuz',t:'ПК бухгалтерского учета. Вчера кто-то вручную установил сетевые настройки. Принтер в сети работает, Интернет нет',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.254',realgw:'192.168.1.1',dns:'8.8.8.8',dhcp:false,a:'gw',e:'Lokal qurilmalar (192.168.1.1) javob beradi, lekin shlyuz 192.168.1.254 — mavjud emas: «Destination host unreachable» o‘z IP dan keladi. Shlyuzni 192.168.1.1 qiling yoki DHCP ga qaytaring.'},
-      {n:'DNS',t:'Студенческий ноутбук. Telegram работает, а веб-сайты в браузере не открываются.',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.250',dhcp:false,baddns:true,a:'dns',e:'IP bo‘yicha Internet bor (8.8.8.8 javob beradi), nom bo‘yicha — «could not find host», nslookup — timeout. DNS server 192.168.1.250 mavjud emas: to‘g‘ri DNS ni kiriting yoki DHCP ga qaytaring, keyin ipconfig /flushdns.'},
-      {n:'To‘qnashuv',t:'LAB-PC03. Иногда работает, а иногда нет. То же самое происходит на соседнем компьютере.',ip:'192.168.1.50',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:false,dup:true,a:'dup',e:'ipconfig /all da (Duplicate) в сети есть другое устройство с тем же IP-адресом. Зарегистрируйте статические адреса, введите не дублирующийся IP или используйте DHCP'}
+      {n:'Пример: исправный ПК',t:'LAB-PC07. Пользователь: «Всё работает, просто проверьте».',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:true,a:'ok',e:'Все уровни ответили: шлюз, 8.8.8.8 и ping по имени.'},
+      {n:'Кабель',t:'LAB-PC12. «Утром уборщица сдвинула стол, с тех пор Интернета нет. На значке сети красный «x»».',ip:'',media:true,a:'cable',e:'«Media State: Media disconnected» и «General failure» — пакет даже не выходит из адаптера. Проверьте разъём кабеля, розетку и порт коммутатора.'},
+      {n:'169.254',t:'Ноутбук в общежитии. «Подключён к Wi-Fi, но пишет «No Internet». Роутер не перезагружали».',ip:'169.254.37.112',m:'255.255.0.0',gw:'',dns:'',dhcp:true,apipa:true,a:'apipa',e:'Autoconfiguration IPv4 169.254.x.x, шлюз пуст, /renew — «unable to contact your DHCP server». Проверьте роутер/службу DHCP, затем ipconfig /renew.'},
+      {n:'Шлюз',t:'ПК бухгалтерии. «Вчера кто-то вручную ввёл настройки сети. Сетевой принтер работает, Интернет — нет».',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.254',realgw:'192.168.1.1',dns:'8.8.8.8',dhcp:false,a:'gw',e:'Локальные устройства (192.168.1.1) отвечают, но шлюза 192.168.1.254 не существует: «Destination host unreachable» приходит с собственного IP. Укажите шлюз 192.168.1.1 или верните DHCP.'},
+      {n:'DNS',t:'Ноутбук студента. «Telegram работает, сайты в браузере не открываются».',ip:'192.168.1.37',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.250',dhcp:false,baddns:true,a:'dns',e:'Интернет по IP есть (8.8.8.8 отвечает), по имени — «could not find host», nslookup — timeout. DNS-сервер 192.168.1.250 не существует: укажите правильный DNS или верните DHCP, затем ipconfig /flushdns.'},
+      {n:'Конфликт',t:'LAB-PC03. «То работает, то нет. На соседнем компьютере то же самое».',ip:'192.168.1.50',m:'255.255.255.0',gw:'192.168.1.1',dns:'192.168.1.1',dhcp:false,dup:true,a:'dup',e:'«(Duplicate)» в ipconfig /all — в сети есть другое устройство с тем же IP. Составьте список статических адресов, назначьте неповторяющийся IP или используйте DHCP.'}
     ];
     var cur=0, cnt=0, done={}, hist=[], hp=0;
     C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
     function p(s){scr.textContent+=s+'\n';scr.scrollTop=scr.scrollHeight;}
     function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
     function ipcfg(all){var c=C[cur], s='\nWindows IP Configuration\n\n';
-      if(all) s+='   Название хоста: LAB-PC'+(cur+7)+'\n   Primary Dns Suffix  . . . . . . . :\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n\n';
+      if(all) s+='   Host Name . . . . . . . . . . . . : LAB-PC'+(cur+7)+'\n   Primary Dns Suffix  . . . . . . . :\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n\n';
       s+='Ethernet adapter Ethernet:\n\n';
       if(c.media) return s+'   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :\n'+(all?'   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller\n   Physical Address. . . . . . . . . : '+MAC+'\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n':'');
       s+='   Connection-specific DNS Suffix  . :\n';
@@ -839,7 +839,7 @@ Ethernet adapter Ethernet:
       if(c.apipa) s+='   Autoconfiguration IPv4 Address. . : '+c.ip+(all?'(Preferred)':'')+'\n';
       else s+='   IPv4 Address. . . . . . . . . . . : '+c.ip+(all?(c.dup?'(Duplicate)':'(Preferred)'):'')+'\n';
       s+='   Subnet Mask . . . . . . . . . . . : '+c.m+'\n';
-      if(all&&c.dhcp&&!c.apipa) s+='   Lease Obtained. . . . . . . . . . : 28-noyabr, 2026 8:02:11\n   Lease Expires . . . . . . . . . . : 29-noyabr, 2026 8:02:11\n';
+      if(all&&c.dhcp&&!c.apipa) s+='   Lease Obtained. . . . . . . . . . : 28 ноября 2026 г. 8:02:11\n   Lease Expires . . . . . . . . . . : 29 ноября 2026 г. 8:02:11\n';
       s+='   Default Gateway . . . . . . . . . : '+(c.gw||'')+'\n';
       if(all&&c.dhcp&&!c.apipa) s+='   DHCP Server . . . . . . . . . . . : 192.168.1.1\n';
       if(all) s+='   DNS Servers . . . . . . . . . . . : '+(c.dns||'fec0:0:0:ffff::1%1')+'\n   NetBIOS over Tcpip. . . . . . . . : Enabled\n';
@@ -850,7 +850,7 @@ Ethernet adapter Ethernet:
     function ping(arg){
       var c=C[cur], parts=arg.split(/\s+/), n=4, t='';
       for(var i=0;i<parts.length;i++){ if(parts[i]==='-n'&&parts[i+1]){n=Math.max(1,Math.min(20,parseInt(parts[i+1],10)||4));i++;} else if(parts[i]==='-t'||parts[i]==='-4'){ } else if(parts[i]) t=parts[i]; }
-      if(!t) return 'Использование: ping [-t] [-n count] [-l size] target_name';
+      if(!t) return 'Usage: ping [-t] [-n count] [-l size] target_name';
       var host=t, ip=t, isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t);
       if(t==='localhost'){ return '\nPinging LAB-PC [::1] with 32 bytes of data:\n'+Array(n+1).join('Reply from ::1: time<1ms\n')+'\nPing statistics for ::1:\n    Packets: Sent = '+n+', Received = '+n+', Lost = 0 (0% loss),'; }
       if(isName){ if(c.media||c.apipa||c.baddns||(c.gw!=='192.168.1.1'&&c.dns!=='192.168.1.1')) return 'Ping request could not find host '+t+'. Please check the name and try again.';
@@ -873,7 +873,7 @@ Ethernet adapter Ethernet:
       }
       return head+body+stats(ip,n,rc,times);
     }
-    function nslookup(arg){var c=C[cur]; if(!arg) return 'Default Server:  router\nAddress:  '+(c.dns||'')+'\n\n(interaktiv rejim bu trenajyorda yo‘q — nom bilan yozing: nslookup google.com)';
+    function nslookup(arg){var c=C[cur]; if(!arg) return 'Default Server:  router\nAddress:  '+(c.dns||'')+'\n\n(интерактивного режима в этом тренажёре нет — пишите с именем: nslookup google.com)';
       if(c.media||c.apipa) return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+(c.dns||'::1')+'\n\n*** Request to UnKnown timed-out';
       if(c.baddns) return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+c.dns+'\n\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to UnKnown timed-out';
       if(c.gw!=='192.168.1.1'&&c.dns!=='192.168.1.1') return 'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  '+c.dns+'\n\n*** Request to UnKnown timed-out';
@@ -885,12 +885,12 @@ Ethernet adapter Ethernet:
       if(l==='help'||l==='?'){p('Команды: ipconfig, ipconfig /all, ipconfig /release, ipconfig /renew, ipconfig /flushdns, ping <manzil> [-n N], nslookup <nom>, arp -a, cls');return;}
       if(l==='ipconfig'){r=ipcfg(false);cnt++;}
       else if(l==='ipconfig /all'){r=ipcfg(true);cnt++;}
-      else if(l==='ipconfig /release'){r=c.dhcp&&!c.media?'\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Default Gateway . . . . . . . . . :':(c.media?'\nThe operation failed as no adapter is in the state permissible for\nthis operation.':'\nAdapter statik IP bilan sozlangan — DHCP manzili yo‘q, bo‘shatiladigan narsa yo‘q.');}
-      else if(l==='ipconfig /renew'){ if(c.media) r='\nThe operation failed as no adapter is in the state permissible for\nthis operation.'; else if(c.apipa) r='\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.'; else if(!c.dhcp) r='\nAdapter statik IP bilan sozlangan: /renew faqat DHCP adapterlar uchun.'; else r=ipcfg(false); cnt++;}
+      else if(l==='ipconfig /release'){r=c.dhcp&&!c.media?'\nWindows IP Configuration\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . :\n   Default Gateway . . . . . . . . . :':(c.media?'\nThe operation failed as no adapter is in the state permissible for\nthis operation.':'\nАдаптер настроен со статическим IP — DHCP-адреса нет, освобождать нечего.');}
+      else if(l==='ipconfig /renew'){ if(c.media) r='\nThe operation failed as no adapter is in the state permissible for\nthis operation.'; else if(c.apipa) r='\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.'; else if(!c.dhcp) r='\nАдаптер настроен со статическим IP: /renew только для DHCP-адаптеров.'; else r=ipcfg(false); cnt++;}
       else if(l==='ipconfig /flushdns'){r='\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.';}
       else if(l.indexOf('ping')===0){r=ping(raw.slice(4).trim());cnt++;}
       else if(l.indexOf('nslookup')===0){r=nslookup(raw.slice(8).trim());cnt++;}
-      else if(l==='arp -a'){ r=c.media||c.apipa?'No ARP Entries Found.':'\nInterface: '+c.ip+' --- 0xc\n  Internet Address      Physical Address      Type\n  192.168.1.1           f4-ec-38-5a-10-01     dynamic\n  192.168.1.20          00-1b-a9-44-7c-2e     dynamic\n  192.168.1.255         ff-ff-ff-ff-ff-ff     static'+(c.dup?'\n  (eslatma: 192.168.1.50 uchun MAC ikki xil ko‘rinyapti — to‘qnashuv belgisi)':'');cnt++;}
+      else if(l==='arp -a'){ r=c.media||c.apipa?'No ARP Entries Found.':'\nInterface: '+c.ip+' --- 0xc\n  Internet Address      Physical Address      Type\n  192.168.1.1           f4-ec-38-5a-10-01     dynamic\n  192.168.1.20          00-1b-a9-44-7c-2e     dynamic\n  192.168.1.255         ff-ff-ff-ff-ff-ff     static'+(c.dup?'\n  (примечание: для 192.168.1.50 виден разный MAC — признак конфликта)':'');cnt++;}
       else r="'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,\noperable program or batch file.";
       p(r+'\n');
     }
@@ -901,12 +901,12 @@ Ethernet adapter Ethernet:
     });
     [].forEach.call(w.querySelectorAll('.a18-q button'),function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'));});});
     function pick(k){cur=k;cnt=0;sel.value='';[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a18-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trenajyor]\n(c) talabalar uchun simulyatsiya. «help» — buyruqlar ro‘yxati.\n\n'; out.style.border='';out.textContent='Выполните как минимум два диагностических запроса, а затем выберите диагноз.';}
+      w.querySelector('.a18-case').innerHTML='<b>Состояние '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [тренажёр]\n(c) симуляция для студентов. «help» — список команд.\n\n'; out.style.border='';out.textContent='Выполните минимум две диагностические команды, затем выберите диагноз.';}
     w.querySelector('.a18-chk').addEventListener('click',function(){var c=C[cur];
-      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval kamida ikkita diagnostika buyrug‘ini bajaring — tashxis dalilga tayanishi kerak.';return;}
-      if(!sel.value){out.textContent='Tashxisni tanlang.';return;}
-      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a18-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>Все случаи решены!</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Noto‘g‘ri. Zinapoyani pastdan tekshiring: Media State → IPv4 (169.254?) → (Duplicate)? → ping shlyuz → ping 8.8.8.8 → ping nom.';}
+      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Сначала выполните минимум две диагностические команды — диагноз должен опираться на доказательства.';return;}
+      if(!sel.value){out.textContent='Выберите диагноз.';return;}
+      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a18-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Верно! '+c.e+(n===6?' <b>Все случаи решены!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Неверно. Проверяйте лестницу снизу: Media State → IPv4 (169.254?) → (Duplicate)? → ping шлюза → ping 8.8.8.8 → ping имени.';}
     });
     pick(0);
   })();
@@ -936,26 +936,26 @@ Ethernet adapter Ethernet:
     function P(s){var m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;var a=[+m[1],+m[2],+m[3],+m[4]];if(a.some(function(x){return x>255;}))return null;return ((a[0]*16777216)+(a[1]<<16)+(a[2]<<8)+a[3])>>>0;}
     function S(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
     function kind(n){var a=n>>>24,b=(n>>>16)&255;
-      if(a===127) return 'Отзывы о loopback';
-      if(a===169&&b===254) return '<b style="color:var(--bad)">APIPA</b> Ответ от DHCP отсутствует';
-      if(a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)) return 'адрес частной (локальной сети)';
-      if(a===0) return 'noto‘g‘ri (0.x.x.x)';
-      if(a>=224) return 'multicast/special не передается на компьютер';
-      return 'публичный адрес';}
+      if(a===127) return 'loopback (обращение к себе)';
+      if(a===169&&b===254) return '<b style="color:var(--bad)">APIPA</b> — нет ответа от DHCP';
+      if(a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)) return 'частный (локальной сети) адрес';
+      if(a===0) return 'недопустимый (0.x.x.x)';
+      if(a>=224) return 'multicast/специальный — компьютеру не назначается';
+      return 'публичный (public) адрес';}
     w.querySelector('.a18-vb').addEventListener('click',function(){
       var ip=P(w.querySelector('.a18-ip').value), mk=P(w.querySelector('.a18-mk').value), gws=w.querySelector('.a18-gw').value.trim(), gw=gws?P(gws):null, r=[];
       var o=w.querySelector('.a18-r');
-      if(ip===null||mk===null){o.innerHTML=':ik-xato: IP yoki maska formati noto‘g‘ri (masalan, 192.168.1.37).';return;}
-      var inv=(~mk)>>>0; if(((inv+1)&inv)!==0){o.innerHTML=':ik-xato: Maska noto‘g‘ri: 1 lar ketma-ket bo‘lishi kerak (255.255.255.0, 255.255.0.0 …).';return;}
+      if(ip===null||mk===null){o.innerHTML=':ik-xato: Неверный формат IP или маски (например, 192.168.1.37).';return;}
+      var inv=(~mk)>>>0; if(((inv+1)&inv)!==0){o.innerHTML=':ik-xato: Неверная маска: единицы должны идти подряд (255.255.255.0, 255.255.0.0 …).';return;}
       var pre=32; for(var t=inv;t;t>>>=1)pre--; var net=(ip&mk)>>>0, bc=(net|inv)>>>0;
-      r.push('Manzil turi: '+kind(ip));
-      r.push('Tarmoq: <code>'+S(net)+'/'+pre+'</code>, broadcast: <code>'+S(bc)+'</code>, xostlar: '+(pre<=30?S(net+1)+' – '+S(bc-1):'—'));
-      if(ip===net||ip===bc) r.push('<b style="color:var(--bad)">Ошибка:</b> IP-адрес сети или broadcast address не может быть присвоен компьютеру .');
-      if(!gws) r.push('<b style="color:var(--warn)">Нет шлюза</b> Вы можете работать только в этой сети, вы не можете подключиться к Интернету.');
+      r.push('Тип адреса: '+kind(ip));
+      r.push('Сеть: <code>'+S(net)+'/'+pre+'</code>, broadcast: <code>'+S(bc)+'</code>, хостов: '+(pre<=30?S(net+1)+' – '+S(bc-1):'—'));
+      if(ip===net||ip===bc) r.push('<b style="color:var(--bad)">Ошибка:</b> IP совпадает с адресом сети или broadcast — назначить компьютеру нельзя.');
+      if(!gws) r.push('<b style="color:var(--warn)">Шлюза нет</b> — можно работать только внутри этой сети, в Интернет не выйти.');
       else if(gw===null) r.push('<b style="color:var(--bad)">Неверный формат шлюза.</b>');
-      else if(((gw&mk)>>>0)!==net) r.push('<b style="color:var(--bad)">Дверь в другой сети!</b> ('+S((gw&mk)>>>0)+'/'+pre+') компьютер не может до него добраться.');
-      else if(gw===ip) r.push('<b style="color:var(--bad)">Шлюз равен собственному IP-адресу компьютера.</b>');
-      else r.push('<span style="color:var(--ok)">✓ шлюз находится в этой сети.</span>');
+      else if(((gw&mk)>>>0)!==net) r.push('<b style="color:var(--bad)">Шлюз в другой сети!</b> ('+S((gw&mk)>>>0)+'/'+pre+') — компьютер не сможет до него достучаться.');
+      else if(gw===ip) r.push('<b style="color:var(--bad)">Шлюз совпадает с собственным IP компьютера.</b>');
+      else r.push('<span style="color:var(--ok)">✓ Шлюз в этой сети.</span>');
       o.innerHTML=r.join('<br>');
     });
   })();
@@ -963,10 +963,10 @@ Ethernet adapter Ethernet:
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат команды"><script type="application/json">
-  [{"t":"Shlyuz noto‘g‘ri","task":"<p>IP 192.168.1.37/24, shlyuz qo‘lda 192.168.1.254 deb kiritilgan (bunday qurilma yo‘q). Bajarildi: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"Каков ответ?","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","Ping request could not find host (запрос не мог найти хоста)","Javoblarning hammasi time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"Компьютер запрашивает MAC-адрес пакета через ARP, чтобы отправить его в шлюз, и получает ответ \"нет\" сам не доступен.","more":"В статистике эти ответы можно рассматривать как Received, не в процентах, а по тому, от кого они пришли."},
-   {"t":"DHCP serverisiz","task":"<p>Маршрутизатор выключен, компьютер включен в режим DHCP. <code>ipconfig</code> выполнено.</p>","predict":{"q":"Каким будет IPv4?","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","0.0.0.0 doim","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"Если DHCP не отвечает, Windows выберет адрес из диапазона APIPA.","more":"После включения маршрутизатора <code>ipconfig /renew</code> и получаем новое местоположение."},
-   {"t":"Loopback","task":"<p>Tarmoq kabeli uzilgan. <code>ping 127.0.0.1</code> bajarildi.</p>","predict":{"q":"Natija?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Javoblar keladi","why":"Пакеты Loopback обращаются внутри компьютера, не завися от кабеля.","more":"Таким образом, тест цикла проверяет только стек TCP/IP."},
-   {"t":"DNS kesh","task":"<p>Сайт переместился на другой сервер (сменен IP-адрес). Компьютер все еще обращается к старому IP-адресу.</p>","predict":{"q":"Какая заповедь поможет?","o":["ipconfig /flushdns","ipconfig /release","ping -t","arp -a"],"a":0},"result":"<code>ipconfig /flushdns</code>","why":"DNS kesh eski javobni saqlab turadi; uni tozalash yangi so‘rovni majbur qiladi.","more":"Просмотр кэша: <code>ipconfig /displaydns</code>."}]
+  [{"t":"Неверный шлюз","task":"<p>IP 192.168.1.37/24, шлюз вручную указан 192.168.1.254 (такого устройства нет). Выполнено: <code>ping 8.8.8.8</code>.</p>","predict":{"q":"Какой ответ появится?","o":["Reply from 8.8.8.8 …","Reply from 192.168.1.37: Destination host unreachable.","Ping request could not find host","Все ответы с time=1ms"],"a":1},"result":"<code>Reply from 192.168.1.37: Destination host unreachable.</code>","why":"Чтобы отправить пакет шлюзу, компьютер запрашивает его MAC через ARP; ответа нет — и он сам отвечает «недостижимо».","more":"В статистике такие ответы могут считаться «Received» — смотрите не на процент, а на то, от кого пришёл ответ."},
+   {"t":"DHCP serverisiz","task":"<p>Роутер выключен, компьютер включили в режиме DHCP. Выполнен <code>ipconfig</code>.</p>","predict":{"q":"Каким будет IPv4?","o":["192.168.1.37","169.254.x.x (Autoconfiguration)","Всегда 0.0.0.0","127.0.0.1"],"a":1},"result":"<code>Autoconfiguration IPv4 Address . . : 169.254.…</code>","why":"Если DHCP не отвечает, Windows выбирает адрес из диапазона APIPA. Шлюза не будет.","more":"После включения роутера новый адрес получают командой <code>ipconfig /renew</code>."},
+   {"t":"Петлевой интерфейс (Loopback)","task":"<p>Сетевой кабель отключён. Выполнен <code>ping 127.0.0.1</code>.</p>","predict":{"q":"Результат?","o":["General failure","Reply from 127.0.0.1: bytes=32 time<1ms","Request timed out","could not find host"],"a":1},"result":"Ответы придут","why":"Пакеты loopback ходят внутри компьютера и от кабеля не зависят.","more":"Поэтому тест loopback проверяет только стек TCP/IP."},
+   {"t":"Кеш DNS","task":"<p>Сайт переехал на другой сервер (IP изменился). Компьютер всё ещё обращается к старому IP.</p>","predict":{"q":"Какая команда поможет?","o":["ipconfig /flushdns","ipconfig /release","ping -t","arp -a"],"a":0},"result":"<code>ipconfig /flushdns</code>","why":"Кэш DNS хранит старый ответ; его очистка заставляет сделать новый запрос.","more":"Просмотр кэша: <code>ipconfig /displaydns</code>."}]
   </script></div>
 </section>
 
@@ -976,25 +976,25 @@ Ethernet adapter Ethernet:
   <div class="callout note"><b>Задание 1.</b> Решите все 6 случаев в тренажёре терминала (6 / 6). Для каждого напишите, какая команда дала решающее доказательство. <b>Задание 2.</b> Проверьте в валидаторе следующее и напишите вывод: (a) 192.168.10.25 / 255.255.255.0, шлюз 192.168.1.1; (b) 10.0.5.200 / 255.255.0.0, шлюз 10.0.0.1; (c) 169.254.12.7 / 255.255.0.0, без шлюза; (d) 172.16.4.0 / 255.255.255.0, шлюз 172.16.4.1.</div>
 
   <div class="w-match" data-title="3. Признак → диагноз"><script type="application/json">
-  [["Состояние медиа: Media disconnected","Проблема с кабелем или портом"],["Autoconfiguration IPv4 Address: 169.254.x.x","Адрес не получен с сервера DHCP"],["Адрес IPv4: ... ((Duplicate)","Конфликт IP в сети"],["ping 8.8.8.8 — OK, ping google.com — could not find host","DNS ishlamayapti"],["ping shlyuz — OK, ping 8.8.8.8 — Request timed out","Отключение со стороны маршрутизатора / провайдера"],["ping 127.0.0.1 — javob yo‘q","Стек TCP/IP поврежден"]]
+  [["Media State: Media disconnected","Проблема с кабелем или портом"],["Autoconfiguration IPv4 Address: 169.254.x.x","Адрес от DHCP-сервера не получен"],["IPv4 Address: …(Duplicate)","Конфликт IP в сети"],["ping 8.8.8.8 — OK, ping google.com — could not find host","Не работает DNS"],["ping шлюза — OK, ping 8.8.8.8 — Request timed out","Обрыв на стороне роутера/провайдера"],["ping 127.0.0.1 — нет ответа","Повреждён стек TCP/IP"]]
   </script></div>
 
   <div class="w-order" data-title="4. Порядок проверки «снизу вверх»"><script type="application/json">
-  ["Просмотр состояния портов и адаптера (Media State)","ping 127.0.0.1","ipconfig /all: IPv4, маска, шлюз, DNS","ping свой IP адрес","ping главный шлюз","ping 8.8.8.8","ping google.com (yoki nslookup)"]
+  ["Посмотреть индикаторы порта и состояние адаптера (Media State)","ping 127.0.0.1","ipconfig /all: IPv4, маска, шлюз, DNS","ping собственного IP-адреса","ping основного шлюза","ping 8.8.8.8","ping google.com (или nslookup)"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Прочитайте статистику ping"><script type="application/json">
-  [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time 3 ms dan 480 ms gacha sakraydi (Wi-Fi). Xulosa?","o":["Нестабильное соединение: проверка качества сигнала или занятости канала местоположение, канал, кабель","Hammasi a’lo","DNS muammosi","Выявлено столкновение IP"],"a":0,"e":"Потеря и распределение времени классический признак нестабильной беспроводной связи."},
-   {"q":"Barcha 4 javob: <code>Reply from 192.168.1.37: Destination host unreachable.</code> Statistikada <code>Lost = 0 (0% loss)</code>. Ulanish bormi?","o":["Нет Ответы были даны вашим компьютером, а не целью","Ha, 0% loss","Да, но медленно","Только DNS"],"a":0,"e":"Ответы Unreachable считаются Received, но не достигли цели."},
-   {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. TTL nimani ko‘rsatadi?","o":["Калькулятор остаточного времени существования пакета (уменьшается на каждом маршрутизаторе)","Tezlik Mbit/s","Paket hajmi","Javoblar soni"],"a":0,"e":"TTL har bir marshrutizatorda 1 ga kamayadi; boshlang‘ich qiymat OT ga bog‘liq. Yo‘lni batafsil tracert ko‘rsatadi (19-laboratoriya)."},
-   {"q":"<code>PING: transmit failed. General failure.</code> Какова наиболее вероятная причина?","o":["Адаптер не подключен/открыт или маршрутизатор отсутствует","Sayt o‘chiq","DNS-каше устарело","Parol noto‘g‘ri"],"a":0,"e":"Пакет даже не вышел из компьютера сначала адаптер и кабель."}]
+  [{"q":"<code>Packets: Sent = 50, Received = 41, Lost = 9 (18% loss)</code>, time скачет от 3 ms до 480 ms (Wi-Fi). Вывод?","o":["Связь нестабильна: качество сигнала или занятый канал — проверить расположение, канал, кабель","Всё отлично","Проблема с DNS","Точно конфликт IP"],"a":0,"e":"Потери и разброс time — классический признак нестабильной беспроводной связи."},
+   {"q":"Все 4 ответа: <code>Reply from 192.168.1.37: Destination host unreachable.</code> В статистике <code>Lost = 0 (0% loss)</code>. Связь есть?","o":["Нет — ответы дал не адресат, а ваш же компьютер","Ha, 0% loss","Да, но медленно","Нет только DNS"],"a":0,"e":"Ответы «Unreachable» считаются «Received», но цель не достигнута."},
+   {"q":"<code>Reply from 8.8.8.8: bytes=32 time=26ms TTL=117</code>. Что показывает TTL?","o":["Остаток счётчика «жизни» пакета (уменьшается на каждом роутере)","Скорость в Мбит/с","Размер пакета","Количество ответов"],"a":0,"e":"TTL уменьшается на 1 на каждом маршрутизаторе; начальное значение зависит от ОС. Подробнее путь покажет tracert (лабораторная 19)."},
+   {"q":"Самая вероятная причина <code>PING: transmit failed. General failure.</code>?","o":["Адаптер не подключён/отключён или нет маршрута","Сайт не работает","Устарел кэш DNS","Введён неверный пароль"],"a":0,"e":"Пакет даже не вышел из компьютера — сначала адаптер и кабель."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Ключи ipconfig"><script type="application/json">
-  [{"s":"ipconfig /renew дает новый адрес для адаптера со статическим IP-адресом.","a":false,"e":"/renew faqat DHCP adapterlar uchun ishlaydi."},
-   {"s":"ipconfig /all также указывает адрес MAC.","a":true,"e":"Ряд Physical Address."},
-   {"s":"ipconfig /flushdns изменяет IP-адрес.","a":false,"e":"Он просто очищает кеширование DNS."},
-   {"s":"ping -n отправляет 20 20 запросов.","a":true,"e":"Standart — 4 ta; -t — to‘xtatilguncha."}]
+  [{"s":"ipconfig /renew выдаёт новый адрес адаптеру со статическим IP.","a":false,"e":"/renew работает только для DHCP-адаптеров."},
+   {"s":"ipconfig /all показывает и MAC-адрес.","a":true,"e":"Строка «Physical Address»."},
+   {"s":"ipconfig /flushdns меняет IP-адрес.","a":false,"e":"Она лишь очищает кэш DNS."},
+   {"s":"ping -n 20 отправляет 20 запросов.","a":true,"e":"По умолчанию 4; -t — до остановки."}]
   </script></div>
 
   <h3>7. В настоящей сети (с преподавателем)</h3>
@@ -1032,10 +1032,10 @@ An error occurred while renewing interface Ethernet : unable to contact your DHC
 Eslatma: ishlamayotgan 10 ta kompyuterning hammasi xonaning orqa qatoridagi bitta kommutatorga ulangan.
 Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘chiq.</pre></div>
     <div class="w-quiz" data-title="Босс: диагноз"><script type="application/json">
-    [{"q":"Что является общим признаком неработающих компьютеров?","o":["Адрес APIPA Сервер DHCP не отвечает","DNS noto‘g‘ri","Конфликт IP","Каждый ПК не поддерживает кабель"],"a":0,"e":"Hammasida 169.254.x.x va /renew xatosi."},
-     {"q":"Каковы вероятные места возникновения проблемы?","o":["Коммутатор заднего ряда и его подключение к uplink (верхний коммутатор / маршрутизатор)","Сетевые карты каждого компьютера","Provayder","Windows yangilanishi"],"a":0,"e":"10 ta PC bitta kommutatorda; uplink chirog‘i o‘chiq — kommutator DHCP server bilan bog‘lanmagan."},
-     {"q":"Первый практический шаг?","o":["Проверка / замена кабеля подключения и его портов","Переустановить Windows на 10 компьютеров","Вручную записывать статические IP- адреса на все ПК","DNS ni 8.8.8.8 ga o‘zgartirish"],"a":0,"e":"Bitta kabel/port — bitta nuqta; statik IP esa muammoni yashiradi va to‘qnashuvlar yaratadi."},
-     {"q":"Что происходит с компьютерами после ремонта?","o":["ipconfig / renew (или пересоединить кабель) и проверить с помощью цепи ping","Hech narsa","ipconfig / flushdns достаточно","Обновление BIOS"],"a":0,"e":"Нужно подтвердить, что мы получили новый адрес и все этапы работают."}]
+    [{"q":"Что общего у неработающих компьютеров?","o":["Адрес APIPA — DHCP-сервер не отвечает","Неверный DNS","Конфликт IP","У каждого ПК оборван кабель"],"a":0,"e":"У всех 169.254.x.x и ошибка /renew."},
+     {"q":"Где вероятнее всего проблема?","o":["Коммутатор заднего ряда и его uplink (связь с верхним коммутатором/роутером)","Сетевая карта каждого компьютера","Провайдер","Обновление Windows"],"a":0,"e":"10 ПК на одном коммутаторе; индикатор uplink не горит — коммутатор не связан с DHCP-сервером."},
+     {"q":"Первый практический шаг?","o":["Проверить/заменить uplink-кабель и его порты","Переустановить Windows на 10 компьютерах","Вручную прописать статический IP на всех ПК","Сменить DNS на 8.8.8.8"],"a":0,"e":"Один кабель/порт — одна точка; а статический IP скроет проблему и создаст конфликты."},
+     {"q":"Что делают на компьютерах после ремонта?","o":["ipconfig /renew (или переподключить кабель) и проверить цепочкой ping","Ничего","Достаточно ipconfig /flushdns","Обновить BIOS"],"a":0,"e":"Нужно убедиться, что получен новый адрес и работают все уровни."}]
     </script></div>
   </div>
 </section>
@@ -1043,11 +1043,11 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какая логичная команда для начала диагностики?","o":["ipconfig (и состояние адаптера)","ping google.com","tracert","nslookup"],"a":0,"e":"Avval manzil bor-yo‘qligi va adapter holati; keyin ping zanjiri."},
-   {"q":"Kompyuter IP si 10.1.2.30/24, shlyuz 10.1.3.1. Muammo?","o":["Шлюз в другой сети","Hammasi to‘g‘ri","APIPA","DNS"],"a":0,"e":"10.1.2.0/24 va 10.1.3.0/24 — turli tarmoqlar."},
-   {"q":"<code>ping google.com</code> → «could not find host», <code>ping 8.8.8.8</code> → javob bor. Tashxis?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"Подключение по IP-адресу, имя неизвестно."},
-   {"q":"Что означает знак (Duplicate)?","o":["В сети есть другое устройство с этим IP- адресом","Установлено два адаптера","IP записан дважды","Два типа DNS"],"a":0,"e":"IP столкновение один адрес на двух устройствах."},
-   {"q":"Команда для обновления адреса после устранения проблемы с DHCP?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","arp -a"],"a":0,"e":"/renew DHCP serverdan yangi ijara so‘raydi."}]
+  [{"q":"С какой команды логично начать диагностику?","o":["ipconfig (и состояние адаптера)","ping google.com","tracert","nslookup"],"a":0,"e":"Сначала есть ли адрес и каково состояние адаптера; затем цепочка ping."},
+   {"q":"IP компьютера 10.1.2.30/24, шлюз 10.1.3.1. В чём проблема?","o":["Шлюз в другой сети","Всё верно","APIPA","DNS"],"a":0,"e":"10.1.2.0/24 и 10.1.3.0/24 — разные сети."},
+   {"q":"<code>ping google.com</code> → «could not find host», <code>ping 8.8.8.8</code> → ответ есть. Диагноз?","o":["DNS","Кабель","Шлюз","DHCP"],"a":0,"e":"Связь по IP есть, имя не определяется."},
+   {"q":"Что означает пометка «(Duplicate)»?","o":["В сети есть другое устройство с этим IP","Установлены два адаптера","IP записан дважды","Два разных DNS"],"a":0,"e":"Конфликт IP — один адрес на двух устройствах."},
+   {"q":"Какой командой обновить адрес после устранения проблемы с DHCP?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","arp -a"],"a":0,"e":"/renew запрашивает у DHCP-сервера новую аренду."}]
   </script></div>
 </section>
 
@@ -1069,18 +1069,18 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Сетевые адаптеры и интерфейс Ethernet»</b> (2 часа). Подготовьте краткое исследование по своему варианту и по возможности подкрепите его результатами реальных команд.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Список всех сетевых адаптеров (физических и виртуальных) на вашем компьютере: результат Get-NetAdapter и функция каждого из них.",
-   "Ethernet standartlari: Fast Ethernet, Gigabit, 2.5G/10G — kabel toifalari (Cat5e, Cat6, Cat6a) bilan bog‘liqligi.",
-   "Инструкция по проверке соединителя RJ-45 сжимающим и кабельным тестером по схемам T568A/T568B.",
-   "Светильники порта Ethernet (link/activity, цвета частоты) и диагностика по ним.",
-   "Wi-Fi адаптер: проанализируйте поля в результате интерфейсов netsh wlan show (сигнал, канал, частота).",
-   "Структура MAC-адреса (OUI), как его определить и функция случайного MAC в Windows.",
-   "Связь процесса DHCP (Discover, Offer, Request, Acknowledge) и ipconfig /release, /renew.",
-   "Развитые параметры адаптера (Speed &amp; Duplex, Wake on LAN, Energy Efficient Ethernet) и когда их следует менять.",
-   "APIPA, диагностическое руководство для случаев конфликта IP и неисправных шлюзов (доказательства ipconfig/ping на каждый из них).",
-   "Адаптеры USB-Ethernet: когда нужно, драйвер и ограничения скорости.",
-   "Функция &amp; quot; Сетевое сброс &amp; quot; в Windows и <code>netsh winsock reset</code> / <code>netsh int ip reset</code> обязанности командования.",
-   "План IP-адресов для компьютерного класса: диапазон DHCP, список статических устройств (принтер, сервер) и документация."]
+  ["Список всех сетевых адаптеров вашего компьютера (физических и виртуальных): результат Get-NetAdapter и назначение каждого.",
+   "Стандарты Ethernet: Fast Ethernet, Gigabit, 2.5G/10G — связь с категориями кабеля (Cat5e, Cat6, Cat6a).",
+   "Инструкция по обжиму разъёма RJ-45 по схемам T568A/T568B и проверке кабельным тестером.",
+   "Индикаторы порта Ethernet (link/activity, цвета скорости) и диагностика по ним.",
+   "Wi-Fi-адаптер: разберите поля вывода netsh wlan show interfaces (сигнал, канал, скорость).",
+   "Структура MAC-адреса (OUI), как его узнать и функция случайного (random) MAC в Windows.",
+   "Процесс DHCP (Discover, Offer, Request, Acknowledge) и его связь с ipconfig /release, /renew.",
+   "Свойства Advanced адаптера (Speed &amp; Duplex, Wake on LAN, Energy Efficient Ethernet) и когда их менять.",
+   "Руководство по диагностике случаев APIPA, конфликта IP и неверного шлюза (с доказательствами ipconfig/ping для каждого).",
+   "Адаптеры USB-Ethernet: когда нужны, драйвер и ограничения скорости.",
+   "Функция «Network reset» в Windows и назначение команд <code>netsh winsock reset</code> / <code>netsh int ip reset</code>.",
+   "План IP-адресации компьютерного класса: диапазон DHCP, список статических устройств (принтер, сервер) и документирование."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1422,7 +1422,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

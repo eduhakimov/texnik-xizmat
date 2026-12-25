@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"LAN / WAN","d":"LAN (Local Area Network) — bino yoki ofis ichidagi lokal tarmoq; WAN (Wide Area Network) — shahar, mamlakat miqyosidagi global tarmoq, masalan Internet."},
-   {"t":"IP manzil","d":"Tarmoqdagi qurilmaning mantiqiy manzili, IPv4 da 4 ta oktet: <code>192.168.1.105</code>."},
-   {"t":"Subnet mask","d":"IP manzilning qaysi qismi tarmoqni, qaysi qismi qurilmani bildirishini ko‘rsatadi: <code>255.255.255.0</code> (/24)."},
+   {"t":"LAN / WAN","d":"LAN (Local Area Network) is a network inside a building or office; WAN (Wide Area Network) is a global network on a city or country scale, for example the Internet."},
+   {"t":"IP address","d":"The logical address of a device on a network, 4 octets in IPv4: <code>192.168.1.105</code>."},
+   {"t":"Subnet mask","d":"Shows which part of an IP address denotes the network and which the device: <code>255.255.255.0</code> (/24)."},
    {"t":"Default gateway","d":"The address of the router to which packets are sent in order to reach other networks (the Internet)."},
-   {"t":"DNS","d":"Domain Name System — <code>google.com</code> kabi nomlarni IP manzilga o‘giruvchi xizmat. «Internetning telefon kitobi»."},
+   {"t":"DNS","d":"Domain Name System — the service that turns names such as <code>google.com</code> into IP addresses. “The phone book of the Internet”."},
    {"t":"DHCP","d":"Dynamic Host Configuration Protocol — the service that automatically gives devices an IP, mask, gateway and DNS (usually on the router)."},
-   {"t":"MAC manzil","d":"The 48-bit hardware address of a network adapter, for example <code>3C-52-82-1A-7F-07</code>."},
-   {"t":"APIPA","d":"DHCP javob bermaganda Windows o‘ziga beradigan <code>169.254.x.x</code> manzil — «DHCP ishlamayapti» belgisi."},
-   {"t":"ping / tracert","d":"ping — tugunga yetib borish va kechikishni tekshiradi (ICMP); tracert — paket yo‘lidagi har bir marshrutizatorni ko‘rsatadi."},
-   {"t":"Kommutator / marshrutizator","d":"Switch — lokal tarmoq ichida MAC bo‘yicha kadrlarni uzatadi; router — tarmoqlar orasida IP bo‘yicha paketlarni yo‘naltiradi."}
+   {"t":"MAC address","d":"The 48-bit hardware address of a network adapter, for example <code>3C-52-82-1A-7F-07</code>."},
+   {"t":"APIPA","d":"The <code>169.254.x.x</code> address Windows assigns itself when DHCP does not answer — a sign that “DHCP is not working”."},
+   {"t":"ping / tracert","d":"ping checks whether a node is reachable and the latency (ICMP); tracert shows every router on the packet's path."},
+   {"t":"Switch / router","d":"A switch forwards frames by MAC inside a local network; a router directs packets by IP between networks."}
   ]
   </script></div>
 </section>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>Special “private” ranges are set aside for local networks: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code>. They are not routed on the Internet, so the router uses <b>NAT</b> to send them out to the Internet through a single external address. All your devices at home “hide” behind one IP as seen from the outside world.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 14.1"><script type="application/json">
-  [{"s":"In a star topology, if one cable is cut, the whole network stops working.","a":false,"e":"Faqat shu kabel ulangan qurilma uziladi; markaziy kommutator o‘chsa — hamma."},
-   {"s":"If the gateway is wrong, a local printer may still work, but there will be no Internet.","a":true,"e":"Lokal aloqa shlyuzsiz amalga oshadi; tashqi tarmoqqa chiqish uchun shlyuz kerak."},
-   {"s":"192.168.x.x manzillar Internetda to‘g‘ridan-to‘g‘ri marshrutlanadi.","a":false,"e":"Bu xususiy diapazon; Internetga NAT orqali chiqiladi."},
-   {"s":"If DNS does not work, you can ping a website by IP address but not by name.","a":true,"e":"DNS faqat nomni IP ga o‘giradi; IP bo‘yicha aloqa unga bog‘liq emas."}]
+  [{"s":"In a star topology, if one cable is cut, the whole network stops working.","a":false,"e":"Only the device on that cable is cut off; if the central switch goes down, everyone is."},
+   {"s":"If the gateway is wrong, a local printer may still work, but there will be no Internet.","a":true,"e":"Local communication works without a gateway; a gateway is needed to reach external networks."},
+   {"s":"192.168.x.x addresses are routed directly on the Internet.","a":false,"e":"This is a private range; the Internet is reached through NAT."},
+   {"s":"If DNS does not work, you can ping a website by IP address but not by name.","a":true,"e":"DNS only turns a name into an IP; communication by IP does not depend on it."}]
   </script></div>
 </section>
 
@@ -795,12 +795,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-net'); if(!w) return;
-    var DX=[['cab','Cable / physical connection'],['dhcp','DHCP (no IP obtained)'],['gw','Gateway setting is wrong'],['dns','DNS muammosi'],['isp','Provider / external network'],['wifi','Weak Wi-Fi signal']];
+    var DX=[['cab','Cable / physical connection'],['dhcp','DHCP (no IP obtained)'],['gw','Gateway setting is wrong'],['dns','DNS problem'],['isp','Provider / external network'],['wifi','Weak Wi-Fi signal']];
     var S=[
       {f:'cab',d:'Accountant: “Yesterday we moved the desk, and today there is no Internet and no 1C.” The computer is connected by Ethernet.',fix:'The cable has come out of, or is disconnected from, the switch or the wall socket. Plug the cable in, and if needed check it with a tester and replace it. Sign: “Media disconnected” and “General failure”.'},
-      {f:'dhcp',d:'Training room: “Not just one — the computers in the whole room have no Internet. The router was restarted in the morning.”',fix:'Kompyuter DHCP dan javob olmagan va o‘ziga APIPA (169.254.x.x) bergan. Routerdagi DHCP xizmatini yoqish/pulini tekshirish, keyin ipconfig /renew.'},
+      {f:'dhcp',d:'Training room: “Not just one — the computers in the whole room have no Internet. The router was restarted in the morning.”',fix:'The computer got no reply from DHCP and gave itself an APIPA address (169.254.x.x). Enable the DHCP service on the router or check its pool, then ipconfig /renew.'},
       {f:'dns',d:'Librarian: “Telegram works, but no website opens in the browser.”',fix:'Communication by IP works, names are not being resolved. Check the DNS server setting (on the router or in the adapter), specify a working DNS, ipconfig /flushdns.'},
-      {f:'gw',d:'Dean\'s office: “Someone typed in an IP by hand on the computer. The network printer prints, but there is no Internet.”',fix:'Statik sozlamada shlyuz noto‘g‘ri (mavjud bo‘lmagan 192.168.1.254). Shlyuzni 192.168.1.1 ga to‘g‘rilash yoki DHCP ga qaytarish.'},
+      {f:'gw',d:'Dean\'s office: “Someone typed in an IP by hand on the computer. The network printer prints, but there is no Internet.”',fix:'The gateway in the static settings is wrong (192.168.1.254, which does not exist). Correct it to 192.168.1.1 or switch back to DHCP.'},
       {f:'isp',d:'Shop: “The Internet suddenly disappeared on all devices. The router lights are on.”',fix:'The local network and the router work, but packets do not get past the provider. Check the ONT/modem lights (LOS) and contact the provider.'},
       {f:'wifi',d:'Student in a dormitory: “There is Internet, but the video freezes and the ping jumps in games.” The laptop is on Wi-Fi, the router is on another floor.',fix:'The signal is weak, packets are being lost and the delay is large. Move closer to the router, use the 5 GHz band or another channel, a Wi-Fi extender/mesh or a cable.'}
     ];
@@ -886,12 +886,12 @@ code{color:var(--accent)}
       cmds++;
       var p=x.split(' ');
       if(x==='cls'){scr.textContent='';cmds--;return null;}
-      if(x==='help') {cmds--; return 'Mavjud buyruqlar:\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
+      if(x==='help') {cmds--; return 'Available commands:\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
       if(p[0]==='ipconfig'){
         if(!p[1]) return ipconfig(false);
         if(p[1]==='/all') return ipconfig(true);
         if(p[1]==='/flushdns') return '\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.\n';
-        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n(IP manzil bo‘shatildi)\n');
+        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n(IP address released)\n');
         if(p[1]==='/renew'){
           if(f==='cab') return '\nThe operation failed as no adapter is in the state permissible for this operation.\n';
           if(f==='dhcp') return '\nWindows IP Configuration\n\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.\n';
@@ -920,22 +920,22 @@ code{color:var(--accent)}
       solved=false; cmds=0;
       var s=cur();
       w.querySelector('.m14-rn').textContent=(r+1);
-      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>Mijoz:</b> '+s.d;
+      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>Client:</b> '+s.d;
       scr.textContent='Microsoft Windows [Version 10.0.xxxxx]\n(c) Microsoft Corporation. All rights reserved.\n\n';
       w.querySelector('.m14-res').textContent='';
       w.querySelector('.m14-next').disabled=true;
       var dx=w.querySelector('.m14-dx'); dx.innerHTML='';
       DX.forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d[1];b.addEventListener('click',function(){
         if(solved) return;
-        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: Avval kamida bitta buyruq bilan tekshiring — usta taxmin bilan emas, dalil bilan ishlaydi.';return;}
+        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: Check with at least one command first — a technician works from evidence, not guesses.';return;}
         solved=true;
         var ok=d[0]===s.f;
         var msg;
-        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: To‘g‘ri! +'+pts+' ball ('+cmds+' ta buyruq). '+s.fix;}
-        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: Noto‘g‘ri. '+s.fix;}
-        w.querySelector('.m14-sc').textContent='Ball: '+score;
+        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: Correct! +'+pts+' ball ('+cmds+' commands). '+s.fix;}
+        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: Incorrect. '+s.fix;}
+        w.querySelector('.m14-sc').textContent='Score: '+score;
         var nb=w.querySelector('.m14-next'); nb.disabled=(r>=S.length-1);
-        if(r>=S.length-1) msg+='<br><b>:ik-kubok: O‘yin tugadi! Yakuniy ball: '+score+' / 180.</b> '+(score>=150?'You are a real network technician!':'Click “Start over” and improve your result.');
+        if(r>=S.length-1) msg+='<br><b>:ik-kubok: Game over! Final score: '+score+' / 180.</b> '+(score>=150?'You are a real network technician!':'Click “Start over” and improve your result.');
         w.querySelector('.m14-res').innerHTML=msg;
       });dx.appendChild(b);});
       inp.value='';
@@ -984,9 +984,9 @@ C:\&gt; ipconfig /renew</pre></div>
   </div>
 
   <div class="w-trials" data-title="Predict: where do we start?"><script type="application/json">
-  [{"t":"Only one computer","task":"<p>Of the 12 computers in the office only one has no network; in Device Manager the adapter shows no error.</p>","predict":{"q":"What do you check first?","o":["This computer's cable, wall socket and switch port","Provayder liniyasi","Routerdagi DHCP","The DNS of all computers"],"a":0},"result":"The problem is on one device — so the shared nodes (router, provider) are almost certainly not at fault.","why":"The scope of the problem (one / a group / everyone) decides which device to check. In a star topology one device has its own private path."},
-   {"t":"Kechqurun sekinlashadi","task":"<p>In the dormitory the Wi-Fi is good by day and very slow in the evening. Many neighbouring networks are visible, all on 2.4 GHz.</p>","predict":{"q":"Ehtimoliy sabab?","o":["Congestion of the radio channels","Kabel uzilgan","DHCP ishlamayapti","Noto‘g‘ri DNS"],"a":0},"result":"In the evening the number of users grows, and on 2.4 GHz there are few channels and they interfere with one another.","why":"Solution: the 5 GHz band, a less busy channel, placing the access points properly, and a cable if possible."},
-   {"t":"Switch issiq","task":"<p>The switch in the network cabinet restarts from time to time on summer afternoons.</p>","predict":{"q":"Nima tekshiriladi?","o":["Cabinet temperature, ventilation, dust and power (UPS)","Kompyuterlardagi brauzer","DNS sozlamalari","Foydalanuvchi parollari"],"a":0},"result":"Overheating and unstable power are typical hardware problems of network devices.","why":"Prevention: clean the cabinet, air exchange, a UPS, temperature monitoring."}]
+  [{"t":"Only one computer","task":"<p>Of the 12 computers in the office only one has no network; in Device Manager the adapter shows no error.</p>","predict":{"q":"What do you check first?","o":["This computer's cable, wall socket and switch port","Provider line","DHCP in the router","The DNS of all computers"],"a":0},"result":"The problem is on one device — so the shared nodes (router, provider) are almost certainly not at fault.","why":"The scope of the problem (one / a group / everyone) decides which device to check. In a star topology one device has its own private path."},
+   {"t":"Slows down in the evening","task":"<p>In the dormitory the Wi-Fi is good by day and very slow in the evening. Many neighbouring networks are visible, all on 2.4 GHz.</p>","predict":{"q":"Likely cause?","o":["Congestion of the radio channels","The cable is disconnected","DHCP is not working","Wrong DNS"],"a":0},"result":"In the evening the number of users grows, and on 2.4 GHz there are few channels and they interfere with one another.","why":"Solution: the 5 GHz band, a less busy channel, placing the access points properly, and a cable if possible."},
+   {"t":"The switch is hot","task":"<p>The switch in the network cabinet restarts from time to time on summer afternoons.</p>","predict":{"q":"What is checked?","o":["Cabinet temperature, ventilation, dust and power (UPS)","The browser on the computers","DNS settings","User passwords"],"a":0},"result":"Overheating and unstable power are typical hardware problems of network devices.","why":"Prevention: clean the cabinet, air exchange, a UPS, temperature monitoring."}]
   </script></div>
 
   <div class="boss">
@@ -1024,27 +1024,27 @@ C:\&gt; ipconfig /renew</pre></div>
     <div><span class="e">:ik-savat:</span><b>Shop cash register</b>A static IP for the payment terminal and a backup mobile Internet: even if the provider goes down, sales do not stop.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"169.254.x.x manzil — kompyuter DHCP serverdan manzil ololmaganining belgisi.","a":true,"e":"This is APIPA — an automatic private address."},
+  [{"s":"A 169.254.x.x address is a sign that the computer could not get an address from the DHCP server.","a":true,"e":"This is APIPA — an automatic private address."},
    {"s":"tracert shows every router along the packet's path.","a":true,"e":"The delay and address are shown for each hop."},
-   {"s":"nslookup sends a ping to an IP address.","a":false,"e":"nslookup DNS serverdan nomni so‘raydi; ping bilan aloqasi yo‘q."},
+   {"s":"nslookup sends a ping to an IP address.","a":false,"e":"nslookup asks the DNS server for a name; it is not related to ping."},
    {"s":"On the 2.4 GHz band, channels 1, 6 and 11 do not overlap one another.","a":true,"e":"At a width of 20 MHz these three channels are considered free of mutual interference."},
-   {"s":"A switch routes IP packets between networks and performs NAT.","a":false,"e":"Bu router vazifasi; oddiy switch LAN ichida MAC bo‘yicha ishlaydi."}]
+   {"s":"A switch routes IP packets between networks and performs NAT.","a":false,"e":"That is the router's job; an ordinary switch works by MAC inside a LAN."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 14"><script type="application/json">
-  [{"q":"ipconfig shows “Media disconnected”. The most probable cause?","o":["No cable or physical connection","The DNS server is wrong","Provayderda avariya","Brauzer eskirgan"],"a":0,"e":"The adapter does not see a physical connection."},
-   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"Communication by IP works, the name is not being resolved."},
-   {"q":"Kompyuter IP si 169.254.23.7. Bu nimani bildiradi?","o":["No address was obtained from the DHCP server","The static IP is set correctly","The Internet speed is high","DNS ishlayapti"],"a":0,"e":"APIPA — DHCP did not answer."},
-   {"q":"Which device routes packets between networks and performs NAT?","o":["Router","Switch","Patch-panel","Tarmoq kabeli"],"a":0,"e":"A router is a layer-3 device."},
-   {"q":"The local printer works, there is no Internet, and the IP was typed in by hand. What do you check first?","o":["The Default Gateway value","Monitor kabelini","Printer drayverini","Brauzer keshini"],"a":0,"e":"Local communication works — look at the door to the outside (the gateway)."},
-   {"q":"In tracert the 1st hop (the router) answers, the following ones show “Request timed out”. Suspect?","o":["The provider or the router's WAN side","Kompyuter kabeli","Kompyuterdagi DNS","Sichqoncha drayveri"],"a":0,"e":"Packets are not getting past the local router."},
-   {"q":"Which command asks DHCP for an address again?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release — bo‘shatadi, /renew — yangisini so‘raydi."},
+  [{"q":"ipconfig shows “Media disconnected”. The most probable cause?","o":["No cable or physical connection","The DNS server is wrong","An outage at the provider","The browser is outdated"],"a":0,"e":"The adapter does not see a physical connection."},
+   {"q":"ping 8.8.8.8 works, ping google.com gives «could not find host». What is the problem?","o":["DNS","Cable","Gateway","DHCP"],"a":0,"e":"Communication by IP works, the name is not being resolved."},
+   {"q":"A computer's IP is 169.254.23.7. What does this mean?","o":["No address was obtained from the DHCP server","The static IP is set correctly","The Internet speed is high","DNS is working"],"a":0,"e":"APIPA — DHCP did not answer."},
+   {"q":"Which device routes packets between networks and performs NAT?","o":["Router","Switch","Patch panel","Network cable"],"a":0,"e":"A router is a layer-3 device."},
+   {"q":"The local printer works, there is no Internet, and the IP was typed in by hand. What do you check first?","o":["The Default Gateway value","The monitor cable","The printer driver","The browser cache"],"a":0,"e":"Local communication works — look at the door to the outside (the gateway)."},
+   {"q":"In tracert the 1st hop (the router) answers, the following ones show “Request timed out”. Suspect?","o":["The provider or the router's WAN side","The computer cable","DNS on the computer","Mouse driver"],"a":0,"e":"Packets are not getting past the local router."},
+   {"q":"Which command asks DHCP for an address again?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release releases it, /renew requests a new one."},
    {"q":"What is the correct order of network diagnosis?","o":["Physical → IP → gateway → Internet → DNS","DNS → Internet → physical","Router reset → then check","Application → cable → DNS"],"a":0,"e":"Bottom-up — by the OSI layers."},
    {"q":"What is the right way to give a printer a permanent address?","o":["A static IP outside the DHCP pool, or a DHCP reservation","Any IP inside the pool","169.254.1.1","Giving the gateway address"],"a":0,"e":"Otherwise an IP conflict will occur."},
-   {"q":"What is the first thing to do for router security?","o":["Change the default admin password and use WPA2/WPA3","Increase the number of antennas","Routerni bo‘yash","Turn off DNS"],"a":0,"e":"Default passwords are known to everyone."}]
+   {"q":"What is the first thing to do for router security?","o":["Change the default admin password and use WPA2/WPA3","Increase the number of antennas","Painting the router","Turn off DNS"],"a":0,"e":"Default passwords are known to everyone."}]
   </script></div>
 </section>
 
@@ -1073,7 +1073,7 @@ C:\&gt; ipconfig /renew</pre></div>
     <li>Analyse the fault scenario for your variant: signs, check commands and expected results, the solution.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a network scenario"><script type="application/json">
-  ["An Ethernet adapter connects at 100 Mbit/s instead of 1 Gbit/s — the causes and how to check.","A laptop sees the Wi-Fi network but does not connect (“Can’t connect to this network”).","In an office two computers from time to time “kick” each other off the network (an IP conflict).","All computers have lost the network printer — the printer's address has changed.","Only one website does not open and the others work — a DNS cache or a website problem?","The network adapter in Device Manager shows a Code 10 error — diagnosis and solution.","On the university Wi-Fi pages open slowly and the delay is 300+ ms — an analysis of the signal and the channel.","Router qayta yoqilgandan keyin barcha qurilmalarda 169.254.x.x manzil.","A computer connects to the Internet but a shared folder on the local network is not visible.","After a new switch was installed, several computers dropped off the network.","When the VPN is connected, the Internet works but the local printer does not — explain the cause.","A red LOS light on an optical ONT — the order of actions for the technician and the provider."]
+  ["An Ethernet adapter connects at 100 Mbit/s instead of 1 Gbit/s — the causes and how to check.","A laptop sees the Wi-Fi network but does not connect (“Can’t connect to this network”).","In an office two computers from time to time “kick” each other off the network (an IP conflict).","All computers have lost the network printer — the printer's address has changed.","Only one website does not open and the others work — a DNS cache or a website problem?","The network adapter in Device Manager shows a Code 10 error — diagnosis and solution.","On the university Wi-Fi pages open slowly and the delay is 300+ ms — an analysis of the signal and the channel.","After the router was restarted, all devices have a 169.254.x.x address.","A computer connects to the Internet but a shared folder on the local network is not visible.","After a new switch was installed, several computers dropped off the network.","When the VPN is connected, the Internet works but the local printer does not — explain the cause.","A red LOS light on an optical ONT — the order of actions for the technician and the provider."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1295,7 +1295,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1418,7 +1418,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

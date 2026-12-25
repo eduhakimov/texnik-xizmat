@@ -676,14 +676,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Latency (RTT)","d":"Paketning borib-qaytish vaqti, ms. ping’dagi <code>time=</code>. Kabel orqali routergacha odatda 1–2 ms, Internetdagi serverlargacha — o‘nlab ms."},
-   {"t":"Loss of packets","d":"The percentage of unanswered requests. A constant loss of a few percent also significantly impairs video calling and gaming."},
-   {"t":"Tarqoqlik (jitter)","d":"Variability of latency, which can be estimated as the average difference between consecutive time values."},
-   {"t":"Hop","d":"A tracert is a single router on the path that displays each hop in its own row."},
-   {"t":"TTL (Time To Live)","d":"Paketdagi hisoblagich, har bir routerda 1 ga kamayadi; 0 ga yetsa router paketni tashlab, «TTL expired» xabarini qaytaradi. tracert aynan shundan foydalanadi."},
-   {"t":"tracert","d":"Windows’dagi yo‘l kuzatish buyrug‘i: TTL = 1, 2, 3 … bilan paket yuborib, har bir hop’dan javob yig‘adi. Har hop uchun 3 ta o‘lchov."},
-   {"t":"pathping","d":"A combination of ping and tracert: first it finds the path, then it sends multiple requests to each hop and calculates which junction is missing (it takes a few minutes)."},
-   {"t":"Routing loop","d":"Noto‘g‘ri marshrutlash tufayli paket ikki (yoki undan ko‘p) router orasida aylanib yuradi; tracert’da bir xil manzillar takrorlanadi."}
+   {"t":"Latency (RTT)","d":"The round-trip time of a packet, in ms. The <code>time=</code> in ping. Over cable to the router it is usually 1–2 ms; to Internet servers, tens of ms."},
+   {"t":"Packet loss","d":"The share of requests left unanswered. Even a constant loss of a few percent noticeably spoils video calls and games."},
+   {"t":"Jitter","d":"The variability of latency. It can be estimated as the average difference between consecutive time values. Important for voice and video."},
+   {"t":"Hop","d":"One router along the path. tracert shows each hop on its own line."},
+   {"t":"TTL (Time To Live)","d":"A counter in the packet that drops by 1 at each router; when it reaches 0, the router discards the packet and returns “TTL expired”. tracert relies on exactly this."},
+   {"t":"tracert","d":"The Windows path tracing command: sends packets with TTL = 1, 2, 3 … and collects a reply from each hop. 3 measurements per hop."},
+   {"t":"pathping","d":"A combination of ping and tracert: it first finds the path, then sends many requests to each hop and calculates on which link packets are lost (runs for several minutes)."},
+   {"t":"Routing loop","d":"Because of wrong routing a packet circles between two (or more) routers; the same addresses repeat in tracert."}
   ]
   </script></div>
 </section>
@@ -697,7 +697,7 @@ code{color:var(--accent)}
         <rect x="10" y="60" width="90" height="44" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="55" y="86" fill="currentColor">You</text>
         <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">Hop 1</text><text x="205" y="96" font-size="10" fill="#FACC15">home/department router</text>
         <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">Hops 2–3</text><text x="365" y="96" font-size="10" fill="#FACC15">provider</text>
-        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">Hops 4…N</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
+        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">Hops 4…N</text><text x="525" y="96" font-size="10" fill="#60A5FA">backbone</text>
         <rect x="630" y="60" width="120" height="44" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="690" y="86" fill="currentColor">Aim</text>
         <g stroke="#FACC15" stroke-width="2"><line x1="100" y1="82" x2="148" y2="82"/><line x1="260" y1="82" x2="308" y2="82"/><line x1="420" y1="82" x2="468" y2="82"/><line x1="580" y1="82" x2="628" y2="82"/></g>
         <text x="205" y="40" font-size="11" fill="currentColor">TTL=1 → “expired”</text>
@@ -736,11 +736,11 @@ Trace complete.</pre></div>
     <div><span class="e">:ik-telefon:</span><b>Calling the provider</b>Not “the Internet is bad” but “100% loss from hop 2 onwards, 0% on the internal network” — such a request is routed straight to the technical department.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"Any * * * in the tracert indicates that there is a fault with this router.","a":false,"e":"Many routers restrict ICMP response. packets are passed if the next hop responds."},
-   {"s":"tracert displays three timestamps for each hop.","a":true,"e":"3 queries for each TTL value by default."},
-   {"s":"If the average ping is good, loss and jitter don't matter.","a":false,"e":"For video/voice and gaming, loss and dispersion can be more important than the mean."},
-   {"s":"tracert -d doesn't recognize hop names and therefore runs faster.","a":true,"e":"Reverse DNS queries are not allowed."},
-   {"s":"If there's a ping loss all the way to your router, you have to blame the ISP.","a":false,"e":"The part that connects to the router is your local area network (cable/Wi-Fi)."}]
+  [{"s":"Any “* * *” line in tracert means that router is faulty.","a":false,"e":"Many routers limit ICMP replies. If later hops reply, the packets are getting through."},
+   {"s":"tracert shows three time measurements for each hop.","a":true,"e":"By default there are 3 requests for each TTL value."},
+   {"s":"If the average ping is good, loss and jitter do not matter.","a":false,"e":"For video/voice calls and games, loss and jitter may matter even more than the average."},
+   {"s":"tracert -d does not resolve hop names and therefore runs faster.","a":true,"e":"Reverse DNS queries are not made."},
+   {"s":"If ping to the router shows loss, it is right to blame the provider.","a":false,"e":"The part up to the router is your own local network (cable/Wi-Fi). Fix it first."}]
   </script></div>
 </section>
 
@@ -791,23 +791,23 @@ Trace complete.</pre></div>
         if(m){var v=m[1]==='<'?0:+m[2];t.push(v);seq.push(v);}
         else if(/Request timed out|Превышен интервал|Destination host unreachable|Заданный узел недоступен|General failure|Общий сбой/i.test(l)){lost++;seq.push(null);} });
       var st=w.querySelector('.a19-st'), v=w.querySelector('.a19-v'), g=w.querySelector('.a19-gr');
-      var n=t.length+lost; if(!n){st.innerHTML='';g.innerHTML='';v.innerHTML=':ik-ogoh: Javob qatorlari topilmadi. «Reply from … time=…» qatorlari bo‘lgan natijani joylashtiring.';return;}
+      var n=t.length+lost; if(!n){st.innerHTML='';g.innerHTML='';v.innerHTML=':ik-ogoh: No reply lines found. Paste output that contains “Reply from … time=…” lines.';return;}
       var unr=/Destination host unreachable|Заданный узел недоступен/i.test(tx.value);
       var pl=Math.round(lost/n*1000)/10, mn=t.length?Math.min.apply(0,t):0, mx=t.length?Math.max.apply(0,t):0, av=t.length?Math.round(t.reduce(function(a,b){return a+b;},0)/t.length*10)/10:0, j=0;
       for(var i=1;i<t.length;i++) j+=Math.abs(t[i]-t[i-1]); j=t.length>1?Math.round(j/(t.length-1)*10)/10:0;
-      st.innerHTML=[['Yuborilgan',n],['Yo‘qotish',pl+'%'],['Min / Max',mn+' / '+mx+' ms'],['O‘rtacha',av+' ms'],['Tarqoqlik',j+' ms']].map(function(a){return '<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
+      st.innerHTML=[['Yuborilgan',n],['Loss',pl+'%'],['Min / Max',mn+' / '+mx+' ms'],['Moderately often',av+' ms'],['Tarqoqlik',j+' ms']].map(function(a){return '<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
       var h='', top=Math.max(20,mx*1.15), X=function(i){return 10+i*(380/Math.max(1,seq.length-1));}, Y=function(v){return 110-v/top*100;};
       var pts=[]; seq.forEach(function(v,i){ if(v===null) h+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="10" y2="110" stroke="#FB7185" stroke-opacity=".6"/>'; else pts.push(X(i).toFixed(1)+','+Y(v).toFixed(1)); });
-      h+='<polyline fill="none" stroke="#FACC15" stroke-width="2" points="'+pts.join(' ')+'"/><text x="392" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">max '+mx+' ms · red missing packet</text>';
+      h+='<polyline fill="none" stroke="#FACC15" stroke-width="2" points="'+pts.join(' ')+'"/><text x="392" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">max '+mx+' ms · red — lost packet</text>';
       g.innerHTML=h;
       var verdict=[];
-      if(unr) verdict.push(':ik-xato: «Destination host unreachable» qatorlari bor — maqsadga yetilmagan (shlyuz/marshrut). Bu holda statistikadagi foizga ishonmang.');
-      if(pl>=5) verdict.push(':ik-xato: Yo‘qotish yuqori ('+pl+'%) — ulanish beqaror.');
-      else if(pl>0) verdict.push(':ik-ogoh: Kichik yo‘qotish bor ('+pl+'%) Repeat with more query.');
-      if(j>30) verdict.push(':ik-ogoh: Tarqoqlik katta ('+j+' ms) is noticeable in video/voice communication and gaming.');
-      if(av>100) verdict.push(':ik-ogoh: O‘rtacha kechikish yuqori ('+av+' ms).');
-      if(!verdict.length) verdict.push(':ik-ok: Ulanish barqaror: yo‘qotish yo‘q, kechikish va tarqoqlik past.');
-      if(av<5&&(pl>0||j>10)) verdict.push('Even if the target is nearby, there\'s a problem because it\'s at home/in class: Wi-Fi, cable or router.');
+      if(unr) verdict.push(':ik-xato: There are “Destination host unreachable” lines — the target was not reached (gateway/route). In this case do not trust the percentage in the statistics.');
+      if(pl>=5) verdict.push(':ik-xato: High loss ('+pl+'%) — the connection is unstable.');
+      else if(pl>0) verdict.push(':ik-ogoh: There is a small loss ('+pl+'%) — repeat with more requests.');
+      if(j>30) verdict.push(':ik-ogoh: Jitter is high ('+j+' ms) — noticeable in video/voice calls and games.');
+      if(av>100) verdict.push(':ik-ogoh: Average latency is high ('+av+' ms).');
+      if(!verdict.length) verdict.push(':ik-ok: The connection is stable: no loss, low latency and jitter.');
+      if(av<5&&(pl>0||j>10)) verdict.push('There is a problem even with a near (local) target — so the cause is at home/in the classroom: Wi-Fi, cable or router.');
       v.innerHTML=verdict.join('<br>');
     }
     w.querySelector('.a19-an').addEventListener('click',an);
@@ -865,13 +865,13 @@ Trace complete.</pre></div>
     var IP={'google.com':'142.250.74.46','lms.example.uz':'198.51.100.80','8.8.8.8':'8.8.8.8','1.1.1.1':'1.1.1.1','192.168.1.1':'192.168.1.1'};
     var PATH=['192.168.1.1','10.20.0.1','203.0.113.9','203.0.113.130','198.51.100.33','198.51.100.1'];
     var C=[
-      {n:'Hop’dagi yulduzcha',t:'Student: There are asterisks on the 4th row of tracert, does that mean the Internet is corrupt? Websites will open as normal.',a:'hop',star:[3],e:'Hop 4 doesn\'t respond, but hop 5, 6 and the target do The packets are passing.'},
-      {n:'Router osildi',t:'Kafedra xonasi. «Hech narsa ochilmaydi.» Kabel ulangan, IP 192.168.1.37, shlyuz 192.168.1.1.',a:'lan',lanDown:true,e:'There is no response to the router (1-hop): Request timed out. The problem is local: router on/off or commutator. Restart the router, check cable and power.'},
-      {n:'Provayder',t:'Home. Router lights are on, there\'s Wi-Fi but no Internet since this morning.',a:'isp',ispDown:true,e:'1-hop (router) javob beradi — lokal tarmoq sog‘. 2-hop’dan oxirigacha «* * *», ping 8.8.8.8 — timeout. Uzilish router WAN qismi va provayder orasida: router WAN holati, provayder kabeli, provayderga dalil bilan murojaat.'},
-      {n:'Wi-Fi',t:'Bedroom, 3rd floor end of the hall. Online class breaks down and sometimes it\'s all good.',a:'wifi',wifi:true,e:'Hatto routergacha (1-hop) yo‘qotish va 2–300 ms tarqoqlik — muammo simsiz qismda. Router yoniga yaqinlashish, kanalni almashtirish, 5 GHz yoki kabel; keyin qayta o‘lchash.'},
-      {n:'The site is not pinging',t:'«lms.example.uz ga ping ketmayapti, lekin brauzerda platforma ochiladi va ishlaydi. Server buzildimi?»',a:'dst',dstBlock:true,e:'The path responds to the destination, but the server doesn\'t respond to ICMP and the service (web) works.'},
-      {n:'Nom topilmaydi',t:'No site will open, but Telegram is working.',a:'dns',dns:true,e:'tracert/ping nom bilan — «Unable to resolve…», IP bilan (8.8.8.8) — yo‘l to‘liq. Muammo DNS da: DNS sozlamasi, router DNS i yoki provayder DNS i.'},
-      {n:'Aylanma yo‘l',t:'Small office. Some websites won\'t open. The ISP replaced the hardware last night.',a:'loop',loop:true,e:'tracert’da 203.0.113.9 va 203.0.113.130 navbatma-navbat takrorlanadi, ping’da «TTL expired in transit» — marshrut halqasi. Bu provayderning marshrutlash xatosi: tracert natijasini ilova qilib murojaat qiling.'}
+      {n:'An asterisk at a hop',t:'Student: “Line 4 in tracert shows asterisks, so the Internet is broken?” Sites open as usual.',a:'hop',star:[3],e:'Hop 4 does not reply, but hops 5, 6 and the target do — packets are getting through. The router merely limits ICMP addressed to itself.'},
+      {n:'Router osildi',t:'Department office. “Nothing opens.” The cable is connected, IP 192.168.1.37, gateway 192.168.1.1.',a:'lan',lanDown:true,e:'No reply even up to the router (hop 1): “Request timed out”. The problem is local: a hung/powered-off router or a switch. Restart the router, check the cable and power.'},
+      {n:'Provider',t:'Home. “The router LEDs are on, there is Wi-Fi, but no Internet. Since this morning.”',a:'isp',ispDown:true,e:'Hop 1 (the router) replies — the local network is healthy. From hop 2 to the end “* * *”, ping 8.8.8.8 times out. The break is between the router’s WAN side and the provider: check the router’s WAN status and the provider cable, and contact the provider with evidence.'},
+      {n:'Wi-Fi',t:'Dormitory, end of the 3rd-floor corridor. “The online class keeps cutting out, sometimes everything is fine.”',a:'wifi',wifi:true,e:'Loss and 2–300 ms jitter even up to the router (hop 1) — the problem is in the wireless part. Move closer to the router, change the channel, use 5 GHz or a cable; then measure again.'},
+      {n:'The site “does not ping”',t:'“I can’t ping lms.example.uz, but the platform opens and works in the browser. Is the server broken?”',a:'dst',dstBlock:true,e:'The path replies right up to the target; only the server does not answer ICMP, while the (web) service works. This is the server’s firewall policy, not a fault.'},
+      {n:'The name is not found',t:'“No site opens, but Telegram works.”',a:'dns',dns:true,e:'tracert/ping by name — “Unable to resolve…”; by IP (8.8.8.8) the path is complete. The problem is DNS: the DNS settings, the router’s DNS or the provider’s DNS.'},
+      {n:'Roundabout path',t:'Small office. “Some sites do not open. The provider replaced equipment yesterday.”',a:'loop',loop:true,e:'In tracert 203.0.113.9 and 203.0.113.130 alternate, ping shows “TTL expired in transit” — a routing loop. This is the provider’s routing error: contact them with the tracert output attached.'}
     ];
     var cur=0, cnt=0, done={}, hist=[], hp=0;
     C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
@@ -887,7 +887,7 @@ Trace complete.</pre></div>
     function tracert(arg){
       var c=C[cur], parts=arg.split(/\s+/), d=false, t='';
       parts.forEach(function(x){if(x==='-d')d=true;else if(x&&x[0]!=='-'&&!/^\d+$/.test(x))t=x;});
-      if(!t) return 'Usage: tracert [-d] [-h maximum_hops] [-w timeout] target_name This is a list';
+      if(!t) return 'Usage: tracert [-d] [-h maximum_hops] [-w timeout] target_name';
       var ip=resolve(t); if(!ip) return 'Unable to resolve target system name '+t+'.';
       var isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t);
       var s='\nTracing route to '+(isName&&!d?t+' ['+ip+']':ip)+'\nover a maximum of 30 hops:\n\n', last=PATH.length;
@@ -895,13 +895,13 @@ Trace complete.</pre></div>
       var lp=c.loop&&ip!=='8.8.8.8'&&ip!=='1.1.1.1';
       for(var i=0;i<30;i++){
         var hopIp, times;
-        if(lp){ if(i<2){hopIp=PATH[i];times=hopTimes(i,c);} else {hopIp=i%2===0?'203.0.113.9':'203.0.113.130';times=[r(5,9),r(5,9),r(5,9)];} if(i>=14){s+='\n(… 30-hop’gacha xuddi shunday takrorlanadi)\n';break;} s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
-        if(c.lanDown||(c.ispDown&&i>=1)){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; if(i>=7){s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n';break;} continue; }
+        if(lp){ if(i<2){hopIp=PATH[i];times=hopTimes(i,c);} else {hopIp=i%2===0?'203.0.113.9':'203.0.113.130';times=[r(5,9),r(5,9),r(5,9)];} if(i>=14){s+='\n(… repeats the same way up to hop 30)\n';break;} s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
+        if(c.lanDown||(c.ispDown&&i>=1)){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; if(i>=7){s+='\n(… “Request timed out.” continues up to hop 30)\n';break;} continue; }
         if(i<last){ hopIp=PATH[i]; times=hopTimes(i,c);
           if(c.star&&c.star.indexOf(i)>=0){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; continue; }
           s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
         if(i===last){
-          if(c.dstBlock&&ip==='198.51.100.80'){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; for(var k=i+1;k<i+4;k++) s+=pad(k+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n'; break; }
+          if(c.dstBlock&&ip==='198.51.100.80'){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; for(var k=i+1;k<i+4;k++) s+=pad(k+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; s+='\n(… “Request timed out.” continues up to hop 30)\n'; break; }
           var tt=hopTimes(5,c).map(function(v){return v===null?null:v+1;});
           s+=pad(i+1,3)+'  '+col(tt[0])+col(tt[1])+col(tt[2])+' '+(isName&&!d?t+' ['+ip+']':ip)+'\n\nTrace complete.'; break; }
       }
@@ -930,11 +930,11 @@ Trace complete.</pre></div>
       var raw=cmd.trim(); if(!raw) return; p('C:\\>'+raw); hist.push(raw); hp=hist.length;
       var l=raw.toLowerCase(), c=C[cur], o='';
       if(l==='cls'){scr.textContent='';return;}
-      if(l==='help'){p('Buyruqlar: ping <manzil> [-n N], tracert <manzil> [-d], nslookup <nom>, ipconfig, cls\n');return;}
+      if(l==='help'){p('Commands: ping <manzil> [-n N], tracert <manzil> [-d], nslookup <nom>, ipconfig, cls\n');return;}
       if(l.indexOf('tracert')===0){o=tracert(raw.slice(7).trim());cnt++;}
       else if(l.indexOf('ping')===0){o=ping(raw.slice(4).trim());cnt++;}
       else if(l.indexOf('nslookup')===0){var nm=raw.slice(8).trim(); o=(c.dns||c.lanDown||c.ispDown)?'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  192.168.1.1\n\n*** Request to UnKnown timed-out':'Server:  router\nAddress:  192.168.1.1\n\nNon-authoritative answer:\nName:    '+nm+'\nAddress:  '+(IP[nm]||'93.184.215.14');cnt++;}
-      else if(l==='ipconfig'){o='\nWindows IP Configuration\n\n'+(c.wifi?'Wireless LAN adapter with Wi-Fi':'The Ethernet adapter')+':\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1';cnt++;}
+      else if(l==='ipconfig'){o='\nWindows IP Configuration\n\n'+(c.wifi?'Wireless LAN adapter Wi-Fi':'Ethernet adapter Ethernet')+':\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1';cnt++;}
       else o="'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,\noperable program or batch file.";
       p(o+'\n');
     }
@@ -945,12 +945,12 @@ Trace complete.</pre></div>
     });
     [].forEach.call(w.querySelectorAll('.a19-q button'),function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'));});});
     function pick(k){cur=k;cnt=0;sel.value='';[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a19-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trenajyor]\n«help» — buyruqlar ro‘yxati. Oraliq IP manzillar shartli.\n\n'; out.style.border='';out.textContent='Perform at least two diagnostic commands, then select a diagnosis.';}
+      w.querySelector('.a19-case').innerHTML='<b>Status '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trainer]\n“help” — list of commands. Intermediate IP addresses are fictitious.\n\n'; out.style.border='';out.textContent='Run at least two diagnostic commands, then choose a diagnosis.';}
     w.querySelector('.a19-chk').addEventListener('click',function(){var c=C[cur];
-      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval kamida ikkita diagnostika buyrug‘ini bajaring.';return;}
-      if(!sel.value){out.textContent='Tashxisni tanlang.';return;}
-      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a19-score').textContent=n+' / 7';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===7?' <b>All cases are solved!</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Noto‘g‘ri. Savollar: routergacha (1-hop) javob bormi? «* * *» dan keyingi hop’lar javob beradimi? IP bilan va nom bilan natija farq qiladimi? Manzillar takrorlanyaptimi?';}
+      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Run at least two diagnostic commands first.';return;}
+      if(!sel.value){out.textContent='Choose a diagnosis.';return;}
+      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a19-score').textContent=n+' / 7';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Correct! '+c.e+(n===7?' <b>All cases solved!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Wrong. Questions: is there a reply up to the router (hop 1)? Do hops after “* * *” reply? Does the result differ by IP and by name? Do addresses repeat?';}
     });
     pick(0);
   })();
@@ -958,10 +958,10 @@ Trace complete.</pre></div>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Slow one hop only","task":"<p>tracert: 3rd hop <code>180 ms 175 ms 182 ms</code>, 4th hop <code>12 ms 11 ms 12 ms</code>, purpose <code>14 ms</code>.</p>","predict":{"q":"Is there a problem with hop 3?","o":["Yes, it slows everything down.","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","Destination server is corrupted","DNS muammosi"],"a":1},"result":"No real delay at all","why":"If hop 3 is really slow, then all the hops after it would be at least 180 ms. routers transmit transit packets quickly and respond to incoming requests with low priority.","more":"Rule: Delay starting from any hop <b>to the end</b> If it's stored, that joint is to blame."},
-   {"t":"Target not responding","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. Brauzerda sayt ochiladi.</p>","predict":{"q":"Xulosa?","o":["Server o‘chgan","The server blocks ICMP, the web service is running","There is no Internet connection on the computer","DNS buzilgan"],"a":1},"result":"ICMP bloklangan","why":"Ping only checks the response to ICMP.The service (HTTP/HTTPS) runs on separate protocols and ports.","more":"Xizmatni tekshirish uchun xizmatning o‘zidan foydalaning (brauzer, PowerShell’da <code>Test-NetConnection lms.example.uz -Port 443</code>)."},
-   {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 marta)</p>","predict":{"q":"What does this mean?","o":["Loop of possible routes through which the packet travels until it completes TTL","The server responded quickly","Kabel uzilgan","DNS ishlamayapti"],"a":0},"result":"Route ring sign","why":"The packet failed to reach the destination, landed at TTL 0, and the router returned a message.","more":"It's a routing error from the ISP -- you can't fix it on your end, so you need to provide proof."},
-   {"t":"Cable and Wi-Fi","task":"<p>Wi-Fi: 12% loss to the router, 2260 ms. with cable: 0%, 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","In the wireless part (Wi-Fi)","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"It's just that the connection type has changed and the problem is gone so it's in a wireless node.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
+  [{"t":"Only one hop is slow","task":"<p>tracert: hop 3 — <code>180 ms 175 ms 182 ms</code>, hop 4 — <code>12 ms 11 ms 12 ms</code>, target — <code>14 ms</code>.</p>","predict":{"q":"Is there a problem at hop 3?","o":["Yes, it slows everything down","No — later hops are fast; router 3 just replies slowly to ICMP addressed to it","The target server is broken","DNS problem"],"a":1},"result":"There is no real latency","why":"If hop 3 were really slow, all later hops would also be at least 180 ms. Routers forward transit packets quickly but answer requests addressed to themselves with low priority.","more":"Rule: if latency stays from some hop <b>to the end</b>, that link is to blame."},
+   {"t":"The target does not reply","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. The site opens in the browser.</p>","predict":{"q":"Conclusion?","o":["The server is down","The server blocks ICMP; the web service works","The computer has no Internet","DNS is broken"],"a":1},"result":"ICMP is blocked","why":"Ping only checks the reply to ICMP. The service (HTTP/HTTPS) runs on separate protocols and ports.","more":"To check a service, use the service itself (a browser, or <code>Test-NetConnection lms.example.uz -Port 443</code> in PowerShell)."},
+   {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 times)</p>","predict":{"q":"What does this mean?","o":["The packet circled until its TTL ran out — a probable routing loop","The server replied quickly","The cable is disconnected","DNS is not working"],"a":0},"result":"A sign of a routing loop","why":"The packet did not reach the target, its TTL dropped to 0 and a router sent back a message. Repeating addresses in tracert confirm it.","more":"This is the provider’s routing error — you cannot fix it on your side; contact them with evidence."},
+   {"t":"Cable and Wi-Fi","task":"<p>Wi-Fi: 12% loss up to the router, 2–260 ms. By cable: 0%, 1 ms.</p>","predict":{"q":"Where is the problem?","o":["At the provider","In the wireless part (Wi-Fi)","On the destination server","DNS da"],"a":1},"result":"Wi-Fi","why":"Only the connection type changed and the problem disappeared — so it is in the wireless link.","more":"Check the router position, channel, 2.4/5 GHz, obstacles and neighbouring networks."}]
   </script></div>
 </section>
 
@@ -971,25 +971,25 @@ Trace complete.</pre></div>
   <div class="callout note"><b>Task 1.</b> Solve all 7 cases in the tracert trainer. <b>Task 2.</b> On your own computer send 50 pings each to the gateway and 8.8.8.8 and enter the results into the ping analyser; write the indicators of both results in the report and compare them.</div>
 
   <div class="w-match" data-title="3. tracert picture → conclusion"><script type="application/json">
-  [["everything is “* * *” starting from hop 1","Local network or router"],["Hop 1 responds, and then it's all * * *","Router Provider Channel"],["In one hop * * *, it reaches the target","The router is restricted by ICMP, not a failure"],["Last hops * * *, site opens in the browser","The destination server has blocked ICMP"],["Two addresses are repeated sequentially","Marshrut halqasi"],["Unable to resolve target system name","DNS"]]
+  [["everything is “* * *” starting from hop 1","Local network or router"],["Hop 1 replies, then everything is “* * *”","The router–provider link"],["“* * *” at one intermediate hop, the target is reached","The router limits ICMP; not a fault"],["The last hops show “* * *”, the site opens in the browser","The target server blocks ICMP"],["Two addresses repeat in turn","Routing loop"],["Unable to resolve target system name","DNS"]]
   </script></div>
 
   <div class="w-order" data-title="4. Procedure for checking a “no Internet” complaint"><script type="application/json">
-  ["ipconfig: check for IP and gateway","ping lock (local part)","ping 8.8.8.8 (Internet IP bo‘yicha)","ping google.com (DNS)","tracert -d 8.8.8.8 (uzilish joyi)","Resize by changing cable/Wi-Fi","Documentation of the result and contacting the provider if necessary"]
+  ["ipconfig: check that there is an IP and a gateway","ping the gateway (local part)","ping 8.8.8.8 (Internet by IP)","ping google.com (DNS)","tracert -d 8.8.8.8 (where the break is)","Switch cable/Wi-Fi and measure again","Document the result and contact the provider if needed"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Working with numbers"><script type="application/json">
-  [{"q":"Ping score: 46 responses, 4 requests timed out.","o":["8%","4%","46%","0%"],"a":0,"e":"Jami 50 ta so‘rov, 4 tasi yo‘qolgan: 4/50 = 8%."},
-   {"q":"Sequential time values: 20, 24, 20, 28 ms. What is the mean (average of adjacent differences)?","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
-   {"q":"Tracer time: 1 ms on hop 1, 4 ms on hop 2, 95 ms on hop 3, 97 ms on hop 4, and 99 ms on target.","o":["In the joint between the 2nd and 3rd joints","1-hop’da","Faqat maqsadda","Hech qayerda"],"a":0,"e":"Saved from the 3rd hop to the end of high time delay in 2→3 joint."},
-   {"q":"Which command calculates the statistical loss for each hop?","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"pathping sends multiple requests to each hop and calculates Lost/Sent."}]
+  [{"q":"Ping result: 46 replies, 4 “Request timed out”. What is the loss percentage?","o":["8%","4%","46%","0%"],"a":0,"e":"50 requests in total, 4 lost: 4/50 = 8%."},
+   {"q":"Consecutive time values: 20, 24, 20, 28 ms. The average jitter (mean of neighbouring differences)?","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
+   {"q":"tracert times: hop 1 1 ms, hop 2 4 ms, hop 3 95 ms, hop 4 97 ms, target 99 ms. Where is the latency added?","o":["On the link between hops 2 and 3","At hop 1","Only at the target","Nowhere"],"a":0,"e":"The high time starting at hop 3 stays to the end — the latency is on the 2→3 link."},
+   {"q":"Which command calculates loss at each hop statistically?","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"pathping sends many requests to each hop and calculates Lost/Sent."}]
   </script></div>
 
   <div class="w-tf" data-title="6. True or false?"><script type="application/json">
-  [{"s":"The tracert response time usually increases gradually from hop to hop.","a":true,"e":"Har bir bo‘g‘in kichik kechikish qo‘shadi; keskin, lekin keyin yo‘qoladigan sakrashlar — router javob ustuvorligi."},
-   {"s":"Ping 8.8.8.8 ga javob bo‘lmasa, DNS albatta buzilgan.","a":false,"e":"8.8.8.8 — IP manzil; unga ping DNS ga bog‘liq emas. Bu Internet ulanishi muammosi."},
-   {"s":"It's helpful to include ping and tracert results in your ISP contact.","a":true,"e":"Evidence speeds up the appeal and ties the problem to a specific node."},
-   {"s":"The tracert -d command displays the DNS names.","a":false,"e":"-d Do not identify names (IP only)."}]
+  [{"s":"Times in tracert output usually grow gradually from hop to hop.","a":true,"e":"Each link adds a little latency; sharp jumps that later vanish are router reply priority."},
+   {"s":"If there is no reply to ping 8.8.8.8, DNS is definitely broken.","a":false,"e":"8.8.8.8 is an IP address; pinging it does not depend on DNS. It is an Internet connection problem."},
+   {"s":"It is useful to attach ping and tracert results when contacting the provider.","a":true,"e":"Evidence speeds up the request and ties the problem to a specific link."},
+   {"s":"The tracert -d command shows DNS names.","a":false,"e":"-d means do not resolve names (IP only)."}]
   </script></div>
 
   <h3>7. Real measurements</h3>
@@ -1030,10 +1030,10 @@ Trace complete.</pre></div>
   4   129 ms     *      133 ms  198.51.100.33
   5   141 ms   150 ms   138 ms  8.8.8.8</pre></div>
     <div class="w-quiz" data-title="Boss: analysis"><script type="application/json">
-    [{"q":"What is the status of the LAN (to the router)?","o":["Healthy: 0% and 1 ms both day and night","Muammoli","Noma’lum","Router buzilgan"],"a":0,"e":"The pointers remained the same until the router."},
-     {"q":"Where does the problem start?","o":["From the router → 2-hop (connect to provider) node","4-hop’dan","Faqat 8.8.8.8 da","Kompyuterning o‘zida"],"a":0,"e":"Starting from the 2nd hop, high latency and loss are preserved until the end."},
-     {"q":"The most likely cause?","o":["Overloading of the provider channel or connection point in late hours","Kompyuterda virus","DNS buzilgan","Kabel uzilgan"],"a":0,"e":"The time-dependent, localized portion is healthy, deteriorating from the 2nd hop typical late traffic."},
-     {"q":"What should be included in a request to an ISP?","o":["Times, day and night ping/tracert results, as measured by cable, health to router","Only the phrase \" The Internet is bad . \"","Screenshot of speed test only","Router paroli"],"a":0,"e":"Proof: when, where from, where to, what the outcome is, proof of local fractional validity."}]
+    [{"q":"How is the local network (up to the router)?","o":["Healthy: 0% and 1 ms both in the daytime and in the evening","Problematic","Unknown","The router is broken"],"a":0,"e":"The readings up to the router have not changed."},
+     {"q":"From which link does the problem start?","o":["From the router → hop 2 link (the connection to the provider)","From hop 4","Only at 8.8.8.8","In the computer itself"],"a":0,"e":"High latency and loss starting at hop 2 stay to the end."},
+     {"q":"The most likely cause?","o":["Overload of the provider’s link or connection point in the evening hours","A virus on the computer","DNS is broken","The cable is disconnected"],"a":0,"e":"Depends on the time, the local part is healthy, degradation from hop 2 — a typical “evening congestion”."},
+     {"q":"What should a request to the provider contain?","o":["Times, daytime and evening ping/tracert results, the fact it was measured over cable, health up to the router","Just the words “the Internet is bad”","Only a speed test screenshot","Router password"],"a":0,"e":"Evidence: when, from where, to where, what result, and proof that the local part is healthy."}]
     </script></div>
     <p><b>For the report:</b> write a 6–8 sentence request to the provider: a description of the problem, the measurement conditions, the daytime and evening results (with numbers), your conclusion and your request.</p>
   </div>
@@ -1042,11 +1042,11 @@ Trace complete.</pre></div>
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What mechanism does tracert use to detect routers on the path?","o":["Increase the TTL by one to sum TTL expired answers","DNS so‘rovlari","ARP jadvali","DHCP"],"a":0,"e":"Each router returns a message when it reaches TTL 0."},
-   {"q":"A 15% ping loss to the router.","o":["Verify the local part: Wi-Fi/cable, router location","Provayderga qo‘ng‘iroq","Replacing the DNS","Saytni o‘zgartirish"],"a":0,"e":"The problem is the node up to the router -- that's your network."},
-   {"q":"The tracer has a 5th hop * * *, 69 and the target is normal.","o":["Router 5 has restricted ICMP response, no failure","5-hop’da uzilish","Maqsad buzilgan","DNS"],"a":0,"e":"The packets go through the 5th hop, and then responds."},
-   {"q":"What does the message Unable to resolve target system name mean?","o":["Could not convert name to IP DNS","Marshrut halqasi","Kabel uzilgan","ICMP is blocked by the server"],"a":0,"e":"tracert could not determine the name."},
-   {"q":"Why is jitter important?","o":["Video/voice and games are vulnerable to latency volatility","It shows the speed in Mbit/s","It only affects DNS","Muhim emas"],"a":0,"e":"Even if the average ping is good, a large jitter will lead to disruptions."}]
+  [{"q":"Which mechanism does tracert use to identify the routers along the path?","o":["Increasing TTL one by one and collecting the “TTL expired” replies","DNS queries","ARP table","DHCP"],"a":0,"e":"Each router returns a message when TTL reaches 0."},
+   {"q":"15% loss when pinging the router. First step?","o":["Check the local part: Wi-Fi/cable, router position","Call the provider","Change DNS","Use a different site"],"a":0,"e":"The problem is on the link up to the router — that is your network."},
+   {"q":"In tracert hop 5 shows “* * *”, hops 6–9 and the target are normal. Conclusion?","o":["Router 5 limits ICMP replies; there is no fault","A break at hop 5","The target is broken","DNS"],"a":0,"e":"Packets are passing through hop 5 — the later ones reply."},
+   {"q":"What does “Unable to resolve target system name” mean?","o":["The name was not turned into an IP — DNS","Routing loop","The cable is disconnected","The server blocks ICMP"],"a":0,"e":"tracert could not resolve the name."},
+   {"q":"Why does jitter matter?","o":["Video/voice calls and games are sensitive to latency variation","It shows the speed in Mbit/s","It only affects DNS","It does not matter"],"a":0,"e":"Even with a good average ping, high jitter causes dropouts."}]
   </script></div>
 </section>
 
@@ -1068,18 +1068,18 @@ Trace complete.</pre></div>
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Network adapters and the Ethernet interface”</b> (2 hours). Unlike the part about the adapter itself in Lab work 18, this time cover the topic from the side of <b>connection quality and fault diagnostics</b>.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Ping your home connection three times a day (morning, noon, and night) to create a quality graph.",
-   "Kabel (Ethernet) va Wi-Fi ulanishini kechikish, yo‘qotish va tarqoqlik bo‘yicha qiyoslang; tavsiya yozing.",
-   "Signs and detection of Ethernet duplex mode and speed/duplex mismatch.",
-   "Take the tracert result for 3 different addresses and determine your ISP's network boundary.",
-   "Wi-Fi adapter sozlamalari (2.4/5 GHz, kanal kengligi, quvvatni tejash rejimi) ning ping natijasiga ta’siri.",
-   "A guide to analyzing the outcome of pathping: columns, loss interpretation, examples.",
-   "In a computer classroom, the plan for investigating complaints about slow Internet: what measurements, in which order, what document.",
-   "ICMP nima va nega ko‘p serverlar uni bloklaydi; xizmatni tekshirishning muqobil usullari (Test-NetConnection).",
-   "Disruptions caused by adapter drivers and power saving settings: signs and remedies.",
-   "Experience (or description) of comparing the quality of a USB Wi-Fi adapter and an internal adapter .",
-   "Routing loop and provider-side malfunctions: what the subscriber can prove and what he cannot.",
-   "Template for contacting the provider: fields, measurement requirements, an example of a completed application."]
+  ["Measure your home connection with ping 3 times a day (morning, afternoon, evening) and draw a quality graph.",
+   "Compare a cable (Ethernet) and a Wi-Fi connection on latency, loss and jitter; write a recommendation.",
+   "The signs of Ethernet duplex mode and speed mismatch (speed/duplex mismatch) and how to detect it.",
+   "Get tracert results for 3 different addresses and find the boundary of your provider’s network.",
+   "The effect of Wi-Fi adapter settings (2.4/5 GHz, channel width, power saving mode) on ping results.",
+   "A guide to analysing pathping output: columns, interpreting loss, examples.",
+   "A plan for investigating a “slow Internet” complaint in a computer lab: which measurements, in what order, what documentation.",
+   "What ICMP is and why many servers block it; alternative ways to check a service (Test-NetConnection).",
+   "Dropouts caused by the adapter driver and power saving settings: signs and fixes.",
+   "An experiment (or description) comparing the quality of a USB Wi-Fi adapter and a built-in one.",
+   "Routing loops and faults on the provider side: what a subscriber can prove and what they cannot do.",
+   "A template for contacting a provider: fields, measurement requirements, a filled-in example."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1311,7 +1311,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1422,7 +1422,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

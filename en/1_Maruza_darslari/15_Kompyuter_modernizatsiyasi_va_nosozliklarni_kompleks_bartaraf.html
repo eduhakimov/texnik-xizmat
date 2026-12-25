@@ -650,13 +650,13 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Modernizatsiya (upgrade)","d":"Raising a computer's capabilities by replacing some of its components with newer or more powerful parts."},
+   {"t":"Upgrade","d":"Raising a computer's capabilities by replacing some of its components with newer or more powerful parts."},
    {"t":"Bottleneck","d":"The weakest component that limits the speed of the whole system. Strengthening other parts without upgrading it gives no benefit."},
-   {"t":"Soket (socket)","d":"Anakartdagi protsessor o‘rnatiladigan uya; protsessor soketga va chipsetga mos bo‘lishi shart."},
+   {"t":"Socket","d":"The socket on the motherboard where the processor is installed; the processor must match the socket and chipset."},
    {"t":"QVL","d":"Qualified Vendor List — the list of compatible memory and devices tested by the motherboard manufacturer."},
-   {"t":"Dual channel","d":"A mode in which memory bandwidth increases when two identical memory modules are installed in the matching slots."},
-   {"t":"Form-faktor","d":"Komponent o‘lchami va shakli standarti: ATX, mATX, M.2 2280, 2,5 dyuymli disk va h.k."},
-   {"t":"Stress-test","d":"Running a component for a long time under maximum load to check stability and temperature (OCCT, MemTest86)."},
+   {"t":"Dual-channel mode","d":"A mode in which memory bandwidth increases when two identical memory modules are installed in the matching slots."},
+   {"t":"Form factor","d":"A standard for component size and shape: ATX, mATX, M.2 2280, 2.5-inch drive and so on."},
+   {"t":"Stress test","d":"Running a component for a long time under maximum load to check stability and temperature (OCCT, MemTest86)."},
    {"t":"Benchmark","d":"Measuring performance with a standard test and expressing it as a number (for example, CrystalDiskMark — disk speed)."},
    {"t":"Half-split method","d":"Finding a fault quickly by splitting the suspected parts into two groups and “clearing” half of them at each step."},
    {"t":"Known-good part","d":"A spare component that is certain to work — used to test a suspect part by swapping it."}
@@ -778,8 +778,8 @@ code{color:var(--accent)}
       var N=NEED[p], r0=scores(s,p);
       var cand=[], warns=[];
       // disk
-      if(s.disk==='hdd') cand.push({k:'disk',c:1,t:'Tizim diskini SSD ga almashtirish (OT ni klonlash yoki toza o‘rnatish); HDD ni arxiv uchun qoldirish',apply:function(x){x.disk=N[2]>=2&&pl!=='ddr3'?'nvme':'sata';}});
-      else if(s.disk==='sata'&&N[2]>=2&&pl!=='ddr3') cand.push({k:'disk',c:1,t:'Ishchi loyihalar uchun NVMe SSD qo‘shish (M.2 slot borligini tekshirib)',apply:function(x){x.disk='nvme';}});
+      if(s.disk==='hdd') cand.push({k:'disk',c:1,t:'Replace the system drive with an SSD (clone the OS or do a clean install); keep the HDD for the archive',apply:function(x){x.disk=N[2]>=2&&pl!=='ddr3'?'nvme':'sata';}});
+      else if(s.disk==='sata'&&N[2]>=2&&pl!=='ddr3') cand.push({k:'disk',c:1,t:'Add an NVMe SSD for working projects (after checking there is an M.2 slot)',apply:function(x){x.disk='nvme';}});
       // ram
       if(s.ram<N[1]){
         var tgt=N[1]; if(pl==='ddr3'&&tgt>16){tgt=16;warns.push('On an old DDR3 platform, going up to a large amount of RAM is limited and economically unfavourable.');}
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       // gpu
       if(N[3]>s.gpu){
         var gc=N[3]>=3?6:(N[3]===2?4:2), needPsu=(N[3]>=2&&s.psu<1)||(N[3]>=3&&s.psu<2);
-        cand.push({k:'gpu',c:gc+(needPsu?2:0),t:'Videokartani '+(N[3]>=3?'yuqori':'o‘rta')+' darajaga yangilash'+(needPsu?' + quvvat blokini almashtirish (yetarli quvvat va ulagichlar)':' (PSU quvvati va ulagichlarini tekshirib)')+'; korpus uzunligini o‘lchash',apply:function(x){x.gpu=N[3];if(needPsu)x.psu=2;}});
+        cand.push({k:'gpu',c:gc+(needPsu?2:0),t:'The graphics card '+(N[3]>=3?'yuqori':'medium')+' level upgrade'+(needPsu?' + replace the power supply (enough wattage and connectors)':' (after checking PSU wattage and connectors)')+'; measure the case length',apply:function(x){x.gpu=N[3];if(needPsu)x.psu=2;}});
       }
       // cpu
       if(s.cpu<N[0]){
@@ -806,13 +806,13 @@ code{color:var(--accent)}
       var keys=['cpu','ram','disk','gpu'], mn=Math.min.apply(null,keys.map(function(k){return r0[k];}));
       w.querySelector('.m15-bars').innerHTML=keys.map(function(k){var x=r0[k],col=x<50?'#FB7185':x<80?'#FACC15':'#4ADE80';return '<div class="b'+(x===mn&&x<100?' min':'')+'"><span>'+NAME[k]+'</span><div class="tr"><i style="width:'+x+'%;background:'+col+'"></i></div><span>'+x+'%</span></div>';}).join('');
       var ul=w.querySelector('.u-plan');
-      ul.innerHTML=plan.length?plan.map(function(c){return '<li>'+c.t+' <span style="color:var(--muted)">— '+c.c+' birlik</span></li>';}).join(''):'<li>'+(cand.length?'The budget does not even cover the first necessary upgrade — increase the budget or start with the cheapest step (SSD/RAM).':'The configuration is sufficient for the chosen purpose. Instead of modernization — prevention: cleaning, thermal paste, drivers, startup.')+'</li>';
-      if(skipped.length) warns.push('Byudjetga sig‘madi: '+skipped.map(function(c){return NAME[c.k].toLowerCase()+' ('+c.c+' birlik)';}).join(', ')+'. Keyingi bosqichda.');
-      if(left>0&&plan.length) warns.push('Qolgan byudjet: '+left+' units — as a reserve (thermal paste, a cable, a cloning adapter).');
+      ul.innerHTML=plan.length?plan.map(function(c){return '<li>'+c.t+' <span style="color:var(--muted)">— '+c.c+' units</span></li>';}).join(''):'<li>'+(cand.length?'The budget does not even cover the first necessary upgrade — increase the budget or start with the cheapest step (SSD/RAM).':'The configuration is sufficient for the chosen purpose. Instead of modernization — prevention: cleaning, thermal paste, drivers, startup.')+'</li>';
+      if(skipped.length) warns.push('Did not fit the budget: '+skipped.map(function(c){return NAME[c.k].toLowerCase()+' ('+c.c+' birlik)';}).join(', ')+'. At the next stage.');
+      if(left>0&&plan.length) warns.push('Remaining budget: '+left+' units — as a reserve (thermal paste, a cable, a cloning adapter).');
       w.querySelector('.u-w').innerHTML=warns.map(function(x){return ':ik-ogoh: '+x;}).join('<br>');
       var bn=keys.filter(function(k){return r0[k]===mn;})[0];
       w.querySelector('.u-i0').textContent=idx(r0); w.querySelector('.u-i1').textContent=idx(r1);
-      w.querySelector('.u-bn').textContent=mn>=100?'yo‘q':NAME[bn];
+      w.querySelector('.u-bn').textContent=mn>=100?'no':NAME[bn];
     }
     w.querySelectorAll('select').forEach(function(e){e.addEventListener('change',calc);});
     calc();
@@ -829,7 +829,7 @@ code{color:var(--accent)}
     <li><span class="st-title">Testing and evaluation.</span> Stress test, temperature, benchmark — the “after” indicators (Topic 15.4).</li>
   </ol>
   <div class="w-match" data-title="Problem — upgrade direction"><script type="application/json">
-  [["An HDD computer takes 2 minutes to start","Replace the system disk with an SSD"],["Browser and Excel open together — memory at 95%","Add RAM (dual channel)"],["In a game GPU 100%, CPU 40%","Videokartani yangilash"],["During compilation CPU 100%, temperature normal","Kuchliroq protsessor"],["No 8-pin connector for the new video card","Replace the power supply"],["In a laptop Wi-Fi 4 is slow, there is no Bluetooth","M.2 Wi-Fi/Bluetooth kartani almashtirish"]]
+  [["An HDD computer takes 2 minutes to start","Replace the system disk with an SSD"],["Browser and Excel open together — memory at 95%","Add RAM (dual channel)"],["In a game GPU 100%, CPU 40%","Upgrading the graphics card"],["During compilation CPU 100%, temperature normal","A more powerful processor"],["No 8-pin connector for the new video card","Replace the power supply"],["In a laptop Wi-Fi 4 is slow, there is no Bluetooth","Replacing the M.2 Wi-Fi/Bluetooth card"]]
   </script></div>
 </section>
 
@@ -839,7 +839,7 @@ code{color:var(--accent)}
 
   <h3>The comprehensive diagnostic algorithm</h3>
   <div class="w-order" data-title="Put the diagnostic steps in order" data-desc="Restore the correct sequence of a professional technician's work."><script type="application/json">
-  ["Interview the customer: what, since when, after what, under what conditions","Reproduce and observe the problem (POST, beeps, error text)","External inspection: power, cables, dust, a swollen capacitor, smell","Separate hardware from software: boot from a Live USB or another disk","Monitoring va testlar: harorat, S.M.A.R.T., MemTest86, OCCT","Half-split and checking by swapping in a known-good part","Eliminate the cause and confirm the result with a stress test","Write the service report and give the customer recommendations"]
+  ["Interview the customer: what, since when, after what, under what conditions","Reproduce and observe the problem (POST, beeps, error text)","External inspection: power, cables, dust, a swollen capacitor, smell","Separate hardware from software: boot from a Live USB or another disk","Monitoring and tests: temperature, S.M.A.R.T., MemTest86, OCCT","Half-split and checking by swapping in a known-good part","Eliminate the cause and confirm the result with a stress test","Write the service report and give the customer recommendations"]
   </script></div>
 
   <h3>Hardware or software? The main way to separate them</h3>
@@ -857,9 +857,9 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Complex cases: predict"><script type="application/json">
-  [{"t":"Shuts off only under load","task":"<p>The computer is perfect in office work, but 5–10 minutes after a game starts it suddenly shuts off (with no blue screen). A more powerful video card was recently installed, and the PSU is old.</p>","predict":{"q":"The most probable cause?","o":["The power supply cannot cope with the load (or its protection is kicking in)","Windows litsenziyasi","Monitor","Klaviatura drayveri"],"a":0},"result":"A sudden shutdown with no blue screen and a recent GPU swap — points to the PSU.","why":"Tekshiruv: HWiNFO’da harorat va kuchlanishlar, OCCT power testi; vaqtincha ma’lum sog‘ va quvvati yetarli PSU bilan sinash. Modernizatsiyada PSU ni hisobga olmaslikning tipik oqibati."},
-   {"t":"Freezes even on a Live USB","task":"<p>Windows freezes often. When booted from an Ubuntu Live USB, it froze after 15–20 minutes as well.</p>","predict":{"q":"Xulosa?","o":["The problem is in the hardware — check the RAM, temperature or the disk","Reinstalling Windows is enough","The antivirus needs to be changed","A browser extension is to blame"],"a":0},"result":"The same symptom on two different OSs — not software, hardware.","why":"Keyingi qadamlar: MemTest86, harorat monitoringi, S.M.A.R.T.; keyin yarim bo‘lish (RAM modullarini bittalab, qo‘shimcha kartalarni olib)."},
-   {"t":"After XMP was turned on","task":"<p>New RAM was installed and the XMP profile was turned on in the BIOS. Since then, from time to time, blue screens with various codes.</p>","predict":{"q":"Birinchi tekshiruv?","o":["Turn off XMP (the standard frequency) and check stability and MemTest86","Videokartani almashtirish","Turn off Windows Update","Disk defragmentatsiyasi"],"a":0},"result":"In many cases a high-frequency profile does not run stably on this platform.","why":"The “last change” principle: if you undo the change and stability returns — the cause is found. Then a module from the QVL or a lower frequency is chosen."}]
+  [{"t":"Shuts off only under load","task":"<p>The computer is perfect in office work, but 5–10 minutes after a game starts it suddenly shuts off (with no blue screen). A more powerful video card was recently installed, and the PSU is old.</p>","predict":{"q":"The most probable cause?","o":["The power supply cannot cope with the load (or its protection is kicking in)","Windows license","Monitor","Keyboard driver"],"a":0},"result":"A sudden shutdown with no blue screen and a recent GPU swap — points to the PSU.","why":"Check: temperatures and voltages in HWiNFO, the OCCT power test; temporarily test with a known good PSU of sufficient wattage. A typical result of ignoring the PSU during an upgrade."},
+   {"t":"Freezes even on a Live USB","task":"<p>Windows freezes often. When booted from an Ubuntu Live USB, it froze after 15–20 minutes as well.</p>","predict":{"q":"Conclusion?","o":["The problem is in the hardware — check the RAM, temperature or the disk","Reinstalling Windows is enough","The antivirus needs to be changed","A browser extension is to blame"],"a":0},"result":"The same symptom on two different OSs — not software, hardware.","why":"Next steps: MemTest86, temperature monitoring, S.M.A.R.T.; then halving (RAM modules one by one, with add-on cards removed)."},
+   {"t":"After XMP was turned on","task":"<p>New RAM was installed and the XMP profile was turned on in the BIOS. Since then, from time to time, blue screens with various codes.</p>","predict":{"q":"The first check?","o":["Turn off XMP (the standard frequency) and check stability and MemTest86","Replace the graphics card","Turn off Windows Update","Disk defragmentatsiyasi"],"a":0},"result":"In many cases a high-frequency profile does not run stably on this platform.","why":"The “last change” principle: if you undo the change and stability returns — the cause is found. Then a module from the QVL or a lower frequency is chosen."}]
   </script></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>On a blue screen Windows may write a memory “image” (minidump) to the folder <code>C:\Windows\Minidump</code>. Specialized viewer programs show which driver was running at the time of the error — a strong piece of evidence when analysing BSODs with various codes.</p></div>
 </section>
@@ -912,7 +912,7 @@ code{color:var(--accent)}
         if(isNaN(a)||isNaN(b)||a===0){c.textContent='—';c.className='d'+i;return;}
         var imp=m[2]?(a-b)/a*100:(b-a)/a*100; n++;
         var txt=(imp>=0?'+':'')+Math.round(imp)+'%';
-        if(m[2]&&b>0&&a/b>=1.5) txt+=' ('+(a/b).toFixed(1)+'× tezroq)';
+        if(m[2]&&b>0&&a/b>=1.5) txt+=' ('+(a/b).toFixed(1)+'× faster)';
         if(!m[2]&&a>0&&b/a>=1.5) txt+=' ('+(b/a).toFixed(1)+'×)';
         c.textContent=txt; c.className='d'+i+' '+(imp>=0?'pos':'neg');
         if(imp>=5)good++; if(imp<0)bad++;
@@ -973,7 +973,7 @@ code{color:var(--accent)}
    {"s":"A freeze that also repeats on a Live USB points to a hardware fault.","a":true,"e":"The same symptom on two different OSs — the common thing is the hardware."},
    {"s":"Replacing RAM, GPU and drivers at the same time makes diagnosis easier.","a":false,"e":"You must change and test step by step."},
    {"s":"Even one error in MemTest86 means a problem with the RAM or its settings.","a":true,"e":"Healthy, correctly configured memory should pass the test with no errors."},
-   {"s":"Laptops are usually modernized by replacing the processor.","a":false,"e":"Ko‘p noutbuklarda CPU kavsharlangan; odatda RAM (agar almashtiriladigan bo‘lsa), SSD va Wi-Fi karta yangilanadi."}]
+   {"s":"Laptops are usually modernized by replacing the processor.","a":false,"e":"In many laptops the CPU is soldered; usually the RAM (if replaceable), SSD and Wi-Fi card are upgraded."}]
   </script></div>
 </section>
 
@@ -981,14 +981,14 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 15"><script type="application/json">
   [{"q":"What is the main goal of modernization?","o":["To raise the capabilities of an existing computer by upgrading its weak links","To buy a new computer every year","Only to replace the case","To turn off the OS"],"a":0,"e":"To reduce moral obsolescence and raise performance."},
-   {"q":"What is the most effective first upgrade for an office computer with an HDD?","o":["Moving to an SSD","A high-end video card","Kuchliroq PSU","Katta monitor"],"a":0,"e":"In office work the bottleneck is the disk."},
-   {"q":"What is checked before buying a new processor?","o":["The socket, the chipset, the motherboard's CPU list and BIOS version","Faqat narxi","Klaviatura turi","Monitor o‘lchami"],"a":0,"e":"If it is not compatible, the CPU will not install or will not turn on."},
-   {"q":"In a game the GPU is at 100%, the CPU at 35%. The bottleneck?","o":["Video card","Processor","Disk","Tarmoq"],"a":0,"e":"The busiest resource is the GPU."},
-   {"q":"After a new powerful video card is installed, the computer shuts off under load. The first suspect?","o":["Power supply unit","Sichqoncha","The Windows wallpaper","Brauzer"],"a":0,"e":"Consumption has risen; the PSU may be insufficient or its protection may trip."},
-   {"q":"What is a strong way to tell whether the problem is hardware or software?","o":["Boot from a Live USB or another clean OS and check","Change the wallpaper","Raise the screen brightness","Klaviaturani tozalash"],"a":0,"e":"If the symptom is on another OS too — hardware."},
+   {"q":"What is the most effective first upgrade for an office computer with an HDD?","o":["Moving to an SSD","A high-end video card","A more powerful PSU","A large monitor"],"a":0,"e":"In office work the bottleneck is the disk."},
+   {"q":"What is checked before buying a new processor?","o":["The socket, the chipset, the motherboard's CPU list and BIOS version","Only the price","Keyboard type","Monitor size"],"a":0,"e":"If it is not compatible, the CPU will not install or will not turn on."},
+   {"q":"In a game the GPU is at 100%, the CPU at 35%. The bottleneck?","o":["Video card","Processor","Disk","Network"],"a":0,"e":"The busiest resource is the GPU."},
+   {"q":"After a new powerful video card is installed, the computer shuts off under load. The first suspect?","o":["Power supply unit","Mouse","The Windows wallpaper","Browser"],"a":0,"e":"Consumption has risen; the PSU may be insufficient or its protection may trip."},
+   {"q":"What is a strong way to tell whether the problem is hardware or software?","o":["Boot from a Live USB or another clean OS and check","Change the wallpaper","Raise the screen brightness","Cleaning the keyboard"],"a":0,"e":"If the symptom is on another OS too — hardware."},
    {"q":"Which tool checks RAM stability?","o":["MemTest86","CrystalDiskMark","ipconfig","Paint"],"a":0,"e":"It finds memory errors."},
    {"q":"What is the essence of the half-split method?","o":["Splitting the suspected parts into two and ruling out half at each step","Taking the computer apart into two","Splitting the disk into two partitions","Rebooting twice"],"a":0,"e":"The number of steps decreases logarithmically."},
-   {"q":"Boot time dropped from 90 s to 18 s. What percentage improvement?","o":["80%","72%","50%","400%"],"a":0,"e":"(90 − 18) / 90 = 0,8 → 80% kamayish (5 barobar tezroq)."},
+   {"q":"Boot time dropped from 90 s to 18 s. What percentage improvement?","o":["80%","72%","50%","400%"],"a":0,"e":"(90 − 18) / 90 = 0.8 → an 80% reduction (5 times faster)."},
    {"q":"Why is a stress test run after a modernization?","o":["To confirm stability and temperature under load","To clean the disk","To activate the licence","To remove the drivers"],"a":0,"e":"The result must not be “it seems to work” but proven."}]
   </script></div>
 </section>
@@ -1240,7 +1240,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1363,7 +1363,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

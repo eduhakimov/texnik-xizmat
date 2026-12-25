@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ktx", "title": "安装并配置附加软件", "lead": "Windows装好了，驱动也就位了——要让电脑能“干活”，还需要各种程序：压缩软件、媒体播放器、录屏、音频和图像编辑器、诊断工具。今天你将学习从<b>安全来源</b>获取软件、用<b>SHA-256</b>校验其完整性、使用静默（silent）安装参数，以及借助<b>winget</b>包管理器用一个脚本为整个实验室装好软件。", "duration": "2 个学时（80 分钟）", "goals": ["区分软件许可类型（freeware、open source、trial、商业许可）并选择合法来源", "检查安装文件的数字签名和 SHA-256 哈希值", "根据安装程序类型（MSI、Inno Setup、NSIS、MSIX）选择静默安装参数", "用 winget 搜索、安装、更新、卸载、导出和导入软件", "配置已安装的软件：默认应用、开机启动、更新", "编写脚本，自动安装实验室所需的软件套装"], "plan": ["安装并配置附加软件"], "file": "14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "laboratoriya", "num": 14, "prog": "ktx", "title": "安装并配置附加软件", "lead": "Windows装好了，驱动也就位了——要让电脑能“干活”，还需要各种程序：压缩软件、媒体播放器、录屏、音频和图像编辑器、诊断工具。今天你将学习从<b>安全来源</b>获取软件、用<b>SHA-256</b>校验其完整性、使用静默（silent）安装参数，以及借助<b>winget</b>包管理器用一个脚本为整个实验室装好软件。", "duration": "2课时（80分钟）", "goals": ["区分软件许可类型（freeware、open source、trial、商业许可）并选择合法来源", "检查安装文件的数字签名和 SHA-256 哈希值", "根据安装程序类型（MSI、Inno Setup、NSIS、MSIX）选择静默安装参数", "用 winget 搜索、安装、更新、卸载、导出和导入软件", "配置已安装的软件：默认应用、开机启动、更新", "编写脚本，自动安装实验室所需的软件套装"], "plan": ["安装并配置附加软件"], "file": "14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"自由软件和开源","d":"Freeware — bepul, lekin kodi yopiq bo‘lishi mumkin. Open source — ochiq kodli, litsenziyasi (GPL, MIT va h.k.) foydalanish va tarqatish shartlarini belgilaydi."},
-   {"t":"试用和商业许可","d":"试用版 （Trial） 是限时或限制使用的试用版本.商业版 （Commercial） 是可购买或订阅许可证."},
-   {"t":"O‘rnatuvchi (installer)","d":"复制软件文件，配置目录，标签和服务的程序：MSI，EXE （Inno Setup，NSIS，InstallShield），MSIX."},
-   {"t":"安装Jim （安静安装）","d":"没有任何窗口或问题，只需使用命令键进行安装： msiexec /qn， /VERYSILENT， /S. 大量安装的基础"},
-   {"t":"Portable dastur","d":"没有安装的程序：从文件或硬盘驱动器上运行，不会在系统中留下任何痕迹 （或者只会留下很少）."},
-   {"t":"winget","d":"Windows 软件包管理器：可以通过命令行搜索，安装，更新和删除应用程序. 它包含在 App Installer 中."},
-   {"t":"Paket ID","d":"winget’dagi dasturning noyob nomi: masalan, VideoLAN.VLC, 7zip.7zip. -e (--exact) kaliti aynan shu ID ni tanlaydi."},
-   {"t":"SHA-256 xesh","d":"文件的64位指纹. 每更改一个字节，哈希就会完全改变. 这样可以检查上传的文件是否被破坏或替换了."},
-   {"t":"数字签名","d":"证书签名，证明文件的来源和未经修改. 文件 → Properties → 数字签名"},
-   {"t":"范围： 用户 / 机器","d":"设置范围：仅为当前用户或计算机上的所有用户 （需要管理员权限）."}
+   {"t":"免费软件与开源软件","d":"免费软件（freeware）不收费，但代码可能是闭源的。开源软件代码公开，其许可证（GPL、MIT 等）规定使用和分发条件。"},
+   {"t":"试用版与商业许可","d":"试用版是有时间或功能限制的副本。商业许可需购买或订阅。"},
+   {"t":"安装程序（installer）","d":"复制软件文件并配置注册表、快捷方式和服务的程序：MSI、EXE（Inno Setup、NSIS、InstallShield）、MSIX。"},
+   {"t":"静默安装（silent install）","d":"使用命令行开关安装，不弹窗口、不提问：msiexec /qn、/VERYSILENT、/S。这是批量部署的基础。"},
+   {"t":"便携版软件","d":"无需安装即可运行的程序：从文件夹或 U 盘启动，在系统中不留（或很少留）痕迹。"},
+   {"t":"winget","d":"Windows 程序包管理器：在命令行中搜索、安装、更新和卸载软件。随 App Installer 提供。"},
+   {"t":"软件包 ID","d":"软件在 winget 中的唯一名称，例如 VideoLAN.VLC、7zip.7zip。-e（--exact）开关精确选定该 ID。"},
+   {"t":"SHA-256 哈希值","d":"文件的 64 位字符“指纹”。哪怕只改一个字节，哈希也会完全不同——用于确认下载的文件未损坏、未被替换。"},
+   {"t":"数字签名","d":"证明文件发布者且内容未被篡改的证书签名。文件 → Properties → Digital Signatures。"},
+   {"t":"Scope: user / machine","d":"安装范围：仅当前用户，或电脑上的所有用户（需要管理员权限）。"}
   ]
   </script></div>
 </section>
@@ -712,10 +712,10 @@ code{color:var(--accent)}
     <tr><td>把软件套装导出到文件 / 从文件导入</td><td><code>winget export -o lab.json</code> / <code>winget import -i lab.json</code></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"对于NSIS安装器，默认键 /s （小写） 也可以使用.","a":false,"e":"在NSIS中，密钥是大写的： /S. 小写的/s会被忽略，并打开窗口."},
-   {"s":"在安装winget之前，将已加载的文件与manifesto中的文件进行比较.","a":true,"e":"如果密码不匹配，将会停止安装. 保护您免受更改文件的侵害."},
-   {"s":"免费软件总是开源的.","a":false,"e":"自由和开放源代码是不同的概念."},
-   {"s":"winget install 需要一个精确的密钥ID匹配.","a":true,"e":"否则，您可以选择另一个名字类似的包."}]
+  [{"s":"对 NSIS 安装程序，静默开关 /s（小写）同样有效。","a":false,"e":"NSIS 的开关是大写的 /S。小写 /s 会被忽略并弹出窗口。"},
+   {"s":"安装前，winget 会将下载文件的哈希与清单中的值进行比较。","a":true,"e":"哈希不一致时安装会中止——以此防范被替换的文件。"},
+   {"s":"免费软件一定是开源的。","a":false,"e":"免费与开源是两个不同的概念。"},
+   {"s":"在 winget install 中，-e 开关要求 ID 精确匹配。","a":true,"e":"否则可能选中名称相似的另一个软件包。"}]
   </script></div>
 </section>
 
@@ -803,9 +803,9 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
   (function(){
     var w=document.getElementById('a14-wg'); if(!w) return;
     function $(s){ return w.querySelector(s); }
-    var P=[['7zip.7zip','7-Zip','arxivator'],['VideoLAN.VLC','VLC 媒体播放器','media pleyer'],['OBSProject.OBSStudio','OBS Studio','屏幕录制，流媒体'],['Audacity.Audacity','Audacity','audio muharrir'],
-      ['KDE.Krita','Krita','rastr grafika'],['Inkscape.Inkscape','Inkscape','vektor grafika'],['BlenderFoundation.Blender','Blender','3D modellash'],['HandBrake.HandBrake','HandBrake','video konvertor'],
-      ['REALiX.HWiNFO','HWiNFO','apparat monitoringi'],['CPUID.CPU-Z','CPU-Z','protsessor ma’lumoti'],['Notepad++.Notepad++','Notepad++','matn muharriri'],['Telegram.TelegramDesktop','Telegram Desktop','messenjer'],['Valve.Steam','Steam','o‘yin platformasi'],['Mozilla.Firefox','Firefox','brauzer']];
+    var P=[['7zip.7zip','7-Zip','arxivator'],['VideoLAN.VLC','VLC media player','媒体播放器'],['OBSProject.OBSStudio','OBS Studio','录屏、直播'],['Audacity.Audacity','Audacity','音频编辑器'],
+      ['KDE.Krita','Krita','位图图形'],['Inkscape.Inkscape','Inkscape','矢量图形'],['BlenderFoundation.Blender','Blender','3D 建模'],['HandBrake.HandBrake','HandBrake','视频转换器'],
+      ['REALiX.HWiNFO','HWiNFO','硬件监控'],['CPUID.CPU-Z','CPU-Z','处理器信息'],['Notepad++.Notepad++','Notepad++','文本编辑器'],['Telegram.TelegramDesktop','Telegram Desktop','messenjer'],['Valve.Steam','Steam','游戏平台'],['Mozilla.Firefox','Firefox','brauzer']];
     var LAB=['7zip.7zip','VideoLAN.VLC','OBSProject.OBSStudio','Audacity.Audacity','KDE.Krita','BlenderFoundation.Blender','HandBrake.HandBrake','REALiX.HWiNFO'];
     var on={}, F={}, done={};
     var g=$('.a14-g');
@@ -817,10 +817,10 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
     function mode(){ return w.querySelector('input[name=a14-m]:checked').value; }
     function build(){
       var s=sel(), o=$('.a14-out');
-      if(!s.length){ o.textContent='# Paketlarni tanlang…'; return; }
+      if(!s.length){ o.textContent='# 请选择软件包……'; return; }
       if(mode()==='json'){
         var j={'$schema':'https://aka.ms/winget-packages.schema.2.0.json',Sources:[{Packages:s.map(function(id){ return {PackageIdentifier:id}; }),SourceDetails:{Name:'winget'}}]};
-        o.textContent='# lab.json (soddalashtirilgan)\n'+JSON.stringify(j,null,2)+'\n\n# Boshqa kompyuterda:\nwinget import -i D:\\lab.json --accept-package-agreements --accept-source-agreements'; return; }
+        o.textContent='# lab.json (soddalashtirilgan)\n'+JSON.stringify(j,null,2)+'\n\n# 在另一台电脑上：\nwinget import -i D:\\lab.json --accept-package-agreements --accept-source-agreements'; return; }
       var fl=(F.e?' -e':'')+(F.silent?' --silent':'')+(F.pa?' --accept-package-agreements':'')+(F.sa?' --accept-source-agreements':'')+(F.mach?' --scope machine':'');
       o.textContent='# lab-ornatish.ps1 — administrator PowerShell’da ishga tushiring\n'+s.map(function(id){ return 'winget install --id '+id+fl; }).join('\n');
     }
@@ -832,12 +832,12 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
         if(s.length===1&&s[0]==='VideoLAN.VLC'&&full){ mark('t1'); got.push('1-topshiriq'); }
         if(same(s,LAB)&&full){ mark('t2'); got.push('2-topshiriq'); if(F.mach){ mark('t3'); got.push('3-topshiriq'); } }
       } else if(same(s,LAB)){ mark('t4'); got.push('4-topshiriq'); }
-      if(!full&&m==='ps') hint.push('吉姆和我需要一个--e，一个 --silent 和两个 --accept 的键来安装无问题.');
+      if(!full&&m==='ps') hint.push('无提问的静默安装需要 -e、--silent 和两个 --accept 开关。');
       if(s.length>1&&!same(s,LAB)){ var miss=LAB.filter(function(x){ return s.indexOf(x)<0; }), extra=s.filter(function(x){ return LAB.indexOf(x)<0; });
-        if(miss.length) hint.push('To‘plamda yetishmayapti: '+miss.join(', ')+'.'); if(extra.length) hint.push('过剩 （不需要实验室任务）： '+extra.join(', ')+'.'); }
-      $('.a14-msg').innerHTML=(got.length?'<span style="color:var(--ok)">:ik-ok: Qabul qilindi: '+got.join(', ')+'.</span> ':'')+(hint.length?'<span style="color:var(--warn)">'+hint.join(' ')+'</span>':(got.length?'':'目前的情况不适合任何任务.'));
+        if(miss.length) hint.push('清单中缺少： '+miss.join(', ')+'.'); if(extra.length) hint.push('多余项（实验任务不需要）： '+extra.join(', ')+'.'); }
+      $('.a14-msg').innerHTML=(got.length?'<span style="color:var(--ok)">:ik-ok: 已确认： '+got.join(', ')+'.</span> ':'')+(hint.length?'<span style="color:var(--warn)">'+hint.join(' ')+'</span>':(got.length?'':'当前状态与任何一项任务条件都不完全相符。'));
     });
-    $('.a14-cp').addEventListener('click',function(){ var t=$('.a14-out').textContent; try{ navigator.clipboard.writeText(t).then(function(){ $('.a14-msg').textContent='Nusxa olindi.'; },function(){ $('.a14-msg').textContent='浏览器拒绝复制 请手动标记文本'; }); }catch(e){ $('.a14-msg').textContent='手动标记文本并复制.'; } });
+    $('.a14-cp').addEventListener('click',function(){ var t=$('.a14-out').textContent; try{ navigator.clipboard.writeText(t).then(function(){ $('.a14-msg').textContent='已复制备份。'; },function(){ $('.a14-msg').textContent='浏览器不允许复制——请手动选中文本。'; }); }catch(e){ $('.a14-msg').textContent='请手动选中文本并复制。'; } });
     $('.a14-clr').addEventListener('click',function(){ on={}; w.querySelectorAll('.a14-g input').forEach(function(c){ c.checked=false; c.parentNode.className='a14-p'; }); build(); });
     build();
   })();
@@ -845,10 +845,10 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Kalitsiz winget","task":"<p>Birinchi marta ishga tushirilgan winget’da: <code>winget install --id VideoLAN.VLC -e</code> (accept kalitlarisiz).</p>","predict":{"q":"Nima bo‘ladi?","o":["没有请求的安装","可能会要求接受源或包的条件 脚本将停止","错误关闭","将安装一个新的包"],"a":1},"result":"接受条件的请求 （Y/N）","why":"Avtomatik skriptda bunday savol «osib» qo‘yadi; --accept-… kalitlari kerak.","more":"这些密钥是计算机类的脚本中强制使用的."},
-   {"t":"NSIS’da kichik /s","task":"<p>NSIS o‘rnatuvchisini <code>setup.exe /s</code> bilan ishga tushirish.</p>","predict":{"q":"Natija?","o":["Jim o‘rnatiladi","打开安装程序的普通窗口","返回错误代码","计算机会重启"],"a":1},"result":"Oynalar chiqadi.","why":"只有 /S 的 NSIS 密钥对注册表敏感.","more":"如果有疑问，请查看 程序文档或Winget宣言."},
-   {"t":"缓冲不兼容","task":"<p>网站上的SHA-256显示为A1B2...，而Get-FileHash显示为7F3C....</p>","predict":{"q":"To‘g‘ri harakat?","o":["Baribir o‘rnatish","删除文件，从官方来源重新下载并再次检查","删除并安装防病毒","忽略缓冲区"],"a":1},"result":"Fayl ishlatilmaydi.","why":"缓冲区别是文件被破坏或替换了. 这两种情况都可能对安装有害.","more":"Bir xil xato takrorlansa — ehtimol saytdagi qiymat boshqa versiyaga tegishli; versiyani solishtiring."},
-   {"t":"Hammasini yangilash","task":"<p><code>winget upgrade --all --silent</code> 完成了，还有一些未通过小程序安装的应用.</p>","predict":{"q":"U ham yangilanadimi?","o":["Hech qachon","如果winget能够将其与目录中的包匹配，则可以更新","只有存储应用程序更新","仅在重启之后"],"a":1},"result":"在很多情况下，是的.","why":"winget list/upgrade tizimdagi dasturlarni katalog bilan solishtiradi; mos kelganlarini yangilay oladi.","more":"重要应用程序的首选 <code>winget upgrade</code> 让我们来看一下这个名单."}]
+  [{"t":"不带开关的 winget","task":"<p>在首次运行的 winget 中执行 <code>winget install --id VideoLAN.VLC -e</code>（不带 accept 开关）。</p>","predict":{"q":"会发生什么？","o":["什么都不问直接安装","可能要求接受源或软件包条款——脚本会卡住","报错退出","安装了别的软件包"],"a":1},"result":"出现接受条款的询问（Y/N）。","why":"在自动化脚本中，这样的提问会让脚本“挂起”；需要 --accept-… 开关。","more":"机房部署脚本中必须带这些开关。"},
+   {"t":"NSIS 中的小写 /s","task":"<p>用 <code>setup.exe /s</code> 运行 NSIS 安装程序。</p>","predict":{"q":"结果是什么？","o":["静默安装","安装程序照常弹出窗口","返回错误代码","计算机会重启"],"a":1},"result":"会弹出窗口。","why":"NSIS 开关区分大小写：只认 /S。","more":"如有疑问，请查阅软件文档或 winget 清单。"},
+   {"t":"哈希不匹配","task":"<p>网站给出的 SHA-256 是“A1B2…”，而 Get-FileHash 显示“7F3C…”。</p>","predict":{"q":"正确的做法是？","o":["照样安装","删除文件，从官方来源重新下载并再次校验","关闭杀毒软件后安装","忽略哈希值"],"a":1},"result":"文件未被使用。","why":"哈希不同说明文件已损坏或被替换。两种情况安装都有风险。","more":"如果反复出现同样的差异，网站上的值可能属于另一版本；请核对版本。"},
+   {"t":"全部更新","task":"已执行 <p><code>winget upgrade --all --silent</code>，列表中还有一个并非通过 winget 安装的软件。</p>","predict":{"q":"它也会被更新吗？","o":["从不","如果 winget 能将它与目录中的软件包对应上，就可能更新","只更新 Store 应用","仅在重启之后"],"a":1},"result":"多数情况下——会。","why":"winget list/upgrade 会将系统中的软件与目录比对，对匹配的软件可以执行更新。","more":"对重要软件，请先查看 <code>winget upgrade</code> 列表。"}]
   </script></div>
 </section>
 
@@ -859,15 +859,15 @@ SHA256          (64 ta o‘n oltilik belgi)                                     
   <div class="card"><h4 style="margin-top:0">1. 命令构建器：4 / 4</h4><p style="margin:0">完成 winget 构建器中的全部四个任务。把脚本和 JSON 文本附到报告中。</p></div>
 
   <div class="w-match" data-title="2. 安装程序 ↔ 静默参数" data-desc="把安装程序类型与正确的静默安装命令配对。"><script type="application/json">
-  [["MSI paket","msiexec /i app.msi /qn /norestart"],["Inno Setup","setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"],["NSIS","setup.exe /S"],["MSIX paket","Add-AppxPackage .\\app.msix"],["winget paketi","winget install --id … -e --silent"]]
+  [["MSI 安装包","msiexec /i app.msi /qn /norestart"],["Inno Setup","setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"],["NSIS","setup.exe /S"],["MSIX 安装包","Add-AppxPackage .\\app.msix"],["winget 软件包","winget install --id … -e --silent"]]
   </script></div>
 
   <div class="w-match" data-title="3. 许可类型 ↔ 含义" data-desc="把许可类型与其描述配对。"><script type="application/json">
-  [["开源 （GPL）","Kod ochiq; o‘zgartirib tarqatsangiz, kodni ham ochishingiz shart"],["Freeware","免费使用，但代码可能封闭"],["Trial","时间或空间限制的试验版本"],["Obuna (subscription)","定期付费使用权"],["Ta’lim litsenziyasi","教育机构的特殊有条件许可"]]
+  [["开源（GPL）","代码公开；修改后分发时，你也必须公开代码"],["Freeware","免费使用，但代码可能不公开"],["Trial","有时间或功能限制的试用副本"],["订阅制（subscription）","按期付费获得使用权"],["教育许可","面向教育机构的特殊条件许可"]]
   </script></div>
 
   <div class="w-order" data-title="4. 安全地手动安装" data-desc="把安全手动安装软件的步骤排好顺序。"><script type="application/json">
-  ["创建一个恢复点","从官方网站上下载兼容版本","数字签名和 SHA-256 哈希验证","在 UAC 窗口中读取并开始安装发布器","在自定义模式中删除不需要的组件和提示","首次启动并执行基本设置","在已安装的应用程序列表和实时检查中"]
+  ["创建还原点","从官网下载适合系统的版本","检查数字签名和 SHA-256 哈希","在 UAC 窗口中查看发布者名称后开始安装","在 Custom 模式下取消不需要的组件和推广项","首次运行并完成基本设置","在已安装应用列表中并通过实际使用进行检查"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. 哈希校验器" data-desc="输入两行：“文件内容”（文本）和网站公布的 SHA-256（大小写及首尾空格不影响）。用 hashlib 计算内容的 SHA-256。输出：“Hisoblangan: ”+哈希值前 16 个字符+“...”，然后输出“Natija: mos”或“Natija: mos emas — faylni ishlatmang”。" data-stdin="setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4">
@@ -876,7 +876,7 @@ import hashlib
 mazmun = input()
 eon = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: db711b5045e5cb35...\nNatija: mos"},{"in":"setup-v2\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: 280e127fd4fd5b0a...\nNatija: mos emas — faylni ishlatmang","nom":"almashtirilgan fayl"},{"in":"obs-installer\n  D3EBBD46FC6799D8C0A6F3E9FE5FD09505304D56D26E36291BEB4D5087329F9D  ","out":"Hisoblangan: d3ebbd46fc6799d8...\nNatija: mos","nom":"katta harf va probellar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"setup-v1\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: db711b5045e5cb35...\nNatija: mos"},{"in":"setup-v2\ndb711b5045e5cb35aeac2e642229434dd094731076eee5750796c91dc0871dc4","out":"Hisoblangan: 280e127fd4fd5b0a...\nNatija: mos emas — faylni ishlatmang","nom":"被替换的文件"},{"in":"obs-installer\n  D3EBBD46FC6799D8C0A6F3E9FE5FD09505304D56D26E36291BEB4D5087329F9D  ","out":"Hisoblangan: d3ebbd46fc6799d8...\nNatija: mos","nom":"大写字母和空格"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 mazmun = input()
@@ -894,7 +894,7 @@ else:
 doira = input().strip()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip","out":"winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements --scope machine\nwinget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements --scope machine\n# Jami: 2 ta paket"},{"in":"user\n1\nKDE.Krita","out":"winget install --id KDE.Krita -e --silent --accept-package-agreements --accept-source-agreements\n# Jami: 1 ta paket"},{"in":"user\n0","out":"# Jami: 0 ta paket","nom":"bo‘sh ro‘yxat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"machine\n3\n7zip.7zip\nVideoLAN.VLC\n7zip.7zip","out":"winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements --scope machine\nwinget install --id VideoLAN.VLC -e --silent --accept-package-agreements --accept-source-agreements --scope machine\n# Jami: 2 ta paket"},{"in":"user\n1\nKDE.Krita","out":"winget install --id KDE.Krita -e --silent --accept-package-agreements --accept-source-agreements\n# Jami: 1 ta paket"},{"in":"user\n0","out":"# Jami: 0 ta paket","nom":"空列表"}]</script>
   <script type="text/plain" class="yechim">
 doira = input().strip()
 n = int(input())
@@ -987,11 +987,11 @@ print(f"Muvofiq: {k} / {m}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么命令可以安装 MSI 安静包？","o":["msiexec /i app.msi /qn","app.msi /S","msiexec /x app.msi","app.msi /VERYSILENT"],"a":0,"e":"/i — o‘rnatish, /qn — interfeyssiz; /x — o‘chirish."},
-   {"q":"如何选择一个特定的ID？","o":["-e (--exact)","--silent","--all","--force"],"a":0,"e":"否则，可能会选择另一个名字类似的包."},
-   {"q":"如何将一个程序集从一台计算机转移到另一台计算机？","o":["导出和导入","winget列表和Winget显示","winget搜索和winget散列","升级窗口和引脚"],"a":0,"e":"export 创建一个 JSON 文件，import 将其安装在另一个计算机上."},
-   {"q":"您使用哪个命令来检查上传文件的完整性？","o":["获取FileHash文件-算法 SHA256","Get-Process","Test-Connection","Get-Service"],"a":0,"e":"将结果与官方公布的哈希值进行比较."},
-   {"q":"哪个软件包是媒体实验室的唯一免费和合法的软件？","o":["克里塔， 奥达西蒂， 混合剂， OBS工作室","Crack 的商业编辑","每月重新安装试用副本","不知网站的 portable套件"],"a":0,"e":"这些软件是开源的，完全适合教育."}]
+  [{"q":"哪条命令可静默安装 MSI 包？","o":["msiexec /i app.msi /qn","app.msi /S","msiexec /x app.msi","app.msi /VERYSILENT"],"a":0,"e":"/i——安装，/qn——无界面；/x——卸载。"},
+   {"q":"winget 中哪个开关精确选定指定的 ID？","o":["-e (--exact)","--silent","--all","--force"],"a":0,"e":"否则可能选中名称相似的另一个软件包。"},
+   {"q":"用哪些 winget 命令把一台电脑上的整套软件“迁移”到另一台？","o":["winget export 和 winget import","winget list 和 winget show","winget search 和 winget hash","winget upgrade 和 winget pin"],"a":0,"e":"export 生成 JSON 文件，import 在另一台电脑上按它安装。"},
+   {"q":"用哪条命令检查下载文件的完整性？","o":["Get-FileHash 文件 -Algorithm SHA256","Get-Process","Test-Connection","Get-Service"],"a":0,"e":"将结果与官方公布的哈希值进行比较。"},
+   {"q":"哪一组多媒体实验室软件全部是免费且合法的？","o":["Krita、Audacity、Blender、OBS Studio","被“破解”的商业编辑软件","每月重装一次试用版","来路不明网站上的“绿色版”合集"],"a":0,"e":"这些软件是开源的，完全能满足教学需要。"}]
   </script></div>
 </section>
 
@@ -1013,18 +1013,18 @@ print(f"Muvofiq: {k} / {m}")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“HWiNFO、AIDA64、CPU-Z 等实用软件在电脑诊断中的应用”</b>（2 学时）。组建维修工程师的“诊断工具包”：按你编号对应的任务挑选软件，逐一注明许可类型、官方来源和安装方式（经 <code>winget search</code> 核实的 winget ID，或 portable 版），编写安装整套工具的脚本，并各举一例说明每个软件的主要功能。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["接收新计算机 （配置检查）：CPU-Z，GPU-Z，HWiNFO.",
-   "磁盘的诊断：CrystalDiskInfo和 CrystalDiskMark 状态和速度.",
-   "有趣的问题：HWiNFO传感器，Core Temp和负载测试.",
-   "电源来源：OCCT和HWiNFO的电压杂志.",
-   "疑似内存故障：使用 MemTest86 （加载软件） 和 Windows 内存诊断.",
-   "与免费替代品的 AIDA64 功能 （包括试用限制） 的比较",
-   "便携式诊断板：可以使用哪些实用程序而不需要安装.",
-   "网络诊断工具包，包括ipconfig，ping，tracert和图形实用程序.",
-   "笔记本电脑的电池：powercfg /batteryreport 和其他实用程序.",
-   "记录监测日志：对HWiNFO的记录和结果进行表格分析.",
-   "通过使用winget脚本来分发计算机课堂的诊断套件.",
-   "客户报告：从实用程序的结果中编制一页技术摘要."]
+  ["新电脑验收（核对配置）：CPU-Z、GPU-Z、HWiNFO。",
+   "磁盘诊断：CrystalDiskInfo 与 CrystalDiskMark——健康状态与速度。",
+   "过热问题：HWiNFO 传感器、Core Temp 和负载测试。",
+   "怀疑电源故障：OCCT 与 HWiNFO 电压日志。",
+   "怀疑内存故障：MemTest86（启动 U 盘）与 Windows 内存诊断。",
+   "AIDA64 的功能（试用版有限制）及与免费替代品的比较。",
+   "便携诊断 U 盘：哪些工具无需安装即可使用。",
+   "网络诊断工具组：ipconfig、ping、tracert 及图形化工具。",
+   "笔记本电池：powercfg /batteryreport 及其他工具。",
+   "记录监控日志：HWiNFO logging 及在表格中分析结果。",
+   "用 winget 脚本为机房分发诊断工具组。",
+   "给客户的报告：根据工具结果撰写一页技术结论。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1221,7 +1221,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1235,7 +1235,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1244,7 +1244,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1367,7 +1367,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

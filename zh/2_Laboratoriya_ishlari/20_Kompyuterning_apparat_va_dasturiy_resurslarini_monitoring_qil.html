@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "laboratoriya", "num": 20, "prog": "ktx", "title": "监控计算机的硬件和软件资源（以HWiNFO、Task Manager程序为例）", "lead": "“电脑很慢”不是诊断，而是投诉。慢的背后总有一个具体的数字：处理器100%、内存占满、磁盘繁忙或网络“堵塞”。今天你使用两个工具：查看软件资源用<b>Task Manager</b>（以及Resource Monitor），查看硬件传感器用<b>HWiNFO</b>。你将在模拟器中学会找出“贪吃”的进程并正确处理——因为并不是每个偏高的指标都能用“End task”一杀了之。", "duration": "2 个学时（80 分钟）", "goals": ["使用 Task Manager 的 Processes、Performance、Startup apps 和 Details 部分，按列排序分析资源占用", "正确解读 CPU、内存、磁盘和网络指标（Utilization、In use、Committed、Active time、Send/Receive）", "找出“吃资源”的进程，并根据情况选择处理方式（关闭、重启、等待、限制、杀毒）", "在 HWiNFO Sensors 窗口中读取 Current/Min/Max/Average 值、执行 Reset，并开启日志记录（CSV）", "综合软件监控和硬件监控的结果，论证卡顿原因", "把监控结果填入报告表格并提出建议"], "plan": ["监控计算机的硬件和软件资源（以HWiNFO、Task Manager程序为例）"], "file": "20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "laboratoriya", "num": 20, "prog": "ktx", "title": "监控计算机的硬件和软件资源（以HWiNFO、Task Manager程序为例）", "lead": "“电脑很慢”不是诊断，而是投诉。慢的背后总有一个具体的数字：处理器100%、内存占满、磁盘繁忙或网络“堵塞”。今天你使用两个工具：查看软件资源用<b>Task Manager</b>（以及Resource Monitor），查看硬件传感器用<b>HWiNFO</b>。你将在模拟器中学会找出“贪吃”的进程并正确处理——因为并不是每个偏高的指标都能用“End task”一杀了之。", "duration": "2课时（80分钟）", "goals": ["使用 Task Manager 的 Processes、Performance、Startup apps 和 Details 部分，按列排序分析资源占用", "正确解读 CPU、内存、磁盘和网络指标（Utilization、In use、Committed、Active time、Send/Receive）", "找出“吃资源”的进程，并根据情况选择处理方式（关闭、重启、等待、限制、杀毒）", "在 HWiNFO Sensors 窗口中读取 Current/Min/Max/Average 值、执行 Reset，并开启日志记录（CSV）", "综合软件监控和硬件监控的结果，论证卡顿原因", "把监控结果填入报告表格并提出建议"], "plan": ["监控计算机的硬件和软件资源（以HWiNFO、Task Manager程序为例）"], "file": "20_Kompyuterning_apparat_va_dasturiy_resurslarini_monitoring_qil.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -676,15 +676,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"Jarayon (process)","d":"运行的程序副本：它有自己的内存，线程和PID.一个浏览器可以打开数十个进程."},
-   {"t":"CPU Utilization","d":"处理器占用时间的比率.经常有90%~100%的负载或失败过程."},
-   {"t":"内存： 使用中 / 可用","d":"当前使用和空的 （可以很快放弃） 物理存储器. 在 in use 中，Compressed压缩页面."},
-   {"t":"Committed","d":"Dasturlarga va\u2019da qilingan xotira (RAM + sahifalash fayli). Limitga yaqinlashsa — «xotira yetmayapti» ogohlantirishi."},
-   {"t":"磁盘活动时间","d":"磁盘占用时间的比例. 在硬盘上，即使读写速度低，也会在很长一段时间内保持100%的系统存储率."},
-   {"t":"存储器泄露","d":"应用程序使用的内存没有恢复，而是随着时间的推移不断增加.标记在\"内存\"列中的持续增长."},
-   {"t":"Startup impact","d":"任务管理器的评分是自动启动程序会减缓系统运行速度：低，中，高 （或未测量）."},
-   {"t":"HWiNFO Sensors","d":"设备的传感器窗口：温度，频率，功率，电压和风扇."},
-   {"t":"Jurnal (logging)","d":"将传感器的时间值写入一个CSV文件. 然后可以在Excel中绘制图表，以查看问题发生了什么时候."}
+   {"t":"处理框","d":"正在运行的程序实例：有自己的内存、线程（threads）和标识符（PID）。一个浏览器可能开启几十个进程。"},
+   {"t":"CPU 使用率（CPU Utilization）","d":"处理器忙碌时间所占比例。持续 90–100% 说明负载繁重或某个进程“卡死”。"},
+   {"t":"Memory: In use / Available","d":"当前已用和空闲（可立即分配）的物理内存。In use 中的“Compressed”指压缩过的内存页。"},
+   {"t":"已提交内存（Committed）","d":"已承诺给程序的内存（RAM + 页面文件）。接近上限时会出现‘内存不足\u2019警告。"},
+   {"t":"Disk Active time","d":"磁盘忙碌时间所占比例。HDD 长时间 100% 会让系统“卡死”，即使读写速度很低。"},
+   {"t":"内存泄漏（memory leak）","d":"程序用过的内存不归还，占用量随时间不断增长。表现为 Memory 列持续上升。"},
+   {"t":"启动影响（Startup impact）","d":"Task Manager 对开机启动项拖慢系统启动程度的评级：Low、Medium、High（或 Not measured）。"},
+   {"t":"HWiNFO Sensors","d":"硬件传感器窗口：温度、频率、功耗、电压、风扇。列：Current、Minimum、Maximum、Average。"},
+   {"t":"日志记录（logging）","d":"将传感器数值按时间记录到文件（CSV）。之后可在 Excel 中绘图，查看问题出现的时间。"}
   ]
   </script></div>
 </section>
@@ -716,11 +716,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-oyin:</span><b>游戏“卡顿”</b>Task Manager里一切正常，但HWiNFO显示GPU 88 °C且频率下降——原因在硬件。</div>
   </div>
   <div class="w-tf" data-title="热身：5 个想法"><script type="application/json">
-  [{"s":"CPU 100% 总是表示故障.","a":false,"e":"这在复杂的任务 （染，编译，游戏） 中是常态. 问题在于无缘或持续高负载."},
-   {"s":"记忆流动的标志是过程随着时间的推移而不断增加.","a":true,"e":"看看几分钟：如果增长没有停止，很可能会流失."},
-   {"s":"csrss.exe ko‘p CPU olsa, uni End task bilan yopish xavfsiz.","a":false,"e":"Bu muhim tizim jarayoni; uni yakunlash Windows’ning qulashiga olib keladi."},
-   {"s":"在HWiNFO中，最大列显示了重置按后记录的最大值.","a":true,"e":"所以在测试之前，我们会按一下重置以获得清晰的测量结果."},
-   {"s":"如果磁盘活动时间为100%，那么磁盘肯定是坏的.","a":false,"e":"通常是重载 （更新，扫描，页面）. 您需要单独使用 CrystalDiskInfo 来检查磁盘健康."}]
+  [{"s":"CPU 100% 一定表示有故障。","a":false,"e":"执行繁重任务（渲染、编译、游戏）时属正常。问题在于无缘无故或持续的高负载。"},
+   {"s":"内存泄漏的标志是进程的 Memory 值随时间持续增长。","a":true,"e":"观察几分钟：若增长不停，很可能是泄漏。"},
+   {"s":"如果 csrss.exe 占用大量 CPU，可以放心用 End task 结束它。","a":false,"e":"它是关键系统进程；结束它会导致 Windows 崩溃。"},
+   {"s":"HWiNFO 的 Maximum 列显示自点击 Reset 以来记录到的最大值。","a":true,"e":"因此测试前先点 Reset，才能获得干净的数据。"},
+   {"s":"Disk Active time 为 100% 说明硬盘一定坏了。","a":false,"e":"多半是负载繁重（更新、扫描、换页）。硬盘健康状况应另用 CrystalDiskInfo 检查。"}]
   </script></div>
 </section>
 
@@ -786,12 +786,12 @@ code{color:var(--accent)}
     // p: [nom, cpu%, mem MB, disk MB/s, net Mbps, o‘sish: {mem:+MB/s}]
     var BASE=[['Desktop Window Manager',1.2,90,0,0],['Windows Explorer',0.8,120,0.1,0],['Service Host: Local System',0.4,60,0.1,0],['Antimalware Service Executable',0.3,180,0,0],['System',0.6,0.1,0.2,0],['Client Server Runtime Process',0.2,2,0,0],['Telegram Desktop',0.5,310,0,0.1],['Microsoft Edge (12)',2.1,1350,0.1,0.3]];
     var C=[
-      {n:'Brauzer tabi',t:'电脑突然关闭了，但浏览器上有一个未知网站.',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'而不是整个浏览器，一个页面 （比如广告或浏览器中包含小程序脚本的网站） 会加载处理器. 打开该组并关闭该页面将保存剩余的工作.'},
-      {n:'Xotira oqishi',t:'早上一切都很好，下午一切都变得无聊. Telegram的背景是全天开放的.',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Memory ustuni to‘xtovsiz o‘syapti — xotira oqishi belgisi. Dasturni yopib qayta oching va yangilang; muammo takrorlansa — ishlab chiquvchiga xabar.'},
-      {n:'Disk 100%',t:'办公室电脑 （HDD）. 一切都很慢，磁盘灯一直在点亮. 今天是月的第二个星期二.',mod:{'服务主机： Windows Update':[6,140,38,4]},add:[['服务主机： Windows Update',6,140,38,4]],sum:{disk:100},hog:'服务主机： Windows Update',act:'wait',e:'Windows yangilanishi diskni band qilgan. Uni o‘ldirish yangilanishni buzishi mumkin. Tugashini kuting, yangilanishlarni ish vaqtidan tashqariga (Active hours) rejalashtiring; HDD o‘rniga SSD — uzoq muddatli yechim.'},
-      {n:'Tarmoq band',t:'卧室. 每个人的互联网速度都很慢，但我的电脑也没有上传任何东西.',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'Torrent mijozi fonda tarqatish (upload) bilan kanalni band qilgan. Dastur sozlamalarida tezlik limitini qo‘ying yoki tarqatishni to‘xtating; kerak bo‘lmasa avtoyuklanishdan olib tashlang.'},
-      {n:'Shubhali jarayon',t:'即使电脑是空的，风扇也会很高.当你打开任务管理器时，负载会有所下降.',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'这个名字仿佛是一个系统进程 （svchost，而不是 svchosts），它总是会加载 CPU 隐藏的矿工符号.检查文件位置 （如果 AppData 是 明显可疑），完成过程并使用 Defender/Malwarebytes进行全面扫描 （16实验室）.'},
-      {n:'Tizim jarayoni',t:'Antivirus启动了每周的全面扫描，CPU在35%左右.学生想删除"反恶意软件服务可执行程序".',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'这是一个 Microsoft Defender 保护进程. 它是无法关闭的，也不能关闭. 请等待扫描完成或更改预定的扫描时间.'}
+      {n:'浏览器标签页',t:'“电脑突然‘呼呼’狂转，当时浏览器里只开着一个陌生网站。”',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'占用处理器的不是整个浏览器，而是其中一个标签页（如广告或带挖矿脚本的网站）。展开进程组关闭该标签页——其他工作得以保留。'},
+      {n:'内存泄漏',t:'“早上一切正常，到中午全卡住了。Telegram 整天在后台开着。”',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Memory 列持续增长——内存泄漏的标志。关闭后重新打开程序并更新；若问题复现，向开发者反馈。'},
+      {n:'Disk 100%',t:'教研室电脑（HDD）。“什么都很慢，硬盘灯一直亮着。”今天是本月第二个星期二。',mod:{'Service Host: Windows Update':[6,140,38,4]},add:[['Service Host: Windows Update',6,140,38,4]],sum:{disk:100},hog:'Service Host: Windows Update',act:'wait',e:'Windows 更新占用了磁盘。强行结束可能损坏更新。请等待完成，并把更新安排在工作时间之外（Active hours）；长远的解决办法是用 SSD 替换 HDD。'},
+      {n:'网络繁忙',t:'宿舍。“大家的网都很慢，可我的电脑也没在下载什么。”',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'BT 客户端在后台做种（上传）占满了带宽。在程序设置中限速或停止做种；不需要的话从开机启动项中移除。'},
+      {n:'可疑进程',t:'“电脑空闲时风扇也很响。一打开 Task Manager 占用率就下降一些。”',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'名称仿冒系统进程（不是“svchost”而是“svchosts”）且持续占用 CPU——隐藏挖矿程序的迹象。检查文件位置（在 AppData 则十分可疑），结束进程并用 Defender/Malwarebytes 全面扫描（实验课 16）。'},
+      {n:'系统进程',t:'“杀毒软件开始每周全面扫描，CPU 约 35%。一名学生想关掉‘Antimalware Service Executable’。”',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'这是 Microsoft Defender 的防护进程。它无法也不应关闭。请等待扫描完成，或更改计划扫描时间。'}
     ];
     var cur=0, done={}, rows=[], sortK='cpu', sortD=-1, selName=null, t=0, timer=null;
     var tabs=w.querySelector('.a20-tabs'), tb=w.querySelector('tbody'), out=w.querySelector('.a20-out'), sumEl=w.querySelector('.a20-sum'), hist={cpu:[],mem:[],disk:[],net:[]};
@@ -816,18 +816,18 @@ code{color:var(--accent)}
       var list=rows.slice().sort(function(a,b){if(sortK==='n')return sortD*(a.n<b.n?-1:1);return sortD*(a[sortK]-b[sortK]);});
       tb.innerHTML=list.map(function(r){return '<tr data-n="'+r.n+'"'+(r.n===selName?' class="sel"':'')+'><td>'+r.n+'</td>'+['cpu','mem','disk','net'].map(function(k){return '<td class="'+heat(k,r[k])+'">'+fmt(k,r[k])+'</td>';}).join('')+'</tr>';}).join('');
     }
-    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Tanlangan jarayon: '+selName;draw();});
+    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='所选进程： '+selName;draw();});
     [].forEach.call(w.querySelectorAll('th'),function(th){th.addEventListener('click',function(){var k=th.getAttribute('data-k');if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'?1:-1;}draw();});});
     function pick(k){cur=k;selName=null;hist={cpu:[],mem:[],disk:[],net:[]};w.querySelector('.a20-act').value='';w.querySelector('.a20-pick').textContent='所选进程：—';
       [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a20-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='选择一个错误的行，并标记此动作.';
+      w.querySelector('.a20-case').innerHTML='<b>状态 '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='排序后选中肇事行并指定操作。';
       build();tick();if(timer)clearInterval(timer);timer=setInterval(tick,1000);}
     w.querySelector('.a20-chk').addEventListener('click',function(){var c=C[cur],a=w.querySelector('.a20-act').value;
-      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval jadvaldan jarayonni tanlang (qatorni bosing).';return;}
-      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu jarayon emas. Mos ustun bo‘yicha saralang: muammo CPU’dami, xotiradami, diskdami yoki tarmoqdami?'+(/System|Client Server/.test(selName)?' 注意：这是一个系统过程，永远不要完成它！':'');return;}
-      if(!a){out.textContent='Amalni tanlang.';return;}
-      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>所有问题都解决了！</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Jarayon to‘g‘ri topildi, lekin amal mos emas. '+(a==='end'?'End task 最粗鲁的方法：可能会丢失未保存的工作，更新故障或问题复发. ':'')+'阅读状态描述.';}
+      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: 请先在表格中选择进程（点击某一行）。';return;}
+      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: 不是这个进程。请按相应列排序：问题在 CPU、内存、磁盘还是网络？'+(/System|Client Server/.test(selName)?' 注意：这是系统进程——切勿结束！':'');return;}
+      if(!a){out.textContent='请选择操作。';return;}
+      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: 正确！ '+c.e+(n===6?' <b>所有案例已解决！</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: 进程找对了，但操作不合适。 '+(a==='end'?'“End task”是最粗暴的办法：可能丢失未保存的工作、损坏更新或问题复发。 ':'')+'请重新阅读情况描述。';}
     });
     pick(0);
   })();
@@ -876,14 +876,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a20-hw'); if(!w) return;
-    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['使用的物理内存','MB'],['驱动器温度 （NVMe）','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (taxminiy)','V']];
+    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Physical Memory Used','MB'],['Drive Temperature (NVMe)','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V（估算）','V']];
     var snap={}, mode='idle', sec=0, st={}, T={cpu:42,gpu:40,nv:38}, log=false, csv='', runSec={idle:0,cpu:0,game:0}, resetMode=null, maxThr=false;
     function target(){return mode==='idle'?{cpu:44,clk:1400,pw:9,use:4,gpu:41,gl:3,mem:6100,nv:39,fan:2100,v:12.08}:mode==='cpu'?{cpu:97,clk:3300,pw:45,use:100,gpu:46,gl:5,mem:6400,nv:44,fan:5200,v:11.98}:{cpu:86,clk:3900,pw:32,use:68,gpu:79,gl:97,mem:9800,nv:47,fan:5000,v:11.94};}
     function step(){var g=target();
       T.cpu+= (g.cpu-T.cpu)*0.25+(Math.random()-.5)*1.2; T.gpu+=(g.gpu-T.gpu)*0.15+(Math.random()-.5)*0.8; T.nv+=(g.nv-T.nv)*0.1;
       var thr= T.cpu>=95.5;
       var clk= thr? 2600+Math.random()*300 : g.clk*(0.97+Math.random()*0.06);
-      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'驱动器温度 （NVMe）':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (taxminiy)':g.v+(Math.random()-.5)*0.03};
+      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Drive Temperature (NVMe)':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V（估算）':g.v+(Math.random()-.5)*0.03};
       Object.keys(v).forEach(function(k){var s=st[k]||(st[k]={min:v[k],max:v[k],sum:0,n:0});s.cur=v[k];if(v[k]<s.min)s.min=v[k];if(v[k]>s.max)s.max=v[k];s.sum+=v[k];s.n++;});
       if(resetMode===mode) runSec[mode]++; else if(resetMode!==null) resetMode='mixed';
       if(thr&&resetMode==='cpu') maxThr=true;
@@ -898,26 +898,26 @@ code{color:var(--accent)}
       return '<tr><td>'+s[0]+'</td><td>'+f(s[0],q.cur)+'</td><td>'+f(s[0],q.min)+'</td><td>'+f(s[0],q.max)+'</td><td>'+f(s[0],q.sum/q.n)+'</td></tr>';}).join('');}
     [].forEach.call(w.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');[].forEach.call(w.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b);});});});
     w.querySelector('.a20-rs').addEventListener('click',function(){st={};resetMode=mode;runSec={idle:0,cpu:0,game:0};maxThr=false;draw();});
-    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Jurnal: yozilmoqda':':ik-saqlash: 日志：关';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
+    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: 日志：正在记录':':ik-saqlash: 日志：关';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
     w.querySelector('.a20-qc').addEventListener('click',function(){var o=w.querySelector('.a20-qo'),r=[],ok=0;
       var a1=parseFloat(w.querySelector('.a20-q1').value.replace(',','.')), a2=w.querySelector('.a20-q2').value.trim().toLowerCase(), a3=parseFloat(w.querySelector('.a20-q3').value.replace(',','.'));
-      if(!snap.cpu) r.push('12） 在CPU压力模式下，先按一下重置，等待至少20秒 （不要切换模式），然后检查.');
-      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1） CPU Package Max ≈ 1个时间 '+snap.cpu.max.toFixed(1)+' °C');} else r.push('1） 重读最大数列.');
+      if(!snap.cpu) r.push('1–2）先在 CPU 压力模式下点 Reset，至少等待 20 秒（不要切换模式），然后检查。');
+      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) CPU Package Max ≈ '+snap.cpu.max.toFixed(1)+' °C');} else r.push('✗ 1）请重新读取 Maximum 列。');
         var yes=/^(ha|yes|bor)$/.test(a2), no=/^(yo‘q|yo\u2019q|yoq|yo'q|no)$/.test(a2);
-        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'是  最大列中的是 Yes，频率下降':'yo‘q'));} else r.push('2） 在热阻力列中，请参见"最大 （Maximum） "列.'); }
-      if(!snap.game) r.push('3） 在游戏模式中，按一下重启键，等待至少20秒钟，然后检查.');
-      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('3） 读取平均值 （与检查时的值相比较）'); }
-      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Ajoyib — Min/Max/Average ni to‘g‘ri o‘qiysiz!':'');});
+        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'是——Maximum 列为“Yes”，频率下降了':'否'));} else r.push('✗ 2）请看 Thermal Throttling 行的 Maximum 列。'); }
+      if(!snap.game) r.push('3）在游戏模式下点 Reset，至少等待 20 秒，然后检查。');
+      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('✗ 3）请读取 Average 列（与检查时的数值比较）。'); }
+      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: 很好——你能正确读取 Min/Max/Average！':'');});
     draw(); setInterval(step,1000);
   })();
   </script>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="预测监控结果"><script type="application/json">
-  [{"t":"开启任务管理器时","task":"<p>隐藏的挖矿者有时会发现任务管理器窗口打开，从而降低其加载量.</p>","predict":{"q":"我们怎么知道呢？","o":["记录关闭任务管理器时的CPU负载和温度 ，并使用HWiNFO或其他监控","多次打开任务管理器","Monitorni o‘chirish","Imkonsiz"],"a":0},"result":"Jurnal yozish","why":"HWiNFO 杂志 Task Manager 将记录关闭时的 CPU 使用量，温度和功率.","more":"还有资源监视器和Defender/Malwarebytes扫描 （16实验室）."},
-   {"t":"Xotira 90%","task":"<p>8GB RAM，浏览器 60 个标签. 内存 90%，硬盘 （HDD） 活动时间 100%.</p>","predict":{"q":"磁盘为什么是空的？","o":["由于缺少内存 ， Windows 正在写入页面文件","Disk buzilgan","Internet sekin","总是如此"],"a":0},"result":"Sahifalash (paging)","why":"当物理内存耗尽时，会将使用较少的页面删除到磁盘上. 硬盘很慢地结了系统.","more":"解决方案：减少标签，增加存储空间."},
-   {"t":"Startup impact","task":"<p>创业应用程序中有9个具有\"高影响力\"，其中包括3个游戏启动器和2个更新器.</p>","predict":{"q":"禁用不需要的东西会带来什么？","o":["Windows加载速度更快，不删除应用程序 可以手动打开","永久删除应用程序","计算机无法启动","什么都不会改变"],"a":0},"result":"Tezroq yuklanish","why":"禁用只会关闭自动加载.","more":"不要删除重要内容，比如防病毒软件和驱动程序辅助工具 （例如触摸板）."},
-   {"t":"GPU 温度和 FPS","task":"<p>在游戏中，FPS在30分钟后下降.任务管理器的GPU为99%，HWiNFO的GPU为88°C，GPU频率远低于启动时.</p>","predict":{"q":"Sabab?","o":["通过 GPU 加热，降低频率 （温度限制）","Internet sekin","Xotira oqishi","Disk to‘lgan"],"a":0},"result":"GPU 的热限制","why":"这是一个经典的热场景，负载保持不变，温度上升，频率下降.","more":"清洁显卡散热器，空气流体 （15实验室）."}]
+  [{"t":"打开 Task Manager 时","task":"<p>隐藏的挖矿程序有时会察觉 Task Manager 窗口已打开，从而降低自身占用。</p>","predict":{"q":"如何发现这一点？","o":["用 HWiNFO 等监控工具记录 Task Manager 关闭时的 CPU 占用和温度","多打开几次 Task Manager","关闭显示器","无法实现"],"a":0},"result":"记录日志","why":"HWiNFO 日志在 Task Manager 关闭时也会记录 CPU usage、温度和功耗——“伪装”便暴露了。","more":"另外还有 Resource Monitor 和 Defender/Malwarebytes 扫描（实验课 16）。"},
+   {"t":"内存占用 90%","task":"<p>8 GB 内存，浏览器开了 60 个标签页。Memory 90%，Disk（HDD）Active time 100%。</p>","predict":{"q":"磁盘为什么繁忙？","o":["因为内存不足，Windows 正在写入页面文件（pagefile）","磁盘损坏","网速慢","杀毒软件一向如此"],"a":0},"result":"分页（paging）","why":"物理内存用尽时，不常用的内存页会换出到磁盘。HDD 很慢——系统就卡死。","more":"解决办法：减少标签页、扩充内存、换 SSD。"},
+   {"t":"启动影响（Startup impact）","task":"<p>Startup apps 中有 9 个程序影响为“High”，其中 3 个游戏启动器和 2 个“更新程序”。</p>","predict":{"q":"对不需要的项点“Disable”会怎样？","o":["Windows 启动更快，程序不会被删除——仍可手动打开","程序被彻底删除","电脑无法开机","什么都不会改变"],"a":0},"result":"启动更快","why":"Disable 只是取消开机自启动。","more":"不要禁用重要项，如杀毒软件、驱动辅助程序（例如触摸板）。"},
+   {"t":"GPU 温度与 FPS","task":"<p>游戏 30 分钟后 FPS 下降。Task Manager 显示 GPU 99%，HWiNFO 显示 GPU 88 °C，GPU 频率远低于开始时。</p>","predict":{"q":"原因是什么？","o":["GPU 过热后降低了频率（热限制）","网速慢","内存泄漏","磁盘已满"],"a":0},"result":"GPU 热限制","why":"负载未变、温度升高、频率下降——典型的过热表现。","more":"清理显卡散热器，改善机箱风道（实验课 15）。"}]
   </script></div>
 </section>
 
@@ -927,25 +927,25 @@ code{color:var(--accent)}
   <div class="callout note"><b>任务 1.</b> 解决 Task Manager 模拟器中的全部 6 个案例（6 / 6）。<b>任务 2.</b> 完成 HWiNFO 模拟器中的 3 个测量任务，并把日志中的 5 行摘录抄入报告。</div>
 
   <div class="w-match" data-title="3. 问题 → 从哪里找答案"><script type="application/json">
-  [["哪个过程占据了CPU的最大用量？","任务管理器 → 进程，根据CPU进行排序"],["程序文件在哪里？","详情 → 打开文件位置"],["哪个进程正在将哪个文件写入磁盘？","资源监控 → 磁盘"],["你的处理器是不是被杀了？","HWiNFO → 热阻力，核心时钟"],["哪些应用程序可以随着Windows下载？","Task Manager → Startup apps"],["昨天晚上哪个应用程序崩了？","可靠性监视器 （性能 / rel）"]]
+  [["哪个进程占用 CPU 最多？","Task Manager → Processes，按 CPU 排序"],["进程文件位于哪里？","Details → Open file location"],["哪个进程正在向磁盘写哪个文件？","Resource Monitor → Disk"],["处理器是否降频了？","HWiNFO → Thermal Throttling、Core Clocks"],["哪些程序随 Windows 一起启动？","Task Manager → Startup apps"],["昨天哪个程序崩溃了？","Reliability Monitor (perfmon /rel)"]]
   </script></div>
 
   <div class="w-order" data-title="4. 针对“电脑很卡”投诉的监控流程"><script type="application/json">
-  ["确定投诉：何时，在哪个程序中，多久","任务管理器 → 性能： 查看哪个资源已满","在进程中对该资源进行排序，以找到错误者","使用 Details/Open file location 检查进程","使用HWiNFO检查温度，频率和压力","适当的措施：关闭，重新启动，限制或等待","重新测量并将结果记录在报告中"]
+  ["明确问题：何时、在哪个程序、从什么时候开始","Task Manager → Performance：哪项资源已满","在 Processes 中按该资源排序找出元凶","用 Details/Open file location 核查该进程","用 HWiNFO 检查温度、频率和降频","采取合适措施：关闭、重启、限制或等待","重新测量并将结果写入报告"]
   </script></div>
 
   <div class="w-quiz" data-title="5. 解读指标"><script type="application/json">
-  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Xulosa?","o":["几乎没有内存，Windows正在压缩页面 需要减少应用程序或添加RAM","Xotira yetarli","Disk buzilgan","CPU yetishmaydi"],"a":0,"e":"低可用和高压缩 表示内存不足."},
-   {"q":"Bitta jarayonning Memory qiymati 10 daqiqada 400 MB dan 1.9 GB gacha to‘xtovsiz o‘sdi. Bu?","o":["可能的内存泄露","Me’yoriy kesh","Disk xatosi","Tarmoq hujumi"],"a":0,"e":"这是一个不稳定的增长，这是一个流动的标志."},
-   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. Bu nimani bildiradi?","o":["在测试过程中至少进行过一次压缩","从未进行过压缩","现在已经有了推进","Sensor buzilgan"],"a":0,"e":"最多列中的Yes  在重置后至少发生一次."},
-   {"q":"磁盘活动时间为 100%，但读写速度仅为 12 MB/s （HDD）.可能的原因是什么？","o":["有很多小的随机请求或磁盘健康问题 需要使用 CrystalDiskInfo 进行检查","磁盘速度太快","Tarmoq sekin","GPU yuklangan"],"a":0,"e":"HDD tasodifiy kichik so‘rovlarda juda sekin; shuningdek qayta o‘qishlar (yomon sektorlar) ham sabab bo‘lishi mumkin."}]
+  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. 结论是什么？","o":["内存几乎占满，Windows 在压缩内存页——需减少程序或增加内存","内存充足","磁盘损坏","CPU 不足"],"a":0,"e":"Available 少、Compressed 大是内存不足的标志。"},
+   {"q":"某进程的 Memory 在 10 分钟内从 400 MB 持续涨到 1.9 GB。这是什么？","o":["可能是内存泄漏","正常缓存","磁盘错误","网络攻击"],"a":0,"e":"增长不趋于稳定是泄漏的标志。"},
+   {"q":"HWiNFO：CPU Package Max 99 °C，Average 71 °C，Thermal Throttling Max = Yes。这表示什么？","o":["测试期间至少发生过一次降频","从未发生过降频","当前正在降频","传感器坏了"],"a":0,"e":"Maximum 列中的 Yes 表示自 Reset 以来至少发生过一次。"},
+   {"q":"Disk Active time 100%，但 Read/Write 仅 1–2 MB/s（HDD）。可能原因是什么？","o":["大量零散的随机读写，或硬盘健康问题——需用 CrystalDiskInfo 检查","磁盘非常快","网络速度慢","GPU 负载高"],"a":0,"e":"HDD 处理小块随机请求非常慢；反复重读（坏扇区）也可能是原因。"}]
   </script></div>
 
   <div class="w-tf" data-title="6. 安全监控"><script type="application/json">
-  [{"s":"在关闭一个未知进程之前，需要检查它的文件位置和发布者.","a":true,"e":"类似于系统进程的名称是恶意软件的一种常见技巧."},
-   {"s":"在启动时，已禁用的程序将从计算机中关闭.","a":false,"e":"只有自动启动才会关闭."},
-   {"s":"在HWiNFO中，压力指标的准确度相当于一毫米.","a":false,"e":"Plata sensorlari taxminiy; aniq o‘lchov uchun multimetr kerak."},
-   {"s":"如果 Windows 更新使磁盘空，建议使用 End task 来停止它.","a":false,"e":"停止更新可能会损坏系统文件. 有必要等待和计划."}]
+  [{"s":"结束陌生进程之前，应先检查其文件位置和发布者。","a":true,"e":"仿冒系统进程名称是恶意软件的常见伎俩。"},
+   {"s":"在 Startup 中“Disable”的程序会从电脑中删除。","a":false,"e":"只是取消开机自启动。"},
+   {"s":"HWiNFO 的电压读数与万用表测量一样精确。","a":false,"e":"主板传感器只是近似值；精确测量需要万用表。"},
+   {"s":"若 Windows 更新占用磁盘，建议用 End task 停止它。","a":false,"e":"中断更新可能损坏系统文件。正确做法是等待并做好计划安排。"}]
   </script></div>
 
   <h3>7. 在真实电脑上监控</h3>
@@ -983,10 +983,10 @@ Processes (CPU bo‘yicha): Video muharrir 82%, Chrome (31) 11%, OneDrive 3%
 HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
         CPU Fan 2150 RPM (Max 2200), GPU 54 °C, Drive (HDD) 49 °C</pre></div>
     <div class="w-quiz" data-title="终极关卡：问题清单"><script type="application/json">
-    [{"q":"Nega Speed 2.1 GHz, Base speed esa 3.6 GHz?","o":["压缩： CPU 在 99100 °C 下降频率","节电模式永远是这样的","Xotira oqishi","Internet sekin"],"a":0,"e":"在HWiNFO的热阻力：是  没有足够的冷却 （实验室15：清洁，温度控制）."},
-     {"q":"记忆中的结论？","o":["94% band, Committed limitga yaqin — sahifalash; Chrome tablarini yopish va/yoki RAM qo‘shish kerak","Xotira yetarli","没有任何内存","只有GPU内存是重要的"],"a":0,"e":"高使用量和承诺的存储空间不足，无法导出."},
-     {"q":"磁盘1 （HDD） 是100%使用. 最有用的建议是？","o":["将项目文件迁移到SSD （或将缓存安装在SSD上）","格式化硬盘","Defender’ni o‘chirish","Monitor almashtirish"],"a":0,"e":"在处理视频文件时，硬盘是个狭窄的节点."},
-     {"q":"解决问题的最佳方式是什么？","o":["Avval sovutish (throttling), keyin xotira va disk; har qadamdan keyin qayta o‘lchash","一次性，无尺度","仅关闭 Chrome","重新安装 Windows"],"a":0,"e":"Eng katta ta’sirli va arzon chora — sovutish; har o‘zgarishdan keyin o‘lchov ta’sirni ko‘rsatadi."}]
+    [{"q":"为什么 Speed 是 2.1 GHz，而 Base speed 是 3.6 GHz？","o":["降频：CPU 在 99–100 °C 时降低了频率","节电模式一向如此","内存泄漏","网速慢"],"a":0,"e":"HWiNFO 中 Thermal Throttling: Yes——散热不足（实验课 15：清理、换硅脂）。"},
+     {"q":"关于内存的结论是什么？","o":["占用 94%，Committed 接近上限——正在换页；需关闭 Chrome 标签页和/或增加内存","内存充足","内存完全没有被使用","只有显存才重要"],"a":0,"e":"In use 和 Committed 都很高——导出时内存不够。"},
+     {"q":"Disk 1（HDD）占用 100%。最有用的建议是什么？","o":["将项目文件移到 SSD（或把缓存设在 SSD 上）","格式化 HDD","关闭 Defender","更换显示器"],"a":0,"e":"处理视频文件时 HDD 会成为瓶颈。"},
+     {"q":"排查问题按什么顺序为好？","o":["先解决散热（降频），再处理内存和磁盘；每步之后重新测量","一股脑全做，不做测量","只关闭 Chrome","重新安装 Windows"],"a":0,"e":"见效最大又便宜的措施是改善散热；每次改动后测量即可看出效果。"}]
     </script></div>
   </div>
 </section>
@@ -994,11 +994,11 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"打开任务管理器的最快键盘组合？","o":["Ctrl+Shift+Esc 组合","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc直接打开任务管理器"},
-   {"q":"你在哪里看到进程的PID和exe名称？","o":["Details bo‘limida","Startup apps","App history","Users"],"a":0,"e":"Details 是一个完整的过程技术清单."},
-   {"q":"在 HWiNFO 中，什么是清除 Min/Max/Average？","o":["Reset","Logging","Summary","Export"],"a":0,"e":"重置按将数据恢复到零."},
-   {"q":"什么情况下，End task是正确的解决方案？","o":["不响应 ，不重要的程序或已确认的恶意进程","在扫描时使用反恶意软件服务","如果正在运行Windows Update","System jarayoni"],"a":0,"e":"不能完成系统和保护过程."},
-   {"q":"为了确认压力，我们需要看到哪两项指标？","o":["温度 （CPU包） 和频率 （核心钟）","磁盘与网络","存储器和磁盘","仅使用CPU"],"a":0,"e":"高温+负荷下降频率 压缩."}]
+  [{"q":"打开 Task Manager 最快的快捷键是什么？","o":["Ctrl+Shift+Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc 可直接打开 Task Manager。"},
+   {"q":"在哪里查看进程的 PID 和 exe 名称？","o":["在 Details 选项卡中","Startup apps","App history","Users"],"a":0,"e":"Details 是进程的完整技术列表。"},
+   {"q":"在 HWiNFO 中清除 Min/Max/Average 叫什么？","o":["Reset","Logging","Summary","Export"],"a":0,"e":"Reset 按钮将统计数据清零。"},
+   {"q":"什么情况下“End task”是正确做法？","o":["无响应（Not responding）的非关键程序，或已确认的恶意进程","扫描中的 Antimalware Service Executable","Windows Update 运行期间","System 进程"],"a":0,"e":"系统进程和防护进程不可结束。"},
+   {"q":"确认降频需要同时看哪两项指标？","o":["温度（CPU Package）和频率（Core Clocks）","磁盘与网络","内存和磁盘","只看 CPU usage"],"a":0,"e":"高温加上负载下频率下降即为降频。"}]
   </script></div>
 </section>
 
@@ -1020,18 +1020,18 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“HWiNFO 软件与硬件监控”</b>（2 学时）。按你的分组题目开展监控或研究，并用表格/图表展示结果。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["在您的电脑上记录15分钟的HWiNFO日志 （休息 → 上传 → 置） 并在Excel中绘制温度/频率图.",
-   "比较HWiNFO的三种模式 （只有传感器，只有摘要和完整）：每个模式都能获取什么信息.",
-   "在HWiNFO传感器中选择15个，并将每个传感器的含义和标准范围 （总体） 写在表格上.",
-   "通过HWiNFO查看笔记本电池的设计/全充电容量，磨损水平并进行评估.",
-   "视频卡监控：在游戏过程中，监测GPU温度，加载量，频率和内存使用情况.",
-   "磁盘传感器：比较HWiNFO和CrystalDiskInfo数据 （温度，总写量）.",
-   "Task Manager va HWiNFO’da bir xil ko‘rsatkichlar (CPU usage, chastota) qiymatlarini solishtiring; farqlarni tushuntiring.",
-   "为计算机课堂制定\"监控护照\"，包括哪些指标，何时，以及有什么限制.",
-   "了解如何在 HWiNFO 中设置预警，并创建温度预警计划.",
-   "风扇和电压监测：关于读数的准确性和限制的一个简短研究.",
-   "通过资源监测和性能监测 （perfmon） 来比较HWiNFO的功能.",
-   "创建一个小办公室的\"慢电脑\"诊断指南：任务管理器+HWiNFO步骤和决策表."]
+  ["在自己电脑上记录 15 分钟 HWiNFO 日志（空闲 → 负载 → 空闲），并在 Excel 中绘制温度/频率图。",
+   "比较 HWiNFO 的三种模式（Sensors-only、Summary-only、完整）：各能获取什么信息。",
+   "从 HWiNFO 传感器中挑选 15 项，列表说明各自含义及一般正常范围。",
+   "用 HWiNFO 查看笔记本电池指标（Designed/Full charge capacity、wear level）并作出评价。",
+   "显卡监控：游戏时观察 GPU 温度、占用率、频率和显存用量。",
+   "磁盘传感器：对比 HWiNFO 与 CrystalDiskInfo 数据（温度、累计写入量）。",
+   "对比 Task Manager 与 HWiNFO 中相同指标（CPU usage、频率）的数值，解释差异。",
+   "为机房设计“监控档案”表：监控哪些指标、何时测、阈值是多少。",
+   "研究 HWiNFO 的告警（alert）设置，制订温度告警方案。",
+   "风扇与电压监控：简要研究读数的准确性和局限。",
+   "从用途上比较 Resource Monitor、Performance Monitor（perfmon）与 HWiNFO。",
+   "为小型办公室编写“电脑慢”诊断指南：Task Manager + HWiNFO 步骤及决策表。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1228,7 +1228,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1242,7 +1242,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

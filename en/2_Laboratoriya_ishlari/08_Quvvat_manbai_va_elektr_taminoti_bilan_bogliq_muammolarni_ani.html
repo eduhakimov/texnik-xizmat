@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Power supply unit (PSU)","d":"Tarmoqdagi 220–230 V o‘zgaruvchan tokni kompyuter uchun past kuchlanishli o‘zgarmas tokka (+12V, +5V, +3.3V) aylantiruvchi blok."},
-   {"t":"Liniya (rail)","d":"The PSU output has a single power channel, and the heaviest load is on the +12V line: that's where the processor and graphics card are fed."},
-   {"t":"Tolerans ±5%","d":"ATX talablariga ko‘ra asosiy liniyalar nominaldan ko‘pi bilan 5% chetlashishi mumkin: +12V uchun 11.40–12.60 V."},
-   {"t":"Pulsatsiya (ripple)","d":"O‘zgarmas kuchlanish ustidagi mayda tebranishlar. Faqat ossillograf bilan aniq o‘lchanadi; dasturiy monitoring uni ko‘rmaydi."},
-   {"t":"+5VSB (standby)","d":"A standby voltage (private wire) that keeps the computer running even when it's on. Provides button presses and USB charging."},
-   {"t":"PS_ON# and PWR_OK","d":"The PS_ON# (green wire) connects the motherboard to ground the PSU for powering up."},
-   {"t":"The OCP / the OPP / the OVP","d":"The protection schemes are on-current (OCP), off-power (OPP), overvoltage (OVP) and the PSU will shut down immediately if it is working."},
-   {"t":"80 PLUS","d":"Certificates of useful work ratio (PWR): White, Bronze, Silver, Gold, Platinum, Titanium. Power is not a guarantee of quality or reliability only efficiency."},
-   {"t":"OCCT","d":"A software application that stress-tests components and monitors sensors simultaneously. The power test loads the processor and video card together, putting the PSU under extreme conditions."}
+   {"t":"Power supply (PSU, Power Supply Unit)","d":"A unit that turns the 220–230 V alternating mains current into low-voltage direct current for the computer (+12V, +5V, +3.3V)."},
+   {"t":"Rail","d":"One voltage channel at the PSU output. The heaviest load is on the +12V line: the processor and graphics card are fed from it."},
+   {"t":"Tolerance ±5%","d":"Under ATX requirements the main lines may deviate at most 5% from nominal: for +12V, 11.40–12.60 V."},
+   {"t":"Ripple","d":"Small oscillations on top of a DC voltage. Measured precisely only with an oscilloscope; software monitoring does not see them."},
+   {"t":"+5VSB (standby)","d":"A standby voltage that runs even when the computer is off (purple wire). It serves the power button and USB charging."},
+   {"t":"PS_ON# and PWR_OK","d":"PS_ON# (green wire) — the motherboard pulls it to ground to turn the PSU on. PWR_OK (grey) — the PSU signals “voltages are stable”."},
+   {"t":"OCP / OPP / OVP","d":"Protection circuits: over-current (OCP), over-power (OPP), over-voltage (OVP). When one trips, the PSU switches off at once."},
+   {"t":"80 PLUS","d":"An efficiency certificate: White, Bronze, Silver, Gold, Platinum, Titanium. It is no guarantee of power quality or reliability — only of efficiency."},
+   {"t":"OCCT","d":"A program that stress-tests components while monitoring sensors. The power test loads the processor and graphics card together, putting the PSU under heavy conditions."}
   ]
   </script></div>
 </section>
@@ -694,11 +694,11 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 8.1. Main rails of an ATX power supply</div>
   <table><thead><tr><th>Line</th><th>Wire color</th><th>Permissible range</th><th>What it powers</th></tr></thead><tbody>
     <tr><td><b>+12V</b></td><td>yellow</td><td>11.40 – 12.60 V (±5%)</td><td>CPU (EPS 4+4 pin), graphics card (PCIe 6+2 pin, 12V-2x6), coolers, HDD motor</td></tr>
-    <tr><td><b>+ 5V</b></td><td>red</td><td>4.75 – 5.25 V (±5%)</td><td>USB ports, SATA drive electronics, motherboard logic</td></tr>
+    <tr><td><b>+5V</b></td><td>red</td><td>4.75 – 5.25 V (±5%)</td><td>USB ports, SATA drive electronics, motherboard logic</td></tr>
     <tr><td><b>+3.3V</b></td><td>orange</td><td>3.135 – 3.465 V (±5%)</td><td>motherboard, M.2 SSD, some expansion cards</td></tr>
-    <tr><td><b>+5VSB</b></td><td>binafsha</td><td>4.75 – 5.25 V (±5%)</td><td>standby mode: power button, Wake-on-LAN, USB when switched off</td></tr>
+    <tr><td><b>+5VSB</b></td><td>purple</td><td>4.75 – 5.25 V (±5%)</td><td>standby mode: power button, Wake-on-LAN, USB when switched off</td></tr>
     <tr><td><b>−12V</b></td><td>blue</td><td>±10%</td><td>old interfaces (hardly used in practice)</td></tr>
-    <tr><td>COM (ground)</td><td>black</td><td>0 to V</td><td>common return for all rails</td></tr>
+    <tr><td>COM (ground)</td><td>black</td><td>0 V</td><td>common return for all rails</td></tr>
     <tr><td>PS_ON#</td><td>green</td><td>signal</td><td>when connected to ground, the PSU switches on</td></tr>
     <tr><td>PWR_OK</td><td>grey</td><td>signal</td><td>“voltages ready”: only then does the motherboard start</td></tr>
   </tbody></table></div>
@@ -707,7 +707,7 @@ code{color:var(--accent)}
       <defs><marker id="a08-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4ADE80"/></marker></defs>
       <rect x="10" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="60" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">Wall socket</text><text x="60" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">220–230 V ~</text>
       <rect x="150" y="70" width="100" height="56" rx="10" fill="none" stroke="#A7C7B5"/><text x="200" y="94" text-anchor="middle" fill="#E8F6EE" font-size="13">UPS / filter</text><text x="200" y="112" text-anchor="middle" fill="#A7C7B5" font-size="11">optional</text>
-      <rect x="290" y="56" width="120" height="84" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="350" y="88" text-anchor="middle" fill="#E8F6EE" font-size="14" font-weight="700">PSU</text><text x="350" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">AC → DC</text><text x="350" y="122" text-anchor="middle" fill="#A7C7B5" font-size="11">himoyalar</text>
+      <rect x="290" y="56" width="120" height="84" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ADE80"/><text x="350" y="88" text-anchor="middle" fill="#E8F6EE" font-size="14" font-weight="700">PSU</text><text x="350" y="106" text-anchor="middle" fill="#A7C7B5" font-size="11">AC → DC</text><text x="350" y="122" text-anchor="middle" fill="#A7C7B5" font-size="11">protections</text>
       <line x1="110" y1="98" x2="146" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
       <line x1="250" y1="98" x2="286" y2="98" stroke="#4ADE80" stroke-width="2" marker-end="url(#a08-ar)"/>
       <line x1="410" y1="72" x2="476" y2="30" stroke="#FACC15" stroke-width="2" marker-end="url(#a08-ar)"/><text x="482" y="34" fill="#FACC15" font-size="12">+12V → CPU, GPU</text>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   </figure>
   <p><b>An important nuance:</b> programs such as OCCT and HWiNFO read voltages through the monitoring chip on the motherboard (Super I/O). This measurement is approximate: if the motherboard maker has set the divider coefficient incorrectly, you may see an alarming but false value such as “+12V = 10.9 V”. So if a software reading looks suspicious, confirm it <b>with a multimeter</b>. On the other hand, <b>how the software readings change under load</b> (compared with idle) is very useful information.</p>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Yuklama ostida +12V liniya 11.55 V ko‘rsatsa, bu ATX tolerans ichida.","a":true,"e":"Ruxsat etilgan pastki chegara 11.40 V. 11.55 V — nominaldan −3.75%."},
-   {"s":"The 80 PLUS Gold certification is a guarantee of the reliability and quality of the block.","a":false,"e":"80 PLUS only evaluates the useful life of a component, and voltage stability, shielding, and component quality are separate issues."},
-   {"s":"Even when the computer is on, voltage can be in the +5VSB range.","a":true,"e":"The backup voltage is generated as soon as it's connected to the mains, so you have to drain the cable before working inside."},
-   {"s":"The +12V value in HWiNFO is more accurate than a multimeter.","a":false,"e":"The software reads the motherboard sensor, which is approximate -- precise measurement with a calibrated multimeter in my hand."}]
+  [{"s":"If the +12V line shows 11.55 V under load, that is within ATX tolerance.","a":true,"e":"The permitted lower limit is 11.40 V. 11.55 V is −3.75% from nominal."},
+   {"s":"An 80 PLUS Gold certificate guarantees that the unit is reliable and of high quality.","a":false,"e":"80 PLUS rates only efficiency. Voltage stability, protections and component quality are separate matters."},
+   {"s":"There is voltage on the +5VSB line even when the computer is off.","a":true,"e":"Standby voltage appears as soon as it is plugged in. So the cable must be unplugged before working inside."},
+   {"s":"The +12V value in HWiNFO is even more accurate than a multimeter.","a":false,"e":"The program reads a motherboard sensor, which is approximate. An accurate measurement needs a calibrated multimeter at the connector itself."}]
   </script></div>
 </section>
 
@@ -806,7 +806,7 @@ code{color:var(--accent)}
     <div class="a08-leg"><span><i style="background:#FACC15"></i>+12V</span><span><i style="background:#F87171"></i>+5V</span><span><i style="background:#FB923C"></i>+3.3V</span><span><i style="background:#60A5FA"></i>power (right axis, 0–700 W)</span><span><i style="background:rgba(74,222,128,.5)"></i>±5% band</span></div>
     <div class="a08-read">
       <div class="a08-rd" style="border-color:#FACC15"><small>+12V</small><b class="a08-r0">—</b></div>
-      <div class="a08-rd" style="border-color:#F87171"><small>+ 5V</small><b class="a08-r1">—</b></div>
+      <div class="a08-rd" style="border-color:#F87171"><small>+5V</small><b class="a08-r1">—</b></div>
       <div class="a08-rd" style="border-color:#FB923C"><small>+3.3V</small><b class="a08-r2">—</b></div>
       <div class="a08-rd" style="border-color:#60A5FA"><small>Power / time</small><b class="a08-r3">—</b></div>
     </div>
@@ -835,10 +835,10 @@ code{color:var(--accent)}
       {w:550,idle:[12.10,5.07,3.36],load:[11.86,5.34,3.50],ld:370,v:2},
       {w:450,idle:[12.06,5.04,3.34],load:[11.78,4.99,3.30],ld:540,v:3}
     ];
-    var EXP=['Barcha liniyalar butun test davomida yashil yo‘lak ichida qoldi; eng katta chetlanish 1% atrofida. Blok bu yuklamani bemalol ko‘taradi — nosozlikni boshqa joydan qidiring (harorat, RAM, drayver).',
-      'Yuklama oshgach +12V 11.2 V atrofiga tushdi (−6% dan ko‘p) va vaqti-vaqti bilan yana «cho‘kdi». Bu eskirgan blok belgisi (masalan, quriydigan kondensatorlar). Render paytidagi o‘chishlar shundan. Tavsiya — almashtirish.',
-      'Bu blokda +12V me’yorda, lekin +5V va +3.3V yuklama ostida yuqoriga og‘ib, +5% dan oshdi. Arzon «guruhli stabilizatsiya» (group regulation) sxemalarida bir liniya og‘ir yuklansa, qolganlari ko‘tarilib ketadi. Disklar va anakart uchun xavfli — almashtirish kerak.',
-      'When the power consumption exceeds the block\'s capacity, protection (OPP/OCP) is activated and all lines are reduced to zero Computer turned off. Voltages were normal before the shutdown, meaning that the block was not bad, but simply weak for this configuration. Recommended 650 W or higher block.'];
+    var EXP=['All lines stayed within the green band throughout the test; the largest deviation was about 1%. The unit carries this load easily — look for the fault elsewhere (temperature, RAM, driver).',
+      'As the load rose, +12V fell to about 11.2 V (more than −6%) and “sagged” again from time to time. This is a sign of an aged unit (for example, drying capacitors). Hence the shutdowns during rendering. Advice — replace.',
+      'On this unit +12V is normal, but +5V and +3.3V drift upward under load, beyond +5%. In cheap “group regulation” designs, when one line is heavily loaded the others rise. This is dangerous for disks and the motherboard — replace it.',
+      'When power draw exceeded the unit\'s rating, a protection (OPP/OCP) tripped and all lines fell to 0 — the computer shut down. Voltages were normal before that, so the unit is not “bad”, just too weak for this configuration. Advice — a 650 W or larger unit.'];
     var data=[], timer=null, run=-1, fin={}, solved={}, seed=7, off=false;
     function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647-0.5; }
     function phase(t){ return t<10?0:t<30?(t-10)/20:t<50?1:t<54?1-(t-50)/4:0; }
@@ -874,9 +874,9 @@ code{color:var(--accent)}
         var mn=Infinity,mx=-Infinity; good.forEach(function(d){ mn=Math.min(mn,d.v[k]); mx=Math.max(mx,d.v[k]); });
         var dv=Math.abs(pct(mn,k))>Math.abs(pct(mx,k))?pct(mn,k):pct(mx,k), bad=Math.abs(dv)>5;
         var lo=(NOM[k]*0.95).toFixed(k===2?3:2), hi=(NOM[k]*1.05).toFixed(k===2?3:2);
-        rows+='<tr><td><b style="color:'+COL[k]+'">'+NM[k]+'</b></td><td>'+lo+'–'+hi+'</td><td>'+mn.toFixed(2)+'</td><td>'+mx.toFixed(2)+'</td><td>'+(dv>0?'+':'')+dv.toFixed(1)+'%</td><td><span class="a08-st '+(bad?'bad':'ok')+'">'+(bad?'✗ tashqarida':'✓ me’yorda')+'</span></td></tr>';
+        rows+='<tr><td><b style="color:'+COL[k]+'">'+NM[k]+'</b></td><td>'+lo+'–'+hi+'</td><td>'+mn.toFixed(2)+'</td><td>'+mx.toFixed(2)+'</td><td>'+(dv>0?'+':'')+dv.toFixed(1)+'%</td><td><span class="a08-st '+(bad?'bad':'ok')+'">'+(bad?'✗ out of range':'✓ normal')+'</span></td></tr>';
       }
-      if(off) rows+='<tr><td colspan="6"><span class="a08-st bad">✗ '+data.filter(function(d){return !d.off;}).length+'-the protection worked: all outputs were 0 V, the system shut down</span></td></tr>';
+      if(off) rows+='<tr><td colspan="6"><span class="a08-st bad">✗ '+data.filter(function(d){return !d.off;}).length+'-second protection tripped: all outputs 0 V, system off</span></td></tr>';
       $('.a08-body').innerHTML=rows;
     }
     function readout(d){
@@ -889,19 +889,19 @@ code{color:var(--accent)}
       msg.className='a08-msg';
       timer=setInterval(function(){
         var d=sample(p,t); data.push(d); readout(d); draw(); table();
-        t++; if(t>60){ stop(); fin[run]=true; msg.className='a08-msg on'; msg.innerHTML=':ik-info: Test tugadi. Jadvalni tahlil qiling va pastdan tashxisni tanlang.'; }
+        t++; if(t>60){ stop(); fin[run]=true; msg.className='a08-msg on'; msg.innerHTML=':ik-info: The test is over. Analyse the table and choose a diagnosis below.'; }
       },90);
     }
     $('.a08-go').addEventListener('click',start);
     $('.a08-stop').addEventListener('click',function(){ stop(); });
-    psu.addEventListener('change',function(){ stop(); data=[]; off=false; draw(); $('.a08-body').innerHTML='<tr><td colspan="6">Testni boshlang…</td></tr>'; msg.className='a08-msg'; });
+    psu.addEventListener('change',function(){ stop(); data=[]; off=false; draw(); $('.a08-body').innerHTML='<tr><td colspan="6">Start the test…</td></tr>'; msg.className='a08-msg'; });
     $('.a08-chk').addEventListener('click',function(){
       var i=+psu.value, v=+vs.value;
-      if(!fin[i]||run!==i){ msg.className='a08-msg on bad'; msg.innerHTML=':ik-ogoh: Avval shu blok uchun testni oxirigacha o‘tkazing — tashxis dalilga tayanishi kerak.'; return; }
-      if(v<0){ msg.className='a08-msg on bad'; msg.innerHTML='Tashxis tanlanmagan.'; return; }
-      if(v===P[i].v){ solved[i]=true; msg.className='a08-msg on ok'; msg.innerHTML=':ik-ok: To‘g‘ri! '+EXP[i]; }
-      else { msg.className='a08-msg on bad'; msg.innerHTML=':ik-xato: Dalillarga mos emas. Jadvaldagi «Maks. chetlanish» ustunini va testning oxirigacha borgan-bormaganini qayta ko‘ring.'; }
-      var n=Object.keys(solved).length; $('.a08-sc').textContent='Tashxis: '+n+' / 4'+(n===4?' ✓':'');
+      if(!fin[i]||run!==i){ msg.className='a08-msg on bad'; msg.innerHTML=':ik-ogoh: First run the test to the end for this unit — a diagnosis must rest on evidence.'; return; }
+      if(v<0){ msg.className='a08-msg on bad'; msg.innerHTML='No diagnosis selected.'; return; }
+      if(v===P[i].v){ solved[i]=true; msg.className='a08-msg on ok'; msg.innerHTML=':ik-ok: Correct! '+EXP[i]; }
+      else { msg.className='a08-msg on bad'; msg.innerHTML=':ik-xato: Does not match the evidence. Look again at the “Max. deviation” column in the table and whether the test reached the end.'; }
+      var n=Object.keys(solved).length; $('.a08-sc').textContent='Diagnosis: '+n+' / 4'+(n===4?' ✓':'');
     });
     window.addEventListener('resize',draw); draw();
   })();
@@ -909,10 +909,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Measurement in the blank state","task":"<p>Kompyuter faqat yuklama paytida o‘chadi. Bo‘sh holatda multimetr +12V = 12.05 V ko‘rsatdi.</p>","predict":{"q":"Does this result prove that the PSU is faulty?","o":["Ha, 12.05 V ideal","No, failure may occur under load","Ha, chunki chetlanish 0.4%","No, can't be measured with a multimeter"],"a":1},"result":"Isbotlamaydi.","why":"The worn block will hold the nominal at a low current, and the voltage will sink at a high current, so you'll need to do power tests or measure under load.","more":"Simulyatordagi PSU-2 aynan shunday: bo‘sh holatda 12.04 V, yuklamada 11.2 V."},
-   {"t":"Paperclip test","task":"<p>My pin 24 has green and black contacts attached, the PSU is turning gray.</p>","predict":{"q":"Which conclusion is correct?","o":["PSU full word","PSU is at least on, but status under load unknown","Anakart nosoz","+5VSB ishlamayapti"],"a":1},"result":"It's just that \"the block is burning\".","why":"This test passes without load: it says nothing about the quality of voltages and power reserves.","more":"The next step is to measure the lines with a multimeter or PSU tester."},
-   {"t":"Odd value in the program","task":"<p>HWiNFO bo‘sh holatda ham +12V = 10.6 V ko‘rsatyapti, lekin kompyuter hech qachon o‘chmaydi. Multimetr 12.08 V ko‘rsatdi.</p>","predict":{"q":"What value do we believe in?","o":["HWiNFO","Multimetr","Both are incorrect","O‘rtachasiga"],"a":1},"result":"Multimetrga.","why":"The motherboard sensor can miscalculate with the dividing coefficient, so a direct measurement in space is more reliable.","more":"In this case , the value in the program <b>change of</b>But don't rely on the absolute value."},
-   {"t":"Kuchsiz blok","task":"<p>Test the PSU-4 in a simulator (450 W, game computer).</p>","predict":{"q":"Nima bo‘ladi?","o":["Voltages decrease gradually","Automatically shut down when the load exceeds","+5V ko‘tariladi","Nothing changes"],"a":1},"result":"It takes about 28 seconds for the shield to go off, and all of the lines are at 0 volts.","why":"The OPP is turned on when the power consumption exceeds 495 W. Voltages were normal before switching off The block was not faulty, it was weak.","more":"In real life, it comes in the form of a complaint that \"the game will be off as soon as it starts\"."}]
+  [{"t":"Measurement at idle","task":"<p>The computer shuts down only under load. At idle a multimeter showed +12V = 12.05 V.</p>","predict":{"q":"Does this result prove the PSU is healthy?","o":["Ha, 12.05 V ideal","No, the fault may appear only under load","Yes, because the deviation is 0.4%","No, it cannot be measured with a multimeter"],"a":1},"result":"Isbotlamaydi.","why":"An aged unit holds nominal at low current but sags at high current. So a power test or measurement under load is needed.","more":"PSU-2 in the simulator is exactly this: 12.04 V at idle, 11.2 V under load."},
+   {"t":"Paper clip test","task":"<p>The green and black contacts on the 24-pin connector were bridged, and the PSU fan is spinning.</p>","predict":{"q":"Which conclusion is correct?","o":["The PSU is fully healthy","The PSU at least turns on, but its behaviour under load is unknown","Faulty motherboard","+5VSB is not working"],"a":1},"result":"Only the conclusion that “the unit turns on”.","why":"This test runs without load: it says nothing about voltage quality or power margin.","more":"Next step: measure the lines with a multimeter or use a PSU tester."},
+   {"t":"A strange value in a program","task":"<p>HWiNFO shows +12V = 10.6 V even at idle, yet the computer never shuts down. A multimeter showed 12.08 V.</p>","predict":{"q":"Which value do we trust?","o":["HWiNFO","Multimeter","Both are wrong","The average"],"a":1},"result":"Multimetrga.","why":"The motherboard sensor may calculate wrongly because of the divider coefficient. A direct measurement at the connector is more reliable.","more":"In such a case you can watch how the software value <b>changes</b>, but do not rely on its absolute value."},
+   {"t":"Weak unit","task":"<p>Try PSU-4 in the simulator (450 W, gaming computer).</p>","predict":{"q":"What happens?","o":["Voltages fall gradually","The system shuts down suddenly as load rises","+5V rises","Nothing changes"],"a":1},"result":"The protection trips at about the 28th second, all lines 0 V.","why":"OPP trips when draw exceeds 495 W. Voltages were normal before shutdown — the unit is not faulty, just weak.","more":"In real life this shows up as the complaint “it shuts down as soon as a game starts”."}]
   </script></div>
 </section>
 
@@ -921,7 +921,7 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks ordered from easy to hard. In calculation tasks, write <code>input()</code> without a prompt string and test with the “Check” button.</p>
 
   <div class="w-match" data-title="1. Wire color ↔ function" data-desc="Match the wire colors in the ATX connector with their functions."><script type="application/json">
-  [["Sariq","+12V — CPU va videokarta"],["Qizil","+5V — USB, SATA elektronikasi"],["To‘q sariq","+3.3V — anakart, M.2"],["Binafsha","+5VSB — navbatchi kuchlanish"],["Yashil","The PS_ON# block is turned on"],["Kulrang","PWR_OK Enhancements are ready"],["Qora","COM common land"]]
+  [["Yellow","+12V — CPU and graphics card"],["Red","+5V — USB and SATA electronics"],["Orange","+3.3V — motherboard, M.2"],["Purple","+5VSB — standby voltage"],["Green","PS_ON# — signal to switch the unit on"],["Gray","PWR_OK — “voltages ready”"],["Black","COM — common ground"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Tolerance checker" data-desc="Two lines: the nominal voltage (12, 5 or 3.3) and the measured value. On the first line print “Chetlanish: +1.5%” (with a sign, 1 decimal place); on the second print “Me’yorda” if the absolute deviation does not exceed 5, otherwise “Nosoz”. Tip: round the deviation with round(…, 2), then compare it with 5 (exactly 5% counts as within limits)." data-stdin="12\n12.18">
@@ -929,7 +929,7 @@ code{color:var(--accent)}
 nominal = float(input())
 olchangan = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n12.18","out":"Chetlanish: +1.5%\nMe’yorda"},{"in":"12\n11.22","out":"Chetlanish: -6.5%\nNosoz","nom":"+12V cho‘kkan"},{"in":"5\n5.25","out":"Chetlanish: +5.0%\nMe’yorda","nom":"aynan chegara"},{"in":"3.3\n3.12","out":"Chetlanish: -5.5%\nNosoz"},{"in":"3.3\n3.3","out":"Chetlanish: +0.0%\nMe’yorda"},{"in":"12\n11.4","out":"Chetlanish: -5.0%\nMe’yorda","nom":"pastki chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n12.18","out":"Chetlanish: +1.5%\nMe’yorda"},{"in":"12\n11.22","out":"Chetlanish: -6.5%\nNosoz","nom":"+12V cho‘kkan"},{"in":"5\n5.25","out":"Chetlanish: +5.0%\nMe’yorda","nom":"exactly the boundary"},{"in":"3.3\n3.12","out":"Chetlanish: -5.5%\nNosoz"},{"in":"3.3\n3.3","out":"Chetlanish: +0.0%\nMe’yorda"},{"in":"12\n11.4","out":"Chetlanish: -5.0%\nMe’yorda","nom":"lower boundary"}]</script>
   <script type="text/plain" class="yechim">
 nominal = float(input())
 olchangan = float(input())
@@ -948,7 +948,7 @@ cpu = int(input())
 gpu = int(input())
 boshqa = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"65\n200\n80","out":"Yuklama: 345 W\nZaxira bilan: 449 W\nTavsiya: 450 W"},{"in":"125\n320\n90","out":"Yuklama: 535 W\nZaxira bilan: 696 W\nTavsiya: 750 W"},{"in":"65\n0\n60","out":"Yuklama: 125 W\nZaxira bilan: 163 W\nTavsiya: 400 W","nom":"integrallashgan grafika"},{"in":"250\n600\n150","out":"Yuklama: 1000 W\nZaxira bilan: 1300 W\nTavsiya: maxsus blok kerak"},{"in":"105\n285\n110","out":"Yuklama: 500 W\nZaxira bilan: 650 W\nTavsiya: 650 W","nom":"aynan standart qiymat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"65\n200\n80","out":"Yuklama: 345 W\nZaxira bilan: 449 W\nTavsiya: 450 W"},{"in":"125\n320\n90","out":"Yuklama: 535 W\nZaxira bilan: 696 W\nTavsiya: 750 W"},{"in":"65\n0\n60","out":"Yuklama: 125 W\nZaxira bilan: 163 W\nTavsiya: 400 W","nom":"integrated graphics"},{"in":"250\n600\n150","out":"Yuklama: 1000 W\nZaxira bilan: 1300 W\nTavsiya: maxsus blok kerak"},{"in":"105\n285\n110","out":"Yuklama: 500 W\nZaxira bilan: 650 W\nTavsiya: 650 W","nom":"exactly the standard value"}]</script>
   <script type="text/plain" class="yechim">
 import math
 cpu = int(input())
@@ -972,14 +972,14 @@ else:
   <div class="card"><h4 style="margin-top:0">4. Four diagnoses in the simulator</h4><p style="margin:0">In the Power test simulator above, test each of PSU-1 … PSU-4 to the end and give the correct diagnosis. The counter should show <b>“Diagnosis: 4 / 4 ✓”</b>. Add a screenshot to your report.</p></div>
 
   <div class="w-order" data-title="5. Order of the paper clip test" data-desc="Put the steps for safely powering on a PSU without a motherboard in the correct order."><script type="application/json">
-  ["Turn off the computer and unplug the power cable from the socket","Removing pin 24 from the motherboard","Connect a green (PS_ON#) and any black (COM) contacts to the insulated wire","Connect the power cable and switch the key behind the PSU to I","Monitoring the rotation of PSU columns and measuring lines with a multimeter","Remove the lock, drain the cable and remove the clip"]
+  ["Switch off the computer and unplug the power cable","Disconnect the 24-pin connector from the motherboard","Bridge the green (PS_ON#) and any black (COM) contact with an insulated wire","Plug in the power cable and set the switch on the back of the PSU to “I”","Watch the PSU fan spin and measure the lines with a multimeter","Switch off, unplug the cable and remove the clip"]
   </script></div>
 
   <div class="w-quiz" data-title="6. From complaint to diagnosis"><script type="application/json">
-  [{"q":"Customer: \"When I press the button, the computer turns for a second and then stops\".","o":["I will start it in the minimum configuration and check for connections","Reinstalling the Windows","I will buy a new PSU right away","BIOS’ni yangilayman"],"a":0,"e":"An instantaneous burn-out is often a protective reaction to a short circuit or an unplugged CPU 8-pin."},
-   {"q":"What exactly does the event Kernel-Power 41 mean in Event Viewer?","o":["System restarted without closing properly","The PSU is definitely faulty","Drayver yangilangan","Full disk space"],"a":0,"e":"Bu hodisa faqat «kutilmagan o‘chish» faktini qayd etadi; sababini boshqa dalillar bilan aniqlash kerak."},
-   {"q":"In a power test, when the temperature reached 100 degrees Celsius, the computer turned off and the voltages were normal.","o":["Problems with the welding system (thermal protection)","+12V cho‘kishi","+5VSB nosozligi","Tarmoq kuchlanishi"],"a":0,"e":"The switch is temperature-dependent, the voltages are clean -- this is thermal shielding."},
-   {"q":"USB flash drives and external drive are breaking down on their own. Which line do you measure?","o":["+5V","+12V","−12V","+3.3V"],"a":0,"e":"USB portlar +5V dan oziqlanadi; u past bo‘lsa yoki port ortiqcha yuklansa, qurilmalar uziladi."}]
+  [{"q":"A client: “I press the button, the fans spin for a second and stop”. What do you do first?","o":["Try booting a minimal configuration and check the connections","Reinstall Windows","Buy a new PSU immediately","I will update the BIOS"],"a":0,"e":"Turning on and off in an instant is often protection reacting to a short circuit, or an unconnected CPU 8-pin. Minimal configuration and connections first."},
+   {"q":"What exactly does a “Kernel-Power 41” event in Event Viewer mean?","o":["The system rebooted without shutting down properly","The PSU is definitely faulty","The driver was updated","The disk is full"],"a":0,"e":"The event only records the fact of an unexpected shutdown; the cause must be found from other evidence."},
+   {"q":"In the power test the computer shut down the moment temperature reached 100 °C, while voltages were normal. The most likely cause?","o":["A cooling system problem (thermal protection)","+12V sag","+5VSB fault","Mains voltage"],"a":0,"e":"The shutdown is tied to temperature and voltages are clean — it is thermal protection. Check the cooler, paste and dust."},
+   {"q":"USB flash drives and an external disk disconnect on their own. Which line do you measure?","o":["+5V","+12V","−12V","+3.3V"],"a":0,"e":"USB ports are fed from +5V; if it is low or a port is overloaded, devices disconnect."}]
   </script></div>
 
   <div class="card"><h4 style="margin-top:0">7. Measurement on a real computer (on a lab bench)</h4>
@@ -1014,7 +1014,7 @@ else:
 n = int(input())
 # har bir qatorni o‘qing va tahlil qiling
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21","out":"PC-02: +12V -6.2%\nPC-03: +5V +6.6%, +3.3V +5.8%\nAlmashtirish: 2 ta"},{"in":"2\nA 12.1 5.0 3.3\nB 11.4 4.75 3.465","out":"Barcha bloklar me’yorda","nom":"chegaralar me’yorda"},{"in":"3\nK1 10.9 5.6 3.0\nK2 12.0 5.0 3.3\nK3 12.7 5.0 3.3","out":"K1: +12V -9.2%, +5V +12.0%, +3.3V -9.1%\nK3: +12V +5.8%\nAlmashtirish: 2 ta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nPC-01 12.02 5.03 3.31\nPC-02 11.25 5.01 3.30\nPC-03 11.86 5.33 3.49\nPC-04 11.58 4.92 3.21","out":"PC-02: +12V -6.2%\nPC-03: +5V +6.6%, +3.3V +5.8%\nAlmashtirish: 2 ta"},{"in":"2\nA 12.1 5.0 3.3\nB 11.4 4.75 3.465","out":"Barcha bloklar me’yorda","nom":"thresholds within norm"},{"in":"3\nK1 10.9 5.6 3.0\nK2 12.0 5.0 3.3\nK3 12.7 5.0 3.3","out":"K1: +12V -9.2%, +5V +12.0%, +3.3V -9.1%\nK3: +12V +5.8%\nAlmashtirish: 2 ta"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 nominal = [12, 5, 3.3]
@@ -1041,11 +1041,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"+12V liniya uchun ATX bo‘yicha ruxsat etilgan oraliq qaysi?","o":["11.40 – 12.60 V","11.00 – 13.00 V","11.80 – 12.20 V","10.80 – 13.20 V"],"a":0,"e":"±5%: 12 × 0.95 = 11.40, 12 × 1.05 = 12.60."},
-   {"q":"What is the hardest thing about OCCT's Power Test for a PSU?","o":["Loads processor and video card at the same time","Loads only RAM","Diskni to‘ldiradi","Tarmoqni yuklaydi"],"a":0,"e":"The largest current drops to +12V are when the largest consumers (CPU and GPU) work together."},
-   {"q":"What is the green wire (PS_ON#) for?","o":["The motherboard connects it to the ground and starts the PSU","+12V ni uzatadi","Controls the speed of the cooler","Gives a secondary voltage"],"a":0,"e":"When the PS_ON# signal is grounded, the power supply switches on the main lines."},
-   {"q":"The voltages are normal, but when the consumption exceeds the block power, the computer shuts down.","o":["Protection (OPP/OCP) worked block powered down","Block is clean and enough","+3.3V nosoz","Drayver xatosi"],"a":0,"e":"The voltages are clean before the switch is turned off, so that's a power limit."},
-   {"q":"Which block from the standard train with a configuration load of 420 W. 30% reserve would be appropriate?","o":["550 W","450 W","500 W","400 W"],"a":0,"e":"420 × 1.3 = 546 W → 550 W."}]
+  [{"q":"What is the ATX permitted range for the +12V line?","o":["11.40 – 12.60 V","11.00 – 13.00 V","11.80 – 12.20 V","10.80 – 13.20 V"],"a":0,"e":"±5%: 12 × 0.95 = 11.40, 12 × 1.05 = 12.60."},
+   {"q":"What makes the OCCT power test the hardest on a PSU?","o":["It loads the processor and graphics card at the same time","It loads only the RAM","It fills the disk","Loads the network"],"a":0,"e":"When the biggest consumers (CPU and GPU) work together, +12V draws the highest current."},
+   {"q":"What is the green wire (PS_ON#) for?","o":["The motherboard grounds it to turn the PSU on","It carries +12V","It controls fan speed","It supplies standby voltage"],"a":0,"e":"If PS_ON# is pulled to ground, the PSU turns on the main lines. The paper clip test relies on this."},
+   {"q":"Voltages were normal, but the computer shut down when draw exceeded the unit's rating. What is this?","o":["A protection (OPP/OCP) tripped — the unit is weak","The unit is healthy and sufficient","+3.3V is faulty","Driver error"],"a":0,"e":"Voltages were clean before shutdown, so the cause is the power limit. A stronger unit is needed."},
+   {"q":"The configuration load is 420 W. With a 30% margin, which unit from the standard range fits?","o":["550 W","450 W","500 W","400 W"],"a":0,"e":"420 × 1.3 = 546 W → 550 W."}]
   </script></div>
 </section>
 
@@ -1067,18 +1067,18 @@ else:
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Stress testing computer components with OCCT”</b> (2 hours). Analyze the configuration for your variant: calculate the required PSU wattage, draw up a Power test plan (duration, sensors to watch, stop criteria) and prepare a table of expected results. If possible, carry out the plan on a real computer.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Office computer: 6 core processor (65 W), integrated graphics, 1 SSD. available unit is 400 W. Is that enough?",
-   "The assembly station: an 8-core processor (105 W), a video card (220 W), 2 SSDs, 1 HDD, 5 coolers. choose the power of the PSU.",
-   "Game computer: processor (125 W), graphics card (320 W). turns off during rendering, block 550 W. Justify the reason and plan.",
-   "University computer class: 20 identical computers (each with a load of 180 W). Write down the total power and UPS selection criteria for one room.",
-   "Eski kompyuter: HWiNFO +12V = 11.31 V (yuklamada). Chetlanishni hisoblang, xulosa va keyingi tekshiruv qadamlarini yozing.",
-   "Arzon blok: yuklamada +12V = 11.90 V, +5V = 5.29 V, +3.3V = 3.47 V. Har bir liniya bo‘yicha xulosa va sabab (guruhli stabilizatsiya) haqida yozing.",
-   "Streaming computer: processor (125 W), video card (285 W), video capture card (15 W), 3 disks. select the PSU and base it on the 80 PLUS level.",
-   "A mini-ITX computer: SFX unit 450 W, processor 65 W, video card 200 W. Analyze it in terms of power and heat.",
-   "In the office, computers are shutting down at night in only one building.",
-   "The computer won't boot at all: draw a diagnostic tree (from the tablet to the PSU) and write down a test method for each node.",
-   "The plan for upgrading the video card: old video card 150 W, new one 300 W, block 500 W. Is it possible to upgrade?",
-   "Read the PSU label: +12V line 45 A. How many watts does it give? If the total power is listed as 650 W, are these numbers correct? Analyze."]
+  ["Office computer: a 6-core processor (65 W), integrated graphics, 1 SSD. Existing unit 400 W. Is it enough? Draw up a power test plan.",
+   "Video editing station: an 8-core processor (105 W), graphics card (220 W), 2 SSDs, 1 HDD, 5 fans. Choose the PSU wattage.",
+   "Gaming computer: processor (125 W), graphics card (320 W). It shuts down during rendering, unit 550 W. Justify the cause and make a plan.",
+   "A university computer class: 20 identical computers (180 W each under load). Write the total power for one room and the UPS selection criteria.",
+   "Old computer: HWiNFO +12V = 11.31 V (under load). Calculate the deviation, give a conclusion and the next checking steps.",
+   "A cheap unit: under load +12V = 11.90 V, +5V = 5.29 V, +3.3V = 3.47 V. Write a conclusion for each line and the cause (group regulation).",
+   "Streaming computer: processor (125 W), graphics card (285 W), capture card (15 W), 3 disks. Choose a PSU and justify the 80 PLUS level.",
+   "Small-case (mini-ITX) computer: SFX unit 450 W, processor 65 W, graphics card 200 W. Analyse it in terms of power and heat.",
+   "Computers in an office shut down in the evening, in one building only. Make a plan to tell a mains problem from a PSU fault.",
+   "The computer does not turn on at all: draw a diagnostic tree (from the socket to the PSU) and give a check method for each node.",
+   "Graphics card upgrade plan: old card 150 W, new 300 W, unit 500 W. Can it be upgraded? Justify with calculations.",
+   "Reading a PSU label: +12V line 45 A. How many watts does it deliver? If the total is stated as 650 W, do these figures agree? Analyse."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1298,7 +1298,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1421,7 +1421,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

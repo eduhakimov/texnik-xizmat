@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI设置与启动问题的识别", "lead": "从按下电源键到出现Windows徽标要过几秒钟。在这几秒里，电脑中运行着一个没人看得见、却最重要的程序——<b>BIOS/UEFI</b>。它检查设备、配置内存，并决定从哪块盘启动。“认不出U盘”、“装不了Windows 11，说没有TPM”、“No bootable device”——这些报修都在这里解决。本课你将在模拟器中设置BIOS/UEFI，学会分步诊断启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别", "进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数", "逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链", "根据启动问题的表现，判断它出现在启动链的哪个阶段", "安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法"], "plan": ["BIOS/UEFI的概念、任务及其在计算机系统中的作用", "BIOS/UEFI的主要设置与启动参数管理", "计算机的启动过程及与启动相关的问题", "通过BIOS/UEFI设置识别并排除启动问题"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "ktx", "title": "BIOS/UEFI设置与启动问题的识别", "lead": "从按下电源键到出现Windows徽标要过几秒钟。在这几秒里，电脑中运行着一个没人看得见、却最重要的程序——<b>BIOS/UEFI</b>。它检查设备、配置内存，并决定从哪块盘启动。“认不出U盘”、“装不了Windows 11，说没有TPM”、“No bootable device”——这些报修都在这里解决。本课你将在模拟器中设置BIOS/UEFI，学会分步诊断启动问题。", "duration": "2课时（80分钟）", "goals": ["说明BIOS和UEFI的功能、存储位置（闪存、NVRAM、CMOS电池）及其区别", "进入UEFI设置，并管理启动顺序、CSM、Secure Boot、TPM、XMP/EXPO和虚拟化参数", "逐步说明Legacy BIOS（MBR）和UEFI（GPT）的启动链", "根据启动问题的表现，判断它出现在启动链的哪个阶段", "安全地使用清除CMOS、更新BIOS和修复引导程序（bootrec、bcdboot）的方法"], "plan": ["BIOS/UEFI的概念、任务及其在计算机系统中的作用", "BIOS/UEFI的主要设置与启动参数管理", "计算机的启动过程及与启动相关的问题", "通过BIOS/UEFI设置识别并排除启动问题"], "file": "10_BIOS_UEFI_sozlamalari_va_yuklanish_muammolarini_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回忆这个术语，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"BIOS (Basic Input/Output System)","d":"存储在主板闪存中、计算机开机时最先运行的程序（固件）。传统BIOS诞生于20世纪80年代。"},
-   {"t":"UEFI (Unified Extensible Firmware Interface)","d":"取代BIOS的现代固件标准：GPT磁盘、Secure Boot、图形界面、更快的启动。"},
-   {"t":"Firmware","d":"“固化”在设备里的程序：主板、SSD、打印机、路由器都有。"},
+   {"t":"BIOS（Basic Input/Output System）","d":"存储在主板闪存中、计算机开机时最先运行的程序（固件）。传统BIOS诞生于20世纪80年代。"},
+   {"t":"统一可扩展固件接口（UEFI，Unified Extensible Firmware Interface）","d":"取代BIOS的现代固件标准：GPT磁盘、Secure Boot、图形界面、更快的启动。"},
+   {"t":"固件","d":"“固化”在设备里的程序：主板、SSD、打印机、路由器都有。"},
    {"t":"CMOS 和 RTC 电池","d":"主板上的纽扣电池（通常为CR2032）：即使计算机关机，也能保存时钟和部分设置。"},
    {"t":"POST","d":"Power-On Self-Test——开机自检：处理器、内存、显卡、键盘。"},
    {"t":"启动顺序（boot order）","d":"固件查找引导程序时所依据的设备顺序：磁盘、U盘、网络。"},
-   {"t":"MBR 和 GPT","d":"将磁盘划分为分区的方案。MBR较旧（512字节扇区下最大2 TiB，4个主分区），GPT较新，与UEFI配合使用。"},
-   {"t":"ESP (EFI System Partition)","d":"GPT磁盘上的小型FAT32分区：UEFI引导程序（.efi文件）存放在这里。"},
+   {"t":"MBR与GPT","d":"将磁盘划分为分区的方案。MBR较旧（512字节扇区下最大2 TiB，4个主分区），GPT较新，与UEFI配合使用。"},
+   {"t":"EFI 系统分区（ESP，EFI System Partition）","d":"GPT磁盘上的小型FAT32分区：UEFI引导程序（.efi文件）存放在这里。"},
    {"t":"Secure Boot","d":"UEFI的功能：只运行由受信任密钥签名的引导程序——防御启动阶段的恶意软件。"},
-   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni xavfsiz saqlovchi modul (alohida chip yoki protsessor ichida: AMD fTPM, Intel PTT). Windows 11 uchun TPM 2.0 talab qilinadi."}
+   {"t":"TPM（Trusted Platform Module）","d":"安全存储加密密钥的模块（独立芯片或集成在处理器内：AMD fTPM、Intel PTT）。Windows 11要求TPM 2.0。"}
   ]
   </script></div>
 </section>
@@ -702,10 +702,10 @@ Secure Boot State .............. On
 C:\&gt; shutdown /r /fw /t 0</div>
 
   <div class="w-tf" data-title="快速检测：主题 10.1"><script type="application/json">
-  [{"s":"BIOS/UEFI代码存储在硬盘上。","a":false,"e":"Ona platadagi SPI flesh-mikrosxemada; disk bo‘lmasa ham BIOS ishlaydi."},
+  [{"s":"BIOS/UEFI代码存储在硬盘上。","a":false,"e":"位于主板上的SPI闪存芯片中；即使没有硬盘，BIOS也能运行。"},
    {"s":"主板电池没电时，每次开机日期和时间都可能被重置。","a":true,"e":"电池为RTC供电，在旧主板上还为CMOS设置供电。"},
-   {"s":"采用MBR方案的磁盘在512字节扇区下无法完整使用超过2 TiB的容量。","a":true,"e":"MBR 32 bitli sektor manzillaridan foydalanadi: 2³² × 512 bayt = 2 TiB."},
-   {"s":"Windows 11 ni rasmiy talablar bo‘yicha o‘rnatish uchun TPM 2.0 kerak.","a":true,"e":"UEFI, Secure Boot qo‘llashi va TPM 2.0 — rasmiy talablar."}]
+   {"s":"采用MBR方案的磁盘在512字节扇区下无法完整使用超过2 TiB的容量。","a":true,"e":"MBR使用32位扇区地址：2³² × 512字节 = 2 TiB。"},
+   {"s":"按官方要求安装Windows 11需要TPM 2.0。","a":true,"e":"支持Secure Boot的UEFI和TPM 2.0是官方要求。"}]
   </script></div>
 </section>
 
@@ -764,14 +764,14 @@ C:\&gt; shutdown /r /fw /t 0</div>
     var D0={boot:['win','hdd','usb','pxe'],csm:1,sb:0,tpm:0,xmp:0,vt:0,sata:'AHCI',fast:1};
     var S=JSON.parse(JSON.stringify(D0)), saved=JSON.parse(JSON.stringify(D0)), tab='Main', mis=0, done={};
     var BN={win:'Windows Boot Manager (NVMe SSD)',hdd:'SATA HDD（数据盘）',usb:'UEFI: USB Flash 16GB',pxe:'Network PXE（从网络启动）'};
-    var M=[{t:'1. Fleshkadan o‘rnatish',d:'要从Windows安装U盘启动，请把它放在启动顺序的第一位。',ok:function(s){return s.boot[0]==='usb';}},
-           {t:'2. Windows 11 talablari',d:'纯UEFI模式（关闭CSM），启用Secure Boot和TPM。',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
-           {t:'3. Xotira tezligi',d:'DDR5-6000内存条正以4800 MT/s运行。请启用标称速度。',ok:function(s){return s.xmp===1;}},
-           {t:'4. Virtual mashinalar',d:'VirtualBox提示“VT-x/AMD-V已禁用”。请启用虚拟化。',ok:function(s){return s.vt===1;}}];
+    var M=[{t:'1. 从U盘安装系统',d:'要从Windows安装U盘启动，请把它放在启动顺序的第一位。',ok:function(s){return s.boot[0]==='usb';}},
+           {t:'2. Windows 11 的要求',d:'纯UEFI模式（关闭CSM），启用Secure Boot和TPM。',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
+           {t:'3. 内存速度',d:'DDR5-6000内存条正以4800 MT/s运行。请启用标称速度。',ok:function(s){return s.xmp===1;}},
+           {t:'4. 虚拟机',d:'VirtualBox提示“VT-x/AMD-V已禁用”。请启用虚拟化。',ok:function(s){return s.vt===1;}}];
     var TABS=['Main','Advanced','Ai Tweaker','Boot','Security','Save & Exit'];
     var ms=w.querySelector('.m10-ms'), tb=w.querySelector('.m10-tabs'), body=w.querySelector('.m10-body'), res=w.querySelector('.m10-res');
     function drawM(){ms.innerHTML=M.map(function(m,i){return '<button type="button" class="m10-m'+(i===mis?' on':'')+(done[i]?' done':'')+'" data-i="'+i+'"><b>'+(done[i]?'✓ ':'')+m.t+'</b>'+m.d+'</button>';}).join('');
-      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Topshiriq: '+M[mis].d;});});}
+      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: 任务： '+M[mis].d;});});}
     function drawT(){tb.innerHTML=TABS.map(function(t){return '<button type="button" class="'+(t===tab?'on':'')+'">'+t+'</button>';}).join('');
       tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tab=b.textContent;drawT();drawB();});});}
     function row(l,v,k){return '<div class="m10-row"><span>'+l+'</span>'+(k?'<button type="button" class="m10-val" data-k="'+k+'">'+v+'</button>':'<b>'+v+'</b>')+'</div>';}
@@ -781,7 +781,7 @@ C:\&gt; shutdown /r /fw /t 0</div>
       if(tab==='Main') h=row('BIOS Version','2.10')+row('Processor','6-Core Processor @ 4.7 GHz')+row('Total Memory','32768 MB')+row('Memory Speed',(S.xmp?'6000':'4800')+' MT/s')+row('System Date / Time','<span class="m10-clock2"></span>');
       if(tab==='Advanced') h=row('SVM Mode / Intel VT-x（虚拟化）',onoff(S.vt),'vt')+row('SATA Mode',S.sata,'sata')+row('USB Legacy Support','[Enabled]')+row('HD Audio Controller','[Enabled]');
       if(tab==='Ai Tweaker') h=row('Memory Profile (XMP / EXPO)',S.xmp?'[Profile 1: DDR5-6000]':'[Disabled / Auto 4800]','xmp')+row('CPU Core Ratio','[Auto]')+row('DRAM Voltage',S.xmp?'1.35 V':'1.10 V');
-      if(tab==='Boot'){ h=row('Fast Boot',onoff(S.fast),'fast')+row('CSM (Compatibility Support Module)',onoff(S.csm),'csm')+'<div style="margin:10px 0 4px;color:#FACC15">Boot Option Priorities</div>'+S.boot.map(function(b,i){return '<div class="m10-bo"><b>#'+(i+1)+'</b><span class="m10-n">'+BN[b]+'</span><button type="button" data-u="'+i+'" aria-label="Yuqoriga">↑</button><button type="button" data-d="'+i+'" aria-label="Pastga">↓</button></div>';}).join(''); }
+      if(tab==='Boot'){ h=row('Fast Boot',onoff(S.fast),'fast')+row('CSM（Compatibility Support Module）',onoff(S.csm),'csm')+'<div style="margin:10px 0 4px;color:#FACC15">Boot Option Priorities</div>'+S.boot.map(function(b,i){return '<div class="m10-bo"><b>#'+(i+1)+'</b><span class="m10-n">'+BN[b]+'</span><button type="button" data-u="'+i+'" aria-label="Yuqoriga">↑</button><button type="button" data-d="'+i+'" aria-label="Pastga">↓</button></div>';}).join(''); }
       if(tab==='Security') h=row('Secure Boot',onoff(S.sb),'sb')+row('Secure Boot Mode','[Standard]')+row('Firmware TPM (fTPM / PTT)',onoff(S.tpm),'tpm')+row('Administrator Password','Not Installed');
       if(tab==='Save & Exit') h='<div class="m10-row"><span>Save Changes and Reset (F10)</span><button type="button" class="m10-val m10-save">保存</button></div><div class="m10-row"><span>Discard Changes and Exit</span><button type="button" class="m10-val m10-disc">取消</button></div><div class="m10-row"><span>Load Optimized Defaults</span><button type="button" class="m10-val m10-def">默认</button></div><div class="m10-row"><span>未保存的更改</span><b>'+diff().length+' ta</b></div>';
       body.innerHTML=h; tick();
@@ -789,32 +789,32 @@ C:\&gt; shutdown /r /fw /t 0</div>
       body.querySelectorAll('[data-u]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-u');if(i>0){var t=S.boot[i];S.boot[i]=S.boot[i-1];S.boot[i-1]=t;drawB();}});});
       body.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-d');if(i<3){var t=S.boot[i];S.boot[i]=S.boot[i+1];S.boot[i+1]=t;drawB();}});});
       var sv=body.querySelector('.m10-save'); if(sv) sv.addEventListener('click',save);
-      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: O‘zgarishlar bekor qilindi.';drawB();});
-      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Optimal standart sozlamalar yuklandi (hali saqlanmadi). Diqqat: haqiqiy kompyuterda bu XMP, yuklanish tartibi va boshqa qo‘lda sozlangan narsalarni ham qaytaradi.';drawB();});
+      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: 更改已撤销。';drawB();});
+      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: 已载入优化默认设置（尚未保存）。注意：在真实电脑上，这也会重置XMP、启动顺序及其他手动设置。';drawB();});
     }
     function tog(k){
-      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot yoqilmaydi: CSM (Legacy moslik) yoqilgan. Avval Boot bo‘limida CSM ni o‘chiring — Secure Boot faqat sof UEFI rejimida ishlaydi.';return;} S.sb=S.sb?0:1; }
-      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: CSM yoqilgani uchun Secure Boot avtomatik o‘chirildi.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM o‘chirildi. Eslatma: agar Windows eski MBR diskda Legacy rejimda o‘rnatilgan bo‘lsa, endi u yuklanmaydi — avval diskni GPT ga o‘tkazish kerak (mbr2gpt). Bu simulyatorda Windows GPT diskda.'; }
-      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA rejimi RAID ga o‘zgardi. Agar Windows AHCI da o‘rnatilgan bo‘lsa, saqlagandan keyin <b>INACCESSIBLE_BOOT_DEVICE</b> ko‘k ekrani chiqishi mumkin — kerakli drayver yuklanmaydi.':'SATA模式已改回AHCI。'; }
+      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: 无法启用Secure Boot：CSM（Legacy兼容模式）已开启。请先在Boot栏中关闭CSM——Secure Boot只能在纯UEFI模式下工作。';return;} S.sb=S.sb?0:1; }
+      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: 由于启用了CSM，Secure Boot已自动关闭。';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM已关闭。注意：如果Windows是在Legacy模式下装在旧的MBR磁盘上，现在将无法启动——需先把磁盘转换为GPT（mbr2gpt）。本模拟器中Windows位于GPT磁盘上。'; }
+      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA模式已改为RAID。如果Windows是在AHCI下安装的，保存后可能出现<b>INACCESSIBLE_BOOT_DEVICE</b>蓝屏——所需驱动不会被加载。':'SATA模式已改回AHCI。'; }
       else S[k]=S[k]?0:1;
       drawB();
     }
     function diff(){var d=[];['csm','sb','tpm','xmp','vt','fast','sata'].forEach(function(k){if(S[k]!==saved[k])d.push(k);});if(S.boot.join()!==saved.boot.join())d.push('boot');return d;}
     function save(){
       var d=diff(); saved=JSON.parse(JSON.stringify(S));
-      var msg=':ik-saqlash: Saqlandi, qayta yuklanmoqda… ('+d.length+' ta o‘zgarish)<br>';
+      var msg=':ik-saqlash: 已保存，正在重启……（'+d.length+' 项更改）<br>';
       M.forEach(function(m,i){if(m.ok(S))done[i]=1;});
-      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — bajarildi!';
+      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b>——已完成！';
       else msg+=':ik-xato: <b>'+M[mis].t+'</b>——尚未完成。请重新阅读任务要求。';
-      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Yuklanish: Windows logosi → INACCESSIBLE_BOOT_DEVICE. SATA ni AHCI ga qaytaring!';
-      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: Kompyuter avval tarmoqdan yuklanishga urinadi («PXE-E61…») — sekin yuklanish.';
-      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: Birinchi qurilma — ma’lumotlar diski, unda yuklovchi yo‘q: firmware keyingisiga o‘tadi yoki «Reboot and Select proper Boot device» deydi.';
-      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Fleshkadan yuklanish boshlandi: «Press any key to boot from USB…». O‘rnatib bo‘lgach, tartibni qaytarishni yoki fleshkani sug‘urishni unutmang!';
-      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: Barcha 4 topshiriq bajarildi — siz UEFI ustasisiz!';
+      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: 启动：Windows徽标 → INACCESSIBLE_BOOT_DEVICE。请把SATA改回AHCI！';
+      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: 电脑先尝试从网络启动（“PXE-E61…”）——启动缓慢。';
+      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: 第一启动设备是没有引导程序的数据盘：固件会转到下一个设备，或提示“Reboot and Select proper Boot device”。';
+      else if(S.boot[0]==='usb') msg+='<br>:ik-info: 已开始从U盘启动：“Press any key to boot from USB…”。安装完成后别忘了恢复启动顺序或拔掉U盘！';
+      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: 4个任务全部完成——你是UEFI高手！';
       res.innerHTML=msg; drawM(); drawB();
     }
     function tick(){var d=new Date(),t=d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU').slice(0,5);var a=w.querySelector('.m10-clock');if(a)a.textContent=t;var b=w.querySelector('.m10-clock2');if(b)b.textContent=t;}
-    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Topshiriq: '+M[0].d;
+    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: 任务： '+M[0].d;
   })();
   </script>
 
@@ -885,25 +885,25 @@ C:\&gt; shutdown /r /fw /t 0</div>
   <script>
   (function(){
     var w=document.getElementById('m10-flow'); if(!w) return;
-    var ST=[['Quvvat','PSU, tugma'],['POST','CPU、RAM、GPU'],['Firmware','qurilma tanlash'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Kirish','profil, xizmatlar']];
+    var ST=[['电源','电源（PSU）、开机键'],['POST','CPU、RAM、GPU'],['Firmware','选择启动设备'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['开场','用户配置文件、服务']];
     var P=[{s:'按下按钮后毫无反应——没有指示灯，风扇也不转',k:0,c:['墙壁插座、插线板和电源背面的开关','24针接口和前面板PWR_SW连接','电源回形针测试或电源测试仪（第7讲座）']},
-           {s:'Ventilyatorlar aylanadi, ekran qora; signal kodlari yoki Debug LED (CPU/DRAM/VGA) yonib turadi',k:1,c:['在主板手册中查明蜂鸣声或指示灯的含义','DRAM — modullarni qayta o‘rnating, bittadan sinang; VGA — videokarta va monitor kabeli','CPU — EPS12V kabeli; yangi protsessor bo‘lsa — BIOS versiyasi','如果最近改过XMP/电压——清除CMOS']},
+           {s:'风扇转动、黑屏；有蜂鸣代码或Debug LED（CPU/DRAM/VGA）常亮',k:1,c:['在主板手册中查明蜂鸣声或指示灯的含义','DRAM——重新插拔内存条，逐条测试；VGA——显卡和显示器线缆','CPU——EPS12V供电线；若是新处理器，检查BIOS版本','如果最近改过XMP/电压——清除CMOS']},
            {s:'“CMOS checksum error”，日期和时间每次都恢复到旧值',k:1,c:['主板电池（通常为CR2032）没电了——更换','然后重新设置日期、时间和所需的设置','如果问题仍然存在——清除CMOS并载入优化默认设置']},
-           {s:'“Reboot and Select proper Boot device”或“No bootable device”',k:2,c:['UEFI da disk umuman ko‘rinayaptimi? Ko‘rinmasa — kabel, M.2 o‘rnatilishi, disk nosozligi (6-ma’ruza)','启动顺序中正确的磁盘（Windows Boot Manager）是否排在第一位？','CSM/Legacy和UEFI模式是否与磁盘上操作系统的模式一致（MBR——Legacy，GPT——UEFI）？','如果插着U盘，有时它会一直排在第一位——试着把它拔掉']},
-           {s:'“Secure Boot Violation”或“Invalid signature detected”',k:2,c:['正在启动的引导程序未签名，或不在密钥数据库中','使用来自可信来源、带签名的安装工具','Zarurat bo‘lsa va xavfsiz ekaniga ishonch bo‘lsa — Secure Boot ni vaqtincha o‘chirish; keyin qayta yoqish','如果密钥已损坏——在Security分区恢复默认密钥']},
-           {s:'“BOOTMGR is missing”、“An operating system wasn’t found”或BCD错误（0xc000000f）',k:3,c:['从Windows安装U盘启动，“修复计算机” → Startup Repair','命令提示符：bootrec /scanos、bootrec /rebuildbcd','UEFI da ESP ni qayta yaratish: bcdboot C:\\Windows /f UEFI','在Legacy中：bootrec /fixmbr和/fixboot']},
-           {s:'Windows徽标之后出现INACCESSIBLE_BOOT_DEVICE蓝屏',k:4,c:['最近是否在UEFI中更改过SATA模式（AHCI ↔ RAID）？改回去','磁盘控制器驱动或更新问题——Safe Mode、系统还原点','Diskning S.M.A.R.T. holatini tekshiring']},
-           {s:'无限循环的“Automatic Repair”/“Preparing Automatic Repair”',k:4,c:['高级选项 → Startup Repair，然后Safe Mode','卸载最近的更新或驱动，使用系统还原点','Buyruqlar satri: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','检查磁盘健康状况（第6讲座）']},
+           {s:'“Reboot and Select proper Boot device”或“No bootable device”',k:2,c:['UEFI里能看到硬盘吗？看不到则查线缆、M.2安装、硬盘故障（第6讲）','启动顺序中正确的磁盘（Windows Boot Manager）是否排在第一位？','CSM/Legacy和UEFI模式是否与磁盘上操作系统的模式一致（MBR——Legacy，GPT——UEFI）？','如果插着U盘，有时它会一直排在第一位——试着把它拔掉']},
+           {s:'“Secure Boot Violation”或“Invalid signature detected”',k:2,c:['正在启动的引导程序未签名，或不在密钥数据库中','使用来自可信来源、带签名的安装工具','如有必要且确认安全，可暂时关闭Secure Boot；之后重新开启','如果密钥已损坏——在Security分区恢复默认密钥']},
+           {s:'“BOOTMGR is missing”、“An operating system wasn’t found”或BCD错误（0xc000000f）',k:3,c:['从Windows安装U盘启动，“修复计算机” → Startup Repair','命令提示符：bootrec /scanos、bootrec /rebuildbcd','在UEFI下重建ESP：bcdboot C:\\Windows /f UEFI','在Legacy中：bootrec /fixmbr和/fixboot']},
+           {s:'Windows徽标之后出现INACCESSIBLE_BOOT_DEVICE蓝屏',k:4,c:['最近是否在UEFI中更改过SATA模式（AHCI ↔ RAID）？改回去','磁盘控制器驱动或更新问题——Safe Mode、系统还原点','检查硬盘的S.M.A.R.T.状态']},
+           {s:'无限循环的“Automatic Repair”/“Preparing Automatic Repair”',k:4,c:['高级选项 → Startup Repair，然后Safe Mode','卸载最近的更新或驱动，使用系统还原点','命令提示符：chkdsk C: /f、sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','检查磁盘健康状况（第6讲座）']},
            {s:'Windows能启动，但登录后出现黑屏或配置文件错误',k:5,c:['这不是固件问题——属于操作系统层面（第11和12讲座）','Safe Mode、重新安装显卡驱动、新建用户配置文件','扫描恶意软件（实验课16）']}];
     var sel=w.querySelector('.m10-sel'), ch=w.querySelector('.m10-ch'), o=w.querySelector('.m10-o');
-    sel.innerHTML='<option value="">— belgini tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
+    sel.innerHTML='<option value="">— 请选择症状 —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
     ch.innerHTML=ST.map(function(s,i){return '<div class="m10-st"><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'</div>';}).join('');
     function f(){
       var v=sel.value, sts=ch.querySelectorAll('.m10-st');
       if(v===''){sts.forEach(function(d){d.className='m10-st';});o.innerHTML='选择症状：启动链中成功通过的阶段显示为绿色，“掉链子”的阶段显示为红色。';return;}
       var p=P[+v];
       sts.forEach(function(d,i){d.className='m10-st '+(i<p.k?'ok':(i===p.k?'bad':'no'));});
-      o.innerHTML='<b>:ik-qidiruv: Muammo bosqichi: '+ST[p.k][0]+'</b>——之前的阶段已成功通过，因此无需再检查。<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
+      o.innerHTML='<b>:ik-qidiruv: 问题所在阶段： '+ST[p.k][0]+'</b>——之前的阶段已成功通过，因此无需再检查。<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
     }
     sel.addEventListener('change',f); f();
   })();
@@ -955,9 +955,9 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   <p>注意：在恢复环境中，盘符可能不同——用<code>dir C:\</code>、<code>dir D:\</code>检查Windows文件夹在哪个磁盘上。运行<code>mbr2gpt</code>之前，先做备份并暂停BitLocker。</p>
 
   <div class="w-trials" data-title="预测一下：技术员会怎么做？"><script type="application/json">
-  [{"t":"启用XMP后黑屏","task":"<p>用户在UEFI中启用了XMP，还“稍微”提高了电压。现在计算机能通电，但没有图像，Debug LED停在DRAM上。</p>","predict":{"q":"最快且最安全的解决办法是什么？","o":["更换主板","清除CMOS并以默认设置重新启动","重新安装Windows","Videokartani almashtirish"],"a":1},"result":"清除了CMOS，计算机以默认频率启动。随后只启用XMP（不改电压），并用MemTest86检查。","why":"Noto‘g‘ri xotira sozlamalari POST ni to‘xtatadi; CMOS ni tozalash ularni zavod holatiga qaytaradi."},
-   {"t":"旧的Windows 10，升级到Windows 11","task":"<p>计算机处于“Legacy”模式，磁盘为MBR，已安装Windows 10。Windows 11提示“没有Secure Boot”。他们关闭了CSM并开启了Secure Boot——现在提示“No bootable device”。</p>","predict":{"q":"正确的顺序应该是怎样的？","o":["先用mbr2gpt把磁盘转换为GPT，再关闭CSM并开启Secure Boot","Diskni formatlash","关闭TPM","把BIOS回退到旧版本"],"a":0},"result":"CSM qayta yoqildi, Windows yuklandi; zaxira olindi, mbr2gpt /convert bajarildi, so‘ng CSM o‘chirildi va Secure Boot yoqildi — Windows UEFI rejimida yuklandi.","why":"UEFI模式从GPT磁盘上的ESP启动。MBR磁盘上没有ESP——所以固件找不到引导程序。"},
-   {"t":"每天都是2009年","task":"<p>教研室那台旧计算机每次开机都显示2009年，浏览器还以“不安全”为由打不开网站。</p>","predict":{"q":"原因和解决办法？","o":["病毒——安装杀毒软件","主板电池没电了——更换CR2032","网速慢——给运营商打电话","Monitor eskirgan"],"a":1},"result":"更换了电池，校正了时间，网站能打开了。","why":"错误的日期会让证书显示为“已过期/尚未生效”——HTTPS无法工作。根源在于RTC电池。"}]
+  [{"t":"启用XMP后黑屏","task":"<p>用户在UEFI中启用了XMP，还“稍微”提高了电压。现在计算机能通电，但没有图像，Debug LED停在DRAM上。</p>","predict":{"q":"最快且最安全的解决办法是什么？","o":["更换主板","清除CMOS并以默认设置重新启动","重新安装Windows","更换显卡"],"a":1},"result":"清除了CMOS，计算机以默认频率启动。随后只启用XMP（不改电压），并用MemTest86检查。","why":"错误的内存设置会使POST中断；清除CMOS可恢复出厂状态。"},
+   {"t":"旧的Windows 10，升级到Windows 11","task":"<p>计算机处于“Legacy”模式，磁盘为MBR，已安装Windows 10。Windows 11提示“没有Secure Boot”。他们关闭了CSM并开启了Secure Boot——现在提示“No bootable device”。</p>","predict":{"q":"正确的顺序应该是怎样的？","o":["先用mbr2gpt把磁盘转换为GPT，再关闭CSM并开启Secure Boot","格式化磁盘","关闭TPM","把BIOS回退到旧版本"],"a":0},"result":"重新启用CSM后Windows启动成功；做了备份并执行mbr2gpt /convert，然后关闭CSM、开启Secure Boot——Windows以UEFI模式启动。","why":"UEFI模式从GPT磁盘上的ESP启动。MBR磁盘上没有ESP——所以固件找不到引导程序。"},
+   {"t":"每天都是2009年","task":"<p>教研室那台旧计算机每次开机都显示2009年，浏览器还以“不安全”为由打不开网站。</p>","predict":{"q":"原因和解决办法？","o":["病毒——安装杀毒软件","主板电池没电了——更换CR2032","网速慢——给运营商打电话","显示器过时"],"a":1},"result":"更换了电池，校正了时间，网站能打开了。","why":"错误的日期会让证书显示为“已过期/尚未生效”——HTTPS无法工作。根源在于RTC电池。"}]
   </script></div>
 
   <div class="w-order" data-title="“No bootable device”——检查顺序" data-desc="请按从最简单、最安全到较复杂的顺序排列。"><script type="application/json">
@@ -998,21 +998,21 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
     <div><span class="e">:ik-qulf:</span><b>银行和政府机关</b>Secure Boot + TPM + BitLocker——即使笔记本被盗，里面的数据也受到保护。</div>
   </div>
   <div class="w-match" data-title="信息 → 启动链中的阶段"><script type="application/json">
-  [["毫无反应","Quvvat"],["DRAM的Debug LED常亮","POST"],["Reboot and Select proper Boot device","固件：选择设备"],["BOOTMGR is missing","Yuklovchi"],["INACCESSIBLE_BOOT_DEVICE","操作系统内核和驱动"],["CMOS checksum error","电池、固件设置"]]
+  [["毫无反应","电源"],["DRAM的Debug LED常亮","POST"],["Reboot and Select proper Boot device","固件：选择设备"],["BOOTMGR is missing","引导加载程序"],["INACCESSIBLE_BOOT_DEVICE","操作系统内核和驱动"],["CMOS checksum error","电池、固件设置"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
-  [{"q":"BIOS/UEFI代码存储在哪里？","o":["主板上的SPI闪存芯片中","硬盘的第一个扇区中","Operativ xotirada","Protsessor keshida"],"a":0,"e":"闪存断电后仍能保存数据，并且可以重写。"},
-   {"q":"主板上纽扣电池的主要作用是什么？","o":["保存实时时钟和部分设置","Protsessorni ta’minlash","断电时维持计算机运行","为USB设备充电"],"a":0,"e":"RTC和（旧主板上的）CMOS设置。"},
-   {"q":"MBR方案（512字节扇区）有什么限制？","o":["2 TiB和4个主分区","128 GB和2个分区","16 TiB和128个分区","Cheklovi yo‘q"],"a":0,"e":"32位扇区地址：2³² × 512字节。"},
-   {"q":"在UEFI系统中，Windows引导程序位于哪里？","o":["ESP bo‘limidagi \\EFI\\Microsoft\\Boot\\bootmgfw.efi","在磁盘 0 号扇区的 446 字节中","C:\\Windows\\System32 da","NVRAM ichida"],"a":0,"e":"NVRAM中只保存启动项（要运行哪个文件）。"},
-   {"q":"Secure Boot验证什么？","o":["引导程序和固件驱动的数字签名","Disk hajmini","Xotira chastotasini","Internet ulanishini"],"a":0,"e":"只有用受信任密钥签名的才允许运行。"},
+  [{"q":"BIOS/UEFI代码存储在哪里？","o":["主板上的SPI闪存芯片中","硬盘的第一个扇区中","在内存中","在处理器缓存中"],"a":0,"e":"闪存断电后仍能保存数据，并且可以重写。"},
+   {"q":"主板上纽扣电池的主要作用是什么？","o":["保存实时时钟和部分设置","为处理器供电","断电时维持计算机运行","为USB设备充电"],"a":0,"e":"RTC和（旧主板上的）CMOS设置。"},
+   {"q":"MBR方案（512字节扇区）有什么限制？","o":["2 TiB和4个主分区","128 GB和2个分区","16 TiB和128个分区","没有限制"],"a":0,"e":"32位扇区地址：2³² × 512字节。"},
+   {"q":"在UEFI系统中，Windows引导程序位于哪里？","o":["ESP分区中的\\EFI\\Microsoft\\Boot\\bootmgfw.efi","在磁盘 0 号扇区的 446 字节中","C:\\Windows\\System32 da","在 NVRAM 中"],"a":0,"e":"NVRAM中只保存启动项（要运行哪个文件）。"},
+   {"q":"Secure Boot验证什么？","o":["引导程序和固件驱动的数字签名","磁盘容量","内存频率","互联网连接"],"a":0,"e":"只有用受信任密钥签名的才允许运行。"},
    {"q":"为什么开启CSM时通常无法启用Secure Boot？","o":["Secure Boot只能在纯UEFI模式下工作","CSM会关闭TPM","CSM占用内存","二者是同一回事"],"a":0,"e":"Legacy模拟会绕过签名验证。"},
-   {"q":"Windows安装后，SATA模式从AHCI改成了RAID。可能的结果是什么？","o":["INACCESSIBLE_BOOT_DEVICE蓝屏","速度提高一倍","什么都不会改变","Monitor o‘chadi"],"a":0,"e":"Windows不会加载新控制器的驱动。"},
-   {"q":"XMP设置错误后无法通过POST。最安全的第一步是什么？","o":["清除CMOS","更新BIOS","Diskni formatlash","Protsessorni almashtirish"],"a":0,"e":"设置恢复到出厂状态。"},
+   {"q":"Windows安装后，SATA模式从AHCI改成了RAID。可能的结果是什么？","o":["INACCESSIBLE_BOOT_DEVICE蓝屏","速度提高一倍","什么都不会改变","显示器关闭"],"a":0,"e":"Windows不会加载新控制器的驱动。"},
+   {"q":"XMP设置错误后无法通过POST。最安全的第一步是什么？","o":["清除CMOS","更新BIOS","格式化磁盘","更换处理器"],"a":0,"e":"设置恢复到出厂状态。"},
    {"q":"在UEFI系统中，哪条命令会把损坏的引导文件重新写入ESP？","o":["bcdboot C:\\Windows /f UEFI","bootrec /fixmbr","chkdsk /r","ipconfig /renew"],"a":0,"e":"bcdboot会从Windows文件夹复制引导文件并创建BCD。"},
    {"q":"更新BIOS时禁止哪种操作？","o":["更新过程中关闭计算机","从官网获取与确切型号对应的文件","使用UPS","阅读更新说明（release notes）"],"a":0,"e":"中断可能会损坏主板。"}]
   </script></div>
@@ -1241,7 +1241,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1255,7 +1255,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1276,7 +1276,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

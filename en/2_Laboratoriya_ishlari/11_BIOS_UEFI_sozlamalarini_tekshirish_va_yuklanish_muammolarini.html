@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"BIOS (Basic Input/Output System) is used","d":"The firmware on the motherboard checks for devices when a computer is powered up and runs an operating system installer."},
-   {"t":"UEFI","d":"The modern successor to the BIOS: graphical user interface, mouse, GPT disks larger than 2 TB, Secure Boot, faster loading."},
-   {"t":"POST (Power-On Self-Test) is used","d":"Self-checking on a fault: processor, memory, video card. signal (beep) code or motherboard debug lights if there is an error."},
-   {"t":"CMOS / NVRAM and CR2032","d":"A memory where settings are stored. The Tangasimon CR2032 stores the battery clock and (on some motherboards) its settings. It will drop date-time every time it sits down."},
-   {"t":"Boot order","d":"The firmware will search for the installer from which devices and in what order. The Boot Menu allows you to select a boot menu without changing the order."},
-   {"t":"CSM (compatibility support module)","d":"Legacy mode for the old BIOS inside UEFI. Secure Boot won't work if it is disabled."},
-   {"t":"Secure Boot","d":"UEFI protection that only activates digitally signed uploaders."},
-   {"t":"TPM 2.0 (fTPM / PTT)","d":"A security module that stores cryptographic keys. software-based on modern processors: fTPM in AMD, PTT in Intel. required for BitLocker and Windows 11."},
-   {"t":"XMP / EXPO","d":"High-speed RAM profiles (Intel XMP, AMD EXPO). Memory will run at a standard frequency unless it is lost."},
-   {"t":"GPT and EFI system partition (ESP)","d":"GPT is a modern partition table for UEFI. ESP is a FAT32 subpartition that holds bootable files (such as Windows Boot Manager)."}
+   {"t":"BIOS (Basic Input/Output System)","d":"Firmware on the motherboard: when the computer is switched on it checks the devices and starts the operating system loader. An old, 16-bit tradition."},
+   {"t":"UEFI","d":"The modern replacement for BIOS: graphical interface, mouse, GPT disks over 2 TB, Secure Boot, faster startup. It is often still called “BIOS” out of habit."},
+   {"t":"POST (Power-On Self-Test)","d":"The self-test at power-on: processor, memory, graphics card. On error — a beep code or the debug LEDs on the motherboard."},
+   {"t":"CMOS / NVRAM and CR2032","d":"The memory where settings are stored. A CR2032 coin battery keeps the clock and (on some boards) the settings. If it runs down, the date and time are lost every time."},
+   {"t":"Boot order","d":"Which devices the firmware searches for a loader and in what order. The one-time Boot Menu lets you choose without changing the order."},
+   {"t":"CSM (Compatibility Support Module)","d":"The “old BIOS compatibility” mode inside UEFI (Legacy). If enabled, Secure Boot does not work."},
+   {"t":"Secure Boot","d":"A UEFI protection that runs only digitally signed loaders. It counters malware at boot stage (bootkits). One of the Windows 11 requirements."},
+   {"t":"TPM 2.0 (fTPM / PTT)","d":"A security module that stores cryptographic keys. On modern processors it exists in firmware form: fTPM on AMD, PTT on Intel. Needed for BitLocker and Windows 11."},
+   {"t":"XMP / EXPO","d":"Fast RAM profiles (Intel XMP, AMD EXPO). If not enabled, memory runs at the standard (lower) frequency."},
+   {"t":"GPT and the EFI system partition (ESP)","d":"GPT is the modern partition table for UEFI. The ESP is a small FAT32 partition holding the boot files (for example, Windows Boot Manager)."}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <p><b>Quick boot diagnosis:</b> if not even the motherboard maker's logo appears on screen, the problem is before the end of POST (power, processor, memory, graphics card; look at the beep codes and debug lights, whose meaning is given in the motherboard manual). If the logo appears and the error comes after it, the problem is at the boot device, bootloader or OS stage.</p>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"You can also enable Secure Boot when CSM is enabled.","a":false,"e":"Secure Boot faqat sof UEFI rejimida ishlaydi; avval CSM o‘chiriladi."},
-   {"s":"If every time you turn on your computer, the date goes back to 2020, then you need to replace the CMOS battery.","a":true,"e":"The CR2032 does not store the clock and (on some boards) settings when the battery is charged."},
-   {"s":"The Boot Menu permanently changes the order of loading.","a":false,"e":"Boot Menu faqat shu safar uchun tanlaydi; doimiy tartib BIOS/UEFI’dagi Boot bo‘limida."},
-   {"s":"If XMP/EXPO is not enabled, RAM may run slower than the speed in the passport.","a":true,"e":"Standart (JEDEC) rejimda xotira konservativ chastotada ishlaydi; profil yoqilganda e’lon qilingan tezlikka chiqadi."}]
+  [{"s":"Secure Boot can be enabled even with CSM enabled.","a":false,"e":"Secure Boot works only in pure UEFI mode; CSM is disabled first."},
+   {"s":"If the date reverts to 2020 every time the computer is switched on, the CMOS battery should be replaced.","a":true,"e":"The CR2032 battery is flat — the clock and (on some boards) settings are not retained."},
+   {"s":"The one-time Boot Menu changes the boot order permanently.","a":false,"e":"Boot Menu selects for this time only; the permanent order is in the Boot section of BIOS/UEFI."},
+   {"s":"If XMP/EXPO is not enabled, RAM may run below its rated speed.","a":true,"e":"In the standard (JEDEC) mode memory runs at a conservative frequency; with the profile enabled it reaches the advertised speed."}]
   </script></div>
 </section>
 
@@ -806,28 +806,28 @@ TpmPresent TpmReady
     var w=document.getElementById('a11-bios'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var SC=[
-      {dev:['Windows Boot Manager (NVMe SSD) is also available .','UEFI: USB flash drive (Windows 11 is installed)','UEFI: Network (PXE IPv4) is used'],
+      {dev:['Windows Boot Manager (NVMe SSD)','UEFI: USB flash drive (Windows 11 installer)','UEFI: Network (PXE IPv4)'],
        init:{date:'2026-11-28',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Disabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['usb','USB flash drive Boot Option #1',function(s){return s.boot[0]===1;}],
-          ['xmp','XMP/EXPO Profile 1 (RAM is 6000 MT/s)',function(s){return s.xmp==='Profile 1';}],
-          ['sb','Secure Boot Enabled (for this CSM is disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+       t:[['usb','USB flash drive — Boot Option #1',function(s){return s.boot[0]===1;}],
+          ['xmp','XMP/EXPO — Profile 1 (RAM 6000 MT/s)',function(s){return s.xmp==='Profile 1';}],
+          ['sb','Secure Boot — Enabled (requires CSM — Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
           ['tpm','fTPM/PTT — Enabled (TPM 2.0)',function(s){return s.ftpm==='Enabled';}]]},
-      {dev:['SATA: new SSD with 1 TB (empty)','Windows Boot Manager (NVMe SSD) is also available .','UEFI: Network (PXE IPv4) is used'],
+      {dev:['SATA: new SSD 1 TB (empty)','Windows Boot Manager (NVMe SSD)','UEFI: Network (PXE IPv4)'],
        init:{date:'2020-01-01',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Enabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['wbm','Windows Boot Manager Boot Option # 1 (also known as',function(s){return s.boot[0]===1;}],
-          ['date','Date corrected to current year (2026)',function(s){return s.date.slice(0,4)==='2026';}],
-          ['sb','Secure Boot has been enabled (CSM Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
-          ['boot','Windows loaded without errors (correct loader and correct time)',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
+       t:[['wbm','Windows Boot Manager — Boot Option #1',function(s){return s.boot[0]===1;}],
+          ['date','Date corrected to the current year (2026)',function(s){return s.date.slice(0,4)==='2026';}],
+          ['sb','Secure Boot re-enabled (CSM — Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+          ['boot','Windows booted without errors (correct loader and correct time)',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
     ];
-    var HELP={date:'System date. CMOS will return to the factory date every time the battery is dead certificates and updates give errors.',
-      xmp:'RAM speed profile. Disabled standard frequency. Profile 1 is the declared rate written in module 1.',
-      svm:'Processor virtualization (AMD SVM / Intel VT-x) is required for virtual machines and WSL2.',
-      ftpm:'Protsessor ichidagi dasturiy TPM 2.0 (AMD fTPM / Intel PTT). Windows 11 va BitLocker uchun.',
-      sata:'SATA controller mode. AHCI is the standard for mainframe PCs. Changing the mode in an installed Windows may cause it not to load.',
-      fast:'Fast Boot shortens POST. BIOS sign-in button may not be recognized when booted Sign in from Windows',
-      csm:'Compatibility Support Module old BIOS mode. Secure Boot won\'t be enabled if enabled. Disabled for modern Windows.',
-      sb:'Launches only signed up uploaders. Requirement: CSM Disabled',
-      b0:'The firmware searches for the installer in this order.'};
+    var HELP={date:'System date. If the CMOS battery is flat, it returns to the factory date each time — certificates and updates give errors.',
+      xmp:'Fast RAM profile. Disabled — standard frequency. Profile 1 — the advertised speed stored in the module.',
+      svm:'Processor virtualisation (AMD SVM / Intel VT-x). Needed for virtual machines and WSL2.',
+      ftpm:'The firmware TPM 2.0 inside the processor (AMD fTPM / Intel PTT). For Windows 11 and BitLocker.',
+      sata:'SATA controller mode. AHCI is the standard for ordinary computers. Changing the mode on an installed Windows may stop it from booting.',
+      fast:'Fast Boot shortens POST. When enabled, the BIOS entry key may not be “caught” — enter from Windows.',
+      csm:'Compatibility Support Module — the old BIOS mode. If Enabled, Secure Boot cannot be turned on. Disabled for modern Windows.',
+      sb:'Runs only signed loaders. Requirement: CSM — Disabled.',
+      b0:'The firmware searches for a loader in this order. Moving a device to another position swaps them.'};
     var TABS=['Main','Ai Tweaker','Advanced','Boot','Security','Save & Exit'], tab=0, scn=0, st, saved, done={};
     function clone(o){ return JSON.parse(JSON.stringify(o)); }
     function reset(){ var sc=SC[scn]; st=clone(sc.init); saved=clone(sc.init); done={}; tasks(); $('.a11-msg').className='a11-msg'; $('.a11-out').className='a11-out'; render(); }
@@ -836,15 +836,15 @@ TpmPresent TpmReady
     function row(lbl,val,key){ return '<div class="a11-row'+(key?'':' ro')+'"'+(key?' data-h="'+key+'"':'')+'><span>'+lbl+'</span><span class="v">'+val+'</span></div>'; }
     function render(){
       var tb=''; TABS.forEach(function(t,i){ tb+='<button type="button" data-t="'+i+'" class="'+(i===tab?'cur':'')+'">'+t+'</button>'; }); $('.a11-tabs').innerHTML=tb;
-      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS: namuna';
+      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS: sample';
       var h='', dev=SC[scn].dev, mem=saved.xmp==='Profile 1'?'6000':'4800';
-      if(tab===0){ h+=row('BIOS Information','o‘quv modeli')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">Sana</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
-      if(tab===1){ h+=row('The target DRAM frequency',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('Memory Profile (XMP or EXPO)',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU Core Ratio','Auto')+row('CPU Core Voltage','Auto (tegmang!)'); }
-      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('SVM mode / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
+      if(tab===0){ h+=row('BIOS Information','training model')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">Date</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
+      if(tab===1){ h+=row('Target DRAM Frequency',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('Memory Profile (XMP/EXPO)',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU Core Ratio','Auto')+row('CPU Core Voltage','Auto (leave it!)'); }
+      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('SVM Mode / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
       if(tab===3){ h+=row('Fast Boot',sel('fast',['Disabled','Enabled']),'fast')+row('CSM (Legacy)',sel('csm',['Disabled','Enabled']),'csm')+'<div class="a11-sub">Boot Option Priorities</div>';
         for(var i=0;i<3;i++){ h+='<div class="a11-row" data-h="b0"><span>Boot Option #'+(i+1)+'</span><span class="v"><select data-b="'+i+'">'+dev.map(function(d,j){ return '<option value="'+j+'"'+(st.boot[i]===j?' selected':'')+'>'+d+'</option>'; }).join('')+'</select></span></div>'; } }
       if(tab===4){ h+=row('Secure Boot State',saved.sb==='Enabled'&&saved.csm==='Disabled'?'Active':'Not Active')+row('Secure Boot',sel('sb',['Disabled','Enabled']),'sb')+row('Secure Boot Mode','Standard')+row('Administrator Password','Not Installed'); }
-      if(tab===5){ h+='<div class="a11-sub">Use the buttons below</div>'+row('Save Changes and Reset','F10')+row('Discard changes and exit','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">Boot override (only one time)</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
+      if(tab===5){ h+='<div class="a11-sub">Use the buttons below</div>'+row('Save Changes and Reset','F10')+row('Discard Changes and Exit','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">Boot Override (one-time)</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
       $('.a11-list').innerHTML=h;
     }
     function msg(cls,html){ var m=$('.a11-msg'); m.className='a11-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=html; }
@@ -854,30 +854,30 @@ TpmPresent TpmReady
     $('.a11-list').addEventListener('change',function(e){
       var t=e.target, k=t.getAttribute('data-k'), b=t.getAttribute('data-b');
       if(k){ var v=t.value;
-        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> Avval Boot bo‘limida CSM ni o‘chiring.'); return; }
-        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','CSM enabled Secure Boot automatically disabled.'); }
+        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> First disable CSM in the Boot section.'); return; }
+        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','CSM enabled — Secure Boot was automatically disabled.'); }
         if(k==='date'&&!v){ return; }
-        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: O‘rnatilgan Windows’da SATA rejimini o‘zgartirish yuklanmaslikka olib kelishi mumkin. Bu topshiriqda kerak emas.');
+        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: Changing the SATA mode on an installed Windows may stop it from booting. It is not needed in this task.');
         render(); return; }
       if(b!==null){ var i=+b, j=+t.value, old=st.boot.indexOf(j); st.boot[old]=st.boot[i]; st.boot[i]=j; render(); }
     });
     $('.a11-ft').addEventListener('click',function(e){ var bt=e.target.closest('button'); if(!bt) return; var a=bt.getAttribute('data-a');
-      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','Load Defaults: script returned to the default state (not yet saved).'); return; }
-      if(a==='esc'){ st=clone(saved); render(); msg('info','Changes were undone, saved.'); return; }
+      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','Load Defaults: the scenario\'s initial state was restored (not saved yet).'); return; }
+      if(a==='esc'){ st=clone(saved); render(); msg('info','Changes discarded, the saved state remains.'); return; }
       saved=clone(st); var dev=SC[scn].dev, first=dev[st.boot[0]], out=[];
       SC[scn].t.forEach(function(t){ if(t[2](saved)) done[t[0]]=true; else delete done[t[0]]; }); tasks();
-      out.push('Saved It is reloading...','POST: CPU is OK · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' MT/s is OK · VGA','Boot Option #1: '+first);
+      out.push('Saved. Rebooting...','POST: CPU OK · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' MT/s OK · VGA OK','Boot Option #1: '+first);
       if(scn===0){
-        if(st.boot[0]===1) out.push('','Windows Setup is being loaded (from the flash drive)...'); else if(st.boot[0]===0) out.push('','Windows is loaded (not flash drive installer failed to start).'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','Switched to the next device...');
+        if(st.boot[0]===1) out.push('','Loading Windows Setup (from the flash drive)…'); else if(st.boot[0]===0) out.push('','Windows booted (not from the flash drive — the installer did not start).'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','Moved on to the next device…');
       } else {
         if(st.boot[0]===0){ out.push('','Reboot and Select proper Boot device','or Insert Boot Media in selected Boot device and press a key_'); }
         else if(st.boot[0]===2){ out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.'); }
-        else { out.push('','Windows yuklandi.'); if(saved.date.slice(0,4)!=='2026') out.push('Warning: system time is incorrect browser has a certificate error, updates will not work.'); }
+        else { out.push('','Windows has loaded.'); if(saved.date.slice(0,4)!=='2026') out.push('Warning: the system time is wrong — “certificate error” in the browser, updates do not work.'); }
       }
-      out.push('','msinfo32 → BIOS Mode: UEFI is not supported','           Secure Boot State: '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'Compatible TPM cannot be found'));
+      out.push('','msinfo32 → BIOS Mode: UEFI','           Secure Boot State: '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'Compatible TPM cannot be found'));
       var o=$('.a11-out'); o.className='a11-out on'; o.textContent=out.join('\n');
       var n=Object.keys(done).length, all=n===SC[scn].t.length;
-      msg(all?'ok':'warn',all?':ik-kubok: Barcha topshiriqlar bajarildi!':'Saved. Tasks completed: '+n+' / '+SC[scn].t.length+'. Qolganlarini toping.');
+      msg(all?'ok':'warn',all?':ik-kubok: All tasks completed!':'Saved. Tasks completed: '+n+' / '+SC[scn].t.length+'. Find the rest.');
       render();
     });
     $('.a11-scn').addEventListener('change',function(){ scn=+this.value; tab=0; reset(); });
@@ -888,10 +888,10 @@ TpmPresent TpmReady
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Secure Boot without CSM","task":"<p>In the simulator, select Security → Secure Boot → Enabled and CSM is enabled.</p>","predict":{"q":"Nima bo‘ladi?","o":["Yoqiladi","Rejected: you must first delete the CSM","The computer restarts","TPM o‘chadi"],"a":1},"result":"Secure Boot can only be enabled when CSM is disabled.","why":"Secure Boot imzolarni tekshirish UEFI mexanizmi; Legacy rejimida bunday tekshiruv yo‘q.","more":"The menu item may be gray (inactive) on real boards."},
-   {"t":"Empty disk is first","task":"<p>Press F10 without changing anything in the Boss scenario.</p>","predict":{"q":"What appears on the screen?","o":["Windows yuklanadi","Reboot and Select proper Boot device...","Secure Boot Violation","BOOTMGR is missing"],"a":1},"result":"The firmware could not find a loader on the empty SSD.","why":"The first device doesn't have an ESP or .efi loader, and switching to the next one isn't always automatic.","more":"Solution Run the Windows Boot Manager first."},
-   {"t":"XMP and instability","task":"<p>XMP is turned on, but Windows occasionally has BSODs.</p>","predict":{"q":"Birinchi qadam?","o":["Delete XMP and check for stability","Reinstalling Windows","Videokartani almashtirish","Disable the Secure Boot"],"a":0},"result":"When the profile was deleted, the errors disappeared.","why":"The profile is a module manufacturer's warranty, but the CPU memory controller or motherboard may not always hold it steady.","more":"Keyin BIOS yangilanishi yoki pastroq profil bilan qayta sinash mumkin; MemTest86 bilan xotirani tekshirish foydali."},
-   {"t":"Legacy Windows and CSM","task":"<p>msinfo32: BIOS mode <b>The Legacy</b>The wizard deactivated the CSM for Windows 11 and pressed F10.</p>","predict":{"q":"Natija?","o":["Windows loads as usual","Windows cannot be loaded disk does not have MBR, UEFI loader","Secure Boot will start automatically","BIOS is turned off"],"a":1},"result":"Yuklovchi topilmaydi.","why":"On a Windows MBR disk with Legacy installed, without an ESP. Pure UEFI mode cannot load it.","more":"First of all , you need to know what Windows <code>mbr2gpt</code> to transfer the disk to GPT (with a backup!), then delete the CSM."}]
+  [{"t":"Secure Boot with CSM enabled","task":"<p>In the simulator choose Security → Secure Boot → Enabled, with CSM set to Enabled.</p>","predict":{"q":"What happens?","o":["It gets enabled","It is refused: CSM must be disabled first","The computer restarts","TPM switches off"],"a":1},"result":"“Secure Boot can only be enabled when CSM is disabled.”","why":"Secure Boot is a UEFI mechanism for verifying signatures; Legacy mode has no such check.","more":"On real boards the menu item may also be greyed out (inactive)."},
+   {"t":"An empty disk first in line","task":"<p>In the boss scenario press F10 without changing anything.</p>","predict":{"q":"What appears on the screen?","o":["Windows boots","Reboot and Select proper Boot device…","Secure Boot Violation","BOOTMGR is missing"],"a":1},"result":"The firmware found no loader on the empty SSD.","why":"The first device has no ESP or .efi loader, and moving on to the next one is not always automatic either.","more":"The solution is to put Windows Boot Manager first."},
+   {"t":"XMP and instability","task":"<p>XMP was enabled, but Windows now and then crashes with a blue screen (BSOD). This did not happen before.</p>","predict":{"q":"First step?","o":["Disabling XMP and checking stability","Reinstalling Windows","Replace the graphics card","Disabling Secure Boot"],"a":0},"result":"After the profile was disabled, the errors disappeared.","why":"A profile is the module maker's guarantee, but the processor's memory controller or the motherboard cannot always keep it stable.","more":"You can then update the BIOS or retest with a lower profile; checking the memory with MemTest86 is useful."},
+   {"t":"Legacy Windows and CSM","task":"<p>msinfo32: BIOS Mode — <b>Legacy</b>. A technician disabled CSM for Windows 11 and pressed F10.</p>","predict":{"q":"Result?","o":["Windows boots as usual","Windows does not boot — the disk is MBR with no UEFI bootloader","Secure Boot starts working automatically","The BIOS shuts down"],"a":1},"result":"The bootloader is not found.","why":"Legacy-installed Windows is on an MBR disk without an ESP. Pure UEFI mode cannot boot it.","more":"First convert the disk to GPT with the Windows <code>mbr2gpt</code> tool (after making a backup!), then disable CSM."}]
   </script></div>
 </section>
 
@@ -902,25 +902,25 @@ TpmPresent TpmReady
   <div class="card"><h4 style="margin-top:0">1. Simulator: scenario 1</h4><p style="margin:0">Complete the 4 tasks of scenario 1 in the BIOS/UEFI simulator (counter <b>4 / 4 ✓</b>). Add the “msinfo32 / tpm.msc” result shown below to your report.</p></div>
 
   <div class="w-match" data-title="2. Message ↔ cause" data-desc="Match each boot message or symptom with its most likely cause."><script type="application/json">
-  [["Reboot and Select proper Boot device","There is no loader in the order of uploading device or disk not shown first"],["Each time the date returns to January 1 , 2020","The CMOS battery (CR2032) is charged"],["Secure Boot Violation","Launching Secure Boot with an unsigned loader"],["The DRAM debug light on the motherboard is lit","The memory module is incorrectly installed or malfunctioning"],["BOOTMGR is missing","There is no Windows installer on the active partition in Legacy/MBR mode"],["And the logo doesn't come out, and then there's a bunch of laughs.","Problem at the POST stage: CPU, RAM, GPU or power"]]
+  [["Reboot and Select proper Boot device","A device without a bootloader is first in the boot order, or the disk is not detected"],["The date resets to 1 January 2020 every time","The CMOS battery (CR2032) is dead"],["Secure Boot Violation","An unsigned bootloader is being started with Secure Boot enabled"],["The DRAM debug LED on the motherboard is lit","A memory module is seated incorrectly or faulty"],["BOOTMGR is missing","In Legacy/MBR mode there is no Windows bootloader on the active partition"],["Not even the logo appears, the fans spin","A problem at the POST stage: CPU, RAM, GPU or power"]]
   </script></div>
 
   <div class="w-order" data-title="3. One-time boot from a flash drive" data-desc="Put in order the steps for booting from a flash drive without changing the boot order."><script type="application/json">
-  ["Connect the flash drive to a USB port on the back panel","Restarting the computer","Holding down the Boot Menu button (F8/F11/F12/Esc depending on board) on the boot screen","Select a flash drive entry with the prefix UEFI: ... from the list","Checking that the installation or recovery environment on flash drive is loaded"]
+  ["Plug the flash drive into a USB port on the rear panel","Restarting the computer","On the power-on screen, keep pressing the Boot Menu key (F8/F11/F12/Esc — depends on the board)","Select the flash drive entry with the “UEFI: …” prefix from the list","Check that the installer or recovery environment on the flash drive has loaded"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Questions on BIOS/UEFI"><script type="application/json">
-  [{"q":"What is the command to instantly reload UEFI settings from within Windows?","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — keyingi yuklanishda firmware interfeysiga kirish."},
-   {"q":"Which command in PowerShell displays the Secure Boot state?","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Administrator sifatida bajariladi; True — yoqilgan."},
-   {"q":"What file system is the EFI System Partition (ESP) in?","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"UEFI spetsifikatsiyasi FAT asosidagi fayl tizimini talab qiladi; amalda FAT32."},
-   {"q":"What is the name of a software TPM on an AMD platform?","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel’da — PTT (Platform Trust Technology); SVM — AMD virtualizatsiyasi."}]
+  [{"q":"Which command restarts from within Windows straight into the UEFI settings?","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — enter the firmware interface on the next boot."},
+   {"q":"Which command shows the Secure Boot state in PowerShell?","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Run as administrator; True means enabled."},
+   {"q":"Which file system does the EFI system partition (ESP) use?","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"The UEFI specification requires a FAT-based file system; in practice, FAT32."},
+   {"q":"What is the software TPM called on the AMD platform?","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"On Intel it is PTT (Platform Trust Technology); SVM is AMD virtualisation."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. MBR or GPT?" data-desc="The disk size is entered in gigabytes (1 GB = 10⁹ bytes, a whole number). With 512-byte sectors MBR handles at most 2³² × 512 bytes. Calculate this limit in GB (divide by 10⁹, round down to a whole number). If the disk is not larger than that, print “MBR: to‘liq ishlatiladi”, otherwise “MBR: faqat X GB ishlatiladi, Y GB yo‘qoladi”. On the second line always print “GPT: to‘liq ishlatiladi”." data-stdin="4000">
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"chegarada"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"on the boundary"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 chegara = 2**32 * 512 // 10**9
@@ -992,11 +992,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What setting must be cleared before Secure Boot is enabled?","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM — Legacy moslik rejimi; u yoqiq bo‘lsa Secure Boot ishlamaydi."},
-   {"q":"Where does the Windows installer reside in a UEFI system?","o":["In the EFI system partition (ESP) as a .efi file","On the first sector of disk","BIOS mikrosxemasida","RAM’da"],"a":0,"e":"Windows Boot Manager — ESP’dagi bootmgfw.efi."},
-   {"q":"How do you access UEFI if the Del button doesn't work on a computer that has Fast Boot enabled?","o":["Windows → Advanced startup → UEFI firmware settings","Kompyuterni ochib","Clean up CMOS only","Klaviaturani almashtirib"],"a":0,"e":"Or shutdown /r /fw /t 0."},
-   {"q":"Where do you check the RAM speed in Windows after XMP/EXPO is enabled?","o":["Task Manager → Performance → Memory and Speed","Device Manager","Disk Management","Event Viewer"],"a":0,"e":"The CPU-Z Memory Sheet is also compatible (clock × 2)."},
-   {"q":"After adding a new blank disk, Reboot and Select proper Boot device appears.","o":["Prioritize the Windows Boot Manager on UEFI","Reinstalling Windows","Format the new disk","CMOS’ni tozalash"],"a":0,"e":"In the Windows environment, is just a broken loading sequence."}]
+  [{"q":"Which setting must be disabled before enabling Secure Boot?","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM is the Legacy compatibility mode; while it is on, Secure Boot does not work."},
+   {"q":"Where is the Windows bootloader located on a UEFI system?","o":["In the EFI system partition (ESP) as an .efi file","In the first sector of the disk","BIOS mikrosxemasida","In RAM"],"a":0,"e":"Windows Boot Manager is bootmgfw.efi on the ESP."},
+   {"q":"If the Del key does not work on a computer with Fast Boot enabled, how do you get into UEFI?","o":["Windows → Advanced startup → UEFI Firmware Settings","By opening the computer","Only by clearing the CMOS","By replacing the keyboard"],"a":0,"e":"Or with the command shutdown /r /fw /t 0."},
+   {"q":"After enabling XMP/EXPO, where do you check the RAM speed in Windows?","o":["Task Manager → Performance → Memory → Speed","Device Manager","Disk Management","Event Viewer"],"a":0,"e":"The Memory tab in CPU-Z also works (clock × 2)."},
+   {"q":"After adding a new empty disk, “Reboot and Select proper Boot device” appeared. What is the best action?","o":["Put Windows Boot Manager first in UEFI","Reinstalling Windows","Format the new disk","Clear the CMOS"],"a":0,"e":"Windows is still there — only the boot order got disrupted."}]
   </script></div>
 </section>
 
@@ -1018,18 +1018,18 @@ else:
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“The development of BIOS and UEFI technologies”</b> (2 hours). On the topic of your variant, write a 2–3 page analytical report: what problem the technology solves, how it works, its practical importance for a service engineer and how to check it.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Switching from Legacy BIOS to UEFI: reasons and key differences.",
-   "MBR and GPT partition tables: structure, constraints, and the mbr2gpt tool.",
-   "Secure Boot: the hierarchy of keys (PK, KEK, db, dbx) and signature checking.",
-   "TPM 2.0: diskret TPM, fTPM va PTT; BitLocker bilan bog‘liqligi.",
-   "The CSM mode: when to use it and why it's being abandoned in modern computers.",
-   "POST, signal codes and motherboard debug lights: diagnostic use.",
-   "XMP and EXPO profiles: working principle, stability and memory testing.",
-   "Safe updating of BIOS/UEFI: methods (within the UEFI update, recovery functions via USB) and threats.",
-   "UEFI Boot Manager and NVRAM boot logs: in the example of bcdedit and efibootmgr.",
+  ["Moving from Legacy BIOS to UEFI: reasons and main differences.",
+   "MBR and GPT partition tables: structure, limitations, the mbr2gpt tool.",
+   "Secure Boot: the key hierarchy (PK, KEK, db, dbx) and signature verification.",
+   "TPM 2.0: discrete TPM, fTPM and PTT; the link with BitLocker.",
+   "CSM mode: when it is needed and why modern computers are dropping it.",
+   "POST, beep codes and motherboard debug LEDs: use in diagnostics.",
+   "XMP and EXPO profiles: how they work, stability and memory testing.",
+   "Updating BIOS/UEFI safely: methods (the built-in UEFI updater, USB recovery features) and risks.",
+   "The UEFI Boot Manager and boot entries in NVRAM: using bcdedit and efibootmgr as examples.",
    "The difference between Fast Boot and Windows Fast Startup.",
-   "Firmware threats (bootkit, rootkit) and protection against them.",
-   "UEFI features on laptops: passwords, device shutdowns and recovery modes."]
+   "Firmware-level threats (bootkits, rootkits) and protection against them.",
+   "UEFI features on laptops: passwords, disabling devices, recovery modes."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

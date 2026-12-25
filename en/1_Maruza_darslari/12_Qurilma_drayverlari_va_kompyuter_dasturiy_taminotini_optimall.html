@@ -652,12 +652,12 @@ code{color:var(--accent)}
   [
    {"t":"Device driver","d":"A program module that “translates” commands between the OS and one specific device."},
    {"t":"Plug and Play (PnP)","d":"A mechanism by which, when a device is connected, the OS detects it automatically and finds and installs a suitable driver."},
-   {"t":"Hardware ID","d":"Qurilmaning identifikatori, masalan <code>PCI\\VEN_8086&amp;DEV_…</code>: VEN — ishlab chiqaruvchi, DEV — qurilma kodi. Drayver aynan shu bo‘yicha tanlanadi."},
-   {"t":"INF fayl","d":"The “instruction sheet” of a driver package: it states which devices it is for and which files are copied where."},
+   {"t":"Hardware ID","d":"A device identifier, for example <code>PCI\\VEN_8086&amp;DEV_…</code>: VEN is the manufacturer, DEV the device code. The driver is chosen by exactly this."},
+   {"t":"INF file","d":"The “instruction sheet” of a driver package: it states which devices it is for and which files are copied where."},
    {"t":"Digital signature","d":"A signature confirming who a driver came from and that it has not been altered. 64-bit Windows normally does not load unsigned kernel drivers."},
-   {"t":"Device Manager","d":"Qurilmalar dispetcheri (devmgmt.msc): qurilmalar ro‘yxati, holati, xato kodlari va drayver amallari."},
-   {"t":"Avtoyuklanish (startup)","d":"The list of programs that start automatically when the system boots or the user signs in."},
-   {"t":"Xizmat (service)","d":"A program that runs in the background without a user window: updates, the print queue, the network."},
+   {"t":"Device Manager","d":"Device Manager (devmgmt.msc): the list of devices, their status, error codes and driver actions."},
+   {"t":"Startup","d":"The list of programs that start automatically when the system boots or the user signs in."},
+   {"t":"Service","d":"A program that runs in the background without a user window: updates, the print queue, the network."},
    {"t":"Bottleneck","d":"The slowest resource that limits the speed of the whole system: a busy processor, full RAM or a 100% busy disk."},
    {"t":"Clean boot","d":"Starting Windows with only Microsoft services and a minimal startup — in order to find the program that caused the problem."}
   ]
@@ -713,7 +713,7 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Quick check: Topic 12.1"><script type="application/json">
   [{"s":"Most hardware drivers run in kernel mode, so a faulty driver can lead to a blue screen.","a":true,"e":"Code in kernel mode can access the memory of the whole system — an error in it stops the entire OS."},
    {"s":"For a USB flash drive you must always download a driver from the manufacturer’s site.","a":false,"e":"Windows has a generic (class) driver for storage devices."},
-   {"s":"The VEN/VID part of a Hardware ID indicates the manufacturer.","a":true,"e":"VEN (PCI) yoki VID (USB) — vendor kodi; DEV/PID — qurilma kodi."},
+   {"s":"The VEN/VID part of a Hardware ID indicates the manufacturer.","a":true,"e":"VEN (PCI) or VID (USB) is the vendor code; DEV/PID is the device code."},
    {"s":"An INF file is a driver’s installation instruction sheet.","a":true,"e":"It states which devices are supported and which files are written where."}]
   </script></div>
 </section>
@@ -773,29 +773,29 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
     var w=document.getElementById('m12-dec'); if(!w) return;
     var D={
       1:['This device is not configured correctly.','The device is configured incorrectly — usually there is no suitable driver or it is wrong.','Update driver → install the manufacturer’s driver.'],
-      3:['The driver for this device might be corrupted, or your system may be running low on memory or other resources.','The driver is corrupted or the system is short of a resource (memory).','Ochiq dasturlarni yoping, qurilmani o‘chirib (Uninstall) qayta o‘rnating; kerak bo‘lsa RAM ni tekshiring.'],
-      10:['This device cannot start.','The device could not start: the driver is not suitable or outdated, or the device itself is faulty.','Drayverni yangilang yoki orqaga qaytaring; boshqa portga ulang; qurilmani boshqa kompyuterda sinang.'],
-      12:['This device cannot find enough free resources that it can use.','Two devices claim the same resource, or the BIOS has not allocated a resource.','BIOS/UEFI ni yangilang yoki standart sozlamalarga qaytaring; qo‘shimcha kartalarni boshqa slotga o‘tkazing.'],
+      3:['The driver for this device might be corrupted, or your system may be running low on memory or other resources.','The driver is corrupted or the system is short of a resource (memory).','Close open programs, uninstall the device and reinstall it; check the RAM if needed.'],
+      10:['This device cannot start.','The device could not start: the driver is not suitable or outdated, or the device itself is faulty.','Update or roll back the driver; connect to another port; test the device on another computer.'],
+      12:['This device cannot find enough free resources that it can use.','Two devices claim the same resource, or the BIOS has not allocated a resource.','Update BIOS/UEFI or restore default settings; move add-on cards to another slot.'],
       14:['This device cannot work properly until you restart your computer.','A restart is needed for the changes to take effect.','Restart the computer.'],
       18:['Reinstall the drivers for this device.','The driver needs to be reinstalled.','Uninstall device → Scan for hardware changes, or reinstall the driver.'],
-      19:['Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.','The device entry in the registry is damaged (often CD/DVD, USB filter drivers).','Qurilmani o‘chirib qayta aniqlating; muammoli dasturni olib tashlang; tiklash nuqtasidan foydalaning.'],
-      21:['Windows is removing this device.','Qurilma o‘chirilmoqda.','Bir necha soniya kuting, F5 bilan yangilang; saqlanib qolsa — qayta yuklang.'],
+      19:['Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.','The device entry in the registry is damaged (often CD/DVD, USB filter drivers).','Remove the device and let it be detected again; uninstall the problem program; use a restore point.'],
+      21:['Windows is removing this device.','The device is being removed.','Wait a few seconds and refresh with F5; if it persists, restart.'],
       22:['This device is disabled.','The device was switched off manually (Disable).','Click “Enable device” on the device.'],
-      24:['This device is not present, is not working properly, or does not have all its drivers installed.','The device is not connected or is being prepared; the drivers are incomplete.','Ulanishni tekshiring, drayverni yangilang; qurilma uzilgan bo‘lsa — ro‘yxatdan o‘chiring.'],
+      24:['This device is not present, is not working properly, or does not have all its drivers installed.','The device is not connected or is being prepared; the drivers are incomplete.','Check the connection and update the driver; if the device is disconnected, remove it from the list.'],
       28:['The drivers for this device are not installed.','The driver is not installed at all (often after a clean install).','Identify the manufacturer by the Hardware ID and install the official driver.'],
       29:['This device is disabled because the firmware of the device did not give it the required resources.','The device is disabled at the BIOS/UEFI level (for example, onboard audio or network).','Enable the device in the UEFI settings (Onboard Audio/LAN → Enabled).'],
-      31:['This device is not working properly because Windows cannot load the drivers required for this device.','Windows could not load the required driver.','Drayverni o‘chirib, qayta o‘rnating; boshqa versiyani sinang.'],
-      39:['Windows cannot load the device driver for this hardware. The driver may be corrupted or missing.','The driver file is corrupted or missing.','Drayverni qayta o‘rnating; sfc /scannow bilan tizim fayllarini tekshiring.'],
-      43:['Windows has stopped this device because it has reported problems.','The device (or its driver) reported an error. Common with USB and video cards — it can also be a hardware fault.','Drayverni qayta o‘rnating/orqaga qaytaring; boshqa port va kabelni sinang; videokartada quvvat ulanishi va haroratni tekshiring.'],
-      45:['Currently, this hardware device is not connected to the computer.','The device was connected before but is not connected now (in the list of hidden devices).','Qurilmani ulang; kerak bo‘lmasa — ro‘yxatdan o‘chiring.'],
+      31:['This device is not working properly because Windows cannot load the drivers required for this device.','Windows could not load the required driver.','Uninstall and reinstall the driver; try another version.'],
+      39:['Windows cannot load the device driver for this hardware. The driver may be corrupted or missing.','The driver file is corrupted or missing.','Reinstall the driver; check system files with sfc /scannow.'],
+      43:['Windows has stopped this device because it has reported problems.','The device (or its driver) reported an error. Common with USB and video cards — it can also be a hardware fault.','Reinstall or roll back the driver; try another port and cable; for a graphics card, check the power connection and temperature.'],
+      45:['Currently, this hardware device is not connected to the computer.','The device was connected before but is not connected now (in the list of hidden devices).','Connect the device; if it is not needed, remove it from the list.'],
       48:['The software for this device has been blocked from starting because it is known to have problems with Windows.','The driver was blocked because it is known to be incompatible.','Install a new, compatible version from the manufacturer.'],
-      52:['Windows cannot verify the digital signature for the drivers required for this device.','The driver’s digital signature could not be verified (unsigned or altered).','Rasmiy imzolangan drayver o‘rnating; noma’lum manbalardan olingan drayverdan voz keching.']
+      52:['Windows cannot verify the digital signature for the drivers required for this device.','The driver’s digital signature could not be verified (unsigned or altered).','Install an official signed driver; do not use drivers from unknown sources.']
     };
     var out=w.querySelector('.m12-out'), inp=w.querySelector('#m12-code');
     function show(c){
       c=parseInt(c,10); var d=D[c];
-      if(!d){out.innerHTML='<h5>Code '+(isNaN(c)?'?':c)+'</h5>This code is not in the decoder list. The most common ones: '+Object.keys(D).join(', ')+'. Microsoft hujjatlarida barcha kodlar ro‘yxati bor.';return;}
-      out.innerHTML='<h5>Code '+c+'</h5><div class="msg">«'+d[0]+'»</div><p style="margin:4px 0"><b>Ma’nosi:</b> '+d[1]+'</p><p style="margin:4px 0"><b>What the technician does:</b> '+d[2]+'</p>';
+      if(!d){out.innerHTML='<h5>Code '+(isNaN(c)?'?':c)+'</h5>This code is not in the decoder list. The most common ones: '+Object.keys(D).join(', ')+'. Microsoft documentation has the full list of codes.';return;}
+      out.innerHTML='<h5>Code '+c+'</h5><div class="msg">«'+d[0]+'”</div><p style="margin:4px 0"><b>Meaning:</b> '+d[1]+'</p><p style="margin:4px 0"><b>What the technician does:</b> '+d[2]+'</p>';
     }
     w.querySelector('.m12-chips').innerHTML=Object.keys(D).map(function(k){return '<button type="button" data-c="'+k+'">Code '+k+'</button>';}).join('');
     w.querySelectorAll('.m12-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-c');show(inp.value);});});
@@ -803,12 +803,12 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')show(inp.value);});
     show(43);
     var Q=[
-      ['Windows was reinstalled. The Wi-Fi adapter shows up as “Network Controller”, status: Code 28.',['Install the Wi-Fi driver from the manufacturer’s site (by Hardware ID)','Restarting the computer','Adapterni almashtirish'],0],
-      ['The onboard sound card is in the list, status: Code 22. There is no sound.',['Enable the device','BIOS’ni yangilash','Drayverni o‘chirish'],0],
+      ['Windows was reinstalled. The Wi-Fi adapter shows up as “Network Controller”, status: Code 28.',['Install the Wi-Fi driver from the manufacturer’s site (by Hardware ID)','Restarting the computer','Replacing the adapter'],0],
+      ['The onboard sound card is in the list, status: Code 22. There is no sound.',['Enable the device','Update the BIOS','Uninstall the driver'],0],
       ['After a new video driver the GPU: Code 43, the screen is at low resolution. Yesterday everything worked.',['Roll Back Driver — return to the previous version','Nothing can be done about Code 43','Replace the monitor cable'],0],
       ['The onboard network card: Code 29.',['Enable Onboard LAN in the UEFI settings','Reinstalling Windows','Roll the driver back'],0],
       ['A scanner after a “universal” driver from the Internet: Code 52.',['Install an officially signed driver','Turn signature verification off altogether','Disable the device'],0],
-      ['The driver was updated, status: Code 14.',['Restarting the computer','Drayverni o‘chirish','Move the device to another slot'],0]
+      ['The driver was updated, status: Code 14.',['Restarting the computer','Uninstall the driver','Move the device to another slot'],0]
     ];
     var qi=-1, sc=0, tot=0, done=false;
     function nextQ(){
@@ -819,7 +819,7 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
       idx.forEach(function(i){var b=document.createElement('button');b.type='button';b.textContent=q[1][i];b.addEventListener('click',function(){
         if(done) return; done=true; tot++;
         if(i===q[2]){sc++;b.className='ok';b.textContent='✓ '+b.textContent;} else {b.className='no';b.textContent='✕ '+b.textContent;box.querySelectorAll('button')[idx.indexOf(q[2])].className='ok';}
-        w.querySelector('.m12-sc').textContent='Natija: '+sc+' / '+tot;
+        w.querySelector('.m12-sc').textContent='Result: '+sc+' / '+tot;
       });box.appendChild(b);});
     }
     w.querySelector('.m12-next').addEventListener('click',nextQ);
@@ -898,19 +898,19 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
       ['Touchpad / keyboard utility','Laptop manufacturer','l',0.5,20,2],
       ['OneDrive','Microsoft — cloud backup','m',1.5,120,1],
       ['Telegram Desktop','Messenjer','l',0.8,150,1],
-      ['Steam','O‘yin platformasi','h',3.0,250,0],
-      ['Discord','Ovozli chat','h',3.2,300,0],
-      ['Spotify','Musiqa','m',1.8,180,0],
-      ['Torrent-klient','Fayl almashish','m',1.6,90,0],
-      ['Adobe / office updater','Yangilanish tekshiruvchi','m',1.2,60,0],
-      ['Zoom','Video konferensiya','m',1.4,130,0],
-      ['Printer «yordamchisi»','Printer manufacturer','l',0.9,70,0]
+      ['Steam','Gaming platform','h',3.0,250,0],
+      ['Discord','Voice chat','h',3.2,300,0],
+      ['Spotify','Music','m',1.8,180,0],
+      ['Torrent-klient','File sharing','m',1.6,90,0],
+      ['Adobe / office updater','Update checker','m',1.2,60,0],
+      ['Zoom','Video conferencing','m',1.4,130,0],
+      ['Printer “assistant”','Printer manufacturer','l',0.9,70,0]
     ];
     var on=A.map(function(){return true;});
     var body=w.querySelector('.m12-body');
-    var IMP={h:'Yuqori',m:'O‘rta',l:'Past'};
+    var IMP={h:'High',m:'Medium',l:'Low'};
     function draw(){
-      body.innerHTML=A.map(function(a,i){return '<tr><td><b>'+a[0]+'</b></td><td style="color:var(--text-2)">'+a[1]+'</td><td><span class="imp '+a[2]+'">'+IMP[a[2]]+'</span></td><td><button type="button" class="sw'+(on[i]?' on':'')+'" data-i="'+i+'" aria-label="'+a[0]+' avtoyuklanishini almashtirish" aria-pressed="'+on[i]+'"></button></td></tr>';}).join('');
+      body.innerHTML=A.map(function(a,i){return '<tr><td><b>'+a[0]+'</b></td><td style="color:var(--text-2)">'+a[1]+'</td><td><span class="imp '+a[2]+'">'+IMP[a[2]]+'</span></td><td><button type="button" class="sw'+(on[i]?' on':'')+'" data-i="'+i+'" aria-label="'+a[0]+' toggle startup" aria-pressed="'+on[i]+'"></button></td></tr>';}).join('');
       body.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');on[i]=!on[i];draw();});});
       calc();
     }
@@ -936,9 +936,9 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
         if((a[5]===2&&on[i])||(a[5]===0&&!on[i])||a[5]===1) s++;
       });
       var r=':ik-kubok: Ball: '+s+' / '+A.length+'\n';
-      if(bad.length) r+=':ik-xato: Muhim dasturni o‘chirdingiz: '+bad.join(', ')+'. Himoya belgisi va drayver panellari tizim ishlashi uchun kerak.\n';
-      if(left.length) r+=':ik-ogoh: Hali yoqilgan keraksizlar: '+left.join(', ')+'. Ular kerak bo‘lganda qo‘lda ochiladi.\n';
-      if(!bad.length&&!left.length) r+=':ik-ok: A’lo! Muhimlari qoldi, keraksizlari o‘chdi. OneDrive va Telegram — foydalanuvchi xohishiga ko‘ra (ixtiyoriy).\n';
+      if(bad.length) r+=':ik-xato: You disabled an important program: '+bad.join(', ')+'. Himoya belgisi va drayver panellari tizim ishlashi uchun kerak.\n';
+      if(left.length) r+=':ik-ogoh: Unneeded ones still enabled: '+left.join(', ')+'. Ular kerak bo‘lganda qo‘lda ochiladi.\n';
+      if(!bad.length&&!left.length) r+=':ik-ok: Excellent! The important ones remain and the unneeded ones are off. OneDrive and Telegram depend on the user\'s wishes (optional).\n';
       r+='Note: removing a program from startup does not uninstall it — it opens from the Start menu as usual.';
       w.querySelector('.m12-res').textContent=r;
     });
@@ -988,9 +988,9 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
   </figure>
 
   <div class="w-trials" data-title="Predict: where is the bottleneck?"><script type="application/json">
-  [{"t":"100% disk","task":"<p>On a laptop with an HDD, for 10 minutes after power-on Task Manager shows Disk 100%, CPU 15%, Memory 55%.</p>","predict":{"q":"Which is the bottleneck?","o":["Disk","CPU","RAM","Tarmoq"],"a":0},"result":"Disk — the HDD cannot keep up with the many reads and writes at boot.","why":"Eng samarali modernizatsiya — SSD ga o‘tish (15-ma’ruza); vaqtincha — avtoyuklanishni kamaytirish va S.M.A.R.T. holatini tekshirish."},
-   {"t":"Brauzer «yeydi»","task":"<p>On a computer with 8 GB of RAM the browser has 35 tabs open. Memory 94%, the disk is also often active.</p>","predict":{"q":"Why is the disk active too?","o":["Because the RAM is full, the system is writing to the paging file (to the disk)","Disk nosoz","Brauzer virus","Monitor sozlanmagan"],"a":0},"result":"When RAM runs short, the OS pushes rarely used data out to the paging file — disk activity rises and everything slows down.","why":"Solution: reduce the tabs, clean up startup or increase the amount of RAM."},
-   {"t":"It disappears in a clean boot","task":"<p>The computer freezes every 20 minutes. In a clean boot (all third-party services off) there is no problem.</p>","predict":{"q":"What does this mean?","o":["The cause is a third-party program or service","Sabab protsessorda","Sabab monitorda","Windows must be reinstalled immediately"],"a":0},"result":"The hardware and the Windows kernel are “cleared”: the culprit is one of the disabled programs.","why":"Now we turn the services back on by halving, find the exact program and update or remove it."}]
+  [{"t":"100% disk","task":"<p>On a laptop with an HDD, for 10 minutes after power-on Task Manager shows Disk 100%, CPU 15%, Memory 55%.</p>","predict":{"q":"Which is the bottleneck?","o":["Disk","CPU","RAM","Network"],"a":0},"result":"Disk — the HDD cannot keep up with the many reads and writes at boot.","why":"The most effective upgrade is moving to an SSD (Lecture 15); for now, reduce startup programs and check the S.M.A.R.T. status."},
+   {"t":"The browser “eats” it","task":"<p>On a computer with 8 GB of RAM the browser has 35 tabs open. Memory 94%, the disk is also often active.</p>","predict":{"q":"Why is the disk active too?","o":["Because the RAM is full, the system is writing to the paging file (to the disk)","Faulty disk","Browser virus","The monitor is not set up"],"a":0},"result":"When RAM runs short, the OS pushes rarely used data out to the paging file — disk activity rises and everything slows down.","why":"Solution: reduce the tabs, clean up startup or increase the amount of RAM."},
+   {"t":"It disappears in a clean boot","task":"<p>The computer freezes every 20 minutes. In a clean boot (all third-party services off) there is no problem.</p>","predict":{"q":"What does this mean?","o":["The cause is a third-party program or service","The cause is in the processor","The cause is in the monitor","Windows must be reinstalled immediately"],"a":0},"result":"The hardware and the Windows kernel are “cleared”: the culprit is one of the disabled programs.","why":"Now we turn the services back on by halving, find the exact program and update or remove it."}]
   </script></div>
 
   <h3>An algorithm for eliminating software faults</h3>
@@ -1039,26 +1039,26 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Code 22 means the device was switched off manually.","a":true,"e":"The solution is Enable device."},
-   {"s":"A program removed from startup is deleted from the computer entirely.","a":false,"e":"U faqat avtomatik ishga tushmaydi; Start menyusidan odatdagidek ochiladi."},
+   {"s":"A program removed from startup is deleted from the computer entirely.","a":false,"e":"It simply does not start automatically; you can open it from the Start menu as usual."},
    {"s":"When RAM is full, disk activity can rise.","a":true,"e":"The OS pushes data out to the paging file."},
    {"s":"If the problem disappears in safe mode, the cause is often a driver or a third-party program.","a":true,"e":"Safe mode runs with minimal drivers and services."},
-   {"s":"Windows also performs classic defragmentation for an SSD and this raises speed.","a":false,"e":"SSD uchun Windows asosan TRIM yuboradi; klassik defragmentatsiya SSD ga foyda bermaydi."}]
+   {"s":"Windows also performs classic defragmentation for an SSD and this raises speed.","a":false,"e":"For an SSD, Windows mainly sends TRIM; classic defragmentation does not benefit an SSD."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 12"><script type="application/json">
-  [{"q":"What is a device driver?","o":["A program module that turns OS requests into device commands","Qurilmaning kabeli","BIOS sozlamasi","Antivirus turi"],"a":0,"e":"A driver is the translator between the OS and the device."},
-   {"q":"After a clean install the Wi-Fi adapter shows Code 28. What does this mean?","o":["Drayver o‘rnatilmagan","Qurilma o‘chirilgan","A restart is needed","Imzo tasdiqlanmagan"],"a":0,"e":"Code 28 — The drivers for this device are not installed."},
-   {"q":"What does the VEN_10EC part of a Hardware ID mean?","o":["The manufacturer (vendor) code","Drayver versiyasini","Port raqamini","Windows nashrini"],"a":0,"e":"VEN — vendor; masalan, 10EC Realtek’ga tegishli kod."},
+  [{"q":"What is a device driver?","o":["A program module that turns OS requests into device commands","The device's cable","BIOS setting","Antivirus type"],"a":0,"e":"A driver is the translator between the OS and the device."},
+   {"q":"After a clean install the Wi-Fi adapter shows Code 28. What does this mean?","o":["The driver is not installed","The device is switched off","A restart is needed","The signature is not verified"],"a":0,"e":"Code 28 — The drivers for this device are not installed."},
+   {"q":"What does the VEN_10EC part of a Hardware ID mean?","o":["The manufacturer (vendor) code","The driver version","The port number","Windows nashrini"],"a":0,"e":"VEN is the vendor; for example, 10EC is the code belonging to Realtek."},
    {"q":"A problem started after a new driver. Which action in Device Manager fits?","o":["Roll Back Driver","Disable device","Scan for hardware changes","Properties → Events"],"a":0,"e":"Roll Back returns to the previously saved driver."},
-   {"q":"Which statement about Code 43 is correct?","o":["Qurilma xato haqida xabar bergani uchun to‘xtatilgan; drayver yoki apparat sabab bo‘lishi mumkin","Only a restart is needed","The device was switched off manually","Imzo xatosi"],"a":0,"e":"Code 43 — Windows has stopped this device because it has reported problems."},
-   {"q":"What does Windows “Optimize Drives” do for an SSD?","o":["Sends the TRIM command","Performs classic defragmentation","Diskni formatlaydi","Hech narsa"],"a":0,"e":"Windows detects the disk type and performs TRIM for an SSD."},
-   {"q":"In Task Manager the Disk is 100%, CPU and RAM are low. The bottleneck?","o":["Disk","Protsessor","Tarmoq","Videokarta"],"a":0,"e":"The busiest resource is the disk."},
+   {"q":"Which statement about Code 43 is correct?","o":["The device was stopped because it reported an error; the cause may be a driver or hardware","Only a restart is needed","The device was switched off manually","Signature error"],"a":0,"e":"Code 43 — Windows has stopped this device because it has reported problems."},
+   {"q":"What does Windows “Optimize Drives” do for an SSD?","o":["Sends the TRIM command","Performs classic defragmentation","Formats the disk","Nothing"],"a":0,"e":"Windows detects the disk type and performs TRIM for an SSD."},
+   {"q":"In Task Manager the Disk is 100%, CPU and RAM are low. The bottleneck?","o":["Disk","Processor","Network","Graphics card"],"a":0,"e":"The busiest resource is the disk."},
    {"q":"What is a clean boot for?","o":["To find the third-party program/service that caused the problem","To reinstall Windows","To clean the disk","To update the BIOS"],"a":0,"e":"All but the Microsoft services are turned off and the culprit is found by groups."},
-   {"q":"What are the most reliable sources for getting drivers?","o":["Windows Update and the manufacturer’s official site","An archive from an unknown forum","An advertised “driver updater”","Ixtiyoriy torrent"],"a":0,"e":"Official sources provide signed, matching drivers."},
-   {"q":"Roughly how many checks are needed to find the culprit among 16 suspect services by halving?","o":["4–5 ta","16 ta","1 ta","32 ta"],"a":0,"e":"16 → 8 → 4 → 2 → 1: log₂16 = 4 qadam (+ tasdiqlash)."}]
+   {"q":"What are the most reliable sources for getting drivers?","o":["Windows Update and the manufacturer’s official site","An archive from an unknown forum","An advertised “driver updater”","Any torrent"],"a":0,"e":"Official sources provide signed, matching drivers."},
+   {"q":"Roughly how many checks are needed to find the culprit among 16 suspect services by halving?","o":["4–5 ta","16 ta","1 ta","32 ta"],"a":0,"e":"16 → 8 → 4 → 2 → 1: log₂16 = 4 steps (+ confirmation)."}]
   </script></div>
 </section>
 
@@ -1087,7 +1087,7 @@ PS C:\&gt; pnputil /enum-devices /problem      # devices with problems (newer Wi
     <li>Prepare a report for your variant: the problem, the measurement results (HWiNFO, Task Manager), the actions taken, a before/after comparison.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Measure the boot time (with a stopwatch), clean up startup and measure again — a before/after table.","Watch the CPU temperature in HWiNFO at idle and under a 10-minute load, and draw a graph.","Take 5 of the Hardware IDs of the devices in Device Manager and identify the manufacturers by VEN/DEV.","Open 5, 15 and 30 tabs in the browser and measure the RAM usage with HWiNFO/Task Manager.","Find out the video driver version, compare it with the newest version on the manufacturer’s site and justify whether it needs updating.","In Resource Monitor identify and analyse the 5 processes that read/write the most to the disk.","Set up the clean boot mode, compare the system’s behaviour with normal mode, then restore the settings.","Switch between the power modes (power saver, balanced, high performance) and watch the CPU frequency in HWiNFO.","Find out how much space Storage Sense/Disk Cleanup can free (analyse the list before cleaning).","From the output of pnputil /enum-drivers, make a list of third-party drivers and find out what each does.","Analyse the errors of the last 30 days in the Reliability Monitor and identify the program that crashes most often.","HWiNFO’da disk (S.M.A.R.T.) va RAM ko‘rsatkichlarini o‘qib, kompyuter holati bo‘yicha qisqa xulosa yozing."]
+  ["Measure the boot time (with a stopwatch), clean up startup and measure again — a before/after table.","Watch the CPU temperature in HWiNFO at idle and under a 10-minute load, and draw a graph.","Take 5 of the Hardware IDs of the devices in Device Manager and identify the manufacturers by VEN/DEV.","Open 5, 15 and 30 tabs in the browser and measure the RAM usage with HWiNFO/Task Manager.","Find out the video driver version, compare it with the newest version on the manufacturer’s site and justify whether it needs updating.","In Resource Monitor identify and analyse the 5 processes that read/write the most to the disk.","Set up the clean boot mode, compare the system’s behaviour with normal mode, then restore the settings.","Switch between the power modes (power saver, balanced, high performance) and watch the CPU frequency in HWiNFO.","Find out how much space Storage Sense/Disk Cleanup can free (analyse the list before cleaning).","From the output of pnputil /enum-drivers, make a list of third-party drivers and find out what each does.","Analyse the errors of the last 30 days in the Reliability Monitor and identify the program that crashes most often.","Read the drive (S.M.A.R.T.) and RAM readings in HWiNFO and write a short conclusion on the computer's condition."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1309,7 +1309,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

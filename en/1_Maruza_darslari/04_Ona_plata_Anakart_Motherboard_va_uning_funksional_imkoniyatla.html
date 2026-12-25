@@ -675,13 +675,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Motherboard (mainboard, anakart)","d":"A multilayer printed circuit board that connects all the main components of a computer mechanically, electrically and logically."},
-   {"t":"Form-faktor","d":"The standard dimensions of a board, its mounting holes and the layout of the rear panel: ATX, Micro-ATX, Mini-ITX, E-ATX."},
+   {"t":"Form factor","d":"The standard dimensions of a board, its mounting holes and the layout of the rear panel: ATX, Micro-ATX, Mini-ITX, E-ATX."},
    {"t":"CPU socket","d":"The connector in which the processor is installed. Each socket fits only its own processor family: for example, Intel LGA1700, AMD AM5."},
    {"t":"Chipset (PCH)","d":"The chip that defines the board’s input/output capabilities: extra PCIe lanes, SATA, USB, and sometimes overclocking support."},
    {"t":"VRM (Voltage Regulator Module)","d":"The voltage regulator around the processor: it converts the +12 V from the PSU to the low voltage the processor needs."},
-   {"t":"DIMM sloti","d":"A long slot for RAM modules. DDR4 and DDR5 modules differ in the position of the key notch and are not interchangeable."},
-   {"t":"PCI Express (PCIe)","d":"Kengaytirish platalari uchun ketma-ket yuqori tezlikli interfeys; liniyalar soni x1, x4, x8, x16 bilan belgilanadi."},
-   {"t":"M.2","d":"Ixcham kengaytirish razyomi; asosan SSD (SATA yoki NVMe) va Wi-Fi modullari uchun."},
+   {"t":"DIMM slot","d":"A long slot for RAM modules. DDR4 and DDR5 modules differ in the position of the key notch and are not interchangeable."},
+   {"t":"PCI Express (PCIe)","d":"A high-speed serial interface for expansion cards; the number of lanes is marked as x1, x4, x8, x16."},
+   {"t":"M.2","d":"A compact expansion connector; mainly for SSDs (SATA or NVMe) and Wi-Fi modules."},
    {"t":"Header (internal connector)","d":"Pin connectors on the board: front panel (F_PANEL), USB, audio, fan, RGB."},
    {"t":"CMOS and battery","d":"The memory that stores BIOS/UEFI settings and the clock, and the coin-cell battery (usually CR2032) that powers it when the power is off."}
   ]
@@ -738,8 +738,8 @@ code{color:var(--accent)}
       var f=F[sel];
       for(var i=0;i<f[4];i++){svg.appendChild(el('rect',{x:32,y:20+f[1]*S*0.45+i*16,width:Math.min(f[2]*S-60,220),height:7,rx:2,fill:'#FACC15','fill-opacity':0.75}));}
       var ok=C[cs.value].indexOf(sel)>=0;
-      w.querySelector('.m04-ft').innerHTML=f[0]+' — '+f[1]+' × '+f[2]+' mm'+(sel==='eatx'?' (taxminan)':'')+'<span class="m04-tag">'+f[4]+' tagacha slot</span>';
-      w.querySelector('.m04-fd').innerHTML='Qo‘llanishi: '+f[5]+'.<br>'+(ok?':ik-ok: <b>'+CN[cs.value]+'</b> case usually fits.':':ik-yoq: <b>'+CN[cs.value]+'</b> case usually does not fit — a larger case is needed.')+' <span class="muted">(Aniq moslikni korpus xususiyatlaridan tekshiring.)</span>';
+      w.querySelector('.m04-ft').innerHTML=f[0]+' — '+f[1]+' × '+f[2]+' mm'+(sel==='eatx'?' (approximately)':'')+'<span class="m04-tag">'+f[4]+' slots at most</span>';
+      w.querySelector('.m04-fd').innerHTML='Use: '+f[5]+'.<br>'+(ok?':ik-ok: <b>'+CN[cs.value]+'</b> case usually fits.':':ik-yoq: <b>'+CN[cs.value]+'</b> case usually does not fit — a larger case is needed.')+' <span class="muted">(Check the exact compatibility in the case specifications.)</span>';
     }
     cs.addEventListener('change',draw); draw();
   })();
@@ -821,26 +821,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m04-mb'); if(!w) return;
     var D={
-      io:['Rear panel (I/O shield)','tashqi interfeyslar','USB, video outputs, LAN (RJ-45), audio jacks, sometimes Wi-Fi antennas and a BIOS Flashback button. Visible from the back of the case.'],
+      io:['Rear panel (I/O shield)','external interfaces','USB, video outputs, LAN (RJ-45), audio jacks, sometimes Wi-Fi antennas and a BIOS Flashback button. Visible from the back of the case.'],
       vrm:['VRM and its heatsink','quvvat','Phases that convert the +12 V from the PSU to the low voltage the processor needs. They heat up under load — a heatsink and airflow are needed. If it overheats, the processor frequency drops.'],
       eps:['8-pin EPS (CPU) power connector','quvvat','Separate +12 V for the processor (VRM). If it is not connected, the fans spin but there is no POST (CPU LED). Powerful boards may have 8+4 or 8+8.'],
       cpu:['CPU socket','uya','The place where the processor is installed. On LGA the pins are on the board — very delicate! A board without a processor is stored with a protective cap.'],
       fan:['CPU_FAN ulagichi','header','4-pin (PWM) connector for the CPU cooler. Many boards warn or stop booting here if the fan does not spin.'],
       dimm:['DIMM slots (RAM)','xotira','Usually 4 slots, 2 channels (A and B). For two modules, the slots shown in the manual (often A2 and B2) are recommended. DDR4 and DDR5 are not interchangeable.'],
       atx24:['24-pin ATX power connector','quvvat','The board’s main power: +3.3 V, +5 V, +12 V and other signals (including PS_ON and Power Good). A half-seated connector is a cause of “mysterious” shutdowns.'],
-      usb3:['Ichki USB 3.x header (19/20 pin)','header','Korpus old panelidagi USB 3.x portlari uchun. Pinlari nozik va zich — kuch ishlatmasdan, kalitiga qarab ulang.'],
-      m2:['M.2 sloti','saqlash','NVMe yoki SATA M.2 SSD uchun; ko‘pincha radiator ostida. Mahkamlash vinti yoki tutqichi bilan qotiriladi. Ba’zi platalarda band qilinsa, ayrim SATA portlar o‘chadi.'],
-      x16:['PCIe x16 slot (main)','kengaytirish','Videokarta uchun asosiy slot; odatda protsessorning PCIe liniyalariga ulangan. Tutqich (latch) bilan mahkamlanadi.'],
-      x1:['PCIe x1 sloti','kengaytirish','For small cards such as network, audio, capture, USB expansion.'],
-      x16b:['Second PCIe x16 (electrically x4)','kengaytirish','Fizik uzun, ammo elektr jihatdan kamroq liniyali slot; odatda chipsetga ulangan. Ikkinchi videokarta shu yerda to‘liq tezlikda ishlamaydi.'],
-      pch:['Chipset (PCH)','boshqaruv','SATA, USB, qo‘shimcha PCIe va M.2, tarmoq va audioni protsessor bilan bog‘laydi. Ustida radiator bo‘ladi; qizishi me’yoriy, lekin juda qizib ketsa havo oqimini tekshiring.'],
-      sata:['SATA portlari','saqlash','For 2.5″ SSDs, HDDs and optical drives. Check the latch on the cable connector and that the port is not broken.'],
+      usb3:['Internal USB 3.x header (19/20 pin)','header','For the USB 3.x ports on the front panel of the case. The pins are thin and dense — connect without force, following the key.'],
+      m2:['M.2 sloti','saqlash','For an NVMe or SATA M.2 SSD; often under a heatsink. It is fixed with a screw or a latch. On some boards, using it disables certain SATA ports.'],
+      x16:['PCIe x16 slot (main)','kengaytirish','The main slot for the graphics card; usually connected to the processor\'s PCIe lanes. It is secured with a latch.'],
+      x1:['PCIe x1 slot','kengaytirish','For small cards such as network, audio, capture, USB expansion.'],
+      x16b:['Second PCIe x16 (electrically x4)','kengaytirish','A physically long slot with fewer electrical lanes; usually connected to the chipset. A second graphics card will not run at full speed here.'],
+      pch:['Chipset (PCH)','boshqaruv','Connects SATA, USB, extra PCIe and M.2, network and audio to the processor. It has a heatsink; warmth is normal, but if it gets very hot, check the airflow.'],
+      sata:['SATA ports','saqlash','For 2.5″ SSDs, HDDs and optical drives. Check the latch on the cable connector and that the port is not broken.'],
       bat:['CMOS battery (CR2032)','BIOS','Keeps the clock and settings when the power is off. When it runs out, the date resets at every power-on and the settings are “reset”.'],
-      bios:['BIOS/UEFI flash chip','BIOS','Plataning mikrodasturi shu yerda saqlanadi. Yangilash buzilsa plata yuklanmay qolishi mumkin; ba’zi platalarda zaxira (Dual BIOS) yoki Flashback bor.'],
+      bios:['BIOS/UEFI flash chip','BIOS','The board\'s firmware is stored here. A failed update can leave the board unable to boot; some boards have a backup (Dual BIOS) or Flashback.'],
       clr:['CLR_CMOS jamperi','BIOS','For restoring the BIOS settings to factory defaults. Shorted briefly, only with the computer unplugged, following the manual.'],
       aud:['HD_AUDIO header','header','For the headphone and microphone jacks on the front panel of the case.'],
-      sysfan:['SYS_FAN (CHA_FAN) connector','header','Korpus ventilyatorlari uchun; BIOS/UEFI orqali aylanish egri chizig‘ini sozlash mumkin.'],
-      usb2:['USB 2.0 header (9 pin)','header','Old panel USB 2.0 portlari, kartrider yoki ichki qurilmalar uchun.'],
+      sysfan:['SYS_FAN (CHA_FAN) connector','header','For case fans; the fan speed curve can be set in BIOS/UEFI.'],
+      usb2:['USB 2.0 header (9 pin)','header','For front-panel USB 2.0 ports, a card reader or internal devices.'],
       fp:['F_PANEL (front panel) header','header','Power button (PWR_SW), reset (RESET), power and disk LEDs. If connected wrongly, the computer does not turn on when you press the button.']
     };
     var Q=[['Find the main slot for installing a graphics card','x16'],['Find the 8-pin connector that powers the processor','eps'],['Find where the power button cable connects','fp'],['Find the battery that keeps the BIOS settings and the clock','bat'],['Find the VRM that prepares the voltage for the processor','vrm'],['Find the slot for installing an NVMe SSD','m2'],['Find the ports where SATA drives connect','sata'],['Find the board’s main 24-pin power connector','atx24'],['Find the header where the processor cooler connects','fan'],['Find the input/output hub — the chipset','pch'],['Find the RAM slots','dimm'],['Find the jumper for resetting the BIOS settings','clr']];
@@ -848,23 +848,23 @@ code{color:var(--accent)}
     var quiz=null;
     function clr(){P.forEach(function(p){p.classList.remove('on','ok','no');});}
     function info(k){var d=D[k];T.textContent=d[0];G.textContent=d[1];Dd.textContent=d[2];}
-    function ask(){ if(quiz.i>=quiz.o.length){ T.textContent='Natija: '+quiz.g+' / '+quiz.o.length; G.textContent=''; Dd.innerHTML=quiz.g>=8?':ik-kubok: Zo‘r! Plata xaritasini real ustadek o‘qiysiz.':':ik-takror: Tanishuv rejimida yana ko‘rib chiqing va qaytadan urinib ko‘ring.'; SC.textContent=''; if(window.KG) window.KG.setScore('m04-mb',quiz.g,quiz.o.length,'Motherboard map'); quiz=null; w.classList.remove('quiz'); return; }
-      T.textContent=(quiz.i+1)+'/'+quiz.o.length+': '+quiz.o[quiz.i][0]; G.textContent='topish'; Dd.textContent='Click an element on the board.'; SC.textContent=quiz.g+' pts'; quiz.lock=false; }
+    function ask(){ if(quiz.i>=quiz.o.length){ T.textContent='Result: '+quiz.g+' / '+quiz.o.length; G.textContent=''; Dd.innerHTML=quiz.g>=8?':ik-kubok: Great! You read a board map like a real expert.':':ik-takror: Review it again in exploration mode and have another try.'; SC.textContent=''; if(window.KG) window.KG.setScore('m04-mb',quiz.g,quiz.o.length,'Motherboard map'); quiz=null; w.classList.remove('quiz'); return; }
+      T.textContent=(quiz.i+1)+'/'+quiz.o.length+': '+quiz.o[quiz.i][0]; G.textContent='finding'; Dd.textContent='Click an element on the board.'; SC.textContent=quiz.g+' pts'; quiz.lock=false; }
     P.forEach(function(p){p.addEventListener('click',function(){ var k=p.getAttribute('data-k'); clr();
       if(!quiz){p.classList.add('on');info(k);return;}
       if(quiz.lock) return; quiz.lock=true; var r=quiz.o[quiz.i][1];
-      if(k===r){quiz.g++;p.classList.add('ok');Dd.innerHTML=':ik-ok: To‘g‘ri! '+D[r][2];}
-      else{p.classList.add('no');var rp=w.querySelector('.m04-p[data-k="'+r+'"]');if(rp)rp.classList.add('ok');Dd.innerHTML=':ik-yoq: Bu — '+D[k][0]+'. To‘g‘risi yashil bilan ko‘rsatildi: <b>'+D[r][0]+'</b>.';}
+      if(k===r){quiz.g++;p.classList.add('ok');Dd.innerHTML=':ik-ok: Correct! '+D[r][2];}
+      else{p.classList.add('no');var rp=w.querySelector('.m04-p[data-k="'+r+'"]');if(rp)rp.classList.add('ok');Dd.innerHTML=':ik-yoq: Bu — '+D[k][0]+'. The correct one is shown in green: <b>'+D[r][0]+'</b>.';}
       SC.textContent=quiz.g+' pts'; quiz.i++;
       setTimeout(function(){ if(quiz){clr();ask();} },2300); });});
     qz.addEventListener('click',function(){ var o=Q.slice().sort(function(){return Math.random()-.5;}).slice(0,10); quiz={o:o,i:0,g:0,lock:false}; w.classList.add('quiz'); ex.classList.remove('on'); clr(); ask(); });
-    ex.addEventListener('click',function(){ quiz=null; w.classList.remove('quiz'); ex.classList.add('on'); clr(); SC.textContent=''; T.textContent='Elementni bosing'; G.textContent=''; Dd.textContent='Select any part on the board diagram.'; });
+    ex.addEventListener('click',function(){ quiz=null; w.classList.remove('quiz'); ex.classList.add('on'); clr(); SC.textContent=''; T.textContent='Click an element'; G.textContent=''; Dd.textContent='Select any part on the board diagram.'; });
   })();
   </script>
   <div class="w-quiz" data-title="Quick check: Topic 4.2"><script type="application/json">
-  [{"q":"Where are the pins located in an LGA socket?","o":["In the socket on the motherboard","Protsessorning o‘zida","Kulerda","Chipsetda"],"a":0,"e":"Land Grid Array — flat pads on the processor, pins on the board."},
-   {"q":"PCIe 4.0 x4 NVMe SSD ni PCIe 3.0 slotga qo‘ysa nima bo‘ladi?","o":["Ishlaydi, lekin PCIe 3.0 tezligida","Umuman ishlamaydi","Plata kuyadi","It works only in SATA mode"],"a":0,"e":"PCIe is backward compatible: it works at the lower generation’s speed."},
-   {"q":"With the same socket, a probable reason the processor does not work is:","o":["The BIOS version does not support this processor","Monitor eski","Klaviatura simsiz","Disk to‘lgan"],"a":0,"e":"You need to check the manufacturer’s CPU support list and the BIOS version."}]
+  [{"q":"Where are the pins located in an LGA socket?","o":["In the socket on the motherboard","On the processor itself","Kulerda","In the chipset"],"a":0,"e":"Land Grid Array — flat pads on the processor, pins on the board."},
+   {"q":"What happens if you put a PCIe 4.0 x4 NVMe SSD into a PCIe 3.0 slot?","o":["It works, but at PCIe 3.0 speed","Does not work at all","The board burns out","It works only in SATA mode"],"a":0,"e":"PCIe is backward compatible: it works at the lower generation’s speed."},
+   {"q":"With the same socket, a probable reason the processor does not work is:","o":["The BIOS version does not support this processor","The monitor is old","The keyboard is wireless","The disk is full"],"a":0,"e":"You need to check the manufacturer’s CPU support list and the BIOS version."}]
   </script></div>
 </section>
 
@@ -893,12 +893,12 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">RGB headers</h4><p style="margin:0"><b>12 V RGB</b> (4 pin) and <b>5 V ARGB</b> (3 pin) are not compatible with each other! Connecting a 5 V strip to a 12 V connector can destroy it.</p></div>
   </div>
   <div class="w-match" data-title="Port or connector — its purpose"><script type="application/json">
-  [["Pink 3.5 mm jack","Mikrofon kirishi"],["RJ-45","Wired Ethernet network"],["DisplayPort (on the board panel)","Monitor from integrated graphics"],["F_PANEL","Power button and LEDs"],["4 pinli CPU_FAN","CPU cooler (PWM)"],["3 pinli 5 V ARGB","Addressable RGB lighting"]]
+  [["Pink 3.5 mm jack","Microphone input"],["RJ-45","Wired Ethernet network"],["DisplayPort (on the board panel)","Monitor from integrated graphics"],["F_PANEL","Power button and LEDs"],["4-pin CPU_FAN","CPU cooler (PWM)"],["3-pin 5 V ARGB","Addressable RGB lighting"]]
   </script></div>
   <div class="w-trials" data-title="Predict: connection problems"><script type="application/json">
-  [{"t":"New monitor, low refresh rate","task":"<p>The computer has a discrete graphics card. The monitor is connected with an HDMI cable to the HDMI on the motherboard panel.</p>","predict":{"q":"Nima bo‘ladi?","o":["The picture comes from the graphics card at a high refresh rate","Often there is no picture, or the integrated graphics is used","Monitor kuyadi","Kompyuter yoqilmaydi"],"a":1},"result":"On many systems, when a discrete card is installed the integrated output is disabled — “No signal”. Sometimes the integrated graphics works and performance is low.","why":"The monitor cable is always connected to the port of the discrete graphics card."},
-   {"t":"Silent headphones on the front panel","task":"<p>In the assembled computer, sound works on the rear panel, but the headphone jack on the front panel does not.</p>","predict":{"q":"The most likely cause?","o":["The audio codec burned out","The HD_AUDIO cable is not connected to the board","The headphones must be Bluetooth","Protsessor kuchsiz"],"a":1},"result":"It turned out the HD_AUDIO cable from the case was left unconnected to the board.","why":"Front panel ports work only through internal headers — they are often forgotten during assembly."},
-   {"t":"M.2 va yo‘qolgan disk","task":"<p>Ikkinchi M.2 SSD o‘rnatilgandan keyin SATA HDD «yo‘qolib» qoldi.</p>","predict":{"q":"What could be the cause?","o":["The HDD failed right then","Plata liniyalarni bo‘lishadi: shu M.2 band bo‘lsa, ayrim SATA portlar o‘chadi","Windows turned the HDD off","The SSD formatted the HDD"],"a":1},"result":"Qo‘llanmada: «M.2_2 ishlatilsa, SATA_5/6 o‘chiriladi». HDD boshqa portga o‘tkazildi — ishladi.","why":"Chipset liniyalari cheklangan; platalar ularni M.2 va SATA o‘rtasida bo‘lishadi."}]
+  [{"t":"New monitor, low refresh rate","task":"<p>The computer has a discrete graphics card. The monitor is connected with an HDMI cable to the HDMI on the motherboard panel.</p>","predict":{"q":"What happens?","o":["The picture comes from the graphics card at a high refresh rate","Often there is no picture, or the integrated graphics is used","The monitor burns out","The computer does not turn on"],"a":1},"result":"On many systems, when a discrete card is installed the integrated output is disabled — “No signal”. Sometimes the integrated graphics works and performance is low.","why":"The monitor cable is always connected to the port of the discrete graphics card."},
+   {"t":"Silent headphones on the front panel","task":"<p>In the assembled computer, sound works on the rear panel, but the headphone jack on the front panel does not.</p>","predict":{"q":"The most likely cause?","o":["The audio codec burned out","The HD_AUDIO cable is not connected to the board","The headphones must be Bluetooth","The processor is weak"],"a":1},"result":"It turned out the HD_AUDIO cable from the case was left unconnected to the board.","why":"Front panel ports work only through internal headers — they are often forgotten during assembly."},
+   {"t":"M.2 and the missing drive","task":"<p>After a second M.2 SSD was installed, the SATA HDD “disappeared”.</p>","predict":{"q":"What could be the cause?","o":["The HDD failed right then","The board shares lanes: when this M.2 is occupied, some SATA ports are disabled","Windows turned the HDD off","The SSD formatted the HDD"],"a":1},"result":"The manual says: “If M.2_2 is used, SATA_5/6 are disabled”. The HDD was moved to another port — it worked.","why":"Chipset lanes are limited; boards share them between M.2 and SATA."}]
   </script></div>
 </section>
 
@@ -981,11 +981,11 @@ code{color:var(--accent)}
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"A Mini-ITX board can be installed in an ATX case.","a":true,"e":"The small board is fastened to the matching holes in the large case."},
-   {"s":"A DDR4 module forced into a DDR5 slot will work.","a":false,"e":"Kalit kesigi boshqa joyda — o‘zaro mos emas; kuch ishlatish slot va modulni buzadi."},
-   {"s":"The VRM prepares the low voltage the processor needs.","a":true,"e":"+12 V ni protsessor kuchlanishiga aylantiradi."},
+   {"s":"A DDR4 module forced into a DDR5 slot will work.","a":false,"e":"The key notch is in a different place — they are not interchangeable; using force damages the slot and the module."},
+   {"s":"The VRM prepares the low voltage the processor needs.","a":true,"e":"Converts +12 V into the processor voltage."},
    {"s":"A long PCIe x16 slot is always electrically x16 as well.","a":false,"e":"The second and later long slots are often x4 or x8."},
    {"s":"Testing the board outside the case helps rule out a short circuit.","a":true,"e":"It isolates a problem with an extra standoff or a spot touching the case."},
-   {"s":"Updating the BIOS every month for no reason is the safest practice.","a":false,"e":"Faqat zarurat bo‘lganda; har bir yangilash ma’lum xavf bilan bog‘liq."}]
+   {"s":"Updating the BIOS every month for no reason is the safest practice.","a":false,"e":"Only when necessary; every update carries a certain risk."}]
   </script></div>
 </section>
 
@@ -993,15 +993,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"The standard size of the ATX form factor:","o":["305 × 244 mm","170 × 170 mm","244 × 244 mm","400 × 400 mm"],"a":0,"e":"Micro-ATX — 244×244, Mini-ITX — 170×170 mm."},
-   {"q":"The chipset’s main function:","o":["Connecting input/output such as SATA, USB and extra PCIe to the processor","Protsessorni sovutish","Drawing the picture on the monitor","Converting the 220 V of the mains"],"a":0,"e":"The chipset is the input/output hub."},
-   {"q":"Where is the VRM located and what does it do?","o":["Protsessor uyasi atrofida; protsessor uchun kuchlanish tayyorlaydi","PSU ichida; 220 V ni o‘zgartiradi","Videokartada; tasvirni hisoblaydi","Diskda; ma’lumotni saqlaydi"],"a":0,"e":"Voltage Regulator Module."},
-   {"q":"Where are the pins on AMD’s AM4 socket?","o":["Protsessorda (PGA)","Platada (LGA)","Kulerda","Pinlar yo‘q"],"a":0,"e":"AM4 — PGA; AM5 — LGA."},
-   {"q":"PCIe 4.0 x16 videokarta PCIe 3.0 x16 slotda:","o":["Ishlaydi, 3.0 tezligida","Ishlamaydi","Faqat x1 rejimida","Plata kuyadi"],"a":0,"e":"Orqaga moslik."},
-   {"q":"Which header does the front panel power button cable connect to?","o":["F_PANEL","HD_AUDIO","CPU_FAN","USB 3.x"],"a":0,"e":"PWR_SW pinlari F_PANEL tarkibida."},
-   {"q":"When the computer is switched on, the fans spin but there is no POST and the CPU LED lights up. The first check:","o":["The 8-pin EPS processor power cable","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"If EPS is not connected, the processor gets no power."},
-   {"q":"What does a swollen capacitor on a motherboard indicate?","o":["The capacitor is aged or faulty — a risk of instability","Normal holat","Yangi texnologiya","Batareya to‘lgan"],"a":0,"e":"A bulging or leaking capacitor is a sign of a fault."},
-   {"q":"When is clearing CMOS useful?","o":["If the computer does not start after a wrong BIOS setting","Disk to‘lganda","When the internet is slow","When the printer jams paper"],"a":0,"e":"The settings return to factory defaults."},
-   {"q":"Ikkinchi M.2 SSD o‘rnatilgach SATA disk ko‘rinmay qoldi. Eng ehtimoliy sabab:","o":["Plata M.2 va SATA liniyalarini bo‘lishadi","The SSD turned the HDD off","The BIOS battery ran out","The monitor is incompatible"],"a":0,"e":"Check the lane allocation table in the manual."}]
+   {"q":"The chipset’s main function:","o":["Connecting input/output such as SATA, USB and extra PCIe to the processor","Cooling the processor","Drawing the picture on the monitor","Converting the 220 V of the mains"],"a":0,"e":"The chipset is the input/output hub."},
+   {"q":"Where is the VRM located and what does it do?","o":["Around the processor socket; prepares the voltage for the processor","Inside the PSU; converts 220 V","In the graphics card; it computes the image","In the drive; stores data"],"a":0,"e":"Voltage Regulator Module."},
+   {"q":"Where are the pins on AMD’s AM4 socket?","o":["On the processor (PGA)","On the board (LGA)","Kulerda","There are no pins"],"a":0,"e":"AM4 — PGA; AM5 — LGA."},
+   {"q":"A PCIe 4.0 x16 graphics card in a PCIe 3.0 x16 slot:","o":["It works, at 3.0 speed","Does not work","Only in x1 mode","The board burns out"],"a":0,"e":"Backward compatibility."},
+   {"q":"Which header does the front panel power button cable connect to?","o":["F_PANEL","HD_AUDIO","CPU_FAN","USB 3.x"],"a":0,"e":"The PWR_SW pins are part of F_PANEL."},
+   {"q":"When the computer is switched on, the fans spin but there is no POST and the CPU LED lights up. The first check:","o":["The 8-pin EPS processor power cable","Monitor cable","Keyboard","Wi-Fi antenna"],"a":0,"e":"If EPS is not connected, the processor gets no power."},
+   {"q":"What does a swollen capacitor on a motherboard indicate?","o":["The capacitor is aged or faulty — a risk of instability","Normal case","New technology","The battery is full"],"a":0,"e":"A bulging or leaking capacitor is a sign of a fault."},
+   {"q":"When is clearing CMOS useful?","o":["If the computer does not start after a wrong BIOS setting","When the disk is full","When the internet is slow","When the printer jams paper"],"a":0,"e":"The settings return to factory defaults."},
+   {"q":"After installing a second M.2 SSD, a SATA drive is no longer visible. The most likely cause:","o":["The board shares M.2 and SATA lanes","The SSD turned the HDD off","The BIOS battery ran out","The monitor is incompatible"],"a":0,"e":"Check the lane allocation table in the manual."}]
   </script></div>
 </section>
 
@@ -1030,7 +1030,7 @@ code{color:var(--accent)}
     <li>Complete the analytical task for your variant (with a table and a diagram).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["ATX, Micro-ATX and Mini-ITX: a comparison table by size, slots, RAM, cooling and price category.","Tanlangan plata qo‘llanmasidan PCIe va M.2 liniyalar taqsimoti (qaysi slot nimaga ulangan, nima o‘chadi) sxemasi.","Intel chipset series (H, B, Z): a general comparison of capabilities and who each is for.","AMD chipset series (A, B, X): a general comparison of capabilities and who each is for.","LGA and PGA sockets: structure, advantages and disadvantages, installation risks.","The motherboard rear panel: a full list of the ports of the chosen model and the purpose of each.","Ichki headerlar: F_PANEL, USB 2.0/3.x, HD_AUDIO, FAN, RGB — ulash sxemalari va xatolar.","Criteria for choosing a motherboard for a video editing workstation (2 NVMe, capture card, 64 GB+ RAM).","Criteria for choosing a cheap and reliable board for office computers.","Motherboard diagnostics: a visual inspection checklist and a minimal-configuration guide.","Three ways to clear CMOS and the procedure for safely updating the BIOS.","VRM: structure, the concept of phases and heating problems (a general analysis)."]
+  ["ATX, Micro-ATX and Mini-ITX: a comparison table by size, slots, RAM, cooling and price category.","A diagram of PCIe and M.2 lane allocation from the manual of the chosen board (which slot is connected to what, what gets disabled).","Intel chipset series (H, B, Z): a general comparison of capabilities and who each is for.","AMD chipset series (A, B, X): a general comparison of capabilities and who each is for.","LGA and PGA sockets: structure, advantages and disadvantages, installation risks.","The motherboard rear panel: a full list of the ports of the chosen model and the purpose of each.","Internal headers: F_PANEL, USB 2.0/3.x, HD_AUDIO, FAN, RGB — wiring diagrams and mistakes.","Criteria for choosing a motherboard for a video editing workstation (2 NVMe, capture card, 64 GB+ RAM).","Criteria for choosing a cheap and reliable board for office computers.","Motherboard diagnostics: a visual inspection checklist and a minimal-configuration guide.","Three ways to clear CMOS and the procedure for safely updating the BIOS.","VRM: structure, the concept of phases and heating problems (a general analysis)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

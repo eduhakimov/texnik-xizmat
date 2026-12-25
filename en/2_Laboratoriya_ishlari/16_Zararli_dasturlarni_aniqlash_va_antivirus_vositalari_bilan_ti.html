@@ -678,15 +678,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Malware","d":"A program that can cause harm, steal data or manipulate a system without user consent: virus, worm, trojan horse, encryption and so on."},
-   {"t":"Troyan (Trojan)","d":"A malicious program in the form of a useful application or document. It is not self-distributed It is run by the user"},
-   {"t":"Encryptor (ransomware)","d":"A program that encrypts files and requires a fee to restore them. The best protection is a network-independent backup."},
-   {"t":"PUA / PUP","d":"Potentially Unwanted Application/Program potentially unwanted application: applications that show ads, change browser settings, or interfere with the installer."},
-   {"t":"Karantin (quarantine)","d":"Move the suspicious file to a secure location where it cannot be accessed. You can then either delete it permanently or (if it is an error) restore it."},
-   {"t":"Security intelligence","d":"Antivirusning tahdidlarni taniydigan ma’lumotlar bazasi (signaturalar). Muntazam yangilanadi; eskirgan ta’riflar bilan yangi tahdidlar ko‘rinmaydi."},
-   {"t":"Real time protection","d":"Automatically checks when a file is opened, downloaded or started."},
-   {"t":"False signal (false positive)","d":"A harmless file is mistakenly identified as a threat, typically found in newer, less common or self-compiled applications."},
-   {"t":"Microsoft Defender is offline","d":"Restart the computer and scan it before Windows starts."}
+   {"t":"Malware","d":"A program that causes harm, steals data or controls the system without the user’s consent: viruses, worms, trojans, ransomware and others."},
+   {"t":"Trojan","d":"Malware disguised as a useful program or document. It does not spread on its own — the user runs it."},
+   {"t":"Encryptor (ransomware)","d":"A program that encrypts files and demands a ransom to restore them. The best protection is a backup kept apart from the network."},
+   {"t":"PUA / PUP","d":"Potentially Unwanted Application/Program: apps that show ads, change browser settings or “tag along” with installers."},
+   {"t":"Quarantine","d":"Moving a suspicious file to a protected place where it cannot run. It can later be deleted for good or (if it was a mistake) restored."},
+   {"t":"Security intelligence","d":"The database (signatures) the antivirus uses to recognise threats. It is updated regularly; with outdated definitions new threats go unseen."},
+   {"t":"Real-time protection","d":"Automatic checking when a file is opened, downloaded or run."},
+   {"t":"False positive","d":"Wrongly identifying a harmless file as a threat. It usually happens with new, rare programs or ones you compiled yourself."},
+   {"t":"Microsoft Defender Offline","d":"Restarting the computer and scanning before Windows starts. It counters threats hidden inside Windows (rootkits)."}
   ]
   </script></div>
 </section>
@@ -717,11 +717,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-talaba:</span><b>Computer room</b>One infected flash drive can fill a whole classroom with the “shortcut virus”.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"Windows 10/11 has a built-in antivirus and works without any additional software.","a":true,"e":"Microsoft Defender Antivirus Windows tarkibida keladi; boshqa antivirus o‘rnatilsa, u passiv rejimga o‘tishi mumkin."},
-   {"s":"Quick scan scans every file on all disks.","a":false,"e":"This is a full scan. A quick scan detects the most common threat hiding places quickly."},
-   {"s":"The quarantined file won't start, but it can be restored if needed.","a":true,"e":"Quarantine safe isolator. The file cannot be deleted, but it can't cause damage."},
-   {"s":"Running two antivirus programs simultaneously in real-time will double the protection.","a":false,"e":"They interfere with each other, slowing down the system and causing failures."},
-   {"s":"The most reliable encryption protection is a network-independent backup.","a":true,"e":"Antivirus har doim ham yangi shifrlovchini ushlay olmaydi; zaxira esa fayllarni qaytarish imkonini beradi (17-laboratoriya)."}]
+  [{"s":"Windows 10/11 has a built-in antivirus that works without any extra program.","a":true,"e":"Microsoft Defender Antivirus ships with Windows; if another antivirus is installed, it may switch to passive mode."},
+   {"s":"Quick scan checks every file on all disks.","a":false,"e":"That is Full scan. Quick scan rapidly checks the places where threats usually hide."},
+   {"s":"A quarantined file cannot run, but can be restored if needed.","a":true,"e":"Quarantine is a safe “isolation ward”. The file is not deleted, yet it can do no harm."},
+   {"s":"Running two antiviruses in real-time mode at once doubles the protection.","a":false,"e":"They interfere with each other, slowing the system and causing faults. A second scanner is used only on demand."},
+   {"s":"The most reliable protection against ransomware is a backup kept apart from the network.","a":true,"e":"An antivirus cannot always catch new ransomware, while a backup lets you get the files back (Lab 17)."}]
   </script></div>
 </section>
 
@@ -798,7 +798,7 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     <b>Step 1. Scan type:</b>
     <div class="a16-opts"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-go" type="button">:ik-qidiruv: Scan</button></div>
-    <div class="a16-bar"><i></i></div><div class="a16-stat">Skan kutilmoqda…</div>
+    <div class="a16-bar"><i></i></div><div class="a16-stat">Waiting for a scan…</div>
     <div class="a16-det"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a16-apply" type="button" disabled>:ik-tekshir: Apply actions</button></div>
     <div class="a16-out">Choose a case, select the scan type and scan.</div>
@@ -806,21 +806,21 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <script>
   (function(){
     var w=document.getElementById('a16-scan'); if(!w) return;
-    var TYPES=[['quick','Quick scan fast'],['full','Full scan full'],['custom','Custom scan selected folder/disk'],['offline','Microsoft Defender is offline']];
-    var ACT=[['','— amal —'],['remove','O‘chirish (Remove)'],['quar','Karantin (Quarantine)'],['allow','Allow on the Device']];
+    var TYPES=[['quick','Quick scan — fast'],['full','Full scan — complete'],['custom','Custom scan — a chosen folder/disk'],['offline','Microsoft Defender Offline scan']];
+    var ACT=[['','— action —'],['remove','Remove'],['quar','Quarantine'],['allow','Allow on device']];
     var C=[
-      {n:'Talaba noutbuki',d:'I opened the scholarship list on Telegram, nothing came up. Since then my laptop has been slow, and I\'ve received a message from Telegram that says "no new device".Last scan was 3 months ago.',scan:'full',why:'All disks that are suspected of corruption and have not been checked for a long time should be fully scanned.',files:418230,
-        det:[{nm:'Trojan:Win32/Stealer (namuna)',sv:3,cat:'Trojan, a data thief',p:'C:\\Users\\Aziz\\Downloads\\Telegram Desktop\\Stipendiya_royxati.pdf.exe',ok:['remove','quar'],e:'The two-extension executable file is a classic Trojan. Delete it, then update the passwords and Telegram sessions from your clean device.'},
-             {nm:'HackTool:Win32/AutoKMS (namuna)',sv:2,cat:'Pirat aktivator',p:'C:\\Users\\Aziz\\Desktop\\KMS_Activator\\KMSAuto.exe',ok:['remove','quar'],e:'License-bypassing activators come with illegal and often malicious modules.'},
-             {nm:'PUA:Win32/Bundler (namuna)',sv:1,cat:'Possibly unwanted program',p:'C:\\Users\\Aziz\\Downloads\\FreeVPN_Setup.exe',ok:['remove','quar'],e:'The installer comes with its own promotional software. Get the necessary software only from the official website.'}]},
-      {n:'Laboratoriya kompyuteri',d:'The student disconnected his flash drive and said that the Cours_shi folder had been replaced by a label with the same name.',scan:'custom',why:'The source of the problem is fleshka . First , you need to scan your E: disk with a Custom scan (and then also your PC with a Quick scan).',files:2140,
-        det:[{nm:'Worm:Win32/ShortcutSpread (namuna)',sv:3,cat:'Hiccups, labeling virus',p:'E:\\Kurs_ishi.lnk',ok:['remove'],e:'Yorliq zararli skriptni ishga tushiradi. O‘chiring; asl papka odatda yashirin qilingan — uni keyin ko‘rinadigan qilib tiklaysiz.'},
-             {nm:'Trojan:VBS/Dropper (namuna)',sv:3,cat:'Skript-troyan',p:'E:\\$RECYCLE\\svc.vbs',ok:['remove','quar'],e:'Hidden script that executes the tag. Delete or quarantine it'},
-             {nm:'Virus:DOS/EICAR_Test_File',sv:3,cat:'Test fayli',p:'E:\\Lab16\\eicar_test.txt',ok:['remove'],e:'This is a harmless test file designed for the lab: detected proof that protection works. No need to save delete.'}]},
-      {n:'Computer of the student programmer',d:'Windows Security itself is shutting down, Quick scan won\'t start, several sites (including antivirus sites) can\'t be opened. At the same time writing coursework in Visual Studio.',scan:'offline',why:'The threat that is blocking the antivirus and blocking sites is active in Windows. The Offline scan scanner is required before Windows loads.',files:395880,
-        det:[{nm:'Trojan:Win64/Rootkit (namuna)',sv:3,cat:'This is a rootkit',p:'C:\\Windows\\System32\\drivers\\netflt64.sys',ok:['remove'],e:'Offline scanning detects exactly these types of threats. you need to delete and then scan the system files (sfc /scannow).'},
-             {nm:'Trojan:Win32/HostsHijack (namuna)',sv:2,cat:'modified the hosts file',p:'C:\\Windows\\System32\\drivers\\etc\\hosts',ok:['remove'],e:'Antivirus sites are blocked in the hosts file. Defender will restore the file to its default state.'},
-             {nm:'Trojan:Win32/Wacatac.B!ml',sv:2,cat:'Machine learning approximation',p:'C:\\Users\\Dilnoza\\source\\repos\\KursIshi\\bin\\Debug\\KursIshi.exe',ok:['quar'],e:'If a rare program you compiled is marked with !ml, this may be a false flag. But don\'t blindly Allow: quarantine it, send the file to Microsoft for analysis, recompile from project source code.'}]}
+      {n:'Student\'s laptop',d:'“I opened a scholarship list from Telegram and nothing opened. Since then the laptop is slow and Telegram sent a ‘new device login’ message.” Last scan 3 months ago.',scan:'full',why:'Infection is suspected and nothing has been checked for a long time — all disks need a full scan.',files:418230,
+        det:[{nm:'Trojan:Win32/Stealer (sample)',sv:3,cat:'Trojan, data stealer',p:'C:\\Users\\Aziz\\Downloads\\Telegram Desktop\\Stipendiya_royxati.pdf.exe',ok:['remove','quar'],e:'An executable with a double extension is a classic trojan. Remove it, then change passwords and Telegram sessions from a clean device.'},
+             {nm:'HackTool:Win32/AutoKMS (sample)',sv:2,cat:'Pirated activator',p:'C:\\Users\\Aziz\\Desktop\\KMS_Activator\\KMSAuto.exe',ok:['remove','quar'],e:'“Activators” that bypass licensing are illegal and often come with malicious modules. Allowing one is a mistake.'},
+             {nm:'PUA:Win32/Bundler (sample)',sv:1,cat:'Potentially unwanted program',p:'C:\\Users\\Aziz\\Downloads\\FreeVPN_Setup.exe',ok:['remove','quar'],e:'The installer brings adware along with it. Get the program you need only from the official site.'}]},
+      {n:'Laboratory computer',d:'A student plugged in their flash drive and said a shortcut with the same name had appeared in place of the “Kurs_ishi” folder. The computer itself shows no problem. The flash drive is disk E:.',scan:'custom',why:'The source of the problem is the flash drive. First scan exactly disk E: with Custom scan (then run a Quick scan of the computer too).',files:2140,
+        det:[{nm:'Worm:Win32/ShortcutSpread (sample)',sv:3,cat:'Worm, shortcut virus',p:'E:\\Kurs_ishi.lnk',ok:['remove'],e:'The shortcut launches a malicious script. Remove it; the real folder has usually been hidden — you then make it visible again.'},
+             {nm:'Trojan:VBS/Dropper (sample)',sv:3,cat:'Skript-troyan',p:'E:\\$RECYCLE\\svc.vbs',ok:['remove','quar'],e:'A hidden script that the shortcut launches. Remove or quarantine it.'},
+             {nm:'Virus:DOS/EICAR_Test_File',sv:3,cat:'Test file',p:'E:\\Lab16\\eicar_test.txt',ok:['remove'],e:'This is a harmless test file placed on purpose for the lab: detecting it proves protection works. No need to keep it — remove it.'}]},
+      {n:'A programming student’s computer',d:'“Windows Security keeps turning itself off, Quick scan will not start, several sites (including antivirus sites) do not open.” Meanwhile they are writing a course project in Visual Studio.',scan:'offline',why:'A threat blocking the antivirus and sites is active inside Windows. You need an Offline scan that runs before Windows loads.',files:395880,
+        det:[{nm:'Trojan:Win64/Rootkit (sample)',sv:3,cat:'Stealth trojan (rootkit)',p:'C:\\Windows\\System32\\drivers\\netflt64.sys',ok:['remove'],e:'An offline scan catches exactly such threats. Remove it, then check the system files (sfc /scannow).'},
+             {nm:'Trojan:Win32/HostsHijack (sample)',sv:2,cat:'Changed the hosts file',p:'C:\\Windows\\System32\\drivers\\etc\\hosts',ok:['remove'],e:'Antivirus sites are blocked in the hosts file. Defender restores the file to its default state.'},
+             {nm:'Trojan:Win32/Wacatac.B!ml',sv:2,cat:'Machine learning guess',p:'C:\\Users\\Dilnoza\\source\\repos\\KursIshi\\bin\\Debug\\KursIshi.exe',ok:['quar'],e:'If a rare program you compiled yourself is flagged “!ml”, it may be a false positive. But do not Allow blindly: quarantine it, send the file to Microsoft for analysis and rebuild from the project source.'}]}
     ];
     var cur=0, done={}, scanned=false, timer=null;
     var tabs=w.querySelector('.a16-tabs'), opts=w.querySelector('.a16-opts'), det=w.querySelector('.a16-det'), out=w.querySelector('.a16-out'), bar=w.querySelector('.a16-bar i'), stat=w.querySelector('.a16-stat'), ap=w.querySelector('.a16-apply');
@@ -830,28 +830,28 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
       [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
       w.querySelector('.a16-case').innerHTML='<b>'+C[k].n+':</b> '+C[k].d;
       [].forEach.call(opts.querySelectorAll('input'),function(i){i.checked=false;});
-      det.innerHTML='';bar.style.width='0';stat.textContent='Skan kutilmoqda…';ap.disabled=true;out.textContent='Select the scan type first.';out.style.border='';}
+      det.innerHTML='';bar.style.width='0';stat.textContent='Waiting for a scan…';ap.disabled=true;out.textContent='Choose the scan type first.';out.style.border='';}
     w.querySelector('.a16-go').addEventListener('click',function(){
       var s=opts.querySelector('input:checked'); var c=C[cur];
-      if(!s){out.innerHTML=':ik-ogoh: Skan turini tanlang.';return;}
-      if(s.value!==c.scan){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu vaziyat uchun boshqa skan turi mosroq. Maslahat: muammo qayerda va antivirus o‘zi ishlay oladimi?';return;}
-      out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri tanlov: '+c.why;
+      if(!s){out.innerHTML=':ik-ogoh: Choose a scan type.';return;}
+      if(s.value!==c.scan){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Another scan type suits this situation better. Hint: where is the problem, and can the antivirus work by itself?';return;}
+      out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Right choice: '+c.why;
       var p=0,f=0; if(timer)clearInterval(timer);
-      timer=setInterval(function(){p+=4;f=Math.round(c.files*p/100);bar.style.width=p+'%';stat.textContent=(s.value==='offline'?'[qayta yuklangan muhit] ':'')+'Tekshirildi: '+f.toLocaleString('ru-RU')+' fayl · '+p+'%';
+      timer=setInterval(function(){p+=4;f=Math.round(c.files*p/100);bar.style.width=p+'%';stat.textContent=(s.value==='offline'?'[qayta yuklangan muhit] ':'')+'Scanned: '+f.toLocaleString('ru-RU')+' files · '+p+'%';
         if(p>=100){clearInterval(timer);timer=null;scanned=true;show();}},60);
     });
     function show(){var c=C[cur];
-      stat.textContent='Scan completed. Verified: '+c.files.toLocaleString('ru-RU')+' fayl. Topildi: '+c.det.length+' ta tahdid.';
+      stat.textContent='Scan finished. Checked: '+c.files.toLocaleString('ru-RU')+' files. Found: '+c.det.length+' threats.';
       det.innerHTML=c.det.map(function(d,i){return '<div class="a16-item"><b>'+d.nm+'</b><span class="a16-sev s'+d.sv+'">'+['','Low','Medium','Severe'][d.sv]+'</span><br><small>'+d.cat+'</small><br><code>'+d.p+'</code><br><select data-i="'+i+'">'+ACT.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>';}).join('')+'</select><div class="a16-fb"></div></div>';}).join('');
       ap.disabled=false;}
     ap.addEventListener('click',function(){ if(!scanned) return; var c=C[cur], ok=0;
       [].forEach.call(det.querySelectorAll('select'),function(s){var d=c.det[+s.getAttribute('data-i')], fb=s.parentNode.querySelector('.a16-fb');
-        if(!s.value){fb.innerHTML='<span style="color:var(--warn)">Amal tanlanmagan.</span>';return;}
+        if(!s.value){fb.innerHTML='<span style="color:var(--warn)">No action selected.</span>';return;}
         if(d.ok.indexOf(s.value)>=0){ok++;fb.innerHTML='<span style="color:var(--ok)">✓ '+d.e+'</span>';}
-        else if(s.value==='allow'){fb.innerHTML='<span style="color:var(--bad)">Allow is a risky thing to do. Allow is only used when it\'s clearly proven that the file isn\'t harmful.</span>';}
-        else fb.innerHTML='<span style="color:var(--bad)">In this case, the other action is more correct. Look at the threat type and file location.</span>';});
-      if(ok===c.det.length){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a16-score').textContent=n+' / 3';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Barcha qarorlar to‘g‘ri! '+(n===3?'<b>All three computers are cleaned Add the result to your report.</b>':'Move to the next state.');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML='To‘g‘ri qarorlar: '+ok+' / '+c.det.length+'. Izohlarni o‘qib, qayta tanlang.';}
+        else if(s.value==='allow'){fb.innerHTML='<span style="color:var(--bad)">✗ Allowing is dangerous here. Allow is used only when a file has been clearly proven harmless.</span>';}
+        else fb.innerHTML='<span style="color:var(--bad)">✗ Another action is more appropriate here. Look at the threat type and where the file is.</span>';});
+      if(ok===c.det.length){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a16-score').textContent=n+' / 3';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: All decisions are correct! '+(n===3?'<b>All three computers are clean — add the result to your report.</b>':'Move on to the next case.');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML='Correct decisions: '+ok+' / '+c.det.length+'. Read the explanations and choose again.';}
     });
     pick(0);
   })();
@@ -875,23 +875,23 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <script>
   (function(){
     var w=document.getElementById('a16-file'); if(!w) return;
-    var F=[['Stipendiya_royxati.pdf.exe',1,'The second extension .exe is the application.'],['Dars_jadvali.pdf',0,'A plain PDF (use an updated PDF reader when you open it anyway).'],['Rasm_2026.jpg.scr',1,'.scr — ekran saqlovchi, aslida bajariladigan fayl.'],['Hisobot.docm',1,'m macros. Be careful when prompted to enable macros.'],['Kurs_ishi.docx',0,'Word document without macros.'],['Bepul_GTA.zip',1,'Pirate game archives are the main route for stealers and miners.'],['Taqdimot.pptx',0,'A PowerPoint file without macros.'],['Yangilanish.bat',1,'.bat — buyruqlar skripti, istalgan buyruqni bajarishi mumkin.'],['Musiqa.mp3',0,'Audio fayl.'],['Invoice.pdf.lnk',1,'.lnk yorliq istalgan buyruqni ishga tushira oladi.']];
+    var F=[['Stipendiya_royxati.pdf.exe',1,'The second extension is .exe — this is a program.'],['Dars_jadvali.pdf',0,'An ordinary PDF (still, open it with an updated PDF reader).'],['Rasm_2026.jpg.scr',1,'.scr — ekran saqlovchi, aslida bajariladigan fayl.'],['Hisobot.docm',1,'m means macros. Be careful if asked to enable macros.'],['Kurs_ishi.docx',0,'A Word document without macros.'],['Bepul_GTA.zip',1,'Pirated game archives are a main route for stealers and miners.'],['Taqdimot.pptx',0,'A PowerPoint file without macros.'],['Yangilanish.bat',1,'.bat — buyruqlar skripti, istalgan buyruqni bajarishi mumkin.'],['Musiqa.mp3',0,'Audio file.'],['Invoice.pdf.lnk',1,'.lnk yorliq istalgan buyruqni ishga tushira oladi.']];
     var st=F.map(function(){return -1;}), ul=w.querySelector('.a16-fl');
     function draw(){ul.innerHTML=F.map(function(f,i){var c=st[i]===1?'bad':st[i]===0?'good':'';return '<li data-i="'+i+'" class="'+c+'"><code>'+f[0]+'</code><span class="t">'+(st[i]===1?'xavfli':st[i]===0?'xavfsiz':'?')+'</span></li>';}).join('');
       [].forEach.call(ul.children,function(li){li.addEventListener('click',function(){var i=+li.getAttribute('data-i');st[i]=st[i]===1?0:1;draw();});});}
     w.querySelector('.a16-fc').addEventListener('click',function(){var ok=0,r=[];F.forEach(function(f,i){if(st[i]===f[1])ok++;else r.push('✗ '+f[0]+' — '+f[2]);});
       var m=w.querySelector('.a16-fm');m.style.border='1px solid '+(ok===F.length?'var(--ok)':'var(--bad)');
-      m.innerHTML='<b>'+ok+' / '+F.length+'</b>'+(ok===F.length?' :ik-ok: Ajoyib! Explorer’da «View → Show → File name extensions» ni yoqib qo‘ying — kengaytmalar doim ko‘rinadi.':'<br>'+r.join('<br>'));});
+      m.innerHTML='<b>'+ok+' / '+F.length+'</b>'+(ok===F.length?' :ik-ok: Excellent! Turn on “View → Show → File name extensions” in Explorer so extensions are always visible.':'<br>'+r.join('<br>'));});
     draw();
   })();
   </script>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="How does the antivirus respond?"><script type="application/json">
-  [{"t":"Eskirgan ta’riflar","task":"<p>The computer has not been online for four months, the Defender specifications have not been updated, and a student unlocked a newly-spread Trojan from a flash drive.</p>","predict":{"q":"Ehtimoliy natija?","o":["The Defender will definitely hold","Signature-based detection may not work High risk of threat passing","Computer shuts down","Fleshka formatlanadi"],"a":1},"result":"Threat likely to pass","why":"Yangi tahdidlar ta’riflarga keyinroq qo‘shiladi; bulutli himoya ham internetsiz ishlamaydi. Evristik usullar qisman yordam berishi mumkin, lekin kafolat yo‘q.","more":"For computers without Internet access, there are ways to update descriptions as an offline package."},
-   {"t":"Allow on device","task":"<p>The user is in the Protection history for blocking a game crack by Defender <b>Allow on device</b> And then he clicked on the button.</p>","predict":{"q":"What will happen then?","o":["Defender will no longer detect this file and it will run freely","The file will still be locked","Permanently disable Defender","The file is quarantined"],"a":0},"result":"Excludes file and runs","why":"An enabled threat will be ignored in subsequent scans. If it's a stealer, the passwords are stolen and the antivirus jim stands.","more":"Authorized list: Virus &amp; threat protection → Allowed threats. Be sure to check this when the service is running!"},
-   {"t":"Tamper Protection","task":"<p>A malicious script is attempting to disable Defender's real-time protection through the registry. Tamper Protection is enabled.</p>","predict":{"q":"Natija?","o":["O‘zgartirish bloklanadi","Himoya o‘chadi","The computer restarts","Defender o‘chiriladi"],"a":0},"result":"O‘zgartirish bloklanadi","why":"Tamper Protection prevents important security settings from being changed outside of the Windows Security interface.","more":"Therefore, during the service check you should also check the status of Tamper Protection."},
-   {"t":"Encoder and backup","task":"<p>Fayllar shifrlangan, «README_RESTORE.txt» paydo bo‘lgan. Defender keyin tahdidni o‘chirdi.</p>","predict":{"q":"Will the files recover automatically?","o":["Yes, after deleting the antivirus","No Deleting the threat will not return encrypted files","Only after reloading","Yes, if he recovers from quarantine"],"a":1},"result":"Yo‘q","why":"Antivirus stops the encryptor, but cannot open files that are already encrypted. They will be restored from a backup (or from protected folders if Controlled folder access is enabled).","more":"In the Windows Security <b>Ransomware protection → Controlled folder access</b> protects important folders from unauthorized modification."}]
+  [{"t":"Outdated definitions","task":"<p>A computer has not been online for 4 months and Defender definitions are not updated. A student opened a newly spreading trojan from a flash drive.</p>","predict":{"q":"Likely result?","o":["Defender will definitely catch it","Signature-based detection may fail — the risk of the threat slipping through is high","The computer shuts down","The flash drive gets formatted"],"a":1},"result":"The threat is very likely to slip through","why":"New threats are added to definitions later, and cloud protection does not work without the Internet either. Heuristics may help partly, but there is no guarantee.","more":"There are ways to update definitions on offline computers with an offline package."},
+   {"t":"“Allow on device”","task":"<p>Because Defender blocked a game “crack”, the user clicked <b>Allow on device</b> in Protection history.</p>","predict":{"q":"What happens next?","o":["Defender no longer detects this file and it runs freely","The file stays blocked anyway","Defender switches off completely","The file goes to quarantine"],"a":0},"result":"The file is excluded and runs","why":"An allowed threat is ignored in later scans. If it is a stealer, passwords get stolen — and the antivirus stays “silent”.","more":"The list of allowed items: Virus &amp; threat protection → Allowed threats. Be sure to check it during service work!"},
+   {"t":"Tamper Protection","task":"<p>A malicious script tries to turn off Defender’s real-time protection through the registry. Tamper Protection is on.</p>","predict":{"q":"Result?","o":["The change is blocked","Protection turns off","The computer restarts","Defender is removed"],"a":0},"result":"The change is blocked","why":"Tamper Protection guards important security settings against changes made outside the Windows Security interface.","more":"That is why a service check should also look at the Tamper Protection state."},
+   {"t":"Ransomware and backups","task":"<p>Files are encrypted and “README_RESTORE.txt” has appeared. Defender later removed the threat.</p>","predict":{"q":"Will the files be restored by themselves?","o":["Yes, after the antivirus removes it","No — removing the threat does not bring back the encrypted files","Only after a restart","Yes, if restored from quarantine"],"a":1},"result":"No","why":"An antivirus stops ransomware but cannot decrypt files already encrypted. They are restored from a backup (or, if Controlled folder access was on, they stay safe in protected folders).","more":"In Windows Security, <b>Ransomware protection → Controlled folder access</b> protects important folders against unauthorised changes."}]
   </script></div>
 </section>
 
@@ -901,25 +901,25 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <div class="callout note"><b>Task 1.</b> Clean all three computers in the “Defender scanner simulator” with the right scan type and the right actions. <b>Task 2.</b> Mark all 10 files correctly in the “File detector”.</div>
 
   <div class="w-order" data-title="3. Procedure for handling an infected computer"><script type="application/json">
-  ["Disconnect the computer from the network (Wi-Fi / cable)","Copy important documents to a separate carrier (without executable files)","Update Defender descriptions (with short-term connections if needed)","Run full scan","Analyze, delete or quarantine the detected","Second scan with Malwarebytes","Microsoft Defender Offline scan , if needed","Change passwords from a clean device and enable 2FA"]
+  ["Disconnect the computer from the network (Wi-Fi/cable)","Copy important documents to a separate drive (without executable files)","Update Defender definitions (connecting briefly if necessary)","Run a Full scan","Analyse the detections and remove or quarantine them","Second scan with Malwarebytes","If needed, Microsoft Defender Offline scan","Change passwords from a clean device and enable 2FA"]
   </script></div>
 
   <div class="w-match" data-title="4. Threat name → its meaning"><script type="application/json">
-  [["Trojan:Win32/…","Malicious program disguised as a useful program"],["PUA:Win32/…","Possibly unwanted (advertising, bundler) software"],["HackTool:Win32/…","A means of breaking/passing (such as a pirate activator)"],["…!ml","Determination based on machine learning model"],["PUP.Optional.… (Malwarebytes)","Optional unwanted program"],["Virus:DOS/EICAR_Test_File","A harmless test file for testing your antivirus"]]
+  [["Trojan:Win32/…","Malware disguised as a useful program"],["PUA:Win32/…","Potentially unwanted program (adware, bundler)"],["HackTool:Win32/…","A cracking/bypass tool (for example, a pirate activator)"],["…!ml","Detection based on a machine learning model"],["PUP.Optional.… (Malwarebytes)","Potentially unwanted application"],["Virus:DOS/EICAR_Test_File","A harmless test file for checking an antivirus"]]
   </script></div>
 
   <div class="w-quiz" data-title="5. Read the PowerShell output"><script type="application/json">
-  [{"q":"<code>RealTimeProtectionEnabled : False</code>What does that mean?","o":["Real-time protection is not checked when opening files that have been disabled","Ta’riflar eskirgan","The computer is not infected","Full scan completed"],"a":0,"e":"Determine the reason: whether another antivirus is installed, has been uninstalled by the user, or was removed by malware."},
-   {"q":"<code>AntivirusSignatureLastUpdated</code> The first step?","o":["Updating with Update-MpSignature and finding the cause","Full scan","Kompyuterni formatlash","Hech narsa"],"a":0,"e":"Scanning with outdated definitions is inefficient."},
-   {"q":"Which command is correct for checking only the flag (F:)?","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","This is the type of scan","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"CustomScan and ScanPath check the selected path."},
-   {"q":"Which command shows the identified threats and actions taken against them?","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection returns the detection events (time, file, result of an action) that are used to detect threats."}]
+  [{"q":"<code>RealTimeProtectionEnabled : False</code>. What does this mean?","o":["Real-time protection is off — files are not checked when opened","The definitions are outdated","There are no viruses on the computer","The Full scan has finished"],"a":0,"e":"Find out why: is another antivirus installed, did the user turn it off, or did malware turn it off?"},
+   {"q":"<code>AntivirusSignatureLastUpdated</code> shows a date 3 months ago. First action?","o":["Update with Update-MpSignature and find out the cause","Full scan","Formatting the computer","Nothing"],"a":0,"e":"Scanning with outdated definitions is ineffective. Update first, then scan."},
+   {"q":"Which command is right for checking only the flash drive (F:)?","o":["Start-MpScan -ScanType CustomScan -ScanPath F:\\","Start-MpScan -ScanType QuickScan","Update-MpSignature F:","Get-MpThreat F:"],"a":0,"e":"CustomScan with the ScanPath parameter checks the chosen path."},
+   {"q":"Which command shows the detected threats and the actions taken on them?","o":["Get-MpThreatDetection","Get-MpComputerStatus","Update-MpSignature","Set-MpPreference"],"a":0,"e":"Get-MpThreatDetection returns detection events (time, file, action result)."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Safe habits"><script type="application/json">
-  [{"s":"Explorer’da fayl kengaytmalarini ko‘rsatishni yoqish «pdf.exe» kabi hiylalarni sezishga yordam beradi.","a":true,"e":"View → Show → File name extensions"},
-   {"s":"You don't need to change your passwords if the antivirus has removed the threat.","a":false,"e":"The stealer may have already sent the data before it was deleted."},
-   {"s":"It is always safe to ask for Enable content in a macro document.","a":false,"e":"Macros can run malicious code. Do not enable if the source is unreliable."},
-   {"s":"Keeping Windows and applications up to date also protects against malware.","a":true,"e":"Many attacks exploit known but unpatched vulnerabilities."}]
+  [{"s":"Showing file extensions in Explorer helps you spot tricks like “pdf.exe”.","a":true,"e":"View → Show → File name extensions."},
+   {"s":"If the antivirus has removed the threat, there is no need to change passwords.","a":false,"e":"A stealer may have already sent the data before it was removed. Change passwords from a clean device."},
+   {"s":"If a document with macros asks to “Enable content”, it is always safe.","a":false,"e":"Malicious code can be run through macros. If the source is not trustworthy, do not enable them."},
+   {"s":"Keeping Windows and programs updated also protects against malware.","a":true,"e":"Many attacks exploit known but unpatched vulnerabilities."}]
   </script></div>
 
   <h3>7. Check on a real computer</h3>
@@ -952,7 +952,7 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
     <h3>Boss level: the “encrypted” computer in the dean's office</h3>
     <p>The secretary of the dean's office calls: “The Excel files on the computer won't open, and <code>README_RESTORE.txt</code> has appeared in every folder. The computer is connected to the local network, and the shared folder holds the whole faculty's documents.” You are the technician on duty. Put the actions in the right order. <span class="xp">+50 XP</span></p>
     <div class="w-order" data-title="Incident response order"><script type="application/json">
-    ["Disconnect the computer immediately (cable and Wi-Fi), but do not turn it off","Notify management and network administrator, check the shared folder","Documentation of the request text and encrypted file samples (without modification)","Run Microsoft Defender Offline scan by updating the specifications","Secondary scan and auto-boot checks with Malwarebytes","Restore encrypted files from the last clean backup","Change passwords, enable Controlled folder access and review the backup table","Writing a report on the incident: cause, damage, work done, recommendations"]
+    ["Disconnect the computer from the network at once (cable and Wi-Fi), but do not switch it off","Inform management and the network administrator, have the shared folder checked","Document the ransom note and samples of encrypted files (without altering them)","Update definitions and run a Microsoft Defender Offline scan","Second scan with Malwarebytes and a check of startup entries","Restore the encrypted files from the last clean backup","Change passwords, enable Controlled folder access and review the backup schedule","Write an incident report: cause, damage, work done, recommendations"]
     </script></div>
     <p><b>Questions for the report:</b> why is it recommended to disconnect the computer from the network rather than switch it off at once? Why is paying the ransom not recommended? How would the “3-2-1” rule from Lab work 17 have helped here?</p>
   </div>
@@ -961,11 +961,11 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which scan is the best for a threat that's lurking in Windows and blocking antivirus?","o":["Microsoft Defender is offline","Quick scan","Custom scan","Hech qaysi"],"a":0,"e":"Offline scanning runs before Windows starts and bypasses hidden threats."},
-   {"q":"What's the main difference between Quarantine and Removal?","o":["A quarantined file can be recovered later","Launches the quarantine file","Deleted file can be recovered from Recycle Bin","Farqi yo‘q"],"a":0,"e":"Karantin — zararsizlantirilgan saqlash; shubhali, lekin balki kerakli fayllar uchun."},
-   {"q":"How does the free version of Malwarebytes work?","o":["As an on-demand second opinion scanner","As the only real-time protection instead of Defender","Faqat Linux’da","For tabs only"],"a":0,"e":"The free version scans on-demand and can work with basic antivirus."},
-   {"q":"<code>Rasm.jpg.scr</code> fayli nima?","o":["Executable file (in the format of a screensaver)","Oddiy rasm","Matnli fayl","Arxiv"],"a":0,"e":"The last extension that solves this is .scr application."},
-   {"q":"What's the first thing you do when you clean up a corrupted computer?","o":["Change important passwords from a clean installation and enable 2FA","Antivirusni o‘chirish","Add everything to Allowed threats","Hech narsa"],"a":0,"e":"Data may already have been stolen Accounts need to be protected."}]
+  [{"q":"Which scan suits a threat hidden inside Windows that blocks the antivirus?","o":["Microsoft Defender Offline scan","Quick scan","Custom scan","None of them"],"a":0,"e":"An offline scan runs before Windows starts and gets around the hidden threat."},
+   {"q":"What is the main difference between “Quarantine” and “Remove”?","o":["A quarantined file can be restored later","Quarantine runs the file","A removed file can be restored from the Recycle Bin","It makes no difference"],"a":0,"e":"Quarantine is neutralised storage, for files that are suspicious but possibly needed."},
+   {"q":"How is the free version of Malwarebytes used?","o":["As an additional (second opinion) on-demand scanner","As the only real-time protection instead of Defender","Only on Linux","Only for flash drives"],"a":0,"e":"The free version scans on demand and can work alongside the main antivirus."},
+   {"q":"What is the file <code>Rasm.jpg.scr</code>?","o":["An executable file (screen saver format)","Ordinary picture","Text file","Archive"],"a":0,"e":"The last extension decides: .scr is a program."},
+   {"q":"What is done first after an infected computer has been cleaned?","o":["Change important passwords from a clean device and enable 2FA","Turn off the antivirus","Add everything to Allowed threats","Nothing"],"a":0,"e":"The data may already have been stolen — the accounts need protecting."}]
   </script></div>
 </section>
 
@@ -988,17 +988,17 @@ PS C:\&gt; Get-MpThreatDetection | Select ThreatID, InitialDetectionTime, Action
   <p>Independent study topic from the course syllabus: <b>“Comprehensive computer maintenance: hardware diagnostics, cleaning, BIOS/UEFI, drivers, disks and operating system maintenance”</b> (4 hours). Within this lab, cover the <b>operating system maintenance — security</b> part of the topic for your variant.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Audit the Defender settings on your home computer and write a report (status, definitions, scans, Allowed threats).",
-   "Create a weekly antivirus service plan for the computer class (20 PCs): scan schedule, update, log form.",
-   "Encryption protection: Write guidelines for controlled folder access, backups and user permissions.",
-   "Flash-based malware: symptoms, cleaning and recovery of hidden folders (with attribute command).",
-   "Compare Microsoft Defender and Malwarebytes: features, differences between free/paid, when to use which.",
-   "Browser threats: malware extensions, notification spam, and a guide to detecting and cleaning up phishing.",
-   "Social engineering examples (Telegram, SMS, yutuq): 6 real-world scenarios and a protection rule for each.",
-   "Create an incident response flowchart for the affected computer.",
-   "Describe the idea of using PowerShell to assemble a Defender state on multiple computers (commands and result table).",
-   "The dangers of pirated software and \"activators\": a brief summary of the legal and technical aspects.",
-   "Windows Security is not installed &amp; Examine the browser control and Device security sections, explaining what each setting does.",
-   "Identification of the Miner program by characteristics: Task Manager, a check plan based on temperature and network parameters."]
+   "Draw up a weekly antivirus service plan for a computer lab (20 PCs): scan schedule, updates, log form.",
+   "Protection against ransomware: write a guide on Controlled folder access, backups and user rights.",
+   "The “shortcut virus” spreading via flash drives: signs, cleanup and restoring hidden folders (with the attrib command).",
+   "Compare Microsoft Defender and Malwarebytes: capabilities, free/paid differences, and when to use which.",
+   "Threats arriving through the browser: malicious extensions, notification spam, phishing — a guide to detection and cleanup.",
+   "Examples of social engineering (Telegram, SMS, “prize”): 6 realistic scenarios with a protection rule for each.",
+   "Draw up an incident response flowchart for an infected computer.",
+   "Describe how you would collect Defender status from several computers with PowerShell (commands and a results table).",
+   "The dangers of pirated software and “activators”: a short essay on the legal and technical aspects.",
+   "Study the App &amp; browser control and Device security sections of Windows Security and explain what each setting does.",
+   "Detecting a miner by its symptoms: an inspection plan based on Task Manager, temperature and network readings."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1218,7 +1218,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1230,7 +1230,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1341,7 +1341,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

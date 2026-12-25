@@ -676,15 +676,15 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="9 терминов"><script type="application/json">
   [
-   {"t":"Jarayon (process)","d":"Копия работающего приложения: имеет собственную память, потоки (threads) и идентификатор (PID). Один браузер может открывать десятки процессов."},
-   {"t":"CPU Utilization","d":"Доля времени занятости процессора. Постоянно 90100% перегружен или какой-то процесс отключен"},
-   {"t":"Память: In use / Available","d":"В настоящее время используемая и свободная (нередко может быть отдана) физическая память. In use содержит Compressed сжатые страницы"},
-   {"t":"Committed","d":"Dasturlarga va\u2019da qilingan xotira (RAM + sahifalash fayli). Limitga yaqinlashsa — «xotira yetmayapti» ogohlantirishi."},
-   {"t":"Диск Активное время","d":"Доля времени, в течение которого диск был занят. на жестком диске длительное время система будет работать на 100% даже при низкой скорости чтения/записи."},
-   {"t":"Утечка памяти (memory leak)","d":"Продолжительное увеличение объема памяти, используемой программой, без восстановления ее загрузки."},
-   {"t":"Startup impact","d":"Оценка Task Manager на то, насколько автоматически загружаемая программа замедляет запуск системы: Low, Medium, High (или Not measured)."},
-   {"t":"HWiNFO Sensors","d":"Стены датчиков устройства: температура, частота, мощность, напряжение, вентиляторы."},
-   {"t":"Jurnal (logging)","d":"Запишите значения датчиков в файл CSV. Затем вы можете создать график в Excel, чтобы увидеть, когда возникла проблема."}
+   {"t":"Процесс","d":"Работающий экземпляр программы: у него своя память, потоки (threads) и идентификатор (PID). Один браузер может открыть десятки процессов."},
+   {"t":"Загрузка ЦП (CPU Utilization)","d":"Доля времени, когда процессор занят. Постоянные 90–100% — тяжёлая нагрузка или «зависший» процесс."},
+   {"t":"Memory: In use / Available","d":"Занятая сейчас и свободная (которую можно быстро выделить) физическая память. «Compressed» внутри In use — сжатые страницы."},
+   {"t":"Выделенная память (Committed)","d":"Память, обещанная программам (RAM + файл подкачки). При приближении к лимиту появляется предупреждение ‘не хватает памяти\u2019."},
+   {"t":"Disk Active time","d":"Доля времени, когда диск занят. Долгие 100% на HDD — система «зависает», даже если скорость чтения/записи низкая."},
+   {"t":"Утечка памяти (memory leak)","d":"Программа не возвращает использованную память, и её объём непрерывно растёт со временем. Признак — постоянный рост в столбце Memory."},
+   {"t":"Влияние на запуск (Startup impact)","d":"Оценка Task Manager, насколько автозагружаемая программа замедляет запуск системы: Low, Medium, High (или Not measured)."},
+   {"t":"HWiNFO Sensors","d":"Окно датчиков оборудования: температура, частота, мощность, напряжение, вентиляторы. Столбцы: Current, Minimum, Maximum, Average."},
+   {"t":"Журналирование (logging)","d":"Запись значений датчиков по времени в файл (CSV). Потом можно построить график в Excel и увидеть, когда возникла проблема."}
   ]
   </script></div>
 </section>
@@ -716,11 +716,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-oyin:</span><b>«Лаги» в игре</b>В Task Manager всё хорошо, а в HWiNFO GPU 88 °C и частота упала — причина в железе.</div>
   </div>
   <div class="w-tf" data-title="Разминка: 5 утверждений"><script type="application/json">
-  [{"s":"CPU 100% всегда означает сбой.","a":false,"e":"Это норма при выполнении сложных задач (рендеринг, компиляция, игра)."},
-   {"s":"Знак утечки памяти Процесс постоянно увеличивает значение памяти с течением времени.","a":true,"e":"Наблюдайте несколько минут: если рост не прекратится, вероятность утечки выше."},
-   {"s":"csrss.exe ko‘p CPU olsa, uni End task bilan yopish xavfsiz.","a":false,"e":"Bu muhim tizim jarayoni; uni yakunlash Windows’ning qulashiga olib keladi."},
-   {"s":"В HWiNFO столбец Maximum показывает наибольшее значение, зарегистрированное с момента нажатия Reset.","a":true,"e":"Поэтому перед тестом мы нажимаем Reset, чтобы получить чистый показатель."},
-   {"s":"Диск действительно испорчен, если время активного диска составляет 100%.","a":false,"e":"Чаще всего это тяжелая загрузка (обновление, сканирование, просмотр страниц). Проверьте состояние диска отдельно с помощью CrystalDiskInfo."}]
+  [{"s":"CPU 100% всегда означает неисправность.","a":false,"e":"Во время тяжёлой задачи (рендер, компиляция, игра) это норма. Проблема — высокая нагрузка без причины или постоянно."},
+   {"s":"Признак утечки памяти — непрерывный рост значения Memory у процесса со временем.","a":true,"e":"Понаблюдайте несколько минут: если рост не прекращается — вероятна утечка."},
+   {"s":"Если csrss.exe занимает много CPU, его безопасно закрыть через End task.","a":false,"e":"Это важный системный процесс; его завершение приводит к краху Windows."},
+   {"s":"Столбец Maximum в HWiNFO показывает наибольшее значение с момента нажатия Reset.","a":true,"e":"Поэтому перед тестом нажимают Reset, чтобы получить чистое измерение."},
+   {"s":"Если Disk Active time 100%, диск точно неисправен.","a":false,"e":"Чаще это тяжёлая нагрузка (обновление, проверка, подкачка). Здоровье диска проверяют отдельно — в CrystalDiskInfo."}]
   </script></div>
 </section>
 
@@ -786,12 +786,12 @@ code{color:var(--accent)}
     // p: [nom, cpu%, mem MB, disk MB/s, net Mbps, o‘sish: {mem:+MB/s}]
     var BASE=[['Desktop Window Manager',1.2,90,0,0],['Windows Explorer',0.8,120,0.1,0],['Service Host: Local System',0.4,60,0.1,0],['Antimalware Service Executable',0.3,180,0,0],['System',0.6,0.1,0.2,0],['Client Server Runtime Process',0.2,2,0,0],['Telegram Desktop',0.5,310,0,0.1],['Microsoft Edge (12)',2.1,1350,0.1,0.3]];
     var C=[
-      {n:'Brauzer tabi',t:'Компьютер внезапно запустился, но в браузере был открыт неизвестный сайт.',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'Нагружает процессор не весь браузер, а одна вкладка внутри (например, реклама или сайт с майнер-скриптом в браузере). Откройте группу и закройте эту вкладку остальные работы сохраняются.'},
-      {n:'Xotira oqishi',t:'Утром всё было хорошо, а к полудню все стало сухим. Telegram открыт в фоновом режиме весь день.',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Memory ustuni to‘xtovsiz o‘syapti — xotira oqishi belgisi. Dasturni yopib qayta oching va yangilang; muammo takrorlansa — ishlab chiquvchiga xabar.'},
-      {n:'Disk 100%',t:'Компьютер кабинета (HDD). Всё медленно, дисковая лампа всегда включена. Сегодня второй вторник месяца.',mod:{'Хост службы: Windows Update':[6,140,38,4]},add:[['Хост службы: Windows Update',6,140,38,4]],sum:{disk:100},hog:'Хост службы: Windows Update',act:'wait',e:'Windows yangilanishi diskni band qilgan. Uni o‘ldirish yangilanishni buzishi mumkin. Tugashini kuting, yangilanishlarni ish vaqtidan tashqariga (Active hours) rejalashtiring; HDD o‘rniga SSD — uzoq muddatli yechim.'},
-      {n:'Tarmoq band',t:'Спальня. У всех медленный интернет, но мой компьютер тоже ничего не загружает.',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'Torrent mijozi fonda tarqatish (upload) bilan kanalni band qilgan. Dastur sozlamalarida tezlik limitini qo‘ying yoki tarqatishni to‘xtating; kerak bo‘lmasa avtoyuklanishdan olib tashlang.'},
-      {n:'Shubhali jarayon',t:'Вентилятор работает громко, даже когда компьютер пуст. Загрузка немного снижается при открытии Task Manager.',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'Название напоминает системный процесс (svchost, а не svchosts), постоянно загружающий процессор символ скрытого майнера. Проверьте местоположение файла (если AppData явно подозрителен), завершите процесс и выполните полное сканирование с помощью Defender/Malwarebytes (Лаборатория 16).'},
-      {n:'Tizim jarayoni',t:'Antivirus запускает еженедельное полное сканирование, CPU около 35%.',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'Это защитный процесс Microsoft Defender . Вы не можете и не должны отключать его. Подождите, пока сканирование закончится, или измените запланированное время сканирования.'}
+      {n:'Вкладка браузера',t:'«Компьютер вдруг «завыл», в браузере был открыт только один незнакомый сайт».',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'Процессор нагружает не весь браузер, а одна вкладка в нём (например, реклама или сайт с майнер-скриптом). Раскройте группу и закройте эту вкладку — остальная работа сохранится.'},
+      {n:'Утечка памяти',t:'«Утром всё было хорошо, к обеду всё зависло. Telegram весь день открыт в фоне».',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Столбец Memory непрерывно растёт — признак утечки памяти. Закройте и откройте программу, обновите её; если повторится — сообщите разработчику.'},
+      {n:'Disk 100%',t:'Компьютер кафедры (HDD). «Всё тормозит, индикатор диска горит постоянно». Сегодня второй вторник месяца.',mod:{'Service Host: Windows Update':[6,140,38,4]},add:[['Service Host: Windows Update',6,140,38,4]],sum:{disk:100},hog:'Service Host: Windows Update',act:'wait',e:'Диск занят обновлением Windows. Если его убить, обновление может повредиться. Дождитесь окончания, запланируйте обновления вне рабочего времени (Active hours); долгосрочное решение — SSD вместо HDD.'},
+      {n:'Сеть занята',t:'Общежитие. «У всех Интернет медленный, а мой компьютер ведь ничего не скачивает».',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'Торрент-клиент занял канал фоновой раздачей (upload). Задайте в настройках лимит скорости или остановите раздачу; если не нужен — уберите из автозагрузки.'},
+      {n:'Подозрительный процесс',t:'«Даже когда компьютер простаивает, вентилятор шумит. При открытии Task Manager нагрузка немного падает».',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'Имя замаскировано под системный процесс (не «svchost», а «svchosts»), CPU нагружен постоянно — признак скрытого майнера. Проверьте расположение файла (если AppData — явно подозрительно), завершите процесс и выполните полную проверку Defender/Malwarebytes (лабораторная 16).'},
+      {n:'Системный процесс',t:'«Антивирус начал еженедельное полное сканирование, CPU около 35%. Студент хочет отключить «Antimalware Service Executable»».',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'Это Microsoft Defender — процесс защиты. Отключить его нельзя и не нужно. Дождитесь окончания проверки или измените время запланированного сканирования.'}
     ];
     var cur=0, done={}, rows=[], sortK='cpu', sortD=-1, selName=null, t=0, timer=null;
     var tabs=w.querySelector('.a20-tabs'), tb=w.querySelector('tbody'), out=w.querySelector('.a20-out'), sumEl=w.querySelector('.a20-sum'), hist={cpu:[],mem:[],disk:[],net:[]};
@@ -816,18 +816,18 @@ code{color:var(--accent)}
       var list=rows.slice().sort(function(a,b){if(sortK==='n')return sortD*(a.n<b.n?-1:1);return sortD*(a[sortK]-b[sortK]);});
       tb.innerHTML=list.map(function(r){return '<tr data-n="'+r.n+'"'+(r.n===selName?' class="sel"':'')+'><td>'+r.n+'</td>'+['cpu','mem','disk','net'].map(function(k){return '<td class="'+heat(k,r[k])+'">'+fmt(k,r[k])+'</td>';}).join('')+'</tr>';}).join('');
     }
-    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Tanlangan jarayon: '+selName;draw();});
+    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Выбранный процесс: '+selName;draw();});
     [].forEach.call(w.querySelectorAll('th'),function(th){th.addEventListener('click',function(){var k=th.getAttribute('data-k');if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'?1:-1;}draw();});});
     function pick(k){cur=k;selName=null;hist={cpu:[],mem:[],disk:[],net:[]};w.querySelector('.a20-act').value='';w.querySelector('.a20-pick').textContent='Выбранный процесс: —';
       [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a20-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='Выберите виновную строку и отметьте действие.';
+      w.querySelector('.a20-case').innerHTML='<b>Состояние '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='Отсортируйте, выберите строку-виновника и отметьте действие.';
       build();tick();if(timer)clearInterval(timer);timer=setInterval(tick,1000);}
     w.querySelector('.a20-chk').addEventListener('click',function(){var c=C[cur],a=w.querySelector('.a20-act').value;
-      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval jadvaldan jarayonni tanlang (qatorni bosing).';return;}
-      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu jarayon emas. Mos ustun bo‘yicha saralang: muammo CPU’dami, xotiradami, diskdami yoki tarmoqdami?'+(/System|Client Server/.test(selName)?' Внимание: это системный процесс никогда его не заканчивайте!':'');return;}
-      if(!a){out.textContent='Amalni tanlang.';return;}
-      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>Все случаи решены!</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Jarayon to‘g‘ri topildi, lekin amal mos emas. '+(a==='end'?'End task наиболее грубый способ: может быть потеря не сохраненной работы, сбой обновления или возвращение проблемы. ':'')+'Перечитайте описание состояния.';}
+      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Сначала выберите процесс в таблице (нажмите на строку).';return;}
+      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Это не тот процесс. Отсортируйте по нужному столбцу: проблема в CPU, памяти, диске или сети?'+(/System|Client Server/.test(selName)?' Внимание: это системный процесс — никогда не завершайте его!':'');return;}
+      if(!a){out.textContent='Выберите действие.';return;}
+      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Верно! '+c.e+(n===6?' <b>Все случаи решены!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Процесс найден верно, но действие не подходит. '+(a==='end'?'«End task» — самый грубый способ: может пропасть несохранённая работа, повредиться обновление или вернуться проблема. ':'')+'Перечитайте описание ситуации.';}
     });
     pick(0);
   })();
@@ -876,14 +876,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a20-hw'); if(!w) return;
-    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Использованная физическая память','MB'],['Температура диска (NVMe)','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (taxminiy)','V']];
+    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Physical Memory Used','MB'],['Drive Temperature (NVMe)','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (примерно)','V']];
     var snap={}, mode='idle', sec=0, st={}, T={cpu:42,gpu:40,nv:38}, log=false, csv='', runSec={idle:0,cpu:0,game:0}, resetMode=null, maxThr=false;
     function target(){return mode==='idle'?{cpu:44,clk:1400,pw:9,use:4,gpu:41,gl:3,mem:6100,nv:39,fan:2100,v:12.08}:mode==='cpu'?{cpu:97,clk:3300,pw:45,use:100,gpu:46,gl:5,mem:6400,nv:44,fan:5200,v:11.98}:{cpu:86,clk:3900,pw:32,use:68,gpu:79,gl:97,mem:9800,nv:47,fan:5000,v:11.94};}
     function step(){var g=target();
       T.cpu+= (g.cpu-T.cpu)*0.25+(Math.random()-.5)*1.2; T.gpu+=(g.gpu-T.gpu)*0.15+(Math.random()-.5)*0.8; T.nv+=(g.nv-T.nv)*0.1;
       var thr= T.cpu>=95.5;
       var clk= thr? 2600+Math.random()*300 : g.clk*(0.97+Math.random()*0.06);
-      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Температура диска (NVMe)':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (taxminiy)':g.v+(Math.random()-.5)*0.03};
+      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Drive Temperature (NVMe)':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (примерно)':g.v+(Math.random()-.5)*0.03};
       Object.keys(v).forEach(function(k){var s=st[k]||(st[k]={min:v[k],max:v[k],sum:0,n:0});s.cur=v[k];if(v[k]<s.min)s.min=v[k];if(v[k]>s.max)s.max=v[k];s.sum+=v[k];s.n++;});
       if(resetMode===mode) runSec[mode]++; else if(resetMode!==null) resetMode='mixed';
       if(thr&&resetMode==='cpu') maxThr=true;
@@ -898,26 +898,26 @@ code{color:var(--accent)}
       return '<tr><td>'+s[0]+'</td><td>'+f(s[0],q.cur)+'</td><td>'+f(s[0],q.min)+'</td><td>'+f(s[0],q.max)+'</td><td>'+f(s[0],q.sum/q.n)+'</td></tr>';}).join('');}
     [].forEach.call(w.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');[].forEach.call(w.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b);});});});
     w.querySelector('.a20-rs').addEventListener('click',function(){st={};resetMode=mode;runSec={idle:0,cpu:0,game:0};maxThr=false;draw();});
-    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Jurnal: yozilmoqda':':ik-saqlash: Журнал: выкл.';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
+    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Журнал: идёт запись':':ik-saqlash: Журнал: выкл.';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
     w.querySelector('.a20-qc').addEventListener('click',function(){var o=w.querySelector('.a20-qo'),r=[],ok=0;
       var a1=parseFloat(w.querySelector('.a20-q1').value.replace(',','.')), a2=w.querySelector('.a20-q2').value.trim().toLowerCase(), a3=parseFloat(w.querySelector('.a20-q3').value.replace(',','.'));
-      if(!snap.cpu) r.push('12) Нажмите Reset в режиме напряжения процессора, подождите не менее 20 секунд (не переключайте режим), а затем проверьте.');
-      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) Пакет CPU Max ≈ '+snap.cpu.max.toFixed(1)+' °C');} else r.push('1) Перечитайте столбец максимума.');
+      if(!snap.cpu) r.push('1–2) Сначала в режиме нагрузки CPU нажмите Reset, подождите минимум 20 секунд (не меняйте режим), затем проверьте.');
+      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) CPU Package Max ≈ '+snap.cpu.max.toFixed(1)+' °C');} else r.push('✗ 1) Перечитайте столбец Maximum.');
         var yes=/^(ha|yes|bor)$/.test(a2), no=/^(yo‘q|yo\u2019q|yoq|yo'q|no)$/.test(a2);
-        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'да Максимальный столбец Yes с пониженной частотой':'yo‘q'));} else r.push('2) Смотрите столбец Maximum в строке Thermal Throttling.'); }
-      if(!snap.game) r.push('3) В игровом режиме нажмите Reset, подождите не менее 20 секунд, а затем проверьте.');
-      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('3) Прочитайте столбец Average (сравнивается со значением на момент проверки).'); }
-      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Ajoyib — Min/Max/Average ni to‘g‘ri o‘qiysiz!':'');});
+        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'да — в столбце Maximum «Yes», частота снизилась':'нет'));} else r.push('✗ 2) Посмотрите столбец Maximum в строке Thermal Throttling.'); }
+      if(!snap.game) r.push('3) В игровом режиме нажмите Reset, подождите минимум 20 секунд, затем проверьте.');
+      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('✗ 3) Прочитайте столбец Average (сравнивается со значением на момент проверки).'); }
+      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Отлично — вы правильно читаете Min/Max/Average!':'');});
     draw(); setInterval(step,1000);
   })();
   </script>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат мониторинга"><script type="application/json">
-  [{"t":"При открытии диспетчера задач","task":"<p>Иногда скрытый майнер замечает, что окно Менеджера задач открыто, и снижает свою загрузку.</p>","predict":{"q":"Как это определить?","o":["Запись нагрузки и температуры процессора при закрытии Task Manager с HWiNFO или другим мониторингом","Открыть несколько менеджеров задач","Monitorni o‘chirish","Imkonsiz"],"a":0},"result":"Jurnal yozish","why":"Журнал HWiNFO Task Manager также записывает использование процессора, температуру и мощность в момент закрытия.","more":"Также сканирование Resource Monitor и Defender/Malwarebytes (лаборатория 16)."},
-   {"t":"Xotira 90%","task":"<p>8 ГБ оперативной памяти, 60 вкладок в браузере.</p>","predict":{"q":"Почему диск занят?","o":["Windows записывает в файл страниц из- за недостатка памяти","Disk buzilgan","Internet sekin","Антивирус всегда"],"a":0},"result":"Sahifalash (paging)","why":"Когда физическая память заканчивается, страницы с меньшим количеством использования удаляются на диск.","more":"Решение: уменьшить размеры вкладок, увеличить объем памяти, SSD."},
-   {"t":"Startup impact","task":"<p>В стартап-приложениях 9 приложений с High impact, среди которых 3 игровых лаунчера и 2 обновляющих.</p>","predict":{"q":"К чему приводит отключение ненужных?","o":["Windows загружается быстрее, приложения не удаляются открывается вручную","Постоянное удаление приложений","Компьютер не загружается","Ничего не изменится"],"a":0},"result":"Tezroq yuklanish","why":"Disable отключает только автозагрузку.","more":"Не отключайте важные элементы, такие как антивирус, а также вспомогательные функции для драйверов (например, сенсорную панель)."},
-   {"t":"Температура графического процессора и FPS","task":"<p>В игре FPS снижается через 30 минут. в Task Manager GPU 99%, в HWiNFO GPU 88 °C, частота GPU намного ниже начальной.</p>","predict":{"q":"Sabab?","o":["Загрев и снижение частоты GPU (термическое ограничение)","Internet sekin","Xotira oqishi","Disk to‘lgan"],"a":0},"result":"Термический предел GPU","why":"Классический термический пейзаж с постоянной нагрузкой, повышением температуры и понижением частоты.","more":"Очистка радиатора видеокарты, воздушный поток корпуса (лаборатория 15)."}]
+  [{"t":"При открытии Task Manager","task":"<p>Скрытый майнер иногда замечает, что открыто окно Task Manager, и снижает свою нагрузку.</p>","predict":{"q":"Как это выявить?","o":["Записывать в журнал загрузку и температуру CPU при закрытом Task Manager через HWiNFO или другой мониторинг","Чаще открывать Task Manager","Выключить монитор","Невозможно"],"a":0},"result":"Ведение журнала","why":"Журнал HWiNFO фиксирует CPU usage, температуру и мощность и при закрытом Task Manager — «маскировка» раскрывается.","more":"А также Resource Monitor и проверка Defender/Malwarebytes (лабораторная 16)."},
+   {"t":"Память 90%","task":"<p>8 ГБ RAM, 60 вкладок в браузере. Memory 90%, Disk (HDD) Active time 100%.</p>","predict":{"q":"Почему занят диск?","o":["Из-за нехватки памяти Windows пишет в файл подкачки (pagefile)","Диск неисправен","Медленный интернет","Антивирус всегда так"],"a":0},"result":"Подкачка (paging)","why":"Когда физическая память заканчивается, редко используемые страницы выгружаются на диск. HDD медленный — система зависает.","more":"Решение: меньше вкладок, больше памяти, SSD."},
+   {"t":"Влияние на запуск (Startup impact)","task":"<p>В Startup apps 9 программ с impact «High», среди них 3 игровых лаунчера и 2 «обновлятора».</p>","predict":{"q":"К чему приведёт «Disable» для ненужных?","o":["Windows загружается быстрее, программы не удаляются — их можно открыть вручную","Программы удаляются полностью","Компьютер перестанет загружаться","Ничего не изменится"],"a":0},"result":"Более быстрая загрузка","why":"Disable отключает только автозагрузку.","more":"Не отключайте важные: антивирус, помощники драйверов (например, тачпада)."},
+   {"t":"Температура GPU и FPS","task":"<p>В игре через 30 минут упал FPS. В Task Manager GPU 99%, в HWiNFO GPU 88 °C, частота GPU намного ниже начальной.</p>","predict":{"q":"Причина?","o":["GPU перегрелся и снизил частоту (термическое ограничение)","Медленный интернет","Утечка памяти","Диск переполнен"],"a":0},"result":"Термическое ограничение GPU","why":"Нагрузка не менялась, температура выросла, частота упала — классическая термическая картина.","more":"Очистка радиатора видеокарты, воздушный поток корпуса (лабораторная 15)."}]
   </script></div>
 </section>
 
@@ -927,25 +927,25 @@ code{color:var(--accent)}
   <div class="callout note"><b>Задание 1.</b> Решите все 6 случаев в симуляторе Task Manager (6 / 6). <b>Задание 2.</b> Выполните 3 задания по измерениям в симуляторе HWiNFO и перенесите в отчёт фрагмент журнала из 5 строк.</div>
 
   <div class="w-match" data-title="3. Вопрос → где получить ответ"><script type="application/json">
-  [["Какой процесс загружает CPU больше всего?","Task Manager → Processes, сортировка по ЦП"],["Где находится файл процесса?","Details → Открыть местоположение файла"],["Какой процесс записывает какой файл на диск?","Resource Monitor → Диск"],["Процессор затормозил?","HWiNFO → Thermal Throttling, Core Clocks (на английском языке)"],["Какие приложения загружаются вместе с Windows?","Task Manager → Startup apps"],["Какая программа вышла из строя вчера вечером?","Монитор надежности (perfmon / rel)"]]
+  [["Какой процесс сильнее всего нагружает CPU?","Task Manager → Processes, сортировка по CPU"],["Где расположен файл процесса?","Details → Open file location"],["Какой процесс какой файл пишет на диск?","Resource Monitor → Disk"],["Был ли троттлинг процессора?","HWiNFO → Thermal Throttling, Core Clocks"],["Какие программы запускаются вместе с Windows?","Task Manager → Startup apps"],["Какая программа вчера аварийно завершилась?","Reliability Monitor (perfmon /rel)"]]
   </script></div>
 
   <div class="w-order" data-title="4. Порядок мониторинга при жалобе «компьютер тормозит»"><script type="application/json">
-  ["Определение жалобы: когда, в какой программе, как давно","Task Manager → Performance: какой ресурс заполнен","Найти виновника, отсортировав данный ресурс в процессе","Проверка процесса с помощью Details/Open file location","Проверка температуры, частоты и тротлинга с помощью HWiNFO","Соответствующая мера: закрытие, перезапуск, ограничение или ожидание","Повторить измерение и записать результат в отчет"]
+  ["Уточнить жалобу: когда, в какой программе, с какого времени","Task Manager → Performance: какой ресурс заполнен","Отсортировать Processes по этому ресурсу и найти виновника","Проверить процесс через Details/Open file location","Проверить температуру, частоту и троттлинг в HWiNFO","Подходящая мера: закрыть, перезапустить, ограничить или подождать","Измерить заново и записать результат в отчёт"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Истолкуйте показатели"><script type="application/json">
-  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Xulosa?","o":["Почти полная память, Windows сжимает страницы Нужно уменьшить количество приложений или добавить оперативную память","Xotira yetarli","Disk buzilgan","CPU yetishmaydi"],"a":0,"e":"Low Available и high Compressed означает дефицит памяти."},
-   {"q":"Bitta jarayonning Memory qiymati 10 daqiqada 400 MB dan 1.9 GB gacha to‘xtovsiz o‘sdi. Bu?","o":["Возможность утечки памяти","Me’yoriy kesh","Disk xatosi","Tarmoq hujumi"],"a":0,"e":"Устойчивый рост означает убыль."},
-   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. Bu nimani bildiradi?","o":["Не менее одного тротлинга в ходе испытания","Никакого дросселирования","Теперь есть дросселирование","Sensor buzilgan"],"a":0,"e":"Да в столбце максимума произошел по крайней мере один раз после сброса."},
-   {"q":"Время работы диска 100%, но чтение/запись только 12 МБ/с (HDD).","o":["Много маленьких случайных запросов или проблемы со здоровьем диска Необходимо проверить CrystalDiskInfo","Диск слишком быстрый","Tarmoq sekin","GPU yuklangan"],"a":0,"e":"HDD tasodifiy kichik so‘rovlarda juda sekin; shuningdek qayta o‘qishlar (yomon sektorlar) ham sabab bo‘lishi mumkin."}]
+  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Вывод?","o":["Память почти заполнена, Windows сжимает страницы — нужно сократить число программ или добавить RAM","Памяти достаточно","Диск неисправен","Не хватает CPU"],"a":0,"e":"Мало Available и много Compressed — признак нехватки памяти."},
+   {"q":"Значение Memory одного процесса за 10 минут непрерывно выросло с 400 МБ до 1,9 ГБ. Что это?","o":["Вероятна утечка памяти","Нормальный кэш","Ошибка диска","Сетевая атака"],"a":0,"e":"Рост без стабилизации — признак утечки."},
+   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. Что это означает?","o":["За время теста троттлинг был хотя бы раз","Троттлинга не было никогда","Троттлинг идёт прямо сейчас","Датчик сломан"],"a":0,"e":"Yes в столбце Maximum — с момента Reset это случилось хотя бы один раз."},
+   {"q":"Disk Active time 100%, но Read/Write всего 1–2 MB/s (HDD). Вероятная причина?","o":["Множество мелких случайных запросов или проблемы со здоровьем диска — проверить в CrystalDiskInfo","Диск очень быстрый","Сеть медленная","GPU загружен"],"a":0,"e":"HDD очень медленно работает с мелкими случайными запросами; причиной могут быть и повторные чтения (плохие сектора)."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Безопасный мониторинг"><script type="application/json">
-  [{"s":"Перед закрытием неизвестного процесса необходимо проверить его местоположение и издателя.","a":true,"e":"Названия, похожие на системные процессы типичный трюк вредоносных программ."},
-   {"s":"При запуске отключенная программа выходит из компьютера.","a":false,"e":"Только автозапуск отключается."},
-   {"s":"Показатели напряжения в HWiNFO имеют точность, равную измерению мультиметра.","a":false,"e":"Plata sensorlari taxminiy; aniq o‘lchov uchun multimetr kerak."},
-   {"s":"Если обновление Windows заняло диск, рекомендуется остановить его с помощью задачи End.","a":false,"e":"Отключение обновления может повредить системные файлы. Подходит ждать и планировать"}]
+  [{"s":"Перед закрытием неизвестного процесса нужно проверить расположение его файла и издателя.","a":true,"e":"Имена, похожие на системные процессы, — обычная уловка вредоносных программ."},
+   {"s":"Программа, отключённая («Disable») в Startup, удаляется с компьютера.","a":false,"e":"Отключается только автозагрузка."},
+   {"s":"Показания напряжения в HWiNFO по точности равны измерению мультиметром.","a":false,"e":"Датчики платы приблизительны; для точного измерения нужен мультиметр."},
+   {"s":"Если обновление Windows занимает диск, рекомендуется остановить его через End task.","a":false,"e":"Прерывание обновления может повредить системные файлы. Правильно — подождать и запланировать."}]
   </script></div>
 
   <h3>7. Мониторинг на настоящем компьютере</h3>
@@ -983,10 +983,10 @@ Processes (CPU bo‘yicha): Video muharrir 82%, Chrome (31) 11%, OneDrive 3%
 HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
         CPU Fan 2150 RPM (Max 2200), GPU 54 °C, Drive (HDD) 49 °C</pre></div>
     <div class="w-quiz" data-title="Босс: список проблем"><script type="application/json">
-    [{"q":"Nega Speed 2.1 GHz, Base speed esa 3.6 GHz?","o":["Троттинг: CPU снижает частоту при 99100 °C","Режим энергосбережения всегда","Xotira oqishi","Internet sekin"],"a":0,"e":"Thermal Throttling на HWiNFO: Yes недостаточно охлаждения (Лаборатория 15: очистка, термопаста)."},
-     {"q":"Вывод из памяти?","o":["94% band, Committed limitga yaqin — sahifalash; Chrome tablarini yopish va/yoki RAM qo‘shish kerak","Xotira yetarli","Не используется память","Важно использовать только память GPU"],"a":0,"e":"Высокий In use и Committed недостаточно памяти для экспорта."},
-     {"q":"Диск 1 (HDD) занят на 100%.Самые полезные советы?","o":["Переместить файлы проекта на SSD (или установить кэш на SSD)","Форматирование жесткого диска","Defender’ni o‘chirish","Monitor almashtirish"],"a":0,"e":"При работе с видеофайлами жесткий диск становится узким."},
-     {"q":"Какой порядок разрешения проблем предпочтительнее?","o":["Avval sovutish (throttling), keyin xotira va disk; har qadamdan keyin qayta o‘lchash","Все сразу, без масштабов","Закрыть только Chrome","Переустановка Windows"],"a":0,"e":"Eng katta ta’sirli va arzon chora — sovutish; har o‘zgarishdan keyin o‘lchov ta’sirni ko‘rsatadi."}]
+    [{"q":"Почему Speed 2.1 GHz, а Base speed — 3.6 GHz?","o":["Троттлинг: CPU снизил частоту при 99–100 °C","Режим энергосбережения всегда такой","Утечка памяти","Медленный интернет"],"a":0,"e":"Thermal Throttling: Yes в HWiNFO — охлаждения не хватает (лабораторная 15: чистка, термопаста)."},
+     {"q":"Вывод по памяти?","o":["Занято 94%, Committed близко к лимиту — подкачка; нужно закрыть вкладки Chrome и/или добавить RAM","Памяти достаточно","Память вообще не используется","Важна только память GPU"],"a":0,"e":"Высокие In use и Committed — для экспорта не хватает памяти."},
+     {"q":"Disk 1 (HDD) занят на 100%. Самый полезный совет?","o":["Перенести файлы проекта на SSD (или разместить кэш на SSD)","Отформатировать HDD","Отключить Defender","Замена монитора"],"a":0,"e":"При работе с видеофайлами HDD становится узким местом."},
+     {"q":"Какой порядок устранения проблем предпочтителен?","o":["Сначала охлаждение (троттлинг), потом память и диск; после каждого шага измерять заново","Всё сразу, без измерений","Только закрыть Chrome","Переустановка Windows"],"a":0,"e":"Самая действенная и дешёвая мера — охлаждение; измерение после каждого изменения показывает эффект."}]
     </script></div>
   </div>
 </section>
@@ -994,11 +994,11 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Самый быстрый клавишный ход для открытия диспетчера задач?","o":["Ctrl+Shift+Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc открывает диспетчер задач."},
-   {"q":"Где вы видите PID и имя exe процесса?","o":["Details bo‘limida","Startup apps","App history","Users"],"a":0,"e":"Details полный технический список процессов."},
-   {"q":"Что означает очистка Min/Max/Average в HWiNFO?","o":["Reset","Logging","Summary","Export"],"a":0,"e":"Кнопка Reset возвращает статистику к нулю."},
-   {"q":"В каких случаях End task является правильным решением?","o":["Не отвечает (Not responding), неважное приложение или подтвержденный вредоносный процесс","Antimalware Service Executable во время сканирования","При запуске Windows Update","System jarayoni"],"a":0,"e":"Системы и защитные процессы не могут быть завершены."},
-   {"q":"Какие два показателя следует увидеть вместе, чтобы подтвердить троттинг?","o":["Температура (пакет процессора) и частота (часы ядра)","Диск и сеть","Память и диск","Только использование процессора"],"a":0,"e":"Высокая температура + частота падения под нагрузкой дротлинг."}]
+  [{"q":"Какое самое быстрое сочетание клавиш открывает Task Manager?","o":["Ctrl+Shift+Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc открывает Task Manager напрямую."},
+   {"q":"Где посмотреть PID и имя exe процесса?","o":["На вкладке Details","Startup apps","App history","Users"],"a":0,"e":"Details — полный технический список процессов."},
+   {"q":"Как называется сброс Min/Max/Average в HWiNFO?","o":["Reset","Logging","Summary","Export"],"a":0,"e":"Кнопка Reset обнуляет статистику."},
+   {"q":"В каком случае «End task» — правильная мера?","o":["Не отвечающая (Not responding) неважная программа или подтверждённый вредоносный процесс","Antimalware Service Executable во время проверки","Во время работы Windows Update","Процесс System"],"a":0,"e":"Системные и защитные процессы завершать нельзя."},
+   {"q":"Какие два показателя нужно смотреть вместе, чтобы подтвердить троттлинг?","o":["Температура (CPU Package) и частота (Core Clocks)","Диск и сеть","Память и диск","Только CPU usage"],"a":0,"e":"Высокая температура + упавшая под нагрузкой частота — троттлинг."}]
   </script></div>
 </section>
 
@@ -1020,18 +1020,18 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Программа HWiNFO и мониторинг оборудования»</b> (2 часа). Проведите мониторинг или исследование по своему варианту и представьте результаты таблицей/графиком.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["На вашем компьютере запишите 15-минутный журнал HWiNFO (idle → load → idle) и создайте график температуры/частоты в Excel.",
-   "Сравните три режима HWiNFO (Sensors-only, Summary-only, full): какую информацию можно получить в каждом из них.",
-   "Выберите 15 датчиков HWiNFO и запишите значение и нормативный диапазон каждого (в общем) в таблице.",
-   "Изучите и оцените показатели батареи ноутбука (Designed/Full charge capacity, wear level) с помощью HWiNFO.",
-   "Мониторинг видеокарты: следите за температурой графического процессора, нагрузкой, частотой и расходованием памяти во время игры.",
-   "Датчики диска: Сравните данные HWiNFO и CrystalDiskInfo (температура, общий объем записи).",
-   "Task Manager va HWiNFO’da bir xil ko‘rsatkichlar (CPU usage, chastota) qiymatlarini solishtiring; farqlarni tushuntiring.",
-   "Разработайте форму \"паспорта мониторинга\" для компьютерного класса: какие показатели, когда и с какими ограничениями.",
-   "Ознакомьтесь с возможностями настройки оповещений (alert) в HWiNFO и создайте план оповещения о температуре.",
-   "Мониторинг вентиляторов и напряжений: краткое исследование точности и ограничений измерений.",
-   "Сравните HWiNFO с Resource Monitor и Performance Monitor (perfmon) по их функциям.",
-   "Создайте диагностическое руководство для \"медленного компьютера\" в небольшом офисе: шаги и таблица решений Task Manager + HWiNFO."]
+  ["Запишите на своём компьютере 15-минутный журнал HWiNFO (idle → нагрузка → idle) и постройте в Excel график температуры/частоты.",
+   "Сравните три режима HWiNFO (Sensors-only, Summary-only, полный): какие данные даёт каждый.",
+   "Выберите 15 датчиков HWiNFO и занесите в таблицу смысл и нормальный диапазон каждого (в общем случае).",
+   "Изучите показатели батареи ноутбука (Designed/Full charge capacity, wear level) через HWiNFO и дайте оценку.",
+   "Мониторинг видеокарты: следите во время игры за температурой GPU, загрузкой, частотой и расходом памяти.",
+   "Датчики дисков: сравните данные HWiNFO и CrystalDiskInfo (температура, общий записанный объём).",
+   "Сравните одни и те же показатели (CPU usage, частота) в Task Manager и HWiNFO; объясните расхождения.",
+   "Разработайте форму «паспорта мониторинга» для компьютерного класса: какие показатели, когда и с какими порогами.",
+   "Изучите настройку предупреждений (alert) в HWiNFO и составьте план оповещений по температуре.",
+   "Мониторинг вентиляторов и напряжений: краткое исследование точности и ограничений считываемых значений.",
+   "Сравните по задачам Resource Monitor, Performance Monitor (perfmon) и HWiNFO.",
+   "Составьте инструкцию диагностики «медленного компьютера» для небольшого офиса: шаги Task Manager + HWiNFO и таблица решений."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -652,8 +652,8 @@ code{color:var(--accent)}
   [
    {"t":"PSU (Power Supply Unit)","d":"The power supply, \"blok pitaniya\": converts the alternating current (AC) from the mains into direct current (DC) for the computer."},
    {"t":"Switched-mode supply (SMPS)","d":"Switched-Mode Power Supply: changes the voltage by \"switching\" it at high frequency. A small transformer and high efficiency — all modern PSUs work this way."},
-   {"t":"Liniya (rail)","d":"A separate voltage at the PSU output: +12 V, +5 V, +3.3 V, +5VSB, −12 V."},
-   {"t":"FIK (efficiency)","d":"The ratio of the DC power at the output to the AC power taken from the outlet. The lost part turns into heat."},
+   {"t":"Rail","d":"A separate voltage at the PSU output: +12 V, +5 V, +3.3 V, +5VSB, −12 V."},
+   {"t":"Efficiency","d":"The ratio of the DC power at the output to the AC power taken from the outlet. The lost part turns into heat."},
    {"t":"80 PLUS","d":"The energy-efficiency certification of PSUs: White, Bronze, Silver, Gold, Platinum, Titanium."},
    {"t":"PFC (Power Factor Correction)","d":"Power factor correction: the unit draws current from the mains \"smoothly\", close to a sine wave. Active PFC is present in almost all modern units."},
    {"t":"PS_ON#","d":"The motherboard's \"turn on\" command to the PSU: when the green wire (pin 16 of the 24-pin connector) is connected to ground, the unit starts."},
@@ -678,7 +678,7 @@ code{color:var(--accent)}
         <g id="m07b1"><rect x="8" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="52" y="64" fill="#E8F6EE">EMI filter</text><text x="52" y="80" fill="#A7C7B5" font-size="10">noise, surges</text></g>
         <rect x="112" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#60A5FA" stroke-width="2"/><text x="156" y="64" fill="#E8F6EE">Rectifier</text><text x="156" y="80" fill="#A7C7B5" font-size="10">diode bridge</text>
         <rect x="216" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FACC15" stroke-width="2"/><text x="260" y="64" fill="#E8F6EE">Active PFC</text><text x="260" y="80" fill="#A7C7B5" font-size="10">~380–400 V DC</text>
-        <rect x="320" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FB7185" stroke-width="2"/><text x="364" y="60" fill="#E8F6EE">Large</text><text x="364" y="74" fill="#E8F6EE">kondensator</text><text x="364" y="88" fill="#FB7185" font-size="10">dangerous charge!</text>
+        <rect x="320" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FB7185" stroke-width="2"/><text x="364" y="60" fill="#E8F6EE">Large</text><text x="364" y="74" fill="#E8F6EE">capacitor</text><text x="364" y="88" fill="#FB7185" font-size="10">dangerous charge!</text>
         <rect x="424" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#FACC15" stroke-width="2"/><text x="468" y="60" fill="#E8F6EE">PWM switches</text><text x="468" y="74" fill="#A7C7B5" font-size="10">MOSFET, tens to</text><text x="468" y="87" fill="#A7C7B5" font-size="10">hundreds of kHz</text>
         <rect x="528" y="40" width="88" height="56" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="572" y="64" fill="#E8F6EE">Transformer</text><text x="572" y="80" fill="#A7C7B5" font-size="10">galvanic isolation</text>
         <rect x="528" y="140" width="88" height="56" rx="10" fill="#0C1E15" stroke="#4ADE80" stroke-width="2"/><text x="572" y="160" fill="#E8F6EE">Rectification +</text><text x="572" y="174" fill="#E8F6EE">filter (choke, C)</text><text x="572" y="188" fill="#A7C7B5" font-size="10">DC-DC: 5 V, 3.3 V</text>
@@ -726,13 +726,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m07-seq'); if(!w) return;
-    var SIG=['AC tarmoq','+5VSB','PS_ON# (green)','+12/+5/+3,3 V','PWR_OK (gray)','CPU reset'];
-    var S=[{t:'Vilka rozetkada',s:[1,1,0,0,0,0],d:'220–230 V arrives from the mains. The standby part of the PSU starts and gives the motherboard <b>+5VSB</b> (purple wire). A small LED on the motherboard may light up — the computer is "off" but in a "sleeping" state.'},
-           {t:'Tugma bosildi',s:[1,1,1,0,0,0],d:'The Power button on the case sends a signal to the motherboard (not to the PSU!). The motherboard pulls the <b>PS_ON#</b> wire to ground — this is the "turn on" command for the PSU.'},
-           {t:'Asosiy liniyalar',s:[1,1,1,1,0,0],d:'The PSU starts: <b>+12 V, +5 V, +3.3 V</b> rise. At this moment the voltage is not yet stable — starting the processor would be dangerous.'},
+    var SIG=['AC mains','+5VSB','PS_ON# (green)','+12/+5/+3,3 V','PWR_OK (gray)','CPU reset'];
+    var S=[{t:'The plug is in the socket',s:[1,1,0,0,0,0],d:'220–230 V arrives from the mains. The standby part of the PSU starts and gives the motherboard <b>+5VSB</b> (purple wire). A small LED on the motherboard may light up — the computer is "off" but in a "sleeping" state.'},
+           {t:'A button was pressed',s:[1,1,1,0,0,0],d:'The Power button on the case sends a signal to the motherboard (not to the PSU!). The motherboard pulls the <b>PS_ON#</b> wire to ground — this is the "turn on" command for the PSU.'},
+           {t:'Main lines',s:[1,1,1,1,0,0],d:'The PSU starts: <b>+12 V, +5 V, +3.3 V</b> rise. At this moment the voltage is not yet stable — starting the processor would be dangerous.'},
            {t:'Power Good',s:[1,1,1,1,1,0],d:'When the PSU is sure that all outputs are within tolerance (about 100–500 ms later, according to ATX), it sends the <b>PWR_OK</b> (gray wire) signal.'},
            {t:'The processor starts',s:[1,1,1,1,1,1],d:'The motherboard takes the processor out of the "reset" state. The CPU begins executing the BIOS/UEFI code → <b>POST</b> (Lecture 10). The fans spin, the logo appears on the screen.'},
-           {t:'Nosozlik!',s:[1,1,1,1,0,0],d:':ik-xato: Agar liniyalardan biri dopuskdan chiqsa (masalan, +12 V yuk ostida 11 V gacha tushsa) yoki himoya ishlasa, PWR_OK yo‘qoladi va tizim darhol to‘xtaydi. «O‘yin paytida o‘chib qolish» simptomi aynan shu.'}];
+           {t:'Fault!',s:[1,1,1,1,0,0],d:':ik-xato: If one of the lines goes out of tolerance (for example, +12 V drops to 11 V under load) or a protection trips, PWR_OK disappears and the system stops immediately. This is exactly the “shuts down during a game” symptom.'}];
     var i=0, sg=w.querySelector('.m07-sig'), st=w.querySelector('.m07-st'), tx=w.querySelector('.m07-txt');
     sg.innerHTML=SIG.map(function(s){return '<span class="m07-led"><i></i>'+s+'</span>';}).join('');
     st.innerHTML=S.map(function(s,k){return '<div class="m07-s"><b>'+(k+1)+'. '+s.t+'</b></div>';}).join('');
@@ -751,7 +751,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>This is why technicians use the "paperclip test" to check a PSU without a computer: with the plug pulled, the green wire (PS_ON#) of the 24-pin connector is joined to any black wire (ground) with a short insulated wire, then the plug is inserted — the unit's fan should spin. This only answers the question "does it turn on?"; it does not show voltage quality or behavior under load. Some units may not even run stably without a load.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 7.1"><script type="application/json">
-  [{"s":"The Power button on the case is connected directly to the PSU.","a":false,"e":"Tugma ona plataga ulanadi; ona plata PS_ON# orqali PSU ni yoqadi."},
+  [{"s":"The Power button on the case is connected directly to the PSU.","a":false,"e":"The button is connected to the motherboard; the motherboard turns the PSU on via PS_ON#."},
    {"s":"In a switched-mode supply the transformer is small because of the high operating frequency.","a":true,"e":"The higher the frequency, the smaller the magnetic core for the same power."},
    {"s":"The processor does not start until the PWR_OK signal arrives.","a":true,"e":"The motherboard holds the CPU in reset until it is sure the voltages are stable."},
    {"s":"After the plug is pulled, everything inside the PSU is immediately safe.","a":false,"e":"A large capacitor can hold a charge of hundreds of volts for a long time."}]
@@ -768,7 +768,7 @@ code{color:var(--accent)}
     <tr><td><b>+12 V</b></td><td>yellow</td><td>processor VRM (via EPS), graphics card, fans, HDD motors — the main part of the total power</td><td>±5% (11.40–12.60 V)</td></tr>
     <tr><td><b>+5 V</b></td><td>red</td><td>USB ports, SATA drive electronics, some motherboard circuits</td><td>±5% (4.75–5.25 V)</td></tr>
     <tr><td><b>+3.3 V</b></td><td>orange</td><td>some motherboard chips, part of the M.2 and PCIe slots</td><td>±5% (3.135–3.465 V)</td></tr>
-    <tr><td><b>+5VSB</b></td><td>binafsha</td><td>standby mode: power button, Wake-on-LAN, USB charging</td><td>±5%</td></tr>
+    <tr><td><b>+5VSB</b></td><td>purple</td><td>standby mode: power button, Wake-on-LAN, USB charging</td><td>±5%</td></tr>
     <tr><td><b>−12 V</b></td><td>blue</td><td>old interfaces (RS-232); rarely used today</td><td>±10%</td></tr>
     <tr><td>GND (ground)</td><td>black</td><td>common point of all circuits</td><td>—</td></tr>
   </tbody></table></div>
@@ -812,14 +812,14 @@ code{color:var(--accent)}
            {k:'eps',n:'EPS12V 4+4-pin',svg:pins(2,4,['#FACC15','#FACC15','#FACC15','#FACC15','#111','#111','#111','#111']),h:'+12 V for the processor VRM'},
            {k:'pcie',n:'PCIe 6+2-pin',svg:pins(2,4,['#111','#111','#111','#111','#FACC15','#FACC15','#FACC15','#111']),h:'graphics card, 8-pin — up to 150 W'},
            {k:'hp',n:'12V-2x6 (16-pin)',svg:pins(2,6,['#FACC15','#FACC15','#FACC15','#FACC15','#FACC15','#FACC15','#111','#111','#111','#111','#111','#111'])+'<g fill="#60A5FA">'+[0,1,2,3].map(function(i){return '<rect x="'+(40+i*26)+'" y="64" width="18" height="8" rx="2"/>';}).join('')+'</g>',h:'high-end graphics card, up to 600 W, 4 signal contacts'},
-           {k:'sata',n:'SATA power (15-pin)',svg:'<path d="M14 26H160V46H30L14 36Z" fill="#111827" stroke="#4ADE80"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function(i){return '<rect x="'+(26+i*8.6)+'" y="30" width="5" height="12" fill="#CA8A04"/>';}).join(''),h:'SATA disklar: 3,3 / 5 / 12 V'},
+           {k:'sata',n:'SATA power (15-pin)',svg:'<path d="M14 26H160V46H30L14 36Z" fill="#111827" stroke="#4ADE80"/>'+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function(i){return '<rect x="'+(26+i*8.6)+'" y="30" width="5" height="12" fill="#CA8A04"/>';}).join(''),h:'SATA drives: 3.3 / 5 / 12 V'},
            {k:'molex',n:'Molex 4-pin',svg:'<rect x="40" y="14" width="100" height="44" rx="10" fill="#E5E7EB" stroke="#4ADE80"/>'+['#FACC15','#111','#111','#F87171'].map(function(c,i){return '<circle cx="'+(56+i*23)+'" cy="36" r="8" fill="'+c+'" stroke="#374151"/>';}).join(''),h:'old drives, fans, adapters'}];
     var DST={atx:'Motherboard — main long connector',eps:'Motherboard — connector next to the processor (top left)',pcie:'Mid-range graphics card',hp:'High-end graphics card (new connector)',sata:'2,5″ SATA SSD',molex:'Old IDE drive or fan adapter'};
     var g=w.querySelector('.m07-g'), keys=K.map(function(x){return x.k;});
     function draw(){
       var k=K.slice(); for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t;}
       var d=keys.slice(); for(var a=d.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var tt=d[a];d[a]=d[b];d[b]=tt;}
-      var opts='<option value="">— qayerga ulanadi? —</option>'+d.map(function(x){return '<option value="'+x+'">'+DST[x]+'</option>';}).join('');
+      var opts='<option value="">— where does it connect? —</option>'+d.map(function(x){return '<option value="'+x+'">'+DST[x]+'</option>';}).join('');
       g.innerHTML=k.map(function(x){return '<div class="m07-c" data-k="'+x.k+'"><svg viewBox="0 0 180 80" aria-hidden="true">'+x.svg+'</svg><div class="m07-n">'+x.n+'</div><select aria-label="Manzil">'+opts+'</select><div class="m07-h"></div></div>';}).join('');
       w.querySelector('.m07-r').textContent='';
     }
@@ -827,7 +827,7 @@ code{color:var(--accent)}
       var ok=0, c=g.querySelectorAll('.m07-c');
       c.forEach(function(d){var k=d.getAttribute('data-k'),v=d.querySelector('select').value,it=K.filter(function(x){return x.k===k;})[0];
         d.className='m07-c '+(v===k?'ok':'no'); d.querySelector('.m07-h').textContent=v===k?'✓ '+it.h:(v?'✕ this cable does not fit there':'tanlanmagan'); if(v===k)ok++;});
-      w.querySelector('.m07-r').innerHTML=ok+' / '+c.length+(ok===c.length?' — kompyuter yoqildi! :ik-tabrik:':' — look at the red cards again. In a workshop, a wrong connection is expensive.');
+      w.querySelector('.m07-r').innerHTML=ok+' / '+c.length+(ok===c.length?' — the computer turned on! :ik-tabrik:':' — look at the red cards again. In a workshop, a wrong connection is expensive.');
     });
     w.querySelector('.m07-mix').addEventListener('click',draw);
     draw();
@@ -835,7 +835,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-match" data-title="Wire color and its function"><script type="application/json">
-  [["Sariq","+12 V"],["Qizil","+5 V"],["To‘q sariq","+3,3 V"],["Binafsha","+5VSB (navbatchi)"],["Yashil","PS_ON# (turn-on command)"],["Kulrang","PWR_OK (Power Good)"],["Ko‘k","−12 V"]]
+  [["Yellow","+12 V"],["Red","+5 V"],["Orange","+3,3 V"],["Purple","+5VSB (standby)"],["Green","PS_ON# (turn-on command)"],["Gray","PWR_OK (Power Good)"],["Blue","−12 V"]]
   </script></div>
 </section>
 
@@ -848,7 +848,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Characteristic</th><th>Meaning</th><th>What to look for</th></tr></thead><tbody>
     <tr><td>Rated power (W)</td><td>total DC power delivered over a long time</td><td>it should be <b>continuous</b> power, not “peak” power</td></tr>
     <tr><td>+12 V current (A)</td><td>the capability of the main rail</td><td>12 × A being close to the total power is a good sign (for example, ~54 A on a 650 W unit)</td></tr>
-    <tr><td>Efficiency and 80 PLUS</td><td>samaradorlik</td><td>Bronze or higher; Gold — quieter and runs cooler</td></tr>
+    <tr><td>Efficiency and 80 PLUS</td><td>efficiency</td><td>Bronze or higher; Gold — quieter and runs cooler</td></tr>
     <tr><td>Active PFC</td><td>power factor above ~0.9</td><td>the "Active PFC" mark</td></tr>
     <tr><td>Protections</td><td>OCP, OVP, UVP, OPP, SCP, OTP</td><td>the more complete the list, the better</td></tr>
     <tr><td>Ripple</td><td>residual "wave" on the DC</td><td>ATX limit: +12 V — 120 mV, +5 V and +3.3 V — 50 mV (peak to peak)</td></tr>
@@ -919,17 +919,17 @@ code{color:var(--accent)}
       var base=45+ssd*5+hdd*8+fan*3+10, dc=cpu+gpu+base, p12=cpu+gpu+hdd*6+fan*3+20;
       var rec=[450,550,650,750,850,1000,1200].filter(function(x){return x>=dc/0.65;})[0]||1200;
       var x=dc/psu, e=eff(c,x), ac=dc/(e/100), heat=ac-dc, kwh=ac/1000*n('m07-h')*365, cost=kwh*n('m07-tar');
-      q('m07-kp').innerHTML=[['DC consumption under load',Math.round(dc)+' W'],['Recommended unit','≥ '+rec+' W'],['Load of the selected unit',Math.round(x*100)+'%'],['Taxminiy FIK',e.toFixed(1)+'%'],['Rozetkadan (AC)',Math.round(ac)+' W'],['Issiqlikka',Math.round(heat)+' W'],['Yillik energiya',Math.round(kwh)+' kVt·soat'],['Yillik xarajat',Math.round(cost).toLocaleString('ru-RU')+' so‘m']].map(function(a){return '<div class="m07-k"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
+      q('m07-kp').innerHTML=[['DC consumption under load',Math.round(dc)+' W'],['Recommended unit','≥ '+rec+' W'],['Load of the selected unit',Math.round(x*100)+'%'],['Approximate efficiency',e.toFixed(1)+'%'],['From the socket (AC)',Math.round(ac)+' W'],['Issiqlikka',Math.round(heat)+' W'],['Annual energy',Math.round(kwh)+' kWh'],['Annual cost',Math.round(cost).toLocaleString('ru-RU')+' soum']].map(function(a){return '<div class="m07-k"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
       var bar=q('m07-load').querySelector('i'); bar.style.width=Math.min(100,x*100)+'%'; bar.style.background=x>0.9?'#FB7185':(x>0.75?'#FACC15':'#4ADE80');
       var m='';
-      if(x>0.9) m=':ik-xato: Blok chegarada ishlaydi ('+Math.round(x*100)+'%). During a game the protection may trip and the computer may switch off, and the unit may heat up and get noisy. Choose at least <b>'+rec+' W</b> tanlang.';
-      else if(x>0.75) m=':ik-ogoh: Ishlaydi, lekin zaxira kam. Kelajakdagi yangilash va kondensatorlarning eskirishini hisobga olib, '+rec+' W ma’qulroq.';
-      else if(x<0.25) m=':ik-info: Blok bu tizim uchun juda katta: yuklama '+Math.round(x*100)+'% — efficiency is in the low zone. You spend extra money for little benefit.';
-      else m=':ik-ok: Yaxshi tanlov: yuklama FIK eng yuqori bo‘ladigan zonaga yaqin, kengayish uchun zaxira bor.';
-      if(gpu>=350) m+='<br>:ik-info: Yuqori sinf videokartalar millisekundlik quvvat sakrashlari (transient spikes) beradi — ATX 3.x standartidagi blok va 12V-2x6 ulagichi afzal.';
+      if(x>0.9) m=':ik-xato: The unit is working at its limit ('+Math.round(x*100)+'%). During a game the protection may trip and the computer may switch off, and the unit may heat up and get noisy. Choose at least <b>'+rec+' W</b> — choose this.';
+      else if(x>0.75) m=':ik-ogoh: It works, but the margin is small. Allowing for future upgrades and capacitor ageing, '+rec+' W would be better.';
+      else if(x<0.25) m=':ik-info: The unit is far too big for this system: the load is '+Math.round(x*100)+'% — efficiency is in the low zone. You spend extra money for little benefit.';
+      else m=':ik-ok: A good choice: the load is close to the peak efficiency zone and there is room for expansion.';
+      if(gpu>=350) m+='<br>:ik-info: High-end graphics cards produce millisecond power spikes (transient spikes) — a unit to the ATX 3.x standard with a 12V-2x6 connector is preferable.';
       q('m07-m1').innerHTML=m;
       var need=p12/12, have=n('m07-a');
-      q('m07-m2').innerHTML='+12 V dagi taxminiy yuk: <b>'+Math.round(p12)+' W ≈ '+need.toFixed(1)+' A</b>. Blok beradi: <b>'+have+' A ≈ '+Math.round(have*12)+' W</b>.<br>'+(have*12>=p12/0.85?':ik-ok: +12 V liniyasida zaxira yetarli.':(have*12>=p12?':ik-ogoh: +12 V da zaxira juda kam — yuk sakrashida himoya ishlashi mumkin.':':ik-xato: +12 V liniyasi bu yukni ko‘tarolmaydi. Yorliqdagi umumiy vatt katta bo‘lsa ham, quvvatning katta qismi eskicha +5/+3,3 V ga «qamalgan» bo‘lishi mumkin.'));
+      q('m07-m2').innerHTML='Estimated load on +12 V: <b>'+Math.round(p12)+' W ≈ '+need.toFixed(1)+' A</b>. The unit supplies: <b>'+have+' A ≈ '+Math.round(have*12)+' W</b>.<br>'+(have*12>=p12/0.85?':ik-ok: There is enough headroom on the +12 V rail.':(have*12>=p12?':ik-ogoh: Very little headroom on +12 V — the protection may trip on a load spike.':':ik-xato: The +12 V line cannot carry this load. Even if the total wattage on the label is large, much of the power may still be “locked” in +5/+3.3 V, as in old designs.'));
     }
     w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
     f();
@@ -980,10 +980,10 @@ code{color:var(--accent)}
     function go(){
       var h='', bad=0;
       ins.forEach(function(x,i){var r=parseFloat(x.getAttribute('data-r')), v=parseFloat(x.value), lo=r*0.95, hi=r*1.05, d=(v-r)/r*100, cls;
-        if(isNaN(v)){h+='<div>'+nm[i]+': qiymat kiriting</div>';return;}
+        if(isNaN(v)){h+='<div>'+nm[i]+': enter a value</div>';return;}
         if(v<lo||v>hi){cls='no';bad++;} else if(Math.abs(d)>3){cls='wr';} else cls='ok';
-        h+='<div class="'+cls+'"><b>'+nm[i]+'</b>: '+v.toFixed(2)+' V ('+(d>=0?'+':'')+d.toFixed(1)+'%), ruxsat: '+lo.toFixed(2)+'–'+hi.toFixed(2)+' V → '+(cls==='ok'?'✓ me’yorda':(cls==='wr'?'near the limit, keep watching':'✕ dopuskdan tashqarida'))+'</div>';});
-      h+='<div class="'+(bad?'no':'ok')+'">'+(bad?':ik-xato: Kamida bitta liniya dopuskdan chiqqan. Agar o‘lchov yuk ostida to‘g‘ri bajarilgan bo‘lsa — blokni almashtirish kerak (PSU ta’mirlanmaydi, almashtiriladi).':':ik-ok: Barcha liniyalar ATX dopuski (±5%) ichida. Muammo saqlansa — boshqa komponentlarni tekshiring yoki OCCT bilan yuk ostidagi o‘zgarishni kuzating.')+'</div>';
+        h+='<div class="'+cls+'"><b>'+nm[i]+'</b>: '+v.toFixed(2)+' V ('+(d>=0?'+':'')+d.toFixed(1)+'%), allowed: '+lo.toFixed(2)+'–'+hi.toFixed(2)+' V → '+(cls==='ok'?'✓ normal':(cls==='wr'?'near the limit, keep watching':'✕ out of tolerance'))+'</div>';});
+      h+='<div class="'+(bad?'no':'ok')+'">'+(bad?':ik-xato: At least one line is out of tolerance. If the measurement was taken correctly under load, the unit must be replaced (a PSU is not repaired, it is replaced).':':ik-ok: All lines are within the ATX tolerance (±5%). If the problem persists, check other components or watch the changes under load with OCCT.')+'</div>';
       w.querySelector('.m07-o').innerHTML=h;
     }
     w.querySelector('.m07-go').addEventListener('click',go);
@@ -1073,10 +1073,10 @@ code{color:var(--accent)}
     <div><span class="e">:ik-pul:</span><b>The electricity bill</b>For a server that runs 24/7, a Gold unit can pay back its price difference in a few years — check it in the calculator.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"An 80 PLUS Gold certificate guarantees that the unit's voltage is stable and its ripple is low.","a":false,"e":"80 PLUS faqat FIK ni o‘lchaydi; barqarorlik va pulsatsiya — alohida sinovlar."},
+  [{"s":"An 80 PLUS Gold certificate guarantees that the unit's voltage is stable and its ripple is low.","a":false,"e":"80 PLUS measures only efficiency; stability and ripple are separate tests."},
    {"s":"A 650 W unit is the ideal choice for a system that draws 600 W.","a":false,"e":"The load is ~92% — at the limit. A unit of around 850 W is better for efficiency and reliability."},
-   {"s":"+5VSB kompyuter o‘chiq bo‘lsa ham, vilka rozetkada ekan, ishlab turadi.","a":true,"e":"It is exactly what provides the power button, Wake-on-LAN and USB charging."},
-   {"s":"A multimeter accurately measures ripple.","a":false,"e":"Multimetr o‘rtacha DC ni ko‘rsatadi; pulsatsiya uchun ossillograf kerak."},
+   {"s":"+5VSB keeps working even when the computer is off, as long as it is plugged into the socket.","a":true,"e":"It is exactly what provides the power button, Wake-on-LAN and USB charging."},
+   {"s":"A multimeter accurately measures ripple.","a":false,"e":"A multimeter shows the average DC; ripple needs an oscilloscope."},
    {"s":"In an Online UPS the load is always isolated from the mains — AC → DC → AC conversion runs continuously.","a":true,"e":"That is why there is no transfer time and the output is the cleanest."}]
   </script></div>
 </section>
@@ -1084,15 +1084,15 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
-  [{"q":"What is the main reason the transformer in a switched-mode power supply can be small?","o":["It works at high frequency","U alyuminiydan yasalgan","It converts only 12 V","It has no capacitor"],"a":0,"e":"High frequency — a small magnetic core."},
-   {"q":"What happens if the green wire (PS_ON#) of the 24-pin ATX connector is connected to ground?","o":["The PSU starts","PSU o‘chadi","The PWR_OK signal is sent","Videokarta yoqiladi"],"a":0,"e":"This is the motherboard's \"turn on\" command."},
+  [{"q":"What is the main reason the transformer in a switched-mode power supply can be small?","o":["It works at high frequency","It is made of aluminium","It converts only 12 V","It has no capacitor"],"a":0,"e":"High frequency — a small magnetic core."},
+   {"q":"What happens if the green wire (PS_ON#) of the 24-pin ATX connector is connected to ground?","o":["The PSU starts","The PSU turns off","The PWR_OK signal is sent","The graphics card turns on"],"a":0,"e":"This is the motherboard's \"turn on\" command."},
    {"q":"From which rail is the main part of the power taken in a modern computer?","o":["+12 V","+5 V","+3,3 V","−12 V"],"a":0,"e":"The CPU and GPU VRMs run from +12 V."},
    {"q":"What is the allowed range of the +12 V rail according to ATX?","o":["11,40–12,60 V","11,00–13,00 V","11,90–12,10 V","10,80–13,20 V"],"a":0,"e":"±5%."},
    {"q":"How much power does the PCIe 8-pin (6+2) connector officially give the graphics card?","o":["150 W","75 W","300 W","600 W"],"a":0,"e":"6-pin — 75 W, 8-pin — 150 W; slot — 75 W."},
-   {"q":"A system draws 300 W DC under load, efficiency 87%. How much is drawn from the outlet?","o":["≈ 345 W","≈ 261 W","300 W","≈ 387 W"],"a":0,"e":"300 / 0,87 ≈ 345 W; farq (~45 W) issiqlikka aylanadi."},
-   {"q":"A computer shuts off only in a heavy game. What is the most probable cause?","o":["The power supply is insufficient or aged, and the protection trips","Monitor kabeli","Klaviatura drayveri","Wi-Fi adapteri"],"a":0,"e":"Consumption rises under load — a weak unit shuts down through OCP/OPP."},
+   {"q":"A system draws 300 W DC under load, efficiency 87%. How much is drawn from the outlet?","o":["≈ 345 W","≈ 261 W","300 W","≈ 387 W"],"a":0,"e":"300 / 0.87 ≈ 345 W; the difference (~45 W) turns into heat."},
+   {"q":"A computer shuts off only in a heavy game. What is the most probable cause?","o":["The power supply is insufficient or aged, and the protection trips","Monitor cable","Keyboard driver","Wi-Fi adapter"],"a":0,"e":"Consumption rises under load — a weak unit shuts down through OCP/OPP."},
    {"q":"Why is the PWR_OK signal needed?","o":["To allow the processor to start once the voltages are stable","To control the PSU fan","To turn on standby mode","To turn on the monitor"],"a":0,"e":"Without it the motherboard holds the CPU in reset."},
-   {"q":"Which UPS type has the load always isolated from the mains and works with double conversion?","o":["Online","Offline (standby)","Line-interactive","Passiv PFC"],"a":0,"e":"AC→DC→AC without interruption."},
+   {"q":"Which UPS type has the load always isolated from the mains and works with double conversion?","o":["Online","Offline (standby)","Line-interactive","Passive PFC"],"a":0,"e":"AC→DC→AC without interruption."},
    {"q":"Which of the following goes against a safety rule?","o":["Opening the PSU after pulling the plug and cleaning the capacitors","Pulling the plug before work","Using a grounded outlet","Wearing an antistatic wrist strap"],"a":0,"e":"Capacitors can hold a dangerous charge — a PSU is not opened."}]
   </script></div>
 </section>
@@ -1343,7 +1343,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1466,7 +1466,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

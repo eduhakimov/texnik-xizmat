@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "laboratoriya", "num": 21, "prog": "ktx", "title": "综合技术维护：诊断计算机、识别并排除故障（以HWiNFO、CrystalDiskInfo、OCCT程序为例）", "lead": "期末实验是真实维修工作的完整流程：<b>订单（工单）→ 沟通 → 检测 → 诊断 → 维修方案 → 复测 → 报告</b>。你将把整个学期学过的工具串成一条链：用HWiNFO看传感器，用CrystalDiskInfo查硬盘健康，用OCCT做压力测试。两台“客户”电脑在等着你——每一个决定都必须有证据支撑。", "duration": "2 个学时（80 分钟）", "goals": ["受理客户投诉，提出诊断所需的问题并填写维修卡", "综合分析 HWiNFO、CrystalDiskInfo 和 OCCT 的结果，同时查出多个故障", "读取S.M.A.R.T.属性（Reallocated、Pending、Uncorrectable、CRC、NVMe Percentage Used等）", "根据 OCCT 压力测试结果区分处理器、内存和电源问题", "按正确顺序制定维修计划（先保存数据）", "通过维修后的复测确认结果，并为客户出具维修报告"], "plan": ["综合技术维护：诊断计算机、识别并排除故障（以HWiNFO、CrystalDiskInfo、OCCT程序为例）"], "file": "21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "laboratoriya", "num": 21, "prog": "ktx", "title": "综合技术维护：诊断计算机、识别并排除故障（以HWiNFO、CrystalDiskInfo、OCCT程序为例）", "lead": "期末实验是真实维修工作的完整流程：<b>订单（工单）→ 沟通 → 检测 → 诊断 → 维修方案 → 复测 → 报告</b>。你将把整个学期学过的工具串成一条链：用HWiNFO看传感器，用CrystalDiskInfo查硬盘健康，用OCCT做压力测试。两台“客户”电脑在等着你——每一个决定都必须有证据支撑。", "duration": "2课时（80分钟）", "goals": ["受理客户投诉，提出诊断所需的问题并填写维修卡", "综合分析 HWiNFO、CrystalDiskInfo 和 OCCT 的结果，同时查出多个故障", "读取S.M.A.R.T.属性（Reallocated、Pending、Uncorrectable、CRC、NVMe Percentage Used等）", "根据 OCCT 压力测试结果区分处理器、内存和电源问题", "按正确顺序制定维修计划（先保存数据）", "通过维修后的复测确认结果，并为客户出具维修报告"], "plan": ["综合技术维护：诊断计算机、识别并排除故障（以HWiNFO、CrystalDiskInfo、OCCT程序为例）"], "file": "21_Kompleks_texnik_xizmat_korsatish_kompyuterni_diagnostika_qili.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -675,15 +675,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"门票 （订单，服务卡）","d":"客户申请的书面记录：号码，日期，设备，投诉，协议，情况."},
-   {"t":"S.M.A.R.T.","d":"磁盘的自我监控技术：通过属性 （ID，Current，Worst，Threshold，Raw） 来提供磁盘健康信息."},
-   {"t":"真实配置的字段数 （05）","d":"被认为是坏的部门被移到备份部门 （HDD） 的数量. 随着Raw值的增加，磁盘会被破坏."},
-   {"t":"当前待定部门 （C5）","d":"没有阅读，等待重新分配的不稳定的部门. 有至少0个数据丢失风险."},
-   {"t":"超DMA CRC错误数 （C7）","d":"磁盘和控制器之间的传输故障.通常不是磁盘，而是SATA电缆或连接器造成的."},
-   {"t":"使用百分比 （NVMe）","d":"如果NVMe SSD资源的制造商估计消耗率 （%） 接近100，则应计划更换."},
-   {"t":"OCCT","d":"Stress-test va monitoring dasturi: CPU, xotira, 3D/VRAM va quvvat (Power — CPU+GPU birga) testlari; hisoblash xatolarini aniqlaydi va sensorlarni kuzatadi."},
-   {"t":"电压下降 （电压下降）","d":"Yuklama ostida quvvat manbai kuchlanishining pasayishi. ATX me’yori bo‘yicha +12V uchun ruxsat etilgan og‘ish taxminan ±5% (11.40–12.60 V)."},
-   {"t":"重试 （verification）","d":"经过修复后，通过同样的测试来验证结果. 这是报告中的oldin/keyin表的基础."}
+   {"t":"工单（订单、服务卡）","d":"客户报修的书面记录：编号、日期、设备、故障描述、商定的工作、状态。工作以这份单据开始和结束。"},
+   {"t":"S.M.A.R.T.","d":"硬盘自监测技术：通过属性（ID、Current、Worst、Threshold、Raw）反映磁盘健康状况。"},
+   {"t":"Reallocated Sectors Count (05)","d":"判定为坏道并转移到备用扇区的扇区数（HDD）。Raw 值持续增长说明磁盘在劣化。"},
+   {"t":"Current Pending Sector (C5)","d":"无法读取、等待重新分配的“不稳定”扇区。非零则有丢失数据的风险。"},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"磁盘与控制器之间的传输错误。问题往往不在磁盘，而在 SATA 线或接口。"},
+   {"t":"Percentage Used (NVMe)","d":"厂商估算的 NVMe SSD 寿命已消耗比例（%）。接近 100 时应安排更换。"},
+   {"t":"OCCT","d":"压力测试与监控软件：提供 CPU、内存、3D/VRAM 和供电测试（Power——CPU+GPU 同时加载）；能检测计算错误并监视传感器。"},
+   {"t":"电压跌落（voltage droop）","d":"负载下电源电压的下降。按 ATX 标准，+12V 的允许偏差约为 ±5%（11.40–12.60 V）。"},
+   {"t":"复测（verification）","d":"维修后用完全相同的测试确认结果。这是报告中“前后对比”表的基础。"}
   ]
   </script></div>
 </section>
@@ -727,11 +727,11 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><b>注意：</b>HWiNFO 和 OCCT 显示的电压读自主板传感器，只是近似值。如果程序显示 +12V 只有 11.2 V，专业做法是用万用表确认，或换一个确认完好的电源进行测试。</div>
   <div class="w-tf" data-title="热身：5 个想法"><script type="application/json">
-  [{"s":"如果CrystalDiskInfo显示\"警告\"，首先需要使用chkdsk /r来处理磁盘.","a":false,"e":"强度检查可能会导致被破坏的磁盘更快地失效.第一步是移动数据."},
-   {"s":"UltraDMA CRC 错误通常与 SATA 电缆或连接器有关.","a":true,"e":"换掉电缆后，如果属性停止增长，问题就解决了."},
-   {"s":"一台计算机可以同时发生两种故障.","a":true,"e":"例如旧的硬盘驱动器和软弱的电源，因此诊断不仅限于第一件发现."},
-   {"s":"如果计算机在OCCT Power测试中关闭，这显然是处理器故障.","a":false,"e":"Ko‘pincha quvvat manbai yuklamani ko‘tara olmaydi; harorat va boshqa ko‘rsatkichlar bilan solishtirish kerak."},
-   {"s":"维修后的重试是报告中的必需部分.","a":true,"e":"否则你无法证明问题已经解决了."}]
+  [{"s":"如果 CrystalDiskInfo 显示“Caution”，应首先用 chkdsk /r“修复”磁盘。","a":false,"e":"繁重的检查可能让劣化的磁盘更快报废。第一步是把数据转移出来。"},
+   {"s":"UltraDMA CRC 错误通常与 SATA 线或接口有关。","a":true,"e":"更换线缆后该属性不再增长，问题即已解决。"},
+   {"s":"一台电脑可能同时存在两种故障。","a":true,"e":"例如老旧 HDD 加功率不足的 PSU。因此诊断不能在发现第一个问题后就停止。"},
+   {"s":"如果电脑在 OCCT Power 测试中关机，一定是处理器故障。","a":false,"e":"多半是电源带不动负载；需结合温度等其他指标判断。"},
+   {"s":"维修后的复测是报告的必备部分。","a":true,"e":"否则无法证明问题已经解决。"}]
   </script></div>
 </section>
 
@@ -816,46 +816,46 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   (function(){
     var w=document.getElementById('a21-svc'); if(!w) return;
     var O=[
-      {id:'TX-2611-014',dev:'桌面计算机 （计量），英特尔Core i5，8 GB RAM，HDD 1 TB，PSU 400 W （名称不详），离散视频卡',
-       comp:'如果我打开一个复杂的程序或创建报告，它会突然关闭并重新启动.文件慢慢地打开，里面有声. 1C 的数据库就在这台计算机上了.',
-       q:[['问题发生了多久？有多少次？',1,'一个月来，每天增加两倍三倍，在过去一周.'],['最近安装了新的设备或应用程序吗？',1,'两个月前安装了更强的显卡 （电源没有改变）.'],['有关重要的数据和备份吗？',1,'1C数据库和文档没有备份！'],['关闭之前是否会显示消息或声音？',1,'没有任何消息，就像一个插座被掉一样.'],['它的外是什么颜色？',0,''],['客户喜欢哪个浏览器？',0,'']],
+      {id:'TX-2611-014',dev:'台式电脑（财务室），Intel Core i5，8 GB 内存，1 TB HDD，400 W 电源（品牌不明），独立显卡',
+       comp:'“打开大一点的程序或导出报表时，电脑会突然关机又重启。文件打开很慢，机箱里有‘咔嗒咔嗒’声。1C 数据库就在这台电脑上。”',
+       q:[['问题从什么时候开始？多久出现一次？',1,'大约一个月了，每天 2–3 次，最近一周更频繁。'],['最近装过新硬件或软件吗？',1,'两个月前换了性能更强的显卡（电源没换）。'],['有没有重要数据？有备份吗？',1,'1C 数据库和文档——没有备份！'],['关机前屏幕有提示或有声音吗？',1,'没有任何提示——就像拔了插头一样直接断电。'],['机箱是什么颜色？',0,''],['客户喜欢用哪个浏览器？',0,'']],
        tools:{
         cdi:'CrystalDiskInfo — Disk 0 (HDD, 1 TB)\nHealth Status : Caution        Temperature : 43 °C\nPower On Hours: 31 260 hours    Power On Count: 4 410 count\n\nID  Attribute Name                 Cur Worst Thr  Raw Values\n05  Reallocated Sectors Count      98   98   36  0000000000A8\n09  Power-On Hours                 65   65    0  000000007A1C\nC5  Current Pending Sector Count  100  100    0  000000000018\nC6  Uncorrectable Sector Count    100  100    0  000000000006\nC7  UltraDMA CRC Error Count      200  200    0  000000000000',
-        hw:'HWiNFO — Sensors (OCCT CPU testi, 15 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               74 °C     36 °C    78 °C    69 °C\nThermal Throttling        No        No       No\nCore Clocks (avg)         3 700 MHz           3 900 MHz\nGPU Temperature           49 °C     38 °C    51 °C\n+12V                      11.86 V   11.79 V  12.10 V\n+5V                       5.04 V    5.01 V   5.08 V\nCPU Fan                   1 640 RPM          1 720 RPM',
-        occt:'OCCT — natijalar\nCPU (15 daq)      : xatolar 0, harorat max 78 °C\nMemory (15 daq)   : xatolar 0\nPower (CPU+GPU)   : 3 daq 40 s da tizim kutilmaganda qayta yuklandi\n                    oxirgi qayd: +12V min 11.21 V (sensor, taxminiy)\nEslatma: 3D testida yolg‘iz o‘zi 8 daq barqaror, +12V min 11.62 V'},
-       f:[['HDD yemirilmoqda: 05, C5, C6 Raw > 0, holat «Caution»',1],['Quvvat manbai CPU+GPU yuklamasida +12V ni ushlay olmaydi (≈11.2 V, qayta yuklanish)',1],['处理器正在加热',0],['操作内存模块存在错误',0],['SATA 电缆故障 （C7 错误）',0],['视频卡过热',0]],
-       a:[['backup','快速将客户端数据 （例如 1C 数据库和文档） 迁移到外部磁盘',2],['ssd','将硬盘更换为SSD，克隆系统或从图像恢复',2],['psu','使用新的显卡安装足够强大的高质量的PSU',2],['clean','防尘除尘',1],['chk','在 chkdsk / r 中处理硬盘，然后将其留在此磁盘上',-1],['ram','替换RAM模块',-1],['os','首先重新安装 Windows',-1],['volt','在 BIOS 中增加处理器功率',-1]],
+        hw:'HWiNFO — Sensors （OCCT CPU 测试，15 分钟）\nSensor                    Current   Min      Max      Avg\nCPU Package               74 °C     36 °C    78 °C    69 °C\nThermal Throttling        No        No       No\nCore Clocks (avg)         3 700 MHz           3 900 MHz\nGPU Temperature           49 °C     38 °C    51 °C\n+12V                      11.86 V   11.79 V  12.10 V\n+5V                       5.04 V    5.01 V   5.08 V\nCPU Fan                   1 640 RPM          1 720 RPM',
+        occt:'OCCT——结果\nCPU（15 分钟）    ：错误 0，最高温度 78 °C\nMemory（15 分钟） ：错误 0\nPower (CPU+GPU)   ：3 分 40 秒时系统意外重启\n                    最后记录：+12V min 11.21 V（传感器，近似值）\n备注：单独进行 3D 测试 8 分钟稳定，+12V min 11.62 V'},
+       f:[['HDD 正在劣化：05、C5、C6 Raw > 0，状态“Caution”',1],['CPU+GPU 负载下电源撑不住 +12V（≈11.2 V，重启）',1],['处理器过热降频',0],['内存条存在错误',0],['SATA 线故障（C7 错误）',0],['显卡过热',0]],
+       a:[['backup','立即将客户数据（1C 数据库、文档）复制到外置硬盘',2],['ssd','将 HDD 换成 SSD，克隆系统或从映像恢复',2],['psu','更换功率足以带动新显卡的优质电源',2],['clean','对机箱做预防性除尘',1],['chk','用 chkdsk /r“修复”HDD 后继续使用',-1],['ram','更换内存条',-1],['os','第一步就重装 Windows',-1],['volt','在 BIOS 中提高处理器电压',-1]],
        first:'backup',
-       retest:'Qayta sinov (yangi SSD + yangi PSU):\nCrystalDiskInfo (SSD) : Health Status Good (100 %), 41 °C\nOCCT Power (CPU+GPU) : 30 daq, xatolar 0, qayta yuklanish yo‘q\nHWiNFO +12V          : min 11.94 V, max 12.06 V\nCPU Package max      : 77 °C, Throttling: No\n1C bazasi va hujjatlar: ochildi, butun',
-       res:'full',rec:['为重要数据建立每周自动备份 （3-2-1）.','在新建装置之前，应计算电源储备.','每6个月使用CrystalDiskInfo检查磁盘状态.']},
-      {id:'TX-2611-022',dev:'笔记本电脑 （学生），16 GB RAM （2×8 GB，可更换），NVMe SSD 512 GB，3 年',
-       comp:'在游戏中，20分钟后，FPS会下降，风扇太高了. 有时会出现蓝屏：MEMORY_MANAGEMENT. 我的毕业证在这台笔记本电脑上.',
-       q:[['什么时候会有蓝屏，用什么代码？',1,'Asosan o‘yin yoki ko‘p tab paytida; kod — MEMORY_MANAGEMENT.'],['笔记本电脑在哪里使用？',1,'Ko‘pincha karavotda; hech qachon tozalanmagan.'],['最近添加了内存或其他内容吗？',1,'半年前，我在商店里买了一个8GB的模块.'],['有关重要的数据和备份吗？',1,'毕业证书的旧副本只在Google Drive上.'],['你有没有笔记本包？',0,''],['他喜欢玩什么游戏？',0,'']],
+       retest:'复测（新 SSD + 新电源）：\nCrystalDiskInfo (SSD) ：Health Status Good (100 %)，41 °C\nOCCT Power (CPU+GPU)  ：30 分钟，错误 0，无重启\nHWiNFO +12V           ：min 11.94 V，max 12.06 V\nCPU Package max       ：77 °C，Throttling: No\n1C 数据库和文档：可打开，完好',
+       res:'full',rec:['为重要数据建立每周自动备份（3-2-1）。','加装新硬件前先核算电源余量。','每 6 个月用 CrystalDiskInfo 检查一次磁盘状态。']},
+      {id:'TX-2611-022',dev:'笔记本（学生），16 GB 内存（2×8 GB，可更换），512 GB NVMe SSD，使用 3 年',
+       comp:'“玩游戏 20 分钟后 FPS 骤降，风扇声很大。有时蓝屏：MEMORY_MANAGEMENT。我的毕业论文就在这台笔记本上。”',
+       q:[['蓝屏什么时候出现？代码是什么？',1,'主要在玩游戏或开很多标签页时；代码是 MEMORY_MANAGEMENT。'],['笔记本在哪里、放在什么表面上使用？',1,'多半放在床上用；从未清理过。'],['最近加装过内存或其他部件吗？',1,'半年前在店里加装了一条 8 GB 内存。'],['有没有重要数据？有备份吗？',1,'毕业论文——只有 Google Drive 上的旧版本。'],['笔记本有电脑包吗？',0,''],['喜欢玩哪些游戏？',0,'']],
        tools:{
         cdi:'CrystalDiskInfo — Disk 0 (NVMe, 512 GB)\nHealth Status : Good (96 %)      Temperature : 46 °C\nPower On Hours: 6 120 hours      Power On Count: 1 480 count\n\nID  Attribute Name                          Raw Values\n01  Critical Warning                        000000000000\n03  Available Spare                         000000000064\n05  Percentage Used                         000000000004\n0E  Media and Data Integrity Errors         000000000000\n0D  Unsafe Shutdowns                        00000000002F',
-        hw:'HWiNFO — Sensors (o‘yin, 25 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               99 °C     47 °C    100 °C   91 °C\nThermal Throttling        Yes       No       Yes\nCore Clocks (avg)         1 900 MHz           4 200 MHz\nGPU Temperature           87 °C     45 °C    88 °C\nCPU Fan                   5 900 RPM          6 000 RPM\nBattery / AC              AC adapter, 19.5 V',
-        occt:'OCCT — natijalar\nCPU (10 daq)       : xatolar 0, 2-daqiqadan throttling, max 100 °C\nMemory (20 daq)    : xatolar 7 (dastlabki 6 daqiqada)\n                     Memory testi XMP o‘chiq holatda ham xato berdi\nPower              : o‘tkazilmadi (harorat sababli)\nQo‘shimcha: MemTest86 bilan modullar alohida sinalganda\n            2-slotdagi (qo‘shilgan) modulda xatolar, 1-modul xatosiz'},
-       f:[['Protsessor qizib throttling qilmoqda (99–100 °C, chastota 1.9 GHz)',1],['添加的RAM模块发生故障 （OCCT和MemTest86错误）',1],['在破解NVMe SSD',0],['电源适配器无法接收电量',0],['不安全关机 （0D） 值需要更换磁盘',0],['恶意软件正在加载处理器',0]],
-       a:[['backup','立即备份文凭文件和重要文件',2],['cool','清理冷却系统并更换热罩',2],['ram','替换一个错误的RAM模块 （一种新型模块）',2],['advice','建议使用笔记本电脑在硬件上',1],['nvme','替换一个NVMe SSD',-1],['os','重新安装 Windows',-1],['fan','在BIOS中设置风扇到最小速度 （噪声）',-1],['pagefile','删除页面文件',-1]],
+        hw:'HWiNFO — Sensors（游戏，25 分钟）\nSensor                    Current   Min      Max      Avg\nCPU Package               99 °C     47 °C    100 °C   91 °C\nThermal Throttling        Yes       No       Yes\nCore Clocks (avg)         1 900 MHz           4 200 MHz\nGPU Temperature           87 °C     45 °C    88 °C\nCPU Fan                   5 900 RPM          6 000 RPM\nBattery / AC              AC adapter, 19.5 V',
+        occt:'OCCT——结果\nCPU（10 分钟）     ：错误 0，第 2 分钟起降频，max 100 °C\nMemory（20 分钟）  ：错误 7（出现在前 6 分钟）\n                     关闭 XMP 后内存测试仍然报错\nPower              ：未进行（因温度过高）\n补充：用 MemTest86 逐条单独测试时\n            2 号插槽（后加装）的内存条报错，1 号内存条无错误'},
+       f:[['处理器过热降频（99–100 °C，频率 1.9 GHz）',1],['后加装的内存条有故障（OCCT 和 MemTest86 报错）',1],['NVMe SSD 正在劣化',0],['电源适配器无法稳住电压',0],['Unsafe Shutdowns (0D) 数值要求更换硬盘',0],['恶意软件占用处理器',0]],
+       a:[['backup','立即备份毕业论文和重要文件',2],['cool','清理散热系统并更换硅脂',2],['ram','更换故障内存条（换同类型兼容的新条）',2],['advice','建议在坚硬表面上使用笔记本',1],['nvme','更换 NVMe SSD',-1],['os','重新安装 Windows',-1],['fan','为降噪在 BIOS 中把风扇调到最低转速',-1],['pagefile','关闭页面文件',-1]],
        first:'backup',
-       retest:'Qayta sinov (tozalangan sovutish + yangi RAM moduli):\nHWiNFO (o‘yin 30 daq) : CPU Package max 86 °C, Throttling: No, chastota barqaror\nOCCT Memory (30 daq)  : xatolar 0\nMemTest86 (1 to‘liq o‘tish) : xatolar 0\n3 kunlik foydalanish  : ko‘k ekran yo‘q (mijoz bilan qo‘ng‘iroq)',
-       res:'full',rec:['避免在软的表面上使用面包，如果有必要的话把它冷藏下来.','每年预防性清理冷却系统.','Xotira qo‘shishda modullar mosligi (tur, chastota, kuchlanish) tekshirilsin; diplom ishi uchun muntazam zaxira.']}
+       retest:'复测（清理散热 + 新内存条）：\nHWiNFO（游戏 30 分钟）：CPU Package max 86 °C，Throttling: No，频率稳定\nOCCT Memory（30 分钟） ：错误 0\nMemTest86（完整 1 轮） ：错误 0\n使用 3 天             ：无蓝屏（电话回访客户）',
+       res:'full',rec:['不要在柔软表面上使用笔记本，必要时加散热底座。','每年对散热系统做一次预防性清理。','加装内存时核对内存条兼容性（类型、频率、电压）；定期备份毕业论文。']}
     ];
     var cur=0, stg=0, st=[{},{}], closed={}, seen={};
     var orders=w.querySelector('.a21-orders'), body=w.querySelector('.a21-body'), out=w.querySelector('.a21-out'), nx=w.querySelector('.a21-next');
-    O.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'-buyurtma ('+o.id+')';b.addEventListener('click',function(){pick(k);});orders.appendChild(b);});
+    O.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'号订单（'+o.id+')';b.addEventListener('click',function(){pick(k);});orders.appendChild(b);});
     function steps(){[].forEach.call(w.querySelectorAll('.a21-steps span'),function(s,i){s.className=(i<stg||(closed[cur]&&i<=4))?'done':(i===stg?'cur':'');});}
     function pick(k){cur=k;stg=st[k].stg||0;seen={};[].forEach.call(orders.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!closed[j]);});
-      var o=O[k];w.querySelector('.a21-ticket').innerHTML='<b>Tiket '+o.id+'</b> · '+o.dev+'<br><b>Shikoyat:</b> '+o.comp;render();}
+      var o=O[k];w.querySelector('.a21-ticket').innerHTML='<b>工单 '+o.id+'</b> · '+o.dev+'<br><b>故障描述：</b> '+o.comp;render();}
     function list(arr,name){return '<ul>'+arr.map(function(x,i){return '<li><label><input type="checkbox" name="'+name+'" value="'+i+'"> <span>'+x[0]+'</span></label></li>';}).join('')+'</ul>';}
     function render(){var o=O[cur];steps();nx.disabled=true;out.style.border='';
-      if(stg===0){body.innerHTML='<b>1. 接收</b> 标记诊断的重要问题 （而不是不必要的问题）：'+list(o.q,'q');out.textContent='选择一个问题，然后进行检查.';}
-      else if(stg===1){body.innerHTML='<b>2. 诊断</b> 启动工具 （所有三个）：<div class="a21-tools"><button class="btn sm" type="button" data-t="cdi">在CrystalDiskInfo</button><button class="btn sm" type="button" data-t="hw">时间：</button><button class="btn sm" type="button" data-t="occt">OCCT</button></div><div class="a21-panel">这就是结果.</div><p style="margin:10px 0 0"><b>集合内容</b> 标记所有直线：</p>'+list(o.f,'f');
+      if(stg===0){body.innerHTML='<b>1. 接单。</b> 勾选对诊断重要的问题（不要选无关的）：'+list(o.q,'q');out.textContent='请选择问题后检查。';}
+      else if(stg===1){body.innerHTML='<b>2. 诊断。</b> 运行工具（三个都要）：<div class="a21-tools"><button class="btn sm" type="button" data-t="cdi">CrystalDiskInfo</button><button class="btn sm" type="button" data-t="hw">HWiNFO</button><button class="btn sm" type="button" data-t="occt">OCCT</button></div><div class="a21-panel">结果显示在这里。</div><p style="margin:10px 0 0"><b>发现的问题</b>——勾选所有正确项：</p>'+list(o.f,'f');
         [].forEach.call(body.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');seen[t]=1;b.classList.add('seen');body.querySelector('.a21-panel').textContent=o.tools[t];});});
-        out.textContent='阅读所有三种仪器的结果，然后标记发现.';}
-      else if(stg===2){body.innerHTML='<b>3. 修复计划</b> 标记需要完成的工作：'+list(o.a,'a')+'<label>首先要做的事情是：<select class="a21-first"><option value="">选择</option>'+o.a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';out.textContent='制定一个计划，然后检查它.';}
-      else if(stg===3){body.innerHTML='<b>4. Qayta sinov.</b><div class="a21-panel">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><label style="display:block;margin-top:8px">根据结果的结论：<select class="a21-res"><option value="">选择</option><option value="full">所有故障已解决，设备准备好投放</option><option value="part">部分消除，需要额外的维修</option><option value="no">问题已保存</option></select></label>';out.textContent='阅读测试结果，然后选择结论.';}
-      else {body.innerHTML='<b>5. Hisobot.</b><div class="a21-g2"><label>Usta (F.I.Sh.):<input type="text" class="a21-who" placeholder="masalan, Aliyev Sardor"></label><label>Guruh:<input type="text" class="a21-grp" placeholder="masalan, 301-guruh"></label></div><div class="a21-rep-wrap"></div>';out.textContent='输入数据，并创建一个报告.';
+        out.textContent='请先阅读三个工具的结果，再勾选发现的问题。';}
+      else if(stg===2){body.innerHTML='<b>3. 维修方案。</b> 勾选要执行的工作：'+list(o.a,'a')+'<label>首先要做的工作：<select class="a21-first"><option value="">— 请选择 —</option>'+o.a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';out.textContent='请制订方案后检查。';}
+      else if(stg===3){body.innerHTML='<b>4. 复测。</b><div class="a21-panel">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><label style="display:block;margin-top:8px">根据结果得出结论：<select class="a21-res"><option value="">— 请选择 —</option><option value="full">所有故障已排除，设备可以交付</option><option value="part">部分排除，还需进一步维修</option><option value="no">问题依然存在</option></select></label>';out.textContent='请阅读复测结果并选择结论。';}
+      else {body.innerHTML='<b>5. Hisobot.</b><div class="a21-g2"><label>Usta (F.I.Sh.):<input type="text" class="a21-who" placeholder="masalan, Aliyev Sardor"></label><label>Guruh:<input type="text" class="a21-grp" placeholder="masalan, 301-guruh"></label></div><div class="a21-rep-wrap"></div>';out.textContent='填写信息后点击“检查本阶段”——即可生成报告。';
         if(closed[cur]) build();}
     }
     function checked(name){return [].map.call(body.querySelectorAll('input[name='+name+']:checked'),function(i){return +i.value;});}
@@ -863,23 +863,23 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
       var F=o.f.filter(function(x){return x[1];}).map(function(x){return '<li>'+x[0]+'</li>';}).join('');
       var A=(st[cur].acts||[]).map(function(i){return '<li>'+o.a[i][1]+'</li>';}).join('');
       var d=new Date(), ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
-      body.querySelector('.a21-rep-wrap').innerHTML='<div class="a21-rep"><b>SERVIS HISOBOTI · '+o.id+'</b> · '+ds+'<table><tr><td>Qurilma</td><td>'+o.dev+'</td></tr><tr><td>Shikoyat</td><td>'+o.comp+'</td></tr><tr><td>诊断功能</td><td>CrystalDiskInfo，HWiNFO，OCCT （结果附带）</td></tr><tr><td>诊断情况</td><td><ul>'+F+'</ul></td></tr><tr><td>Bajarilgan ishlar</td><td><ol>'+A+'</ol></td></tr><tr><td>Qayta sinov</td><td style="white-space:pre-wrap;font-family:var(--f-mono);font-size:.85rem">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td></tr><tr><td>Tavsiyalar</td><td><ul>'+o.rec.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></td></tr><tr><td>Usta</td><td>'+who.replace(/</g,'&lt;')+' ('+grp.replace(/</g,'&lt;')+')</td></tr></table><small>保存该报告作为屏幕截图，或复制文本并粘贴到您的服务卡上.</small></div>';}
+      body.querySelector('.a21-rep-wrap').innerHTML='<div class="a21-rep"><b>维修服务报告 · '+o.id+'</b> · '+ds+'<table><tr><td>设备</td><td>'+o.dev+'</td></tr><tr><td>故障描述</td><td>'+o.comp+'</td></tr><tr><td>诊断</td><td>CrystalDiskInfo、HWiNFO、OCCT（结果见附件）</td></tr><tr><td>结论</td><td><ul>'+F+'</ul></td></tr><tr><td>已完成工作</td><td><ol>'+A+'</ol></td></tr><tr><td>复测</td><td style="white-space:pre-wrap;font-family:var(--f-mono);font-size:.85rem">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td></tr><tr><td>建议</td><td><ul>'+o.rec.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></td></tr><tr><td>维修师傅</td><td>'+who.replace(/</g,'&lt;')+' ('+grp.replace(/</g,'&lt;')+')</td></tr></table><small>请将报告截图保存，或复制文本添加到你的服务卡中。</small></div>';}
     w.querySelector('.a21-chk').addEventListener('click',function(){var o=O[cur],ok=false,msg='';
       if(stg===0){var c=checked('q'),need=o.q.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
         var miss=need.filter(function(i){return c.indexOf(i)<0;}).length, extra=c.filter(function(i){return !o.q[i][1];}).length;
-        [].forEach.call(body.querySelectorAll('input[name=q]'),function(i){var x=o.q[+i.value];if(i.checked&&x[1]){var lb=i.parentNode;lb.classList.add('ans');if(!lb.querySelector('small'))lb.querySelector('span').insertAdjacentHTML('beforeend','<small>Mijoz: '+x[2]+'</small>');}});
-        ok=!miss&&!extra; msg=ok?':ik-ok: Yaxshi suhbat! Javoblarni o‘qing — ular tashxisga yo‘l ko‘rsatadi (ayniqsa zaxira masalasi).':':ik-xato: '+(miss?miss+' 没有一个重要的问题. ':'')+(extra?extra+' 现在，我知道这些问题都与诊断无关. ':'');}
-      else if(stg===1){ if(!(seen.cdi&&seen.hw&&seen.occt)){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval uchala asbobning natijasini oching.';return;}
+        [].forEach.call(body.querySelectorAll('input[name=q]'),function(i){var x=o.q[+i.value];if(i.checked&&x[1]){var lb=i.parentNode;lb.classList.add('ans');if(!lb.querySelector('small'))lb.querySelector('span').insertAdjacentHTML('beforeend','<small>客户： '+x[2]+'</small>');}});
+        ok=!miss&&!extra; msg=ok?':ik-ok: 沟通得很好！请阅读回答——它们指向诊断方向（尤其是备份问题）。':':ik-xato: '+(miss?miss+' 个重要问题没有问。 ':'')+(extra?extra+' 个问题与诊断无关。 ':'');}
+      else if(stg===1){ if(!(seen.cdi&&seen.hw&&seen.occt)){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: 请先打开三个工具的结果。';return;}
         var c2=checked('f'),need2=o.f.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
         var miss2=need2.filter(function(i){return c2.indexOf(i)<0;}).length, extra2=c2.filter(function(i){return !o.f[i][1];}).length;
-        ok=!miss2&&!extra2; msg=ok?':ik-ok: Tashxis to‘g‘ri: '+need2.length+' 发现了两个独立的缺陷，每一个都有证据.':':ik-xato: '+(miss2?miss2+' 没有人注意到真正的缺陷. ':'')+(extra2?extra2+' 没有证据支持这些发现 （重读数字：Raw，Max，错误数）. ':'');}
+        ok=!miss2&&!extra2; msg=ok?':ik-ok: 诊断正确： '+need2.length+' 个独立故障均已找出，且各有依据。':':ik-xato: '+(miss2?miss2+' 个真实故障被遗漏。 ':'')+(extra2?extra2+' 个发现缺乏依据（请重读数据：Raw、Max、错误数）。 ':'');}
       else if(stg===2){var c3=checked('a'),fs=(body.querySelector('.a21-first')||{}).value;
         var miss3=o.a.filter(function(x,i){return x[2]===2&&c3.indexOf(i)<0;}).length, bad3=c3.filter(function(i){return o.a[i][2]<0;});
         ok=!miss3&&!bad3.length&&fs===o.first&&c3.indexOf(o.a.map(function(x){return x[0];}).indexOf(o.first))>=0;
         if(ok){st[cur].acts=c3.slice().sort(function(a,b){return (o.a[a][0]===o.first?-1:0)-(o.a[b][0]===o.first?-1:0);});}
-        msg=ok?':ik-ok: Reja to‘g‘ri: avval mijoz ma’lumotlari, keyin sababni bartaraf etuvchi ishlar.':':ik-xato: '+(miss3?miss3+' 没有必要的计划. ':'')+(bad3.length?'计划中包含有害或不必要的工作：'+o.a[bad3[0]][1]+'». ':'')+(fs!==o.first?'再想一下第一步：如果磁盘或系统不稳定，你最珍贵的是什么？ ':'');}
-      else if(stg===3){var r=(body.querySelector('.a21-res')||{}).value; ok=r===o.res; msg=ok?':ik-ok: To‘g‘ri — barcha testlar xatosiz, belgilar yo‘qolgan.':':ik-xato: Qayta sinov raqamlarini o‘qing: xatolar soni, harorat, kuchlanish, qayta yuklanish.';}
-      else {build();ok=true;closed[cur]=true;orders.children[cur].classList.add('ok');var n=Object.keys(closed).length;w.querySelector('.a21-score').textContent=n+' / 2 buyurtma yopildi';msg=':ik-kubok: Buyurtma yopildi! Hisobot tayyor.'+(n===2?' <b>两个订单都关闭了. 请将截图添加到报告中</b>':'');steps();}
+        msg=ok?':ik-ok: 方案正确：先保护客户数据，再做消除故障原因的工作。':':ik-xato: '+(miss3?miss3+' 项必要工作未列入方案。 ':'')+(bad3.length?'方案中包含有害或多余的工作：«'+o.a[bad3[0]][1]+'». ':'')+(fs!==o.first?'请重新考虑第一步：磁盘或系统不稳定时，最宝贵的是什么？ ':'');}
+      else if(stg===3){var r=(body.querySelector('.a21-res')||{}).value; ok=r===o.res; msg=ok?':ik-ok: 正确——所有测试无错误，故障现象消失。':':ik-xato: 请看复测数据：错误数、温度、电压、重启情况。';}
+      else {build();ok=true;closed[cur]=true;orders.children[cur].classList.add('ok');var n=Object.keys(closed).length;w.querySelector('.a21-score').textContent=n+' / 2 buyurtma yopildi';msg=':ik-kubok: 订单已结束！报告已生成。'+(n===2?' <b>两个工单均已结案——请将截图加到报告中。</b>':'');steps();}
       out.style.border='1px solid '+(ok?'var(--ok)':'var(--bad)');out.innerHTML=msg;nx.disabled=!(ok&&stg<4);});
     nx.addEventListener('click',function(){if(stg<4){stg++;st[cur].stg=stg;render();}});
     pick(0);
@@ -888,10 +888,10 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="预测师傅的决定"><script type="application/json">
-  [{"t":"越来越多的CRC错误","task":"<p>CrystalDiskInfo: Health Status Good, 05 = 0, C5 = 0, lekin C7 (UltraDMA CRC Error Count) bir haftada 12 dan 340 ga o‘sdi. Kompyuter ba’zan bir necha soniya «qotadi».</p>","predict":{"q":"Birinchi amal?","o":["替换SATA电缆 （和连接器） 并观察C7的增长","立即更换磁盘","重新安装 Windows","替换RAM"],"a":0},"result":"替换 SATA 电缆","why":"CRC 是传输错误，而不是磁盘面积. 如果该属性在更换电缆后停止增长，则问题解决了.","more":"C7不会下降 （它是计算器） 重要的是，不再上升."},
-   {"t":"只有在 Power 中切换","task":"<p>电脑OCCT CPU 30分钟没有错误，3D 30分钟没有错，Power （CPU+GPU组合） 4分钟就关机了.温度始终正常.</p>","predict":{"q":"最可能的罪祸首？","o":["电源 （无法承受总负载）","Protsessor","Videokarta","Disk"],"a":0},"result":"Quvvat manbai","why":"每个组件都是独立稳定的，只有当它们的总消耗超过了PSU的容量时才会转换 - 这是一个典型的PSU场景.","more":"验证：使用已知密码和充足功率的PSU进行测试."},
-   {"t":"谨慎与chkdsk","task":"<p>HDD «Caution», Pending = 24. Hamkasbingiz: «Keling, chkdsk /r ni ishga tushiraylik, u yomon sektorlarni tuzatadi».</p>","predict":{"q":"To‘g‘ri yondashuv?","o":["首先移动数据/图像，然后更换磁盘","立即启动 chkdsk / r","磁盘碎片整理","什么都不做"],"a":0},"result":"Avval ma’lumotlar","why":"chkdsk /r 读取整个磁盘.  在被破解的磁盘上有很大的负载. 这会增加数据丢失的风险.","more":"在复制磁盘时，最重要的文件会被移动 （与客户商定）."},
-   {"t":"Ikki nosozlik","task":"<p>笔记本电脑有100°C的压缩，RAM测试也出现了错误.</p>","predict":{"q":"Natija?","o":["FPS 降低会消失，但蓝屏仍在","Hammasi tuzaladi","什么都不会改变","Noutbuk yonmaydi"],"a":0},"result":"Qisman tuzalish","why":"两个独立的原因和两次修复.在重试时，内存测试仍然会产生错误.","more":"因此，诊断不仅限于第一项发现."}]
+  [{"t":"CRC 错误在增加","task":"<p>CrystalDiskInfo：Health Status Good，05 = 0，C5 = 0，但 C7（UltraDMA CRC Error Count）一周内从 12 增到 340。电脑有时“卡住”几秒。</p>","predict":{"q":"首先应做什么？","o":["更换 SATA 线（及接口），观察 C7 是否继续增长","立即更换硬盘","重新安装 Windows","更换内存"],"a":0},"result":"更换 SATA 线","why":"CRC 是传输错误，与盘面无关。更换线缆后属性不再增长即问题解决。","more":"C7 数值不会减小（它是计数器）——关键是不再增长。"},
+   {"t":"仅在 Power 测试中关机","task":"<p>OCCT CPU——30 分钟无错误，3D——30 分钟无错误，Power（CPU+GPU 同时）——4 分钟时电脑关机。温度始终正常。</p>","predict":{"q":"最可能的元凶是什么？","o":["电源（带不动总负载）","处理器","显卡","磁盘"],"a":0},"result":"电源","why":"各部件单独都稳定，只有总功耗超过 PSU 能力时才关机——这是典型的电源问题表现。","more":"确认方法：换一个确认完好且功率足够的电源试验。"},
+   {"t":"Caution 与 chkdsk","task":"<p>HDD 显示“Caution”，Pending = 24。同事说：“跑一下 chkdsk /r 吧，它能修好坏道。”</p>","predict":{"q":"正确做法是什么？","o":["先转移数据/制作映像，再更换硬盘","立即运行 chkdsk /r","磁盘碎片整理","什么都不做"],"a":0},"result":"数据优先","why":"chkdsk /r 会读遍整个磁盘——对劣化硬盘负担很重，丢数据风险增大。","more":"从硬盘复制时，先转移最重要的文件（与客户商定）。"},
+   {"t":"两处故障","task":"<p>一台笔记本既降频（100 °C），内存测试又报错。维修员只更换了硅脂。</p>","predict":{"q":"结果是什么？","o":["FPS 不再下降，但蓝屏继续","全部修好","什么都不会改变","笔记本无法开机"],"a":0},"result":"部分修复","why":"两个独立原因需要两项维修。复测时 Memory 测试仍会报错。","more":"因此诊断不能止步于第一个发现。"}]
   </script></div>
 </section>
 
@@ -901,31 +901,31 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   <div class="callout note"><b>任务 1.</b> 在“维修工位”模拟器中将两个订单全部结单（2 / 2），并保存两份报告。针对每个订单，用 2～3 句话说明为什么“第一步”恰恰应该这样做。</div>
 
   <div class="w-match" data-title="2. 工具 → 能查出什么"><script type="application/json">
-  [["CrystalDiskInfo","Disk sog‘ligi (S.M.A.R.T.), harorat, ishlagan soatlar"],["HWiNFO","温度，频率，压缩，电压，风扇"],["OCCT CPU","处理器负载稳定性和计算错误"],["OCCT Memory","操作内存错误"],["OCCT Power","在CPU+GPU加载时的电源稳定性"],["CrystalDiskMark","磁盘的读写速度"]]
+  [["CrystalDiskInfo","磁盘健康（S.M.A.R.T.）、温度、通电时间"],["HWiNFO","温度、频率、降频、电压、风扇"],["OCCT CPU","处理器负载下的稳定性与计算错误"],["OCCT Memory","内存错误"],["OCCT Power","CPU+GPU 同时负载下的电源稳定性"],["CrystalDiskMark","磁盘读写速度"]]
   </script></div>
 
   <div class="w-order" data-title="3. 综合维护的步骤顺序"><script type="application/json">
-  ["打开门票并用客户的话来写投诉","问题：从何时起，在什么条件下，变化，备份","拍摄外观和发现","使用 CrystalDiskInfo 检查磁盘状态","如果磁盘是可疑的 ， 移动数据","在HWiNFO的监控下进行OCCT测试 （CPU → Memory → Power）","与客户商定诊断和维修计划","维修，重新测试和报告交付"]
+  ["建立工单，按客户原话记录故障","提问：何时开始、什么情况下、有何改动、是否备份","外观检查并拍照记录发现","用 CrystalDiskInfo 检查磁盘状态","若磁盘可疑——转移数据","在 HWiNFO 监控下进行 OCCT 测试（CPU → Memory → Power）","与客户确认诊断和维修方案","维修、复测并附报告交付"]
   </script></div>
 
   <div class="w-quiz" data-title="4. S.M.A.R.T. 与 hex"><script type="application/json">
-  [{"q":"CrystalDiskInfo: 05 Reallocated Sectors Count, Raw = <code>0000000000A8</code>. Necha sektor?","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
-   {"q":"NVMe: Percentage Used = 4%, Available Spare = 100%, Integrity Errors = 0. Xulosa?","o":["磁盘无损，使用了很少的资源","需要更换磁盘","Disk 4% sog‘","Disk ishlamayapti"],"a":0,"e":"Percentage Used — sarflangan resurs; 4% juda kam."},
-   {"q":"哪个属性最可能表明有线/插件问题？","o":["C7 UltraDMA CRC 错误数量","05 真实配置的字段数","09 Power-On Hours","C5 当前待定部门"],"a":0,"e":"CRC 传输错误"},
-   {"q":"什么是健康状况警告的常见原因？","o":["05，C5或C6等重要属性的Raw值大于零","Disk yangi","Harorat 35 °C","Disk SSD"],"a":0,"e":"在默认设置中，CrystalDiskInfo会对这些属性进行警告."}]
+  [{"q":"CrystalDiskInfo：05 Reallocated Sectors Count，Raw = <code>0000000000A8</code>。是多少个扇区？","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
+   {"q":"NVMe：Percentage Used = 4%，Available Spare = 100%，Integrity Errors = 0。结论是什么？","o":["硬盘健康，寿命仅消耗了一小部分","硬盘必须更换","磁盘健康度 4%","磁盘无法工作"],"a":0,"e":"Percentage Used 是已消耗的寿命；4% 很少。"},
+   {"q":"哪个属性通常表明线缆/接口问题？","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors Count","09 Power-On Hours","C5 Current Pending Sector"],"a":0,"e":"CRC 是传输错误。"},
+   {"q":"Health Status 显示“Caution”的常见原因是什么？","o":["05、C5、C6 等重要属性的 Raw 值大于零","硬盘是新的","温度 35 °C","Disk SSD"],"a":0,"e":"默认设置下，CrystalDiskInfo 依据这些属性发出警告。"}]
   </script></div>
 
   <div class="w-quiz" data-title="5. OCCT 与 HWiNFO 结果"><script type="application/json">
-  [{"q":"HWiNFO: +12V Min 11.18 V (Power testi paytida). ATX me’yori ±5% bo‘lsa, bu qanday baholanadi?","o":["Me’yordan past (11.40 V dan kam) — PSU ni tekshirish kerak","Me’yorda","Juda yuqori","Ahamiyatsiz"],"a":0,"e":"12 V × 0.95 = 11.40 V. Sensor taxminiy bo‘lsa ham, bu jiddiy signal — multimetr yoki boshqa PSU bilan tasdiqlang."},
-   {"q":"OCCT内存：当XMP启动时有错误，当XMP关闭时没有. 总结？","o":["模块在XMP频率/时间不稳定 标准模式或其他设置","完全没有RAM","Protsessor nosoz","Disk nosoz"],"a":0,"e":"问题在于设置 （加速配置文件），而不是模块."},
-   {"q":"在CPU测试中，温度为100°C，加压是的，错误为0.第一次修复？","o":["清理冷却并更换热罩","替换CPU","替换RAM","在 BIOS 中提升电压"],"a":0,"e":"Xatolar yo‘q — protsessor soz; muammo issiqlikni chiqarishda."}]
+  [{"q":"HWiNFO：+12V Min 11.18 V（Power 测试期间）。按 ATX 标准 ±5%，应如何评价？","o":["低于标准（不足 11.40 V）——需要检查电源","正常","非常高","无关紧要"],"a":0,"e":"12 V × 0.95 = 11.40 V。即使传感器是近似值，这也是严重信号——请用万用表或另一个电源确认。"},
+   {"q":"OCCT Memory：开启 XMP 时有错误，关闭 XMP 时没有。结论是什么？","o":["内存在 XMP 频率/时序下不稳定——改用标准模式或其他设置","内存彻底损坏","处理器故障","磁盘故障"],"a":0,"e":"问题出在设置（超频配置文件），不在内存条。"},
+   {"q":"CPU 测试：温度 100 °C，throttling Yes，错误 0。首先应做什么维修？","o":["清理散热系统并更换硅脂","更换 CPU","更换内存","在 BIOS 中提高电压"],"a":0,"e":"没有错误——处理器完好；问题在散热。"}]
   </script></div>
 
   <div class="w-tf" data-title="6. 维修职业道德与规范"><script type="application/json">
-  [{"s":"在诊断过程中可以查看患者的个人文件.","a":false,"e":"仅在约定的工作范围内，并且如果有必要 （例如检查数据传输中的文件名）."},
-   {"s":"客户被告知已经更换的旧部件.","a":true,"e":"旧的零件会返还给客户，或者在他们同意的情况下再利用."},
-   {"s":"在更换零件之前，需要得到客户的同意.","a":true,"e":"价格和时间是商定的."},
-   {"s":"没有重新测试，只要设计师是可信的，就能把设备交给\"准备好\".","a":false,"e":"测量是证据，而不是信念."}]
+  [{"s":"诊断期间可以浏览客户的个人文件。","a":false,"e":"仅限商定的工作范围且确有必要时（例如转移数据时核对文件名）。"},
+   {"s":"更换下来的旧部件要告知客户。","a":true,"e":"旧部件归还客户，或经其同意后回收处理。"},
+   {"s":"更换部件前须征得客户同意。","a":true,"e":"并就价格和工期达成一致。"},
+   {"s":"如果维修员有把握，可以不复测就以“已修好”交付设备。","a":false,"e":"依据来自测量，而非自信。"}]
   </script></div>
 
   <h3>7. 在真实电脑上做综合诊断</h3>
@@ -964,10 +964,10 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
       <li>提交一份与模拟器中表格类似的完整维修报告。</li>
     </ol>
     <div class="w-quiz" data-title="终极关卡：快速诊断练习"><script type="application/json">
-    [{"q":"当电脑启动时，它会显示\"CPU 粉丝错误\"，但仍在旋转.可能是什么原因？","o":["库勒电缆已连接到 CPU_FAN 不是其它连接器","Protsessor nosoz","Disk to‘lgan","DNS noto‘g‘ri"],"a":0,"e":"平台没有在 CPU_FAN 上看到旋转信号."},
-     {"q":"在CrystalDiskInfo， C7的数量不断增长，系统也会出现条.第一步？","o":["检查/更换 SATA 电缆和连接器","Diskni formatlash","RAM almashtirish","重新安装 OS"],"a":0,"e":"CRC 传输错误"},
-     {"q":"尽管任务管理器使用了50%的内存，但性能 → 内存 → 使用时空： 1 of 2，是预期的一半. 为什么呢？","o":["某个模块未完全进入或未被识别","Windows litsenziyasi","Disk nosoz","Tarmoq kartasi"],"a":0,"e":"您需要重新安装模块并在 BIOS 中检查容量."},
-     {"q":"ping 8.8.8.8 ishlaydi, saytlar ochilmaydi. Tekshiriladigan sozlama?","o":["DNS 服务器 （ipconfig /all）","Kuler tezligi","SATA rejimi","Ekran yorqinligi"],"a":0,"e":"无法识别名称  DNS （实验室18）."}]
+    [{"q":"开机时出现“CPU Fan Error”，但散热风扇在转。可能原因是什么？","o":["风扇线没接在 CPU_FAN 上，而是接到了别的插针","处理器故障","磁盘已满","DNS 错误"],"a":0,"e":"主板在 CPU_FAN 上检测不到转速信号。"},
+     {"q":"CrystalDiskInfo 中 C7 持续增长，系统时不时卡住。首先应做什么？","o":["检查/更换 SATA 线和接口","格式化磁盘","更换内存","重装操作系统"],"a":0,"e":"CRC 是传输错误。"},
+     {"q":"Task Manager 中内存占用 50%，但 Performance → Memory → Slots used: 1 of 2，容量只有预期的一半。原因是什么？","o":["有一条内存没插到位或未被识别","Windows 许可证","磁盘故障","网卡"],"a":0,"e":"应重新插拔内存条并在 BIOS 中核对容量。"},
+     {"q":"ping 8.8.8.8 正常，但网站打不开。应检查哪项设置？","o":["DNS 服务器（ipconfig /all）","散热风扇转速","SATA 模式","屏幕亮度"],"a":0,"e":"域名无法解析——DNS 问题（实验课 18）。"}]
     </script></div>
   </div>
 </section>
@@ -975,11 +975,11 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在复杂的诊断中，CrystalDiskInfo为什么是第一个启动？","o":["它不会加载磁盘，如果磁盘是可疑的，可以及时切换到存储数据","它是最美丽的应用程序.","U protsessorni sinaydi","U tarmoqni tekshiradi"],"a":0,"e":"在进行严格的测试之前，你需要知道磁盘是否健康."},
-   {"q":"什么样的 OCCT 测试会给电源带来最大的负载？","o":["电源 （CPU+GPU组合使用）","Memory","CPU (yengil)","Hech qaysi"],"a":0,"e":"同时，处理器和显卡都会被完全加载."},
-   {"q":"S.M.A.R.T. Raw qiymati <code>000000000018</code> o‘nlikda nechaga teng?","o":["24","18","12","180"],"a":0,"e":"0x18 = 16 + 8 = 24."},
-   {"q":"什么是服务报告的强制性部分？","o":["测试结果 （前/后）","主人的最喜欢的应用","Mijozning parollari","Qurilmaning rangi"],"a":0,"e":"再试验是修复效果的证明."},
-   {"q":"在一台计算机上发现了压缩和RAM错误. 正确的方法？","o":["消除两种原因，然后重复所有测试","仅修复一个","重新安装 Windows","为客户推新电脑"],"a":0,"e":"Har bir mustaqil sabab — alohida ta’mir; qayta sinov ikkalasini ham tasdiqlaydi."}]
+  [{"q":"综合诊断中为什么先运行 CrystalDiskInfo？","o":["它不给磁盘增加负担，磁盘可疑时能及时转去保全数据","它是界面最漂亮的软件","它测试处理器","它能检查网络"],"a":0,"e":"进行繁重测试前必须先了解磁盘健康状况。"},
+   {"q":"OCCT 的哪项测试对电源负载最大？","o":["Power（CPU+GPU 同时）","Memory","CPU（轻载）","都不是"],"a":0,"e":"处理器和显卡同时满载。"},
+   {"q":"S.M.A.R.T. 的 Raw 值 <code>000000000018</code> 换算成十进制是多少？","o":["24","18","12","180"],"a":0,"e":"0x18 = 16 + 8 = 24."},
+   {"q":"维修服务报告的必备内容是哪一项？","o":["复测结果（“前后对比”）","维修员最喜欢的软件","客户的密码","设备的颜色"],"a":0,"e":"复测是维修见效的证明。"},
+   {"q":"同一台电脑发现降频和内存错误。正确做法是什么？","o":["两个原因都排除后，重新进行全部测试","只修其中一个","重新安装 Windows","建议客户买一台新电脑"],"a":0,"e":"每个独立原因需单独维修；复测对两者一并确认。"}]
   </script></div>
 </section>
 
@@ -1001,18 +1001,18 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“计算机综合技术维护：硬件诊断、清灰、BIOS/UEFI、驱动程序、磁盘及操作系统维护”</b>（4 学时）和<b>“在计算机诊断中使用 HWiNFO、AIDA64、CPU-Z 及其他实用工具”</b>（2 学时）。按你的分组题目完成一次完整的维修工作（或其计划）。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["在家里 （或你认识的人） 的电脑上做完整的服务：发票，诊断，预防，报告.",
-   "开发服务中心的门票/服务卡表格 （包括所有字段和填写样本）.",
-   "诊断树 （区块链） 对\"计算机关机\"的投诉：过热，PSU，RAM，磁盘，驱动器网络.",
-   "根据CrystalDiskInfo，HWiNFO和OCCT的结果，创建一个测量表 （绿/黄色/红边界）",
-   "AIDA64, HWiNFO va CPU-Z ni diagnostika imkoniyatlari bo‘yicha qiyoslang; qaysi vazifaga qaysi biri qulay.",
-   "计算机课堂的年度综合维护计划：预防，磁盘检查，BIOS/UEFI和驱动程序更新，备份.",
-   "笔记本电脑的综合服务：电池状态，冷却，磁盘，OT指南和检查表.",
-   "现代化项目：如何更新旧计算机 （HDD，8GB RAM） 基于诊断的建议.",
-   "如何安全地从被破坏的磁盘移动数据 （隐私，工具，危险） 的指南.",
-   "对于OCCT测试 （CPU，内存，3D，电源） 的安全通过协议：持续时间，可观察的指标，停止标准.",
-   "更新BIOS/UEFI和驱动程序的服务顺序：何时需要，危险，恢复计划.",
-   "服务伦理和文档：客户数据的隐私，同意，保修，旧部件制定简短的条款."]
+  ["对自己家中（或熟人）的电脑做一次完整服务：工单、诊断、维护、报告。",
+   "为服务中心设计工单/服务卡表格（含全部字段和填写示例）。",
+   "针对“电脑自动关机”投诉绘制诊断树（流程图）：过热、电源、内存、磁盘、驱动各分支。",
+   "根据 CrystalDiskInfo、HWiNFO 和 OCCT 结果编制“红绿灯”评估表（绿/黄/红阈值，一般性说明）。",
+   "从诊断能力上比较 AIDA64、HWiNFO 和 CPU-Z；各适合什么任务。",
+   "机房年度综合维护计划：预防性维护、磁盘检查、BIOS/UEFI 与驱动更新、备份。",
+   "笔记本综合维护：电池状态、散热、磁盘、操作系统——指南和检查表。",
+   "升级改造项目：如何升级旧电脑（HDD、8 GB 内存）——基于诊断给出有依据的建议。",
+   "从劣化硬盘安全转移数据的指南（优先级、工具、风险）。",
+   "OCCT 测试（CPU、Memory、3D、Power）的安全操作规程：时长、监测指标、中止条件。",
+   "BIOS/UEFI 与驱动更新的服务规程：何时需要、风险、恢复方案。",
+   "服务道德与记录规范：客户数据保密、知情同意、保修、旧件处理——拟订一份简要章程。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1209,7 +1209,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1223,7 +1223,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1232,7 +1232,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1244,7 +1244,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1355,7 +1355,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

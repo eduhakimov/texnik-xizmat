@@ -678,10 +678,10 @@ code{color:var(--accent)}
    {"t":"Beep code","d":"A sequence of short and long sound signals reporting a POST error. The meaning depends on the BIOS manufacturer and the board model."},
    {"t":"Debug LED / Q-LED","d":"The CPU, DRAM, VGA, BOOT lights on many modern boards: the light for the stage where POST stops stays lit."},
    {"t":"POST card (POST code reader)","d":"A diagnostic board that plugs into a slot or a special connector and shows the POST stage code as a two-digit hexadecimal number."},
-   {"t":"Sensor (datchik)","d":"An element that measures temperature, voltage and fan speed. Its data is read by programs such as HWiNFO."},
+   {"t":"Sensor","d":"An element that measures temperature, voltage and fan speed. Its data is read by programs such as HWiNFO."},
    {"t":"SMART","d":"Self-Monitoring, Analysis and Reporting Technology — the technology by which drives monitor and report their own condition."},
-   {"t":"Stress-test","d":"Loading a component to the maximum for a long time to check stability, temperature and errors (for example, OCCT)."},
-   {"t":"Multimetr","d":"A universal electrical measuring instrument for voltage, current, resistance and continuity (beep test)."},
+   {"t":"Stress test","d":"Loading a component to the maximum for a long time to check stability, temperature and errors (for example, OCCT)."},
+   {"t":"Multimeter","d":"A universal electrical measuring instrument for voltage, current, resistance and continuity (beep test)."},
    {"t":"Root cause","d":"The real cause of a fault. The symptom is \"the computer shuts off\", the root cause is \"the cooler heatsink is full of dust\"."},
    {"t":"Diagnostic report","d":"A document recording the device, symptoms, tests run and their results, conclusion, recommendation and work done."}
   ]
@@ -727,7 +727,7 @@ PS&gt; Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product
 PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</pre></div>
   <div class="callout tip"><span class="ct">Tip</span><p>Of third-party programs, <b>CPU-Z</b> (processor, board, memory, SPD — module data) and <b>HWiNFO</b> (full configuration + sensors) are used the most. Download them only from the manufacturer's official site — "cracked" copies can themselves be a source of malware. In Lab 1 you will work with CPU-Z in practice.</p></div>
   <div class="w-match" data-title="Component and its group"><script type="application/json">
-  [["VRM (voltage regulator)","Computing core (motherboard)"],["M.2 NVMe SSD","Storage devices"],["AIO liquid cooling","Sovutish"],["UPS","Power delivery"],["Video capture card","Kengaytirish platalari"],["Front-panel USB port","Kiritish-chiqarish / korpus"]]
+  [["VRM (voltage regulator)","Computing core (motherboard)"],["M.2 NVMe SSD","Storage devices"],["AIO liquid cooling","Cooling"],["UPS","Power delivery"],["Video capture card","Expansion cards"],["Front-panel USB port","Input/output / case"]]
   </script></div>
 </section>
 
@@ -766,25 +766,25 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
     var w=document.getElementById('m03-bp'); if(!w) return;
     var B={
       ami:[
-        ['1 qisqa','s','Memory refresh (DRAM refresh) error — the classic AMI interpretation. On modern AMI UEFI boards a single short beep often means <b>a successful POST</b> — if there is a picture and it boots, everything is fine.','RAM'],
-        ['2 qisqa','ss','Memory parity error — reseat the RAM modules and test them one by one.','RAM'],
-        ['3 qisqa','sss','Main memory read/write test error — a RAM module or its slot.','RAM'],
-        ['4 qisqa','ssss','The board timer is not working — a likely motherboard fault.','Motherboard'],
-        ['5 qisqa','sssss','Processor error — the processor, its installation or its socket.','Processor'],
-        ['6 qisqa','ssssss','Keyboard controller (8042) / Gate A20 error — motherboard.','Motherboard'],
-        ['7 qisqa','sssssss','Processor exception error — the processor or the board.','Processor'],
-        ['8 qisqa','ssssssss','Video memory error — the graphics card or its installation.','Video'],
-        ['9 qisqa','sssssssss','BIOS ROM checksum error — the BIOS firmware is corrupted.','BIOS'],
-        ['10 qisqa','ssssssssss','CMOS shutdown register read/write error — motherboard.','Motherboard'],
-        ['11 qisqa','sssssssssss','Cache memory test error — the processor or the board.','Processor']
+        ['1 short','s','Memory refresh (DRAM refresh) error — the classic AMI interpretation. On modern AMI UEFI boards a single short beep often means <b>a successful POST</b> — if there is a picture and it boots, everything is fine.','RAM'],
+        ['2 short','ss','Memory parity error — reseat the RAM modules and test them one by one.','RAM'],
+        ['3 short','sss','Main memory read/write test error — a RAM module or its slot.','RAM'],
+        ['4 short','ssss','The board timer is not working — a likely motherboard fault.','Motherboard'],
+        ['5 short','sssss','Processor error — the processor, its installation or its socket.','Processor'],
+        ['6 short','ssssss','Keyboard controller (8042) / Gate A20 error — motherboard.','Motherboard'],
+        ['7 short','sssssss','Processor exception error — the processor or the board.','Processor'],
+        ['8 short','ssssssss','Video memory error — the graphics card or its installation.','Video'],
+        ['9 short','sssssssss','BIOS ROM checksum error — the BIOS firmware is corrupted.','BIOS'],
+        ['10 short','ssssssssss','CMOS shutdown register read/write error — motherboard.','Motherboard'],
+        ['11 short','sssssssssss','Cache memory test error — the processor or the board.','Processor']
       ],
       award:[
-        ['1 qisqa','s','Successful POST — the system is booting normally.','Normal'],
-        ['2 qisqa','ss','A non-serious error (often CMOS settings) — read the on-screen message, check the BIOS settings.','BIOS'],
-        ['1 uzun + 2 qisqa','lss','Video adapter error — the graphics card\'s installation, its power, or the card itself.','Video'],
-        ['Takroriy uzun','llll','Memory not found or faulty — check the RAM modules, reseat them.','RAM'],
+        ['1 short','s','Successful POST — the system is booting normally.','Normal'],
+        ['2 short','ss','A non-serious error (often CMOS settings) — read the on-screen message, check the BIOS settings.','BIOS'],
+        ['1 long + 2 short','lss','Video adapter error — the graphics card\'s installation, its power, or the card itself.','Video'],
+        ['Repeating long','llll','Memory not found or faulty — check the RAM modules, reseat them.','RAM'],
         ['High–low (siren)','hshs','Processor problem or overheating — check the cooler and the processor.','Processor'],
-        ['Takroriy qisqa','ssssss','Power supply problem — check the power supply and its connections.','Power']
+        ['Repeating short','ssssss','Power supply problem — check the power supply and its connections.','Power']
       ]
     };
     var cur='ami',pats=w.querySelector('.m03-pats'),T=w.querySelector('.m03-t'),D=w.querySelector('.m03-d'),CU=w.querySelector('.m03-cur'),AN=w.querySelector('.m03-ans'),ctx=null,train=null;
@@ -801,15 +801,15 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
         b.addEventListener('click',function(){ train=null;AN.innerHTML='';[].forEach.call(pats.children,function(y){y.classList.remove('on');});b.classList.add('on');
           T.textContent=x[0]+' — '+x[3]; dots(x[1],CU); D.innerHTML=x[2]; play(x[1]); });
         pats.appendChild(b); }); }
-    [].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-b');[].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(x){x.classList.toggle('on',x===b);});train=null;AN.innerHTML='';T.textContent='Signalni tanlang';CU.innerHTML='';D.textContent='The sound plays in your browser (if sound is off, you only see it visually).';list();});});
-    function round(){ if(train.i>=5){ T.textContent='Mashq yakunlandi: '+train.got+' / 5'; CU.innerHTML=''; AN.innerHTML=''; D.innerHTML=train.got>=4?':ik-kubok: Siz signal kodlarini ishonchli o‘qiysiz.':':ik-takror: Jadvalni yana ko‘zdan kechirib, mashqni qaytaring.'; if(window.KG) window.KG.setScore('m03-bp',train.got,5,'POST signal exercise'); train=null; return; }
+    [].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-b');[].forEach.call(w.querySelectorAll('.m03-tabs [data-b]'),function(x){x.classList.toggle('on',x===b);});train=null;AN.innerHTML='';T.textContent='Choose a signal';CU.innerHTML='';D.textContent='The sound plays in your browser (if sound is off, you only see it visually).';list();});});
+    function round(){ if(train.i>=5){ T.textContent='Exercise completed: '+train.got+' / 5'; CU.innerHTML=''; AN.innerHTML=''; D.innerHTML=train.got>=4?':ik-kubok: You read the signal codes with confidence.':':ik-takror: Look through the table again and repeat the exercise.'; if(window.KG) window.KG.setScore('m03-bp',train.got,5,'POST signal exercise'); train=null; return; }
       var all=B[cur],x=all[Math.floor(Math.random()*all.length)]; train.x=x;
-      T.textContent='Mashq '+(train.i+1)+'/5 ('+(cur==='ami'?'AMI':'Award')+'): what does the signal mean?'; dots(x[1],CU); D.innerHTML='Signalni tinglang va komponentni tanlang. <button class="btn sm m03-rep" type="button">:ik-takror: Qayta eshitish</button>';
+      T.textContent='Exercise '+(train.i+1)+'/5 ('+(cur==='ami'?'AMI':'Award')+'): what does the signal mean?'; dots(x[1],CU); D.innerHTML='Listen to the signal and choose the component. <button class="btn sm m03-rep" type="button">:ik-takror: Play again</button>';
       D.querySelector('.m03-rep').addEventListener('click',function(){play(x[1]);});
       var opts=[];all.forEach(function(y){if(opts.indexOf(y[3])<0)opts.push(y[3]);});
       AN.innerHTML=''; opts.forEach(function(o){ var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=o;
         b.addEventListener('click',function(){ if(!train||train.done) return; train.done=true; var ok=o===x[3]; if(ok) train.got++;
-          b.style.borderColor=ok?'var(--ok)':'var(--bad)'; D.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-yoq: Javob: <b>'+x[3]+'</b>. ')+x[0]+' — '+x[2];
+          b.style.borderColor=ok?'var(--ok)':'var(--bad)'; D.innerHTML=(ok?':ik-ok: Correct! ':':ik-yoq: Answer: <b>'+x[3]+'</b>. ')+x[0]+' — '+x[2];
           setTimeout(function(){ if(train){train.i++;train.done=false;round();} },2600); });
         AN.appendChild(b); });
       play(x[1]); }
@@ -833,7 +833,7 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
   (function(){
     var w=document.getElementById('m03-led'); if(!w) return;
     var L={cpu:['The CPU light stayed on','The processor was not detected or did not start. Check: is the 8-pin (EPS) processor power cable connected, is the processor installed correctly, are there bent pins in the socket, does the BIOS support this processor.'],
-      dram:['The DRAM light stayed on','Xotira testdan o‘tmadi. Modullarni chiqarib, kontaktlarni tekshirib qayta o‘rnating; avval bitta modul bilan, qo‘llanmada tavsiya etilgan slotda sinang; mosligini (DDR4/DDR5) tekshiring.'],
+      dram:['The DRAM light stayed on','The memory failed the test. Remove the modules, check the contacts and reseat them; first test with one module in the slot recommended by the manual; check compatibility (DDR4/DDR5).'],
       vga:['The VGA light stayed on','Video output did not start. Check that the graphics card is fully seated, that the extra power cables are connected, and whether the monitor cable is plugged into the graphics card or the board. If there is integrated graphics, try without the card.'],
       boot:['The BOOT light stayed on','The hardware passed POST, but no bootable device was found or the loader did not work. Check the drive connection, the boot order in the BIOS, the UEFI/Legacy mode and the OS loader (Lecture 10).']};
     [].forEach.call(w.querySelectorAll('.m03-l'),function(b){b.addEventListener('click',function(){[].forEach.call(w.querySelectorAll('.m03-l'),function(x){x.classList.toggle('on',x===b);});var d=L[b.getAttribute('data-l')];w.querySelector('.m03-lt').textContent=d[0];w.querySelector('.m03-ld').textContent=d[1];});});
@@ -875,21 +875,21 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
   <div class="table-wrap"><div class="cap">Table 3.5. Common diagnostic programs</div>
   <table><thead><tr><th>Program</th><th>Main purpose</th><th>Place in the course</th></tr></thead><tbody>
     <tr><td>Information about the processor, motherboard, memory (SPD), graphics</td><td>Lab 1</td><td>Lab 1</td></tr>
-    <tr><td>Full configuration and all sensors (temperature, voltage, rotation), logging</td><td>Labs 5, 20, 21</td><td>5-, 20-, 21-laboratoriyalar</td></tr>
+    <tr><td>Full configuration and all sensors (temperature, voltage, rotation), logging</td><td>Labs 5, 20, 21</td><td>Labs 5, 20 and 21</td></tr>
     <tr><td>Configuration, sensors, benchmark and stability test (paid, trial version available)</td><td>Independent work</td><td>Independent study</td></tr>
     <tr><td>Temperature of processor cores</td><td>Lab 5</td><td>Lab 5</td></tr>
     <tr><td>Drive SMART status / drive speed</td><td>Lab 7</td><td>Lab 7</td></tr>
     <tr><td>Testing main memory outside the OS (booting from a flash drive)</td><td>Stress-testing the CPU, RAM, GPU and power supply, finding errors</td><td>Independent study</td></tr>
-    <tr><td>OCCT</td><td>Labs 8, 21</td><td>8-, 21-laboratoriyalar</td></tr>
+    <tr><td>OCCT</td><td>Labs 8, 21</td><td>Labs 8 and 21</td></tr>
     <tr><td>Windows tools</td><td>Event log (<code>eventvwr</code>), Reliability Monitor (<code>perfmon /rel</code>), Resource Monitor, <code>mdsched</code>, <code>chkdsk</code></td><td>Lectures 11–12</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Task and tool"><script type="application/json">
-  [["Viewing the drive's SMART status","CrystalDiskInfo"],["Testing RAM without loading the OS","MemTest86"],["Loading the power supply and CPU at the same time to test stability","OCCT"],["Viewing the processor model, cores and the memory SPD data","CPU-Z"],["Watching all sensors in one window and logging them","HWiNFO"],["Measuring +12 V at the PSU output","Multimetr"],["Reading the POST code on a board with no picture","POST-karta"]]
+  [["Viewing the drive's SMART status","CrystalDiskInfo"],["Testing RAM without loading the OS","MemTest86"],["Loading the power supply and CPU at the same time to test stability","OCCT"],["Viewing the processor model, cores and the memory SPD data","CPU-Z"],["Watching all sensors in one window and logging them","HWiNFO"],["Measuring +12 V at the PSU output","Multimeter"],["Reading the POST code on a board with no picture","POST card"]]
   </script></div>
   <div class="w-trials" data-title="Predict: which tool first?"><script type="application/json">
-  [{"t":"Random BSODs","task":"<p>The computer gives a blue screen at random times in different programs. RAM was added recently.</p>","predict":{"q":"Which check is logical first?","o":["Defragmenting the disk","A memory test with MemTest86","Monitorni almashtirish","Updating the printer driver"],"a":1},"result":"MemTest86 showed errors on the very first pass. When the new module was removed, the errors disappeared.","why":"A newly added RAM and random BSODs — a classic link. The module is faulty or incompatible with the existing modules."},
-   {"t":"Shutting off during rendering","task":"<p>The computer is stable in ordinary work, but in a 3D render it shuts off within 10–15 minutes.</p>","predict":{"q":"Which tool gives the most information?","o":["Logging temperatures with HWiNFO and running a stress test","Clearing the browser cache","Klaviatura testi","Changing the screen size"],"a":0},"result":"Jurnalda protsessor harorati o‘chishdan oldin keskin ko‘tarilgani ko‘rindi; radiator chang bilan to‘lgan ekan.","why":"The two main suspects for a load-dependent shutdown are overheating and the power supply. A sensor log helps tell them apart."},
-   {"t":"A slow, \"wheezing\" drive","task":"<p>Files open very slowly, and a knocking is heard from the system unit from time to time.</p>","predict":{"q":"Birinchi qadam?","o":["Format the drive immediately","Back up the important data, then check SMART with CrystalDiskInfo","Run an antivirus scan 5 times","Update the BIOS"],"a":1},"result":"SMART shows many reallocated and pending sectors: status \"Caution\". The data was saved, the drive was replaced.","why":"Any extra load (formatting, long tests) on a drive with signs of mechanical failure can kill it faster. Data first!"}]
+  [{"t":"Random BSODs","task":"<p>The computer gives a blue screen at random times in different programs. RAM was added recently.</p>","predict":{"q":"Which check is logical first?","o":["Defragmenting the disk","A memory test with MemTest86","Replace the monitor","Updating the printer driver"],"a":1},"result":"MemTest86 showed errors on the very first pass. When the new module was removed, the errors disappeared.","why":"A newly added RAM and random BSODs — a classic link. The module is faulty or incompatible with the existing modules."},
+   {"t":"Shutting off during rendering","task":"<p>The computer is stable in ordinary work, but in a 3D render it shuts off within 10–15 minutes.</p>","predict":{"q":"Which tool gives the most information?","o":["Logging temperatures with HWiNFO and running a stress test","Clearing the browser cache","Keyboard test","Changing the screen size"],"a":0},"result":"The log showed that the processor temperature rose sharply before the shutdown; the heatsink turned out to be clogged with dust.","why":"The two main suspects for a load-dependent shutdown are overheating and the power supply. A sensor log helps tell them apart."},
+   {"t":"A slow, \"wheezing\" drive","task":"<p>Files open very slowly, and a knocking is heard from the system unit from time to time.</p>","predict":{"q":"First step?","o":["Format the drive immediately","Back up the important data, then check SMART with CrystalDiskInfo","Run an antivirus scan 5 times","Update the BIOS"],"a":1},"result":"SMART shows many reallocated and pending sectors: status \"Caution\". The data was saved, the drive was replaced.","why":"Any extra load (formatting, long tests) on a drive with signs of mechanical failure can kill it faster. Data first!"}]
   </script></div>
 </section>
 
@@ -910,7 +910,7 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
   <h3>Repair or replace?</h3>
   <div class="table-wrap"><div class="cap">Table 3.6. Decision criteria</div>
   <table><thead><tr><th>Factor</th><th>In favor of repair</th><th>In favor of replacement</th></tr></thead><tbody>
-    <tr><td>Price</td><td>Repair is much cheaper than a new one</td><td>Repair cost is close to or more than a new one</td></tr>
+    <tr><td>Cost</td><td>Repair is much cheaper than a new one</td><td>Repair cost is close to or more than a new one</td></tr>
     <tr><td>Type of part</td><td>Cable, cooler, thermal paste, CMOS battery, connector</td><td>A mechanical fault of a drive, a burnt PSU, a faulty RAM module</td></tr>
     <tr><td>Reliability</td><td>Fully restored after repair</td><td>A repaired part has a high risk of failing again (for example, a drive with growing sectors)</td></tr>
     <tr><td>Security</td><td>No risk</td><td>Repairing inside a PSU is dangerous if done without qualification</td></tr>
@@ -935,13 +935,13 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
       b:['The outlet, the power strip and the switch (I/O) on the back of the PSU were checked. Does another device work in this outlet?',[['No, the outlet/power strip does not work','r1'],['Yes, the outlet is fine','c']]],
       c:['Checked with a PSU tester or a known-good PSU. Result?',[['The PSU does not work / there are no voltages','r2'],['PSU soz','d']]],
       d:['Is the case front-panel power button cable connected to the right pins on the board? (Shorting the pins with a screwdriver to start it — only per the manual, carefully)',[['The cable is wrongly connected / the button is faulty','r3'],['Everything is correct, it still does not turn on','r4']]],
-      e:['Is there a Debug LED or a signal on the board?',[['DRAM light / memory signal','r5'],['VGA light / video signal','f'],['CPU chirog‘i','r6'],['No indicator at all','g']]],
+      e:['Is there a Debug LED or a signal on the board?',[['DRAM light / memory signal','r5'],['VGA light / video signal','f'],['CPU light','r6'],['No indicator at all','g']]],
       f:['Where is the monitor cable connected?',[['To the motherboard\'s video output, but a discrete graphics card is installed','r7'],['To the graphics card, cable and monitor input checked','r8']]],
-      g:['Tried with the minimal configuration (CPU, cooler, 1 RAM, no discrete card). Result?',[['Ishga tushdi','r9'],['Still no picture','r10']]],
+      g:['Tried with the minimal configuration (CPU, cooler, 1 RAM, no discrete card). Result?',[['It started up','r9'],['Still no picture','r10']]],
       h:['What message is on the screen?',[['"No bootable device" / "Boot device not found"','i'],['It freezes at the Windows logo or reboots again and again','r12']]],
       i:['Is the drive visible in the BIOS/UEFI?',[['No, the drive is not in the list','r13'],['Yes, the drive is there','r14']]],
       k:['When does the shutdown happen?',[['Only under load (game, render) and after a few minutes','l'],['Randomly, not dependent on load','r16']]],
-      l:['What was the processor/GPU temperature before the shutdown in the HWiNFO log?',[['Very high, near the limit','r15'],['Me’yorda edi','r17']]]
+      l:['What was the processor/GPU temperature before the shutdown in the HWiNFO log?',[['Very high, near the limit','r15'],['Was normal','r17']]]
     };
     var R={
       r1:['Mains power problem','The outlet or the power strip is faulty. Plug into another outlet, check the surge-protected power strip or UPS. The computer itself may be fine.'],
@@ -953,17 +953,17 @@ PS&gt; Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</p
       r7:['Wrong video output','When a discrete graphics card is installed, the picture usually comes from that card. Plug the cable into the graphics card port.'],
       r8:['Video card','Reseat the card, check the extra power cables, test in another card or with integrated graphics.'],
       r9:['One of the extra parts is guilty','Add the parts back one by one: whichever brings the problem back when connected is the faulty one (or the PSU does not have enough power).'],
-      r10:['One of the main three','Protsessor, ona plata yoki qolgan RAM moduli. Almashtirish usuli va POST-karta bilan davom eting; bu bosqichda servis muhandisiga murojaat oqilona.'],
-      r12:['Dasturiy muammo','The OS loader or system files are damaged, an update/driver problem. Recovery environment, safe mode, system restore point (Lectures 11–12). Save the data first.'],
-      r13:['The drive or its connection','SATA/quvvat kabelini, M.2 mahkamlanishini tekshiring; boshqa portda sinang. Disk umuman aniqlanmasa — disk nosoz bo‘lishi mumkin (ma’lumotni tiklash masalasi!).'],
-      r14:['Boot settings or the loader','BIOS dagi yuklanish tartibi va UEFI/Legacy rejimini tekshiring; OT yuklovchisini tiklang (10-ma’ruza).'],
-      r15:['Qizib ketish','Clean off dust, renew the thermal paste, check that the coolers work and the case airflow (Lecture 5).'],
+      r10:['One of the main three','The processor, the motherboard or the remaining RAM module. Continue with the substitution method and a POST card; at this stage it is reasonable to contact a service engineer.'],
+      r12:['Software problem','The OS loader or system files are damaged, an update/driver problem. Recovery environment, safe mode, system restore point (Lectures 11–12). Save the data first.'],
+      r13:['The drive or its connection','Check the SATA/power cable and the M.2 fastening; try another port. If the drive is not detected at all, it may be faulty (think about data recovery!).'],
+      r14:['Boot settings or the loader','Check the BIOS boot order and the UEFI/Legacy mode; repair the OS boot loader (Lecture 10).'],
+      r15:['Overheating','Clean off dust, renew the thermal paste, check that the coolers work and the case airflow (Lecture 5).'],
       r16:['Power supply or mains / RAM','A voltage spike, an aging PSU or RAM errors. A power test with OCCT, MemTest86, the event log.'],
       r17:['Power supply capacity or quality','If temperatures are within the norm, the main suspect for shutdown under load is the PSU. Check its power and condition (Lecture 7).']
     };
     var hist=['a'],P=w.querySelector('.m03-path'),Q=w.querySelector('.m03-q'),O=w.querySelector('.m03-opts');
-    function show(){ var k=hist[hist.length-1]; P.textContent='Yo‘l: '+hist.length+'-qadam'; O.innerHTML='';
-      if(R[k]){ Q.innerHTML=':ik-maqsad: Xulosa: '+R[k][0]; var p=document.createElement('div');p.className='m03-box';p.textContent=R[k][1];O.appendChild(p); return; }
+    function show(){ var k=hist[hist.length-1]; P.textContent='Path: '+hist.length+'-step'; O.innerHTML='';
+      if(R[k]){ Q.innerHTML=':ik-maqsad: Conclusion: '+R[k][0]; var p=document.createElement('div');p.className='m03-box';p.textContent=R[k][1];O.appendChild(p); return; }
       Q.textContent=N[k][0];
       N[k][1].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=o[0];b.addEventListener('click',function(){hist.push(o[1]);show();});O.appendChild(b);}); }
     w.querySelector('.m03-back').addEventListener('click',function(){ if(hist.length>1){hist.pop();show();} });
@@ -1031,15 +1031,15 @@ Done by: ______________</pre>
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
-  [{"q":"POST nima?","o":["The self-test that BIOS/UEFI runs after power-on","An operating system installation program","A drive speed test","Tarmoq protokoli"],"a":0,"e":"Power-On Self-Test."},
-   {"q":"What do repeating long beeps usually mean in an Award BIOS?","o":["Memory not found or faulty","Muvaffaqiyatli yuklanish","The keyboard language is wrong","The drive is full"],"a":0,"e":"The classic Award interpretation — a memory problem."},
-   {"q":"The DRAM light on the board stayed on. First action?","o":["Reseat the RAM modules and test with a single module","Reinstall Windows","Monitorni almashtirish","Unplug the printer cable"],"a":0,"e":"POST stopped at the memory stage."},
+  [{"q":"What is POST?","o":["The self-test that BIOS/UEFI runs after power-on","An operating system installation program","A drive speed test","Network protocol"],"a":0,"e":"Power-On Self-Test."},
+   {"q":"What do repeating long beeps usually mean in an Award BIOS?","o":["Memory not found or faulty","Successful boot","The keyboard language is wrong","The drive is full"],"a":0,"e":"The classic Award interpretation — a memory problem."},
+   {"q":"The DRAM light on the board stayed on. First action?","o":["Reseat the RAM modules and test with a single module","Reinstall Windows","Replace the monitor","Unplug the printer cable"],"a":0,"e":"POST stopped at the memory stage."},
    {"q":"Which program shows the drive's SMART status?","o":["CrystalDiskInfo","CPU-Z","Core Temp","Paint"],"a":0,"e":"CrystalDiskInfo shows SMART attributes and the overall status."},
-   {"q":"An instrument for accurately measuring the power supply's output voltage:","o":["Multimetr","Pirometr","Kabel testeri","ESD bilaguzuk"],"a":0,"e":"A multimeter measures voltage."},
-   {"q":"The purpose of the \"minimal configuration\" method:","o":["To find the guilty part by disconnecting unnecessary devices and adding them back one by one","Kompyuterni tezlashtirish","To save electricity","Ma’lumotlarni zaxiralash"],"a":0,"e":"Adding the parts back one after another to catch the moment the problem returns."},
-   {"q":"When working with a suspect HDD, what is done first?","o":["A backup of the data is made","A long surface test is run on the drive","Disk formatlanadi","The drive is defragmented"],"a":0,"e":"Any extra load on a faulty drive can lose the data."},
-   {"q":"There is a discrete graphics card, the monitor cable is plugged into the motherboard, no picture. The most likely cause:","o":["The cable is plugged into the wrong output","RAM nosoz","PSU kuygan","Klaviatura uzilgan"],"a":0,"e":"When a discrete card is installed, the picture is usually output from the card."},
-   {"q":"If the temperature is normal during a shutdown under load, the next main suspect:","o":["Power supply","Sichqoncha","Monitor sozlamasi","Brauzer"],"a":0,"e":"The two main causes of shutdown under load are overheating and the PSU."},
+   {"q":"An instrument for accurately measuring the power supply's output voltage:","o":["Multimeter","Pyrometer","Cable tester","ESD wrist strap"],"a":0,"e":"A multimeter measures voltage."},
+   {"q":"The purpose of the \"minimal configuration\" method:","o":["To find the guilty part by disconnecting unnecessary devices and adding them back one by one","Speeding up the computer","To save electricity","Backing up data"],"a":0,"e":"Adding the parts back one after another to catch the moment the problem returns."},
+   {"q":"When working with a suspect HDD, what is done first?","o":["A backup of the data is made","A long surface test is run on the drive","The drive gets formatted","The drive is defragmented"],"a":0,"e":"Any extra load on a faulty drive can lose the data."},
+   {"q":"There is a discrete graphics card, the monitor cable is plugged into the motherboard, no picture. The most likely cause:","o":["The cable is plugged into the wrong output","The RAM is faulty","The PSU is burnt out","The keyboard is disconnected"],"a":0,"e":"When a discrete card is installed, the picture is usually output from the card."},
+   {"q":"If the temperature is normal during a shutdown under load, the next main suspect:","o":["Power supply","Mouse","Monitor setting","Browser"],"a":0,"e":"The two main causes of shutdown under load are overheating and the PSU."},
    {"q":"What does the \"second source\" principle mean in diagnostic analysis?","o":["Confirming the result with another program or instrument","Charging twice","Calling two technicians","Copying to a second drive"],"a":0,"e":"Sensors can be wrong — independent confirmation is needed."}]
   </script></div>
 </section>
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"DIMM and SO-DIMM","d":"DIMM desktop computer module (long). SO-DIMM laptop and minicomputer module (short). They are not in each other's slot."},
-   {"t":"Kontaktlar soni","d":"DIMM: DDR3 240, DDR4 288, DDR5 288. SO-DIMM: DDR2 204, DDR4 260, DDR5 262. The number of contacts is the same for both DDR4 and DDR5, but they have different cutouts."},
-   {"t":"Kesik (notch)","d":"A hole in the module contact line. The wrong type of slot does not physically enter a different location at each generation."},
-   {"t":"PMIC","d":"DDR5 power management chip: voltage is stabilized by the module itself (in DDR4 this was the motherboard ' s job)."},
-   {"t":"SATA data and power","d":"The disk is connected by two cables: a 7-pin data cable (to the motherboard) and a 15-pin power cable (from the power supply)."},
-   {"t":"M.2 kalitlari","d":"M kaliti — NVMe (PCIe x4) va ba’zi SATA SSD lar; B+M kaliti — odatda SATA M.2 SSD. Slot qo‘llab-quvvatlaydigan protokolni qo‘llanmadan tekshiring."},
-   {"t":"Form-faktor 2280","d":"M.2 o‘lchami: eni 22 mm, uzunligi 80 mm. Boshqalari: 2230, 2242, 22110."},
-   {"t":"Initialise the disk","d":"Write the partition table to a new disk. Without it, the disk will not be visible in Disk Management and won't appear at all in Explorer."},
-   {"t":"GPT and MBR","d":"Types of partition tables. GPT modern (UEFI, disks larger than 2 TiB, many partitions). MBR old (Legacy BIOS, up to 2 TiB)."},
-   {"t":"GB and GiB","d":"GB = 10⁹ bayt (ishlab chiqaruvchi), GiB = 2³⁰ bayt (Windows hisobi). Shuning uchun 1 TB disk Windows’da ~931 «GB» bo‘lib ko‘rinadi."}
+   {"t":"DIMM and SO-DIMM","d":"DIMM is a desktop computer module (long). SO-DIMM is a laptop and mini-PC module (short). They do not fit each other's slots."},
+   {"t":"Number of contacts","d":"DIMM: DDR3 — 240, DDR4 — 288, DDR5 — 288. SO-DIMM: DDR3 — 204, DDR4 — 260, DDR5 — 262. DDR4 and DDR5 have the same count but the notch is in a different place."},
+   {"t":"Notch","d":"The notch in the module's contact row. It is in a different place in each generation — the wrong type physically will not go into the slot."},
+   {"t":"PMIC","d":"The power management chip on a DDR5 module: the module regulates its voltage itself (in DDR4 this was the motherboard's job)."},
+   {"t":"SATA data and SATA power","d":"A drive connects with two cables: a 7-pin data cable (to the motherboard) and a 15-pin power cable (from the power supply). Both have an “L”-shaped key."},
+   {"t":"M.2 keys","d":"M key — NVMe (PCIe x4) and some SATA SSDs; B+M key — usually SATA M.2 SSDs. Check in the manual which protocol the slot supports."},
+   {"t":"Form factor 2280","d":"M.2 size: 22 mm wide, 80 mm long. Others: 2230, 2242, 22110."},
+   {"t":"Initializing a disk","d":"Writing a partition table to a new disk. Without it the disk is “Not Initialized” in Disk Management and does not appear in Explorer at all."},
+   {"t":"GPT and MBR","d":"Types of partition table. GPT is modern (UEFI, disks over 2 TiB, many partitions). MBR is old (Legacy BIOS, up to 2 TiB)."},
+   {"t":"GB and GiB","d":"GB = 10⁹ bytes (maker), GiB = 2³⁰ bytes (how Windows counts). So a 1 TB disk appears in Windows as ~931 “GB”."}
   ]
   </script></div>
 </section>
@@ -702,7 +702,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 6.1. RAM generations (main differences)</div>
   <table><thead><tr><th>Characteristic</th><th>DDR3</th><th>DDR4</th><th>DDR5</th></tr></thead><tbody>
     <tr><td>Contacts: DIMM / SO-DIMM</td><td>240 / 204</td><td>288 / 260</td><td>288 / 262</td></tr>
-    <tr><td>Standard voltage</td><td>1.5 V (DDR3L: 1.35 V)</td><td>1,2 V</td><td>1,1 V</td></tr>
+    <tr><td>Standard voltage</td><td>1.5 V (DDR3L: 1.35 V)</td><td>1.2 V</td><td>1.1 V</td></tr>
     <tr><td>Voltage regulation</td><td>on the motherboard</td><td>on the motherboard</td><td>on the module itself (PMIC)</td></tr>
     <tr><td>Visible difference</td><td>flat contact edge</td><td>contact edge slightly bulging in the middle</td><td>notch in a different place, the PMIC is often visible</td></tr>
     <tr><td>Compatibility</td><td colspan="3">Generations are not compatible with one another: the notch is in a different place, so a module will not fit a slot of another generation. The motherboard and processor support one generation.</td></tr>
@@ -716,10 +716,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>In some laptops the RAM is <b>soldered</b> to the motherboard and cannot be replaced; some have one free slot. Before an upgrade, check the service manual or specifications of the laptop model.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"DDR4 and DDR5 DIMM modules have the same number of contacts, so they are used interchangeably.","a":false,"e":"The number of contacts is the same (288), but other DDR5 modules do not fit into a DDR4 slot due to cut-off and power requirements."},
-   {"s":"A SATA drive needs two cables to work: data and power.","a":true,"e":"The data goes to the motherboard, the power goes to the PSU."},
-   {"s":"If the newly installed SSD doesn't show up in Explorer, it must be faulty.","a":false,"e":"It is likely that the disk has not yet been started and does not have a partition. Check in Disk Management."},
-   {"s":"If two modules with different frequencies are installed, they will typically operate at the slower frequency.","a":true,"e":"The memory controller selects one mode for all the modules."}]
+  [{"s":"DDR4 and DDR5 DIMMs have the same number of contacts, so they are interchangeable.","a":false,"e":"The contact count is the same (288), but the notch and electrical requirements differ — a DDR5 module will not go into a DDR4 slot."},
+   {"s":"A SATA drive needs two cables to work: data and power.","a":true,"e":"Data to the motherboard, power to the PSU."},
+   {"s":"If a newly installed SSD is not visible in Explorer, it is definitely faulty.","a":false,"e":"Often the disk is simply not initialized and has no partition. Check in Disk Management."},
+   {"s":"If two modules of different frequency are installed, they usually run at the slower one's frequency.","a":true,"e":"The memory controller picks one mode for all modules."}]
   </script></div>
 </section>
 
@@ -793,10 +793,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the result of the installation"><script type="application/json">
-  [{"t":"Two different frequencies","task":"<p>The computer has 8 GB DDR4-3200.An additional 8 GB DDR4-2666 is installed (for B2).</p>","predict":{"q":"Natija?","o":["Ikkalasi 3200 da","Both usually run at 2666 (or lower)","Kompyuter yonmaydi","Display only 8 GB"],"a":1},"result":"General frequency second","why":"The controller selects one mode for all modules adapts to the weakest module.","more":"Therefore, it is recommended to get an upgrade that matches the existing module (or the same package)."},
-   {"t":"New SSD not visible","task":"<p>M.2 SSD o‘rnatildi, BIOS uni ko‘rsatadi, Explorer’da esa yangi disk yo‘q.</p>","predict":{"q":"What should be done?","o":["Restore the SSD","Launch in Disk Management (GPT) and create a partition","Updating the BIOS","Drayverni o‘chirish"],"a":1},"result":"Need to prepare disk","why":"The new disk doesn't have a partition table or file system Explorer will only show the partitions that are given letters.","more":"The BIOS says , which means the hardware connection is correct."},
-   {"t":"HDD without power cable","task":"<p>Only the SATA data cable was connected to the 3.5′′ HDD.</p>","predict":{"q":"Is the disk visible in BIOS?","o":["Yes, the data cable is sufficient","No the disk is out of power, won't rotate","Yes, but slowly","Faqat Windows’da"],"a":1},"result":"Ko‘rinmaydi","why":"SATA ma’lumot kabeli quvvat uzatmaydi; disk elektronikasi va dvigateli PSU dan quvvat oladi.","more":"Both cables are mandatory."},
-   {"t":"1 TB = ?","task":"<p>Manufacturer: 1 TB (1012 bytes). Windows displays the size divided by 230 as GB.</p>","predict":{"q":"What is Explorer showing (approximately)?","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"Volume is not lost only the unit of measurement is different."}]
+  [{"t":"Two different frequencies","task":"<p>The computer has 8 GB DDR4-3200. An extra 8 GB DDR4-2666 was installed (in B2).</p>","predict":{"q":"Result?","o":["Both at 3200","Both usually run at 2666 (or lower)","The computer does not power on","Only 8 GB is visible"],"a":1},"result":"The common frequency is the slower one's","why":"The controller picks one mode for all modules — it adapts to the “weakest” module.","more":"So for an upgrade it is advisable to buy a module matching the existing one (or a matched kit)."},
+   {"t":"A new SSD is not visible","task":"<p>An M.2 SSD was installed, BIOS shows it, but there is no new drive in Explorer.</p>","predict":{"q":"What should be done?","o":["Returning the SSD","Initialize it (GPT) in Disk Management and create a partition","Update the BIOS","Uninstall the driver"],"a":1},"result":"The disk needs to be prepared","why":"A new disk has no partition table or file system — Explorer shows only partitions with a drive letter.","more":"BIOS shows it, so the hardware connection is correct."},
+   {"t":"An HDD without a power cable","task":"<p>Only a SATA data cable was connected to a 3.5″ HDD.</p>","predict":{"q":"Is the disk visible in BIOS?","o":["Yes, the data cable is enough","No — the disk has no power and does not spin","Yes, but slowly","Only in Windows"],"a":1},"result":"It does not appear","why":"The SATA data cable carries no power; the drive electronics and motor draw power from the PSU.","more":"Both cables are mandatory."},
+   {"t":"1 TB = ?","task":"<p>Maker: 1 TB (10¹² bytes). Windows divides the capacity by 2³⁰ and shows it as “GB”.</p>","predict":{"q":"How much does Explorer show (approximately)?","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"No capacity is lost — only the unit of measure differs."}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
 
   <h3>Task 4. Order of replacing a SO-DIMM in a laptop</h3>
   <div class="w-order" data-title="The correct order"><script type="application/json">
-  ["Turn off the laptop completely and disconnect the charger","Opening the lid with a plastic opener by turning the bottom cap screws","Disconnect the battery connector (according to service manual)","Slide the keys sideways to get the old module out","Insert the new module at 3045° along the incision, pressing until the clamps open","Connect the battery and close the lid","Record and check volume, speed and SODIMM in the Task Manager"]
+  ["Shut the laptop down completely and unplug the charger","Unscrew the bottom cover screws and open the cover with a plastic pry tool","Disconnect the battery connector (per the service manual)","Push the clips aside and take out the old module","Insert the new module along the notch at 30–45° and press until the clips click","Reconnect the battery and close the cover","Switch on and check size, speed and SODIMM in Task Manager"]
   </script></div>
 
   <h3>Task 5. Order of installing a 2.5″ SSD</h3>
   <div class="w-order" data-title="Desktop computer"><script type="application/json">
-  ["Turn off the computer, disconnect and wear a wristband","Secure the SSD to a 2.5′′ slot (or adapter socket) with 4 screws","Connect the SATA data cable to the SSD and SATA port on the motherboard","Connecting the PSU to SATA power cable to SSD","Start the computer and check the disk in BIOS","Create a GPT and NTFS partition through Disk Management in Windows"]
+  ["Switch off the computer, unplug it and put on the wrist strap","Fix the SSD in the 2.5″ bay (or adapter tray) with 4 screws","Connect the SATA data cable to the SSD and a motherboard SATA port","Connect the SATA power cable from the PSU to the SSD","Switch on the computer and check the disk in BIOS","In Windows, create a GPT and an NTFS partition with Disk Management"]
   </script></div>
 
   <h3>Task 6. Connector and function</h3>
   <div class="w-match" data-title="Match"><script type="application/json">
-  [["SATA 7-pin","Disk data cable to motherboard"],["SATA 15-pin","Disk power cable from PSU"],["M.2 M kaliti","NVMe SSD (PCIe x4) is not supported"],["M.2 B+M kaliti","Odatda SATA M.2 SSD"],["SO-DIMM 262-pin","DDR5 module for the notebook"],["DIMM with pin 288 and PMIC","DDR5 module for the desktop computer"]]
+  [["SATA 7-pin","Drive data cable — to the motherboard"],["SATA 15-pin","Drive power cable — from the PSU"],["M.2 M key","NVMe SSD (PCIe x4)"],["M.2 B+M key","Usually a SATA M.2 SSD"],["SO-DIMM 262-pin","Laptop DDR5 module"],["DIMM 288-pin, with PMIC","Desktop DDR5 module"]]
   </script></div>
 
   <h3>Task 7. Situations</h3>
   <div class="w-quiz" data-title="5 situations"><script type="application/json">
-  [{"q":"When you put in the new RAM, the monitor goes dark for 30 times 60 seconds and then everything loads normally.","o":["Memory training (first adjustment) normal","Videokarta kuygan","BIOS buzildi","Disk nosoz"],"a":0,"e":"On DDR4/DDR5 systems, the first start may be longer in a new configuration."},
-   {"q":"Task Manager: Slots used: 1 of 2, but two modules are installed.","o":["One of the modules is not fully installed or has a fault","Windows litsenziyasi","Videokarta xotirasi","Disk to‘lgan"],"a":0,"e":"Modulni qayta o‘rnating; muammo qolsa — modulni alohida sinang."},
-   {"q":"What is the partition table for a 3 TB HDD?","o":["GPT","MBR","Farqi yo‘q","FAT32"],"a":0,"e":"MBR cannot fully use a volume larger than 2 TiB."},
-   {"q":"There are two Unallocated disks in Disk Management: Disk 0 (existing C) and Disk 1 (new). Which one will you format?","o":["Only after checking the new Disk 1 model and size","Disk 0","Ikkalasi","Hech biri"],"a":0,"e":"System disks and data disks are not affected."},
-   {"q":"The DDR4 SO-DIMM doesn't fit in the laptop slot, and the old module was a DDR5 SO-DIMM.","o":["DDR5 SO-DIMM to be purchased","Press with force","Kesikni egovlash","Slotni kesish"],"a":0,"e":"The generations don't match the cut is in a different place."}]
+  [{"q":"After new RAM was fitted, the monitor stayed dark for 30–60 seconds, then everything loaded normally. What is this?","o":["Memory “training” (first adjustment) — normal","The graphics card has burned out","The BIOS is corrupted","Faulty disk"],"a":0,"e":"On DDR4/DDR5 systems the first start after a new configuration can take longer."},
+   {"q":"Task Manager: “Slots used: 1 of 2”, but two modules are installed. The cause?","o":["One module is not fully seated or is faulty","Windows license","Graphics card memory","The disk is full"],"a":0,"e":"Reseat the module; if the problem remains, test the module on its own."},
+   {"q":"Which partition table for a 3 TB HDD?","o":["GPT","MBR","It makes no difference","FAT32"],"a":0,"e":"MBR cannot fully use more than 2 TiB."},
+   {"q":"Disk Management shows two disks with “Unallocated”: Disk 0 (has C:) and Disk 1 (new). Which one gets formatted?","o":["Only the new Disk 1, after checking its model and size","Disk 0","Both","None of them"],"a":0,"e":"The system disk and data disks are not touched."},
+   {"q":"A DDR4 SO-DIMM will not fit the laptop slot; the old module was DDR5 SO-DIMM. What do you do?","o":["Buy DDR5 SO-DIMM","Press with force","Filing the notch","Cut the slot"],"a":0,"e":"The generations are incompatible — the notch is elsewhere."}]
   </script></div>
 
   <h3>Task 8. Work on a real stand</h3>
@@ -916,27 +916,27 @@ code{color:var(--accent)}
       if(M.pmic) gm.appendChild(sv('rect',{x:x0+M.len/2-14,y:52,width:28,height:14,rx:2,fill:'#F59E0B'}));
       gm.appendChild(sv('rect',{x:x0+4,y:70,width:M.len-8,height:10,fill:'#FACC15'}));
       var kx=x0+M.len*M.k; gm.appendChild(sv('rect',{x:kx-4,y:68,width:8,height:14,fill:'#0B1020'}));
-      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='Modul: '+M.n+(M.pmic?' (PMIC — sariq)':''); gm.appendChild(t);
+      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='Module: '+M.n+(M.pmic?' (PMIC — yellow)':''); gm.appendChild(t);
       var sx0=(520-S.len)/2; gs.appendChild(sv('rect',{x:sx0-8,y:96,width:S.len+16,height:34,rx:4,fill:'#1F2937',stroke:'#9CA3AF'}));
       gs.appendChild(sv('rect',{x:sx0,y:100,width:S.len,height:10,fill:'#374151'}));
       var bx=sx0+S.len*S.k; gs.appendChild(sv('rect',{x:bx-3,y:96,width:6,height:16,fill:'#F87171'}));
-      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (bo‘rtiq — qizil)'; gs.appendChild(t2);
+      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (the bump is red)'; gs.appendChild(t2);
       var same=ss.value===ms.value, sizeOk=(S.len===M.len);
-      ver.innerHTML=same?':ik-ok: Mos keladi: kesik bo‘rtiq ustiga tushadi, uzunlik bir xil. Ikkala chetidan bosing — qulflar yopiladi.':(!sizeOk?':ik-xato: Mos emas: uzunligi boshqa ('+(M.len>S.len?'DIMM to the laptop slot':'to the SO-DIMM desktop slot')+' to‘g‘ri kelmaydi).':':ik-xato: Mos emas: kesik bo‘rtiqqa to‘g‘ri kelmaydi — boshqa avlod. Kuch ishlatmang!');
+      ver.innerHTML=same?':ik-ok: It fits: the notch lands on the bump and the length matches. Press both ends — the locks close.':(!sizeOk?':ik-xato: Does not fit: the length differs ('+(M.len>S.len?'DIMM into a laptop slot':'SO-DIMM into a desktop slot')+' does not fit).':':ik-xato: Does not fit: the notch does not match the bump — a different generation. Do not use force!');
     }
     ss.addEventListener('change',draw); ms.addEventListener('change',draw); draw();
     var FQ=[
-      {q:"DDR5 DIMM → motherboard with DDR4 slot",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"DDR4 SO-DIMM → Laptop with a slot for the DDR4",o:["Mos","Mos emas"],a:"Mos"},
-      {q:"DDR3 DIMM → DDR4 slot is",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"The number of contacts in the DDR5 SO-DIMM",o:["204","260","262","288"],a:"262"},
-      {q:"Which generation is the voltage management module itself?",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
-      {q:"DDR4 standard voltage",o:["1,5 V","1,35 V","1,2 V","1,1 V"],a:"1,2 V"}
+      {q:"DDR5 DIMM → motherboard with DDR4 slots",o:["Mos","Not compatible"],a:"Not compatible"},
+      {q:"DDR4 SO-DIMM → laptop with DDR4 SO-DIMM slots",o:["Mos","Not compatible"],a:"Mos"},
+      {q:"DDR3 DIMM → DDR4 slot",o:["Mos","Not compatible"],a:"Not compatible"},
+      {q:"Number of contacts of DDR5 SO-DIMM",o:["204","260","262","288"],a:"262"},
+      {q:"In which generation is power management (PMIC) on the module itself?",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
+      {q:"DDR4 standard voltage",o:["1,5 V","1,35 V","1.2 V","1.1 V"],a:"1.2 V"}
     ];
     var fq=fit.querySelector('.a06-qs'), ffb=fit.querySelector('.a06-ffb'), fr=[];
-    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
+    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— choose —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
     fit.querySelector('.a06-fchk').addEventListener('click',function(){ var g=0; fr.forEach(function(x){ var ok=x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: Hammasi to‘g‘ri!':':ik-xato: To‘g‘ri: '+g+' / '+FQ.length+'. 6.1-jadvalga qarang.'; score('a06-fit',g,FQ.length,'Xotira mosligi'); });
+      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: All correct!':':ik-xato: Correct: '+g+' / '+FQ.length+'. See Table 6.1.'; score('a06-fit',g,FQ.length,'Memory compatibility'); });
   }
   /* ---------- Disk Management simulyatori ---------- */
   var dm=document.getElementById('a06-dm');
@@ -944,13 +944,13 @@ code{color:var(--accent)}
     var vol=dm.querySelector('.a06-vol'), dk=dm.querySelector('.a06-disks'), menu=dm.querySelector('.a06-menu'), log=dm.querySelector('.a06-log'), dst=dm.querySelector('.a06-dst');
     var st, err;
     function reset(){ st={init:null,vol:false,letter:null,fs:null,label:''}; err=0; render(); log.innerHTML='Select a disk.'; menu.className='a06-menu'; }
-    function upd(){ dst.textContent='Xatolar: '+err; }
+    function upd(){ dst.textContent='Errors: '+err; }
     function bad(m){ err++; upd(); log.innerHTML=':ik-xato: '+m; }
     function render(){
-      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'Yangi tom')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Basic data partition)':'');
+      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'New volume')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Basic Data Partition)':'');
       dk.innerHTML='';
-      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Disk 0 is</b><br>The Basic<br>476.92 GB by default<br>It is online</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB or more<br>EFI</div><div class="a06-pt" data-d="0c"><b>(C:)</b><br>476.82 GB NTFS<br>Healthy (Boot)</div></div>');
-      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'Yangi tom')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
+      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Disk 0</b><br>Basic<br>476,92 GB<br>Online</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB<br>EFI</div><div class="a06-pt" data-d="0c"><b>(C:)</b><br>476,82 GB NTFS<br>Healthy (Boot)</div></div>');
+      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'New volume')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
       dk.appendChild(d0); dk.appendChild(d1);
       [].forEach.call(dk.querySelectorAll('[data-d]'),function(x){ x.addEventListener('click',function(){ open(x.dataset.d); }); });
       upd();
@@ -958,37 +958,37 @@ code{color:var(--accent)}
     function btn(t,f){ var b=el('button','',t); b.type='button'; b.addEventListener('click',f); menu.appendChild(b); return b; }
     function open(d){
       menu.innerHTML=''; menu.className='a06-menu on';
-      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Disk 0 is</b> System drive (C:)')); btn('Format…',function(){ bad('This is <b>system disk</b> (C:, Boot). Formatting it will erase Windows and all of its data! New disk Disk 1 (931.51 GB, Not Initialized).'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('The partition cannot be deleted and is dangerous. Work with Disk 1.'); menu.className='a06-menu'; }); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Disk 0</b> — system disk (C:)')); btn('Format…',function(){ bad('This is the <b>system disk</b> (C:, Boot). Formatting it erases Windows and all data! The new disk is Disk 1 (931.51 GB, Not Initialized).'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('Deleting a system partition is impossible and dangerous. Work with Disk 1.'); menu.className='a06-menu'; }); btn('Cancel',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1'){
         menu.appendChild(el('div','','<b>Disk 1</b>'));
-        if(!st.init){ var lb=el('label','','Bo‘limlar jadvali: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
-          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: Disk MBR bilan ishga tushirildi. 1 TB uchun ishlaydi, lekin zamonaviy UEFI tizimlarda <b>GPT</b> tavsiya etiladi (bu xato hisoblanadi). «↻ Qaytadan» bilan GPT ni sinang.'; err++; } else log.innerHTML=':ik-ok: Disk 1 GPT bilan ishga tushirildi: endi «Basic, Online». Keyingi qadam — «Unallocated» maydonida yangi tom.'; menu.className='a06-menu'; render(); }); }
+        if(!st.init){ var lb=el('label','','Partition table: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
+          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: The disk was initialized as MBR. It works for 1 TB, but on modern UEFI systems <b>GPT</b> is recommended (this counts as an error). Try GPT with “↻ Start over”.'; err++; } else log.innerHTML=':ik-ok: Disk 1 initialized with GPT: it is now “Basic, Online”. Next step — a new volume in the “Unallocated” area.'; menu.className='a06-menu'; render(); }); }
         else btn('Properties',function(){ log.innerHTML='Disk 1: Basic, '+st.init+', 931,51 GB.'; menu.className='a06-menu'; });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('Cancel',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1u'){
         menu.appendChild(el('div','','<b>Unallocated, 931,51 GB</b>'));
         btn('New Simple Volume…',function(){
-          if(!st.init){ bad('The disk has not yet been started first click on Disk 1 name, <b>Initialize the Disk</b> Do that.'); menu.className='a06-menu'; return; }
-          menu.innerHTML='<div><b>This is the new Simple Volume Wizard .</b></div>';
-          var a=el('label','','Hajm (MB): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
-          var b=el('label','','Harf: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
-          var c=el('label','','Fayl tizimi: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
-          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Malumotlar'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
+          if(!st.init){ bad('The disk is not initialized yet — first click the Disk 1 name and run <b>Initialize Disk</b>.'); menu.className='a06-menu'; return; }
+          menu.innerHTML='<div><b>New Simple Volume Wizard</b></div>';
+          var a=el('label','','Size (MB): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
+          var b=el('label','','Letter: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
+          var c=el('label','','File system: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
+          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Data'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
           var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' Perform a quick format')); menu.appendChild(f);
           menu.appendChild(el('br'));
           btn('Finish',function(){
-            if(lt.value==='C'){ bad('C: Select a different letter in the box in the Letter System section.'); return; }
-            if(fs.value==='FAT32'){ bad('FAT32 cannot store a single file larger than 4 GB, and Windows Disk Management does not recommend it for drives larger than 32 GB. For internal disks <b>NTFS</b>.'); return; }
-            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT — fleshka va tashqi disklar uchun qulay, lekin ichki Windows diskida ruxsatlar va jurnal yo‘q. NTFS tanlang.'; err++; upd(); return; }
-            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Diskning bir qismi «Unallocated» qolardi. Mijoz bitta to‘liq bo‘lim so‘ragan — maksimal hajmni qoldiring.'; err++; upd(); return; }
+            if(lt.value==='C'){ bad('The letter C: is taken by the system partition — choose another letter.'); return; }
+            if(fs.value==='FAT32'){ bad('FAT32 cannot store a single file over 4 GB, and Windows Disk Management does not offer it for volumes over 32 GB. For an internal disk use <b>NTFS</b>.'); return; }
+            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT is handy for flash drives and external disks, but on an internal Windows disk it lacks permissions and journaling. Choose NTFS.'; err++; upd(); return; }
+            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Part of the disk would remain “Unallocated”. The client asked for one full partition — keep the maximum size.'; err++; upd(); return; }
             st.vol=true; st.letter=lt.value; st.fs=fs.value; st.label=nm.value; render(); menu.className='a06-menu';
-            log.innerHTML=':ik-kubok: Tayyor! ('+st.letter+':) NTFS, 931,51 GB — Explorer’da ko‘rinadi. Xatolar: <b>'+err+'</b>.'+(q.checked?'':' (To‘liq formatlash uzoq davom etardi; yangi SSD uchun tezkor formatlash yetarli.)');
-            score('a06-dm',Math.max(0,4-err),4,'Simulator of the disk management');
+            log.innerHTML=':ik-kubok: Done! ('+st.letter+':) NTFS, 931.51 GB — visible in Explorer. Errors: <b>'+err+'</b>.'+(q.checked?'':' (A full format would take a long time; for a new SSD a quick format is enough.)');
+            score('a06-dm',Math.max(0,4-err),4,'Disk Management simulator');
           });
-          btn('Bekor qilish',function(){ menu.className='a06-menu'; });
+          btn('Cancel',function(){ menu.className='a06-menu'; });
         });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
-      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — tayyor tom')); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('Cancel',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — the volume is ready')); btn('Cancel',function(){ menu.className='a06-menu'; }); return; }
       if(d==='0p'||d==='0c'){ open('0'); }
     }
     dm.querySelector('.a06-drst').addEventListener('click',reset); reset();
@@ -996,28 +996,28 @@ code{color:var(--accent)}
   /* ---------- GiB kalkulyatori ---------- */
   var gw=document.getElementById('a06-gib');
   if(gw){
-    var GQ=[{q:"How many GB is a 480 GB SSD in Windows? (in one cell)",a:447.0,tol:0.15},{q:"How many GB is a 2 TB HDD in Windows? (whole number)",a:1863,tol:1},{q:"How many GB per manufacturer of SSD is 238.47 GB seen in Windows? (whole number)",a:256,tol:1},{q:"What percentage of 1 TB disk space seems to be missing? (1 room)",a:6.9,tol:0.15}];
+    var GQ=[{q:"How many “GB” is a 480 GB SSD in Windows? (to 1 decimal)",a:447.0,tol:0.15},{q:"How many “GB” is a 2 TB HDD in Windows? (whole number)",a:1863,tol:1},{q:"An SSD shows 238.47 GB in Windows. How many GB is it by the maker? (whole number)",a:256,tol:1},{q:"What percentage of a 1 TB disk appears to be “missing”? (1 decimal)",a:6.9,tol:0.15}];
     var gq=gw.querySelector('.a06-gq'), gfb=gw.querySelector('.a06-gfb'), gr=[];
-    gq.appendChild(el('p','','Formula: <code>GiB = bayt / 1 073 741 824</code>, ishlab chiqaruvchi <code>GB = 10⁹ bayt</code>. Ya’ni GiB ≈ GB × 0,9313.'));
+    gq.appendChild(el('p','','Formula: <code>GiB = bytes / 1 073 741 824</code>, maker\'s <code>GB = 10⁹ bytes</code>. So GiB ≈ GB × 0.9313.'));
     GQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); gq.appendChild(r); gr.push([r,inp,d]); });
     gw.querySelector('.a06-gchk').addEventListener('click',function(){ var g=0; gr.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: To‘g‘ri! 480 GB → 447,0; 2 TB → 1862,6; 256 GB → 238,4; farq ≈ 6,9%.':':ik-xato: To‘g‘ri: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB and GiB'); });
+      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: Correct! 480 GB → 447.0; 2 TB → 1862.6; 256 GB → 238.4; the difference is ≈ 6.9%.':':ik-xato: Correct: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB and GiB'); });
   }
   /* ---------- Boss ---------- */
   var BQ=[
-    {q:"What memory module would you buy?",o:["8 GB DDR4-3200 CL16 (same as the current one)","8 GB DDR5-5600","8 GB DDR4-2666","8 GB DDR4 SO-DIMM 3200 is also supported"],a:0,e:"The same type and parameters Dual mode and 3200 are preserved."},
-    {q:"Which slot is the new module for?",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","Replacing the slot with #2"],a:0,e:"The pair in the given module A2 is B2."},
-    {q:"Which SSD is the system drive?",o:["M.2 NVMe 2280 (PCIe 3.0 yoki 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","Ikkinchi HDD"],a:0,e:"Slot faqat NVMe — SATA M.2 tanilmaydi; NVMe eng tez. Gen4 SSD ham ishlaydi, faqat Gen3 tezligida."},
-    {q:"Do you want the partition table on a new disk?",o:["GPT","MBR"],a:0,e:"For UEFI systems and modern drives."},
-    {q:"What post-work check is mandatory?",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 MHz; BIOS va Disk Management’da SSD","View only when the computer is on","Windows Update only is not supported","Format the HDD only"],a:0,e:"Measure the result and verify it Service rule."}
+    {q:"Which memory module will you buy?",o:["8 GB DDR4-3200 CL16 (same as the existing one)","8 GB DDR5-5600","8 GB DDR4-2666","8 GB DDR4 SO-DIMM 3200"],a:0,e:"Same type and parameters — Dual mode and 3200 are kept."},
+    {q:"Which slot for the new module?",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","Swapping places with Slot #2"],a:0,e:"The existing module is in A2 — its pair is B2."},
+    {q:"Which SSD for the system drive?",o:["M.2 NVMe 2280 (PCIe 3.0 or 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","A second HDD"],a:0,e:"The slot is NVMe only — a SATA M.2 is not detected; NVMe is fastest. A Gen4 SSD also works, just at Gen3 speed."},
+    {q:"Partition table on the new disk?",o:["GPT","MBR"],a:0,e:"For a UEFI system and modern disks."},
+    {q:"Which check is mandatory after the job?",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 MHz; the SSD in BIOS and Disk Management","Just seeing that the computer powers on","Only a Windows update","Only formatting the HDD"],a:0,e:"Confirming the result by measuring is a service rule."}
   ];
   var bw=document.getElementById('a06-boss');
   if(bw){
     var bq=bw.querySelector('.a06-bq'), bfb=bw.querySelector('.a06-bfb'), br=[];
-    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— tanlang —'; op0.value=''; s.appendChild(op0);
+    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— choose —'; op0.value=''; s.appendChild(op0);
       d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; s.appendChild(op); }); r.appendChild(s); bq.appendChild(r); br.push([r,s,d]); });
     bw.querySelector('.a06-bchk').addEventListener('click',function(){ var g=0, m=[]; br.forEach(function(x,i){ var ok=x[1].value!==''&&+x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else m.push((i+1)+') '+x[2].o[x[2].a]+' — '+x[2].e); });
-      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: Loyiha mukammal: 16 GB Dual, NVMe tizim diski, eski HDD — arxiv. Mijoz kompyuteri soniyalarda yuklanadi.':':ik-xato: To‘g‘ri: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'Boss: upgrade project'); });
+      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: The project is perfect: 16 GB Dual, NVMe system drive, the old HDD as archive. The client\'s computer boots in seconds.':':ik-xato: Correct: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'Boss: upgrade project'); });
   }
 })();
 </script>
@@ -1026,11 +1026,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the name of the laptop memory module?","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM is a short module."},
-   {"q":"How many cables are connected to the SATA disk?","o":["Two: data and power","1 ta","3 ta","Kabelsiz"],"a":0,"e":"The 7-pin data + the 15-pin power."},
-   {"q":"The new disk is Not Initialized in Disk Management.","o":["Initialize the disk (GPT)","Format","Delete Volume","Change the drive letter"],"a":0,"e":"First the table of chapters, then the ceiling."},
-   {"q":"Recommended slots for two modules (on multiple boards)?","o":["A2 va B2","A1 va A2","B1 va B2","Istalgan ikkitasi"],"a":0,"e":"Dual mode on various channels."},
-   {"q":"What is the approximate size of a 2 TB disk in Windows?","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
+  [{"q":"What is a laptop memory module called?","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM — the short module."},
+   {"q":"How many cables connect to a SATA drive?","o":["2: data and power","1 ta","3 ta","Without cables"],"a":0,"e":"7-pin data + 15-pin power."},
+   {"q":"A new disk is “Not Initialized” in Disk Management. The first action?","o":["Initialize Disk (GPT)","Format","Delete Volume","Change Drive Letter"],"a":0,"e":"The partition table first, then the volume."},
+   {"q":"Recommended slots for two modules (on many boards)?","o":["A2 and B2","A1 and A2","B1 and B2","Any two"],"a":0,"e":"On different channels — Dual mode."},
+   {"q":"About how much does a 2 TB disk show in Windows?","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
   </script></div>
 </section>
 
@@ -1053,18 +1053,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topics from the course syllabus: <b>“Types of RAM: DDR3, DDR4 and DDR5”</b> (2 hours) and <b>“The M.2 interface and NVMe technology”</b> (2 hours). For your variant prepare a 3–4-page analytical paper, a comparison table and a practical part.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["DDR3, DDR4, and DDR5: voltage, frequency, contacts, cross-section, PMIC comparison chart and compatibility summary.",
-   "Noutbuklarda xotira: SO-DIMM, kavsharlangan (soldered) xotira, LPDDR — upgrade imkoniyatlari; 3 ta noutbuk modeli misolida.",
-   "XMP and EXPO profiles: what they are, how they ignite, their risks, and stability checking methods.",
-   "Xotira kanallari: Single, Dual, Quad; to‘g‘ri slotlarni tanlash, aralash hajmli modullar (flex rejim — ishlab chiqaruvchi hujjatlari asosida).",
-   "M.2 form-faktorlari va kalitlari (B, M, B+M; 2230, 2242, 2280): qaysi qurilmalarda qaysi biri ishlatiladi.",
-   "NVMe protokoli: AHCI bilan farqi, navbatlar (queues), kechikish; nima uchun SSD lar uchun yaratilgan.",
-   "PCIe 3.0, 4.0 va 5.0 NVMe SSD lar: o‘tkazuvchanlik chegaralari, qizish va radiator zarurati.",
-   "SATA SSD vs. NVMe SSD: difference in real use (loading, file copying) Measurement on your own computer (with optional test program).",
-   "Noutbukka ikkinchi disk qo‘shish: M.2 slot, 2,5″ joy yoki optik diskovod o‘rniga adapter — variantlar tahlili.",
-   "Disk Management and diskpart: a guide with commands to create a new disk, change the letter, expand the partition (only on a test disc!).",
-   "Migration (cloning) of the system from HDD to SSD: preparation, risks, GPT/UEFI issues a step by step plan.",
-   "Memory failures: how to check for signs (BSOD, clotting), with MemTest86 and Windows Memory Diagnostic."]
+  ["DDR3, DDR4, DDR5: voltage, frequency, contacts, notch, PMIC — a comparison table and a compatibility conclusion.",
+   "Memory in laptops: SO-DIMM, soldered memory, LPDDR — upgrade options; with 3 laptop models as examples.",
+   "XMP and EXPO profiles: what they are, how to enable them, their risks and ways to check stability.",
+   "Memory channels: Single, Dual, Quad; choosing the right slots, modules of mixed size (flex mode — based on the maker's documents).",
+   "M.2 form factors and keys (B, M, B+M; 2230, 2242, 2280): which is used in which devices.",
+   "The NVMe protocol: how it differs from AHCI, queues, latency; why it was created for SSDs.",
+   "PCIe 3.0, 4.0 and 5.0 NVMe SSDs: bandwidth limits, heating and the need for a heatsink.",
+   "SATA SSD and NVMe SSD: the difference in real use (boot, file copying) — measure on your own computer (with any test program).",
+   "Adding a second drive to a laptop: an M.2 slot, a 2.5″ bay or an adapter in place of the optical drive — analysis of options.",
+   "Disk Management and diskpart: preparing a new disk, changing the letter, extending a partition — a guide with commands (on a test disk only!).",
+   "Moving the system from HDD to SSD (cloning): preparation, risks, GPT/UEFI issues — a step-by-step plan.",
+   "Memory faults: symptoms (BSOD, freezes), the procedure for testing with MemTest86 and Windows Memory Diagnostic."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1285,7 +1285,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1297,7 +1297,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1408,7 +1408,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

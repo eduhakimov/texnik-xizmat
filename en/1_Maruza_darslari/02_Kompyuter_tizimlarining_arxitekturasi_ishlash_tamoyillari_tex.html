@@ -681,14 +681,14 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of each term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Kompyuter arxitekturasi","d":"A general description of the main parts of a computer, their roles and the principles of how they connect."},
+   {"t":"Computer architecture","d":"A general description of the main parts of a computer, their roles and the principles of how they connect."},
    {"t":"Von Neumann architecture","d":"A computer structure in which program and data are stored in one shared memory and the processor reads and executes them in sequence."},
-   {"t":"Shina (bus)","d":"A shared communication path that carries data, address and control signals between components. A modern example is PCI Express."},
-   {"t":"Chipset (PCH)","d":"Ona platadagi mikrosxema(lar) to‘plami: protsessorni SATA, USB, qo‘shimcha PCIe liniyalari, tarmoq va audio bilan bog‘laydi."},
+   {"t":"Bus","d":"A shared communication path that carries data, address and control signals between components. A modern example is PCI Express."},
+   {"t":"Chipset (PCH)","d":"The chip set on the motherboard: connects the processor to SATA, USB, extra PCIe lanes, network and audio."},
    {"t":"Instruction cycle","d":"The processor's repeating work: fetch the instruction → decode → execute → write back the result."},
    {"t":"Memory hierarchy","d":"Registers → cache → RAM → SSD/HDD: going up, memory is faster, smaller and more expensive."},
    {"t":"Bottleneck","d":"The slowest component that limits the speed of the whole system. For example, a slow HDD in a computer with a powerful processor."},
-   {"t":"Diagnostika mezoni","d":"A measurable indicator for assessing technical condition and its permitted limits: temperature, voltage, number of errors, SMART attributes."},
+   {"t":"Diagnostic criterion","d":"A measurable indicator for assessing technical condition and its permitted limits: temperature, voltage, number of errors, SMART attributes."},
    {"t":"Predictive maintenance","d":"Monitoring a device's condition continuously and stepping in when indicators start to worsen — before it breaks."},
    {"t":"SLA (Service Level Agreement)","d":"An agreement on service level: a guarantee of how quickly a request is answered and how quickly the problem is solved."}
   ]
@@ -743,7 +743,7 @@ code{color:var(--accent)}
         <rect x="145" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="200" y="262">USB ports</text>
         <rect x="270" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="325" y="262">LAN / Wi-Fi</text>
         <rect x="395" y="236" width="110" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="450" y="262">Audio</text>
-        <rect x="520" y="236" width="180" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="610" y="256">Extra PCIe, M.2</text><text class="m" x="610" y="272" font-size="11">slotlar</text>
+        <rect x="520" y="236" width="180" height="44" rx="10" fill="rgba(96,165,250,.1)" stroke="#60A5FA"/><text class="t" x="610" y="256">Extra PCIe, M.2</text><text class="m" x="610" y="272" font-size="11">slots</text>
         <rect x="560" y="150" width="130" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text class="t" x="625" y="172">BIOS/UEFI</text><text class="m" x="625" y="188" font-size="11">flash memory</text>
       </g>
       <g stroke-width="3" fill="none">
@@ -766,7 +766,7 @@ code{color:var(--accent)}
     <tr><td>BIOS/UEFI</td><td>Runs first at power-on</td><td>POST signals and messages are the first source of diagnostics</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Part and its role in the architecture"><script type="application/json">
-  [["Boshqaruv qurilmasi","Decodes an instruction and sends signals to other blocks"],["ALU","Performs arithmetic and logic operations"],["Manzil shinasi","Shows which memory cell is being accessed"],["Chipset","Connects devices such as USB, SATA and network to the processor"],["BIOS/UEFI","Checks the hardware at power-on and loads the OS"]]
+  [["Control unit","Decodes an instruction and sends signals to other blocks"],["ALU","Performs arithmetic and logic operations"],["Address bus","Shows which memory cell is being accessed"],["Chipset","Connects devices such as USB, SATA and network to the processor"],["BIOS/UEFI","Checks the hardware at power-on and loads the OS"]]
   </script></div>
 </section>
 
@@ -786,11 +786,11 @@ code{color:var(--accent)}
   <h3>Memory hierarchy</h3>
   <div class="table-wrap"><div class="cap">Table 2.2. Memory levels (values show only the approximate order)</div>
   <table><thead><tr><th>Degree</th><th>Size (typical order)</th><th>Speed</th><th>When power goes off</th></tr></thead><tbody>
-    <tr><td>Registers</td><td>baytlar</td><td>fastest (inside the processor)</td><td>is lost</td></tr>
+    <tr><td>Registers</td><td>bytes</td><td>fastest (inside the processor)</td><td>is lost</td></tr>
     <tr><td>Cache (L1, L2, L3)</td><td>kilobytes — tens of megabytes</td><td>very fast</td><td>is lost</td></tr>
     <tr><td>Main memory (RAM)</td><td>gigabytes</td><td>tez</td><td>is lost</td></tr>
     <tr><td>SSD (NVMe, SATA)</td><td>hundreds of GB — a few TB</td><td>much slower than RAM</td><td>is saved</td></tr>
-    <tr><td>HDD</td><td>terabaytlar</td><td>even slower than SSD (mechanical)</td><td>is saved</td></tr>
+    <tr><td>HDD</td><td>terabytes</td><td>even slower than SSD (mechanical)</td><td>is saved</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">The technician's takeaway</span><p>When RAM runs short, the OS moves data temporarily to the drive (the paging file) — the computer slows sharply, especially with an HDD. The user says "the processor is old", but in fact it is a <b>bottleneck</b> — the amount of RAM or a slow drive. That is why one of the cheapest upgrades is replacing an HDD with an SSD or adding RAM (Lecture 15).</p></div>
 
@@ -810,9 +810,9 @@ code{color:var(--accent)}
     var w=document.getElementById('m02-dep'); if(!w) return;
     var NS='http://www.w3.org/2000/svg';
     var N={
-      ac:{x:20,y:140,l:'Rozetka 220 V'},psu:{x:150,y:140,l:'Quvvat manbai'},mb:{x:290,y:140,l:'Ona plata'},vrm:{x:290,y:40,l:'VRM'},
-      cpu:{x:440,y:40,l:'Processor'},ram:{x:440,y:120,l:'RAM'},pch:{x:440,y:200,l:'Chipset'},gpu:{x:590,y:40,l:'Videokarta'},
-      mon:{x:590,y:120,l:'Monitor'},ssd:{x:590,y:200,l:'SSD'},usb:{x:440,y:270,l:'USB ports'},os:{x:590,y:270,l:'Operatsion tizim'}
+      ac:{x:20,y:140,l:'220 V socket'},psu:{x:150,y:140,l:'Power supply'},mb:{x:290,y:140,l:'Motherboard'},vrm:{x:290,y:40,l:'VRM'},
+      cpu:{x:440,y:40,l:'Processor'},ram:{x:440,y:120,l:'RAM'},pch:{x:440,y:200,l:'Chipset'},gpu:{x:590,y:40,l:'Graphics card'},
+      mon:{x:590,y:120,l:'Monitor'},ssd:{x:590,y:200,l:'SSD'},usb:{x:440,y:270,l:'USB ports'},os:{x:590,y:270,l:'Operating system'}
     };
     var E=[['ac','psu'],['psu','mb'],['mb','vrm'],['vrm','cpu'],['mb','ram'],['cpu','ram'],['mb','pch'],['cpu','pch'],['psu','gpu'],['cpu','gpu'],['gpu','mon'],['pch','ssd'],['pch','usb'],['ssd','os'],['ram','os'],['cpu','os']];
     var SYM={
@@ -842,10 +842,10 @@ code{color:var(--accent)}
       Object.keys(N).forEach(function(k){els[k].classList.toggle('off',!ok[k]);els[k].classList.toggle('root',!!broken[k]); if(!ok[k]&&!broken[k]) off.push(N[k].l);});
       lines.forEach(function(x){x[1].classList.toggle('off',!ok[x[0][0]]);});
       var b=Object.keys(broken),T=w.querySelector('.m02-t'),D=w.querySelector('.m02-d');
-      if(!b.length){T.textContent='Hammasi ishlayapti';D.textContent='Click a part — it fails.';return;}
+      if(!b.length){T.textContent='Everything is working';D.textContent='Click a part — it fails.';return;}
       var k=broken[last]?last:b[b.length-1];
-      T.innerHTML=':ik-ogoh: Ishdan chiqdi: '+b.map(function(x){return N[x].l;}).join(', ');
-      D.innerHTML='<b>Failed along the chain:</b> '+(off.length?off.join(', '):'yo‘q')+'.<br><b>Foydalanuvchi ko‘radigan belgi ('+N[k].l+'):</b> '+SYM[k];
+      T.innerHTML=':ik-ogoh: Failed: '+b.map(function(x){return N[x].l;}).join(', ');
+      D.innerHTML='<b>Failed along the chain:</b> '+(off.length?off.join(', '):'no')+'.<br><b>Symptom the user sees ('+N[k].l+'):</b> '+SYM[k];
     }
     w.querySelector('.m02-rs').addEventListener('click',function(){broken={};upd();});
     upd();
@@ -856,7 +856,7 @@ code{color:var(--accent)}
   [{"s":"Cache memory is faster than RAM, but smaller in size.","a":true,"e":"Going up the hierarchy speed increases and size decreases."},
    {"s":"If RAM runs short, the computer stops working completely.","a":false,"e":"Usually the OS moves data to the drive (paging file) and the system slows down."},
    {"s":"If the monitor shows \"No signal\", the only possible culprit is the graphics card.","a":false,"e":"Cable, wrong input source, RAM, processor, power — there are many causes. Remember the dependency chain."},
-   {"s":"If the processor overheats, it can lower its frequency to protect itself.","a":true,"e":"Bu throttling deyiladi; haddan oshsa, kompyuter o‘chadi."}]
+   {"s":"If the processor overheats, it can lower its frequency to protect itself.","a":true,"e":"This is called throttling; if it goes too far, the computer shuts down."}]
   </script></div>
 </section>
 
@@ -910,12 +910,12 @@ code{color:var(--accent)}
     var col={g:'var(--ok)',y:'var(--warn)',r:'var(--bad)'};
     function get(id){return +document.getElementById('m02-'+id).value;}
     var R={
-      t:function(v){return v<=80?['g','Me’yorda']:v<=90?['y','High: check the cooling']:['r','Dangerous: throttling/shutdown likely']; },
-      v:function(v){v=v/100;var d=Math.abs(v-12)/12;return d<=0.03?['g','Me’yorda']:d<=0.05?['y','Near the limit (within ±5 %)']:['r','Outside ±5 % — check the PSU']; },
-      s:function(v){return v===0?['g','Sektorlar toza']:v<20?['y','The drive has started to degrade — make a backup!']:['r','The drive is failing — replace it']; },
-      r:function(v){return v===0?['g','Xatosiz']:['r','Any error — replace the module']; },
-      f:function(v){return v===0?['r','Kuler aylanmayapti!']:v<500?['y','Too slow — check the connection/setting']:['g','Aylanmoqda']; },
-      c:function(v){return v<=3?['g','Toza']:v<=6?['y','Tozalash rejalashtirilsin']:['r','Heavy dust — clean immediately']; }
+      t:function(v){return v<=80?['g','Normal']:v<=90?['y','High: check the cooling']:['r','Dangerous: throttling/shutdown likely']; },
+      v:function(v){v=v/100;var d=Math.abs(v-12)/12;return d<=0.03?['g','Normal']:d<=0.05?['y','Near the limit (within ±5 %)']:['r','Outside ±5 % — check the PSU']; },
+      s:function(v){return v===0?['g','Sectors are clean']:v<20?['y','The drive has started to degrade — make a backup!']:['r','The drive is failing — replace it']; },
+      r:function(v){return v===0?['g','No errors']:['r','Any error — replace the module']; },
+      f:function(v){return v===0?['r','The cooler is not spinning!']:v<500?['y','Too slow — check the connection/setting']:['g','Aylanmoqda']; },
+      c:function(v){return v<=3?['g','Clean']:v<=6?['y','Schedule cleaning']:['r','Heavy dust — clean immediately']; }
     };
     var REC={t:'renew the thermal paste and clean the heatsink',v:'check the power supply with a multimeter/PSU tester',s:'back up the data and replace the drive',r:'test the RAM modules one by one and replace the faulty one',f:'check the cooler connection and the fan setting in the BIOS, or replace the cooler',c:'clean the case, cooler and filters of dust'};
     function upd(){var worst='g',todo=[];
@@ -924,16 +924,16 @@ code{color:var(--accent)}
         if(r[0]==='r')worst='r';else if(r[0]==='y'&&worst==='g')worst='y'; if(r[0]!=='g')todo.push(REC[k]);});
       var V=w.querySelector('.m02-v');V.style.color=col[worst];
       V.textContent=worst==='g'?'GOOD — per the preventive maintenance schedule':worst==='y'?'OPERABLE, needs monitoring and a plan':'FAULTY — step in immediately';
-      w.querySelector('.m02-rec').innerHTML=todo.length?'<b>Tavsiya:</b> '+todo.join('; ')+'.':':ik-ok: Barcha mezonlar me’yorda. Keyingi rejali tekshiruvni jurnalga yozing.';
+      w.querySelector('.m02-rec').innerHTML=todo.length?'<b>Recommendation:</b> '+todo.join('; ')+'.':':ik-ok: All criteria are normal. Record the next scheduled check in the log.';
     }
     [].forEach.call(w.querySelectorAll('input'),function(i){i.addEventListener('input',upd);}); upd();
   })();
   </script>
 
   <div class="w-quiz" data-title="Quick check: Topic 2.3"><script type="application/json">
-  [{"q":"A knocking sound is heard from the HDD. Which assessment method is this an example of?","o":["Organoleptik","Benchmark","Almashtirish","Instrumental o‘lchov"],"a":0,"e":"Detected with the senses (hearing)."},
-   {"q":"+12 V liniyada 11,2 V o‘lchandi. ATX ±5 % me’yori bo‘yicha xulosa:","o":["Outside the norm — the PSU must be checked","Me’yorda","This matters only for an SSD","The voltage is always like this"],"a":0,"e":"12 V ning 5 % i — 0,6 V; ruxsat etilgan oraliq ≈ 11,4–12,6 V. 11,2 V undan past."},
-   {"q":"The RAM test shows one error. What is the right conclusion?","o":["The module is considered faulty; more checks and replacement are needed","One error is not worth attention","Only the OS needs reinstalling","Disk nosoz"],"a":0,"e":"Xotira testida xatolar bo‘lmasligi kerak; bitta xato ham tasodifiy qotish va ma’lumot buzilishiga olib kelishi mumkin."}]
+  [{"q":"A knocking sound is heard from the HDD. Which assessment method is this an example of?","o":["Organoleptic","Benchmark","Substitution","Instrumental measurement"],"a":0,"e":"Detected with the senses (hearing)."},
+   {"q":"11.2 V was measured on the +12 V line. Conclusion by the ATX ±5 % tolerance:","o":["Outside the norm — the PSU must be checked","Normal","This matters only for an SSD","The voltage is always like this"],"a":0,"e":"5 % of 12 V is 0.6 V; the allowed range is ≈ 11.4–12.6 V. 11.2 V is below it."},
+   {"q":"The RAM test shows one error. What is the right conclusion?","o":["The module is considered faulty; more checks and replacement are needed","One error is not worth attention","Only the OS needs reinstalling","Faulty disk"],"a":0,"e":"A memory test must show no errors; even one error can cause random freezes and data corruption."}]
   </script></div>
 </section>
 
@@ -987,9 +987,9 @@ code{color:var(--accent)}
     bins.forEach(function(b){b.addEventListener('click',function(){ if(!sel) return; sel.classList.remove('sel','ok','no'); b.appendChild(sel); sel._b=+b.getAttribute('data-b'); sel=null; });});
     box.addEventListener('click',function(){ if(sel&&sel._b!==-1){sel.classList.remove('sel','ok','no');box.appendChild(sel);sel._b=-1;sel=null;} });
     w.querySelector('.m02-ck').addEventListener('click',function(){ var left=els.filter(function(x){return x._b===-1;}).length;
-      if(left){out.innerHTML=':ik-info: Yana '+left+' items not placed.';return;}
+      if(left){out.innerHTML=':ik-info: Still '+left+' items not placed.';return;}
       var got=0; els.forEach(function(x){var ok=x._b===x._a;x.classList.toggle('ok',ok);x.classList.toggle('no',!ok);if(ok)got++;});
-      out.innerHTML=(got===els.length?':ik-kubok: Mukammal! ':':ik-info: ')+'Natija: <b>'+got+' / '+els.length+'</b>. '+(got<els.length?'Reconsider the red jobs: ask "is there a fault?" and "was an indicator being monitored before it broke?"':'You clearly tell all three types apart.');
+      out.innerHTML=(got===els.length?':ik-kubok: Perfect! ':':ik-info: ')+'Result: <b>'+got+' / '+els.length+'</b>. '+(got<els.length?'Reconsider the red jobs: ask "is there a fault?" and "was an indicator being monitored before it broke?"':'You clearly tell all three types apart.');
       if(window.KG) window.KG.setScore('m02-so',got,els.length,'Service type sorter'); });
     w.querySelector('.m02-rs2').addEventListener('click',build); build();
   })();
@@ -1061,15 +1061,15 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
   [{"q":"What is the main idea of the von Neumann architecture?","o":["Program and data are stored in one shared memory","A separate processor for each program","Data is stored only on the drive","Instructions are written in the decimal system"],"a":0,"e":"The stored-program principle."},
-   {"q":"In a modern PC, what is main memory usually connected to directly?","o":["The memory controller in the processor","To the chipset’s USB controller","Quvvat manbaiga","SATA portiga"],"a":0,"e":"The memory controller is integrated into the processor."},
+   {"q":"In a modern PC, what is main memory usually connected to directly?","o":["The memory controller in the processor","To the chipset’s USB controller","To the power supply","To a SATA port"],"a":0,"e":"The memory controller is integrated into the processor."},
    {"q":"The correct order of the instruction cycle:","o":["Fetch → decode → execute → write back","Execute → fetch → write back → decode","Decode → fetch → write back → execute","Write back → execute → decode → fetch"],"a":0,"e":"Fetch → decode → execute → write back."},
    {"q":"Which memory is the fastest?","o":["Registers","RAM","SSD","HDD"],"a":0,"e":"Registers are located inside the processor."},
-   {"q":"USB ports, a SATA drive and the network stopped working at the same time. The most logical common suspect:","o":["The chipset or its driver/power","Monitor","Klaviatura","Printer"],"a":0,"e":"The common point of these is the chipset."},
+   {"q":"USB ports, a SATA drive and the network stopped working at the same time. The most logical common suspect:","o":["The chipset or its driver/power","Monitor","Keyboard","Printer"],"a":0,"e":"The common point of these is the chipset."},
    {"q":"Permitted deviation for the +12 V line per the ATX standard:","o":["±5 %","±50 %","±0,1 %","No deviation is allowed"],"a":0,"e":"±5 % for the main lines (+12, +5, +3.3 V)."},
-   {"q":"Checking a suspect RAM module by replacing it with a known-good module is:","o":["Almashtirish usuli","Organoleptik usul","Benchmark","Bashoratli xizmat"],"a":0,"e":"A swap test — the replacement method."},
-   {"q":"Seeing in SMART that sectors are increasing, the drive was replaced before it failed. Which type of service is this?","o":["Bashoratli","Tiklovchi","Kapital ta’mir","Favqulodda"],"a":0,"e":"The condition was monitored and action was taken before the breakdown."},
-   {"q":"What does an SLA define?","o":["The guarantee of response and resolution times for a request","Protsessor chastotasini","Disk hajmini","Kompyuter narxini"],"a":0,"e":"Service Level Agreement — an agreement on service level."},
-   {"q":"Foydalanuvchi «kompyuter sekin» deyapti; 4 GB RAM, HDD, ochiq ko‘p brauzer oynalari. Eng ehtimoliy tor joy:","o":["The amount of RAM and the slow drive","Monitor o‘lchami","Klaviatura turi","Sichqoncha sezgirligi"],"a":0,"e":"When RAM runs short, data is moved to the slow HDD — the system slows down."}]
+   {"q":"Checking a suspect RAM module by replacing it with a known-good module is:","o":["Substitution method","Organoleptic method","Benchmark","Predictive maintenance"],"a":0,"e":"A swap test — the replacement method."},
+   {"q":"Seeing in SMART that sectors are increasing, the drive was replaced before it failed. Which type of service is this?","o":["Predictive","Corrective","Major overhaul","Emergency"],"a":0,"e":"The condition was monitored and action was taken before the breakdown."},
+   {"q":"What does an SLA define?","o":["The guarantee of response and resolution times for a request","The processor frequency","Disk size","The computer's price"],"a":0,"e":"Service Level Agreement — an agreement on service level."},
+   {"q":"A user says “the computer is slow”: 4 GB RAM, HDD, many browser windows open. The most likely bottleneck:","o":["The amount of RAM and the slow drive","Monitor size","Keyboard type","Mouse sensitivity"],"a":0,"e":"When RAM runs short, data is moved to the slow HDD — the system slows down."}]
   </script></div>
 </section>
 
@@ -1319,7 +1319,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1442,7 +1442,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "laboratoriya", "num": 1, "prog": "ktx", "title": "识别计算机设备并评估其技术状态（以CPU-Z程序为例）", "lead": "要知道电脑内部装了什么，不必每次都打开机箱。今天我们使用维修师的第一个“听诊器”——<b>CPU-Z</b>：5分钟内识别处理器、主板、内存和显卡，为电脑建立<b>技术档案</b>，并找出“电脑很慢”这一投诉的原因。", "duration": "2 个学时（80 分钟）", "goals": ["从官方来源下载 CPU-Z，并安装运行（或直接运行便携版）", "读取 CPU、Caches、Mainboard、Memory、SPD 和 Graphics 选项卡中的主要字段，并解释其含义", "计算Core Speed = Multiplier × Bus Speed以及DDR等效频率 = DRAM Frequency × 2这两个关系", "把 CPU-Z 的数据与 msinfo32、Task Manager 和 PowerShell 的结果进行对比", "把实测值与标称值相比较，评估计算机的技术状态（XMP、通道模式、PCIe 带宽位数）", "编制计算机技术档案，并整理成报告"], "plan": ["识别计算机设备并评估其技术状态（以CPU-Z程序为例）"], "file": "01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "laboratoriya", "num": 1, "prog": "ktx", "title": "识别计算机设备并评估其技术状态（以CPU-Z程序为例）", "lead": "要知道电脑内部装了什么，不必每次都打开机箱。今天我们使用维修师的第一个“听诊器”——<b>CPU-Z</b>：5分钟内识别处理器、主板、内存和显卡，为电脑建立<b>技术档案</b>，并找出“电脑很慢”这一投诉的原因。", "duration": "2课时（80分钟）", "goals": ["从官方来源下载 CPU-Z，并安装运行（或直接运行便携版）", "读取 CPU、Caches、Mainboard、Memory、SPD 和 Graphics 选项卡中的主要字段，并解释其含义", "计算Core Speed = Multiplier × Bus Speed以及DDR等效频率 = DRAM Frequency × 2这两个关系", "把 CPU-Z 的数据与 msinfo32、Task Manager 和 PowerShell 的结果进行对比", "把实测值与标称值相比较，评估计算机的技术状态（XMP、通道模式、PCIe 带宽位数）", "编制计算机技术档案，并整理成报告"], "plan": ["识别计算机设备并评估其技术状态（以CPU-Z程序为例）"], "file": "01_Kompyuter_qurilmalarini_identifikatsiya_qilish_va_texnik_hola.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Identifikatsiya","d":"确定设备的确切型号，制造商和基本参数. 从这里开始维修，升级和选择驱动程序."},
-   {"t":"CPU-Z","d":"CPUID kompaniyasining bepul diagnostika utilitasi: protsessor, kesh, ona plata, operativ xotira va videokarta haqida ma’lumot beradi. Rasmiy sayti — cpuid.com."},
-   {"t":"套接口 （Socket / Package）","d":"处理器安装的电池类型：例如LGA1700 （英特尔），AM4和AM5 （AMD）. 这将决定处理器与主板的兼容性."},
-   {"t":"代码名称","d":"Protsessor avlodi (mikroarxitektura)ning ichki nomi: Alder Lake, Raptor Lake, Vermeer, Raphael va h.k."},
-   {"t":"乘数和总线速度","d":"Yadro chastotasi = ko‘paytuvchi (multiplier) × tayanch shina chastotasi (Bus Speed, odatda ~100 MHz). Masalan, 40 × 100 MHz ≈ 4,0 GHz."},
-   {"t":"Kesh (L1, L2, L3)","d":"处理器内部的超快速存储层. L1和L2是每个核心单独的，而L3通常是所有核心共同的."},
-   {"t":"连续存在检测 （SPD）","d":"存储模块中的小磁盘显示了模块的大小，制造商，标准 （JEDEC） 和XMP/EXPO配置文件."},
-   {"t":"XMP / EXPO","d":"工厂配置文件 （Intel XMP，AMD EXPO） 的加速存储器.如果没有启动BIOS/UEFI，模块将以低标准频率运行."},
-   {"t":"频道模式 （单 / 双）","d":"操作内存控制器与模块之间的并行通道数量.双通道传输率几乎是两倍."},
-   {"t":"Texnik pasport","d":"一份记录计算机的所有主要组件，模型和测量参数的文档. 在服务中，它充当了\"电脑卡\"."}
+   {"t":"身份管理","d":"确定设备的确切型号、制造商和主要参数。维修、升级和选驱动都从这里开始。"},
+   {"t":"CPU-Z","d":"CPUID公司的免费诊断工具：提供处理器、缓存、主板、内存和显卡信息。官网为cpuid.com。"},
+   {"t":"插座（Socket / Package）","d":"安装处理器的插座类型：例如LGA1700（Intel）、AM4和AM5（AMD）。它决定处理器与主板是否兼容。"},
+   {"t":"代号（Code Name）","d":"处理器代次（微架构）的内部名称：Alder Lake、Raptor Lake、Vermeer、Raphael等。"},
+   {"t":"倍频与外频（Multiplier和Bus Speed）","d":"核心频率 = 倍频（multiplier） × 基准总线频率（Bus Speed，通常约100 MHz）。例如40 × 100 MHz ≈ 4.0 GHz。"},
+   {"t":"缓存（L1、L2、L3）","d":"处理器内部的高速缓存层级。L1和L2每个核心独有，L3通常由所有核心共享。"},
+   {"t":"SPD（串行存在检测）","d":"内存条上的小芯片：记录容量、厂商、标准（JEDEC）和XMP/EXPO配置文件。"},
+   {"t":"XMP / EXPO","d":"内存的“加速”出厂配置文件（Intel XMP、AMD EXPO）。若未在BIOS/UEFI中启用，内存以较低的标准频率运行。"},
+   {"t":"通道模式（Single / Dual）","d":"内存控制器与内存条之间的并行通路数。双通道（Dual）带宽几乎翻倍。"},
+   {"t":"技术档案","d":"记录电脑所有主要部件、型号和实测参数的文档。在维修中心相当于“病历卡”。"}
   ]
   </script></div>
 </section>
@@ -724,8 +724,8 @@ code{color:var(--accent)}
         <text x="30" y="95">型号、插座、</text><text x="30" y="112">核心/线程、</text><text x="30" y="129">频率</text><text x="30" y="146">电压</text>
         <text x="130" y="95">L1、L2、L3</text><text x="130" y="112">标题：</text><text x="130" y="129">assotsiativligi</text>
         <text x="230" y="95">主板、</text><text x="230" y="112">芯片组、BIOS、</text><text x="230" y="129">PCIe 连接</text><text x="230" y="146">位宽</text>
-        <text x="340" y="95">类型、容量、</text><text x="340" y="112">通道模式、</text><text x="340" y="129">运行频率、</text><text x="340" y="146">taymingilar</text>
-        <text x="440" y="95">每一个</text><text x="440" y="112">slotdagi</text><text x="440" y="129">模块、XMP</text>
+        <text x="340" y="95">类型、容量、</text><text x="340" y="112">通道模式、</text><text x="340" y="129">运行频率、</text><text x="340" y="146">时序</text>
+        <text x="440" y="95">每一个</text><text x="440" y="112">插槽中的</text><text x="440" y="129">模块、XMP</text>
         <text x="520" y="95">GPU 名称、</text><text x="520" y="112">制程（nm）、</text><text x="520" y="129">显存</text>
         <text x="630" y="95">速度测试、</text><text x="630" y="112">报告（TXT/</text><text x="630" y="129">HTML）、Validate</text>
       </g>
@@ -737,10 +737,10 @@ code{color:var(--accent)}
   </figure>
 
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"CPU-Z 标记 DRAM 频率为 1600 MHz，而内存则是 DDR4-3200.","a":true,"e":"DDR (Double Data Rate) — har taktda ikki marta uzatish. Samarali tezlik = 1600 × 2 = 3200 MT/s."},
-   {"s":"CPU-Z 的核心频率在处理器休息时下降，这表明它已经故障.","a":false,"e":"这是一个节能 （Intel SpeedStep / AMD CoolʼnʼQuiet） 的正常状态.当它被加载时，它的频率会升高."},
-   {"s":"在任务管理器中，Slots used： 2 of 4显示了哪些slots是空的.","a":false,"e":"任务管理器只会显示数量. CPU-Z SPD标签上的Slot # 可以让你知道哪个插槽是忙碌的."},
-   {"s":"主板标签上的 Chipset和 Southbridge可以帮助您识别主板的芯片组.","a":true,"e":"例如，在英特尔的系统中，南桥行列上可以看到B660和Z790等芯片组名称."}]
+  [{"s":"若CPU-Z的“Memory”选项卡显示DRAM Frequency为1600 MHz，说明内存工作在DDR4-3200模式。","a":true,"e":"DDR（双倍数据速率）即每个时钟周期传输两次。等效速率 = 1600 × 2 = 3200 MT/s。"},
+   {"s":"处理器空闲时CPU-Z中核心频率下降是故障的表现。","a":false,"e":"这是节能机制（Intel SpeedStep / AMD Cool’n’Quiet），属正常现象。加载时频率会升高。"},
+   {"s":"任务管理器（Task Manager）中的“Slots used: 2 of 4”能准确显示哪些插槽被占用。","a":false,"e":"任务管理器只显示数量。具体哪个插槽被占用，要看CPU-Z的SPD选项卡中的Slot #列表。"},
+   {"s":"Mainboard选项卡中的“Chipset”和“Southbridge”字段有助于确定主板芯片组。","a":true,"e":"例如，在Intel系统中，Southbridge一行会显示B660、Z790等芯片组名称。"}]
   </script></div>
 </section>
 
@@ -804,10 +804,10 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="解读 CPU-Z 数值"><script type="application/json">
-  [{"t":"DDR chastotasi","task":"<p>CPU-Z → Memory: <code>DRAM Frequency: 1796.3 MHz</code>, Type: DDR4.</p>","predict":{"q":"记忆在哪种模式下运行？","o":["DDR4-1800","DDR4-3600","DDR4-7200","DDR4-900"],"a":1},"result":"<b>DDR4-3600</b> (≈ 3600 MT/s)","why":"每个节拍结束时，DDR会传输两次数据： 1796 × 2 ≈ 3593 → 在模块标记中的 3600 模式.","more":"模块上的3600 MT/s （数百万传输秒），CPU-Z显示实际的频率 （MHz）."},
-   {"t":"没有处理器","task":"<p>Kompyuter yangi yoqilgan, hech qanday dastur ishlamayapti. CPU-Z: <code>Core Speed: 798 MHz, Multiplier: x 8.0</code>. Protsessor turbo rejimda 4,4 GHz gacha chiqadi.</p>","predict":{"q":"这表示什么？","o":["Protsessor nosoz","节能模式 正常","BIOS buzilgan","Protsessor soxta"],"a":1},"result":"Normal holat","why":"如果没有负载，处理器会降低倍率，从而减少电压和热量.","more":"给一个测试负载 （例如，CPU-Z → Bench → Stress CPU） 核心速度会立即提升."},
-   {"t":"在SPD中空置插槽","task":"<p>在SPD标签下，当选择Slot #1时，所有空间都是空的，而Slot #2显示8GB DDR4模块.在Memory标签下，Size： 8 GBytes.</p>","predict":{"q":"Xulosa?","o":["Slot #1 nosoz","电脑里有一个8GB的模块，它在插槽2.","这里有两个模块，一个是隐藏的","CPU-Z 运行错误"],"a":1},"result":"一个模块，在插槽2","why":"空槽没有SPD数据. 总容量也为8GB，所以没有其他模块.","more":"大多数主板建议将单个模块放入正确的2位 （A2） 请参阅说明书."},
-   {"t":"Hyper-Threading","task":"<p>CPU 标签： <code>Cores: 6, Threads: 12</code>. 任务管理器 → 性能 → CPU.</p>","predict":{"q":"在任务管理器中，逻辑处理器行中的值是多少？","o":["6","12","24","1"],"a":1},"result":"<b>12</b>","why":"每个物理内核执行两个进程 （Intel Hyper-Threading，AMD SMT）.Windows将它们视为12个逻辑处理器.","more":"物理核心，逻辑处理器以及 Windows 所看到的流量."}]
+  [{"t":"DDR 频率","task":"<p>CPU-Z → Memory: <code>DRAM Frequency: 1796.3 MHz</code>, Type: DDR4.</p>","predict":{"q":"内存工作在什么模式？","o":["DDR4-1800","DDR4-3600","DDR4-7200","DDR4-900"],"a":1},"result":"<b>DDR4-3600</b> (≈ 3600 MT/s)","why":"DDR在每个时钟沿各传一次，即每周期两次：1796 × 2 ≈ 3593 → 对应内存条标注的3600模式。","more":"内存条上的“3600”是MT/s（每秒百万次传输），而CPU-Z显示的是实际时钟频率（MHz）。"},
+   {"t":"空闲的处理器","task":"<p>电脑刚开机，没有运行任何程序。CPU-Z：<code>Core Speed: 798 MHz, Multiplier: x 8.0</code>。处理器睿频可达4.4 GHz。</p>","predict":{"q":"这表示什么？","o":["处理器故障","节能模式——正常","BIOS已损坏","处理器是假货"],"a":1},"result":"正常情况","why":"没有负载时，处理器降低倍频，以减少电压和发热。","more":"要验证可施加负载（如CPU-Z → Bench → Stress CPU）——Core Speed会立即升高。"},
+   {"t":"SPD中的空插槽","task":"<p>在SPD选项卡中选Slot #1时所有字段为空，Slot #2显示一条8 GB DDR4内存。Memory选项卡中Size: 8 GBytes。</p>","predict":{"q":"结论是什么？","o":["1 号插槽有故障","电脑只有一条8 GB内存，插在第2槽","有两条内存，其中一条被隐藏","CPU-Z运行出错"],"a":1},"result":"一条内存，位于第2槽","why":"空插槽没有SPD信息。总容量也是8 GB——说明没有其他内存条。","more":"多数主板建议单条内存插在第2槽（A2）——请查看手册。"},
+   {"t":"Hyper-Threading","task":"<p>CPU选项卡：<code>Cores: 6, Threads: 12</code>。Task Manager → Performance → CPU。</p>","predict":{"q":"任务管理器中“Logical processors”一行会显示多少？","o":["6","12","24","1"],"a":1},"result":"<b>12</b>","why":"每个物理核心执行两个线程（Intel超线程、AMD SMT）。Windows将其视为12个逻辑处理器。","more":"“Cores”是物理核心数，“Logical processors”是Windows看到的线程数。"}]
   </script></div>
 </section>
 
@@ -817,7 +817,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>任务 1：字段及其含义</h3>
   <div class="w-match" data-title="匹配 CPU-Z 字段"><script type="application/json">
-  [["Package","处理器插座 （主机类型）"],["Code Name","微型建筑的代名词"],["Technology","制程工艺（nm）"],["Channel #","存储道模式"],["Southbridge","母板芯片"],["目前链接宽度","视频卡所分配的 PCIe 行数"],["Timings Table","在模块 SPD 中的 JEDEC 和 XMP 配置文件"]]
+  [["Package","处理器插座（插座类型）"],["Code Name","微架构代次名称"],["Technology","制程工艺（nm）"],["Channel #","内存通道模式"],["Southbridge","主板芯片组"],["Current Link Width","分配给显卡的PCIe通道数"],["Timings Table","内存SPD中的JEDEC和XMP配置文件"]]
   </script></div>
 
   <h3>任务 2：频率计算</h3>
@@ -830,21 +830,21 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>任务 3：识别流程</h3>
   <div class="w-order" data-title="维修中心接收电脑的流程"><script type="application/json">
-  ["写入客户投诉和计算机数据到接收表","在官方网站上准备CPU-Z的便携式版本","启动CPU-Z并下载CPU和主板标签","检查内存标签和SPD （频道，通道，插槽）","检查图形和图形接口 （PCIe宽度）","使用msinfo32或PowerShell验证结果","保存报告和写出技术状况"]
+  ["在接收单上记录客户诉求和电脑信息","从官网预先准备CPU-Z便携版","运行CPU-Z并记录CPU和Mainboard选项卡","对比Memory和SPD选项卡（频率、通道、插槽）","检查Graphics和Graphic Interface（PCIe带宽）","用msinfo32或PowerShell确认结果","保存报告（Save Report）并撰写技术状况结论"]
   </script></div>
 
   <h3>任务 4：在哪个选项卡里查找？</h3>
   <div class="w-quiz" data-title="5 个情境"><script type="application/json">
-  [{"q":"客户说：\"我想在笔记本电脑上添加一个存储模块\". 你怎么知道当前的容量和制造商？","o":["SPD yorlig‘i","CPU标签","Caches yorlig‘i","Bench yorlig‘i"],"a":0,"e":"SPD 每个插槽中的模块的制造商，尺寸和配置."},
-   {"q":"在购买新处理器之前，你需要了解主板的型号.","o":["主板 → 制造商 / 模型","Memory → Size","Graphics → Name","CPU → 核心电压"],"a":0,"e":"根据主板模型，检查厂家网站上的 CPU 支持列表."},
-   {"q":"显卡比游戏中预期的要慢. 你怎么知道它在哪个PCIe模式下运行？","o":["Mainboard → Graphic Interface","CPU → Instructions","Caches → Level 3","About → Tools"],"a":0,"e":"图形界面：总线，当前链接宽度，最大支持的当前链接速度."},
-   {"q":"存储器是以3200兆米/秒的速度购买的.你怎么知道它现在在使用什么频率？","o":["内存 → DRAM 频率","SPD → 部分号码","CPU → 总线速度","图形 → Memory Size"],"a":0,"e":"Memory — joriy rejim. DRAM Frequency × 2 = samarali tezlik."},
-   {"q":"处理器是否支持AVX2命令 （某些应用程序需要）？","o":["CPU → Instructions","Mainboard → Chipset","Memory → Channel #","SPD → 周/ 年"],"a":0,"e":"Instructions qatori: SSE4.2, AVX, AVX2, AES, SHA va boshqalar."}]
+  [{"q":"客户说：“我想给笔记本再加一条内存。”现有内存的厂商和容量从哪里查看？","o":["SPD选项卡","CPU标签","Caches 选项卡","Bench选项卡"],"a":0,"e":"SPD显示每个插槽中内存条的厂商、容量和配置文件。"},
+   {"q":"购买新处理器前必须知道主板型号。","o":["Mainboard → Manufacturer / Model","Memory → Size","Graphics → Name","CPU → Core Voltage"],"a":0,"e":"根据主板型号在厂商网站上查“CPU Support List”。"},
+   {"q":"显卡在游戏中比预期慢。从哪里查看它工作在哪种PCIe模式？","o":["Mainboard → Graphic Interface","CPU → Instructions","Caches → Level 3","About → Tools"],"a":0,"e":"Graphic Interface：Bus、Current Link Width、Max. Supported、Current Link Speed。"},
+   {"q":"内存按3200 MT/s购买。从哪里查看它现在实际工作频率？","o":["Memory → DRAM Frequency","SPD → Part Number","CPU → Bus Speed","Graphics → Memory Size"],"a":0,"e":"Memory显示当前模式。DRAM Frequency × 2 = 等效速率。"},
+   {"q":"处理器是否支持AVX2指令（某些程序要求）？","o":["CPU → Instructions","Mainboard → Chipset","Memory → Channel #","SPD → Week/Year"],"a":0,"e":"Instructions一行：SSE4.2、AVX、AVX2、AES、SHA等。"}]
   </script></div>
 
   <h3>任务 5：故障投诉 → CPU-Z 证据</h3>
   <div class="w-match" data-title="匹配症状与证据"><script type="application/json">
-  [["我安装了16GB，Windows显示的是8GB","SPD有一个空位，内存 → 大小 8 GB"],["内存是3600，电脑很慢","DRAM 频率 1066 MHz，提供 XMP 配置文件"],["游戏FPS低于预期，新卡","图形界面：链接宽度x4 / 最大x16"],["有两个模块，但速度没有增加","Channel #: Single"],["处理器在800MHz下载","核心速度未在加载下增加"]]
+  [["“我装了16 GB，Windows只显示8 GB”","SPD中一个插槽为空，Memory → Size为8 GB"],["“内存是3600的，电脑却很慢”","DRAM Frequency 1066 MHz，存在XMP配置文件"],["“游戏帧率低于预期，可显卡是新的”","Graphic Interface：Link Width x4 / Max x16"],["“装了两条内存，速度却没有提升”","Channel #: Single"],["“即使满载，处理器也停在800 MHz”","负载下Core Speed没有升高"]]
   </script></div>
 
   <h3>任务 6：你自己的电脑——技术档案生成器</h3>
@@ -928,59 +928,59 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   /* ---------- CPU-Z maketi ---------- */
-  var PC1={title:"CPU-Z 实验室计算机 （模型）",
+  var PC1={title:"CPU-Z——实验室电脑（模拟界面）",
     tabs:{
       "CPU":[{g:"Processor",r:[["Name","Intel Core i5-12400"],["Code Name","Alder Lake"],["Max TDP","65.0 W"],["Package","Socket 1700 LGA"],["Technology","10 nm"],["Core Voltage","1.104 V"],["Specification","12th Gen Intel(R) Core(TM) i5-12400"],["Instructions","MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, EM64T, VT-x, AES, AVX, AVX2, FMA3, SHA"]]},
              {g:"Clocks (Core #0)",r:[["Core Speed","3990.4 MHz"],["Multiplier","x 40.0 (4.0 - 44.0)"],["Bus Speed","99.76 MHz"]]},
              {g:"Cache",r:[["L1 Data","6 x 48 KBytes"],["L1 Inst.","6 x 32 KBytes"],["Level 2","6 x 1.25 MBytes"],["Level 3","18 MBytes"]]},
              {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
-      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 48 KBytes"],["Descriptor","12 路集协会式， 64 字节线"]]},{g:"L1 I-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8 路集协会式， 64 字节线"]]},{g:"L2 Cache",r:[["Size","6 x 1.25 MBytes"],["Descriptor","10 路集协会式， 64 字节线"]]},{g:"L3 Cache",r:[["Size","18 MBytes"],["Descriptor","12 路集协会式， 64 字节线"]]}],
-      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","ASUSTeK COMPUTER INC."],["Model","PRIME B660M-A D4"],["Chipset","英特尔阿尔德湖"],["Southbridge","Intel B660"],["LPCIO","Nuvoton"]]},
-                   {g:"BIOS",r:[["Brand","American Megatrends Inc."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
-                   {g:"Graphic Interface",r:[["Bus","PCI-Express 4.0"],["目前链接宽度","x16"],["Max. Supported","x16"],["当前链接速度","2.5 GT/s"],["Max. Supported","16.0 GT/s"]]}],
+      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 48 KBytes"],["Descriptor","12-way set associative, 64-byte line"]]},{g:"L1 I-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 1.25 MBytes"],["Descriptor","10-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","18 MBytes"],["Descriptor","12-way set associative, 64-byte line"]]}],
+      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","ASUSTeK COMPUTER INC."],["模型","PRIME B660M-A D4"],["芯片组","Intel Alder Lake"],["Southbridge","Intel B660"],["LPCIO","Nuvoton"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends Inc."],["Version","（模拟界面中已隐藏）"],["Date","2023 yil"]]},
+                   {g:"Graphic Interface",r:[["Bus","PCI-Express 4.0"],["Current Link Width","x16"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","16.0 GT/s"]]}],
       "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Dual"],["Uncore Frequency","3591.4 MHz"]]},
                 {g:"Timings",r:[["DRAM Frequency","1596.2 MHz"],["CAS# Latency (CL)","16.0 clocks"],["RAS# to CAS# Delay (tRCD)","18 clocks"],["RAS# Precharge (tRP)","18 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","2T"]]}],
       "SPD":{slots:{"Slot #1":null,"Slot #2":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2666 (1333 MHz)",m:"Kingston",x:"XMP 2.0",tt:"JEDEC #: 1333 MHz CL19-19-19-43 | XMP-3200: 1600 MHz CL16-18-18-36"},"Slot #3":null,"Slot #4":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2666 (1333 MHz)",m:"Kingston",x:"XMP 2.0",tt:"JEDEC #: 1333 MHz CL19-19-19-43 | XMP-3200: 1600 MHz CL16-18-18-36"}}},
-      "Graphics":[{g:"显示设备选择",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
+      "Graphics":[{g:"Display Device Selection",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
       "About":"about"
     }};
-  var PC2={title:"CPU-Z 客户机 （模型）",
+  var PC2={title:"CPU-Z——客户电脑（模拟界面）",
     tabs:{
       "CPU":[{g:"Processor",r:[["Name","AMD Ryzen 5 5600"],["Code Name","Vermeer"],["Max TDP","65.0 W"],["Package","Socket AM4 (1331)"],["Technology","7 nm"],["Core Voltage","1.256 V"],["Specification","AMD Ryzen 5 5600 6-Core Processor"],["Instructions","MMX(+), SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, SSE4A, x86-64, AMD-V, AES, AVX, AVX2, FMA3, SHA"]]},
              {g:"Clocks (Core #0)",r:[["Core Speed","4389.7 MHz"],["Multiplier","x 44.0"],["Bus Speed","99.77 MHz"]]},
              {g:"Cache",r:[["L1 Data","6 x 32 KBytes"],["L1 Inst.","6 x 32 KBytes"],["Level 2","6 x 512 KBytes"],["Level 3","32 MBytes"]]},
              {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
-      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8 路集协会式， 64 字节线"]]},{g:"L2 Cache",r:[["Size","6 x 512 KBytes"],["Descriptor","8 路集协会式， 64 字节线"]]},{g:"L3 Cache",r:[["Size","32 MBytes"],["Descriptor","16 路集协会式， 64 字节线"]]}],
-      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","Micro-Star International Co. Ltd."],["Model","B550-A PRO"],["Chipset","AMD Ryzen SOC"],["Southbridge","AMD B550"],["LPCIO","Nuvoton"]]},
-                   {g:"BIOS",r:[["Brand","American Megatrends International LLC."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
-                   {g:"Graphic Interface",r:[["Bus","PCI-Express 3.0"],["目前链接宽度","x4"],["Max. Supported","x16"],["当前链接速度","2.5 GT/s"],["Max. Supported","8.0 GT/s"]]}],
+      "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 512 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","32 MBytes"],["Descriptor","16-way set associative, 64-byte line"]]}],
+      "Mainboard":[{g:"Motherboard",r:[["Manufacturer","Micro-Star International Co. Ltd."],["模型","B550-A PRO"],["芯片组","AMD Ryzen SOC"],["Southbridge","AMD B550"],["LPCIO","Nuvoton"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends International LLC."],["Version","（模拟界面中已隐藏）"],["Date","2023 yil"]]},
+                   {g:"Graphic Interface",r:[["Bus","PCI-Express 3.0"],["Current Link Width","x4"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","8.0 GT/s"]]}],
       "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Single"],["Uncore Frequency","1066.4 MHz"]]},
                 {g:"Timings",r:[["DRAM Frequency","1066.4 MHz"],["CAS# Latency (CL)","15.0 clocks"],["RAS# to CAS# Delay (tRCD)","15 clocks"],["RAS# Precharge (tRP)","15 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","1T"]]}],
       "SPD":{slots:{"Slot #1":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2133 (1066 MHz)",m:"G.Skill",x:"XMP 2.0",tt:"JEDEC #: 1066 MHz CL15-15-15-36 | XMP-3600: 1800 MHz CL18-22-22-42"},"Slot #2":{t:"DDR4",s:"8 GBytes",bw:"DDR4-2133 (1066 MHz)",m:"G.Skill",x:"XMP 2.0",tt:"JEDEC #: 1066 MHz CL15-15-15-36 | XMP-3600: 1800 MHz CL18-22-22-42"},"Slot #3":null,"Slot #4":null}},
-      "Graphics":[{g:"显示设备选择",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
+      "Graphics":[{g:"Display Device Selection",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
       "About":"about"
     }};
   function grp(g){ var d=el('div','a01-gr'); d.appendChild(el('b','',g.g)); g.r.forEach(function(r){ var w=el('div','a01-rw'); w.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; w.appendChild(v); d.appendChild(w); }); return d; }
-  function report(D){ var s="CPU-Z TXT Report (o‘quv maketi)\n-------------------------------\n"; Object.keys(D.tabs).forEach(function(k){ var t=D.tabs[k]; if(Array.isArray(t)){ s+="\n["+k+"]\n"; t.forEach(function(g){ g.r.forEach(function(r){ s+=("  "+r[0]+"                          ").slice(0,28)+r[1]+"\n"; }); }); } else if(t.slots){ s+="\n[SPD]\n"; Object.keys(t.slots).forEach(function(sl){ var m=t.slots[sl]; s+="  "+sl+": "+(m?(m.t+", "+m.s+", "+m.m+", "+m.tt):"bo‘sh")+"\n"; }); } }); return s; }
+  function report(D){ var s="CPU-Z TXT Report（教学模拟）\n-------------------------------\n"; Object.keys(D.tabs).forEach(function(k){ var t=D.tabs[k]; if(Array.isArray(t)){ s+="\n["+k+"]\n"; t.forEach(function(g){ g.r.forEach(function(r){ s+=("  "+r[0]+"                          ").slice(0,28)+r[1]+"\n"; }); }); } else if(t.slots){ s+="\n[SPD]\n"; Object.keys(t.slots).forEach(function(sl){ var m=t.slots[sl]; s+="  "+sl+": "+(m?(m.t+", "+m.s+", "+m.m+", "+m.tt):"空")+"\n"; }); } }); return s; }
   function buildCZ(root,D){
     if(!root) return; root.innerHTML='';
     var w=el('div','a01-win'); w.appendChild(el('div','a01-tb','<span>'+D.title+'</span><span>— ▢ ✕</span>'));
     var tabs=el('div','a01-tabs'), body=el('div','a01-body'); w.appendChild(tabs); w.appendChild(body);
-    var ft=el('div','a01-ft','<span>CPU-Z · maket</span>'); var vb=el('button','',"Validate"); vb.type='button'; ft.appendChild(vb); w.appendChild(ft);
+    var ft=el('div','a01-ft','<span>CPU-Z · 模拟界面</span>'); var vb=el('button','',"Validate"); vb.type='button'; ft.appendChild(vb); w.appendChild(ft);
     var rep=el('pre','a01-rep'); root.appendChild(w); root.appendChild(rep);
-    vb.addEventListener('click',function(){ rep.style.display='block'; rep.textContent="Diqqat: haqiqiy CPU-Z da «Validate» ma’lumotlarni internetdagi bazaga yuboradi.\nMijoz kompyuterida buni faqat uning roziligi bilan qiling. Hisobot uchun About → Tools → Save Report dan foydalaning."; });
+    vb.addEventListener('click',function(){ rep.style.display='block'; rep.textContent="注意：真实的CPU-Z中，“Validate”会把数据发送到网上数据库。\n在客户电脑上只有经其同意才可这样做。生成报告请用About → Tools → Save Report。"; });
     function show(k){
       [].forEach.call(tabs.children,function(b){ b.classList.toggle('on',b.textContent===k); });
       body.innerHTML=''; var t=D.tabs[k];
       if(Array.isArray(t)){ t.forEach(function(g){ body.appendChild(grp(g)); }); }
       else if(t&&t.slots){
-        var s=el('div','a01-sel','<b style="color:#1F3B73">记忆槽选择 </b>'); var sel=el('select'); Object.keys(t.slots).forEach(function(n){ var o=el('option'); o.textContent=n; sel.appendChild(o); }); s.appendChild(sel); body.appendChild(s);
+        var s=el('div','a01-sel','<b style="color:#1F3B73">Memory Slot Selection </b>'); var sel=el('select'); Object.keys(t.slots).forEach(function(n){ var o=el('option'); o.textContent=n; sel.appendChild(o); }); s.appendChild(sel); body.appendChild(s);
         var box=el('div'); body.appendChild(box);
-        var upd=function(){ var m=t.slots[sel.value]; box.innerHTML=''; box.appendChild(grp({g:"Module",r:[["Type",m?m.t:""],["Module Size",m?m.s:""],["Max Bandwidth",m?m.bw:""],["Module Manuf.",m?m.m:""],["Part Number",m?"(o‘quv maketi)":""],["SPD Ext.",m?m.x:""]]})); box.appendChild(grp({g:"Timings Table",r:[["Profillar",m?m.tt:""]]})); };
+        var upd=function(){ var m=t.slots[sel.value]; box.innerHTML=''; box.appendChild(grp({g:"Module",r:[["Type",m?m.t:""],["Module Size",m?m.s:""],["Max Bandwidth",m?m.bw:""],["Module Manuf.",m?m.m:""],["Part Number",m?"（教学模拟）":""],["SPD Ext.",m?m.x:""]]})); box.appendChild(grp({g:"Timings Table",r:[["Profillar",m?m.tt:""]]})); };
         sel.addEventListener('change',upd); upd();
       } else {
-        body.appendChild(el('div','a01-gr','<b>About</b><p style="margin:6px 0">CPU-Z — CPUID kompaniyasining bepul diagnostika dasturi (cpuid.com). Haqiqiy dasturda bu yorliqda <b>Tools</b> menyusi joylashgan: <i style="font-style:normal">Save Report (.TXT)</i>, <i style="font-style:normal">Save Report (.HTML)</i>, <i style="font-style:normal">Clocks</i>, <i style="font-style:normal">Timers</i>.</p>'));
-        var b=el('button','',"工具 → 保存报告 （. TXT）"); b.type='button'; b.style.cssText='font:12px Segoe UI,sans-serif;padding:3px 10px;border:1px solid #8C8C8C;background:#E6E6E6;border-radius:3px;cursor:pointer;color:#111';
+        body.appendChild(el('div','a01-gr','<b>About</b><p style="margin:6px 0">CPU-Z是CPUID公司的免费诊断程序（cpuid.com）。真实程序中，此选项卡有<b>Tools</b>菜单：<i style="font-style:normal">Save Report (.TXT)</i>、<i style="font-style:normal">Save Report (.HTML)</i>、<i style="font-style:normal">Clocks</i>、<i style="font-style:normal">Timers</i>。</p>'));
+        var b=el('button','',"Tools → Save Report (.TXT)"); b.type='button'; b.style.cssText='font:12px Segoe UI,sans-serif;padding:3px 10px;border:1px solid #8C8C8C;background:#E6E6E6;border-radius:3px;cursor:pointer;color:#111';
         b.addEventListener('click',function(){ rep.style.display='block'; rep.textContent=report(D); }); body.appendChild(b);
       }
     }
@@ -993,29 +993,29 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   /* ---------- Maket savollari ---------- */
   function num(v){ return parseFloat(String(v).replace(',','.').replace(/[^0-9.\-]/g,'')); }
   var Q=[
-    {q:"处理器内有多少物理核心？",h:"CPU → Selection",t:'n',ok:function(v){return num(v)===6;},a:"6"},
-    {q:"有多少个线程？",h:"CPU → Threads",t:'n',ok:function(v){return num(v)===12;},a:"12"},
-    {q:"什么是处理器插座？",h:"CPU → Package",t:'s',o:["— tanlang —","AM4","LGA1700","LGA1200","AM5"],ok:function(v){return v==="LGA1700";},a:"LGA1700"},
-    {q:"如何使用L3缓存？",h:"CPU 或 缓存",t:'n',ok:function(v){return num(v)===18;},a:"18"},
-    {q:"那么乘数是什么？",h:"核心速度 ÷ 总线速度",t:'n',ok:function(v){return num(v)===40;},a:"40"},
-    {q:"哪一个是母板片？",h:"Mainboard → Southbridge",t:'s',o:["— tanlang —","Z790","B660","H610","B550"],ok:function(v){return v==="B660";},a:"B660"},
-    {q:"记忆的有效速度是多少兆米/秒？",h:"DRAM Frequency × 2",t:'n',ok:function(v){var x=num(v);return x>=3180&&x<=3200;},a:"≈ 3200"},
-    {q:"存储模块在哪个插槽里？",h:"SPD → Slot #",t:'s',o:["— tanlang —","1 va 2","2 va 4","1 va 3","3 va 4"],ok:function(v){return v==="2 va 4";},a:"2 va 4"},
-    {q:"在 XMP 配置文件中使用内存模块吗？",h:"Memory ↔ SPD",t:'s',o:["— tanlang —","是的，在XMP-3200上","不，在 JEDEC 2666 中","Yo‘q, 2133 da"],ok:function(v){return v==="是的，在XMP-3200上";},a:"是的，在XMP-3200上"}
+    {q:"处理器有几个物理核心？",h:"CPU → Selection",t:'n',ok:function(v){return num(v)===6;},a:"6"},
+    {q:"能执行多少个线程？",h:"CPU → Threads",t:'n',ok:function(v){return num(v)===12;},a:"12"},
+    {q:"处理器插座是哪种？",h:"CPU → Package",t:'s',o:["——请选择——","AM4","LGA1700","LGA1200","AM5"],ok:function(v){return v==="LGA1700";},a:"LGA1700"},
+    {q:"L3缓存是多少MB？",h:"CPU或Caches",t:'n',ok:function(v){return num(v)===18;},a:"18"},
+    {q:"当前倍频是多少？",h:"Core Speed ÷ Bus Speed",t:'n',ok:function(v){return num(v)===40;},a:"40"},
+    {q:"主板芯片组是哪款？",h:"Mainboard → Southbridge",t:'s',o:["——请选择——","Z790","B660","H610","B550"],ok:function(v){return v==="B660";},a:"B660"},
+    {q:"内存等效速率是多少MT/s？",h:"DRAM Frequency × 2",t:'n',ok:function(v){var x=num(v);return x>=3180&&x<=3200;},a:"≈ 3200"},
+    {q:"内存条插在哪些插槽？",h:"SPD → Slot #",t:'s',o:["——请选择——","1 和 2","2 va 4","1 和 3","3 和 4"],ok:function(v){return v==="2 va 4";},a:"2 va 4"},
+    {q:"内存是否按XMP配置运行？",h:"Memory ↔ SPD",t:'s',o:["——请选择——","是，运行在XMP-3200","否，运行在JEDEC 2666","不对，是 2133"],ok:function(v){return v==="是，运行在XMP-3200";},a:"是，运行在XMP-3200"}
   ];
   var qw=document.getElementById('a01-q1');
   if(qw){
     var box=qw.querySelector('.a01-qs'), fb=qw.querySelector('.a01-fb'), rows=[];
     Q.forEach(function(d,i){
-      var r=el('div','a01-q'); r.appendChild(el('div','', '<b>'+(i+1)+'.</b> '+d.q+'<small>Maslahat: '+d.h+'</small>'));
+      var r=el('div','a01-q'); r.appendChild(el('div','', '<b>'+(i+1)+'.</b> '+d.q+'<small>提示： '+d.h+'</small>'));
       var inp; if(d.t==='s'){ inp=el('select'); d.o.forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='son'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]);
     });
     qw.querySelector('.a01-chk').addEventListener('click',function(){
       var g=0, wrong=[]; rows.forEach(function(x,i){ var ok=x[2].ok(x[1].value); x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wrong.push((i+1)+'-savol: '+x[2].a); });
       fb.className='fb show '+(g===Q.length?'ok':'no');
-      fb.innerHTML=(g===Q.length?':ik-ok: Ajoyib! Barcha '+g+' 答案是正确的，你读的是CPU-Z窗口中的服务器.':':ik-xato: To‘g‘ri: <b>'+g+' / '+Q.length+'</b>. Qayta qarang: '+wrong.join('; ')+'.');
-      score('a01-q1',g,Q.length,'CPU-Z 模型问题');
+      fb.innerHTML=(g===Q.length?':ik-ok: 太棒了！全部 '+g+' 题答对——你像维修师傅一样读懂了CPU-Z窗口。':':ik-xato: 正确答案：<b>'+g+' / '+Q.length+'</b>。请重新查看： '+wrong.join('; ')+'.');
+      score('a01-q1',g,Q.length,'CPU-Z模拟界面问题');
     });
     qw.querySelector('.a01-rst').addEventListener('click',function(){ rows.forEach(function(x){ x[1].value=x[2].t==='s'?x[2].o[0]:''; x[0].classList.remove('ok','no'); }); fb.className='fb'; });
   }
@@ -1024,9 +1024,9 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   var C=[
     {q:"Multiplier = 36, Bus Speed = 100 MHz. Core Speed (MHz) = ?",a:3600,tol:5},
     {q:"Core Speed = 4700 MHz, Bus Speed = 100 MHz. Multiplier = ?",a:47,tol:0.2},
-    {q:"DDR4: DRAM Frequency = 1333 MHz. Samarali tezlik (MT/s) = ?",a:2666,tol:6},
-    {q:"DDR5: modul markirovkasi DDR5-6000. CPU-Z dagi DRAM Frequency (MHz) = ?",a:3000,tol:5},
-    {q:"Protsessorda 6 ta yadro, har biriga L2 = 1,25 MB. Jami L2 (MB, kasr bilan) = ?",a:7.5,tol:0.05}
+    {q:"DDR4：DRAM Frequency = 1333 MHz。等效速率（MT/s）= ？",a:2666,tol:6},
+    {q:"DDR5：内存条标注为 DDR5-6000。CPU-Z 中的 DRAM Frequency（MHz）= ?",a:3000,tol:5},
+    {q:"处理器有6个核心，每个L2 = 1.25 MB。L2总量（MB，含小数）= ？",a:7.5,tol:0.05}
   ];
   var cw=document.getElementById('a01-calc');
   if(cw){
@@ -1035,13 +1035,13 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
     cw.querySelector('.a01-cchk').addEventListener('click',function(){
       var g=0; cr.forEach(function(x){ var v=num(x[1].value); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
       cfb.className='fb show '+(g===C.length?'ok':'no');
-      cfb.innerHTML=g===C.length?':ik-ok: Hammasi to‘g‘ri! Formulalar: Core Speed = Multiplier × Bus; DDR samarali tezligi = DRAM Frequency × 2.':':ik-xato: To‘g‘ri: '+g+' / '+C.length+'. Eslatma: DDR uchun ×2 (yoki ÷2), L2 — har bir yadroga alohida, jami = yadrolar × hajm.';
-      score('a01-calc',g,C.length,'Chastota hisob-kitobi');
+      cfb.innerHTML=g===C.length?':ik-ok: 全部正确！公式：Core Speed = Multiplier × Bus；DDR等效速率 = DRAM Frequency × 2。':':ik-xato: 正确答案： '+g+' / '+C.length+'。提示：DDR要×2（或÷2）；L2每个核心独立，总量 = 核心数 × 单核容量。';
+      score('a01-calc',g,C.length,'频率计算');
     });
   }
 
   /* ---------- 6-topshiriq: texnik pasport ---------- */
-  var F=[["cpu","Protsessor (Name)","例如一个英特尔核心i5-12400"],["sok","Soket (Package)","masalan, LGA1700"],["yo","Yadro / oqim","masalan, 6 / 12"],["mb","主板 （模型）","例如PRIME B660M-A D4"],["ch","Chipset (Southbridge)","masalan, B660"],["bd","BIOS 日期","masalan, 2023"],["rt","RAM turi","DDR4"],["rs","存储器容量 （GB）","16"],["rf","DRAM频率 （MHz）","1596"],["rx","模块功能 （SPD，MT/s）","3200"],["kn","Kanal (Channel #)","Dual"],["sl","Band slotlar","2, 4"],["gp","Videokarta","例如RTX 3060或英特尔UHD"],["lw","PCIe 宽度 （当前 / 最大）","x16 / x16"]];
+  var F=[["cpu","处理器（Name）","例如：Intel Core i5-12400"],["sok","插座（Package）","例如 LGA1700"],["yo","核心 / 线程","例如 6 / 12"],["mb","主板（Model）","例如：PRIME B660M-A D4"],["ch","Chipset (Southbridge)","例如 B660"],["bd","BIOS 日期","例如 2023"],["rt","内存类型","DDR4"],["rs","内存容量（GB）","16"],["rf","DRAM Frequency（MHz）","1596"],["rx","内存条支持速率（SPD，MT/s）","3200"],["kn","通道（Channel #）","Dual"],["sl","已占用插槽","2, 4"],["gp","显卡","例如：RTX 3060或Intel UHD"],["lw","PCIe带宽（Current / Max）","x16 / x16"]];
   var pw=document.getElementById('a01-pas');
   if(pw){
     var pg=pw.querySelector('.a01-pg'), out=pw.querySelector('.a01-pout'), I={};
@@ -1052,30 +1052,30 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
       var v=function(k){ return (I[k].value||'—').trim()||'—'; };
       var s="TEXNIK PASPORT\n==============\n";
       F.forEach(function(f){ s+=(f[1]+":                                   ").slice(0,32)+v(f[0])+"\n"; });
-      s+="\nAVTOMATIK TAHLIL\n----------------\n";
+      s+="\n自动分析\n----------------\n";
       var rf=num(I.rf.value), rx=num(I.rx.value), n=0;
-      if(!isNaN(rf)&&!isNaN(rx)&&rx>0){ var eff=Math.round(rf*2); if(eff<rx*0.95){ s+="[!] Xotira "+eff+" 它可以在 MT/s 上运行， "+rx+" MT/s. XMP/EXPO profilini yoqish tavsiya etiladi.\n"; n++; } else s+="[ok] Xotira o‘z imkoniyatida ishlayapti ("+eff+" MT/s).\n"; } else s+="[?] Xotira chastotasi tahlili uchun DRAM Frequency va SPD qiymatini kiriting.\n";
+      if(!isNaN(rf)&&!isNaN(rx)&&rx>0){ var eff=Math.round(rf*2); if(eff<rx*0.95){ s+="[!] 内存 "+eff+" MT/s运行，而其能力为 "+rx+" MT/s。建议启用XMP/EXPO配置文件。\n"; n++; } else s+="[ok] Xotira o‘z imkoniyatida ishlayapti ("+eff+" MT/s).\n"; } else s+="[?] Xotira chastotasi tahlili uchun DRAM Frequency va SPD qiymatini kiriting.\n";
       var sl=(I.sl.value.match(/\d/g)||[]).length;
-      if(I.kn.value==='Single'&&sl>=2){ s+="[!] "+sl+" ta modul bor, lekin rejim Single. Modullarni qo‘llanmadagi juft slotlarga (odatda A2 va B2) ko‘chiring.\n"; n++; }
+      if(I.kn.value==='Single'&&sl>=2){ s+="[!] "+sl+" 条内存，但处于Single模式。请按手册把内存条移到配对插槽（通常为A2和B2）。\n"; n++; }
       else if(I.kn.value==='Single'&&sl===1){ s+="[i] Bitta modul — Single rejim tabiiy. Ikkinchi bir xil modul qo‘shilsa, Dual rejim o‘tkazuvchanlikni oshiradi.\n"; }
       else if(I.kn.value==='Dual') s+="[ok] Ikki kanalli rejim.\n";
       var lw=(I.lw.value.match(/x\s*(\d+)/gi)||[]).map(function(x){return parseInt(x.replace(/\D/g,''),10);});
-      if(lw.length===2){ if(lw[0]<lw[1]){ s+="[!] Videokarta x"+lw[0]+" 运行在 （x"+lw[1]+"). Kartani yuqori (CPU ga ulangan) x16 slotga ko‘chirish va kontaktlarni tekshirish kerak.\n"; n++; } else s+="[ok] PCIe kengligi to‘liq (x"+lw[0]+").\n"; }
-      s+="\nXulosa: "+(n?n+" 发现了缺陷，请在报告中提出建议.":"没有发现严重缺陷 （根据输入数据）.")+"\n";
+      if(lw.length===2){ if(lw[0]<lw[1]){ s+="[!] 显卡 x"+lw[0]+" 为当前值（最高支持x"+lw[1]+"）。应将显卡移到上方的x16插槽（直连CPU）并检查金手指。\n"; n++; } else s+="[ok] PCIe kengligi to‘liq (x"+lw[0]+").\n"; }
+      s+="\nXulosa: "+(n?n+" 处问题——请在报告中给出建议。":"未发现严重问题（依据所填数据）。")+"\n";
       out.textContent=s;
     });
-    pw.querySelector('.a01-pcp').addEventListener('click',function(){ var t=out.textContent; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('Pasport nusxalandi'); },function(){ if(window.KG) KG.toast('浏览器拒绝复制 手动选择'); }); }catch(e){} });
+    pw.querySelector('.a01-pcp').addEventListener('click',function(){ var t=out.textContent; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('档案已复制'); },function(){ if(window.KG) KG.toast('浏览器不允许复制——请手动选中文本'); }); }catch(e){} });
   }
 
   /* ---------- Boss ---------- */
   var B=[
-    {t:"存储器使用标准的 2133 MT/s ，而不是 XMP-3600 （打开 XMP）",ok:true},
-    {t:"两个模块在一个频道槽中",ok:true},
-    {t:"视频卡在x4模式 （底部插槽） 而不是x16",ok:true},
-    {t:"处理器内核少于公布的",ok:false},
-    {t:"L3缓存 32 MB 对于这个处理器来说太少",ok:false},
-    {t:"Bus Speed 99.77 MHz — 100 MHz emas, shina nosoz",ok:false},
-    {t:"Current Link Speed 2.5 GT/s — videokarta buzilgan",ok:false}
+    {t:"内存以标准2133 MT/s运行，而非XMP-3600（XMP未开启）",ok:true},
+    {t:"两条内存插在同一通道——Single模式",ok:true},
+    {t:"显卡以x4而非x16模式运行（插在下方插槽）",ok:true},
+    {t:"处理器核心数少于标称",ok:false},
+    {t:"L3缓存32 MB——对这款处理器来说太小",ok:false},
+    {t:"Bus Speed为99.77 MHz而非100 MHz——总线故障",ok:false},
+    {t:"Current Link Speed为2.5 GT/s——显卡损坏",ok:false}
   ];
   var bw=document.getElementById('a01-boss');
   if(bw){
@@ -1084,8 +1084,8 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
     bw.querySelector('.a01-bchk').addEventListener('click',function(){
       var g=0; cb.forEach(function(x){ var ok=x[1].checked===x[2].ok; x[0].classList.toggle('ok',ok&&x[2].ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
       bfb.className='fb show '+(g===B.length?'ok':'no');
-      bfb.innerHTML=g===B.length?':ik-kubok: Tashxis aniq! Uchala nosozlik: <b>1)</b> BIOS da XMP/DOCP ni yoqish; <b>2)</b> modullarni A2 va B2 slotlarga (ona plata qo‘llanmasi bo‘yicha) ko‘chirish; <b>3)</b> videokartani yuqori PCIe x16 slotga o‘rnatish. Bus Speed’ning 99.77 bo‘lishi va idle’da past Link Speed — normal.':':ik-xato: '+g+' / '+B.length+' 正确的评价. 再次比较内存SPD，SPD上的插槽号码和主板 → 图形接口. 不要将正常值视为故障.';
-      score('a01-boss',g,B.length,'主管： 缓慢计算机的诊断');
+      bfb.innerHTML=g===B.length?':ik-kubok: 诊断准确！三个问题：<b>1)</b> 在BIOS中启用XMP/DOCP；<b>2)</b> 按主板手册把内存移到A2和B2槽；<b>3)</b> 把显卡装到上方的PCIe x16插槽。Bus Speed为99.77、空闲时Link Speed较低都属正常。':':ik-xato: '+g+' / '+B.length+' 项判断正确。请再次对照Memory与SPD、SPD中的插槽号以及Mainboard → Graphic Interface。不要把正常值标记为故障。';
+      score('a01-boss',g,B.length,'终极挑战：诊断卡顿电脑');
     });
   }
 })();
@@ -1095,11 +1095,11 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在CPU-Z中，核心速度为4400 MHz，总速为100 MHz. 乘数是多少？","o":["44","4,4","440","22"],"a":0,"e":"Core Speed = Multiplier × Bus Speed → 4400 / 100 = 44."},
-   {"q":"存储标签上的频道#：单，SPD中的插槽1和插槽2. 最可能的原因？","o":["模块被插入一个频道槽","Protsessor nosoz","旧的显卡驱动程序","错误的BIOS日期"],"a":0,"e":"在许多主板上，Slot 1和Slot 2属于一个频道.对于偶数，通常建议使用A2和B2 （2和4）."},
-   {"q":"哪个标签是内存模块的 XMP 配置文件？","o":["SPD","Memory","CPU","Graphics"],"a":0,"e":"SPD → 时间表： JEDEC 和 XMP/EXPO 的配置文件."},
-   {"q":"如何保存CPU-Z的结果，而不会将客户端数据发送到互联网？","o":["关于 → 工具 → 保存报告 （.TXT/.HTML）","Validate tugmasi","Bench → Submit","只需将屏幕拍摄到手机上"],"a":0,"e":"Save Report fayl yaratadi; Validate esa ma’lumotni onlayn bazaga yuboradi."},
-   {"q":"在 PowerShell 中，哪个属性可以显示当前内存速度？","o":["ConfiguredClockSpeed","Capacity","BankLabel","MaxClockSpeed"],"a":0,"e":"Win32_PhysicalMemory： Speed 模块支持， ConfiguredClockSpeed 是当前的设置."}]
+  [{"q":"CPU-Z中Core Speed为4400 MHz，Bus Speed为100 MHz。Multiplier是多少？","o":["44","4,4","440","22"],"a":0,"e":"Core Speed = Multiplier × Bus Speed → 4400 / 100 = 44."},
+   {"q":"Memory选项卡显示“Channel #: Single”，SPD中Slot #1和Slot #2被占用。最可能的原因是？","o":["内存条插在同一通道的插槽中","处理器故障","显卡驱动版本过旧","BIOS日期不正确"],"a":0,"e":"很多主板的1、2号插槽属于同一通道。成对安装时一般推荐A2和B2（即2、4号槽）。"},
+   {"q":"哪个选项卡显示内存条的XMP配置文件？","o":["SPD","Memory","CPU","Graphics"],"a":0,"e":"SPD → Timings Table：JEDEC和XMP/EXPO配置文件。"},
+   {"q":"如何正确保存CPU-Z结果而不把客户数据发送到网上？","o":["About → Tools → Save Report (.TXT/.HTML)","Validate 按钮","Bench → Submit","用手机拍下屏幕就够了"],"a":0,"e":"Save Report生成本地文件，而Validate会把数据发送到在线数据库。"},
+   {"q":"PowerShell中哪个属性显示当前配置的内存速度？","o":["ConfiguredClockSpeed","Capacity","BankLabel","MaxClockSpeed"],"a":0,"e":"Win32_PhysicalMemory：Speed是内存条能力，ConfiguredClockSpeed是当前设置。"}]
   </script></div>
 </section>
 
@@ -1122,18 +1122,18 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“CPU-Z 软件与处理器参数的确定”</b>（2 学时）。按照你的题号开展研究：准备 CPU-Z 截图、技术档案和 1 页分析结论。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["家庭计算机或笔记本电脑：完整的技术护照 （CPU，主板，内存，SPD，图形） 和XMP内存状态的结论.",
-   "通过 CPU-Z 来比较两种不同的计算机处理器 （例如，办公室和家庭）：套接头，核心/流量，缓存，进程，TDP.",
-   "CPU-Z → Bench yorlig‘ida Single Thread va Multi Thread natijalarini o‘lchang; nima uchun ko‘p oqimli natija yadrolar sonidan kamroq marta katta ekanini tushuntiring.",
-   "Bo‘sh turgan va yuklama ostidagi (Bench → Stress CPU) Core Speed, Multiplier va Core Voltage qiymatlarini 1 daqiqa davomida kuzating; jadval va xulosa.",
-   "Noutbukni elektr tarmog‘idan uzib (batareyada) va ulab CPU-Z dagi chastotalarni solishtiring; Windows energiya rejimi ta’sirini tushuntiring.",
-   "SPD yorlig‘i bo‘yicha xotira modullaringizning JEDEC va XMP/EXPO profillari jadvalini tuzing; taymingilar (CL-tRCD-tRP-tRAS) ma’nosini yozing.",
-   "Ona platangiz modelini aniqlab, ishlab chiqaruvchi saytidan qo‘llab-quvvatlanadigan protsessorlar ro‘yxati (CPU Support List) va eng so‘nggi BIOS sanasini toping; o‘zingizdagi BIOS bilan solishtiring.",
-   "在 PowerShell 中获取 Win32_Processor，Win32_BaseBoard，Win32_BIOS，Win32_PhysicalMemory 的结果并创建一个 CPU-Z 对比表 （至少 8 个参数）.",
-   "Intel va AMD protsessorli ikki kompyuterning CPU yorlig‘idagi Instructions qatorini solishtiring; umumiy va farqli buyruqlar to‘plamlarini izohlang.",
-   "在计算机室中，对五台电脑 （CPU，RAM容量和模式，显卡） 进行简短的库存表并确定最脆弱的电脑.",
-   "Mainboard → Graphic Interface qiymatlarini bo‘sh turganda va 3D yuklama (o‘yin yoki GPU testi) paytida yozib oling; Link Speed o‘zgarishini tushuntiring.",
-   "Telefon uchun CPU-Z (Android) ilovasi bilan smartfoningiz SoC, yadrolar va xotira ma’lumotlarini aniqlang; shaxsiy kompyuter bilan farqlarini yozing."]
+  ["家用电脑或笔记本：完整技术档案（CPU、Mainboard、Memory、SPD、Graphics）及内存XMP状态结论。",
+   "用CPU-Z比较两台电脑（如教研室和家里）的处理器：插座、核心/线程、缓存、制程、TDP。",
+   "在CPU-Z → Bench选项卡测量Single Thread和Multi Thread成绩；解释为什么多线程成绩的倍数小于核心数。",
+   "分别在空闲和负载（Bench → Stress CPU）下观察Core Speed、Multiplier和Core Voltage 1分钟；列表并总结。",
+   "比较笔记本拔掉电源（电池供电）和接通电源时CPU-Z中的频率；解释Windows电源模式的影响。",
+   "根据SPD选项卡列出你的内存的JEDEC和XMP/EXPO配置表；说明时序（CL-tRCD-tRP-tRAS）的含义。",
+   "确定你的主板型号，在厂商网站查找支持的处理器列表（CPU Support List）和最新BIOS日期；与自己的BIOS比较。",
+   "在PowerShell中获取Win32_Processor、Win32_BaseBoard、Win32_BIOS、Win32_PhysicalMemory结果，并与CPU-Z列表对比（至少8个参数）。",
+   "比较Intel和AMD两台电脑CPU选项卡的Instructions一行；说明相同与不同的指令集。",
+   "为教研室机房的5台电脑做简短清单（CPU、内存容量和模式、显卡），找出最弱的一台。",
+   "记录空闲和3D负载（游戏或GPU测试）时Mainboard → Graphic Interface的值；解释Link Speed的变化。",
+   "用手机版CPU-Z（Android）查看手机的SoC、核心和内存信息；写出与个人电脑的区别。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1331,7 +1331,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1345,7 +1345,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1354,7 +1354,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1366,7 +1366,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1477,7 +1477,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

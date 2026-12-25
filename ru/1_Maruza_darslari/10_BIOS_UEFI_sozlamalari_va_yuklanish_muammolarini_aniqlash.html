@@ -651,15 +651,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"BIOS (Basic Input/Output System)","d":"Программа (прошивка), хранящаяся во флеш-памяти материнской платы и запускающаяся первой при включении компьютера. Классический BIOS появился в 1980-х годах."},
-   {"t":"UEFI (Unified Extensible Firmware Interface)","d":"Современный стандарт прошивки, пришедший на смену BIOS: диски GPT, Secure Boot, графический интерфейс, более быстрая загрузка."},
-   {"t":"Firmware","d":"Программа, «зашитая» в устройство: она есть у материнской платы, SSD, принтера, роутера — у всех."},
+   {"t":"Унифицированный расширяемый интерфейс прошивки (UEFI, Unified Extensible Firmware Interface)","d":"Современный стандарт прошивки, пришедший на смену BIOS: диски GPT, Secure Boot, графический интерфейс, более быстрая загрузка."},
+   {"t":"Прошивка","d":"Программа, «зашитая» в устройство: она есть у материнской платы, SSD, принтера, роутера — у всех."},
    {"t":"CMOS и батарейка RTC","d":"Батарейка-«таблетка» на материнской плате (обычно CR2032): сохраняет часы и некоторые настройки, даже когда компьютер выключен."},
    {"t":"POST","d":"Power-On Self-Test — самотестирование при включении: процессор, память, видеокарта, клавиатура."},
    {"t":"Порядок загрузки (boot order)","d":"Последовательность устройств, в которой прошивка ищет загрузчик: диск, флешка, сеть."},
    {"t":"MBR и GPT","d":"Схемы разбиения диска на разделы. MBR — старая (до 2 ТиБ при секторах по 512 байт, 4 основных раздела), GPT — современная, работает с UEFI."},
-   {"t":"ESP (EFI System Partition)","d":"Небольшой раздел FAT32 на GPT-диске: здесь хранятся загрузчики UEFI (файлы .efi)."},
+   {"t":"Системный раздел EFI (ESP, EFI System Partition)","d":"Небольшой раздел FAT32 на GPT-диске: здесь хранятся загрузчики UEFI (файлы .efi)."},
    {"t":"Secure Boot","d":"Функция UEFI: запускает только загрузчики, подписанные доверенным ключом, — защита от вредоносных программ на этапе загрузки."},
-   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni xavfsiz saqlovchi modul (alohida chip yoki protsessor ichida: AMD fTPM, Intel PTT). Windows 11 uchun TPM 2.0 talab qilinadi."}
+   {"t":"TPM (Trusted Platform Module)","d":"Модуль безопасного хранения криптографических ключей (отдельный чип или внутри процессора: AMD fTPM, Intel PTT). Для Windows 11 требуется TPM 2.0."}
   ]
   </script></div>
 </section>
@@ -702,10 +702,10 @@ Secure Boot State .............. On
 C:\&gt; shutdown /r /fw /t 0</div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 10.1"><script type="application/json">
-  [{"s":"Код BIOS/UEFI хранится на жёстком диске.","a":false,"e":"Ona platadagi SPI flesh-mikrosxemada; disk bo‘lmasa ham BIOS ishlaydi."},
+  [{"s":"Код BIOS/UEFI хранится на жёстком диске.","a":false,"e":"В SPI флеш-микросхеме на материнской плате; BIOS работает даже без диска."},
    {"s":"Если батарейка на материнской плате села, дата и время могут сбрасываться при каждом включении.","a":true,"e":"Батарейка питает RTC и, на старых платах, настройки CMOS."},
-   {"s":"Диск со схемой MBR не может полностью использовать объём более 2 ТиБ при секторах по 512 байт.","a":true,"e":"MBR 32 bitli sektor manzillaridan foydalanadi: 2³² × 512 bayt = 2 TiB."},
-   {"s":"Windows 11 ni rasmiy talablar bo‘yicha o‘rnatish uchun TPM 2.0 kerak.","a":true,"e":"UEFI, Secure Boot qo‘llashi va TPM 2.0 — rasmiy talablar."}]
+   {"s":"Диск со схемой MBR не может полностью использовать объём более 2 ТиБ при секторах по 512 байт.","a":true,"e":"MBR использует 32-битные адреса секторов: 2³² × 512 байт = 2 ТиБ."},
+   {"s":"Для установки Windows 11 по официальным требованиям нужен TPM 2.0.","a":true,"e":"UEFI с поддержкой Secure Boot и TPM 2.0 — официальные требования."}]
   </script></div>
 </section>
 
@@ -764,14 +764,14 @@ C:\&gt; shutdown /r /fw /t 0</div>
     var D0={boot:['win','hdd','usb','pxe'],csm:1,sb:0,tpm:0,xmp:0,vt:0,sata:'AHCI',fast:1};
     var S=JSON.parse(JSON.stringify(D0)), saved=JSON.parse(JSON.stringify(D0)), tab='Main', mis=0, done={};
     var BN={win:'Windows Boot Manager (NVMe SSD)',hdd:'SATA HDD (диск с данными)',usb:'UEFI: USB Flash 16GB',pxe:'Network PXE (по сети)'};
-    var M=[{t:'1. Fleshkadan o‘rnatish',d:'Чтобы загрузиться с установочной флешки Windows, поставьте её первой в порядке загрузки.',ok:function(s){return s.boot[0]==='usb';}},
-           {t:'2. Windows 11 talablari',d:'Чистый режим UEFI (CSM выключен), Secure Boot и TPM включены.',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
-           {t:'3. Xotira tezligi',d:'Модули DDR5-6000 работают на 4800 MT/s. Включите паспортную скорость.',ok:function(s){return s.xmp===1;}},
-           {t:'4. Virtual mashinalar',d:'VirtualBox пишет «VT-x/AMD-V отключена». Включите виртуализацию.',ok:function(s){return s.vt===1;}}];
+    var M=[{t:'1. Установка с флешки',d:'Чтобы загрузиться с установочной флешки Windows, поставьте её первой в порядке загрузки.',ok:function(s){return s.boot[0]==='usb';}},
+           {t:'2. Требования Windows 11',d:'Чистый режим UEFI (CSM выключен), Secure Boot и TPM включены.',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
+           {t:'3. Скорость памяти',d:'Модули DDR5-6000 работают на 4800 MT/s. Включите паспортную скорость.',ok:function(s){return s.xmp===1;}},
+           {t:'4. Виртуальные машины',d:'VirtualBox пишет «VT-x/AMD-V отключена». Включите виртуализацию.',ok:function(s){return s.vt===1;}}];
     var TABS=['Main','Advanced','Ai Tweaker','Boot','Security','Save & Exit'];
     var ms=w.querySelector('.m10-ms'), tb=w.querySelector('.m10-tabs'), body=w.querySelector('.m10-body'), res=w.querySelector('.m10-res');
     function drawM(){ms.innerHTML=M.map(function(m,i){return '<button type="button" class="m10-m'+(i===mis?' on':'')+(done[i]?' done':'')+'" data-i="'+i+'"><b>'+(done[i]?'✓ ':'')+m.t+'</b>'+m.d+'</button>';}).join('');
-      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Topshiriq: '+M[mis].d;});});}
+      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Задание: '+M[mis].d;});});}
     function drawT(){tb.innerHTML=TABS.map(function(t){return '<button type="button" class="'+(t===tab?'on':'')+'">'+t+'</button>';}).join('');
       tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tab=b.textContent;drawT();drawB();});});}
     function row(l,v,k){return '<div class="m10-row"><span>'+l+'</span>'+(k?'<button type="button" class="m10-val" data-k="'+k+'">'+v+'</button>':'<b>'+v+'</b>')+'</div>';}
@@ -789,32 +789,32 @@ C:\&gt; shutdown /r /fw /t 0</div>
       body.querySelectorAll('[data-u]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-u');if(i>0){var t=S.boot[i];S.boot[i]=S.boot[i-1];S.boot[i-1]=t;drawB();}});});
       body.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-d');if(i<3){var t=S.boot[i];S.boot[i]=S.boot[i+1];S.boot[i+1]=t;drawB();}});});
       var sv=body.querySelector('.m10-save'); if(sv) sv.addEventListener('click',save);
-      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: O‘zgarishlar bekor qilindi.';drawB();});
-      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Optimal standart sozlamalar yuklandi (hali saqlanmadi). Diqqat: haqiqiy kompyuterda bu XMP, yuklanish tartibi va boshqa qo‘lda sozlangan narsalarni ham qaytaradi.';drawB();});
+      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: Изменения отменены.';drawB();});
+      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Загружены оптимальные настройки по умолчанию (ещё не сохранены). Внимание: на реальном компьютере это также сбросит XMP, порядок загрузки и другие ручные настройки.';drawB();});
     }
     function tog(k){
-      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot yoqilmaydi: CSM (Legacy moslik) yoqilgan. Avval Boot bo‘limida CSM ni o‘chiring — Secure Boot faqat sof UEFI rejimida ishlaydi.';return;} S.sb=S.sb?0:1; }
-      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: CSM yoqilgani uchun Secure Boot avtomatik o‘chirildi.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM o‘chirildi. Eslatma: agar Windows eski MBR diskda Legacy rejimda o‘rnatilgan bo‘lsa, endi u yuklanmaydi — avval diskni GPT ga o‘tkazish kerak (mbr2gpt). Bu simulyatorda Windows GPT diskda.'; }
-      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA rejimi RAID ga o‘zgardi. Agar Windows AHCI da o‘rnatilgan bo‘lsa, saqlagandan keyin <b>INACCESSIBLE_BOOT_DEVICE</b> ko‘k ekrani chiqishi mumkin — kerakli drayver yuklanmaydi.':'Режим SATA возвращён на AHCI.'; }
+      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot не включается: включён CSM (совместимость с Legacy). Сначала отключите CSM в разделе Boot — Secure Boot работает только в чистом режиме UEFI.';return;} S.sb=S.sb?0:1; }
+      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: Из-за включения CSM режим Secure Boot отключён автоматически.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM отключён. Примечание: если Windows установлена в режиме Legacy на старом MBR-диске, теперь она не загрузится — сначала переведите диск в GPT (mbr2gpt). В этом симуляторе Windows на GPT-диске.'; }
+      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: Режим SATA изменён на RAID. Если Windows установлена в AHCI, после сохранения может появиться синий экран <b>INACCESSIBLE_BOOT_DEVICE</b> — нужный драйвер не загрузится.':'Режим SATA возвращён на AHCI.'; }
       else S[k]=S[k]?0:1;
       drawB();
     }
     function diff(){var d=[];['csm','sb','tpm','xmp','vt','fast','sata'].forEach(function(k){if(S[k]!==saved[k])d.push(k);});if(S.boot.join()!==saved.boot.join())d.push('boot');return d;}
     function save(){
       var d=diff(); saved=JSON.parse(JSON.stringify(S));
-      var msg=':ik-saqlash: Saqlandi, qayta yuklanmoqda… ('+d.length+' ta o‘zgarish)<br>';
+      var msg=':ik-saqlash: Сохранено, перезагрузка… ('+d.length+' изм.)<br>';
       M.forEach(function(m,i){if(m.ok(S))done[i]=1;});
-      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — bajarildi!';
+      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — выполнено!';
       else msg+=':ik-xato: <b>'+M[mis].t+'</b> — ещё не выполнено. Перечитайте условие задания.';
-      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Yuklanish: Windows logosi → INACCESSIBLE_BOOT_DEVICE. SATA ni AHCI ga qaytaring!';
-      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: Kompyuter avval tarmoqdan yuklanishga urinadi («PXE-E61…») — sekin yuklanish.';
-      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: Birinchi qurilma — ma’lumotlar diski, unda yuklovchi yo‘q: firmware keyingisiga o‘tadi yoki «Reboot and Select proper Boot device» deydi.';
-      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Fleshkadan yuklanish boshlandi: «Press any key to boot from USB…». O‘rnatib bo‘lgach, tartibni qaytarishni yoki fleshkani sug‘urishni unutmang!';
-      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: Barcha 4 topshiriq bajarildi — siz UEFI ustasisiz!';
+      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Загрузка: логотип Windows → INACCESSIBLE_BOOT_DEVICE. Верните SATA в AHCI!';
+      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: Компьютер сначала пытается загрузиться по сети («PXE-E61…») — медленная загрузка.';
+      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: Первое устройство — диск с данными без загрузчика: микропрограмма переходит к следующему или пишет «Reboot and Select proper Boot device».';
+      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Началась загрузка с флешки: «Press any key to boot from USB…». После установки не забудьте вернуть порядок загрузки или вынуть флешку!';
+      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: Все 4 задания выполнены — вы мастер UEFI!';
       res.innerHTML=msg; drawM(); drawB();
     }
     function tick(){var d=new Date(),t=d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU').slice(0,5);var a=w.querySelector('.m10-clock');if(a)a.textContent=t;var b=w.querySelector('.m10-clock2');if(b)b.textContent=t;}
-    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Topshiriq: '+M[0].d;
+    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Задание: '+M[0].d;
   })();
   </script>
 
@@ -885,25 +885,25 @@ C:\&gt; shutdown /r /fw /t 0</div>
   <script>
   (function(){
     var w=document.getElementById('m10-flow'); if(!w) return;
-    var ST=[['Quvvat','PSU, tugma'],['POST','CPU, RAM, GPU'],['Firmware','qurilma tanlash'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Kirish','profil, xizmatlar']];
+    var ST=[['Питание','PSU, кнопка'],['POST','CPU, RAM, GPU'],['Firmware','выбор устройства'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Введение','профиль, службы']];
     var P=[{s:'При нажатии кнопки ничего не происходит — ни света, ни вентилятора',k:0,c:['Розетка, удлинитель и выключатель на задней стенке блока питания','24-контактный разъём и подключение PWR_SW передней панели','Тест блока питания скрепкой или тестер БП (лекция 7)']},
-           {s:'Ventilyatorlar aylanadi, ekran qora; signal kodlari yoki Debug LED (CPU/DRAM/VGA) yonib turadi',k:1,c:['Узнайте значение сигнала или светодиода в руководстве к плате','DRAM — modullarni qayta o‘rnating, bittadan sinang; VGA — videokarta va monitor kabeli','CPU — EPS12V kabeli; yangi protsessor bo‘lsa — BIOS versiyasi','Если недавно меняли XMP/напряжение — очистите CMOS']},
+           {s:'Вентиляторы крутятся, экран чёрный; звучат сигналы или горит Debug LED (CPU/DRAM/VGA)',k:1,c:['Узнайте значение сигнала или светодиода в руководстве к плате','DRAM — переустановите модули, проверяйте по одному; VGA — видеокарта и кабель монитора','CPU — кабель EPS12V; если процессор новый — версия BIOS','Если недавно меняли XMP/напряжение — очистите CMOS']},
            {s:'«CMOS checksum error», дата и время каждый раз возвращаются к прежним значениям',k:1,c:['Батарейка материнской платы (обычно CR2032) села — замените','Затем заново установите дату, время и нужные настройки','Если проблема остаётся — очистите CMOS и загрузите оптимальные настройки по умолчанию']},
-           {s:'«Reboot and Select proper Boot device» или «No bootable device»',k:2,c:['UEFI da disk umuman ko‘rinayaptimi? Ko‘rinmasa — kabel, M.2 o‘rnatilishi, disk nosozligi (6-ma’ruza)','Стоит ли нужный диск (Windows Boot Manager) первым в порядке загрузки?','Соответствуют ли режимы CSM/Legacy и UEFI режиму ОС на диске (MBR — Legacy, GPT — UEFI)?','Если подключена флешка, она иногда остаётся первой — попробуйте вытащить её']},
-           {s:'«Secure Boot Violation» или «Invalid signature detected»',k:2,c:['Запускаемый загрузчик не подписан или отсутствует в базе ключей','Используйте подписанное установочное средство из надёжного источника','Zarurat bo‘lsa va xavfsiz ekaniga ishonch bo‘lsa — Secure Boot ni vaqtincha o‘chirish; keyin qayta yoqish','Если ключи повреждены — восстановите ключи по умолчанию в разделе Security']},
-           {s:'«BOOTMGR is missing», «An operating system wasn’t found» или ошибка BCD (0xc000000f)',k:3,c:['Загрузитесь с установочной флешки Windows, «Восстановление компьютера» → Startup Repair','Командная строка: bootrec /scanos, bootrec /rebuildbcd','UEFI da ESP ni qayta yaratish: bcdboot C:\\Windows /f UEFI','В Legacy: bootrec /fixmbr и /fixboot']},
-           {s:'Синий экран INACCESSIBLE_BOOT_DEVICE после логотипа Windows',k:4,c:['Не меняли ли недавно режим SATA (AHCI ↔ RAID) в UEFI? Верните обратно','Проблема с драйвером дискового контроллера или обновлением — Safe Mode, точка восстановления системы','Diskning S.M.A.R.T. holatini tekshiring']},
-           {s:'Бесконечный цикл «Automatic Repair» / «Preparing Automatic Repair»',k:4,c:['Дополнительные параметры → Startup Repair, затем Safe Mode','Удалите последнее обновление или драйвер, точка восстановления системы','Buyruqlar satri: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','Проверьте состояние диска (лекция 6)']},
+           {s:'«Reboot and Select proper Boot device» или «No bootable device»',k:2,c:['Виден ли диск в UEFI вообще? Если нет — кабель, установка M.2, неисправность диска (лекция 6)','Стоит ли нужный диск (Windows Boot Manager) первым в порядке загрузки?','Соответствуют ли режимы CSM/Legacy и UEFI режиму ОС на диске (MBR — Legacy, GPT — UEFI)?','Если подключена флешка, она иногда остаётся первой — попробуйте вытащить её']},
+           {s:'«Secure Boot Violation» или «Invalid signature detected»',k:2,c:['Запускаемый загрузчик не подписан или отсутствует в базе ключей','Используйте подписанное установочное средство из надёжного источника','При необходимости и уверенности в безопасности временно отключите Secure Boot; потом включите снова','Если ключи повреждены — восстановите ключи по умолчанию в разделе Security']},
+           {s:'«BOOTMGR is missing», «An operating system wasn’t found» или ошибка BCD (0xc000000f)',k:3,c:['Загрузитесь с установочной флешки Windows, «Восстановление компьютера» → Startup Repair','Командная строка: bootrec /scanos, bootrec /rebuildbcd','Заново создайте ESP в UEFI: bcdboot C:\\Windows /f UEFI','В Legacy: bootrec /fixmbr и /fixboot']},
+           {s:'Синий экран INACCESSIBLE_BOOT_DEVICE после логотипа Windows',k:4,c:['Не меняли ли недавно режим SATA (AHCI ↔ RAID) в UEFI? Верните обратно','Проблема с драйвером дискового контроллера или обновлением — Safe Mode, точка восстановления системы','Проверьте состояние S.M.A.R.T. диска']},
+           {s:'Бесконечный цикл «Automatic Repair» / «Preparing Automatic Repair»',k:4,c:['Дополнительные параметры → Startup Repair, затем Safe Mode','Удалите последнее обновление или драйвер, точка восстановления системы','Командная строка: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','Проверьте состояние диска (лекция 6)']},
            {s:'Windows загружается, но после входа — чёрный экран или ошибка профиля',k:5,c:['Это не проблема прошивки — это уровень ОС (лекции 11 и 12)','Safe Mode, переустановка видеодрайвера, новый профиль пользователя','Проверка на вредоносные программы (лабораторная работа 16)']}];
     var sel=w.querySelector('.m10-sel'), ch=w.querySelector('.m10-ch'), o=w.querySelector('.m10-o');
-    sel.innerHTML='<option value="">— belgini tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
+    sel.innerHTML='<option value="">— выберите признак —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
     ch.innerHTML=ST.map(function(s,i){return '<div class="m10-st"><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'</div>';}).join('');
     function f(){
       var v=sel.value, sts=ch.querySelectorAll('.m10-st');
       if(v===''){sts.forEach(function(d){d.className='m10-st';});o.innerHTML='Выберите признак: успешно пройденные этапы цепочки станут зелёными, «выпавший» этап — красным.';return;}
       var p=P[+v];
       sts.forEach(function(d,i){d.className='m10-st '+(i<p.k?'ok':(i===p.k?'bad':'no'));});
-      o.innerHTML='<b>:ik-qidiruv: Muammo bosqichi: '+ST[p.k][0]+'</b> — предыдущие этапы пройдены успешно, значит, проверять их не нужно.<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
+      o.innerHTML='<b>:ik-qidiruv: Этап, на котором проблема: '+ST[p.k][0]+'</b> — предыдущие этапы пройдены успешно, значит, проверять их не нужно.<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
     }
     sel.addEventListener('change',f); f();
   })();
@@ -955,9 +955,9 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   <p>Внимание: в среде восстановления буквы дисков могут быть другими — проверьте, на каком диске находится папка Windows, командами <code>dir C:\</code>, <code>dir D:\</code>. Перед <code>mbr2gpt</code> сделайте резервную копию и приостановите BitLocker.</p>
 
   <div class="w-trials" data-title="Предскажите: что сделает мастер?"><script type="application/json">
-  [{"t":"Чёрный экран после XMP","task":"<p>Пользователь включил XMP в UEFI и ещё «чуть-чуть» поднял напряжение. Теперь компьютер включается, но изображения нет, а Debug LED горит на DRAM.</p>","predict":{"q":"Какое решение самое быстрое и безопасное?","o":["Заменить материнскую плату","Очистить CMOS и перезапустить с настройками по умолчанию","Переустановить Windows","Videokartani almashtirish"],"a":1},"result":"CMOS очистили, компьютер загрузился на стандартной частоте. Затем включили только XMP (без изменения напряжения) и проверили с помощью MemTest86.","why":"Noto‘g‘ri xotira sozlamalari POST ni to‘xtatadi; CMOS ni tozalash ularni zavod holatiga qaytaradi."},
-   {"t":"Старая Windows 10, переход на Windows 11","task":"<p>Компьютер в режиме «Legacy», диск MBR, установлена Windows 10. Windows 11 пишет «нет Secure Boot». Отключили CSM и включили Secure Boot — теперь «No bootable device».</p>","predict":{"q":"Каким должен был быть правильный порядок?","o":["Сначала преобразовать диск в GPT с помощью mbr2gpt, затем отключить CSM и включить Secure Boot","Diskni formatlash","Отключить TPM","Откатить BIOS к старой версии"],"a":0},"result":"CSM qayta yoqildi, Windows yuklandi; zaxira olindi, mbr2gpt /convert bajarildi, so‘ng CSM o‘chirildi va Secure Boot yoqildi — Windows UEFI rejimida yuklandi.","why":"Режим UEFI загружается из ESP на GPT-диске. На MBR-диске ESP нет — поэтому прошивка не нашла загрузчик."},
-   {"t":"Каждый день — 2009 год","task":"<p>Старый компьютер на кафедре при каждом включении показывает 2009 год, а браузер не открывает сайты, называя их «небезопасными».</p>","predict":{"q":"Причина и решение?","o":["Вирус — установить антивирус","Батарейка материнской платы села — заменить CR2032","Интернет медленный — позвонить провайдеру","Monitor eskirgan"],"a":1},"result":"Батарейку заменили, время исправили, сайты открылись.","why":"Неверная дата делает сертификаты «просроченными/ещё недействительными» — HTTPS не работает. Корень проблемы — батарейка RTC."}]
+  [{"t":"Чёрный экран после XMP","task":"<p>Пользователь включил XMP в UEFI и ещё «чуть-чуть» поднял напряжение. Теперь компьютер включается, но изображения нет, а Debug LED горит на DRAM.</p>","predict":{"q":"Какое решение самое быстрое и безопасное?","o":["Заменить материнскую плату","Очистить CMOS и перезапустить с настройками по умолчанию","Переустановить Windows","Заменить видеокарту"],"a":1},"result":"CMOS очистили, компьютер загрузился на стандартной частоте. Затем включили только XMP (без изменения напряжения) и проверили с помощью MemTest86.","why":"Неверные настройки памяти останавливают POST; очистка CMOS возвращает заводские значения."},
+   {"t":"Старая Windows 10, переход на Windows 11","task":"<p>Компьютер в режиме «Legacy», диск MBR, установлена Windows 10. Windows 11 пишет «нет Secure Boot». Отключили CSM и включили Secure Boot — теперь «No bootable device».</p>","predict":{"q":"Каким должен был быть правильный порядок?","o":["Сначала преобразовать диск в GPT с помощью mbr2gpt, затем отключить CSM и включить Secure Boot","Форматирование диска","Отключить TPM","Откатить BIOS к старой версии"],"a":0},"result":"CSM снова включили, Windows загрузилась; сделали резервную копию, выполнили mbr2gpt /convert, затем отключили CSM и включили Secure Boot — Windows загрузилась в режиме UEFI.","why":"Режим UEFI загружается из ESP на GPT-диске. На MBR-диске ESP нет — поэтому прошивка не нашла загрузчик."},
+   {"t":"Каждый день — 2009 год","task":"<p>Старый компьютер на кафедре при каждом включении показывает 2009 год, а браузер не открывает сайты, называя их «небезопасными».</p>","predict":{"q":"Причина и решение?","o":["Вирус — установить антивирус","Батарейка материнской платы села — заменить CR2032","Интернет медленный — позвонить провайдеру","Монитор устарел"],"a":1},"result":"Батарейку заменили, время исправили, сайты открылись.","why":"Неверная дата делает сертификаты «просроченными/ещё недействительными» — HTTPS не работает. Корень проблемы — батарейка RTC."}]
   </script></div>
 
   <div class="w-order" data-title="«No bootable device» — порядок проверки" data-desc="Расположите от самого простого и безопасного к более сложному."><script type="application/json">
@@ -998,21 +998,21 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
     <div><span class="e">:ik-qulf:</span><b>Банки и государственные учреждения</b>Secure Boot + TPM + BitLocker — даже данные на украденном ноутбуке защищены.</div>
   </div>
   <div class="w-match" data-title="Сообщение → этап в цепочке"><script type="application/json">
-  [["Нет никакой реакции","Quvvat"],["Debug LED DRAM горит постоянно","POST"],["Reboot and Select proper Boot device","Прошивка: выбор устройства"],["BOOTMGR is missing","Yuklovchi"],["INACCESSIBLE_BOOT_DEVICE","Ядро ОС и драйверы"],["CMOS checksum error","Батарейка, настройки прошивки"]]
+  [["Нет никакой реакции","Питание"],["Debug LED DRAM горит постоянно","POST"],["Reboot and Select proper Boot device","Прошивка: выбор устройства"],["BOOTMGR is missing","Загрузчик"],["INACCESSIBLE_BOOT_DEVICE","Ядро ОС и драйверы"],["CMOS checksum error","Батарейка, настройки прошивки"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 10"><script type="application/json">
-  [{"q":"Где хранится код BIOS/UEFI?","o":["В микросхеме SPI-флеш на материнской плате","В первом секторе жёсткого диска","Operativ xotirada","Protsessor keshida"],"a":0,"e":"Флеш-память сохраняет данные без питания и может быть перезаписана."},
-   {"q":"Какова основная задача батарейки-«таблетки» на материнской плате?","o":["Сохранение часов реального времени и некоторых настроек","Protsessorni ta’minlash","Работа компьютера при отключении электричества","Зарядка USB-устройств"],"a":0,"e":"RTC и (на старых платах) настройки CMOS."},
-   {"q":"Каково ограничение схемы MBR (при секторах по 512 байт)?","o":["2 ТиБ и 4 основных раздела","128 ГБ и 2 раздела","16 ТиБ и 128 разделов","Cheklovi yo‘q"],"a":0,"e":"32-битный адрес сектора: 2³² × 512 байт."},
-   {"q":"Где находится загрузчик Windows в системе UEFI?","o":["ESP bo‘limidagi \\EFI\\Microsoft\\Boot\\bootmgfw.efi","В 446 байтах нулевого сектора диска","C:\\Windows\\System32 da","NVRAM ichida"],"a":0,"e":"В NVRAM хранится только загрузочная запись (какой файл запускать)."},
-   {"q":"Что проверяет Secure Boot?","o":["Цифровую подпись загрузчика и драйверов прошивки","Disk hajmini","Xotira chastotasini","Internet ulanishini"],"a":0,"e":"Запускаются только подписанные доверенным ключом."},
+  [{"q":"Где хранится код BIOS/UEFI?","o":["В микросхеме SPI-флеш на материнской плате","В первом секторе жёсткого диска","В оперативной памяти","В кэше процессора"],"a":0,"e":"Флеш-память сохраняет данные без питания и может быть перезаписана."},
+   {"q":"Какова основная задача батарейки-«таблетки» на материнской плате?","o":["Сохранение часов реального времени и некоторых настроек","Питать процессор","Работа компьютера при отключении электричества","Зарядка USB-устройств"],"a":0,"e":"RTC и (на старых платах) настройки CMOS."},
+   {"q":"Каково ограничение схемы MBR (при секторах по 512 байт)?","o":["2 ТиБ и 4 основных раздела","128 ГБ и 2 раздела","16 ТиБ и 128 разделов","Без ограничений"],"a":0,"e":"32-битный адрес сектора: 2³² × 512 байт."},
+   {"q":"Где находится загрузчик Windows в системе UEFI?","o":["\\EFI\\Microsoft\\Boot\\bootmgfw.efi в разделе ESP","В 446 байтах нулевого сектора диска","C:\\Windows\\System32 da","Внутри NVRAM"],"a":0,"e":"В NVRAM хранится только загрузочная запись (какой файл запускать)."},
+   {"q":"Что проверяет Secure Boot?","o":["Цифровую подпись загрузчика и драйверов прошивки","Объём диска","Частоту памяти","Подключение к интернету"],"a":0,"e":"Запускаются только подписанные доверенным ключом."},
    {"q":"Почему при включённом CSM Secure Boot обычно нельзя включить?","o":["Secure Boot работает только в чистом режиме UEFI","CSM отключает TPM","CSM занимает память","Это одно и то же"],"a":0,"e":"Эмуляция Legacy обходит проверку подписи."},
-   {"q":"После установки Windows режим SATA изменили с AHCI на RAID. Каков вероятный результат?","o":["Синий экран INACCESSIBLE_BOOT_DEVICE","Скорость увеличивается вдвое","Ничего не изменится","Monitor o‘chadi"],"a":0,"e":"Windows не загружает драйвер для нового контроллера."},
-   {"q":"Нет POST после неверной настройки XMP. Какой самый безопасный первый шаг?","o":["Очистить CMOS","Обновить BIOS","Diskni formatlash","Protsessorni almashtirish"],"a":0,"e":"Настройки возвращаются к заводскому состоянию."},
+   {"q":"После установки Windows режим SATA изменили с AHCI на RAID. Каков вероятный результат?","o":["Синий экран INACCESSIBLE_BOOT_DEVICE","Скорость увеличивается вдвое","Ничего не изменится","Монитор выключается"],"a":0,"e":"Windows не загружает драйвер для нового контроллера."},
+   {"q":"Нет POST после неверной настройки XMP. Какой самый безопасный первый шаг?","o":["Очистить CMOS","Обновить BIOS","Форматирование диска","Замена процессора"],"a":0,"e":"Настройки возвращаются к заводскому состоянию."},
    {"q":"Какая команда перезаписывает повреждённые файлы загрузчика на ESP в системе UEFI?","o":["bcdboot C:\\Windows /f UEFI","bootrec /fixmbr","chkdsk /r","ipconfig /renew"],"a":0,"e":"bcdboot копирует файлы загрузчика из папки Windows и создаёт BCD."},
    {"q":"Какое действие запрещено при обновлении BIOS?","o":["Выключение компьютера во время процесса","Получение файла для точной модели с официального сайта","Использование ИБП","Чтение списка изменений (release notes)"],"a":0,"e":"Прерывание может вывести плату из строя."}]
   </script></div>
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1276,7 +1276,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "识别互联网和局域网中的主要故障（以ping、tracert程序为例）", "lead": "在实验课18中，你检查了电脑本身及其局域网。现在我们走到外面：数据包在互联网上走哪条路，又在哪里“绊倒”？你将用<b>ping</b>测量质量（延迟、丢包），用<b>tracert</b>测量路径，并学会区分真正的故障和“看似故障的正常现象”——这是维修工程师最宝贵的技能之一。", "duration": "2 个学时（80 分钟）", "goals": ["根据 ping 结果计算延迟（min/avg/max）、抖动（jitter）和丢包率，并评价连接质量", "逐行解读 tracert 输出，说明每一跳、时间和“* * *”标记的含义", "确定故障位置：局域网/路由器、运营商链路、远端服务器还是 DNS", "区分中间路由器或服务器不响应 ICMP 与真正的中断", "识别 Wi-Fi 不稳定和路由环路的迹象", "写出向运营商报修用的、有证据（ping/tracert 结果）的简短报告"], "plan": ["识别互联网和局域网中的主要故障（以ping、tracert程序为例）"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "laboratoriya", "num": 19, "prog": "ktx", "title": "识别互联网和局域网中的主要故障（以ping、tracert程序为例）", "lead": "在实验课18中，你检查了电脑本身及其局域网。现在我们走到外面：数据包在互联网上走哪条路，又在哪里“绊倒”？你将用<b>ping</b>测量质量（延迟、丢包），用<b>tracert</b>测量路径，并学会区分真正的故障和“看似故障的正常现象”——这是维修工程师最宝贵的技能之一。", "duration": "2课时（80分钟）", "goals": ["根据 ping 结果计算延迟（min/avg/max）、抖动（jitter）和丢包率，并评价连接质量", "逐行解读 tracert 输出，说明每一跳、时间和“* * *”标记的含义", "确定故障位置：局域网/路由器、运营商链路、远端服务器还是 DNS", "区分中间路由器或服务器不响应 ICMP 与真正的中断", "识别 Wi-Fi 不稳定和路由环路的迹象", "写出向运营商报修用的、有证据（ping/tracert 结果）的简短报告"], "plan": ["识别互联网和局域网中的主要故障（以ping、tracert程序为例）"], "file": "19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -676,14 +676,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"延迟（latency, RTT）","d":"Paketning borib-qaytish vaqti, ms. ping’dagi <code>time=</code>. Kabel orqali routergacha odatda 1–2 ms, Internetdagi serverlargacha — o‘nlab ms."},
-   {"t":"丢失数据包","d":"不被回答的请求比例. 连续几百分比的失败也会严重影响视频通话和游戏."},
-   {"t":"Tarqoqlik (jitter)","d":"延迟的变化.可以作为连续时间值之间的平均差异来计算.对于语音和视频通信来说很重要."},
-   {"t":"Hop","d":"一个路由器. tracert 将每个节点排在一个单独的行中."},
-   {"t":"TTL（Time To Live）","d":"Paketdagi hisoblagich, har bir routerda 1 ga kamayadi; 0 ga yetsa router paketni tashlab, «TTL expired» xabarini qaytaradi. tracert aynan shundan foydalanadi."},
-   {"t":"tracert","d":"Windows’dagi yo‘l kuzatish buyrug‘i: TTL = 1, 2, 3 … bilan paket yuborib, har bir hop’dan javob yig‘adi. Har hop uchun 3 ta o‘lchov."},
-   {"t":"pathping","d":"ping和tracert的组合：首先找到路径，然后向每个节点发送多个请求来计算哪个节点有损失 （可能需要几分钟）."},
-   {"t":"路由循环","d":"Noto‘g‘ri marshrutlash tufayli paket ikki (yoki undan ko‘p) router orasida aylanib yuradi; tracert’da bir xil manzillar takrorlanadi."}
+   {"t":"延迟（latency, RTT）","d":"数据包往返时间（ms），即 ping 中的 <code>time=</code>。经网线到路由器通常为 1–2 ms，到互联网服务器为几十 ms。"},
+   {"t":"丢包（packet loss）","d":"未得到应答的请求所占比例。即使持续丢包仅百分之几，也会明显影响视频通话和游戏。"},
+   {"t":"抖动（jitter）","d":"延迟的波动程度。可用相邻 time 值的平均差来估算。对语音和视频通信很重要。"},
+   {"t":"Hop","d":"路径上的一台路由器。tracert 将每一跳（hop）单独显示一行。"},
+   {"t":"TTL（Time To Live）","d":"数据包中的计数器，每经过一台路由器减 1；减到 0 时路由器丢弃该包并返回“TTL expired”。tracert 正是利用这一点。"},
+   {"t":"tracert","d":"Windows 的路径跟踪命令：依次发送 TTL = 1、2、3…的数据包，收集每一跳的应答。每跳测 3 次。"},
+   {"t":"pathping","d":"ping 与 tracert 的结合：先找出路径，再向每一跳发送大量请求，计算哪一段丢包（需运行几分钟）。"},
+   {"t":"路由环路（routing loop）","d":"由于路由错误，数据包在两台（或多台）路由器之间打转；tracert 中相同地址反复出现。"}
   ]
   </script></div>
 </section>
@@ -697,7 +697,7 @@ code{color:var(--accent)}
         <rect x="10" y="60" width="90" height="44" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ADE80"/><text x="55" y="86" fill="currentColor">你</text>
         <rect x="150" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="80" fill="currentColor">第 1 跳</text><text x="205" y="96" font-size="10" fill="#FACC15">家用/教研室路由器</text>
         <rect x="310" y="60" width="110" height="44" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="365" y="80" fill="currentColor">第 2～3 跳</text><text x="365" y="96" font-size="10" fill="#FACC15">提供程序</text>
-        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">第 4～N 跳</text><text x="525" y="96" font-size="10" fill="#60A5FA">magistral</text>
+        <rect x="470" y="60" width="110" height="44" rx="8" fill="rgba(96,165,250,.15)" stroke="#60A5FA"/><text x="525" y="80" fill="currentColor">第 4～N 跳</text><text x="525" y="96" font-size="10" fill="#60A5FA">主干</text>
         <rect x="630" y="60" width="120" height="44" rx="8" fill="rgba(96,165,250,.25)" stroke="#60A5FA"/><text x="690" y="86" fill="currentColor">目的</text>
         <g stroke="#FACC15" stroke-width="2"><line x1="100" y1="82" x2="148" y2="82"/><line x1="260" y1="82" x2="308" y2="82"/><line x1="420" y1="82" x2="468" y2="82"/><line x1="580" y1="82" x2="628" y2="82"/></g>
         <text x="205" y="40" font-size="11" fill="currentColor">TTL=1 → “expired”</text>
@@ -736,11 +736,11 @@ Trace complete.</pre></div>
     <div><span class="e">:ik-telefon:</span><b>给运营商打电话</b>不要只说“网不好”，而要说“从第2跳起100%丢包，内网0%”——这样的报修会直接转给技术部门。</div>
   </div>
   <div class="w-tf" data-title="热身：5 个想法"><script type="application/json">
-  [{"s":"在tracert中，任何一个* * *表示该路由器有故障.","a":false,"e":"许多路由器限制了 ICMP 的响应.如果接下来的点回复，则会传输包."},
-   {"s":"tracert 显示每个跳转的三个时间表.","a":true,"e":"每个标准TTL值的3个查询."},
-   {"s":"如果平均ping值很好，那么失败和焦虑就不重要了.","a":false,"e":"对于视频/语音和游戏，损失和分散可能比平均值更重要."},
-   {"s":"tracert -d 无法识别跳转名称，因此运行速度更快.","a":true,"e":"没有反向DNS查询."},
-   {"s":"如果路由器丢失了 ping，那就应该归咎于 ISP.","a":false,"e":"连接路由器的部分是您的本地网络 （有线/Wi-Fi）."}]
+  [{"s":"tracert 中任何“* * *”行都表示该路由器有故障。","a":false,"e":"许多路由器会限制 ICMP 应答。只要后续各跳有应答，数据包就是通的。"},
+   {"s":"tracert 为每一跳显示三个时间测量值。","a":true,"e":"默认每个 TTL 值发送 3 个请求。"},
+   {"s":"只要平均 ping 值好，丢包和抖动就无关紧要。","a":false,"e":"对音视频通话和游戏而言，丢包和抖动可能比平均值更重要。"},
+   {"s":"tracert -d 不解析各跳的名称，因此运行更快。","a":true,"e":"不执行反向 DNS 查询。"},
+   {"s":"如果 ping 路由器就丢包，应当归咎于运营商。","a":false,"e":"到路由器为止的部分是你自己的局域网（网线/Wi-Fi）。应先修好它。"}]
   </script></div>
 </section>
 
@@ -791,23 +791,23 @@ Trace complete.</pre></div>
         if(m){var v=m[1]==='<'?0:+m[2];t.push(v);seq.push(v);}
         else if(/Request timed out|Превышен интервал|Destination host unreachable|Заданный узел недоступен|General failure|Общий сбой/i.test(l)){lost++;seq.push(null);} });
       var st=w.querySelector('.a19-st'), v=w.querySelector('.a19-v'), g=w.querySelector('.a19-gr');
-      var n=t.length+lost; if(!n){st.innerHTML='';g.innerHTML='';v.innerHTML=':ik-ogoh: Javob qatorlari topilmadi. «Reply from … time=…» qatorlari bo‘lgan natijani joylashtiring.';return;}
+      var n=t.length+lost; if(!n){st.innerHTML='';g.innerHTML='';v.innerHTML=':ik-ogoh: 未找到应答行。请粘贴包含“Reply from … time=…”行的输出。';return;}
       var unr=/Destination host unreachable|Заданный узел недоступен/i.test(tx.value);
       var pl=Math.round(lost/n*1000)/10, mn=t.length?Math.min.apply(0,t):0, mx=t.length?Math.max.apply(0,t):0, av=t.length?Math.round(t.reduce(function(a,b){return a+b;},0)/t.length*10)/10:0, j=0;
       for(var i=1;i<t.length;i++) j+=Math.abs(t[i]-t[i-1]); j=t.length>1?Math.round(j/(t.length-1)*10)/10:0;
-      st.innerHTML=[['Yuborilgan',n],['Yo‘qotish',pl+'%'],['Min / Max',mn+' / '+mx+' ms'],['O‘rtacha',av+' ms'],['Tarqoqlik',j+' ms']].map(function(a){return '<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
+      st.innerHTML=[['Yuborilgan',n],['丢包',pl+'%'],['Min / Max',mn+' / '+mx+' ms'],['中等',av+' ms'],['Tarqoqlik',j+' ms']].map(function(a){return '<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>';}).join('');
       var h='', top=Math.max(20,mx*1.15), X=function(i){return 10+i*(380/Math.max(1,seq.length-1));}, Y=function(v){return 110-v/top*100;};
       var pts=[]; seq.forEach(function(v,i){ if(v===null) h+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="10" y2="110" stroke="#FB7185" stroke-opacity=".6"/>'; else pts.push(X(i).toFixed(1)+','+Y(v).toFixed(1)); });
-      h+='<polyline fill="none" stroke="#FACC15" stroke-width="2" points="'+pts.join(' ')+'"/><text x="392" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">max '+mx+' ms · 红色 丢失的包</text>';
+      h+='<polyline fill="none" stroke="#FACC15" stroke-width="2" points="'+pts.join(' ')+'"/><text x="392" y="14" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">max '+mx+' ms · 红色——丢失的数据包</text>';
       g.innerHTML=h;
       var verdict=[];
-      if(unr) verdict.push(':ik-xato: «Destination host unreachable» qatorlari bor — maqsadga yetilmagan (shlyuz/marshrut). Bu holda statistikadagi foizga ishonmang.');
-      if(pl>=5) verdict.push(':ik-xato: Yo‘qotish yuqori ('+pl+'%) — ulanish beqaror.');
-      else if(pl>0) verdict.push(':ik-ogoh: Kichik yo‘qotish bor ('+pl+'%） 更多次重复.');
-      if(j>30) verdict.push(':ik-ogoh: Tarqoqlik katta ('+j+' 在视频/语音和游戏中显著.');
-      if(av>100) verdict.push(':ik-ogoh: O‘rtacha kechikish yuqori ('+av+' ms).');
-      if(!verdict.length) verdict.push(':ik-ok: Ulanish barqaror: yo‘qotish yo‘q, kechikish va tarqoqlik past.');
-      if(av<5&&(pl>0||j>10)) verdict.push('即使目标在附近，也会有问题 原因可能是家庭/教室：Wi-Fi，电缆或路由器.');
+      if(unr) verdict.push(':ik-xato: 出现了“Destination host unreachable”行——未到达目标（网关/路由问题）。此时不要相信统计中的百分比。');
+      if(pl>=5) verdict.push(':ik-xato: 丢包率高（'+pl+'%）——连接不稳定。');
+      else if(pl>0) verdict.push(':ik-ogoh: 有少量丢包（'+pl+'%）——请增加请求次数后重测。');
+      if(j>30) verdict.push(':ik-ogoh: 抖动较大（'+j+' ms）——在音视频通话和游戏中能明显感觉到。');
+      if(av>100) verdict.push(':ik-ogoh: 平均延迟较高（'+av+' ms).');
+      if(!verdict.length) verdict.push(':ik-ok: 连接稳定：无丢包，延迟和抖动都很低。');
+      if(av<5&&(pl>0||j>10)) verdict.push('即使目标很近（本地）也有问题——说明原因在家中/教室内：Wi-Fi、网线或路由器。');
       v.innerHTML=verdict.join('<br>');
     }
     w.querySelector('.a19-an').addEventListener('click',an);
@@ -865,13 +865,13 @@ Trace complete.</pre></div>
     var IP={'google.com':'142.250.74.46','lms.example.uz':'198.51.100.80','8.8.8.8':'8.8.8.8','1.1.1.1':'1.1.1.1','192.168.1.1':'192.168.1.1'};
     var PATH=['192.168.1.1','10.20.0.1','203.0.113.9','203.0.113.130','198.51.100.33','198.51.100.1'];
     var C=[
-      {n:'Hop’dagi yulduzcha',t:'学生：在Tracert上，你看到的是4行上的星座，这意味着互联网被破坏了吗？',a:'hop',star:[3],e:'第4个回路没有响应，但是第5个，第6个和目标的数据包都在传输中. 路由器只是限制了ICMP发送给它.'},
-      {n:'Router osildi',t:'Kafedra xonasi. «Hech narsa ochilmaydi.» Kabel ulangan, IP 192.168.1.37, shlyuz 192.168.1.1.',a:'lan',lanDown:true,e:'路由器 （1-hop） 也没有响应： Request timed out. 本地问题：路由器关闭/挂机或交换机. 重启路由器，检查电线和电源.'},
-      {n:'Provayder',t:'房子.路由器灯亮了，有Wi-Fi，但没有互联网.',a:'isp',ispDown:true,e:'1-hop (router) javob beradi — lokal tarmoq sog‘. 2-hop’dan oxirigacha «* * *», ping 8.8.8.8 — timeout. Uzilish router WAN qismi va provayder orasida: router WAN holati, provayder kabeli, provayderga dalil bilan murojaat.'},
-      {n:'Wi-Fi',t:'卧室，三楼走廊的尽头.',a:'wifi',wifi:true,e:'Hatto routergacha (1-hop) yo‘qotish va 2–300 ms tarqoqlik — muammo simsiz qismda. Router yoniga yaqinlashish, kanalni almashtirish, 5 GHz yoki kabel; keyin qayta o‘lchash.'},
-      {n:'网站没有ping',t:'«lms.example.uz ga ping ketmayapti, lekin brauzerda platforma ochiladi va ishlaydi. Server buzildimi?»',a:'dst',dstBlock:true,e:'路径会响应到目标，只是服务器无法响应ICMP，而服务 （web） 还在运行.这是服务器防火墙的策略，而不是故障.'},
-      {n:'Nom topilmaydi',t:'没有网站可以打开，但Telegram是正常的.',a:'dns',dns:true,e:'tracert/ping nom bilan — «Unable to resolve…», IP bilan (8.8.8.8) — yo‘l to‘liq. Muammo DNS da: DNS sozlamasi, router DNS i yoki provayder DNS i.'},
-      {n:'Aylanma yo‘l',t:'小办公室. 有些网站无法打开. 服务提供商昨晚更换了硬件.',a:'loop',loop:true,e:'tracert’da 203.0.113.9 va 203.0.113.130 navbatma-navbat takrorlanadi, ping’da «TTL expired in transit» — marshrut halqasi. Bu provayderning marshrutlash xatosi: tracert natijasini ilova qilib murojaat qiling.'}
+      {n:'某一跳出现星号',t:'学生：“tracert 第 4 行出现星号，是不是网络坏了？”网站照常能打开。',a:'hop',star:[3],e:'第 4 跳无应答，但第 5、6 跳和目标有应答——数据包是通的。那台路由器只是限制了发给它自身的 ICMP。'},
+      {n:'Router osildi',t:'教研室。“什么都打不开。”网线已连接，IP 192.168.1.37，网关 192.168.1.1。',a:'lan',lanDown:true,e:'连到路由器（第 1 跳）都没有应答：“Request timed out”。问题在本地：路由器死机/断电，或交换机故障。重启路由器，检查网线和电源。'},
+      {n:'服务商',t:'家庭。“路由器灯亮着，有 Wi-Fi，但上不了网。从早上起就这样。”',a:'isp',ispDown:true,e:'第 1 跳（路由器）有应答——局域网正常。从第 2 跳到最后都是“* * *”，ping 8.8.8.8 超时。中断点在路由器 WAN 侧与运营商之间：检查路由器 WAN 状态和运营商线缆，带上依据联系运营商。'},
+      {n:'Wi-Fi',t:'宿舍楼 3 层走廊尽头。“网课老是断断续续，有时又一切正常。”',a:'wifi',wifi:true,e:'连到路由器（第 1 跳）就有丢包且抖动 2–300 ms——问题在无线部分。靠近路由器、更换信道、改用 5 GHz 或网线；然后重新测量。'},
+      {n:'网站“ping 不通”',t:'“ping 不通 lms.example.uz，但平台在浏览器里能打开、能使用。服务器坏了吗？”',a:'dst',dstBlock:true,e:'路径一直到目标前都有应答，只是服务器不回应 ICMP，而（Web）服务正常。这是服务器防火墙策略，不是故障。'},
+      {n:'无法解析名称',t:'“任何网站都打不开，但 Telegram 能用。”',a:'dns',dns:true,e:'按域名 tracert/ping 提示“Unable to resolve…”，按 IP（8.8.8.8）路径完整。问题在 DNS：DNS 设置、路由器 DNS 或运营商 DNS。'},
+      {n:'路径打转',t:'小型办公室。“有些网站打不开。运营商昨天换了设备。”',a:'loop',loop:true,e:'tracert 中 203.0.113.9 与 203.0.113.130 交替出现，ping 显示“TTL expired in transit”——路由环路。这是运营商的路由错误：请附上 tracert 结果向其反馈。'}
     ];
     var cur=0, cnt=0, done={}, hist=[], hp=0;
     C.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+c.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
@@ -887,7 +887,7 @@ Trace complete.</pre></div>
     function tracert(arg){
       var c=C[cur], parts=arg.split(/\s+/), d=false, t='';
       parts.forEach(function(x){if(x==='-d')d=true;else if(x&&x[0]!=='-'&&!/^\d+$/.test(x))t=x;});
-      if(!t) return '使用者：tracert [-d] [-h最大_希望] [-w 时间外置] target_name';
+      if(!t) return 'Usage: tracert [-d] [-h maximum_hops] [-w timeout] target_name';
       var ip=resolve(t); if(!ip) return 'Unable to resolve target system name '+t+'.';
       var isName=!/^\d+\.\d+\.\d+\.\d+$/.test(t);
       var s='\nTracing route to '+(isName&&!d?t+' ['+ip+']':ip)+'\nover a maximum of 30 hops:\n\n', last=PATH.length;
@@ -895,13 +895,13 @@ Trace complete.</pre></div>
       var lp=c.loop&&ip!=='8.8.8.8'&&ip!=='1.1.1.1';
       for(var i=0;i<30;i++){
         var hopIp, times;
-        if(lp){ if(i<2){hopIp=PATH[i];times=hopTimes(i,c);} else {hopIp=i%2===0?'203.0.113.9':'203.0.113.130';times=[r(5,9),r(5,9),r(5,9)];} if(i>=14){s+='\n(… 30-hop’gacha xuddi shunday takrorlanadi)\n';break;} s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
-        if(c.lanDown||(c.ispDown&&i>=1)){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; if(i>=7){s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n';break;} continue; }
+        if(lp){ if(i<2){hopIp=PATH[i];times=hopTimes(i,c);} else {hopIp=i%2===0?'203.0.113.9':'203.0.113.130';times=[r(5,9),r(5,9),r(5,9)];} if(i>=14){s+='\n（……直到第 30 跳都如此重复）\n';break;} s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
+        if(c.lanDown||(c.ispDown&&i>=1)){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; if(i>=7){s+='\n（……“Request timed out.”一直持续到第 30 跳）\n';break;} continue; }
         if(i<last){ hopIp=PATH[i]; times=hopTimes(i,c);
           if(c.star&&c.star.indexOf(i)>=0){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; continue; }
           s+=pad(i+1,3)+'  '+col(times[0])+col(times[1])+col(times[2])+' '+hopIp+'\n'; continue; }
         if(i===last){
-          if(c.dstBlock&&ip==='198.51.100.80'){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; for(var k=i+1;k<i+4;k++) s+=pad(k+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; s+='\n(… 30-hop’gacha «Request timed out.» davom etadi)\n'; break; }
+          if(c.dstBlock&&ip==='198.51.100.80'){ s+=pad(i+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; for(var k=i+1;k<i+4;k++) s+=pad(k+1,3)+'  '+col(null)+col(null)+col(null)+' Request timed out.\n'; s+='\n（……“Request timed out.”一直持续到第 30 跳）\n'; break; }
           var tt=hopTimes(5,c).map(function(v){return v===null?null:v+1;});
           s+=pad(i+1,3)+'  '+col(tt[0])+col(tt[1])+col(tt[2])+' '+(isName&&!d?t+' ['+ip+']':ip)+'\n\nTrace complete.'; break; }
       }
@@ -930,11 +930,11 @@ Trace complete.</pre></div>
       var raw=cmd.trim(); if(!raw) return; p('C:\\>'+raw); hist.push(raw); hp=hist.length;
       var l=raw.toLowerCase(), c=C[cur], o='';
       if(l==='cls'){scr.textContent='';return;}
-      if(l==='help'){p('Buyruqlar: ping <manzil> [-n N], tracert <manzil> [-d], nslookup <nom>, ipconfig, cls\n');return;}
+      if(l==='help'){p('命令：ping <manzil> [-n N]、tracert <manzil> [-d]、nslookup <nom>、ipconfig、cls\n');return;}
       if(l.indexOf('tracert')===0){o=tracert(raw.slice(7).trim());cnt++;}
       else if(l.indexOf('ping')===0){o=ping(raw.slice(4).trim());cnt++;}
       else if(l.indexOf('nslookup')===0){var nm=raw.slice(8).trim(); o=(c.dns||c.lanDown||c.ispDown)?'DNS request timed out.\n    timeout was 2 seconds.\nServer:  UnKnown\nAddress:  192.168.1.1\n\n*** Request to UnKnown timed-out':'Server:  router\nAddress:  192.168.1.1\n\nNon-authoritative answer:\nName:    '+nm+'\nAddress:  '+(IP[nm]||'93.184.215.14');cnt++;}
-      else if(l==='ipconfig'){o='\nWindows IP Configuration\n\n'+(c.wifi?'无线网络适配器 Wi-Fi':'网络适配器 网络')+':\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1';cnt++;}
+      else if(l==='ipconfig'){o='\nWindows IP Configuration\n\n'+(c.wifi?'Wireless LAN adapter Wi-Fi':'Ethernet adapter Ethernet')+':\n\n   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1';cnt++;}
       else o="'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,\noperable program or batch file.";
       p(o+'\n');
     }
@@ -945,12 +945,12 @@ Trace complete.</pre></div>
     });
     [].forEach.call(w.querySelectorAll('.a19-q button'),function(b){b.addEventListener('click',function(){run(b.getAttribute('data-c'));});});
     function pick(k){cur=k;cnt=0;sel.value='';[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a19-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [trenajyor]\n«help» — buyruqlar ro‘yxati. Oraliq IP manzillar shartli.\n\n'; out.style.border='';out.textContent='至少执行两个诊断命令，然后选择一个诊断.';}
+      w.querySelector('.a19-case').innerHTML='<b>状态 '+(k+1)+':</b> '+C[k].t; scr.textContent='Microsoft Windows [练习器]\n“help”——命令列表。中间节点 IP 地址为虚构。\n\n'; out.style.border='';out.textContent='请至少执行两条诊断命令，再选择诊断结论。';}
     w.querySelector('.a19-chk').addEventListener('click',function(){var c=C[cur];
-      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval kamida ikkita diagnostika buyrug‘ini bajaring.';return;}
-      if(!sel.value){out.textContent='Tashxisni tanlang.';return;}
-      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a19-score').textContent=n+' / 7';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===7?' <b>所有问题都解决了！</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Noto‘g‘ri. Savollar: routergacha (1-hop) javob bormi? «* * *» dan keyingi hop’lar javob beradimi? IP bilan va nom bilan natija farq qiladimi? Manzillar takrorlanyaptimi?';}
+      if(cnt<2){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: 请先至少执行两条诊断命令。';return;}
+      if(!sel.value){out.textContent='请选择诊断结果。';return;}
+      if(sel.value===c.a){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a19-score').textContent=n+' / 7';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: 正确！ '+c.e+(n===7?' <b>所有案例已解决！</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: 错误。想一想：到路由器（第 1 跳）有应答吗？“* * *”之后的各跳有应答吗？按 IP 和按域名结果不同吗？地址有没有重复？';}
     });
     pick(0);
   })();
@@ -958,10 +958,10 @@ Trace complete.</pre></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"慢一个跳跃","task":"<p>tracert： 3 节目 <code>180 ms 175 ms 182 ms</code>，第4期 <code>12 ms 11 ms 12 ms</code>， 目标 <code>14 ms</code>.</p>","predict":{"q":"问题在于，我们有没有3号线？","o":["是的，它会让一切变得慢一些.","Yo‘q — keyingi hop’lar tez; 3-router o‘ziga kelgan ICMP ga sekin javob beradi","目标服务器受损","DNS muammosi"],"a":1},"result":"没有真正的延迟","why":"如果第三节点真的很慢，那么接下来的每个节点都至少是180毫秒.路由器可以快速地传输数据包，并以较低的优先级响应到达的请求.","more":"规则：延迟从一个跳开始 <b>时间：</b> 是该关节的错误."},
-   {"t":"目标没有响应","task":"<p><code>ping lms.example.uz</code> — 100% Request timed out. Brauzerda sayt ochiladi.</p>","predict":{"q":"Xulosa?","o":["Server o‘chgan","服务器阻止ICMP，网络服务正常","计算机没有连接","DNS buzilgan"],"a":1},"result":"ICMP bloklangan","why":"只检查 ICMP 的响应.服务 （HTTP/HTTPS） 在不同的协议和端口上运行.","more":"Xizmatni tekshirish uchun xizmatning o‘zidan foydalaning (brauzer, PowerShell’da <code>Test-NetConnection lms.example.uz -Port 443</code>)."},
-   {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> (4 marta)</p>","predict":{"q":"这意味着什么？","o":["一个包在路径中绕过TTL的可能路线环","服务器快速回复","Kabel uzilgan","DNS ishlamayapti"],"a":0},"result":"路线环标记","why":"包没有到达目的地，它落在了TTL0上，路由器返回了一个消息. tracert中重复的地址证实了这一点.","more":"这是一个供应商的路由错误，您无法修复它，需要提供证据."},
-   {"t":"网线与 Wi-Fi","task":"<p>在Wi-Fi上： 12%的路由器损失， 2260 ms. 有线： 0%， 1 ms.</p>","predict":{"q":"Muammo qayerda?","o":["Provayderda","在无线部分 （Wi-Fi）","Maqsad serverda","DNS da"],"a":1},"result":"Wi-Fi","why":"只是改变了连接方式，问题就消失了.所以它是无线的.","more":"Router joylashuvi, kanal, 2.4/5 GHz, to‘siqlar va qo‘shni tarmoqlarni tekshiring."}]
+  [{"t":"只有一跳很慢","task":"<p>tracert：第 3 跳——<code>180 ms 175 ms 182 ms</code>，第 4 跳——<code>12 ms 11 ms 12 ms</code>，目标——<code>14 ms</code>。</p>","predict":{"q":"第 3 跳有问题吗？","o":["有，它拖慢了一切","没有——后续各跳很快；第 3 台路由器只是对发给自身的 ICMP 应答较慢","目标服务器故障","DNS 问题"],"a":1},"result":"没有真实延迟","why":"如果第 3 跳真的慢，之后各跳也至少会有 180 ms。路由器转发过境数据包很快，而对发给自己的请求以低优先级应答。","more":"规律：若延迟从某一跳起<b>一直持续到最后</b>，问题就在那一段。"},
+   {"t":"目标无应答","task":"<p><code>ping lms.example.uz</code>——100% Request timed out。浏览器中网站能打开。</p>","predict":{"q":"结论是什么？","o":["服务器已关机","服务器屏蔽了 ICMP，Web 服务正常","电脑没有网络","DNS 故障"],"a":1},"result":"ICMP 被屏蔽","why":"ping 只检查对 ICMP 的应答。服务（HTTP/HTTPS）使用另外的协议和端口。","more":"检查服务应使用服务本身（浏览器，或在 PowerShell 中执行 <code>Test-NetConnection lms.example.uz -Port 443</code>）。"},
+   {"t":"TTL expired","task":"<p><code>ping 198.51.100.80</code> → <code>Reply from 203.0.113.130: TTL expired in transit.</code> （4 次）</p>","predict":{"q":"这说明什么？","o":["数据包打转直到 TTL 耗尽——很可能是路由环路","服务器应答很快","网线断了","DNS 不工作"],"a":0},"result":"路由环路的迹象","why":"数据包未到达目标，TTL 降为 0，路由器返回了提示。tracert 中地址重复可以印证这一点。","more":"这是运营商的路由错误——你这边无法修复，需带上依据向其反馈。"},
+   {"t":"网线与 Wi-Fi","task":"<p>Wi-Fi：到路由器丢包 12%，2–260 ms。用网线：0%，1 ms。</p>","predict":{"q":"问题出在哪里？","o":["在运营商处","在无线部分（Wi-Fi）","在目标服务器上","DNS da"],"a":1},"result":"Wi-Fi","why":"只改变了连接方式问题就消失了——说明问题在无线链路。","more":"检查路由器位置、信道、2.4/5 GHz、障碍物和邻近网络。"}]
   </script></div>
 </section>
 
@@ -971,25 +971,25 @@ Trace complete.</pre></div>
   <div class="callout note"><b>任务 1.</b> 解决 tracert 练习器中的全部 7 个案例。<b>任务 2.</b> 在自己的电脑上向网关和 8.8.8.8 各发 50 次 ping，把结果输入 ping 分析器；将两组指标写入报告并进行比较。</div>
 
   <div class="w-match" data-title="3. tracert 现象 → 结论"><script type="application/json">
-  [["从第 1 跳起全是“* * *”","局域网或路由器"],["一个回复，然后全部* * *","路由器提供者通道"],["* * *在一个间歇跳跃中，到达目标","路由器限制了 ICMP，而不是故障"],["最后一个跳转* * *，网站在浏览器中打开","目标服务器阻止了 ICMP"],["两个地址交替重复","Marshrut halqasi"],["无法解决目标系统名称","DNS"]]
+  [["从第 1 跳起全是“* * *”","局域网或路由器"],["第 1 跳有应答，之后全是“* * *”","路由器到运营商的链路"],["某个中间跳显示“* * *”，但能到达目标","路由器限制了 ICMP，不是故障"],["最后几跳是“* * *”，网站在浏览器中能打开","目标服务器屏蔽了 ICMP"],["两个地址交替重复出现","路由环路"],["Unable to resolve target system name","DNS"]]
   </script></div>
 
   <div class="w-order" data-title="4. “没有网络”投诉的排查顺序"><script type="application/json">
-  ["ipconfig： 检查IP和门的存在","门 （本地部分）","ping 8.8.8.8 (Internet IP bo‘yicha)","ping google.com (DNS)","tracert -d 8.8.8.8 (uzilish joyi)","调整并重新测量有线/ Wi-Fi","记录结果并与提供商联系"]
+  ["ipconfig：检查是否有 IP 和网关","ping 网关（本地段）","ping 8.8.8.8（按 IP 检查互联网）","ping google.com (DNS)","tracert -d 8.8.8.8（定位中断点）","换网线/Wi-Fi 后重新测量","记录结果，必要时联系运营商"]
   </script></div>
 
   <div class="w-quiz" data-title="5. 数据计算"><script type="application/json">
-  [{"q":"46个回复，4个请求时间过去了. 失败率是多少？","o":["8%","4%","46%","0%"],"a":0,"e":"Jami 50 ta so‘rov, 4 tasi yo‘qolgan: 4/50 = 8%."},
-   {"q":"连续时间值：20 ，24 ，20 ，28秒 . 平均差距 （近邻差异的中位数）？","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
-   {"q":"在tracert中，时间为：1 hop 1 ms，2hop 4 ms，3hop 95 ms，4hop 97 ms. 目标是99 ms. 延迟在哪里？","o":["在2和3节之间","1-hop’da","Faqat maqsadda","Hech qayerda"],"a":0,"e":"从第3回合开始，延迟到最后的高时是2→3."},
-   {"q":"哪个命令可以统计每次跳动的损失？","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"通过对每个节点发送多个请求，pathping 会计算 Lost/Sent."}]
+  [{"q":"ping 结果：46 次应答，4 次“Request timed out”。丢包率是多少？","o":["8%","4%","46%","0%"],"a":0,"e":"共 50 个请求，丢失 4 个：4/50 = 8%。"},
+   {"q":"连续的 time 值：20、24、20、28 ms。平均抖动（相邻差值的平均）是多少？","o":["≈ 5.3 ms","8 ms","23 ms","0 ms"],"a":0,"e":"|24−20|=4, |20−24|=4, |28−20|=8 → (4+4+8)/3 ≈ 5.3 ms."},
+   {"q":"tracert 时间：第 1 跳 1 ms，第 2 跳 4 ms，第 3 跳 95 ms，第 4 跳 97 ms，目标 99 ms。延迟是在哪里增加的？","o":["在第 2 跳与第 3 跳之间的链路","在第 1 跳","仅在目标处","任何地方都不"],"a":0,"e":"从第 3 跳起的高时间一直持续到最后——延迟在 2→3 链路上。"},
+   {"q":"哪条命令能统计每一跳的丢包？","o":["pathping","tracert -d","ipconfig /all","nslookup"],"a":0,"e":"pathping 向每一跳发送大量请求并计算 Lost/Sent。"}]
   </script></div>
 
   <div class="w-tf" data-title="6. 对不对？"><script type="application/json">
-  [{"s":"结果的时间通常会慢慢增加.","a":true,"e":"Har bir bo‘g‘in kichik kechikish qo‘shadi; keskin, lekin keyin yo‘qoladigan sakrashlar — router javob ustuvorligi."},
-   {"s":"Ping 8.8.8.8 ga javob bo‘lmasa, DNS albatta buzilgan.","a":false,"e":"8.8.8.8 — IP manzil; unga ping DNS ga bog‘liq emas. Bu Internet ulanishi muammosi."},
-   {"s":"在与服务提供商联系时，添加ping和tracert的结果是有用的.","a":true,"e":"证据加快了诉讼程序，并使问题变得更加具体."},
-   {"s":"tracert -d 命令可以显示 DNS 名字.","a":false,"e":"-d 不确定名称 （仅限IP）."}]
+  [{"s":"tracert 结果中的时间通常逐跳缓慢增加。","a":true,"e":"每段链路增加少量延迟；突然升高随后又消失的，是路由器应答优先级造成的。"},
+   {"s":"ping 8.8.8.8 无应答，说明一定是 DNS 故障。","a":false,"e":"8.8.8.8 是 IP 地址，ping 它与 DNS 无关。这是互联网连接问题。"},
+   {"s":"联系运营商时附上 ping 和 tracert 结果很有帮助。","a":true,"e":"有依据可加快处理，并将问题定位到具体链路。"},
+   {"s":"tracert -d 命令会显示 DNS 名称。","a":false,"e":"-d 表示不解析名称（只显示 IP）。"}]
   </script></div>
 
   <h3>7. 实际测量</h3>
@@ -1030,10 +1030,10 @@ Trace complete.</pre></div>
   4   129 ms     *      133 ms  198.51.100.33
   5   141 ms   150 ms   138 ms  8.8.8.8</pre></div>
     <div class="w-quiz" data-title="终极关卡：分析"><script type="application/json">
-    [{"q":"什么是局域网到路由器的状态？","o":["健康：白天和晚上0分之一毫秒","Muammoli","Noma’lum","Router buzilgan"],"a":0,"e":"在路由器之前，指标没有改变."},
-     {"q":"问题在哪个关节开始？","o":["从路由器 → 2-hop （提供商连接） 节点","4-hop’dan","Faqat 8.8.8.8 da","Kompyuterning o‘zida"],"a":0,"e":"从第2组开始，高延迟和损失将被保留到最后."},
-     {"q":"最可能的原因是？","o":["晚间提供商频道或连接点的超负载","Kompyuterda virus","DNS buzilgan","Kabel uzilgan"],"a":0,"e":"局部时间依赖，健康，从第二节开始恶化典型的晚间交通."},
-     {"q":"联系提供商的内容是什么？","o":["时间，白天和晚上的ping/tracert结果，通过电缆测量到路由器的健康","只是说\"互联网是坏的\".","仅限速度测试截图","Router paroli"],"a":0,"e":"证据：何时，从哪里来，到哪儿去，什么结果，局部部分的健康证明."}]
+    [{"q":"局域网（到路由器为止）状态如何？","o":["正常：白天和晚上都是 0% 和 1 ms","有问题","无法判断","路由器故障"],"a":0,"e":"到路由器的指标没有变化。"},
+     {"q":"问题从哪一段链路开始？","o":["从路由器到第 2 跳这一段（接入运营商处）","从第 4 跳","仅在 8.8.8.8","在计算机本身"],"a":0,"e":"从第 2 跳起的高延迟和丢包一直持续到最后。"},
+     {"q":"最可能的原因是什么？","o":["晚间时段运营商链路或接入点过载","电脑中毒","DNS 故障","网线断了"],"a":0,"e":"与时间有关、本地段正常、从第 2 跳开始变差——典型的“晚高峰拥堵”。"},
+     {"q":"向运营商反馈时应包含什么？","o":["时间、白天与晚间的 ping/tracert 结果、用网线测量、到路由器正常","只说一句“网络很差”","只附测速截图","路由器密码"],"a":0,"e":"依据包括：何时、从哪里、到哪里、结果如何，以及本地段正常的证明。"}]
     </script></div>
     <p><b>报告要求：</b>给运营商写一份 6～8 句的报修说明：问题描述、测量条件、白天和晚上的结果（附数字）、你的结论和诉求。</p>
   </div>
@@ -1042,11 +1042,11 @@ Trace complete.</pre></div>
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"tracert 通过什么机制来识别路由器？","o":["将 TTL 增加一个，并将答案TTL expired","DNS so‘rovlari","ARP jadvali","DHCP"],"a":0,"e":"每个路由器在达到 TTL 0 时都会返回消息."},
-   {"q":"在路由器的ping中损失15%.第一步？","o":["检查本地部件： Wi-Fi/电缆，路由器位置","Provayderga qo‘ng‘iroq","替换一个DNS","Saytni o‘zgartirish"],"a":0,"e":"问题在于路由器的节点，那就是你的网络."},
-   {"q":"在tracert上，第5回合* * *，69回合和目标是正常的. 结论？","o":["路由器5限制了ICMP响应，没有故障","5-hop’da uzilish","Maqsad buzilgan","DNS"],"a":0,"e":"包通过第五节点传递，后一个响应."},
-   {"q":"什么是\"无法解决目标系统名字\"？","o":["无法将名称转换为IP地址","Marshrut halqasi","Kabel uzilgan","服务器阻止了 ICMP"],"a":0,"e":"tracert 无法确定名称."},
-   {"q":"差距为什么很重要？","o":["视频/语音和游戏可能会出现延迟变化","它将速度表示为Mbit/s","它只影响DNS","Muhim emas"],"a":0,"e":"虽然平衡的ping值很好，但巨大的Jitter会导致断裂."}]
+  [{"q":"tracert 用什么机制识别路径上的路由器？","o":["逐次将 TTL 加 1，收集“TTL expired”应答","DNS 查询","ARP 表","DHCP"],"a":0,"e":"TTL 减到 0 时，该路由器返回消息。"},
+   {"q":"ping 路由器丢包 15%。第一步做什么？","o":["检查本地段：Wi-Fi/网线、路由器位置","给运营商打电话","更换 DNS","换一个网站"],"a":0,"e":"问题在到路由器这一段——这是你自己的网络。"},
+   {"q":"tracert 中第 5 跳是“* * *”，第 6–9 跳和目标正常。结论？","o":["第 5 台路由器限制了 ICMP 应答，没有故障","第 5 跳处中断","目标故障","DNS"],"a":0,"e":"数据包能通过第 5 跳——后续各跳有应答。"},
+   {"q":"“Unable to resolve target system name”表示什么？","o":["名称未能解析为 IP——DNS 问题","路由环路","网线断了","服务器屏蔽了 ICMP"],"a":0,"e":"tracert 无法解析该名称。"},
+   {"q":"抖动（jitter）为什么重要？","o":["音视频通话和游戏对延迟波动很敏感","它以 Mbit/s 表示速率","它只影响 DNS","无关紧要"],"a":0,"e":"即使平均 ping 值好，抖动大也会造成卡顿中断。"}]
   </script></div>
 </section>
 
@@ -1068,18 +1068,18 @@ Trace complete.</pre></div>
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“网络适配器与 Ethernet 接口”</b>（2 学时）。与实验课 18 中关于适配器本身的部分不同，这次请从<b>连接质量与故障诊断</b>的角度阐述该主题。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["通过平衡您家中的连接，一天三次 （早上，下午和晚上），并创建一个质量图.",
-   "Kabel (Ethernet) va Wi-Fi ulanishini kechikish, yo‘qotish va tarqoqlik bo‘yicha qiyoslang; tavsiya yozing.",
-   "标志着以太网双联模式和速度不匹配 （speed/duplex mismatch） 的存在，并进行识别.",
-   "取出三个不同地址的 tracert 结果，并确定您的 ISP 的网络边界.",
-   "Wi-Fi adapter sozlamalari (2.4/5 GHz, kanal kengligi, quvvatni tejash rejimi) ning ping natijasiga ta’siri.",
-   "一本关于分析路径的指南：列，丢失解释和示例.",
-   "在电脑课堂上，检查\"互联网速度缓慢\"投诉的计划：哪些测量，在何种顺序下，什么文件.",
-   "ICMP nima va nega ko‘p serverlar uni bloklaydi; xizmatni tekshirishning muqobil usullari (Test-NetConnection).",
-   "由于适配器驱动和节能设置造成的故障：症状和解决方案.",
-   "进行USB Wi-Fi适配器和内置适配器的质量比较 （或描述）.",
-   "路由环和服务提供商的故障：用户可以证明什么，不能证明什么.",
-   "联系提供商的模板：字段，尺寸要求，填写示例."]
+  ["一天内用 ping 测量家中网络 3 次（早、中、晚），绘制质量图表。",
+   "从延迟、丢包和抖动比较有线（Ethernet）与 Wi-Fi 连接，写出建议。",
+   "以太网双工模式与速率不匹配（speed/duplex mismatch）的症状及排查方法。",
+   "对 3 个不同地址执行 tracert，确定你的运营商网络边界。",
+   "Wi-Fi 适配器设置（2.4/5 GHz、信道宽度、节能模式）对 ping 结果的影响。",
+   "pathping 结果分析指南：各列含义、丢包解读、示例。",
+   "机房“网速慢”投诉的排查方案：做哪些测量、按什么顺序、如何记录。",
+   "什么是 ICMP，为什么许多服务器屏蔽它；检查服务的其他方法（Test-NetConnection）。",
+   "由适配器驱动和节能设置引起的掉线：症状与解决办法。",
+   "USB Wi-Fi 网卡与内置网卡质量对比实验（或描述）。",
+   "路由环路与运营商侧故障：用户能证明什么、又无法做什么。",
+   "向运营商反馈的模板：字段、测量要求、填写示例。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1276,7 +1276,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1290,7 +1290,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1299,7 +1299,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1311,7 +1311,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1422,7 +1422,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Key (key, notch)","d":"Ulagichdagi kesik yoki bo‘rtiq: komponentni faqat bitta to‘g‘ri holatda o‘rnatishga imkon beradi (RAM kesigi, M.2 kaliti, protsessor uchburchagi)."},
-   {"t":"LGA and PGA","d":"The LGA pins are on the motherboard socket (Intel LGA1700/LGA1851, AMD AM5)."},
-   {"t":"Richey and Printing Frame","d":"The LGA socket has a metal frame (load plate) that holds the processor and a lever to press it ."},
-   {"t":"The PCIe line (lane) is","d":"Ikki juft simdan iborat ketma-ket kanal. x1, x4, x8, x16 — liniyalar soni; ko‘p liniya — yuqori o‘tkazuvchanlik."},
-   {"t":"The next generation of PCIe","d":"Each generation roughly doubles the line speed: Gen3 ≈ 1 GB/s, Gen4 ≈ 2 GB/s, Gen5 ≈ 4 GB/s (in one line in one direction)."},
-   {"t":"Electrical and mechanical amplitude","d":"Even though the slot is shaped like an x16, it can only have 4 lines electrically connected to it."},
-   {"t":"M.2 (M key, 2280)","d":"Kichik kengaytirish ulagichi. M kaliti — NVMe (PCIe x4) SSD lar; 2280 — 22 mm eni va 80 mm uzunligi."},
-   {"t":"Lane sharing","d":"Multiple slots or ports use common chipset lines: when one is busy, the other turns off or slows down."},
-   {"t":"Tirgak (standoff)","d":"The motherboard is a screw-in prop that lifts the motherboard off of the housing, but it's supposed to be behind the plate holes."},
-   {"t":"I/O plastina","d":"The rear panel ports are metal caps with holes. They are installed inside the case before the motherboard (if not pre-installed on the board)."}
+   {"t":"Key (key, notch)","d":"A notch or bump on a connector: it lets a component be installed in only one correct position (RAM notch, M.2 key, processor triangle)."},
+   {"t":"LGA and PGA","d":"LGA — the pins are in the motherboard socket (Intel LGA1700/LGA1851, AMD AM5). PGA — the pins are on the processor (AMD AM4). In both, touching the pins is forbidden."},
+   {"t":"Lever and load frame","d":"The metal frame (load plate) that holds the processor in an LGA socket and the lever that presses it."},
+   {"t":"PCIe lane","d":"A serial channel of two wire pairs. x1, x4, x8, x16 is the number of lanes; more lanes mean higher bandwidth."},
+   {"t":"PCIe generation (Gen)","d":"Each generation roughly doubles the lane speed: Gen3 ≈ 1 GB/s, Gen4 ≈ 2 GB/s, Gen5 ≈ 4 GB/s (per lane, one direction)."},
+   {"t":"Electrical and mechanical width","d":"Even if a slot is x16 in shape, only 4 lanes may be wired to it electrically. Board label: “PCIEX16_2 (x4 mode)”."},
+   {"t":"M.2 (M key, 2280)","d":"A small expansion connector. M key — NVMe (PCIe x4) SSDs; 2280 means 22 mm wide and 80 mm long."},
+   {"t":"Lane sharing","d":"Several slots or ports use shared chipset lanes: if one is occupied, the other is disabled or slows down."},
+   {"t":"Standoff","d":"A screw standoff lifting the motherboard off the case. There must be one only under the board holes."},
+   {"t":"I/O plate","d":"A perforated metal shield for the rear ports. It is fitted into the case from inside before the motherboard (unless pre-installed on the board)."}
   ]
   </script></div>
 </section>
@@ -718,10 +718,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Compatibility rule</span><p>PCIe devices are backward compatible across generations: a Gen4 SSD works in a Gen3 slot, but <b>at Gen3 speed</b>. The link speed is always set by the “slower side”, both in generation and in number of lanes.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"The x1 Wi-Fi card can also be inserted into an x16 slot.","a":true,"e":"A smaller card fits into a larger slot and works (the card only uses 1 line)."},
-   {"s":"The lower x16 slot always runs at the same speed as the one above.","a":false,"e":"On most boards , the bottom slot is connected to a chipset and electrically x4 (or less)."},
-   {"s":"It takes a bit of clicking to place the processor in the socket.","a":false,"e":"Protsessor o‘z og‘irligi bilan tushadi; mahkamlashni richag va ramka bajaradi."},
-   {"s":"PCIe 4.0 SSD ni PCIe 3.0 M.2 slotiga qo‘ysa, u ishlaydi.","a":true,"e":"There's backward compatibility, but the speed is limited by Gen3."}]
+  [{"s":"An x1 Wi-Fi card can also be installed in an x16-shaped slot.","a":true,"e":"A smaller card fits a larger slot and works (the card uses only 1 lane)."},
+   {"s":"The lower x16-shaped slot always runs at the same speed as the upper one.","a":false,"e":"On many boards the lower slot is connected to the chipset and is electrically x4 (or less)."},
+   {"s":"Placing a processor in the socket requires some pressing.","a":false,"e":"The processor drops in under its own weight; the lever and frame do the clamping."},
+   {"s":"A PCIe 4.0 SSD works if placed in a PCIe 3.0 M.2 slot.","a":true,"e":"It is backward compatible; only the speed is limited to Gen3."}]
   </script></div>
 </section>
 
@@ -800,10 +800,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say what follows from the choice of slot"><script type="application/json">
-  [{"t":"The video card is in the lower slot","task":"<p>Talaba PCIe 4.0 x16 videokartani korpusda «qulayroq» bo‘lgani uchun pastki PCIEX16_2 ga qo‘ydi. Qo‘llanma: PCIEX16_2 — chipset, PCIe 3.0 x4.</p>","predict":{"q":"How does the map work?","o":["PCIe 4.0 x16","PCIe 3.0 x4","Umuman ishlamaydi","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"Ulanish ikkala tomonning eng kichik imkoniyati bilan belgilanadi: avlod 3.0 (slot), liniyalar 4 (slot).","more":"CPU-Z → Mainboard → Graphic Interface: Current Link Width x4. The card is moved to a higher slot."},
-   {"t":"SATA M.2 va «faqat NVMe» slot","task":"<p>Mijoz M.2 SATA SSD (B+M kalitli) sotib olgan. Plata qo‘llanmasida: «M.2_1 supports PCIe 4.0 x4 mode only».</p>","predict":{"q":"Nima bo‘ladi?","o":["It works at NVMe speeds","Physical capacity, but disk not recognized","Plata kuyadi","Operates at SATA speeds"],"a":1},"result":"Disk tanilmaydi","why":"A B+M-key SATA SSD can accommodate an M-key connector, but this slot does not have a connected SATA controller.","more":"SATA M.2 uchun qo‘llanmada «SATA mode» ko‘rsatilgan slotni tanlang."},
-   {"t":"Ikkinchi M.2 va SATA portlar","task":"<p>Qo‘llanma: «M.2_2 SATA rejimida ishlatilganda SATA6G_2 o‘chadi». M.2_2 ga SATA M.2 SSD o‘rnatildi, SATA6G_2 da esa HDD bor edi.</p>","predict":{"q":"What about the HDD?","o":["Continue to run","Disappear in BIOS and Windows","Tezlashadi","Switches to read-only mode"],"a":1},"result":"HDD «yo‘qoladi»","why":"Port and slot share one SATA channel only one is active at a time.","more":"Solution: Move the HDD to another SATA port, or move the SSD to an NVMe slot."},
-   {"t":"One RAM module is required","task":"<p>The 4 slot board has one 16 GB module.</p>","predict":{"q":"What would happen if we put a module on A1?","o":["Never works","Ko‘pincha ishlaydi, lekin ishlab chiqaruvchi tavsiyasiga zid; ba’zi platalarda POST o‘tmasligi mumkin","Memory is doubled","Dual mode is turned on"],"a":1},"result":"Not recommended slot","why":"Signal yo‘llari (trassalari) eng uzoq slot (A2) uchun optimallashtirilgan; boshqa slot ishlashi kafolatlanmaydi.","more":"A reference table is always the first source."}]
+  [{"t":"Graphics card in the lower slot","task":"<p>A student put a PCIe 4.0 x16 graphics card into the lower PCIEX16_2 because it was “more convenient” in the case. Manual: PCIEX16_2 — chipset, PCIe 3.0 x4.</p>","predict":{"q":"In which mode does the card run?","o":["PCIe 4.0 x16","PCIe 3.0 x4","Does not work at all","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"The link is set by the weaker capability of the two sides: generation 3.0 (slot), 4 lanes (slot).","more":"CPU-Z → Mainboard → Graphic Interface: Current Link Width x4. Move the card to the upper slot."},
+   {"t":"SATA M.2 and an “NVMe only” slot","task":"<p>A client bought an M.2 SATA SSD (B+M key). The board manual says: “M.2_1 supports PCIe 4.0 x4 mode only”.</p>","predict":{"q":"What happens?","o":["It works, at NVMe speed","It fits physically, but the drive is not detected","The board burns out","It works at SATA speed"],"a":1},"result":"The disk is not detected","why":"A B+M keyed SATA SSD fits an M key connector, but no SATA controller is wired to this slot.","more":"For a SATA M.2, choose a slot the manual lists with “SATA mode”."},
+   {"t":"A second M.2 and the SATA ports","task":"<p>Manual: “SATA6G_2 is disabled when M.2_2 is used in SATA mode”. A SATA M.2 SSD was installed in M.2_2, and SATA6G_2 had an HDD.</p>","predict":{"q":"What happens to the HDD?","o":["It keeps working","It disappears from BIOS and Windows","It gets faster","It switches to read-only mode"],"a":1},"result":"The HDD “disappears”","why":"The port and slot share one SATA channel — only one works at a time.","more":"Fix: move the HDD to another SATA port or use an NVMe SSD in another slot."},
+   {"t":"One RAM module","task":"<p>A 4-slot board has one 16 GB module. Manual: “1 DIMM: A2”.</p>","predict":{"q":"What can happen if the module is put in A1?","o":["It never works","It often works but contradicts the maker's advice; some boards may fail POST","The memory doubles","Dual mode turns on"],"a":1},"result":"Not the recommended slot","why":"The signal traces are optimised for the farthest slot (A2); operation in other slots is not guaranteed.","more":"The manual's table is always the first source."}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks: the simulator and the calculator (above) also count.</p>
   <h3>Task 1. Order of installing an Intel processor</h3>
   <div class="w-order" data-title="Installing into LGA1700"><script type="application/json">
-  ["Disconnect from the network, connect the belt","Lift the lever out of the loop, open the box","Adjusting the triangles and intersections to position the processor vertically down","Lower the frame and insert the front part under the screw head","Putting the lever down on the hook (plastic cap comes out)","Thermopasting and diagonal sealing of pools","Connect the cooler cable to CPU_FAN"]
+  ["Unplug from the mains, put on the wrist strap","Unhook and lift the lever, open the frame","Align the triangle and notches and set the processor straight down","Lower the frame, sliding its front part under the screw head","Lower the lever onto the hook (the plastic cap pops off)","Apply thermal paste and fasten the cooler diagonally","Connect the cooler cable to CPU_FAN"]
   </script></div>
 
   <h3>Task 2. Order of installing an M.2 SSD</h3>
   <div class="w-order" data-title="M.2 NVMe SSD"><script type="application/json">
-  ["Qo‘llanmadan mos M.2 slotni (protsessorga ulangan, NVMe) aniqlash","Removal of the slot radiator and thermoplastic film","Inserting the SSD into the connector at ~ 30°","Pushing the SSD down and securing it with a screw or lock","Reinstalling the Radiator","Check if new disk view is in the BIOS"]
+  ["Find the suitable M.2 slot in the manual (processor-connected, NVMe)","Remove the slot heatsink and peel the film off the thermal pad","Insert the SSD into the connector at ~30°","Press the SSD down and fix it with the screw or latch","Refit the heatsink","Check that the new drive appears in BIOS"]
   </script></div>
 
   <h3>Task 3. Component → most suitable slot</h3>
   <div class="w-match" data-title="Match"><script type="application/json">
-  [["Videokarta (PCIe 4.0 x16)","PCIEX16_1 connected to processor"],["Tizim NVMe SSD (PCIe 4.0)","M.2_1 — protsessorga ulangan"],["Wi-Fi kartasi (x1)","PCIEX1"],["10 Gbit/s network card (x4)","PCIEX16_2 (x4 rejim)"],["2 modules of RAM","A2 va B2"],["3,5″ HDD","SATA porti"]]
+  [["Graphics card (PCIe 4.0 x16)","PCIEX16_1 — connected to the processor"],["System NVMe SSD (PCIe 4.0)","M.2_1 — connected to the CPU"],["Wi-Fi card (x1)","PCIEX1"],["10 Gbit/s network card (x4)","PCIEX16_2 (x4 rejim)"],["2 RAM modules","A2 and B2"],["3.5″ HDD","SATA port"]]
   </script></div>
 
   <h3>Task 4. Situational questions</h3>
   <div class="w-quiz" data-title="5 situations"><script type="application/json">
-  [{"q":"A pin in the LGA socket was found bent.","o":["Platani tok berib sinamaslik; lupa ostida, qo‘llanma va tajribali usta bilan ehtiyotkorlik bilan to‘g‘rilash yoki servisga berish","Press the processor to force the pin back into place","Fill with thermoplastic","E’tibor bermaslik"],"a":0,"e":"A bent pin can cause a short circuit or failure of memory channels, and the use of force makes it worse."},
-   {"q":"The film based on Kuller failed to pick up.","o":["The processor heats up quickly, and the temperature shield works","Kompyuter tezlashadi","Nothing changes","Ventilyator ishlamaydi"],"a":0,"e":"Plate dramatically reduces heat conduction."},
-   {"q":"The RAM module isn't plugged into the slot.","o":["Module intersection slot port compatibility and memory type (DDR4 / DDR5)","Press with more force","Slotni kengaytirish","Reverse the module"],"a":0,"e":"The DDR4 and DDR5 cuts are different they don't fit into each other's slots."},
-   {"q":"The video card is inserted into the slot, but the plank screw does not turn.","o":["The slot and card connector bend due to the weight of the card, breaking contact","There is no risk","Karta tezlashadi","Monitor o‘chadi"],"a":0,"e":"The screw attaches the card to the housing, reducing the load on the slot."},
-   {"q":"M.2 SSD tizim diski bo‘lsin. Qaysi slot afzal?","o":["Protsessorga ulangan M.2_1","Chipsetga ulangan pastki M.2","Any SATA port you want","PCIe x1"],"a":0,"e":"Processor lines minimum latency and full speed."}]
+  [{"q":"A bent pin was found in an LGA socket. The right action?","o":["Do not power the board to test it; straighten it carefully under a magnifier with the manual and an experienced technician, or send it to a service centre","Press the processor hard to “push” the pin back into place","Fill it with thermal paste","Ignore it"],"a":0,"e":"A bent pin leads to a short circuit or dead memory channels. Force makes it worse."},
+   {"q":"The film on the cooler base was not removed. The result?","o":["The processor heats up fast and thermal protection trips","The computer gets faster","Nothing changes","The fan does not work"],"a":0,"e":"The film sharply worsens heat transfer."},
+   {"q":"A RAM module will not go into the slot. What do you check first?","o":["That the module notch matches the slot key, and the memory type (DDR4/DDR5)","Press with more force","Widen the slot","Insert the module backwards"],"a":0,"e":"DDR4 and DDR5 notches differ — they do not fit each other's slots."},
+   {"q":"A graphics card was put in the slot, but the bracket screw was not tightened. The risk?","o":["The card's weight can bend the slot and card connector and break contact","There is no risk","The card gets faster","The monitor turns off"],"a":0,"e":"The screw secures the card to the case and relieves the slot."},
+   {"q":"The M.2 SSD is to be the system drive. Which slot is preferable?","o":["M.2_1 connected to the processor","Lower M.2 connected to the chipset","Any SATA port","PCIe x1"],"a":0,"e":"Processor lanes give the lowest latency and full speed."}]
   </script></div>
 
   <h3>Task 5. Installation on a real stand</h3>
@@ -908,7 +908,7 @@ code{color:var(--accent)}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   /* ---------- Slotlarga o‘rnatish simulyatori ---------- */
   var Z=[ // x,y,w,h — % (viewBox 400×420)
-    {k:'sock',n:'CPU soketi',t:'cpu',x:20,y:9,w:24,h:23},
+    {k:'sock',n:'CPU socket',t:'cpu',x:20,y:9,w:24,h:23},
     {k:'A1',n:'A1',t:'ram',x:52,y:7,w:4,h:36,v:1},{k:'A2',n:'A2',t:'ram',x:57.5,y:7,w:4,h:36,v:1},{k:'B1',n:'B1',t:'ram',x:63,y:7,w:4,h:36,v:1},{k:'B2',n:'B2',t:'ram',x:68.5,y:7,w:4,h:36,v:1},
     {k:'m21',n:'M.2_1 (CPU, 4.0 x4)',t:'m2',x:18,y:36,w:44,h:5},
     {k:'x161',n:'PCIEX16_1 (CPU, 4.0 x16)',t:'pcie',x:12,y:45,w:62,h:5.5},
@@ -918,35 +918,35 @@ code{color:var(--accent)}
     {k:'sata',n:'SATA 1–4',t:'sata',x:78,y:62,w:17,h:16}
   ];
   var IT=[
-    {k:'cpu',n:'Protsessor (LGA1700)',c:'#9CA3AF',t:'cpu'},
-    {k:'paste',n:'Termopasta',c:'#E5E7EB',t:'paste'},
-    {k:'cool',n:'Kuler',c:'#64748B',t:'cool'},
+    {k:'cpu',n:'Processor (LGA1700)',c:'#9CA3AF',t:'cpu'},
+    {k:'paste',n:'Thermal paste',c:'#E5E7EB',t:'paste'},
+    {k:'cool',n:'Cooler',c:'#64748B',t:'cool'},
     {k:'r1',n:'RAM 16 GB (1)',c:'#60A5FA',t:'ram'},
     {k:'r2',n:'RAM 16 GB (2)',c:'#60A5FA',t:'ram'},
-    {k:'nvme',n:'NVMe SSD Gen4 (system) is not supported',c:'#A78BFA',t:'m2'},
-    {k:'gpu',n:'Videokarta (4.0 x16)',c:'#7C3AED',t:'pcie'},
-    {k:'wifi',n:'Wi-Fi kartasi (x1)',c:'#22C55E',t:'pcie1'},
+    {k:'nvme',n:'NVMe SSD Gen4 (system)',c:'#A78BFA',t:'m2'},
+    {k:'gpu',n:'Graphics card (4.0 x16)',c:'#7C3AED',t:'pcie'},
+    {k:'wifi',n:'Wi-Fi card (x1)',c:'#22C55E',t:'pcie1'},
     {k:'sata',n:'SATA cable (HDD)',c:'#FACC15',t:'sata'}
   ];
   var dd=document.getElementById('a04-dd');
   if(dd){
     var tray=dd.querySelector('.a04-tray'), zw=dd.querySelector('.a04-zones'), log=dd.querySelector('.a04-log'), fb=dd.querySelector('.a04-fb'), sel=null, pos={}, zEl={}, iEl={}, ord={}, cnt=0;
-    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' It was taken out of the slot and put back in the box.'); } }); });
+    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' was removed from the slot and returned to the box.'); } }); });
     function say(h,c){ log.innerHTML=h; }
     function zoneOf(k){ return Z.filter(function(z){return z.k===k;})[0]; }
     function occupied(zk){ return Object.keys(pos).filter(function(i){return pos[i]===zk;}); }
     function place(ik,zk){
       var it=IT.filter(function(x){return x.k===ik;})[0], z=zoneOf(zk);
       if(it.t==='paste'||it.t==='cool'){
-        if(zk!=='sock'){ say(':ik-xato: '+it.n+' It\'s just put on the processor socket.'); return; }
-        if(pos.cpu!=='sock'){ say(':ik-xato: Avval protsessorni soketga o‘rnating.'); return; }
-        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Kulerdan oldin termopasta kerak (yoki kuler asosida oldindan surtilgan pasta bo‘lsa — u ham «pasta» qadami hisoblanadi).'); return; }
-        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: Kuler allaqachon o‘rnatilgan.'); return; }
+        if(zk!=='sock'){ say(':ik-xato: '+it.n+' goes only on top of the processor (in the socket).'); return; }
+        if(pos.cpu!=='sock'){ say(':ik-xato: First install the processor in the socket.'); return; }
+        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Thermal paste is needed before the cooler (or, if paste is pre-applied on the cooler base, that also counts as the “paste” step).'); return; }
+        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: The cooler is already installed.'); return; }
       } else {
-        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'RAM only goes into the DIMM slot (cut and length are different).',m2:'M.2 SSD faqat M.2 ulagichiga o‘rnatiladi.',pcie:'The graphics card only supports a PCIe x16 slot.',pcie1:'The Wi-Fi card is inserted into the PCIe slot.',cpu:'The processor is only on the socket.',sata:'A SATA cable connects only to a SATA port.'}; say(':ik-xato: Mos emas. '+why[it.t]); return; }
-        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' band.'); return; }
-        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 videokarta ostida qoldi — avval kartani olib (PCIEX16_1 ni bosing — karta qutiga qaytadi), keyin SSD ni o‘rnating. (Real hayotda ham shunday: M.2 ni kartadan oldin o‘rnatish qulay.)'); return; }
-        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: Soket kuler bilan yopilgan.'); return; }
+        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'RAM goes only into a DIMM slot (the notch and length differ).',m2:'An M.2 SSD is installed only in an M.2 connector.',pcie:'A graphics card fits only a PCIe x16-shaped slot.',pcie1:'A Wi-Fi card is installed in a PCIe slot.',cpu:'The processor goes only into the socket.',sata:'A SATA cable connects only to a SATA port.'}; say(':ik-xato: Not compatible. '+why[it.t]); return; }
+        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' occupied.'); return; }
+        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 is now under the graphics card — first remove the card (click PCIEX16_1 — the card returns to the box), then install the SSD. (It is the same in real life: it is easier to install M.2 before the card.)'); return; }
+        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: The socket is covered by the cooler.'); return; }
       }
       pos[ik]=zk; ord[ik]=++cnt; var b=iEl[ik]; b.style.display='none'; if(sel===ik){ sel=null; }
       refresh(); say(':ik-ok: '+it.n+' → '+z.n);
@@ -960,28 +960,28 @@ code{color:var(--accent)}
         if(drag){ e.preventDefault(); ghost.style.left=(e.clientX+8)+'px'; ghost.style.top=(e.clientY+8)+'px'; var t=document.elementFromPoint(e.clientX,e.clientY); var z=t&&t.closest?t.closest('.a04-z'):null; if(hov&&hov!==z) hov.classList.remove('hov'); if(z) z.classList.add('hov'); hov=z; } }
       function up(e){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn);
         if(drag){ if(ghost) ghost.remove(); ghost=null; if(hov){ hov.classList.remove('hov'); place(it.k,hov.dataset.k); } hov=null; drag=false; }
-        else { unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } }
+        else { unsel(); sel=it.k; b.classList.add('sel'); say('Selected: <b>'+it.n+'</b>. Now click a slot.'); } }
       function cn(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn); if(ghost) ghost.remove(); ghost=null; drag=false; if(hov) hov.classList.remove('hov'); hov=null; }
       b.addEventListener('pointerdown',function(e){ if(e.button>0) return; sx=e.clientX; sy=e.clientY; drag=false; document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',cn); });
-      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } });
+      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Selected: <b>'+it.n+'</b>. Now click a slot.'); } });
     });
     dd.querySelector('.a04-rst').addEventListener('click',function(){ pos={}; sel=null; IT.forEach(function(it){ iEl[it.k].style.display=''; }); unsel(); refresh(); fb.className='fb a04-fb'; say('Select or drag a component.'); });
     dd.querySelector('.a04-chk').addEventListener('click',function(){
-      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='Avval barcha '+IT.length+' place the component (left: '+(IT.length-Object.keys(pos).length)+').'; return; }
+      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='First, all '+IT.length+' components to place (left: '+(IT.length-Object.keys(pos).length)+').'; return; }
       var g=0, m=[];
       function mark(zk,c){ zEl[zk].classList.add(c); }
       // RAM
       var rs=[pos.r1,pos.r2].sort().join(',');
-      if(rs==='A2,B2'){ g+=2; m.push('✓ RAM: A2 + B2 Recommended by the manual, Dual mode.'); mark('A2','ide'); mark('B2','ide'); }
-      else if(rs==='A1,B1'){ g+=1; m.push('~ RAM: A1 + B1 — Dual rejim bo‘ladi, lekin qo‘llanma ikki modul uchun A2/B2 ni tavsiya qiladi.'); mark('A1','mid'); mark('B1','mid'); }
-      else { m.push('✗ RAM: '+rs+' both modules on the same channel (A1+A2 or B1+B2): Single mode.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
-      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — protsessorga ulangan, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 — ishlaydi, lekin chipset orqali va PCIe 3.0 x4: Gen4 SSD tezligining yarmi. Tizim diski uchun M.2_1.'); mark('m22','mid'); }
-      if(pos.gpu==='x161'){ g++; m.push('✓ Videokarta: PCIEX16_1 — to‘liq x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Videokarta: PCIEX16_2 — faqat 3.0 x4 rejim, unumdorlik sezilarli pasayadi.'); mark('x162','bad'); }
-      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi: PCIEX1_1 is ideal for x1 card, leaving the x4 slot empty.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 — ishlaydi, lekin x4 slotni band qiladi; PCIEX1_1 bo‘sh turibdi.'); mark('x162','mid'); } else { m.push('Wi-Fi: PCIEX16_1 has occupied the video card slot.'); mark('x161','bad'); }
-      g+=3; m.push('✓ Protsessor, termopasta va kuler to‘g‘ri tartibda o‘rnatildi; SATA kabel SATA portda.'); mark('sock','ide'); mark('sata','ide');
+      if(rs==='A2,B2'){ g+=2; m.push('✓ RAM: A2 + B2 — the manual\'s recommendation, Dual mode.'); mark('A2','ide'); mark('B2','ide'); }
+      else if(rs==='A1,B1'){ g+=1; m.push('~ RAM: A1 + B1 — Dual mode works, but for two modules the manual recommends A2/B2.'); mark('A1','mid'); mark('B1','mid'); }
+      else { m.push('✗ RAM: '+rs+' — both modules are in one channel (A1+A2 or B1+B2): Single mode. The right choice is A2 + B2.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
+      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — connected to the CPU, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 works, but through the chipset at PCIe 3.0 x4: half the speed of a Gen4 SSD. Use M.2_1 for the system drive.'); mark('m22','mid'); }
+      if(pos.gpu==='x161'){ g++; m.push('✓ Graphics card: PCIEX16_1 — full x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Graphics card: PCIEX16_2 — only 3.0 x4 mode, performance drops noticeably.'); mark('x162','bad'); }
+      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi: PCIEX1_1 — ideal for an x1 card, the x4 slot stays free.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 works, but occupies the x4 slot while PCIEX1_1 is empty.'); mark('x162','mid'); } else { m.push('✗ Wi-Fi: PCIEX16_1 took the graphics card slot.'); mark('x161','bad'); }
+      g+=3; m.push('✓ Processor, thermal paste and cooler installed in the right order; SATA cable in a SATA port.'); mark('sock','ide'); mark('sata','ide');
       var T=8; fb.className='fb a04-fb show '+(g===T?'ok':'no');
-      fb.innerHTML=(g===T?':ik-kubok: Ideal konfiguratsiya! ':'<b>Natija: '+g+' / '+T+'</b><br>')+m.join('<br>');
-      score('a04-dd',g,T,'Installation simulator in the slots');
+      fb.innerHTML=(g===T?':ik-kubok: Ideal configuration! ':'<b>Result: '+g+' / '+T+'</b><br>')+m.join('<br>');
+      score('a04-dd',g,T,'Slot installation simulator');
     });
     refresh();
   }
@@ -990,24 +990,24 @@ code{color:var(--accent)}
   var pc=document.getElementById('a04-pc');
   if(pc){
     var gs=pc.querySelector('.a04-g'), ls=pc.querySelector('.a04-l'), out=pc.querySelector('.a04-out');
-    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' GB/s (in one direction)'; }
+    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' GB/s (one direction)'; }
     gs.addEventListener('change',calc); ls.addEventListener('change',calc); calc();
     var Q=[
-      {q:"PCIe 4.0 x4 NVMe SSD — nazariy maksimum (GB/s, 1 xona aniqlikda)?",a:7.9,tol:0.25},
+      {q:"PCIe 4.0 x4 NVMe SSD — theoretical maximum (GB/s, to 1 decimal place)?",a:7.9,tol:0.25},
       {q:"Shu SSD PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 4.0 x16 videokarta PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 5.0 x16 slot — maksimum (GB/s, butun son)?",a:63,tol:1.5},
+      {q:"A PCIe 4.0 x16 graphics card in a PCIe 3.0 x4 slot. Maximum (GB/s)?",a:3.9,tol:0.2},
+      {q:"PCIe 5.0 x16 slot — maximum (GB/s, whole number)?",a:63,tol:1.5},
       {q:"PCIe 4.0 x8 da ishlovchi karta 4.0 x16 slotda. Maksimum (GB/s)?",a:15.8,tol:0.4}
     ];
     var qb=pc.querySelector('.a04-qs'), pfb=pc.querySelector('.a04-pfb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a04-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='GB/s'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); qb.appendChild(r); rows.push([r,inp,d]); });
     pc.querySelector('.a04-pchk').addEventListener('click',function(){ var g=0; rows.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: Barchasi to‘g‘ri! Qoida: ulanish = min(avlodlar) × min(liniyalar).':':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. Eslatma: ikki tomonning kichik avlodi va kichik liniyalar soni olinadi; Gen3 ≈ 0,985, Gen4 ≈ 1,97, Gen5 ≈ 3,94 GB/s bir liniyaga.';
-      score('a04-pc',g,Q.length,'PCIe o‘tkazuvchanligi'); });
+      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: All correct! Rule: link = min(generations) × min(lanes).':':ik-xato: Correct: '+g+' / '+Q.length+'. Note: take the lower generation and the lower lane count of the two sides; per lane Gen3 ≈ 0.985, Gen4 ≈ 1.97, Gen5 ≈ 3.94 GB/s.';
+      score('a04-pc',g,Q.length,'PCIe bandwidth'); });
   }
   /* ---------- Boss ---------- */
   var OPT=["— slot —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
-  var DV=[["Videokarta (PCIe 4.0 x16)",["PCIEX16_1"]],["The video recording card (PCIe x4)",["PCIEX16_2"]],["Wi-Fi kartasi (x1)",["PCIEX1_1"]],["Tizim NVMe SSD (PCIe 4.0)",["M.2_1"]],["Loyihalar uchun ikkinchi NVMe SSD (PCIe 3.0)",["M.2_2"]],["The file is stored on the SATA hard drive .",["SATA6G_1","SATA6G_3"]],["The file is stored on the SATA hard drive .",["SATA6G_1","SATA6G_3"]]];
+  var DV=[["Graphics card (PCIe 4.0 x16)",["PCIEX16_1"]],["Video capture card (PCIe x4)",["PCIEX16_2"]],["Wi-Fi card (x1)",["PCIEX1_1"]],["System NVMe SSD (PCIe 4.0)",["M.2_1"]],["A second NVMe SSD for projects (PCIe 3.0)",["M.2_2"]],["Archive HDD No. 1 (SATA)",["SATA6G_1","SATA6G_3"]],["Archive HDD No. 2 (SATA)",["SATA6G_1","SATA6G_3"]]];
   var bw=document.getElementById('a04-boss');
   if(bw){
     var bl=bw.querySelector('.a04-bl'), bfb=bw.querySelector('.a04-bfb'), R=[];
@@ -1016,12 +1016,12 @@ code{color:var(--accent)}
       var v=R.map(function(x){return x[1].value;}), g=0, msg=[], cnt={};
       v.forEach(function(s){ if(s!==OPT[0]) cnt[s]=(cnt[s]||0)+1; });
       R.forEach(function(x,i){ var s=v[i], ok=x[2][1].indexOf(s)>=0&&cnt[s]===1; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ M.2_3 band bo‘lsa PCIEX16_2 o‘chadi — video yozish kartasi ishlamaydi. Ikkinchi SSD — M.2_2 (NVMe rejimida SATA portlarga ta’sir qilmaydi).');
-      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' I\'ve selected a few devices for the GUI.'); });
-      if(v[0]!=='PCIEX16_1') msg.push('The video card only works in full x16 on PCIEX16_1.');
-      if(v[3]!=='M.2_1') msg.push('✗ Tizim diski (Gen4) — protsessorga ulangan M.2_1 da.');
+      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ If M.2_3 is occupied, PCIEX16_2 is disabled — the capture card will not work. Put the second SSD in M.2_2 (in NVMe mode it does not affect SATA ports).');
+      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' has several devices selected for it.'); });
+      if(v[0]!=='PCIEX16_1') msg.push('✗ The graphics card runs at full x16 only in PCIEX16_1.');
+      if(v[3]!=='M.2_1') msg.push('✗ The system drive (Gen4) should be in M.2_1, which is connected to the CPU.');
       bfb.className='fb a04-bfb show '+(g===DV.length?'ok':'no');
-      bfb.innerHTML=(g===DV.length?':ik-kubok: Reja mukammal: barcha qurilmalar bir vaqtda, eng yuqori tezlikda ishlaydi. HDD lar SATA6G_1 va 3 da — SATA6G_2 M.2_2 bilan umumiy, uni ehtiyot uchun bo‘sh qoldirdingiz.':':ik-xato: To‘g‘ri: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'Re-read the lane sharing notes.'));
+      bfb.innerHTML=(g===DV.length?':ik-kubok: The plan is perfect: all devices run at once at top speed. The HDDs are on SATA6G_1 and 3 — SATA6G_2 is shared with M.2_2, and you wisely left it free.':':ik-xato: Correct: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'Read the lane sharing notes again.'));
       score('a04-boss',g,DV.length,'Boss: configuration plan');
     });
   }
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What do you look for when directing the processor directly to a socket?","o":["Corner triangle and intersections","Read the processor record","Rangiga","Og‘irligiga"],"a":0,"e":"Triangles and cuts mechanical wrench."},
-   {"q":"What's the best video card slot?","o":["PCIEX16_1 connected to processor","PCIEX16_2 connected to the chipset","PCIEX1","M.2_2"],"a":0,"e":"The full x16 line and the top of the line."},
-   {"q":"PCIe 4.0 SSD PCIe 3.0 slotda qanday ishlaydi?","o":["PCIe 3.0 tezligida","Ishlamaydi","PCIe 4.0 tezligida","PCIe 5.0 tezligida"],"a":0,"e":"Backward compatibility: slower speed to the side."},
-   {"q":"M.2 radiatoridagi termoprokladka bilan nima qilinadi?","o":["Protective film is removed","Permanently deleted","The thermostat is drawn over it","Hech narsa"],"a":0,"e":"If the board is left, heat doesn't go from the SSD to the radiator."},
-   {"q":"Qo‘llanmada «M.2_2 SATA rejimida SATA6G_2 o‘chadi» deyilgan. Bu qanday hodisa?","o":["Lane sharing","Nosozlik","Overklok","Dual Channel"],"a":0,"e":"Chipset resources are shared between slots."}]
+  [{"q":"What do you look at to orient the processor correctly in the socket?","o":["The triangle mark in the corner and the notches","Whether the processor's text is readable","The colour","Its weight"],"a":0,"e":"The triangle and notches are a mechanical key."},
+   {"q":"The most suitable slot for a graphics card?","o":["PCIEX16_1 connected to the processor","PCIEX16_2 connected to the chipset","PCIEX1","M.2_2"],"a":0,"e":"Full x16 lanes and the highest generation."},
+   {"q":"How does a PCIe 4.0 SSD work in a PCIe 3.0 slot?","o":["At PCIe 3.0 speed","Does not work","At PCIe 4.0 speed","At PCIe 5.0 speed"],"a":0,"e":"Backward compatibility: the speed of the slower side."},
+   {"q":"What is done with the thermal pad on an M.2 heatsink?","o":["The protective film is removed","It is removed completely","Thermal paste is spread on top","Nothing"],"a":0,"e":"If the film stays, heat does not pass from the SSD to the heatsink."},
+   {"q":"The manual says “SATA6G_2 is disabled when M.2_2 is in SATA mode”. What is this?","o":["Lane sharing","A fault","Overclocking","Dual Channel"],"a":0,"e":"Chipset resources are shared between slots."}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“The PCI Express interface and its generations”</b> (4 hours). For your variant prepare a 3–4-page analytical paper, calculations and a practical part based on the manual of your own (or a chosen) motherboard.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["PCIe 1.0 dan 5.0 gacha (va keyingi avlodlar): liniya tezligi, kodlash usuli, o‘tkazuvchanlik jadvali va xulosa.",
-   "How the PCIe lines are distributed between processor and chipset: diagram in an example of one modern Intel and one AMD platform.",
-   "Mexanik va elektr kenglik: x1, x4, x8, x16 slotlar; ochiq uchli (open-ended) slotlar va riser kabellar.",
-   "Effect of PCIe generation and number of lines on video card performance: source-based analysis (provide exact numbers with the source).",
-   "NVMe SSD va PCIe: M.2, U.2 va PCIe kartali SSD lar; tanlash mezonlari.",
-   "Lane sharing: a table of all restrictions in your chosen motherboard's manual and the most effective configuration suggestion.",
-   "PCIe bifurcation: how to split an x16 slot into x4/x4/x4/x4, support and BIOS settings.",
-   "External devices through PCIe: PCIe tunneling on Thunderbolt and USB4, an external video card box.",
-   "PCIe on server motherboards: multi-processor systems, multiple lines, and their specificity in maintenance.",
-   "Security when installing and replacing a PCIe card: ESD, power cables (6/8-pin, 12VHPWR), heavy card support.",
-   "PCIe settings in BIOS/UEFI: manual selection of the slot generation, ASPM, Above 4G Decoding and Resizable BAR (buttons and when needed).",
-   "PCIe nosozliklari diagnostikasi: karta tanilmaydi, link width past, beqaror ishlash; tekshirish algoritmi va vositalar (CPU-Z, Device Manager, GPU-Z)."]
+  ["From PCIe 1.0 to 5.0 (and later generations): lane speed, encoding, a bandwidth table and a conclusion.",
+   "How PCIe lanes are divided between the processor and chipset: a diagram for one modern Intel and one AMD platform.",
+   "Mechanical and electrical width: x1, x4, x8, x16 slots; open-ended slots and riser cables.",
+   "The effect of PCIe generation and lane count on graphics card performance: a source-based analysis (cite exact figures with their sources).",
+   "NVMe SSDs and PCIe: M.2, U.2 and PCIe card SSDs; selection criteria.",
+   "Lane sharing: a table of all restrictions in the manual of your chosen motherboard and the most efficient configuration.",
+   "PCIe bifurcation: splitting one x16 slot into x4/x4/x4/x4, its use and the BIOS setting.",
+   "External devices over PCIe: PCIe tunnelling in Thunderbolt and USB4, external graphics card enclosures.",
+   "PCIe on server motherboards: multiprocessor systems, many lanes and their maintenance specifics.",
+   "Safety when installing and replacing a PCIe card: ESD, power cables (6/8-pin, 12VHPWR), support for heavy cards.",
+   "PCIe settings in BIOS/UEFI: choosing the slot generation manually, ASPM, Above 4G Decoding and Resizable BAR (concepts and when needed).",
+   "Diagnosing PCIe faults: a card not detected, low link width, unstable operation; the checking algorithm and tools (CPU-Z, Device Manager, GPU-Z)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1291,7 +1291,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1303,7 +1303,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

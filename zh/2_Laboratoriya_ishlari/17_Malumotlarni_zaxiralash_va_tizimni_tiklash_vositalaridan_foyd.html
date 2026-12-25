@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ktx", "title": "使用数据备份和系统恢复工具（以Windows Backup、Acronis Disk Image程序为例）", "lead": "离提交毕业论文只剩一周，笔记本硬盘“烧”了。或者勒索软件把你的课程作业当成了“人质”。这种时候只有一样东西能救你——<b>事先做好并验证过的备份</b>。今天你将用Windows内置工具（Windows Backup、File History、系统映像、还原点）和磁盘映像软件<b>Acronis</b>创建备份、设置计划，最重要的是练习恢复。", "duration": "2 个学时（80 分钟）", "goals": ["解释完全备份、增量备份和差异备份的区别，并根据情况选择合适的方案", "依据“3-2-1”规则以及 RPO、RTO 概念制定备份策略", "使用 Windows Backup、File History、系统映像和还原点，并说出它们的区别", "用 Acronis 创建磁盘/分区映像，设置计划任务和备份方案，并完成校验（validation）", "判断要恢复到指定日期的状态需要哪些备份文件", "进行恢复演练（restore drill），并在报告中确认结果"], "plan": ["使用数据备份和系统恢复工具（以Windows Backup、Acronis Disk Image程序为例）"], "file": "17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "laboratoriya", "num": 17, "prog": "ktx", "title": "使用数据备份和系统恢复工具（以Windows Backup、Acronis Disk Image程序为例）", "lead": "离提交毕业论文只剩一周，笔记本硬盘“烧”了。或者勒索软件把你的课程作业当成了“人质”。这种时候只有一样东西能救你——<b>事先做好并验证过的备份</b>。今天你将用Windows内置工具（Windows Backup、File History、系统映像、还原点）和磁盘映像软件<b>Acronis</b>创建备份、设置计划，最重要的是练习恢复。", "duration": "2课时（80分钟）", "goals": ["解释完全备份、增量备份和差异备份的区别，并根据情况选择合适的方案", "依据“3-2-1”规则以及 RPO、RTO 概念制定备份策略", "使用 Windows Backup、File History、系统映像和还原点，并说出它们的区别", "用 Acronis 创建磁盘/分区映像，设置计划任务和备份方案，并完成校验（validation）", "判断要恢复到指定日期的状态需要哪些备份文件", "进行恢复演练（restore drill），并在报告中确认结果"], "plan": ["使用数据备份和系统恢复工具（以Windows Backup、Acronis Disk Image程序为例）"], "file": "17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -676,15 +676,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"完整备份（full backup）","d":"所有已选的数据的完整副本. 仅靠它就可以恢复，但最耗费空间和时间."},
-   {"t":"增量备份（incremental）","d":"只有 <b>最后的任何备份</b> 快速和紧，但需要一个完整的链+所有后续增量来恢复."},
-   {"t":"差异备份（differential）","d":"只有 <b>最后一个完整的备份</b> 它们每天都在变大，但是完全加上一个微分数就足以恢复."},
-   {"t":"磁盘的图像","d":"磁盘或分区的部门/文件系统级完整副本：包括OT，应用程序，设置和文件. 可以恢复整个系统."},
-   {"t":"«3-2-1» qoidasi","d":"至少有3个副本 （原件+2个备份），两个在不同的载体上，一个在另一个位置 （例如云或其他建筑）."},
-   {"t":"RPO","d":"恢复点目标 （RPO） 是我们愿意丢失的时间.如果是每日备份，那么 RPO 就等于1天."},
-   {"t":"RTO","d":"恢复时间目标 我们需要多少时间才能重新启动系统. 从图像中恢复比手工编辑文件要快得多."},
-   {"t":"恢复点 （restore point）","d":"Windows 系统文件，目录，驱动程序和安装应用的状态图片. 不支持私人文件！"},
-   {"t":"救援媒体 （rescue / recovery media）","d":"即使计算机没有启动 Windows，它也可以从备份恢复的硬盘或磁盘."}
+   {"t":"完整备份（full backup）","d":"所选全部数据的完整副本。单靠它即可恢复，但占用空间和时间最多。"},
+   {"t":"增量备份（incremental）","d":"只备份自<b>上一次任意备份</b>以来变化的数据。快速、小巧，但恢复时需要完整备份加上其后的整条增量链。"},
+   {"t":"差异备份（differential）","d":"只备份自<b>上一次完整备份</b>以来变化的数据。每天变大，但恢复时只需完整备份加一个（最新的）差异备份。"},
+   {"t":"磁盘映像（image）","d":"在扇区或文件系统层面对磁盘或分区做的完整副本：操作系统、软件、设置和文件一起。可恢复整个系统。"},
+   {"t":"“3-2-1”法则","d":"至少 3 份副本（原件 + 2 份备份），存于 2 种不同介质，其中 1 份异地保存（如云端或另一栋楼）。"},
+   {"t":"RPO","d":"Recovery Point Objective——可接受丢失多长时间的数据。每天备份时 RPO ≈ 1 天。"},
+   {"t":"RTO","d":"Recovery Time Objective——系统必须在多长时间内恢复运行。从映像恢复远快于手工收集文件。"},
+   {"t":"还原点（restore point）","d":"Windows 系统文件、注册表、驱动和已安装软件状态的快照。不备份个人文件！"},
+   {"t":"救援工具（rescue/recovery media）","d":"即使电脑无法进入 Windows，也可从它启动并用备份恢复的 U 盘或光盘。"}
   ]
   </script></div>
 </section>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
     <svg viewBox="0 0 760 210" role="img" aria-label="备份类型" style="width:100%;height:auto">
       <g font-family="Fira Code,monospace" font-size="12">
         <text x="10" y="40" fill="currentColor">完整</text>
-        <text x="10" y="105" fill="currentColor">增量</text>
+        <text x="10" y="105" fill="currentColor">增量式</text>
         <text x="10" y="170" fill="currentColor">差异备份</text>
         <g fill="#4ADE80" fill-opacity=".35" stroke="#4ADE80">
           <rect x="120" y="22" width="80" height="26" rx="5"/><rect x="210" y="22" width="80" height="26" rx="5"/><rect x="300" y="22" width="80" height="26" rx="5"/><rect x="390" y="22" width="80" height="26" rx="5"/>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
         <g fill="#FACC15" fill-opacity=".35" stroke="#FACC15">
           <rect x="210" y="157" width="16" height="16" rx="3"/><rect x="300" y="157" width="32" height="16" rx="3"/><rect x="390" y="157" width="48" height="16" rx="3"/>
         </g>
-        <g fill="currentColor" opacity=".7" font-size="11"><text x="140" y="70">周一</text><text x="230" y="70">周二</text><text x="320" y="70">周四</text><text x="410" y="70">在Pa</text></g>
+        <g fill="currentColor" opacity=".7" font-size="11"><text x="140" y="70">周一</text><text x="230" y="70">周二</text><text x="320" y="70">周三</text><text x="410" y="70">周四</text></g>
         <text x="500" y="40" fill="currentColor" font-size="11">恢复：1 个文件 · 占用空间：很大</text>
         <text x="500" y="105" fill="currentColor" font-size="11">恢复：F + Se + Ch + Pa · 占用空间：小</text>
         <text x="500" y="170" fill="currentColor" font-size="11">恢复：F + Pa(diff) · 占用空间：中等</text>
@@ -731,11 +731,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-bulut:</span><b>云端</b>OneDrive、Google Drive适合做“异地1份副本”，但同步 ≠ 备份：被删除或加密的文件同样会被同步。</div>
   </div>
   <div class="w-tf" data-title="热身：5 个想法"><script type="application/json">
-  [{"s":"恢复点 （System Restore） 将返回已删除的个人文件.","a":false,"e":"系统文件，目录和应用程序的恢复点. 个人文件需要\"文件历史记录\"或其他备份."},
-   {"s":"为了从差分储备中恢复，只需要一个完整的存储和最后一个差分.","a":true,"e":"差异始终保存自最后一个完整备份以来的变化."},
-   {"s":"如果一个文件在增量链中被破坏了，那么它将无法恢复所有后续的状态.","a":true,"e":"每一个增量都依赖于前者，如果链断裂了，那么下一个也会消失.所以验证很重要."},
-   {"s":"一个磁盘上的 C： 和 D： 区分为2种不同的载体.","a":false,"e":"这是一个物理磁盘.如果它坏了，那么这两个部分都会被丢失."},
-   {"s":"云端同步文件即使遭到加密攻击，也始终保持干净.","a":false,"e":"已加密的文件也可以同步.版本历史或单独备份是很有帮助的."}]
+  [{"s":"还原点（System Restore）能找回已删除的个人文档。","a":false,"e":"还原点针对系统文件、注册表和软件。个人文件需要 File History 或其他备份。"},
+   {"s":"从差异备份恢复时，完整备份加最后一个差异备份就够了。","a":true,"e":"差异备份始终保存自上次完整备份以来的变化。"},
+   {"s":"增量链中一个文件损坏，其后的所有状态都无法恢复。","a":true,"e":"每个增量都依赖前一个——链条一断，之后的还原点全部丢失。因此校验（validation）很重要。"},
+   {"s":"同一磁盘上的 C: 和 D: 分区算作“2 种介质”。","a":false,"e":"它们是同一块物理硬盘。硬盘一坏，两个分区全丢。"},
+   {"s":"即使遭勒索软件攻击，云同步文件夹也总能保持干净。","a":false,"e":"加密后的文件同样会被同步。版本历史或独立备份才有用。"}]
   </script></div>
 </section>
 
@@ -800,7 +800,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a17-plan'); if(!w) return;
-    var D=['Du','Se','Ch','Pa','Ju','Sh','Ya'], T=['F','I','D','-'], NM={F:'完整',I:'Inkr',D:'Diff','-':'yo‘q'};
+    var D=['Du','Se','Ch','Pa','Ju','Sh','Ya'], T=['F','I','D','-'], NM={F:'完整',I:'Inkr',D:'Diff','-':'否'};
     var s=['F','I','I','I','I','I','I'], FULL=120, CH=3;
     var box=w.querySelector('.a17-days');
     function calc(){
@@ -822,21 +822,21 @@ code{color:var(--accent)}
     }
     function draw(){
       var r=calc();
-      box.innerHTML=D.map(function(d,i){var t=s[i];return '<div class="a17-d"><b>'+d+'</b><button type="button" data-i="'+i+'" class="'+(t==='-'?'':'t'+t)+'">'+NM[t]+'</button><small>'+(t==='-'?'—':r.sizes[i]+' GB')+'</small><small>'+(r.chain[i]?'tiklash: '+r.chain[i]+' fayl':'tiklash: —')+'</small></div>';}).join('');
+      box.innerHTML=D.map(function(d,i){var t=s[i];return '<div class="a17-d"><b>'+d+'</b><button type="button" data-i="'+i+'" class="'+(t==='-'?'':'t'+t)+'">'+NM[t]+'</button><small>'+(t==='-'?'—':r.sizes[i]+' GB')+'</small><small>'+(r.chain[i]?'tiklash: '+r.chain[i]+' 个文件':'恢复：—')+'</small></div>';}).join('');
       [].forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');s[i]=T[(T.indexOf(s[i])+1)%4];draw();});});
       w.querySelector('.a17-meter i').style.width=Math.min(100,r.total/200*100)+'%';
       w.querySelector('.a17-meter i').style.background=r.total>200?'var(--bad)':'var(--accent)';
-      w.querySelector('.a17-sum').textContent='Haftalik hajm: '+r.total+' GB / 200 GB';
+      w.querySelector('.a17-sum').textContent='每周数据量： '+r.total+' GB / 200 GB';
     }
     w.querySelector('.a17-chk').addEventListener('click',function(){
       var r=calc(), e=[];
-      if(s[0]!=='F') e.push('(4) Hafta to‘liq zaxira bilan boshlanmagan: dushanbadagi inkrement/differensial tayanadigan asos yo‘q.');
-      if(s.indexOf('-')>=0) e.push('(1) Zaxirasiz kun bor — o‘sha kuni RPO 1 kundan oshadi.');
-      if(r.total>200) e.push('(2) Haftalik hajm '+r.total+' 太多GB的磁盘');
-      var mx=0; r.chain.forEach(function(c){if(c&&c>mx)mx=c;}); if(mx>3) e.push('(3) Ba’zi kunlar uchun tiklashga '+mx+' 链条太长了 （RTO会增加，只要一个破碎的文件就会停止整个链路）.');
+      if(s[0]!=='F') e.push('(4) 本周没有以完整备份开始：周一的增量/差异备份缺少基础。');
+      if(s.indexOf('-')>=0) e.push('(1) 有一天没有备份——当天 RPO 超过 1 天。');
+      if(r.total>200) e.push('(2) 每周数据量 '+r.total+' GB——磁盘装不下。');
+      var mx=0; r.chain.forEach(function(c){if(c&&c>mx)mx=c;}); if(mx>3) e.push('(3) 某些日期的恢复需要 '+mx+' 个文件——链条过长（RTO 增大，一个损坏文件就会使全部停摆）。');
       var o=w.querySelector('.a17-res');
       if(e.length){o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: '+e.join('<br>');}
-      else {o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Barcha talablar bajarildi! Hajm '+r.total+' GB，最长的恢复链 '+mx+' fayl. '+(s.slice(1).every(function(x){return x==='D';})?'这是一个经典的整数+每日微分图.':'有趣的解决方案：在报告中，请解释为什么您选择了这个方法.');}
+      else {o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: 所有要求均已满足！数据量 '+r.total+' GB，最长恢复链 '+mx+' 个文件。 '+(s.slice(1).every(function(x){return x==='D';})?'这是经典的“完整 + 每日差异”方案。':'方案很有意思——请在报告中说明为何这样选择。');}
     });
     draw();
   })();
@@ -865,21 +865,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a17-drill'); if(!w) return;
     var H=[
-      {n:'Disk buzildi',t:'周五早上，笔记本电脑的SSD失效了. 我安装了一个新的SSD. 我们需要在星期四晚上恢复.',f:['Du_FULL.tibx','Se_INC.tibx','Ch_INC.tibx','Pa_INC.tibx'],ok:[0,1,2,3],e:'渐进链：完整 + 下一个 <b>所有的</b> 如果一个人失败了，那么另一个人就会被淘汰.'},
-      {n:'Xato o‘chirish',t:'需要周三晚上的"报告"文件. 备份：星期日满，然后每天微分.',f:['Ya_FULL','Du_DIFF','Se_DIFF','Ch_DIFF','Pa_DIFF'],ok:[0,3],e:'差异是自完全备份以来的变化.所以完全+需要一天的差异就足够了.'},
-      {n:'Shifrlovchi',t:'编码器 <b>周三上午</b> 储备：周一充满，然后每天晚上增加. 你需要恢复清洁状态.',f:['Du_FULL','周二晚上 （Se_INC）','周三晚上 （Ch_INC）','周四晚上 （Pa_INC）'],ok:[0,1],e:'周三和周四的副本已经加密了文件. 最新的 <b>清洁的</b> 时间点：星期二晚上.周三的日常工作将会消失，RPO正在运行.'}
+      {n:'磁盘损坏',t:'周五早上笔记本 SSD 故障。已换上新 SSD。需要恢复到周四晚上的状态。',f:['Du_FULL.tibx','Se_INC.tibx','Ch_INC.tibx','Pa_INC.tibx'],ok:[0,1,2,3],e:'增量链：完整备份加其后按顺序排列的<b>全部</b>增量。缺一个，后面的就无法恢复。'},
+      {n:'误删',t:'需要周三晚上状态的“报告”文件夹。备份情况：周日完整备份，之后每天差异备份。',f:['Ya_FULL','Du_DIFF','Se_DIFF','Ch_DIFF','Pa_DIFF'],ok:[0,3],e:'差异备份包含自完整备份以来的全部变化。因此完整备份加所需当天的一个差异备份即可。'},
+      {n:'勒索软件',t:'勒索软件在<b>周三早上</b>启动，但周五才被发现。备份情况：周一完整备份，之后每晚增量备份。需要恢复到干净状态。',f:['Du_FULL','Se_INC（周二晚上）','Ch_INC（周三晚上）','Pa_INC（周四晚上）'],ok:[0,1],e:'周三和周四的副本中已经含有加密文件。最后一个<b>干净</b>的时间点是周二晚上。周三的工作会丢失——这就是实际中的 RPO。'}
     ];
     var cur=0, done={}, tabs=w.querySelector('.a17-tabs'), ul=w.querySelector('.a17-list'), o=w.querySelector('.a17-o');
     H.forEach(function(h,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+h.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
     function pick(k){cur=k;[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a17-inc').innerHTML='<b>Hodisa '+(k+1)+':</b> '+H[k].t;
+      w.querySelector('.a17-inc').innerHTML='<b>事件 '+(k+1)+':</b> '+H[k].t;
       ul.innerHTML=H[k].f.map(function(f,i){return '<li><label><input type="checkbox" value="'+i+'"> <code>'+f+'</code></label></li>';}).join('');
       o.style.border='';o.textContent='请勾选需要的文件。';}
     w.querySelector('.a17-rc').addEventListener('click',function(){var h=H[cur], sel=[].map.call(ul.querySelectorAll('input:checked'),function(i){return +i.value;});
       var good=sel.length===h.ok.length&&h.ok.every(function(x){return sel.indexOf(x)>=0;});
-      if(good){done[cur]=true;tabs.children[cur].classList.add('ok');o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Tiklash muvaffaqiyatli! '+h.e+' ('+Object.keys(done).length+' / 3)';}
+      if(good){done[cur]=true;tabs.children[cur].classList.add('ok');o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: 恢复成功！ '+h.e+' ('+Object.keys(done).length+' / 3)';}
       else{var miss=h.ok.filter(function(x){return sel.indexOf(x)<0;}).length, extra=sel.filter(function(x){return h.ok.indexOf(x)<0;}).length;
-        o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: Tiklash muvaffaqiyatsiz: '+(miss?miss+' 缺少一个文件. ':'')+(extra?extra+' 每个多余或受损的文件都被选中. ':'')+'重读备份类型和事件时间.';}
+        o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: 恢复失败： '+(miss?miss+' 个必需文件缺失。 ':'')+(extra?extra+' 个多余或损坏的文件被选中。 ':'')+'请重新阅读备份类型和事故时间。';}
     });
     pick(0);
   })();
@@ -912,12 +912,12 @@ code{color:var(--accent)}
       var real=sel.filter(function(i){return i.getAttribute('data-m')!=='ssd';});
       var media={ssd:1}; real.forEach(function(i){media[i.getAttribute('data-m')]=1;});
       var copies=1+real.length, nm=Object.keys(media).length, off=real.filter(function(i){return i.getAttribute('data-l')!=='home';}).length, err=[];
-      if(copies<3) err.push('独立副本数量 '+copies+' 至少需要3份.');
-      if(nm<2) err.push('只有一种载体.');
-      if(off<1) err.push('没有存储在其他地方的副本火灾，盗窃或洪水会把它们全部丢失.');
-      var note=hasD?' 如果硬盘坏了或者笔记本被盗，它也会丢失. 我们不认为它是副本.':'';
+      if(copies<3) err.push('独立副本数为 '+copies+' 份（含原件）——至少需要 3 份。');
+      if(nm<2) err.push('只有一种介质类型。');
+      if(off<1) err.push('没有异地副本——火灾、盗窃或水淹会让一切丢失。');
+      var note=hasD?' D: 分区与原件在同一块盘上：SSD 损坏或笔记本被盗时它也一起丢失——因此不计为副本。':'';
       var q=w.querySelector('.a17-q');
-      if(!err.length){q.style.border='1px solid var(--ok)';q.innerHTML=':ik-ok: 3-2-1 bajarildi: '+copies+' ta nusxa, '+nm+' xil tashuvchi, '+off+' 其他地方.'+note;}
+      if(!err.length){q.style.border='1px solid var(--ok)';q.innerHTML=':ik-ok: 3-2-1 已达标： '+copies+' 份副本，其中 '+nm+' 种存储介质， '+off+' 份存于异地。'+note;}
       else {q.style.border='1px solid var(--bad)';q.innerHTML=':ik-xato: '+err.join('<br>')+note;}
     });
   })();
@@ -925,9 +925,9 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="预测恢复结果"><script type="application/json">
-  [{"t":"恢复点和文档","task":"<p>Talaba kecha soat 15:00 da tiklash nuqtasi yaratdi. 16:00 da «Diplom.docx» ni o‘chirib, savatni ham tozaladi. Keyin System Restore bilan 15:00 nuqtasiga qaytdi.</p>","predict":{"q":"Diplom.docx qaytadimi?","o":["Ha","Yo‘q","仅返回名称","只有返回 Recycle Bin"],"a":1},"result":"Yo‘q","why":"系统恢复不涉及个人文件，只会恢复系统文件，目录，驱动程序和应用程序.","more":"个人文件需要备份的File History，OneDrive版本或其他备份."},
-   {"t":"链中受损的文件","task":"<p>图表：Du 完全，Se...Ju 增量.周三的增量被破坏了 （没有检查）.</p>","predict":{"q":"我们是否可以恢复形状态？","o":["是的，我们只需要一个 juma 文件.","Yo‘q — zanjir chorshanbada uzilgan; eng yaxshisi seshanba holati","是的，星期一就是","仅限周三状态"],"a":1},"result":"仅限周二","why":"每个增量都依赖于前一个，没有星期三就不会有周四和周五.","more":"在Acronis中，验证和循环的全新的备份使得链条更短且可靠."},
-   {"t":"图片存储到小盘","task":"<p>您想要将 500 GB 的硬盘 （少于 180 GB） 的系统图像恢复到 256 GB SSD 中，使用 Windows System Image Recovery.</p>","predict":{"q":"Ehtimoliy natija?","o":["总是没有问题","可能会出现错误  这个 Windows 工具通常需要至少与原始磁盘大小相同的目标磁盘","自动扩大SSD","仅恢复文件"],"a":1},"result":"通常情况下 ，错误是： disk太小","why":"Windows 的内置图像恢复工具只能缩小分区. Acronis 等程序通常可以将分区调整为新的磁盘大小 （如果有空间的话）.","more":"选择克隆或弹性恢复当您转换到HDD → 小SSD时."}]
+  [{"t":"还原点与文档","task":"<p>一名学生昨天 15:00 创建了还原点。16:00 删除了“Diplom.docx”并清空了回收站。之后用 System Restore 还原到 15:00 的点。</p>","predict":{"q":"Diplom.docx 能找回来吗？","o":["Ha","否","只恢复文件名","只回到 Recycle Bin"],"a":1},"result":"否","why":"System Restore 不会改动个人文件——只还原系统文件、注册表、驱动和软件。","more":"个人文件需要 File History、OneDrive 版本历史或其他备份。"},
+   {"t":"链中的损坏文件","task":"<p>方案：周一完整备份，周二至周五增量备份。周三的增量已损坏（未做校验）。</p>","predict":{"q":"能恢复周五的状态吗？","o":["能，有周五的文件就够","不能——链条在周三断裂；最好只能恢复到周二状态","能，只靠周一的备份","只能恢复周三状态"],"a":1},"result":"只能到周二状态","why":"每个增量都依赖前一个。缺了周三，周四和周五也无法恢复。","more":"Acronis 中的校验（validation）和定期新建完整备份可使链条短而可靠。"},
+   {"t":"将映像恢复到更小的磁盘","task":"<p>你想用 Windows System Image Recovery 把 500 GB HDD 上的系统映像（已用 180 GB）恢复到 256 GB SSD。</p>","predict":{"q":"可能的结果是？","o":["总是毫无问题","可能报错——Windows 的这一工具通常要求目标盘不小于原盘","SSD 会自动扩容","只恢复文件"],"a":1},"result":"常出现“磁盘太小”错误","why":"Windows 内置的映像恢复工具在缩小分区方面受限。Acronis 等软件通常可在恢复时按新盘容量调整分区（只要已用空间装得下）。","more":"从 HDD 换到更小的 SSD 时，应选克隆或可灵活调整的恢复工具。"}]
   </script></div>
 </section>
 
@@ -937,18 +937,18 @@ code{color:var(--accent)}
   <div class="callout note"><b>任务 1.</b> 在计划器中制定满足全部 4 项要求的方案。<b>任务 2.</b> 在恢复演练中解决全部三个事件（3 / 3）。<b>任务 3.</b> 在 3-2-1 检查器中用最少的副本满足规则，并说明为什么 D: 分区不算数。</div>
 
   <div class="w-match" data-title="4. 工具 → 能恢复什么"><script type="application/json">
-  [["File History","用户文件的旧版本"],["系统恢复","系统文件，注册表和驱动程序的状态"],["创建一个系统图像","整个系统磁盘的图像"],["Recovery Drive","如果Windows无法启动 ，则恢复环境"],["备份Windows （使用OneDrive）","文件，应用程序列表和设置 通过 Microsoft 帐户"],["在Acronis Rescue Media中","从下载的磁盘中恢复磁盘图像"]]
+  [["File History","用户文件的历史版本"],["System Restore（还原点）","系统文件、注册表和驱动的状态"],["Create a system image","整个系统盘的映像"],["Recovery Drive","Windows 无法启动时的恢复环境"],["Windows Backup (OneDrive)","文件夹、应用列表和设置——通过 Microsoft 账户"],["Acronis Rescue Media","从启动 U 盘恢复磁盘映像"]]
   </script></div>
 
   <div class="w-order" data-title="5. 从系统映像恢复（到新磁盘）"><script type="application/json">
-  ["安装新磁盘并连接存储图像的外部磁盘","从恢复文件或Windows安装文件下载","切换到故障排除 → 高级选项","选择系统图像恢复","选择需要的日期/版本图像","格式化磁盘并确认重新创建分区","在恢复完成后重新加载并检查文件/应用程序"]
+  ["安装新硬盘并连接存有映像的外置硬盘","从恢复 U 盘或 Windows 安装 U 盘启动","进入 Troubleshoot → Advanced options","选择 System Image Recovery","选择所需日期/版本的映像","确认格式化磁盘并重建分区","恢复完成后重启并检查文件和软件"]
   </script></div>
 
   <div class="w-quiz" data-title="6. RPO、RTO 与备份方案"><script type="application/json">
-  [{"q":"Zaxira har kuni 18:00 da olinadi. Disk ertasi kuni 17:00 da buzildi. Qancha ish yo‘qoladi?","o":["Taxminan 23 soatlik","1 soatlik","Hech narsa","Bir haftalik"],"a":0,"e":"Oxirgi zaxira — kecha 18:00. RPO kunlik zaxirada ~1 kun."},
-   {"q":"Buxgalteriya kompyuteri 2 soat ichida ishlashi shart (RTO = 2 soat). Qaysi zaxira eng mos?","o":["系统磁盘图像 + 已备好的存储卡","只有 OneDrive 中的文档","只有恢复点","在纸上打印的文件"],"a":0,"e":"图像恢复可以同时还原OT和应用程序，这比重装要快得多."},
-   {"q":"哪个模式是最简单的恢复 （最小文件）？","o":["每天全部","整数 + 每日增量","完全 + 每日差异","只有每月的全额"],"a":0,"e":"每一个完整的备份本身就足够，但占用了最多的空间."},
-   {"q":"为什么要在Acronis中启用验证？","o":["预测备份文件是否受损并且可以恢复","为了缩小备份","删除病毒","用于加快网页速度"],"a":0,"e":"重要的是要确定被破坏的备份是从何时创建起的，而不是在何时需要恢复."}]
+  [{"q":"每天 18:00 备份。第二天 17:00 磁盘损坏。会丢失多少工作？","o":["约 23 小时的","1 小时的","什么都没有","一周的"],"a":0,"e":"最近一次备份是昨天 18:00。每日备份的 RPO 约为 1 天。"},
+   {"q":"财务电脑必须在 2 小时内恢复工作（RTO = 2 小时）。哪种备份最合适？","o":["系统盘映像 + 备好的救援 U 盘","仅 OneDrive 中的文档","仅还原点","打印在纸上的文档"],"a":0,"e":"从映像恢复可一次性还原操作系统和软件——远快于重装。"},
+   {"q":"哪种方案恢复最简单（文件最少）？","o":["每天完整备份","完整 + 每日增量","完整 + 每日差异","仅每月完整备份"],"a":0,"e":"每份完整备份都可单独使用——但占用空间最多。"},
+   {"q":"为什么要在 Acronis 中启用校验（validation）？","o":["为了事先确认备份文件完好、可以恢复","为了减小备份体积","为了清除病毒","为了加快网速"],"a":0,"e":"损坏的备份应在创建当天就发现，而不是等到需要恢复那天。"}]
   </script></div>
 
   <h3>7. 在真实电脑上进行恢复演练</h3>
@@ -987,7 +987,7 @@ code{color:var(--accent)}
     </ol>
     <p>下面的排序题考查工作站磁盘损坏当天你如何应对：</p>
     <div class="w-order" data-title="用 Acronis 恢复工作站"><script type="application/json">
-    ["替换故障的磁盘并检查新的磁盘是否符合BIOS/ UEFI视图","从 Acronis 存储器开始","连接存储的外部磁盘或网络文件","恢复 → 在需要的日期/版本中选择磁盘图像","选择新的磁盘作为目标并验证分区","启动并等待恢复完成","重新下载并检查OT，应用程序和最新的实验文件","从文件备份中添加后备份 （RPO间隔） 数据并编写报告"]
+    ["更换故障硬盘并确认 BIOS/UEFI 能识别新盘","从 Acronis 救援 U 盘启动","连接存放备份的外置硬盘或网络文件夹","Recover → 选择所需日期/版本的磁盘映像","选择新硬盘作为目标并确认分区","启动恢复并等待完成","重启并检查操作系统、软件和最新的实验文件","从文件备份中补回最后一次备份之后（RPO 时段内）的数据并撰写报告"]
     </script></div>
   </div>
 </section>
@@ -995,11 +995,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"差异性储备保存了什么？","o":["在最后一个完整备份之后删除更改","在任何最后的备份后 ， 删除更改","只有系统文件","每次查看所有内容"],"a":0,"e":"增量是最后的任何储备，微分是最后一个整数."},
-   {"q":"3-2-1中的1是什么意思？","o":["至少一份副本保存在其他位置","一个完整的备份","每天一次","Bitta parol"],"a":0,"e":"场外复制可以防止与地点相关的危险，如火灾和盗窃."},
-   {"q":"在Windows中，如何创建系统图像？","o":["控制面板 → 备份和恢复 （Windows 7） → 创建一个系统图像","任务管理器 → Startup","Device Manager","Disk Cleanup"],"a":0,"e":"也可以使用wbadmin命令."},
-   {"q":"文件历史记录保存了哪些数据？","o":["查看用户文件中的文件版本","整个系统磁盘","Faqat reestrni","BIOS sozlamalarini"],"a":0,"e":"不是系统，而是个人文件的版本."},
-   {"q":"什么是最重要的但被忽视的储备策略？","o":["定期尝试恢复","给备份文件一个漂亮的名字","仅使用云端","每小时删除备份"],"a":0,"e":"没有经过检查的储备，只有希望."}]
+  [{"q":"差异备份保存什么？","o":["自上次完整备份以来的变化","自上次任意备份以来的变化","仅系统文件","每次都保存全部"],"a":0,"e":"增量备份以上一次任意备份为起点，差异备份以上一次完整备份为起点。"},
+   {"q":"“3-2-1”中的“1”表示什么？","o":["至少一份副本保存在其他位置","一份完整备份","每天一次","一个密码"],"a":0,"e":"异地副本可防范与地点相关的风险，如火灾、盗窃。"},
+   {"q":"在 Windows 哪里可以创建系统映像？","o":["Control Panel → Backup and Restore (Windows 7) → Create a system image","Task Manager → Startup","设备管理器（Device Manager）","Disk Cleanup"],"a":0,"e":"也可以用 wbadmin 命令。"},
+   {"q":"File History 备份哪些数据？","o":["用户文件夹中文件的各个版本","整个系统盘","仅注册表","BIOS 设置"],"a":0,"e":"备份的不是系统，而是个人文件及其版本。"},
+   {"q":"备份策略中最重要却最常被忘记的部分是什么？","o":["定期测试恢复","给备份文件起个好听的名字","只用云端","每小时删除备份"],"a":0,"e":"未经恢复测试的备份只是一种希望。"}]
   </script></div>
 </section>
 
@@ -1021,18 +1021,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习主题：<b>“数据存储设备：HDD、SATA SSD、M.2 与 NVMe SSD 技术的对比分析”</b>（4 学时）。结合本实验，从<b>选择备份介质</b>的角度进行分析：可靠性、容量、速度、价格和存放条件。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["为学生笔记本电脑选择备份载体：根据可靠性，速度和容量对比外部硬盘和外部SSD.",
-   "系统图像存储：NAS （硬盘驱动器） 和云计算相比，用于教科室计算机类 （20台）.",
-   "了解HDD和SSD的长期无电存储性能：哪一个适合archiv？",
-   "迁移到NVMe SSD：比较克隆和图像恢复.",
-   "Zaxira tezligini hisoblang: 200 GB ma’lumot USB 2.0, USB 3.x va tarmoq orqali taxminan qancha vaqtda nusxalanadi (nazariy tezliklar asosida).",
-   "SMR 和 CMR 写入技术的硬盘：作为备份磁盘的区别和选择建议.",
-   "SSD 的资源 （TBW） 和备份方案：每天的完整备份如何影响 SSD 的资源？",
-   "院长的3-2-1政策：运输商，地点，时间表和量表.",
-   "保护外部磁盘：温度，湿度，冲击和加密指南 （BitLocker To Go）",
-   "在功能方面比较Windows文件历史和Acronis文件备份.",
-   "M.2 SATA va M.2 NVMe SSD farqi: ulagich kaliti, interfeys, tezlik; zaxira tashuvchi korpuslari (USB adapterlar).",
-   "备份策略对于摄影工作室 （大型视频文件）：容量增长，载体，渐进图表和恢复时间."]
+  ["为学生笔记本选择备份介质：从可靠性、速度和容量比较外置 HDD 与外置 SSD。",
+   "教研室机房（20 台 PC）系统映像的存储：比较 NAS（HDD 阵列）与云端。",
+   "研究 HDD 与 SSD 长期断电存放的特性：做“归档”哪种更合适？",
+   "将系统迁移到 NVMe SSD：比较克隆与映像恢复两种方法。",
+   "计算备份速度：按理论速率，200 GB 数据经 USB 2.0、USB 3.x 和网络复制大约需要多长时间。",
+   "采用 SMR 与 CMR 记录技术的 HDD：作为备份盘的区别与选购建议。",
+   "SSD 寿命（TBW）与备份方案：每天完整备份对 SSD 寿命有何影响？",
+   "院办公室的 3-2-1 策略：介质、地点、时间表和数据量一览表。",
+   "安全存放外置硬盘：关于温度、湿度、震动和加密（BitLocker To Go）的指南。",
+   "按功能比较 Windows File History 与 Acronis 文件备份。",
+   "M.2 SATA 与 M.2 NVMe SSD 的区别：接口键位、接口类型、速度；备份盘硬盘盒（USB 转接器）。",
+   "摄影工作室（大型视频文件）的备份策略：数据增长、介质、增量方案和恢复时间。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1229,7 +1229,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1243,7 +1243,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1252,7 +1252,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1264,7 +1264,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1375,7 +1375,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

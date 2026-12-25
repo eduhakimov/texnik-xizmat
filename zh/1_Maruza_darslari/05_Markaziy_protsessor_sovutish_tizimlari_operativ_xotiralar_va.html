@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ktx", "title": "中央处理器（CPU）、冷却系统、内存（RAM）及散热问题的排除", "lead": "炎热的夏日里，渲染时笔记本像“即将起飞的飞机”一样轰鸣，随后变慢、关机。这场景熟悉吧？本课你将认识电脑的“心脏”——处理器、它的“短期记忆”——内存，以及让它们存活的散热系统。你将学会读处理器参数，了解散热类型和温度监控、RAM的工作原理与诊断，在散热模拟器中做实验，并解开双通道内存拼图。", "duration": "2 个学时（80 分钟）", "goals": ["说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）", "说明风冷和液冷的类型，以及导热介质和机箱风道的作用", "用软件监控处理器温度，并识别降频（throttling）的迹象", "区分内存的工作原理、DDR 各代、频率、时序和通道", "把内存条装到双通道模式所需的正确插槽，并诊断内存", "找出过热的原因，并逐步排除"], "plan": ["中央处理器的结构、任务和主要技术指标", "冷却系统的类型及处理器温度的控制", "内存的结构、工作原理及其技术状态的诊断", "计算机组件过热的原因及散热问题的排除"], "file": "05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "ktx", "title": "中央处理器（CPU）、冷却系统、内存（RAM）及散热问题的排除", "lead": "炎热的夏日里，渲染时笔记本像“即将起飞的飞机”一样轰鸣，随后变慢、关机。这场景熟悉吧？本课你将认识电脑的“心脏”——处理器、它的“短期记忆”——内存，以及让它们存活的散热系统。你将学会读处理器参数，了解散热类型和温度监控、RAM的工作原理与诊断，在散热模拟器中做实验，并解开双通道内存拼图。", "duration": "2课时（80分钟）", "goals": ["说明处理器的结构和主要参数（核心、线程、频率、缓存、TDP）", "说明风冷和液冷的类型，以及导热介质和机箱风道的作用", "用软件监控处理器温度，并识别降频（throttling）的迹象", "区分内存的工作原理、DDR 各代、频率、时序和通道", "把内存条装到双通道模式所需的正确插槽，并诊断内存", "找出过热的原因，并逐步排除"], "plan": ["中央处理器的结构、任务和主要技术指标", "冷却系统的类型及处理器温度的控制", "内存的结构、工作原理及其技术状态的诊断", "计算机组件过热的原因及散热问题的排除"], "file": "05_Markaziy_protsessor_sovutish_tizimlari_operativ_xotiralar_va.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -677,13 +677,13 @@ code{color:var(--accent)}
   <p class="lead-p">先试着自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"核心与线程（core, thread）","d":"Yadro — mustaqil hisoblash bloki. Oqim — yadro bir vaqtda bajara oladigan buyruqlar ketma-ketligi; SMT/Hyper-Threading bitta yadroda ikki oqimga imkon beradi."},
+   {"t":"核心与线程（core, thread）","d":"核心是独立的运算单元。线程是核心可同时执行的指令序列；SMT/超线程让一个核心支持两个线程。"},
    {"t":"时钟频率（clock）","d":"处理器的运行速度，单位为 GHz。分为基础频率（base）和自动提升的频率（boost/turbo）。"},
-   {"t":"Kesh (cache)","d":"处理器内部的高速存储器：L1、L2、L3 级别。减少对内存的访问。"},
+   {"t":"缓存（cache）","d":"处理器内部的高速存储器：L1、L2、L3 级别。减少对内存的访问。"},
    {"t":"TDP（Thermal Design Power）","d":"散热系统需要长期带走的热功率的设计值（W）。实际功耗可能超过它。"},
    {"t":"Tjmax","d":"处理器晶片允许的最高温度。接近它时会降频，超过则紧急关机。"},
-   {"t":"Throttling","d":"处理器因过热或功率限制而自动降低频率。"},
-   {"t":"Termointerfeys (termopasta)","d":"填充处理器顶盖与散热器之间微观空气缝隙、改善导热的材料。"},
+   {"t":"降频（Throttling）","d":"处理器因过热或功率限制而自动降低频率。"},
+   {"t":"导热介质（导热硅脂）","d":"填充处理器顶盖与散热器之间微观空气缝隙、改善导热的材料。"},
    {"t":"AIO (All-in-One)","d":"一体式水冷：带水泵的水冷头、水管和带风扇的冷排——出厂时已灌装好。"},
    {"t":"DRAM 与刷新（refresh）","d":"内存单元由电容加晶体管构成。由于电荷会慢慢流失，单元需要定期刷新。"},
    {"t":"双通道模式（dual-channel）","d":"内存条分布在两个通道上时，带宽会提高。为此，内存条要装在手册指定的正确插槽中。"}
@@ -705,7 +705,7 @@ code{color:var(--accent)}
         <rect x="280" y="40" width="110" height="80" rx="10" fill="rgba(74,222,128,.14)" stroke="#4ADE80"/><text class="t" x="335" y="72" font-weight="700">核心 …</text><text class="m" x="335" y="90" font-size="11">ALU · 控制</text><text class="m" x="335" y="106" font-size="11">L1 + L2 缓存</text>
         <rect x="40" y="132" width="350" height="40" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text class="t" x="215" y="157" font-weight="700">共享 L3 缓存</text>
         <rect x="410" y="40" width="130" height="132" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text class="t" x="475" y="98" font-weight="700">图形核心</text><text class="m" x="475" y="116" font-size="11">（多数型号具备）</text>
-        <rect x="560" y="40" width="120" height="60" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="620" y="66" font-weight="700">内存</text><text class="t" x="620" y="84">kontrolleri</text>
+        <rect x="560" y="40" width="120" height="60" rx="10" fill="rgba(167,139,250,.14)" stroke="#A78BFA"/><text class="t" x="620" y="66" font-weight="700">内存</text><text class="t" x="620" y="84">控制器</text>
         <rect x="560" y="112" width="120" height="60" rx="10" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text class="t" x="620" y="138" font-weight="700">PCIe 与</text><text class="t" x="620" y="156">芯片组连接</text>
         <text class="m" x="360" y="208" font-size="12">顶部为金属顶盖（IHS）：把热量传给散热器底座</text>
       </g>
@@ -727,7 +727,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">在 CPU-Z 的哪里？</span><p>在 <b>CPU</b> 选项卡：名称、插槽（Package）、工艺、核心电压、当前频率（Core Speed）、核心与线程数、缓存。在 <b>Caches</b> 选项卡可看到缓存详情。在实验课 1 中，你将在自己的电脑上找到这些信息。</p></div>
   <div class="w-match" data-title="参数及其含义"><script type="application/json">
-  [["Boost chastota","在负载和温度允许时自动提升到的最高速度"],["TDP","散热系统所需的设计热功率"],["Tjmax","晶片允许的最高温度"],["L3 kesh","所有核心共享的高速存储器"],["Oqim (thread)","核心执行的指令序列"]]
+  [["加速频率（Boost）","在负载和温度允许时自动提升到的最高速度"],["TDP","散热系统所需的设计热功率"],["Tjmax","晶片允许的最高温度"],["L3 缓存","所有核心共享的高速存储器"],["线程（thread）","核心执行的指令序列"]]
   </script></div>
 </section>
 
@@ -821,13 +821,13 @@ code{color:var(--accent)}
       fill.style.height=pct+'%'; fill.style.background=r.T<70?'var(--ok)':(r.T<88?'var(--warn)':'var(--bad)');
       w.querySelector('.m05-read').textContent=(r.shut?'>'+TJ:Math.round(r.T))+' °C'; w.querySelector('.m05-read').style.color=fill.style.background;
       w.querySelector('.m05-p').textContent=Math.round(r.P)+' Vt';
-      w.querySelector('.m05-f').textContent=r.shut?'—':(r.L>0?r.f.toFixed(1)+' GGs':'1,2 GGs (bo‘sh)');
+      w.querySelector('.m05-f').textContent=r.shut?'—':(r.L>0?r.f.toFixed(1)+' GGs':'1.2 GHz（空闲）');
       var st,msg;
-      if(r.shut){st='Avariyali o‘chish';msg=':ik-xato: Sovutish deyarli ishlamayapti — protsessor himoya uchun kompyuterni o‘chiradi. Kuler ventilyatori va termopastani darhol tekshiring!';}
-      else if(r.thr&&r.f<FBASE){st='Kuchli throttling';msg=':ik-ogoh: Harorat Tjmax ga yetdi va chastota bazaviy ('+FBASE+' GHz）以下——用户会感觉“电脑卡住了”。找出影响最大的因素。';}
-      else if(r.thr){st='Throttling';msg=':ik-info: Protsessor maksimal chastotani ushlab turolmayapti — boost chastota qisman yo‘qoldi. Sovutishni yaxshilash unumdorlikni qaytaradi.';}
-      else if(r.T>=85){st='Yuqori';msg=':ik-info: Hali chegara ichida, lekin zaxira kam: yozda yoki chang to‘planganda throttling boshlanishi mumkin.';}
-      else {st='Me’yorda';msg=':ik-ok: Harorat yaxshi, protsessor to‘liq chastotada ishlaydi.';}
+      if(r.shut){st='紧急关机';msg=':ik-xato: 散热几乎失效——电脑为保护处理器而关机。请立即检查散热风扇和导热硅脂！';}
+      else if(r.thr&&r.f<FBASE){st='严重降频';msg=':ik-ogoh: 温度已达Tjmax，频率降到基础频率（'+FBASE+' GHz）以下——用户会感觉“电脑卡住了”。找出影响最大的因素。';}
+      else if(r.thr){st='Throttling';msg=':ik-info: 处理器无法维持最高频率——部分睿频已丢失。改善散热可恢复性能。';}
+      else if(r.T>=85){st='高';msg=':ik-info: 仍在范围内，但余量很小：夏天或积灰时可能开始降频。';}
+      else {st='正常';msg=':ik-ok: 温度良好，处理器全频运行。';}
       w.querySelector('.m05-st').textContent=st; w.querySelector('.m05-msg').innerHTML=msg;
     }
     [].forEach.call(w.querySelectorAll('input,select'),function(i){i.addEventListener('input',upd);i.addEventListener('change',upd);});
@@ -837,9 +837,9 @@ code{color:var(--accent)}
   })();
   </script>
   <div class="w-trials" data-title="在模拟器中试一试：先预测"><script type="application/json">
-  [{"t":"仅改变室温","task":"<p>在模拟器中设置负载 100 %、塔式散热器、新硅脂、灰尘 1、良好风道。把室温从 25 °C 升到 35 °C。</p>","predict":{"q":"处理器温度会变化多少？","o":["Deyarli o‘zgarmaydi","大约上升与室温相同的幅度","增加一倍","Pasayadi"],"a":1},"result":"处理器温度也大约上升了 10 °C。","why":"散热系统把热量交给周围空气：温度 =“室温 + 热功率 × 热阻”。房间变热，整条曲线就整体上移。"},
-   {"t":"Himoya plyonkasi","task":"<p>在“导热硅脂”列表中选择“无（或保护膜未撕掉！）”。</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","温度略有上升","温度急剧上升，出现降频或关机","Kompyuter tezlashadi"],"a":2},"result":"负载下温度达到 Tjmax，处理器降低了频率（降频）——即使强劲的散热器也无济于事。","why":"新散热器底座上的塑料保护膜，或不涂硅脂就安装，是装机人员的典型错误。空气缝隙会使导热急剧变差。"},
-   {"t":"Ventilyator to‘xtadi","task":"<p>在散热器列表中选择“散热器风扇已停转”，并把负载从 20 % 拖到 100 %。</p>","predict":{"q":"负载多高时开始出现问题？","o":["Faqat 100 % da","即使中等负载温度也会达到上限","Hech qachon","只在待机时"],"a":1},"result":"中等负载时温度就已达到上限，高负载时严重降频：频率甚至降到基础值以下。","why":"没有气流的散热器几乎无法散热。所以 CPU_FAN 不转时，主板会发出警告。"}]
+  [{"t":"仅改变室温","task":"<p>在模拟器中设置负载 100 %、塔式散热器、新硅脂、灰尘 1、良好风道。把室温从 25 °C 升到 35 °C。</p>","predict":{"q":"处理器温度会变化多少？","o":["几乎没有变化","大约上升与室温相同的幅度","增加一倍","下降"],"a":1},"result":"处理器温度也大约上升了 10 °C。","why":"散热系统把热量交给周围空气：温度 =“室温 + 热功率 × 热阻”。房间变热，整条曲线就整体上移。"},
+   {"t":"保护膜","task":"<p>在“导热硅脂”列表中选择“无（或保护膜未撕掉！）”。</p>","predict":{"q":"会发生什么？","o":["什么都没有","温度略有上升","温度急剧上升，出现降频或关机","电脑变快"],"a":2},"result":"负载下温度达到 Tjmax，处理器降低了频率（降频）——即使强劲的散热器也无济于事。","why":"新散热器底座上的塑料保护膜，或不涂硅脂就安装，是装机人员的典型错误。空气缝隙会使导热急剧变差。"},
+   {"t":"风扇停转","task":"<p>在散热器列表中选择“散热器风扇已停转”，并把负载从 20 % 拖到 100 %。</p>","predict":{"q":"负载多高时开始出现问题？","o":["仅在100 %时","即使中等负载温度也会达到上限","从不","只在待机时"],"a":1},"result":"中等负载时温度就已达到上限，高负载时严重降频：频率甚至降到基础值以下。","why":"没有气流的散热器几乎无法散热。所以 CPU_FAN 不转时，主板会发出警告。"}]
   </script></div>
 </section>
 
@@ -854,7 +854,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 5.4. DDR 各代（额定电压——按标准）</div>
   <table><thead><tr><th>代</th><th>额定电压</th><th>特点</th><th>常见于何处</th></tr></thead><tbody>
     <tr><td>DDR3</td><td>1.5 V（DDR3L — 1.35 V）</td><td>较老的平台</td><td>旧办公电脑、笔记本</td></tr>
-    <tr><td>DDR4</td><td>1,2 V</td><td>多年来的主流标准</td><td>大量在用的计算机</td></tr>
+    <tr><td>DDR4</td><td>1.2 V</td><td>多年来的主流标准</td><td>大量在用的计算机</td></tr>
     <tr><td>DDR5</td><td>1.1 V</td><td>内存条上带电压管理（PMIC），每条有两个独立的 32 位子通道，频率更高</td><td>现代平台</td></tr>
   </tbody></table></div>
   <p>各代内存<b>互不兼容</b>：防呆缺口（key notch）位置不同。台式机使用较长的 <b>DIMM</b> 模块，笔记本使用较短的 <b>SO-DIMM</b> 模块。</p>
@@ -900,14 +900,14 @@ code{color:var(--accent)}
       w.querySelector('.m05-task').textContent=t.t; w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' 分'; out.textContent='请点击各插槽。'; }
     S.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on');});});
     w.querySelector('.m05-ck').addEventListener('click',function(){ var t=TK[ti],o=on(),a=o.filter(function(x){return x[0]==='A';}).length,b=o.length-a;
-      var mode=o.length===0?'modul yo‘q':(a&&b?(a===b?'双通道（dual-channel）':'混合（Flex）模式'):'单通道（single-channel）');
+      var mode=o.length===0?'无内存条':(a&&b?(a===b?'双通道（dual-channel）':'混合（Flex）模式'):'单通道（single-channel）');
       var ok,msg;
-      if(o.length!==t.n){ok=false;msg='Modullar soni '+t.n+' 条（当前'+o.length+').';}
+      if(o.length!==t.n){ok=false;msg='内存条数量 '+t.n+' 条（当前'+o.length+').';}
       else if(t.n===1){ok=o[0]==='A2';msg=ok?'正确：一条内存时的单通道模式是诊断中的常态。':'可以工作，但许多手册为单条内存推荐 A2。';}
       else if(t.n===4){ok=true;msg='所有插槽均已占用：两个通道，每个通道 2 条。注意：4 条内存时，最高稳定频率有时会降低。';}
       else{ var best=o.sort().join()==='A2,B2'; ok=a===1&&b===1; msg=best?'完美：A2 + B2——每个通道一条，符合手册建议。':(ok?'双通道模式可以工作，但许多主板为两条内存推荐 A2 + B2（为了信号质量）。':'两条内存在同一通道——单通道模式，带宽较低。'); }
       if(ok&&!done[ti]){done[ti]=1;got++;}
-      out.innerHTML=(ok?':ik-ok: ':':ik-yoq: ')+'<b>Rejim: '+mode+'.</b> '+msg;
+      out.innerHTML=(ok?':ik-ok: ':':ik-yoq: ')+'<b>模式： '+mode+'.</b> '+msg;
       w.querySelector('.m05-tag').textContent=(ti+1)+'/'+TK.length+' · '+got+' 分';
       if(window.KG) window.KG.setScore('m05-ram',got,TK.length,'内存插槽谜题'); });
     w.querySelector('.m05-nx').addEventListener('click',function(){ ti=(ti+1)%TK.length; load(); });
@@ -991,10 +991,10 @@ code{color:var(--accent)}
     <div><span class="e">:ik-video:</span><b>渲染农场</b>连续数小时 100 % 负载——AIO 或强劲的塔式散热器、干净的滤网和温度日志必不可少。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"导热硅脂越厚，散热越好。","a":false,"e":"Pasta faqat mikro-bo‘shliqlarni to‘ldirishi kerak; qalin qatlam issiqlik qarshiligini oshiradi."},
+  [{"s":"导热硅脂越厚，散热越好。","a":false,"e":"硅脂只需填补微小缝隙；涂得过厚会增加热阻。"},
    {"s":"降频是处理器的自我保护机制。","a":true,"e":"达到温度或功率上限时，频率会下降。"},
    {"s":"DDR5 内存条可以装进 DDR4 插槽。","a":false,"e":"防呆缺口不同——不兼容。"},
-   {"s":"如果两条内存在不同的通道，双通道模式就会生效。","a":true,"e":"Masalan, A2 + B2."},
+   {"s":"如果两条内存在不同的通道，双通道模式就会生效。","a":true,"e":"例如 A2 + B2。"},
    {"s":"如果 AIO 水泵停转，温度会缓慢而不易察觉地上升。","a":false,"e":"液体不循环，热量就传不到冷排——温度升得非常快。"},
    {"s":"液态金属导热介质会导电。","a":true,"e":"所以使用它需要格外小心。"}]
   </script></div>
@@ -1003,14 +1003,14 @@ code{color:var(--accent)}
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
-  [{"q":"TDP 表示什么？","o":["散热系统所需的设计热功率","处理器的最高频率","Kesh hajmini","Uya turini"],"a":0,"e":"Thermal Design Power——单位为瓦。"},
-   {"q":"接近 Tjmax 时处理器会怎么做？","o":["降低频率（降频），超过则关机","Chastotani oshiradi","Yadrolarni qo‘shadi","Keshni tozalaydi"],"a":0,"e":"这是一种自我保护机制。"},
-   {"q":"导热硅脂在热量路径中的作用：","o":["填充顶盖与散热器之间的微小缝隙","给处理器供电","Ventilyatorni moylash","Radiatorni mahkamlash"],"a":0,"e":"空气导热差——硅脂把它挤出去。"},
+  [{"q":"TDP 表示什么？","o":["散热系统所需的设计热功率","处理器的最高频率","缓存容量","插槽类型"],"a":0,"e":"Thermal Design Power——单位为瓦。"},
+   {"q":"接近 Tjmax 时处理器会怎么做？","o":["降低频率（降频），超过则关机","提高频率","增加核心数","清除缓存"],"a":0,"e":"这是一种自我保护机制。"},
+   {"q":"导热硅脂在热量路径中的作用：","o":["填充顶盖与散热器之间的微小缝隙","给处理器供电","给风扇上润滑油","固定散热器"],"a":0,"e":"空气导热差——硅脂把它挤出去。"},
    {"q":"经典的机箱风道方案：","o":["前部/下部进风，后部/上部出风","所有风扇都向里吹","所有风扇都向外吹","只有侧板"],"a":0,"e":"热空气上升——符合自然对流。"},
-   {"q":"新装的计算机在负载下处理器立即达到上限。最可能的原因：","o":["散热器底座上的保护膜没撕掉，或者没有涂硅脂","显示器分辨率高","Klaviatura simli","Disk to‘la"],"a":0,"e":"装机中的典型错误。"},
-   {"q":"DRAM 为什么要定期刷新（refresh）？","o":["电容中的电荷会慢慢流失","Disk sekin","Protsessor qiziydi","为了省电"],"a":0,"e":"动态存储器——电荷会流失。"},
-   {"q":"DDR4 的额定电压：","o":["1,2 V","1,5 V","3,3 V","12 V"],"a":0,"e":"DDR3 — 1.5 V，DDR4 — 1.2 V，DDR5 — 1.1 V。"},
-   {"q":"许多手册为两条内存推荐的插槽（按 A1, A2, B1, B2 顺序）：","o":["A2 va B2","A1 va A2","B1 va B2","A1 va B1 faqat"],"a":0,"e":"每个通道一条，离处理器较远的插槽。"},
+   {"q":"新装的计算机在负载下处理器立即达到上限。最可能的原因：","o":["散热器底座上的保护膜没撕掉，或者没有涂硅脂","显示器分辨率高","键盘是有线的","磁盘已满"],"a":0,"e":"装机中的典型错误。"},
+   {"q":"DRAM 为什么要定期刷新（refresh）？","o":["电容中的电荷会慢慢流失","磁盘速度慢","处理器过热","为了省电"],"a":0,"e":"动态存储器——电荷会流失。"},
+   {"q":"DDR4 的额定电压：","o":["1.2 V","1,5 V","3,3 V","12 V"],"a":0,"e":"DDR3 — 1.5 V，DDR4 — 1.2 V，DDR5 — 1.1 V。"},
+   {"q":"许多手册为两条内存推荐的插槽（按 A1, A2, B1, B2 顺序）：","o":["A2 和 B2","A1 和 A2","B1 和 B2","只用A1和B1"],"a":0,"e":"每个通道一条，离处理器较远的插槽。"},
    {"q":"深度检测内存最合适的工具：","o":["MemTest86","CrystalDiskMark","Paint","ping"],"a":0,"e":"在操作系统之外启动，完整检测内存。"},
    {"q":"空闲的计算机上处理器负载和温度偏高。第一步：","o":["在 Task Manager 中检查进程","立刻更换导热硅脂","买新的散热器","取出内存"],"a":0,"e":"先排除软件负载（隐藏进程、恶意软件）。"}]
   </script></div>
@@ -1239,7 +1239,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1253,7 +1253,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1262,7 +1262,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -651,14 +651,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Резервная копия (backup)","d":"Копия исходных данных, хранящаяся в другом месте, для восстановления при их потере."},
-   {"t":"Tiklash (restore)","d":"Возврат данных или всей системы из резервной копии в рабочее состояние."},
+   {"t":"Восстановление (restore)","d":"Возврат данных или всей системы из резервной копии в рабочее состояние."},
    {"t":"Полная копия (full backup)","d":"Полная копия всех выбранных данных. Восстанавливать легко, но требуется много места и времени."},
    {"t":"Инкрементная копия (incremental)","d":"Только данные, изменённые после последней копии любого вида. Быстро и компактно, но для восстановления нужна вся цепочка."},
    {"t":"Дифференциальная копия (differential)","d":"Все данные, изменённые после последней полной копии. Для восстановления достаточно полной копии + последней дифференциальной."},
    {"t":"Образ диска (image)","d":"Полный «снимок» диска или раздела вместе с разделами, загрузчиком и ОС. Для восстановления всей системы."},
    {"t":"RPO","d":"Recovery Point Objective — потерю данных за какой период мы готовы допустить. При ежедневной копии RPO ≈ 24 часа."},
    {"t":"RTO","d":"Recovery Time Objective — за какое время после аварии система должна снова заработать."},
-   {"t":"3-2-1 qoidasi","d":"Не менее 3 копий, на носителях 2 разных типов, 1 из них в другом месте (офсайт)."},
+   {"t":"Правило 3-2-1","d":"Не менее 3 копий, на носителях 2 разных типов, 1 из них в другом месте (офсайт)."},
    {"t":"Ransomware (вирус-шифровальщик)","d":"Вредоносная программа, шифрующая файлы и требующая выкуп за их расшифровку. Самая надёжная защита от неё — офлайн-копия или неизменяемая копия."}
   ]
   </script></div>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
   <p>Для кассы магазина RPO может быть 1 час, а RTO — 2 часа: если вчерашние продажи пропадут, налоговая отчётность будет нарушена. Для курсовой работы студента достаточно ежедневной копии (RPO 24 часа) и восстановления за несколько часов. Чем жёстче требование, тем дороже система резервного копирования.</p>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 13.1"><script type="application/json">
-  [{"s":"Массив RAID 1 полностью заменяет резервную копию.","a":false,"e":"RAID faqat disk nosozligidan himoya qiladi; o‘chirilgan yoki shifrlangan fayl ikkala diskda ham yo‘qoladi."},
+  [{"s":"Массив RAID 1 полностью заменяет резервную копию.","a":false,"e":"RAID защищает только от отказа диска; удалённый или зашифрованный файл пропадает на обоих дисках."},
    {"s":"При ежедневной копии в худшем случае можно потерять данные за один день (RPO ≈ 24 часа).","a":true,"e":"Если авария произойдёт до следующей копии, изменения после последней копии будут потеряны."},
    {"s":"Копия на разделе D: того же диска сохранится и при поломке диска.","a":false,"e":"Разделы находятся на одном физическом диске — они пропадают вместе с диском."},
    {"s":"RTO показывает, за какое время система должна снова заработать.","a":true,"e":"Recovery Time Objective — допустимое время до восстановления."}]
@@ -812,7 +812,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Ситуация — наиболее подходящий метод"><script type="application/json">
-  [["Диск ноутбука полностью заменяется, все программы и настройки должны сохраниться","Образ диска (image)"],["Вернуть один файл Word, удалённый вчера","История файлов / копия на уровне файлов"],["Одна полная копия в неделю, каждый день — минимум места","To‘liq + inkremental"],["При восстановлении работать только с двумя копиями","To‘liq + differensial"],["Чтобы данные остались даже при пожаре","Офсайт (облако или другое здание)"]]
+  [["Диск ноутбука полностью заменяется, все программы и настройки должны сохраниться","Образ диска (image)"],["Вернуть один файл Word, удалённый вчера","История файлов / копия на уровне файлов"],["Одна полная копия в неделю, каждый день — минимум места","Полная + инкрементная"],["При восстановлении работать только с двумя копиями","Полная + дифференциальная"],["Чтобы данные остались даже при пожаре","Офсайт (облако или другое здание)"]]
   </script></div>
 </section>
 
@@ -881,7 +881,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m13-rr'); if(!w) return;
     function q(c){return w.querySelector('.'+c);}
     var SP={usb:120,ssd:400,nas:100};
-    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' soat'+(M?' '+M+' daq':'');}
+    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' ч'+(M?' '+M+' daq':'');}
     function calc(){
       var iv=+q('r-int').value, V=Math.max(0,+q('r-v').value||0), m=q('r-m').value, net=Math.max(1,+q('r-net').value||1), prep=Math.max(0,+q('r-prep').value||0);
       var trpo=+q('r-trpo').value, trto=+q('r-trto').value;
@@ -891,9 +891,9 @@ code{color:var(--accent)}
       var okR=iv<=trpo, okT=rto<=trto;
       q('r-o1').className='o r-o1 '+(okR?'ok':'no'); q('r-o2').className='o r-o2 '+(okT?'ok':'no');
       var t=[];
-      t.push(okR?':ik-ok: RPO maqsadga mos.':':ik-xato: RPO maqsaddan katta — zaxirani tez-tez oling (masalan, inkremental har '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' soatda).');
-      if(okT) t.push(':ik-ok: RTO maqsadga mos.');
-      else t.push(':ik-xato: RTO maqsaddan katta — '+(m==='cloud'?'восстановление из облака зависит от Интернета: добавьте локальную копию (USB/NAS) — правило 3-2-1 существует именно поэтому.':'tezroq vosita (SSD, NAS) yoki oldindan tayyor zaxira kompyuter/disk tasviri kerak; birinchi navbatda eng muhim ma’lumotni tiklang.'));
+      t.push(okR?':ik-ok: RPO соответствует цели.':':ik-xato: RPO выше целевого — копируйте чаще (например, инкрементную копию каждые '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' ч).');
+      if(okT) t.push(':ik-ok: RTO соответствует цели.');
+      else t.push(':ik-xato: RTO выше целевого — '+(m==='cloud'?'восстановление из облака зависит от Интернета: добавьте локальную копию (USB/NAS) — правило 3-2-1 существует именно поэтому.':'нужен более быстрый носитель (SSD, NAS) или заранее готовый запасной компьютер/образ диска; сначала восстанавливайте самое важное.'));
       q('m13-tip').innerHTML=t.join('<br>');
     }
     w.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
@@ -902,9 +902,9 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Сделайте прогноз"><script type="application/json">
-  [{"t":"В инкрементной цепочке повреждена одна копия","task":"<p>Воскресенье — полная, пн–пт — инкрементные. Инкрементный файл вторника повреждён. Авария в пятницу.</p>","predict":{"q":"До какого состояния вы сможете восстановить?","o":["Только до состояния понедельника","Juma holatigacha","Восстановить ничего нельзя","Faqat seshanbagacha"],"a":0},"result":"Yakshanba + dushanba — butun; seshanba buzilgani uchun undan keyingi inkrementallar ham foydasiz.","why":"Каждое звено инкрементной цепочки опирается на предыдущее. Поэтому у программ резервного копирования есть функция проверки копий (validation), а полная копия регулярно обновляется."},
+  [{"t":"В инкрементной цепочке повреждена одна копия","task":"<p>Воскресенье — полная, пн–пт — инкрементные. Инкрементный файл вторника повреждён. Авария в пятницу.</p>","predict":{"q":"До какого состояния вы сможете восстановить?","o":["Только до состояния понедельника","До состояния на пятницу","Восстановить ничего нельзя","Только по вторник"],"a":0},"result":"Воскресенье и понедельник целы; из-за повреждения вторника последующие инкрементные копии тоже бесполезны.","why":"Каждое звено инкрементной цепочки опирается на предыдущее. Поэтому у программ резервного копирования есть функция проверки копий (validation), а полная копия регулярно обновляется."},
    {"t":"Файл, удалённый с SSD","task":"<p>Студент удалил папку на NVMe SSD через Shift+Delete и через день запустил программу восстановления. Резервной копии нет.</p>","predict":{"q":"Каковы шансы на восстановление?","o":["Очень низкие — TRIM мог очистить блоки","100% — восстанавливается всегда","Только если есть RAID","С SSD нельзя удалить"],"a":0},"result":"В большинстве случаев программа восстановления находит пустые (обнулённые) блоки.","why":"Благодаря TRIM удалённые с SSD данные вскоре физически очищаются. Единственная надёжная защита — заранее сделанная резервная копия."},
-   {"t":"Ransomware и подключённый диск","task":"<p>Офисный компьютер каждый день копируется на постоянно подключённый внешний диск. В систему проник ransomware.</p>","predict":{"q":"Что может случиться с копией на внешнем диске?","o":["Она тоже может быть зашифрована","Она обязательно останется в безопасности","Avtomatik tozalanadi","Вирус действует только на C:"],"a":0},"result":"Подключённый диск с буквой для системы — обычный диск: вирус может зашифровать и его.","why":"Поэтому хотя бы одна копия должна быть <b>офлайн</b> (отключённой) или неизменяемой (immutable)."}]
+   {"t":"Ransomware и подключённый диск","task":"<p>Офисный компьютер каждый день копируется на постоянно подключённый внешний диск. В систему проник ransomware.</p>","predict":{"q":"Что может случиться с копией на внешнем диске?","o":["Она тоже может быть зашифрована","Она обязательно останется в безопасности","Очищается автоматически","Вирус действует только на C:"],"a":0},"result":"Подключённый диск с буквой для системы — обычный диск: вирус может зашифровать и его.","why":"Поэтому хотя бы одна копия должна быть <b>офлайн</b> (отключённой) или неизменяемой (immutable)."}]
   </script></div>
 </section>
 
@@ -947,9 +947,9 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m13-pl'); if(!w) return;
-    var MED={hdd:'Внешний HDD',ssd2:'Внешний SSD',usb:'Флешка',nas:'NAS',cloud:'Bulut xizmati',tape:'Magnit lenta',same:'Другая папка на том же SSD'};
-    var LOC={pc:'внутри этого компьютера',room:'эта комната/здание',home:'другое здание/город',cl:'bulut (provayder)'};
-    var CON={on:'doim ulangan',off:'хранится отключённым (офлайн)',imm:'неизменяемая (immutable)'};
+    var MED={hdd:'Внешний HDD',ssd2:'Внешний SSD',usb:'Флешка',nas:'NAS',cloud:'Облачный сервис',tape:'Магнитная лента',same:'Другая папка на том же SSD'};
+    var LOC={pc:'внутри этого компьютера',room:'эта комната/здание',home:'другое здание/город',cl:'облако (провайдер)'};
+    var CON={on:'всегда подключён',off:'хранится отключённым (офлайн)',imm:'неизменяемая (immutable)'};
     var L=[{m:'hdd',l:'room',c:'on'}];
     function opt(o,v){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+o[k]+'</option>';}).join('');}
     function draw(){
@@ -968,18 +968,18 @@ code{color:var(--accent)}
       var off=L.some(function(x){return (x.l==='home'||x.l==='cl')&&x.m!=='same';});
       var air=L.some(function(x){return x.c!=='on'&&x.m!=='same';});
       function set(c,ok,txt){var d=w.querySelector('.'+c);d.className=c+' '+(ok?'ok':'no');d.querySelector('b').textContent=txt;}
-      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'yo‘q'); set('c0',air,air?'bor':'yo‘q');
+      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'нет'); set('c0',air,air?'bor':'нет');
       if(!msg) return;
       var t=[];
-      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: «Shu SSD dagi boshqa papka» — disk buzilsa, u ham yo‘qoladi; bu nusxa xavfsizlikni oshirmaydi.');
-      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: Fleshka — ishonchliligi past vosita, uni yagona ofsayt nusxa qilmang.');
-      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Eslatma: «shu SSD» faqat kompyuter ichida bo‘la oladi.');
-      if(copies<3) t.push(':ik-xato: Nusxalar kam — kamida 2 ta zaxira kerak.');
-      if(media<2) t.push(':ik-xato: Barcha nusxalar bir xil vositada.');
-      if(!off) t.push(':ik-xato: Ofsayt nusxa yo‘q — yong‘in yoki o‘g‘irlikda hammasi birga yo‘qoladi.');
-      if(!air) t.push(':ik-ogoh: Oflayn/immutable nusxa yo‘q — ransomware hamma ulangan nusxalarni shifrlashi mumkin.');
-      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Ajoyib! Reja 3-2-1-1 talablariga javob beradi. Endi tiklashni muntazam sinashni (…-0) unutmang.');
-      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 bajarildi. Mukammallik uchun bitta oflayn yoki immutable nusxa qo‘shing.');
+      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: «Другая папка на этом же SSD» — при поломке диска пропадёт и она; такая копия не повышает безопасность.');
+      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: Флешка — малонадёжный носитель, не делайте её единственной внешней копией.');
+      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Примечание: «этот же SSD» может быть только внутри компьютера.');
+      if(copies<3) t.push(':ik-xato: Копий мало — нужно минимум 2 резервные.');
+      if(media<2) t.push(':ik-xato: Все копии на носителях одного типа.');
+      if(!off) t.push(':ik-xato: Нет копии вне площадки — при пожаре или краже пропадёт всё сразу.');
+      if(!air) t.push(':ik-ogoh: Нет офлайн/immutable копии — программа-вымогатель может зашифровать все подключённые копии.');
+      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Отлично! План соответствует требованиям 3-2-1-1. Теперь не забывайте регулярно проверять восстановление (…-0).');
+      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 выполнено. Для идеала добавьте одну офлайн- или immutable-копию.');
       w.querySelector('.m13-msg').innerHTML=t.join('<br>');
     }
     w.querySelector('.m13-add').addEventListener('click',function(){if(L.length>=5)return;L.push({m:'cloud',l:'cl',c:'on'});draw();check(false);});
@@ -1048,14 +1048,14 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="Итоговый тест по лекции 13"><script type="application/json">
   [{"q":"Что сохраняет инкрементная копия?","o":["Данные, изменённые после последней копии любого вида","Все данные каждый раз","Только изменения после последней полной копии","Только системные файлы"],"a":0,"e":"Инкрементная — изменения после предыдущей копии (полной или инкрементной)."},
    {"q":"В воскресенье полная + каждый день дифференциальная. Авария в четверг. Что нужно для восстановления?","o":["Воскресная полная + четверговая дифференциальная","Копии всех дней","Только копия четверга","Воскресенье и понедельник"],"a":0,"e":"Дифференциальная содержит все изменения с момента последней полной копии."},
-   {"q":"Что означает RPO?","o":["Допустимый период потери данных","Время восстановления системы","Disk tezligi","Zaxira hajmi"],"a":0,"e":"Recovery Point Objective — до какой точки во времени мы можем восстановить."},
+   {"q":"Что означает RPO?","o":["Допустимый период потери данных","Время восстановления системы","Скорость диска","Объём резервной копии"],"a":0,"e":"Recovery Point Objective — до какой точки во времени мы можем восстановить."},
    {"q":"Почему RAID 1 не заменяет резервную копию?","o":["Удалённый или зашифрованный файл меняется на обоих дисках одновременно","RAID 1 очень медленный","RAID 1 бывает только в серверах","RAID 1 сжимает данные"],"a":0,"e":"RAID защищает только от неисправности диска."},
-   {"q":"Что означает «1» в правиле 3-2-1?","o":["Хотя бы одна копия в другом месте (офсайт)","Одна полная копия","Резервное копирование раз в день","Bitta parol"],"a":0,"e":"3 копии, 2 вида носителей, 1 офсайт."},
-   {"q":"Какая копия лучше всего защищает от ransomware?","o":["Офлайн или неизменяемая копия","Постоянно подключённый внешний диск","Раздел D: на том же диске","Sinxronlanadigan papka"],"a":0,"e":"Копия, до которой вирус не может добраться или которую не может изменить."},
+   {"q":"Что означает «1» в правиле 3-2-1?","o":["Хотя бы одна копия в другом месте (офсайт)","Одна полная копия","Резервное копирование раз в день","Один пароль"],"a":0,"e":"3 копии, 2 вида носителей, 1 офсайт."},
+   {"q":"Какая копия лучше всего защищает от ransomware?","o":["Офлайн или неизменяемая копия","Постоянно подключённый внешний диск","Раздел D: на том же диске","Синхронизируемая папка"],"a":0,"e":"Копия, до которой вирус не может добраться или которую не может изменить."},
    {"q":"Какую технологию использует Windows для согласованного копирования открытых файлов?","o":["Volume Shadow Copy (VSS)","TRIM","S.M.A.R.T.","Secure Boot"],"a":0,"e":"VSS создаёт мгновенный снимок."},
    {"q":"Почему удалённый с SSD файл часто трудно восстановить?","o":["Из-за TRIM контроллер очищает освобождённые блоки","На SSD нет файловой системы","SSD доступен только для чтения","На SSD нельзя установить программу восстановления"],"a":0,"e":"TRIM сообщает диску об удалённых блоках."},
-   {"q":"Как называется восстановление вместе с ОС и программами при полной замене диска?","o":["Bare-metal tiklash","Inkremental tiklash","Sinxronlash","Defragmentatsiya"],"a":0,"e":"Восстановление из полного образа на пустой диск."},
-   {"q":"300 ГБ данных восстанавливаются из облака по Интернету 100 Мбит/с. Примерное время?","o":["Taxminan 7 soat","10 daqiqa","1 soat","3 kun"],"a":0,"e":"100 Mbit/s ≈ 12,5 MB/s; 300 × 1024 / 12,5 ≈ 24 600 s ≈ 6,8 soat (+ amaliy yo‘qotishlar)."}]
+   {"q":"Как называется восстановление вместе с ОС и программами при полной замене диска?","o":["Восстановление bare-metal","Инкрементное восстановление","Синхронизация","Дефрагментация"],"a":0,"e":"Восстановление из полного образа на пустой диск."},
+   {"q":"300 ГБ данных восстанавливаются из облака по Интернету 100 Мбит/с. Примерное время?","o":["Примерно 7 часов","10 минут","1 час","3 дня"],"a":0,"e":"100 Мбит/с ≈ 12,5 МБ/с; 300 × 1024 / 12,5 ≈ 24 600 с ≈ 6,8 ч (+ практические потери)."}]
   </script></div>
 </section>
 
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

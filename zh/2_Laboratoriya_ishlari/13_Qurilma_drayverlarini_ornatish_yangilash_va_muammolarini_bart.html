@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）", "lead": "Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据<b>Hardware ID（VEN/DEV）</b>识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用<b>pnputil</b>备份驱动，以及安全地使用通用驱动包。", "duration": "2 个学时（80 分钟）", "goals": ["在 Device Manager 中找出问题设备，并根据错误代码判断原因", "通过 Hardware ID（VEN/DEV）识别设备并选对驱动", "用多种方式安装、更新、回退和卸载驱动", "用 pnputil 和 DISM 导出驱动，并在重装后恢复", "运用安全使用万能驱动包的规则", "在 Device Manager 模拟器中用正确方法排除 6 种不同故障"], "plan": ["安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）", "lead": "Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据<b>Hardware ID（VEN/DEV）</b>识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用<b>pnputil</b>备份驱动，以及安全地使用通用驱动包。", "duration": "2课时（80分钟）", "goals": ["在 Device Manager 中找出问题设备，并根据错误代码判断原因", "通过 Hardware ID（VEN/DEV）识别设备并选对驱动", "用多种方式安装、更新、回退和卸载驱动", "用 pnputil 和 DISM 导出驱动，并在重装后恢复", "运用安全使用万能驱动包的规则", "在 Device Manager 模拟器中用正确方法排除 6 种不同故障"], "plan": ["安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"它是操作系统和设备之间的\"翻译器\".如果它不识别 Windows 设备，则无法与之工作."},
-   {"t":"Device Manager (devmgmt.msc)","d":"在Windows中管理设备和驱动程序. Win+X → 设备管理器"},
-   {"t":"Hardware ID","d":"Qurilmaning identifikatori: PCI\\VEN_10EC&DEV_8168&SUBSYS_…&REV_… — VEN (ishlab chiqaruvchi) va DEV (qurilma) kodlari drayverni aniq tanlashga imkon beradi."},
-   {"t":"INF fayl","d":"驱动程序软件包的\"护照\"：一个文本文件，说明它是针对哪些硬件ID，以及在哪里可以复制哪些文件."},
-   {"t":"Driver Store","d":"这是Windows的可靠驱动程序存储库. pnputil可以在这里添加，导出和删除驱动程序."},
-   {"t":"Code 28","d":"这个设备的驱动程序没有安装. 通常在\"其他设备\"列表中."},
-   {"t":"Code 43","d":"Windows已停止此设备，因为它已经报告了问题."},
-   {"t":"Roll Back Driver","d":"将驱动程序恢复到以前的版本.如果更新后出现问题，这是第一个解决方案."},
-   {"t":"Raqamli imzo","d":"签名证明驱动程序来自制造商，并且没有被修改. 64-bit Windows 内核驱动器必须经过签名."},
-   {"t":"全面驱动程序套件","d":"多种设备的驱动程序套件和安装器 （例如开源的Snappy Driver Installer Origin）. 简单，但需要小心."}
+   {"t":"驱动程序（driver）","d":"操作系统与设备之间的“翻译”程序。没有它，Windows 即使认出设备也无法使用。"},
+   {"t":"设备管理器（Device Manager，devmgmt.msc）","d":"Windows 中管理设备及其驱动程序的工具。Win+X → Device Manager。"},
+   {"t":"硬件 ID（Hardware ID）","d":"设备标识符：PCI\\VEN_10EC&DEV_8168&SUBSYS_…&REV_……——VEN（厂商）和 DEV（设备）代码可用来准确选择驱动程序。"},
+   {"t":"INF 文件","d":"驱动程序包的“身份证”：一个文本文件，写明适用于哪些 Hardware ID、哪些文件复制到哪里。"},
+   {"t":"驱动程序存储区（Driver Store）","d":"Windows 的可信驱动程序仓库。pnputil 用它添加、导出和删除驱动程序。"},
+   {"t":"Code 28","d":"“The drivers for this device are not installed”——未安装驱动程序。常出现在“Other devices”列表中。"},
+   {"t":"Code 43","d":"“Windows has stopped this device because it has reported problems”——设备或驱动程序报告了错误。常见于显卡和 USB 设备。"},
+   {"t":"回退驱动程序（Roll Back Driver）","d":"将驱动程序退回到上一个版本。更新后出现问题时，这是首选办法。"},
+   {"t":"数字签名","d":"证明驱动程序出自厂商且未被篡改的签名。64 位 Windows 的内核驱动必须经过签名。"},
+   {"t":"通用驱动包","d":"面向众多设备的驱动合集加安装程序（例如开源的 Snappy Driver Installer Origin）。方便，但需要谨慎使用。"}
   ]
   </script></div>
 </section>
@@ -715,10 +715,10 @@ code{color:var(--accent)}
     <figcaption>图 13.1 Hardware ID：查找驱动时最关键的是 VEN 和 DEV 这一对。USB 设备使用类似的 VID 和 PID。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"The best drivers for your device are already installed表示您的设备驱动程序已经安装好了","a":false,"e":"这意味着只有Windows所知道的来源 （驱动程序商店， Windows Update） 没有更好的版本. 可能在制造商网站上有最新版本."},
-   {"s":"需要重新安装驱动程序才能修复Code 22设备.","a":false,"e":"代码22 设备已关闭. 只需要一个\"启用设备\"."},
-   {"s":"英特尔公司的PCI厂商代码.","a":true,"e":"其他例子包括： 10DE  NVIDIA， 1002  AMD/ATI 图形， 10EC  Realtek."},
-   {"s":"pnputil /export-driver * D:\\Drv buyrug‘i barcha uchinchi tomon drayverlarini D:\\Drv ga nusxalaydi.","a":true,"e":"Qayta o‘rnatishdan keyin pnputil /add-driver D:\\Drv\\*.inf /subdirs /install bilan tiklanadi."}]
+  [{"s":"提示“The best drivers for your device are already installed”表示驱动程序一定是最新且正确的。","a":false,"e":"它只表示 Windows 已知的来源（Driver Store、Windows Update）中没有更好的版本。厂商网站上可能有更新的。"},
+   {"s":"要修复 Code 22 的设备，必须重新安装驱动程序。","a":false,"e":"Code 22 表示设备已被禁用。执行“Enable device”即可。"},
+   {"s":"VEN_8086 是 Intel 公司的 PCI 厂商代码。","a":true,"e":"其他例子：10DE——NVIDIA，1002——AMD/ATI 显卡，10EC——Realtek。"},
+   {"s":"命令 pnputil /export-driver * D:\\Drv 会把所有第三方驱动程序复制到 D:\\Drv。","a":true,"e":"重装后用 pnputil /add-driver D:\\Drv\\*.inf /subdirs /install 恢复。"}]
   </script></div>
 </section>
 
@@ -824,22 +824,22 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     var D, sel=null, pending=null;
     function init(){
       D=[
-        {id:'lan',cat:'Other devices',name:'Ethernet Controller',fix:'Realtek PCIe GbE Family Controller',fcat:'Network adapters',code:28,hw:'PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15',folder:'LAN',drv:'—',st:'此设备的驱动程序未安装. （代码 28）'},
-        {id:'me',cat:'Other devices',name:'PCI Simple Communications Controller',fix:'Intel(R) Management Engine Interface',fcat:'System devices',code:28,hw:'PCI\\VEN_8086&DEV_7AE8&SUBSYS_86941043&REV_11',folder:'Chipset',drv:'—',st:'此设备的驱动程序未安装. （代码 28）'},
-        {id:'wifi',cat:'Network adapters',name:'无线网络适配器',code:22,hw:'PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A',drv:'Intel · imzolangan',st:'这个设备已被禁用. （代码 22）'},
-        {id:'gpu',cat:'Display adapters',name:'NVIDIA GeForce （示例） 在线下载',code:43,hw:'PCI\\VEN_10DE&DEV_2487&SUBSYS_87A01043&REV_A1',drv:'Yangi versiya (kecha yangilangan); oldingi versiya saqlangan',rb:true,st:'Windows 已停止此设备，因为它报告了问题. （代码 43）'},
-        {id:'aud',cat:'Sound, video and game controllers',name:'高清音频设备',code:10,hw:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438694',drv:'已损坏的文件 （最后一次安装中断）',st:'这个设备不能启动. （代码 10）'},
-        {id:'usb',cat:'Universal Serial Bus controllers',name:'Unknown USB Device (Device Descriptor Request Failed)',code:43,hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',drv:'—',phys:true,st:'Windows 已停止此设备，因为它报告了问题. （代码 43）'},
-        {id:'kb',cat:'Keyboards',name:'HID Keyboard Device',code:0,hw:'HID\\VID_046D&PID_C31C',drv:'Microsoft · imzolangan',st:'这个设备正在正常工作.'},
-        {id:'dsk',cat:'Disk drives',name:'512 GB 的 NVMe SSD',code:0,hw:'SCSI\\DiskNVMe____SSD_512GB',drv:'Microsoft · imzolangan',st:'这个设备正在正常工作.'}
+        {id:'lan',cat:'Other devices',name:'Ethernet Controller',fix:'Realtek PCIe GbE Family Controller',fcat:'Network adapters',code:28,hw:'PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15',folder:'LAN',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'me',cat:'Other devices',name:'PCI Simple Communications Controller',fix:'Intel(R) Management Engine Interface',fcat:'System devices',code:28,hw:'PCI\\VEN_8086&DEV_7AE8&SUBSYS_86941043&REV_11',folder:'芯片组',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'wifi',cat:'Network adapters',name:'Wireless LAN Adapter',code:22,hw:'PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A',drv:'Intel · 已签名',st:'This device is disabled. (Code 22)'},
+        {id:'gpu',cat:'Display adapters',name:'NVIDIA GeForce（示例）',code:43,hw:'PCI\\VEN_10DE&DEV_2487&SUBSYS_87A01043&REV_A1',drv:'新版本（昨天更新）；旧版本已保留',rb:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'aud',cat:'Sound, video and game controllers',name:'High Definition Audio Device',code:10,hw:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438694',drv:'文件损坏（上次安装中断）',st:'This device cannot start. (Code 10)'},
+        {id:'usb',cat:'Universal Serial Bus controllers',name:'Unknown USB Device (Device Descriptor Request Failed)',code:43,hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',drv:'—',phys:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'kb',cat:'Keyboards',name:'HID Keyboard Device',code:0,hw:'HID\\VID_046D&PID_C31C',drv:'Microsoft · 已签名',st:'This device is working properly.'},
+        {id:'dsk',cat:'Disk drives',name:'NVMe SSD 512 GB',code:0,hw:'SCSI\\DiskNVMe____SSD_512GB',drv:'Microsoft · 已签名',st:'This device is working properly.'}
       ];
       D.forEach(function(d){ d.ok=d.code===0; d.unin=false; });
       sel=null; pending=null; $('.a13-msg').className='a13-msg'; draw();
     }
-    var NAMES={lan:'网络控制器 （代码 28）',me:'PCI简单通信控制器 （代码28）',wifi:'无线网络适配器 （代码22）',gpu:'Videokarta (Code 43)',aud:'音频设备 （Code 10）',usb:'不知名的USB设备 （代码43）'};
+    var NAMES={lan:'Ethernet Controller (Code 28)',me:'PCI Simple Communications Controller (Code 28)',wifi:'Wireless LAN Adapter (Code 22)',gpu:'显卡（Code 43）',aud:'音频设备（Code 10）',usb:'Unknown USB Device (Code 43)'};
     function dev(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; return null; }
     function msg(cls,h){ var m=$('.a13-msg'); m.className='a13-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=h; }
-    function solve(d,name,cat){ d.code=0; d.ok=true; if(name) d.name=name; if(cat) d.cat=cat; d.st='这个设备正在正常工作.'; }
+    function solve(d,name,cat){ d.code=0; d.ok=true; if(name) d.name=name; if(cat) d.cat=cat; d.st='This device is working properly.'; }
     function draw(){
       var cats={}; D.forEach(function(d){ if(d.unin) return; (cats[d.cat]=cats[d.cat]||[]).push(d); });
       var h='<div class="a13-cat">:ik-kompyuter: DESKTOP-TX07</div>';
@@ -858,34 +858,34 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     $('.a13-tree').addEventListener('click',function(e){ var r=e.target.closest('.a13-dev'); if(!r) return; sel=r.getAttribute('data-id'); draw(); });
     w.querySelector('.a13-tb').addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||b.disabled) return; var a=b.getAttribute('data-a'), d=sel?dev(sel):null;
-      if(a==='scan'){ var any=false; D.forEach(function(x){ if(x.unin){ x.unin=false; any=true; if(x.id==='aud'&&x.purge){ solve(x,'高清音频的真实技术'); x.drv='清洁安装 · 签名'; msg('ok',':ik-ok: Audio qurilma qayta topildi va drayver Driver Store’dagi toza nusxadan o‘rnatildi. Code 10 yo‘qoldi.'); } else if(x.id==='aud'){ x.code=10; x.st='这个设备不能启动. （代码 10）'; msg('warn','现在已经找到了，但 <b>同一个受损的驱动程序</b> 在卸载窗口中，您应该标记"尝试删除此设备的驱动程序".'); } else { msg('info','设备已被发现，状态不变.'); } } }); if(!any) msg('info','没有设备更改.'); draw(); return; }
+      if(a==='scan'){ var any=false; D.forEach(function(x){ if(x.unin){ x.unin=false; any=true; if(x.id==='aud'&&x.purge){ solve(x,'Realtek High Definition Audio'); x.drv='全新安装 · 已签名'; msg('ok',':ik-ok: 音频设备已重新识别，驱动程序从 Driver Store 中的干净副本安装。Code 10 消失了。'); } else if(x.id==='aud'){ x.code=10; x.st='This device cannot start. (Code 10)'; msg('warn','设备已重新识别，但挂上的还是<b>同一个损坏的驱动</b>。在 Uninstall 窗口中应当勾选“Attempt to remove the driver for this device”。'); } else { msg('info','设备已重新识别，状态没有变化。'); } } }); if(!any) msg('info','未发现硬件变化。'); draw(); return; }
       if(!d) return;
-      if(a==='en'){ if(d.code===22){ solve(d); d.drv='Intel · imzolangan'; msg('ok',':ik-ok: Wi-Fi adapteri yoqildi. Code 22 — faqat «o‘chirilgan» degani edi, drayverga tegish shart emas edi.'); } else msg('info','设备已处于启用状态。'); draw(); return; }
-      if(a==='dis'){ if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan qurilmani o‘chirish — yangi muammo yaratish. Simulyator buni qilmaydi.'); return; } d.code=22; d.ok=false; d.st='这个设备已被禁用. （代码 22）'; msg('info','已关闭设备 （代码 22）.'); draw(); return; }
-      if(a==='rb'){ if(d.id==='gpu'){ solve(d); d.rb=false; d.drv='上一个稳定的版本'; msg('ok',':ik-ok: Roll Back bajarildi: videokarta oldingi drayver bilan ishlayapti. Keyingi yangilanishni ishlab chiqaruvchi saytidan, toza o‘rnatish bilan qilib ko‘ring.'); } draw(); return; }
-      if(a==='phys'){ if(d.phys){ solve(d,'USB 大量存储设备','Universal Serial Bus controllers'); d.hw='USB\\VID_0781&PID_5583&REV_0100'; d.drv='Microsoft · imzolangan'; msg('ok',':ik-ok: Fleshka orqa paneldagi portga ulanganda o‘zini to‘g‘ri tanishtirdi. Muammo drayverda emas, old panel ulanishida edi (9-laboratoriyani eslang).'); } else msg('info','这并没有改变设备的物理重新连接.'); draw(); return; }
-      if(a==='un'){ dialog('<b>卸载设备</b><br><label><input type="checkbox" class="a13-pg"> 尝试删除此设备的驱动程序</label><br><button type="button" class="btn sm primary a13-uok">删除安装</button><button type="button" class="btn sm a13-ucn">取消</button>');
+      if(a==='en'){ if(d.code===22){ solve(d); d.drv='Intel · 已签名'; msg('ok',':ik-ok: Wi-Fi 适配器已启用。Code 22 只表示“已禁用”，根本不必动驱动。'); } else msg('info','设备已处于启用状态。'); draw(); return; }
+      if(a==='dis'){ if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: 禁用正常工作的设备只会制造新问题。模拟器不执行此操作。'); return; } d.code=22; d.ok=false; d.st='This device is disabled. (Code 22)'; msg('info','设备已禁用（Code 22）。'); draw(); return; }
+      if(a==='rb'){ if(d.id==='gpu'){ solve(d); d.rb=false; d.drv='上一个稳定版本'; msg('ok',':ik-ok: 已执行 Roll Back：显卡在使用旧驱动运行。下次更新请从厂商网站下载，并以全新安装方式尝试。'); } draw(); return; }
+      if(a==='phys'){ if(d.phys){ solve(d,'USB Mass Storage Device','Universal Serial Bus controllers'); d.hw='USB\\VID_0781&PID_5583&REV_0100'; d.drv='Microsoft · 已签名'; msg('ok',':ik-ok: 插到后面板接口后，U 盘能正确识别。问题不在驱动，而在前面板连接（回想实验课 9）。'); } else msg('info','重新插拔没有改变该设备的状态。'); draw(); return; }
+      if(a==='un'){ dialog('<b>Uninstall Device</b><br><label><input type="checkbox" class="a13-pg"> Attempt to remove the driver for this device</label><br><button type="button" class="btn sm primary a13-uok">Uninstall</button><button type="button" class="btn sm a13-ucn">Cancel</button>');
         w.querySelector('.a13-ucn').onclick=function(){ draw(); };
-        w.querySelector('.a13-uok').onclick=function(){ var pg=w.querySelector('.a13-pg').checked; if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan tizim diski yoki klaviaturani o‘chirish — xavfli tajriba. Bu simulyatorda bekor qilindi.'); draw(); return; }
-          d.unin=true; d.purge=pg; sel=null; msg('info','设备已从列表中删除'+(pg?' 并且驱动程序已从存储中删除':'')+'. Endi «Scan for hardware changes».'); draw(); };
+        w.querySelector('.a13-uok').onclick=function(){ var pg=w.querySelector('.a13-pg').checked; if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: 删除正在工作的系统盘或键盘是危险的实验。本模拟器已取消该操作。'); draw(); return; }
+          d.unin=true; d.purge=pg; sel=null; msg('info','设备已从列表中移除'+(pg?' ，驱动程序也已从仓库中删除':'')+'。接下来执行“Scan for hardware changes”。'); draw(); };
         return; }
       if(a==='upd'){
-        dialog('<b>如何搜索驱动程序？</b><br><button type="button" class="btn sm a13-auto">自动搜索驱动程序</button><button type="button" class="btn sm a13-br">浏览我的计算机的驱动程序</button>');
+        dialog('<b>How do you want to search for drivers?</b><br><button type="button" class="btn sm a13-auto">Search automatically for drivers</button><button type="button" class="btn sm a13-br">Browse my computer for drivers</button>');
         w.querySelector('.a13-auto').onclick=function(){
-          if(d.code===0) msg('info','你的设备最好的驱动程序已经安装了.');
-          else if(d.id==='gpu') msg('warn','<b>你的设备最好的驱动程序已经安装了.</b> 但是设备仍然是Code 43！ 这表示只有Windows知道的源没有更新. 在新的驱动程序中返回问题.');
-          else if(d.id==='lan'||d.id==='me') msg('warn','<b>无法为您的设备找到驱动程序</b> 没有互联网 （也没有LAN驱动器！）， 在驱动程序存储中找不到合适的驱动程序. 请从Flash文件安装.');
-          else if(d.id==='usb') msg('warn','无法找到驱动程序：设备描述器请求失败. 这不是驱动程序问题.');
-          else if(d.id==='aud') msg('warn','您的设备最好的驱动程序已经安装了. 但是文件是受损的，剩下Code 10. 请删除驱动程序并重新安装它.');
-          else if(d.code===22) msg('warn','处于驱动程序位置. 该设备已被关闭 （代码22）.');
+          if(d.code===0) msg('info','The best drivers for your device are already installed.');
+          else if(d.id==='gpu') msg('warn','<b>The best drivers for your device are already installed.</b>——可设备仍然是 Code 43！该提示只表示 Windows 已知的来源中没有更新版本。问题出在新驱动上——请回退。');
+          else if(d.id==='lan'||d.id==='me') msg('warn','<b>Windows could not find drivers for your device.</b> 没有网络（连 LAN 驱动都没有！），Driver Store 中也找不到合适的驱动。请从 U 盘上的文件夹安装。');
+          else if(d.id==='usb') msg('warn','未找到驱动：设备无法表明自己的身份（Device Descriptor Request Failed）。这不是驱动问题。');
+          else if(d.id==='aud') msg('warn','The best drivers for your device are already installed.——但文件已损坏，Code 10 依旧。请删除驱动后重新安装。');
+          else if(d.code===22) msg('warn','驱动没有问题。设备只是被禁用了（Code 22）。');
           draw(); };
         w.querySelector('.a13-br').onclick=function(){
           dialog('<b>Browse for drivers on your computer</b><br><select class="a13-fd"><option>D:\\Drivers\\Audio</option><option>D:\\Drivers\\Chipset</option><option>D:\\Drivers\\GPU</option><option>D:\\Drivers\\LAN</option><option>D:\\Drivers\\WiFi</option></select> <label><input type="checkbox" checked> Include subfolders</label><br><button type="button" class="btn sm primary a13-go">Next</button>');
           w.querySelector('.a13-go').onclick=function(){ var f=w.querySelector('.a13-fd').value.split('\\').pop();
-            if(d.folder&&f===d.folder&&d.code){ solve(d,d.fix,d.fcat); d.drv=(d.id==='lan'?'Realtek':'Intel')+' · imzolangan (INF: '+f+')'; msg('ok',':ik-ok: Windows has successfully updated your drivers. INF fayldagi Hardware ID qurilmaga mos keldi.'+(d.id==='lan'?' 现在电脑上有互联网了！':'')); }
-            else if(d.id==='aud'&&f==='Audio'){ msg('warn','重写了驱动程序，但由于文件残留有损坏，保留了Code 10. 完整的路径： Uninstall device + Attempt to remove the driver → Scan for hardware changes.'); }
-            else if(d.code===0) msg('info','你的设备最好的驱动程序已经安装了.');
-            else msg('bad','<b>无法为您的设备找到驱动程序</b> 这个文件中的 INF 文件不符合这个硬件 ID. 重读 VEN/DEV');
+            if(d.folder&&f===d.folder&&d.code){ solve(d,d.fix,d.fcat); d.drv=(d.id==='lan'?'Realtek':'Intel')+' · 已签名（INF： '+f+')'; msg('ok',':ik-ok: Windows has successfully updated your drivers. INF 文件中的 Hardware ID 与设备匹配。'+(d.id==='lan'?' 现在电脑可以上网了！':'')); }
+            else if(d.id==='aud'&&f==='Audio'){ msg('warn','驱动已重写，但因损坏文件残留，Code 10 仍然存在。完整步骤：Uninstall device + “Attempt to remove the driver” → Scan for hardware changes。'); }
+            else if(d.code===0) msg('info','The best drivers for your device are already installed.');
+            else msg('bad','<b>Windows could not find drivers for your device.</b> 该文件夹中的 INF 文件与此 Hardware ID 不匹配。请重新核对 VEN/DEV。');
             draw(); };
         };
       }
@@ -896,10 +896,10 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"自动搜索和Code 43","task":"<p>在模拟器中选择一个显卡，然后在 Update driver → Search automatically.</p>","predict":{"q":"Natija?","o":["安装新的驱动程序并解决问题","The best drivers... already installed，问题仍然存在","Videokarta o‘chiriladi","计算机会重启"],"a":1},"result":"虽然看起来是正确的，但是Code 43仍然存在.","why":"Windows o‘z manbalarida yangisi yo‘qligini aytadi; muammoli versiya aynan eng yangisi.","more":"正确的路径是  回转驱动器."},
-   {"t":"Uninstall belgisiz","task":"<p>在没有标记\"尝试删除驱动程序\"的情况下关闭音频设备，然后单击扫描硬件更改.</p>","predict":{"q":"Nima bo‘ladi?","o":["解决了问题","设备返回，但带有相同的故障驱动程序 Code 10","永久删除设备","声卡可以点燃"],"a":1},"result":"Code 10 qaytdi.","why":"驱动程序包已存储， Windows 将重新安装它.","more":"如果选中，将会安装一个干净的副本."},
-   {"t":"Noto‘g‘ri papka","task":"<p>Ethernet Controller uchun Browse → D:\\Drivers\\WiFi.</p>","predict":{"q":"Natija?","o":["Drayver o‘rnatiladi","无法为您的设备找到驱动程序","将Wi-Fi驱动器安装到以太网","Ko‘k ekran"],"a":1},"result":"没有找到相应的INF.","why":"Windows INF ichidagi Hardware ID ro‘yxatini qurilma ID si bilan solishtiradi; mos kelmasa o‘rnatmaydi.","more":"硬件ID中的VEN_10EC （Realtek） 和DEV_8168  LAN文件."},
-   {"t":"不知名的 USB 设备","task":"<p>搜索一个未知USB设备的驱动程序 （设备描述请求失败）.</p>","predict":{"q":"Yordam beradimi?","o":["是的，它可以找到一个专用USB驱动器","没有 设备无法识别自己，因为连接或设备中","是的，通用包可以帮助","只有 BIOS 的更新才有帮助"],"a":1},"result":"Drayver topilmaydi.","why":"也没有硬件ID （DEVICE_DESCRIPTOR_FAILURE）  Windows 不识别设备.","more":"另外一个端口，另一个电缆，另一台计算机9号实验室的诊断链."}]
+  [{"t":"自动搜索与 Code 43","task":"<p>在模拟器中选中显卡，然后 Update driver → Search automatically。</p>","predict":{"q":"结果是什么？","o":["安装新驱动，问题消失","“The best drivers… already installed”，问题依旧","显卡被禁用","计算机会重启"],"a":1},"result":"提示看似正面，但 Code 43 仍然存在。","why":"Windows 表示其来源中没有更新版本；而有问题的版本恰恰就是最新版。","more":"正确做法是 Roll Back Driver。"},
+   {"t":"不勾选的 Uninstall","task":"<p>不勾选“Attempt to remove the driver”卸载音频设备，然后点击 Scan for hardware changes。</p>","predict":{"q":"会发生什么？","o":["问题解决","设备带着同一个损坏的驱动回来——Code 10","设备彻底消失","声卡烧毁"],"a":1},"result":"Code 10 再次出现。","why":"驱动包仍留在仓库中——Windows 会重新挂载它。","more":"勾选后会安装一份干净的副本。"},
+   {"t":"选错文件夹","task":"<p>为 Ethernet Controller 选择 Browse → D:\\Drivers\\WiFi。</p>","predict":{"q":"结果是什么？","o":["驱动安装成功","Windows could not find drivers for your device","Wi-Fi 驱动装到以太网卡上","蓝屏"],"a":1},"result":"未找到匹配的 INF。","why":"Windows 将 INF 中的 Hardware ID 列表与设备 ID 比对，不匹配就不安装。","more":"Hardware ID 中的 VEN_10EC（Realtek）和 DEV_8168 对应 LAN 文件夹。"},
+   {"t":"Unknown USB Device","task":"<p>为“Unknown USB Device (Device Descriptor Request Failed)”查找驱动。</p>","predict":{"q":"有帮助吗？","o":["能，会找到专用 USB 驱动","不能——设备无法表明身份，原因在连接或硬件","能，通用驱动包可以解决","只有更新 BIOS 才行"],"a":1},"result":"找不到驱动程序。","why":"连 Hardware ID 都没有（DEVICE_DESCRIPTOR_FAILURE）——Windows 不知道这是什么设备。","more":"换接口、换线缆、换电脑——实验课 9 中的排查链。"}]
   </script></div>
 </section>
 
@@ -910,22 +910,22 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
   <div class="card"><h4 style="margin-top:0">1. Device Manager 模拟器：6 / 6</h4><p style="margin:0">用正确方法解决全部 6 个问题（计数器 <b>6 / 6 ✓</b>）。在报告中为每个问题列出“代码 → 原因 → 操作”表。</p></div>
 
   <div class="w-match" data-title="2. 代码 ↔ 首要操作" data-desc="把 Device Manager 错误代码与正确的首要操作配对。"><script type="application/json">
-  [["Code 22","Enable device"],["Code 28","根据硬件ID安装驱动程序"],["代码 43 （更新后）","Roll Back Driver"],["代码 10 （已故的驱动程序）","卸载 + 删除驱动程序，然后重新安装"],["Code 45","设备没有连接 通常不需要操作"],["Code 52","安装已签名的官方驱动程序"]]
+  [["Code 22","Enable device"],["Code 28","按 Hardware ID 安装驱动"],["Code 43（更新之后）","回退驱动程序（Roll Back Driver）"],["Code 10（驱动损坏）","Uninstall 并删除驱动，然后重装"],["Code 45","设备未连接——通常无需处理"],["Code 52","安装经过签名的官方驱动"]]
   </script></div>
 
   <div class="w-match" data-title="3. VEN 代码 ↔ 厂商" data-desc="把 PCI Hardware ID 中的 VEN 代码与厂商配对。"><script type="application/json">
-  [["VEN_8086","Intel"],["VEN_10DE","NVIDIA"],["VEN_1002","AMD （ATI） 的图形"],["VEN_10EC","Realtek"],["VEN_14E4","Broadcom"],["VEN_144D","Samsung"]]
+  [["VEN_8086","Intel"],["VEN_10DE","NVIDIA"],["VEN_1002","AMD（ATI）显卡"],["VEN_10EC","Realtek"],["VEN_14E4","Broadcom"],["VEN_144D","Samsung"]]
   </script></div>
 
   <div class="w-order" data-title="4. 保留驱动的重装" data-desc="排出重装 Windows 时保留驱动的步骤。"><script type="application/json">
-  ["打开管理员命令行","pnputil /export-driver * D:\\DriversBackup bilan drayverlarni fleshkaga eksport qilish","重新安装 Windows","pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install buyrug‘ini bajarish","在设备管理器中检查是否有黄色标记的设备","安装 Windows 更新的剩余更新"]
+  ["打开管理员命令提示符","用 pnputil /export-driver * D:\\DriversBackup 将驱动导出到 U 盘","重新安装 Windows","执行命令 pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install","在 Device Manager 中确认没有带黄色标记的设备","安装 Windows Update 中剩余的更新"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Hardware ID 分析器" data-desc="输入一行 Hardware ID（例如 PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15）。提取 VEN 和 DEV 的值并转为大写。对照表：8086 — Intel，10DE — NVIDIA，1002 — AMD，10EC — Realtek，14E4 — Broadcom，144D — Samsung。输出：“Ishlab chiqaruvchi: …”（未知时为“noma’lum”）、“VEN: …”、“DEV: …”。如果缺少 VEN 或 DEV，只输出“Xato: VEN/DEV topilmadi”。" data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
   <script type="text/plain" class="kod">
 hwid = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15","out":"Ishlab chiqaruvchi: Realtek\nVEN: 10EC\nDEV: 8168"},{"in":"PCI\\VEN_10de&DEV_2487&SUBSYS_87A01043&REV_A1","out":"Ishlab chiqaruvchi: NVIDIA\nVEN: 10DE\nDEV: 2487","nom":"kichik harflar"},{"in":"PCI\\VEN_1B21&DEV_1242","out":"Ishlab chiqaruvchi: noma’lum\nVEN: 1B21\nDEV: 1242"},{"in":"USB\\DEVICE_DESCRIPTOR_FAILURE","out":"Xato: VEN/DEV topilmadi"},{"in":"PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A","out":"Ishlab chiqaruvchi: Intel\nVEN: 8086\nDEV: 2725"}]</script>
+  <script type="application/json" class="testlar">[{"in":"PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15","out":"Ishlab chiqaruvchi: Realtek\nVEN: 10EC\nDEV: 8168"},{"in":"PCI\\VEN_10de&DEV_2487&SUBSYS_87A01043&REV_A1","out":"Ishlab chiqaruvchi: NVIDIA\nVEN: 10DE\nDEV: 2487","nom":"小写字母"},{"in":"PCI\\VEN_1B21&DEV_1242","out":"Ishlab chiqaruvchi: noma’lum\nVEN: 1B21\nDEV: 1242"},{"in":"USB\\DEVICE_DESCRIPTOR_FAILURE","out":"Xato: VEN/DEV topilmadi"},{"in":"PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A","out":"Ishlab chiqaruvchi: Intel\nVEN: 8086\nDEV: 2725"}]</script>
   <script type="text/plain" class="yechim">
 hwid = input().strip().upper()
 royxat = {"8086": "Intel", "10DE": "NVIDIA", "1002": "AMD", "10EC": "Realtek", "14E4": "Broadcom", "144D": "Samsung"}
@@ -999,7 +999,7 @@ print(f"Muammoli: {k} ta")
 m = int(input())
 # papkalarni o‘qing, keyin qurilmalarni tahlil qiling
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\nLAN VEN_10EC&DEV_8168,VEN_10EC&DEV_8125\nChipset VEN_8086&DEV_7AE8\n5\nEthernet PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15 28\nWiFi PCI\\VEN_8086&DEV_2725&SUBSYS_00248086 22\nGPU PCI\\VEN_10DE&DEV_2487&REV_A1 28\nUSBdisk USB\\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\\VID_046D&PID_C31C 0","out":"Ethernet: pnputil /add-driver D:\\Drivers\\LAN\\*.inf /install\nWiFi: Enable device\nGPU: drayver yo‘q (VEN_10DE&DEV_2487)\nUSBdisk: fizik tekshiruv\nMuammoli: 4 ta"},{"in":"1\nChipset VEN_8086&DEV_7AE8\n2\nME PCI\\ven_8086&dev_7ae8&rev_11 28\nPrinter USB\\VID_03F0&PID_2B17 45","out":"ME: pnputil /add-driver D:\\Drivers\\Chipset\\*.inf /install\nPrinter: ulanmagan\nMuammoli: 2 ta","nom":"kichik harfli ID"},{"in":"1\nAudio VEN_10EC&DEV_0897\n1\nSSD SCSI\\DiskNVMe 0","out":"Muammoli: 0 ta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\nLAN VEN_10EC&DEV_8168,VEN_10EC&DEV_8125\nChipset VEN_8086&DEV_7AE8\n5\nEthernet PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15 28\nWiFi PCI\\VEN_8086&DEV_2725&SUBSYS_00248086 22\nGPU PCI\\VEN_10DE&DEV_2487&REV_A1 28\nUSBdisk USB\\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\\VID_046D&PID_C31C 0","out":"Ethernet: pnputil /add-driver D:\\Drivers\\LAN\\*.inf /install\nWiFi: Enable device\nGPU: drayver yo‘q (VEN_10DE&DEV_2487)\nUSBdisk: fizik tekshiruv\nMuammoli: 4 ta"},{"in":"1\nChipset VEN_8086&DEV_7AE8\n2\nME PCI\\ven_8086&dev_7ae8&rev_11 28\nPrinter USB\\VID_03F0&PID_2B17 45","out":"ME: pnputil /add-driver D:\\Drivers\\Chipset\\*.inf /install\nPrinter: ulanmagan\nMuammoli: 2 ta","nom":"小写 ID"},{"in":"1\nAudio VEN_10EC&DEV_0897\n1\nSSD SCSI\\DiskNVMe 0","out":"Muammoli: 0 ta"}]</script>
     <script type="text/plain" class="yechim">
 m = int(input())
 baza = {}
@@ -1043,11 +1043,11 @@ print(f"Muammoli: {soni} ta")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"28号码是什么意思？","o":["没有安装设备驱动程序","Qurilma o‘chirilgan","Qurilma ulanmagan","Drayver imzosiz"],"a":0,"e":"这个设备的驱动程序没有安装."},
-   {"q":"在更新电脑卡驱动器后，出现了Code 43.","o":["Roll Back Driver","Search automatically","Videokartani almashtirish","重新安装 Windows"],"a":0,"e":"最快的诊断和治疗方法是重置到更新开始时出现的问题."},
-   {"q":"在重装之前备份驱动程序的命令？","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"Yoki dism /online /export-driver /destination:D:\\DriversBackup."},
-   {"q":"硬件ID中的 VEN 是什么意思？","o":["编辑器的代码","Drayver versiyasini","设备的序列号","Port raqamini"],"a":0,"e":"VEN — vendor; DEV — chip modeli."},
-   {"q":"音频设备是Code 10. 我们已删除并扫描，但返回的是Code 10. 错过了什么？","o":["标记\"尝试删除此设备的驱动程序\"","Disable device","Roll Back","显示隐藏的设备"],"a":0,"e":"如果没有标记，故障的驱动程序包将被存储并重新连接."}]
+  [{"q":"Code 28 表示什么？","o":["该设备未安装驱动程序","设备已关闭","设备未连接","驱动未签名"],"a":0,"e":"The drivers for this device are not installed."},
+   {"q":"更新显卡驱动后出现 Code 43。首先该做什么？","o":["回退驱动程序（Roll Back Driver）","Search automatically","更换显卡","重新安装 Windows"],"a":0,"e":"问题始于更新——回退到上一版本是最快的诊断和解决办法。"},
+   {"q":"重装前用哪条命令备份驱动？","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"或者 dism /online /export-driver /destination:D:\\DriversBackup。"},
+   {"q":"Hardware ID 中的 VEN 部分表示什么？","o":["厂商代码","驱动程序版本","设备序列号","端口号"],"a":0,"e":"VEN 表示厂商；DEV 表示芯片型号。"},
+   {"q":"音频设备 Code 10。执行了 Uninstall 并点击 Scan，但 Code 10 又出现了。遗漏了什么？","o":["勾选“Attempt to remove the driver for this device”","Disable device","Roll Back","Show hidden devices"],"a":0,"e":"不勾选的话，损坏的驱动包会留在仓库中并再次挂载。"}]
   </script></div>
 </section>
 
@@ -1069,18 +1069,18 @@ print(f"Muammoli: {soni} ta")
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“PCI Express 接口及其各代标准”</b>（4 学时）。你在处理驱动时看到的 <code>PCI\VEN_…&amp;DEV_…</code> 标识符正是属于 PCI/PCI Express 设备。按你编号对应的题目写一篇分析，并附上你电脑中的 PCIe 设备清单（Device Manager 或 HWiNFO）：每个设备工作在哪一代、使用几条通道。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["PCIe 代： 每个代的线路传输变化 （表和图）.",
-   "PCIe线路 （x1，x4，x8，x16）：不同插槽大小和电源线数.",
-   "处理器和芯片组的PCIe线路：哪些设备可以连接到哪里.",
-   "NVMe SSD va PCIe: M.2 slotdagi liniyalar va avlod tezlikka qanday ta’sir qiladi.",
-   "视频卡和PCIe：当下一代的性能变化.",
-   "PCI 硬件识别系统：VEN，DEV，SUBSYS，REV 和它们的参考文献.",
-   "PCIe向后兼容：新卡在旧插槽中，反之亦然.",
-   "PCIe 扩展卡 （多个 NVMe 适配器）",
-   "在PCIe设备中节能 （ASPM） 和相关问题.",
-   "Tarmoq kartalari va PCIe: 1, 2.5 va 10 Gbit/s adapterlar uchun yetarli liniyalar.",
-   "外部PCIe：通过Thunderbolt和USB4的外部显卡和磁盘.",
-   "如何识别PCIe设备的当前代和系列 （GPU-Z，HWiNFO，Device Manager）."]
+  ["PCIe 各代：单条通道带宽逐代的变化（表格与图表）。",
+   "PCIe 通道（x1、x4、x8、x16）：插槽尺寸与实际电气通道数的区别。",
+   "处理器与芯片组的 PCIe 通道：各类设备接在哪里。",
+   "NVMe SSD 与 PCIe：M.2 插槽的通道数和代次如何影响速度。",
+   "显卡与 PCIe：降低代次后性能变化有多大。",
+   "PCI Hardware ID 体系：VEN、DEV、SUBSYS、REV 及其查询资料。",
+   "PCIe 向后兼容：新卡插旧槽，反之亦然。",
+   "PCIe 拆分（bifurcation）与扩展卡（多盘 NVMe 转接卡）。",
+   "PCIe 设备节能（ASPM）及相关问题。",
+   "网卡与 PCIe：1、2.5 和 10 Gbit/s 网卡所需的通道数。",
+   "外部 PCIe：通过 Thunderbolt 和 USB4 连接的外置显卡与硬盘。",
+   "查看 PCIe 设备当前代次和通道数的方法（GPU-Z、HWiNFO、Device Manager）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1277,7 +1277,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1291,7 +1291,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1300,7 +1300,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1423,7 +1423,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

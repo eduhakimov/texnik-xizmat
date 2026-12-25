@@ -675,13 +675,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Материнская плата (motherboard, mainboard, anakart)","d":"Многослойная печатная плата, которая механически, электрически и логически связывает все основные компоненты компьютера."},
-   {"t":"Form-faktor","d":"Стандартные размеры платы, крепёжные отверстия и расположение задней панели: ATX, Micro-ATX, Mini-ITX, E-ATX."},
+   {"t":"Форм-фактор","d":"Стандартные размеры платы, крепёжные отверстия и расположение задней панели: ATX, Micro-ATX, Mini-ITX, E-ATX."},
    {"t":"Сокет процессора (socket)","d":"Разъём, в который устанавливается процессор. Каждый сокет подходит только своему семейству процессоров: например, Intel LGA1700, AMD AM5."},
-   {"t":"Chipset (PCH)","d":"Микросхема, определяющая возможности ввода-вывода платы: дополнительные линии PCIe, SATA, USB, иногда возможность разгона."},
-   {"t":"VRM (Voltage Regulator Module)","d":"Регулятор напряжения вокруг процессора: преобразует +12 В от блока питания в низкое напряжение, нужное процессору."},
-   {"t":"DIMM sloti","d":"Длинный слот для модулей оперативной памяти. Модули DDR4 и DDR5 отличаются положением ключевого выреза (key notch) и несовместимы друг с другом."},
-   {"t":"PCI Express (PCIe)","d":"Kengaytirish platalari uchun ketma-ket yuqori tezlikli interfeys; liniyalar soni x1, x4, x8, x16 bilan belgilanadi."},
-   {"t":"M.2","d":"Ixcham kengaytirish razyomi; asosan SSD (SATA yoki NVMe) va Wi-Fi modullari uchun."},
+   {"t":"Чипсет (PCH)","d":"Микросхема, определяющая возможности ввода-вывода платы: дополнительные линии PCIe, SATA, USB, иногда возможность разгона."},
+   {"t":"Модуль регулятора напряжения (VRM, Voltage Regulator Module)","d":"Регулятор напряжения вокруг процессора: преобразует +12 В от блока питания в низкое напряжение, нужное процессору."},
+   {"t":"Слот DIMM","d":"Длинный слот для модулей оперативной памяти. Модули DDR4 и DDR5 отличаются положением ключевого выреза (key notch) и несовместимы друг с другом."},
+   {"t":"PCI Express (PCIe)","d":"Последовательный высокоскоростной интерфейс для плат расширения; число линий обозначается x1, x4, x8, x16."},
+   {"t":"M.2","d":"Компактный разъём расширения; в основном для SSD (SATA или NVMe) и модулей Wi-Fi."},
    {"t":"Header (внутренний разъём)","d":"Штыревые разъёмы на плате: передняя панель (F_PANEL), USB, аудио, вентилятор, RGB."},
    {"t":"CMOS и батарейка","d":"Память, в которой хранятся настройки BIOS/UEFI и часы, и «таблетка»-батарейка (обычно CR2032), питающая её при отключении электричества."}
   ]
@@ -738,8 +738,8 @@ code{color:var(--accent)}
       var f=F[sel];
       for(var i=0;i<f[4];i++){svg.appendChild(el('rect',{x:32,y:20+f[1]*S*0.45+i*16,width:Math.min(f[2]*S-60,220),height:7,rx:2,fill:'#FACC15','fill-opacity':0.75}));}
       var ok=C[cs.value].indexOf(sel)>=0;
-      w.querySelector('.m04-ft').innerHTML=f[0]+' — '+f[1]+' × '+f[2]+' mm'+(sel==='eatx'?' (taxminan)':'')+'<span class="m04-tag">'+f[4]+' tagacha slot</span>';
-      w.querySelector('.m04-fd').innerHTML='Qo‘llanishi: '+f[5]+'.<br>'+(ok?':ik-ok: <b>'+CN[cs.value]+'</b> — как правило, подходит.':':ik-yoq: <b>'+CN[cs.value]+'</b> — как правило, не помещается: нужен корпус побольше.')+' <span class="muted">(Aniq moslikni korpus xususiyatlaridan tekshiring.)</span>';
+      w.querySelector('.m04-ft').innerHTML=f[0]+' — '+f[1]+' × '+f[2]+' mm'+(sel==='eatx'?' (примерно)':'')+'<span class="m04-tag">'+f[4]+' сл. максимум</span>';
+      w.querySelector('.m04-fd').innerHTML='Применение: '+f[5]+'.<br>'+(ok?':ik-ok: <b>'+CN[cs.value]+'</b> — как правило, подходит.':':ik-yoq: <b>'+CN[cs.value]+'</b> — как правило, не помещается: нужен корпус побольше.')+' <span class="muted">(Точную совместимость проверьте по характеристикам корпуса.)</span>';
     }
     cs.addEventListener('change',draw); draw();
   })();
@@ -821,26 +821,26 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m04-mb'); if(!w) return;
     var D={
-      io:['Задняя панель (I/O shield)','tashqi interfeyslar','USB, видеовыходы, LAN (RJ-45), аудиоразъёмы, иногда антенны Wi-Fi и кнопка BIOS Flashback. Видна с задней стороны корпуса.'],
+      io:['Задняя панель (I/O shield)','внешние интерфейсы','USB, видеовыходы, LAN (RJ-45), аудиоразъёмы, иногда антенны Wi-Fi и кнопка BIOS Flashback. Видна с задней стороны корпуса.'],
       vrm:['VRM и его радиатор','quvvat','Фазы, преобразующие +12 В от блока питания в низкое напряжение, нужное процессору. Под нагрузкой нагреваются — нужны радиатор и поток воздуха. При перегреве частота процессора падает.'],
       eps:['8-пиновый разъём питания EPS (CPU)','quvvat','Отдельные +12 В для процессора (VRM). Если не подключён — вентиляторы крутятся, но POST не проходит (светодиод CPU). На мощных платах может быть 8+4 или 8+8.'],
       cpu:['Сокет процессора (socket)','uya','Место установки процессора. В LGA контакты на плате — очень хрупкие! Плату без процессора хранят с защитной крышкой.'],
       fan:['CPU_FAN ulagichi','header','4-пиновый (PWM) разъём для кулера процессора. Многие платы здесь предупреждают или прекращают загрузку, если вентилятор не вращается.'],
       dimm:['Слоты DIMM (RAM)','xotira','Обычно 4 слота, 2 канала (A и B). Для двух модулей рекомендуются слоты, указанные в руководстве (часто A2 и B2). DDR4 и DDR5 несовместимы друг с другом.'],
       atx24:['24-пиновый разъём питания ATX','quvvat','Основное питание платы: +3,3 В, +5 В, +12 В и другие сигналы (в том числе PS_ON и Power Good). Не до конца вставленный разъём — причина «загадочных» отключений.'],
-      usb3:['Ichki USB 3.x header (19/20 pin)','header','Korpus old panelidagi USB 3.x portlari uchun. Pinlari nozik va zich — kuch ishlatmasdan, kalitiga qarab ulang.'],
-      m2:['M.2 sloti','saqlash','NVMe yoki SATA M.2 SSD uchun; ko‘pincha radiator ostida. Mahkamlash vinti yoki tutqichi bilan qotiriladi. Ba’zi platalarda band qilinsa, ayrim SATA portlar o‘chadi.'],
-      x16:['Слот PCIe x16 (основной)','kengaytirish','Videokarta uchun asosiy slot; odatda protsessorning PCIe liniyalariga ulangan. Tutqich (latch) bilan mahkamlanadi.'],
-      x1:['PCIe x1 sloti','kengaytirish','Для небольших плат: сетевых, звуковых, захвата видео, расширения USB.'],
-      x16b:['Второй PCIe x16 (электрически x4)','kengaytirish','Fizik uzun, ammo elektr jihatdan kamroq liniyali slot; odatda chipsetga ulangan. Ikkinchi videokarta shu yerda to‘liq tezlikda ishlamaydi.'],
-      pch:['Chipset (PCH)','boshqaruv','SATA, USB, qo‘shimcha PCIe va M.2, tarmoq va audioni protsessor bilan bog‘laydi. Ustida radiator bo‘ladi; qizishi me’yoriy, lekin juda qizib ketsa havo oqimini tekshiring.'],
-      sata:['SATA portlari','saqlash','Для 2,5″ SSD, HDD и оптических приводов. Проверьте защёлку (latch) на кабельном разъёме и целость порта.'],
+      usb3:['Внутренняя колодка USB 3.x (19/20 pin)','header','Для портов USB 3.x на передней панели корпуса. Контакты тонкие и расположены плотно — подключайте без усилия, по ключу.'],
+      m2:['M.2 sloti','saqlash','Для M.2 SSD формата NVMe или SATA; часто под радиатором. Крепится винтом или защёлкой. На некоторых платах при его использовании отключаются отдельные порты SATA.'],
+      x16:['Слот PCIe x16 (основной)','kengaytirish','Основной слот для видеокарты; обычно подключён к линиям PCIe процессора. Фиксируется защёлкой (latch).'],
+      x1:['Слот PCIe x1','kengaytirish','Для небольших плат: сетевых, звуковых, захвата видео, расширения USB.'],
+      x16b:['Второй PCIe x16 (электрически x4)','kengaytirish','Физически длинный, но электрически с меньшим числом линий; обычно подключён к чипсету. Вторая видеокарта здесь не работает на полной скорости.'],
+      pch:['Chipset (PCH)','boshqaruv','Связывает с процессором SATA, USB, дополнительные PCIe и M.2, сеть и звук. Накрыт радиатором; нагрев нормален, но при сильном перегреве проверьте поток воздуха.'],
+      sata:['Порты SATA','saqlash','Для 2,5″ SSD, HDD и оптических приводов. Проверьте защёлку (latch) на кабельном разъёме и целость порта.'],
       bat:['Батарейка CMOS (CR2032)','BIOS','Сохраняет часы и настройки при отключении электричества. Когда садится — при каждом включении сбивается дата, настройки «сбрасываются».'],
-      bios:['Флеш-микросхема BIOS/UEFI','BIOS','Plataning mikrodasturi shu yerda saqlanadi. Yangilash buzilsa plata yuklanmay qolishi mumkin; ba’zi platalarda zaxira (Dual BIOS) yoki Flashback bor.'],
+      bios:['Флеш-микросхема BIOS/UEFI','BIOS','Здесь хранится микропрограмма платы. При сбое обновления плата может не загрузиться; на некоторых есть резерв (Dual BIOS) или Flashback.'],
       clr:['CLR_CMOS jamperi','BIOS','Для возврата настроек BIOS к заводским. Кратковременно замыкается только при компьютере, отключённом от сети, по руководству.'],
       aud:['Разъём HD_AUDIO (header)','header','Для гнёзд наушников и микрофона на передней панели корпуса.'],
-      sysfan:['Разъём SYS_FAN (CHA_FAN)','header','Korpus ventilyatorlari uchun; BIOS/UEFI orqali aylanish egri chizig‘ini sozlash mumkin.'],
-      usb2:['USB 2.0 header (9 pin)','header','Old panel USB 2.0 portlari, kartrider yoki ichki qurilmalar uchun.'],
+      sysfan:['Разъём SYS_FAN (CHA_FAN)','header','Для корпусных вентиляторов; кривую оборотов можно настроить в BIOS/UEFI.'],
+      usb2:['USB 2.0 header (9 pin)','header','Для портов USB 2.0 передней панели, картридера или внутренних устройств.'],
       fp:['Разъём F_PANEL (передняя панель)','header','Кнопка питания (PWR_SW), перезагрузка (RESET), светодиоды питания и диска (LED). Если подключить неправильно, компьютер не включается при нажатии кнопки.']
     };
     var Q=[['Найдите основной слот для установки видеокарты','x16'],['Найдите 8-пиновый разъём, питающий процессор','eps'],['Найдите место подключения кабеля кнопки питания','fp'],['Найдите батарейку, хранящую настройки BIOS и часы','bat'],['Найдите VRM, готовящий напряжение для процессора','vrm'],['Найдите слот для установки NVMe SSD','m2'],['Найдите порты для подключения дисков SATA','sata'],['Найдите основной 24-пиновый разъём питания платы','atx24'],['Найдите разъём (header) для подключения кулера процессора','fan'],['Найдите центр ввода-вывода — чипсет','pch'],['Найдите слоты оперативной памяти','dimm'],['Найдите джампер сброса настроек BIOS','clr']];
@@ -848,23 +848,23 @@ code{color:var(--accent)}
     var quiz=null;
     function clr(){P.forEach(function(p){p.classList.remove('on','ok','no');});}
     function info(k){var d=D[k];T.textContent=d[0];G.textContent=d[1];Dd.textContent=d[2];}
-    function ask(){ if(quiz.i>=quiz.o.length){ T.textContent='Natija: '+quiz.g+' / '+quiz.o.length; G.textContent=''; Dd.innerHTML=quiz.g>=8?':ik-kubok: Zo‘r! Plata xaritasini real ustadek o‘qiysiz.':':ik-takror: Tanishuv rejimida yana ko‘rib chiqing va qaytadan urinib ko‘ring.'; SC.textContent=''; if(window.KG) window.KG.setScore('m04-mb',quiz.g,quiz.o.length,'Карта материнской платы'); quiz=null; w.classList.remove('quiz'); return; }
-      T.textContent=(quiz.i+1)+'/'+quiz.o.length+': '+quiz.o[quiz.i][0]; G.textContent='topish'; Dd.textContent='Нажмите на элемент на плате.'; SC.textContent=quiz.g+' балл.'; quiz.lock=false; }
+    function ask(){ if(quiz.i>=quiz.o.length){ T.textContent='Результат: '+quiz.g+' / '+quiz.o.length; G.textContent=''; Dd.innerHTML=quiz.g>=8?':ik-kubok: Здорово! Вы читаете схему платы как настоящий мастер.':':ik-takror: Ещё раз изучите в режиме знакомства и попробуйте снова.'; SC.textContent=''; if(window.KG) window.KG.setScore('m04-mb',quiz.g,quiz.o.length,'Карта материнской платы'); quiz=null; w.classList.remove('quiz'); return; }
+      T.textContent=(quiz.i+1)+'/'+quiz.o.length+': '+quiz.o[quiz.i][0]; G.textContent='найти'; Dd.textContent='Нажмите на элемент на плате.'; SC.textContent=quiz.g+' балл.'; quiz.lock=false; }
     P.forEach(function(p){p.addEventListener('click',function(){ var k=p.getAttribute('data-k'); clr();
       if(!quiz){p.classList.add('on');info(k);return;}
       if(quiz.lock) return; quiz.lock=true; var r=quiz.o[quiz.i][1];
-      if(k===r){quiz.g++;p.classList.add('ok');Dd.innerHTML=':ik-ok: To‘g‘ri! '+D[r][2];}
-      else{p.classList.add('no');var rp=w.querySelector('.m04-p[data-k="'+r+'"]');if(rp)rp.classList.add('ok');Dd.innerHTML=':ik-yoq: Bu — '+D[k][0]+'. To‘g‘risi yashil bilan ko‘rsatildi: <b>'+D[r][0]+'</b>.';}
+      if(k===r){quiz.g++;p.classList.add('ok');Dd.innerHTML=':ik-ok: Верно! '+D[r][2];}
+      else{p.classList.add('no');var rp=w.querySelector('.m04-p[data-k="'+r+'"]');if(rp)rp.classList.add('ok');Dd.innerHTML=':ik-yoq: Bu — '+D[k][0]+'. Правильный показан зелёным: <b>'+D[r][0]+'</b>.';}
       SC.textContent=quiz.g+' балл.'; quiz.i++;
       setTimeout(function(){ if(quiz){clr();ask();} },2300); });});
     qz.addEventListener('click',function(){ var o=Q.slice().sort(function(){return Math.random()-.5;}).slice(0,10); quiz={o:o,i:0,g:0,lock:false}; w.classList.add('quiz'); ex.classList.remove('on'); clr(); ask(); });
-    ex.addEventListener('click',function(){ quiz=null; w.classList.remove('quiz'); ex.classList.add('on'); clr(); SC.textContent=''; T.textContent='Elementni bosing'; G.textContent=''; Dd.textContent='Выберите любую деталь на схеме платы.'; });
+    ex.addEventListener('click',function(){ quiz=null; w.classList.remove('quiz'); ex.classList.add('on'); clr(); SC.textContent=''; T.textContent='Нажмите на элемент'; G.textContent=''; Dd.textContent='Выберите любую деталь на схеме платы.'; });
   })();
   </script>
   <div class="w-quiz" data-title="Быстрая проверка: тема 4.2"><script type="application/json">
-  [{"q":"Где расположены контакты в сокете LGA?","o":["В сокете на материнской плате","Protsessorning o‘zida","Kulerda","Chipsetda"],"a":0,"e":"Land Grid Array — плоские площадки на процессоре, контакты на плате."},
-   {"q":"PCIe 4.0 x4 NVMe SSD ni PCIe 3.0 slotga qo‘ysa nima bo‘ladi?","o":["Ishlaydi, lekin PCIe 3.0 tezligida","Umuman ishlamaydi","Plata kuyadi","Работает только в режиме SATA"],"a":0,"e":"PCIe обратно совместим: работает на скорости более низкого поколения."},
-   {"q":"Вероятная причина, по которой процессор не работает при совпадающем сокете:","o":["Версия BIOS не поддерживает этот процессор","Monitor eski","Klaviatura simsiz","Disk to‘lgan"],"a":0,"e":"Нужно проверить список CPU support list производителя и версию BIOS."}]
+  [{"q":"Где расположены контакты в сокете LGA?","o":["В сокете на материнской плате","На самом процессоре","Kulerda","В чипсете"],"a":0,"e":"Land Grid Array — плоские площадки на процессоре, контакты на плате."},
+   {"q":"Что будет, если установить NVMe SSD PCIe 4.0 x4 в слот PCIe 3.0?","o":["Будет работать, но на скорости PCIe 3.0","Вообще не работает","Плата сгорит","Работает только в режиме SATA"],"a":0,"e":"PCIe обратно совместим: работает на скорости более низкого поколения."},
+   {"q":"Вероятная причина, по которой процессор не работает при совпадающем сокете:","o":["Версия BIOS не поддерживает этот процессор","Монитор старый","Клавиатура беспроводная","Диск переполнен"],"a":0,"e":"Нужно проверить список CPU support list производителя и версию BIOS."}]
   </script></div>
 </section>
 
@@ -893,12 +893,12 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0">Разъёмы RGB (header)</h4><p style="margin:0"><b>12 V RGB</b> (4 pin) и <b>5 V ARGB</b> (3 pin) несовместимы друг с другом! Подключение ленты 5 В к разъёму 12 В может вывести её из строя.</p></div>
   </div>
   <div class="w-match" data-title="Порт или разъём — назначение"><script type="application/json">
-  [["Розовое гнездо 3,5 мм","Mikrofon kirishi"],["RJ-45","Проводная сеть Ethernet"],["DisplayPort (на панели платы)","Монитор со встроенной графики"],["F_PANEL","Кнопка питания и светодиоды"],["4 pinli CPU_FAN","Кулер процессора (PWM)"],["3 pinli 5 V ARGB","Адресная RGB-подсветка"]]
+  [["Розовое гнездо 3,5 мм","Микрофонный вход"],["RJ-45","Проводная сеть Ethernet"],["DisplayPort (на панели платы)","Монитор со встроенной графики"],["F_PANEL","Кнопка питания и светодиоды"],["4-пиновый CPU_FAN","Кулер процессора (PWM)"],["3-пиновый 5 В ARGB","Адресная RGB-подсветка"]]
   </script></div>
   <div class="w-trials" data-title="Предскажите: проблемы с подключением"><script type="application/json">
-  [{"t":"Новый монитор, низкая частота","task":"<p>В компьютере есть дискретная видеокарта. Монитор подключён кабелем HDMI к HDMI на панели материнской платы.</p>","predict":{"q":"Nima bo‘ladi?","o":["Изображение выводится с видеокарты на высокой частоте","Часто изображения нет или используется встроенная графика","Monitor kuyadi","Kompyuter yoqilmaydi"],"a":1},"result":"Во многих системах при установленной дискретной карте встроенный выход отключается — «No signal». Иногда встроенная графика работает, а производительность низкая.","why":"Кабель монитора всегда подключают к порту дискретной видеокарты."},
-   {"t":"Молчат наушники на передней панели","task":"<p>В собранном компьютере звук на задней панели работает, а гнездо наушников на передней панели — нет.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Сгорел аудиокодек","Кабель HD_AUDIO не подключён к плате","Наушники должны быть Bluetooth","Protsessor kuchsiz"],"a":1},"result":"Оказалось, что кабель HD_AUDIO от корпуса не подключён к плате.","why":"Порты передней панели работают только через внутренние разъёмы (header) — при сборке о них часто забывают."},
-   {"t":"M.2 va yo‘qolgan disk","task":"<p>Ikkinchi M.2 SSD o‘rnatilgandan keyin SATA HDD «yo‘qolib» qoldi.</p>","predict":{"q":"В чём может быть причина?","o":["HDD сразу же сломался","Plata liniyalarni bo‘lishadi: shu M.2 band bo‘lsa, ayrim SATA portlar o‘chadi","Windows отключила HDD","SSD отформатировал HDD"],"a":1},"result":"Qo‘llanmada: «M.2_2 ishlatilsa, SATA_5/6 o‘chiriladi». HDD boshqa portga o‘tkazildi — ishladi.","why":"Chipset liniyalari cheklangan; platalar ularni M.2 va SATA o‘rtasida bo‘lishadi."}]
+  [{"t":"Новый монитор, низкая частота","task":"<p>В компьютере есть дискретная видеокарта. Монитор подключён кабелем HDMI к HDMI на панели материнской платы.</p>","predict":{"q":"Что произойдёт?","o":["Изображение выводится с видеокарты на высокой частоте","Часто изображения нет или используется встроенная графика","Монитор сгорит","Компьютер не включается"],"a":1},"result":"Во многих системах при установленной дискретной карте встроенный выход отключается — «No signal». Иногда встроенная графика работает, а производительность низкая.","why":"Кабель монитора всегда подключают к порту дискретной видеокарты."},
+   {"t":"Молчат наушники на передней панели","task":"<p>В собранном компьютере звук на задней панели работает, а гнездо наушников на передней панели — нет.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Сгорел аудиокодек","Кабель HD_AUDIO не подключён к плате","Наушники должны быть Bluetooth","Процессор слабый"],"a":1},"result":"Оказалось, что кабель HD_AUDIO от корпуса не подключён к плате.","why":"Порты передней панели работают только через внутренние разъёмы (header) — при сборке о них часто забывают."},
+   {"t":"M.2 и пропавший диск","task":"<p>После установки второго M.2 SSD «пропал» SATA HDD.</p>","predict":{"q":"В чём может быть причина?","o":["HDD сразу же сломался","Плата делит линии: когда этот M.2 занят, часть портов SATA отключается","Windows отключила HDD","SSD отформатировал HDD"],"a":1},"result":"В руководстве: «При использовании M.2_2 порты SATA_5/6 отключаются». HDD переключили в другой порт — заработал.","why":"Линии чипсета ограничены; платы делят их между M.2 и SATA."}]
   </script></div>
 </section>
 
@@ -981,11 +981,11 @@ code{color:var(--accent)}
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Плату Mini-ITX можно установить в корпус ATX.","a":true,"e":"Маленькая плата крепится к подходящим отверстиям в большом корпусе."},
-   {"s":"Модуль DDR4, вставленный силой в слот DDR5, будет работать.","a":false,"e":"Kalit kesigi boshqa joyda — o‘zaro mos emas; kuch ishlatish slot va modulni buzadi."},
-   {"s":"VRM готовит низкое напряжение, нужное процессору.","a":true,"e":"+12 V ni protsessor kuchlanishiga aylantiradi."},
+   {"s":"Модуль DDR4, вставленный силой в слот DDR5, будет работать.","a":false,"e":"Вырез-ключ в другом месте — они несовместимы; усилие повредит слот и модуль."},
+   {"s":"VRM готовит низкое напряжение, нужное процессору.","a":true,"e":"Преобразует +12 В в напряжение питания процессора."},
    {"s":"Длинный слот PCIe x16 всегда и электрически x16.","a":false,"e":"Второй и следующие длинные слоты часто x4 или x8."},
    {"s":"Проверка платы вне корпуса помогает исключить короткое замыкание.","a":true,"e":"Позволяет выявить проблему лишней стойки или места, касающегося корпуса."},
-   {"s":"Обновлять BIOS каждый месяц без причины — самая безопасная практика.","a":false,"e":"Faqat zarurat bo‘lganda; har bir yangilash ma’lum xavf bilan bog‘liq."}]
+   {"s":"Обновлять BIOS каждый месяц без причины — самая безопасная практика.","a":false,"e":"Только при необходимости; каждое обновление связано с определённым риском."}]
   </script></div>
 </section>
 
@@ -993,15 +993,15 @@ code{color:var(--accent)}
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 4"><script type="application/json">
   [{"q":"Стандартный размер форм-фактора ATX:","o":["305 × 244 mm","170 × 170 mm","244 × 244 mm","400 × 400 mm"],"a":0,"e":"Micro-ATX — 244×244, Mini-ITX — 170×170 мм."},
-   {"q":"Основная функция чипсета:","o":["Связывать с процессором ввод-вывод: SATA, USB, дополнительные PCIe","Protsessorni sovutish","Рисовать изображение на мониторе","Преобразовывать 220 В электросети"],"a":0,"e":"Чипсет — центр ввода-вывода."},
-   {"q":"Где расположен VRM и что он делает?","o":["Protsessor uyasi atrofida; protsessor uchun kuchlanish tayyorlaydi","PSU ichida; 220 V ni o‘zgartiradi","Videokartada; tasvirni hisoblaydi","Diskda; ma’lumotni saqlaydi"],"a":0,"e":"Voltage Regulator Module."},
-   {"q":"Где находятся контакты в сокете AMD AM4?","o":["Protsessorda (PGA)","Platada (LGA)","Kulerda","Pinlar yo‘q"],"a":0,"e":"AM4 — PGA; AM5 — LGA."},
-   {"q":"PCIe 4.0 x16 videokarta PCIe 3.0 x16 slotda:","o":["Ishlaydi, 3.0 tezligida","Ishlamaydi","Faqat x1 rejimida","Plata kuyadi"],"a":0,"e":"Orqaga moslik."},
-   {"q":"К какому разъёму (header) подключается кабель кнопки питания передней панели?","o":["F_PANEL","HD_AUDIO","CPU_FAN","USB 3.x"],"a":0,"e":"PWR_SW pinlari F_PANEL tarkibida."},
-   {"q":"При включении компьютера вентиляторы вращаются, но POST нет, и горит светодиод CPU. Первая проверка:","o":["8-пиновый кабель питания процессора EPS","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"Если EPS не подключён, процессор не получает питания."},
-   {"q":"О чём говорит вздувшийся конденсатор на материнской плате?","o":["Конденсатор состарился или неисправен — риск нестабильности","Normal holat","Yangi texnologiya","Batareya to‘lgan"],"a":0,"e":"Вспучившийся или протекший конденсатор — признак неисправности."},
-   {"q":"Когда полезна очистка CMOS?","o":["Если компьютер не запускается после неверной настройки BIOS","Disk to‘lganda","Когда медленный интернет","Когда принтер зажёвывает бумагу"],"a":0,"e":"Настройки возвращаются к заводским."},
-   {"q":"Ikkinchi M.2 SSD o‘rnatilgach SATA disk ko‘rinmay qoldi. Eng ehtimoliy sabab:","o":["Plata M.2 va SATA liniyalarini bo‘lishadi","SSD отключил HDD","Села батарейка BIOS","Монитор не подходит"],"a":0,"e":"Проверьте таблицу распределения линий в руководстве."}]
+   {"q":"Основная функция чипсета:","o":["Связывать с процессором ввод-вывод: SATA, USB, дополнительные PCIe","Охлаждать процессор","Рисовать изображение на мониторе","Преобразовывать 220 В электросети"],"a":0,"e":"Чипсет — центр ввода-вывода."},
+   {"q":"Где расположен VRM и что он делает?","o":["Вокруг сокета процессора; формирует напряжение для процессора","Внутри блока питания; преобразует 220 В","В видеокарте; рассчитывает изображение","В диске; хранит данные"],"a":0,"e":"Voltage Regulator Module."},
+   {"q":"Где находятся контакты в сокете AMD AM4?","o":["На процессоре (PGA)","На плате (LGA)","Kulerda","Контактов нет"],"a":0,"e":"AM4 — PGA; AM5 — LGA."},
+   {"q":"Видеокарта PCIe 4.0 x16 в слоте PCIe 3.0 x16:","o":["Работает на скорости 3.0","Не работает","Только в режиме x1","Плата сгорит"],"a":0,"e":"Обратная совместимость."},
+   {"q":"К какому разъёму (header) подключается кабель кнопки питания передней панели?","o":["F_PANEL","HD_AUDIO","CPU_FAN","USB 3.x"],"a":0,"e":"Пины PWR_SW входят в F_PANEL."},
+   {"q":"При включении компьютера вентиляторы вращаются, но POST нет, и горит светодиод CPU. Первая проверка:","o":["8-пиновый кабель питания процессора EPS","Кабель монитора","Клавиатура","Антенна Wi-Fi"],"a":0,"e":"Если EPS не подключён, процессор не получает питания."},
+   {"q":"О чём говорит вздувшийся конденсатор на материнской плате?","o":["Конденсатор состарился или неисправен — риск нестабильности","Нормальное состояние","Новая технология","Батарея заполнена"],"a":0,"e":"Вспучившийся или протекший конденсатор — признак неисправности."},
+   {"q":"Когда полезна очистка CMOS?","o":["Если компьютер не запускается после неверной настройки BIOS","Когда диск заполнен","Когда медленный интернет","Когда принтер зажёвывает бумагу"],"a":0,"e":"Настройки возвращаются к заводским."},
+   {"q":"После установки второго M.2 SSD перестал определяться SATA-диск. Наиболее вероятная причина:","o":["Плата делит линии M.2 и SATA","SSD отключил HDD","Села батарейка BIOS","Монитор не подходит"],"a":0,"e":"Проверьте таблицу распределения линий в руководстве."}]
   </script></div>
 </section>
 
@@ -1030,7 +1030,7 @@ code{color:var(--accent)}
     <li>Выполните аналитическую работу по своему варианту (с таблицей и схемой).</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["ATX, Micro-ATX и Mini-ITX: сравнительная таблица по размеру, слотам, RAM, охлаждению и ценовой категории.","Tanlangan plata qo‘llanmasidan PCIe va M.2 liniyalar taqsimoti (qaysi slot nimaga ulangan, nima o‘chadi) sxemasi.","Серии чипсетов Intel (H, B, Z): общее сравнение возможностей и для кого каждая.","Серии чипсетов AMD (A, B, X): общее сравнение возможностей и для кого каждая.","Сокеты LGA и PGA: устройство, преимущества и недостатки, риски при установке.","Задняя панель материнской платы: полный список портов выбранной модели и назначение каждого.","Ichki headerlar: F_PANEL, USB 2.0/3.x, HD_AUDIO, FAN, RGB — ulash sxemalari va xatolar.","Критерии выбора материнской платы для станции видеомонтажа (2 NVMe, карта захвата, 64 ГБ+ RAM).","Критерии выбора недорогой и надёжной платы для офисных компьютеров.","Диагностика материнской платы: контрольный список визуального осмотра и инструкция по минимальной конфигурации.","Три способа очистки CMOS и порядок безопасного обновления BIOS.","VRM: устройство, понятие фаз и проблемы нагрева (общий анализ)."]
+  ["ATX, Micro-ATX и Mini-ITX: сравнительная таблица по размеру, слотам, RAM, охлаждению и ценовой категории.","Схема распределения линий PCIe и M.2 из руководства выбранной платы (какой слот куда подключён, что отключается).","Серии чипсетов Intel (H, B, Z): общее сравнение возможностей и для кого каждая.","Серии чипсетов AMD (A, B, X): общее сравнение возможностей и для кого каждая.","Сокеты LGA и PGA: устройство, преимущества и недостатки, риски при установке.","Задняя панель материнской платы: полный список портов выбранной модели и назначение каждого.","Внутренние разъёмы: F_PANEL, USB 2.0/3.x, HD_AUDIO, FAN, RGB — схемы подключения и ошибки.","Критерии выбора материнской платы для станции видеомонтажа (2 NVMe, карта захвата, 64 ГБ+ RAM).","Критерии выбора недорогой и надёжной платы для офисных компьютеров.","Диагностика материнской платы: контрольный список визуального осмотра и инструкция по минимальной конфигурации.","Три способа очистки CMOS и порядок безопасного обновления BIOS.","VRM: устройство, понятие фаз и проблемы нагрева (общий анализ)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

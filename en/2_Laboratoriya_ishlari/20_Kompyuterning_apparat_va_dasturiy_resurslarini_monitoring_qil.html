@@ -676,15 +676,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Jarayon (process)","d":"A copy of a running application: it has its own memory, threads and PID.A single browser can open dozens of processes."},
-   {"t":"CPU Utilization","d":"The percentage of CPU time that is occupied. constant 90100% overload or some process has been missed"},
-   {"t":"In use / Available","d":"Physical memory that is currently in use and free (often can be given away). In use contains Compressed compressed pages."},
-   {"t":"Committed","d":"Dasturlarga va\u2019da qilingan xotira (RAM + sahifalash fayli). Limitga yaqinlashsa — «xotira yetmayapti» ogohlantirishi."},
-   {"t":"Active time on disk","d":"The amount of time that the disk is occupied. On a hard drive, 100% system loss for long periods of time, even at low read/write speeds."},
-   {"t":"Memory leak","d":"The amount of memory used by an application is not recovered, but instead grows continuously over time. Indicates a steady increase in the Memory column."},
-   {"t":"Startup impact","d":"Task Manager's rating of how much the auto-boot application slows down system startup: Low, Medium, High (or Not measured)."},
-   {"t":"HWiNFO Sensors","d":"The sensor window of the device is temperature, frequency, power, voltage, fans, and columns are current, minimum, maximum, average."},
-   {"t":"Jurnal (logging)","d":"Write the sensor values to a CSV file, and then graph them in Excel to see when the problem occurred."}
+   {"t":"Process","d":"A running copy of a program: it has its own memory, threads and an identifier (PID). One browser can open dozens of processes."},
+   {"t":"CPU Utilization","d":"The share of time the CPU is busy. A constant 90–100% means a heavy load or a “hung” process."},
+   {"t":"Memory: In use / Available","d":"Physical memory currently used and free (can be given out quickly). “Compressed” within In use means compressed pages."},
+   {"t":"Committed","d":"Memory promised to programs (RAM + page file). Close to the limit you get an ‘out of memory\u2019 warning."},
+   {"t":"Disk Active time","d":"The share of time the disk is busy. A long 100% on an HDD makes the system “freeze”, even if read/write speed is low."},
+   {"t":"Memory leak","d":"A program not returning the memory it used, so its size grows non-stop over time. The sign is steady growth in the Memory column."},
+   {"t":"Startup impact","d":"Task Manager’s rating of how much a startup program slows system startup: Low, Medium, High (or Not measured)."},
+   {"t":"HWiNFO Sensors","d":"The hardware sensors window: temperature, frequency, power, voltage, fans. Columns: Current, Minimum, Maximum, Average."},
+   {"t":"Logging","d":"Recording sensor values over time to a file (CSV). You can then plot a graph in Excel and see when the problem appeared."}
   ]
   </script></div>
 </section>
@@ -716,11 +716,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-oyin:</span><b>Game “lag”</b>Everything looks fine in Task Manager, but HWiNFO shows the GPU at 88 °C and a dropped clock speed — the cause is in the hardware.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"CPU 100% is always a failure.","a":false,"e":"The problem is unnecessary or persistent overload."},
-   {"s":"The sign of memory leakage is the process's Memory value increases continuously over time.","a":true,"e":"Observe for a few minutes: if the growth doesn't stop, there is a high probability of leakage."},
-   {"s":"csrss.exe ko‘p CPU olsa, uni End task bilan yopish xavfsiz.","a":false,"e":"Bu muhim tizim jarayoni; uni yakunlash Windows’ning qulashiga olib keladi."},
-   {"s":"The Maximum column in HWiNFO displays the largest value recorded since you clicked Reset.","a":true,"e":"So before the test, you press Reset to get a clean measurement."},
-   {"s":"If Disk Active time is 100%, the disk must be corrupt.","a":false,"e":"It's often a heavy load (updating, scanning, paging). You should check the disk health separately with CrystalDiskInfo."}]
+  [{"s":"CPU at 100% always means a fault.","a":false,"e":"During a heavy task (rendering, compiling, gaming) this is normal. The problem is a high load without reason or all the time."},
+   {"s":"The sign of a memory leak is a process’s Memory value growing non-stop over time.","a":true,"e":"Watch for a few minutes: if the growth does not stop, a leak is likely."},
+   {"s":"If csrss.exe takes a lot of CPU, it is safe to close it with End task.","a":false,"e":"It is a critical system process; ending it crashes Windows."},
+   {"s":"The Maximum column in HWiNFO shows the highest value recorded since Reset was clicked.","a":true,"e":"So click Reset before a test to get a clean measurement."},
+   {"s":"If Disk Active time is 100%, the disk is definitely broken.","a":false,"e":"Usually it is a heavy load (updating, scanning, paging). Disk health should be checked separately with CrystalDiskInfo."}]
   </script></div>
 </section>
 
@@ -786,12 +786,12 @@ code{color:var(--accent)}
     // p: [nom, cpu%, mem MB, disk MB/s, net Mbps, o‘sish: {mem:+MB/s}]
     var BASE=[['Desktop Window Manager',1.2,90,0,0],['Windows Explorer',0.8,120,0.1,0],['Service Host: Local System',0.4,60,0.1,0],['Antimalware Service Executable',0.3,180,0,0],['System',0.6,0.1,0.2,0],['Client Server Runtime Process',0.2,2,0,0],['Telegram Desktop',0.5,310,0,0.1],['Microsoft Edge (12)',2.1,1350,0.1,0.3]];
     var C=[
-      {n:'Brauzer tabi',t:'The computer suddenly crashed, but an unknown website was open in the browser.',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'It\'s not the entire browser, but a single tab inside (such as an ad or a site with a browser minerscript) that loads the processor. Open the group and then close that tab The rest of your work is saved.'},
-      {n:'Xotira oqishi',t:'Everything was fine in the morning, but by noon everything was frozen. Telegram is open all day in the background.',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'Memory ustuni to‘xtovsiz o‘syapti — xotira oqishi belgisi. Dasturni yopib qayta oching va yangilang; muammo takrorlansa — ishlab chiquvchiga xabar.'},
-      {n:'Disk 100%',t:'The hard drive. Everything is slow, the disk light is always on. It\'s the second Tuesday of the month.',mod:{'Hosted by Windows Update':[6,140,38,4]},add:[['Hosted by Windows Update',6,140,38,4]],sum:{disk:100},hog:'Hosted by Windows Update',act:'wait',e:'Windows yangilanishi diskni band qilgan. Uni o‘ldirish yangilanishni buzishi mumkin. Tugashini kuting, yangilanishlarni ish vaqtidan tashqariga (Active hours) rejalashtiring; HDD o‘rniga SSD — uzoq muddatli yechim.'},
-      {n:'Tarmoq band',t:'Bedroom. Everybody\'s Internet is slow, but my computer isn\'t loading anything either.',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'Torrent mijozi fonda tarqatish (upload) bilan kanalni band qilgan. Dastur sozlamalarida tezlik limitini qo‘ying yoki tarqatishni to‘xtating; kerak bo‘lmasa avtoyuklanishdan olib tashlang.'},
-      {n:'Shubhali jarayon',t:'The fan is running high even when the computer is idle. Task Manager opens to decrease the load slightly.',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'The name resembles a system process (not svchost, but svchosts), always loading the CPU with hidden miner symbol. Check the file location (if AppData is clearly suspicious), complete the process and perform a full scan with Defender/Malwarebytes (Lab 16).'},
-      {n:'Tizim jarayoni',t:'Antivirus started weekly full scan, CPU at around 35%. Student wants to delete the Antimalware Service Executable.',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'This is a Microsoft Defender protection process. It cannot and should not be turned off. Wait for the scan to finish or change the scheduled scan time.'}
+      {n:'Browser tab',t:'“The computer suddenly started ‘howling’, with only one unknown site open in the browser.”',mod:{'Microsoft Edge (12)':[78,1500,0.1,0.4]},sum:{cpu:84},hog:'Microsoft Edge (12)',act:'tab',e:'Not the whole browser but one tab inside it (for example, an ad or a site with a miner script) is loading the CPU. Expand the group and close that tab — the rest of the work is kept.'},
+      {n:'Memory leak',t:'“Everything was fine in the morning, by noon everything froze. Telegram is open in the background all day.”',mod:{'Telegram Desktop':[1.2,2600,0.1,0.2]},grow:{'Telegram Desktop':45},sum:{mem:true},hog:'Telegram Desktop',act:'restart',e:'The Memory column is growing non-stop — a sign of a memory leak. Close and reopen the program and update it; if the problem recurs, report it to the developer.'},
+      {n:'Disk 100%',t:'Department computer (HDD). “Everything is slow, the disk light is always on.” Today is the second Tuesday of the month.',mod:{'Service Host: Windows Update':[6,140,38,4]},add:[['Service Host: Windows Update',6,140,38,4]],sum:{disk:100},hog:'Service Host: Windows Update',act:'wait',e:'A Windows update has occupied the disk. Killing it may corrupt the update. Wait for it to finish and schedule updates outside working hours (Active hours); an SSD instead of the HDD is the long-term solution.'},
+      {n:'The network is busy',t:'Dormitory. “Everyone’s Internet is slow, but my computer is not downloading anything either.”',add:[['qBittorrent',3,220,6,64]],sum:{net:true},hog:'qBittorrent',act:'limit',e:'The torrent client is occupying the channel with background seeding (upload). Set a speed limit or stop seeding in its settings; if not needed, remove it from startup.'},
+      {n:'Suspicious process',t:'“The fan is loud even when the computer is idle. When Task Manager opens, the load drops a bit.”',add:[['svchosts.exe',91,410,0.2,1.2]],sum:{cpu:96},hog:'svchosts.exe',act:'av',e:'A name imitating a system process (“svchosts”, not “svchost”) that constantly loads the CPU is a sign of a hidden miner. Check the file location (AppData is clearly suspicious), end the process and run a full scan with Defender/Malwarebytes (Lab 16).'},
+      {n:'System process',t:'“The antivirus started its weekly full scan, CPU is around 35%. A student wants to turn off ‘Antimalware Service Executable’.”',mod:{'Antimalware Service Executable':[31,420,24,0]},sum:{cpu:38},hog:'Antimalware Service Executable',act:'wait',e:'This is Microsoft Defender, a protection process. It cannot and should not be turned off. Wait for the scan to finish or change the scheduled scan time.'}
     ];
     var cur=0, done={}, rows=[], sortK='cpu', sortD=-1, selName=null, t=0, timer=null;
     var tabs=w.querySelector('.a20-tabs'), tb=w.querySelector('tbody'), out=w.querySelector('.a20-out'), sumEl=w.querySelector('.a20-sum'), hist={cpu:[],mem:[],disk:[],net:[]};
@@ -816,18 +816,18 @@ code{color:var(--accent)}
       var list=rows.slice().sort(function(a,b){if(sortK==='n')return sortD*(a.n<b.n?-1:1);return sortD*(a[sortK]-b[sortK]);});
       tb.innerHTML=list.map(function(r){return '<tr data-n="'+r.n+'"'+(r.n===selName?' class="sel"':'')+'><td>'+r.n+'</td>'+['cpu','mem','disk','net'].map(function(k){return '<td class="'+heat(k,r[k])+'">'+fmt(k,r[k])+'</td>';}).join('')+'</tr>';}).join('');
     }
-    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Tanlangan jarayon: '+selName;draw();});
+    tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(!tr)return;selName=tr.getAttribute('data-n');w.querySelector('.a20-pick').textContent='Selected process: '+selName;draw();});
     [].forEach.call(w.querySelectorAll('th'),function(th){th.addEventListener('click',function(){var k=th.getAttribute('data-k');if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'?1:-1;}draw();});});
     function pick(k){cur=k;selName=null;hist={cpu:[],mem:[],disk:[],net:[]};w.querySelector('.a20-act').value='';w.querySelector('.a20-pick').textContent='Selected process: —';
       [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a20-case').innerHTML='<b>Holat '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='Sort, select the faulty row and mark the action.';
+      w.querySelector('.a20-case').innerHTML='<b>Status '+(k+1)+':</b> '+C[k].t;out.style.border='';out.textContent='Sort, select the guilty row and mark the action.';
       build();tick();if(timer)clearInterval(timer);timer=setInterval(tick,1000);}
     w.querySelector('.a20-chk').addEventListener('click',function(){var c=C[cur],a=w.querySelector('.a20-act').value;
-      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval jadvaldan jarayonni tanlang (qatorni bosing).';return;}
-      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Bu jarayon emas. Mos ustun bo‘yicha saralang: muammo CPU’dami, xotiradami, diskdami yoki tarmoqdami?'+(/System|Client Server/.test(selName)?' Warning: this is a system process never complete it!':'');return;}
-      if(!a){out.textContent='Amalni tanlang.';return;}
-      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: To‘g‘ri! '+c.e+(n===6?' <b>All cases are solved!</b>':'');}
-      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Jarayon to‘g‘ri topildi, lekin amal mos emas. '+(a==='end'?'End task the most brutal way: you could lose unsaved work, fail to update or have a problem return. ':'')+'Read the status description again.';}
+      if(!selName){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: First select a process in the table (click a row).';return;}
+      if(selName!==c.hog){out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: Not this process. Sort by the matching column: is the problem in CPU, memory, disk or network?'+(/System|Client Server/.test(selName)?' Warning: this is a system process — never end it!':'');return;}
+      if(!a){out.textContent='Choose an action.';return;}
+      if(a===c.act){done[cur]=true;tabs.children[cur].classList.add('ok');var n=Object.keys(done).length;w.querySelector('.a20-score').textContent=n+' / 6';out.style.border='1px solid var(--ok)';out.innerHTML=':ik-ok: Correct! '+c.e+(n===6?' <b>All cases solved!</b>':'');}
+      else {out.style.border='1px solid var(--bad)';out.innerHTML=':ik-xato: The process is right, but the action does not fit. '+(a==='end'?'“End task” is the crudest way: unsaved work may be lost, an update may be corrupted or the problem may return. ':'')+'Re-read the case description.';}
     });
     pick(0);
   })();
@@ -876,14 +876,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a20-hw'); if(!w) return;
-    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Physical Memory Used','MB'],['Drive temperature (NVMe) is','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (taxminiy)','V']];
+    var S=[['CPU',null],['CPU Package','°C'],['Core Clocks (avg)','MHz'],['CPU Package Power','W'],['Total CPU Usage','%'],['Thermal Throttling',''],['GPU',null],['GPU Temperature','°C'],['GPU Core Load','%'],['Memory / Drive',null],['Physical Memory Used','MB'],['Drive Temperature (NVMe)','°C'],['Fans / Voltages',null],['CPU Fan','RPM'],['+12V (estimated)','V']];
     var snap={}, mode='idle', sec=0, st={}, T={cpu:42,gpu:40,nv:38}, log=false, csv='', runSec={idle:0,cpu:0,game:0}, resetMode=null, maxThr=false;
     function target(){return mode==='idle'?{cpu:44,clk:1400,pw:9,use:4,gpu:41,gl:3,mem:6100,nv:39,fan:2100,v:12.08}:mode==='cpu'?{cpu:97,clk:3300,pw:45,use:100,gpu:46,gl:5,mem:6400,nv:44,fan:5200,v:11.98}:{cpu:86,clk:3900,pw:32,use:68,gpu:79,gl:97,mem:9800,nv:47,fan:5000,v:11.94};}
     function step(){var g=target();
       T.cpu+= (g.cpu-T.cpu)*0.25+(Math.random()-.5)*1.2; T.gpu+=(g.gpu-T.gpu)*0.15+(Math.random()-.5)*0.8; T.nv+=(g.nv-T.nv)*0.1;
       var thr= T.cpu>=95.5;
       var clk= thr? 2600+Math.random()*300 : g.clk*(0.97+Math.random()*0.06);
-      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Drive temperature (NVMe) is':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (taxminiy)':g.v+(Math.random()-.5)*0.03};
+      var v={ 'CPU Package':T.cpu,'Core Clocks (avg)':clk,'CPU Package Power':g.pw*(thr?0.8:1)*(0.95+Math.random()*.1),'Total CPU Usage':Math.min(100,g.use*(0.95+Math.random()*.1)),'Thermal Throttling':thr?1:0,'GPU Temperature':T.gpu,'GPU Core Load':Math.min(100,g.gl*(0.9+Math.random()*.2)),'Physical Memory Used':g.mem+Math.random()*120,'Drive Temperature (NVMe)':T.nv,'CPU Fan':g.fan+Math.random()*80,'+12V (estimated)':g.v+(Math.random()-.5)*0.03};
       Object.keys(v).forEach(function(k){var s=st[k]||(st[k]={min:v[k],max:v[k],sum:0,n:0});s.cur=v[k];if(v[k]<s.min)s.min=v[k];if(v[k]>s.max)s.max=v[k];s.sum+=v[k];s.n++;});
       if(resetMode===mode) runSec[mode]++; else if(resetMode!==null) resetMode='mixed';
       if(thr&&resetMode==='cpu') maxThr=true;
@@ -898,26 +898,26 @@ code{color:var(--accent)}
       return '<tr><td>'+s[0]+'</td><td>'+f(s[0],q.cur)+'</td><td>'+f(s[0],q.min)+'</td><td>'+f(s[0],q.max)+'</td><td>'+f(s[0],q.sum/q.n)+'</td></tr>';}).join('');}
     [].forEach.call(w.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');[].forEach.call(w.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b);});});});
     w.querySelector('.a20-rs').addEventListener('click',function(){st={};resetMode=mode;runSec={idle:0,cpu:0,game:0};maxThr=false;draw();});
-    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Jurnal: yozilmoqda':':ik-saqlash: Log: off';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
+    w.querySelector('.a20-lg').addEventListener('click',function(){log=!log;this.innerHTML=log?':ik-saqlash: Log: recording':':ik-saqlash: Log: off';if(log&&!csv)csv='Time,CPU Package [°C],Core Clocks [MHz],Total CPU Usage [%],Thermal Throttling,GPU Temperature [°C]\n';});
     w.querySelector('.a20-qc').addEventListener('click',function(){var o=w.querySelector('.a20-qo'),r=[],ok=0;
       var a1=parseFloat(w.querySelector('.a20-q1').value.replace(',','.')), a2=w.querySelector('.a20-q2').value.trim().toLowerCase(), a3=parseFloat(w.querySelector('.a20-q3').value.replace(',','.'));
-      if(!snap.cpu) r.push('12) First press Reset in CPU stress mode, wait at least 20 seconds (don\'t change modes), and then check.');
-      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) CPU Package Max is '+snap.cpu.max.toFixed(1)+' °C');} else r.push('1) Re-read the maximum column.');
+      if(!snap.cpu) r.push('1–2) First click Reset in CPU stress mode and wait at least 20 seconds (do not change the mode), then check.');
+      else { if(Math.abs(a1-snap.cpu.max)<=1){ok++;r.push('✓ 1) CPU Package Max ≈ '+snap.cpu.max.toFixed(1)+' °C');} else r.push('✗ 1) Read the Maximum column again.');
         var yes=/^(ha|yes|bor)$/.test(a2), no=/^(yo‘q|yo\u2019q|yoq|yo'q|no)$/.test(a2);
-        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'ha Maximum column Yes, decreasing frequency':'yo‘q'));} else r.push('2) See the Maximum column of the Thermal Throttling row.'); }
-      if(!snap.game) r.push('3) In game mode, press Reset and wait at least 20 seconds, then check.');
-      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('3) Read the Average column (compared to the value at time of check).'); }
-      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Ajoyib — Min/Max/Average ni to‘g‘ri o‘qiysiz!':'');});
+        if((snap.cpu.thr&&yes)||(!snap.cpu.thr&&no)){ok++;r.push('✓ 2) Throttling: '+(snap.cpu.thr?'yes — “Yes” in the Maximum column, the frequency dropped':'no'));} else r.push('✗ 2) Look at the Maximum column of the Thermal Throttling row.'); }
+      if(!snap.game) r.push('3) Click Reset in game mode, wait at least 20 seconds, then check.');
+      else { if(Math.abs(a3-snap.game.avg)<=1.5){ok++;r.push('✓ 3) GPU Average ≈ '+snap.game.avg.toFixed(1)+' °C');} else r.push('✗ 3) Read the Average column (it is compared with the value at the time of checking).'); }
+      o.style.border='1px solid '+(ok===3?'var(--ok)':'var(--line-2)'); o.innerHTML='<b>'+ok+' / 3</b><br>'+r.join('<br>')+(ok===3?'<br>:ik-ok: Excellent — you read Min/Max/Average correctly!':'');});
     draw(); setInterval(step,1000);
   })();
   </script>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the monitoring result"><script type="application/json">
-  [{"t":"When the Task Manager is open","task":"<p>The stealth miner sometimes detects that the Task Manager window is open and reduces its load.</p>","predict":{"q":"How can you tell?","o":["Log CPU load and temperature when Task Manager is closed with HWiNFO or other monitoring","Open Task Manager more than once","Monitorni o‘chirish","Imkonsiz"],"a":0},"result":"Jurnal yozish","why":"The HWiNFO journal also records CPU usage, temperature and power when Task Manager is closed hide opens.","more":"There is also a Resource Monitor and Defender/Malwarebytes scan (Lab 16)."},
-   {"t":"Xotira 90%","task":"<p>8 GB of RAM, 60 tabs in the browser, 90% memory and 100% hard disk.</p>","predict":{"q":"Why is the disk busy?","o":["Windows is writing to pagefile due to lack of memory","Disk buzilgan","Internet sekin","Antivirus is always"],"a":0},"result":"Sahifalash (paging)","why":"When the physical memory runs out, less-used pages are removed from the disk.","more":"The solution: reduce tabs, increase memory, SSD."},
-   {"t":"Startup impact","task":"<p>There are 9 apps in Startup Apps with High impact, including 3 game launchers and 2 updates.</p>","predict":{"q":"What happens when you disable the unnecessary?","o":["Windows loads faster, apps are not deleted can be opened manually","Permanently delete apps","The computer won ' t start","Nothing changes"],"a":0},"result":"Tezroq yuklanish","why":"Disable only disables the auto-boot.","more":"Don't delete important ones, such as antivirus software or driver aids (such as the touchpad)."},
-   {"t":"GPU temperature and FPS","task":"<p>In the game, FPS drops after 30 minutes. GPU in Task Manager is 99%, GPU in HWiNFO is 88 °C, and GPU frequency is much lower than at launch.</p>","predict":{"q":"Sabab?","o":["GPU heated and lowered frequency (thermal limitation)","Internet sekin","Xotira oqishi","Disk to‘lgan"],"a":0},"result":"GPU thermal limiting","why":"The charge is constant, the temperature rises and falls -- a classic thermal landscape.","more":"Cleaning the radiator of a video card, airflow in the housing (laboratory 15)."}]
+  [{"t":"When Task Manager is opened","task":"<p>A hidden miner sometimes notices that the Task Manager window is open and lowers its load.</p>","predict":{"q":"How can this be detected?","o":["Log CPU load and temperature with HWiNFO or other monitoring while Task Manager is closed","Open Task Manager more often","Turn off the monitor","Impossible"],"a":0},"result":"Keeping a log","why":"The HWiNFO log also records CPU usage, temperature and power while Task Manager is closed — the “hiding” is exposed.","more":"Also Resource Monitor and a Defender/Malwarebytes scan (Lab 16)."},
+   {"t":"Memory 90%","task":"<p>8 GB RAM, 60 tabs in the browser. Memory 90%, Disk (HDD) Active time 100%.</p>","predict":{"q":"Why is the disk busy?","o":["Memory is short, so Windows is writing to the page file (pagefile)","The disk is faulty","The internet is slow","Antivirus is always like that"],"a":0},"result":"Paging","why":"When physical memory runs out, less used pages are moved to disk. An HDD is slow — the system freezes.","more":"Solution: fewer tabs, more memory, an SSD."},
+   {"t":"Startup impact","task":"<p>Startup apps lists 9 programs with “High” impact, among them 3 game launchers and 2 “updaters”.</p>","predict":{"q":"What does “Disable” on the unneeded ones lead to?","o":["Windows starts faster; the programs are not removed — they can be opened manually","The programs are removed completely","The computer stops booting","Nothing changes"],"a":0},"result":"Faster startup","why":"Disable only turns off automatic startup.","more":"Do not disable important ones such as the antivirus or driver helpers (for example, the touchpad)."},
+   {"t":"GPU temperature and FPS","task":"<p>In a game FPS dropped after 30 minutes. Task Manager shows GPU 99%, HWiNFO shows GPU 88 °C and a GPU clock much lower than at the start.</p>","predict":{"q":"The reason?","o":["The GPU overheated and lowered its clock (thermal limiting)","The internet is slow","Memory leak","The disk is full"],"a":0},"result":"GPU thermal limiting","why":"The load is unchanged, the temperature rose, the clock fell — a classic thermal picture.","more":"Clean the video card heatsink, improve case airflow (Lab 15)."}]
   </script></div>
 </section>
 
@@ -927,25 +927,25 @@ code{color:var(--accent)}
   <div class="callout note"><b>Task 1.</b> Solve all 6 cases in the Task Manager simulator (6 / 6). <b>Task 2.</b> Complete the 3 measurement tasks in the HWiNFO simulator and copy a 5-line extract from the log into the report.</div>
 
   <div class="w-match" data-title="3. Question → where you get the answer"><script type="application/json">
-  [["Which process uses the most CPU?","Task Manager → Processes, sorted by CPU"],["Where is the process file located?","Details → Open file location"],["Which process is writing which file to the disk?","The resource is monitored by"],["Is the processor throttling?","HWiNFO → Thermal Throttling, Core Clocks and other"],["Which apps come with Windows?","Task Manager → Startup apps"],["Which app crashed last night?","Reliability Monitor (perfmon / rel)"]]
+  [["Which process is loading the CPU most?","Task Manager → Processes, sort by CPU"],["Where is the process file located?","Details → Open file location"],["Which process is writing which file to disk?","Resource Monitor → Disk"],["Did the CPU throttle?","HWiNFO → Thermal Throttling, Core Clocks"],["Which programs start together with Windows?","Task Manager → Startup apps"],["Which program crashed yesterday?","Reliability Monitor (perfmon /rel)"]]
   </script></div>
 
   <div class="w-order" data-title="4. Monitoring procedure for a “slow computer” complaint"><script type="application/json">
-  ["Identify the complaint: when, in which program, how long ago","Task Manager → Performance: which resource is full","Sort by this resource in Processes to find the culprit","Check the process with Details/Open file location","Check temperature, frequency and throttling with HWiNFO","Appropriate action: shut down, restart, limit or wait","Re-measure and report the result"]
+  ["Clarify the complaint: when, in which program, since when","Task Manager → Performance: which resource is full","Sort Processes by that resource and find the culprit","Check the process with Details/Open file location","Check temperature, frequency and throttling with HWiNFO","The right measure: close, restart, limit or wait","Measure again and write the result into the report"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Interpret the indicators"><script type="application/json">
-  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Xulosa?","o":["Almost full of memory, Windows is compressing pages Need to reduce programs or add RAM","Xotira yetarli","Disk buzilgan","CPU yetishmaydi"],"a":0,"e":"Low Available and high Compressed Memory constraint."},
-   {"q":"Bitta jarayonning Memory qiymati 10 daqiqada 400 MB dan 1.9 GB gacha to‘xtovsiz o‘sdi. Bu?","o":["Possibility of memory leakage","Me’yoriy kesh","Disk xatosi","Tarmoq hujumi"],"a":0,"e":"Growth without stagnation Flow sign."},
-   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. Bu nimani bildiradi?","o":["Throttled at least once during the test","Never throttled","Now throttling","Sensor buzilgan"],"a":0,"e":"Yes in the Maximum column has occurred at least once since reset."},
-   {"q":"Disk Active time 100%, but only 12 MB/s (HDD) of read/write.","o":["Too many small random requests or disk health issues You should check with CrystalDiskInfo","The disk is too fast","Tarmoq sekin","GPU yuklangan"],"a":0,"e":"HDD tasodifiy kichik so‘rovlarda juda sekin; shuningdek qayta o‘qishlar (yomon sektorlar) ham sabab bo‘lishi mumkin."}]
+  [{"q":"Memory: In use 7.2 GB (Compressed 900 MB), Available 0.7 GB, 8 GB RAM. Conclusion?","o":["Memory is almost full, Windows is compressing pages — reduce the number of programs or add RAM","There is enough memory","The disk is faulty","CPU is not enough"],"a":0,"e":"Low Available and large Compressed are signs of a memory shortage."},
+   {"q":"One process’s Memory value grew non-stop from 400 MB to 1.9 GB in 10 minutes. What is this?","o":["A likely memory leak","Normal cache","Disk error","Network attack"],"a":0,"e":"Growth that never levels off is a sign of a leak."},
+   {"q":"HWiNFO: CPU Package Max 99 °C, Average 71 °C, Thermal Throttling Max = Yes. What does this mean?","o":["Throttling happened at least once during the test","There has never been any throttling","There is throttling right now","The sensor is broken"],"a":0,"e":"Yes in the Maximum column means it happened at least once since Reset."},
+   {"q":"Disk Active time is 100%, but Read/Write is only 1–2 MB/s (HDD). Likely cause?","o":["Many small random requests or a disk health problem — check with CrystalDiskInfo","The disk is very fast","The network is slow","The GPU is loaded"],"a":0,"e":"An HDD is very slow with small random requests; repeated reads (bad sectors) can also be the cause."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Safe monitoring"><script type="application/json">
-  [{"s":"You should check the file location and publisher of an unknown process before closing it.","a":true,"e":"Names that resemble a system process are common tricks of malware."},
-   {"s":"The program that is Disabled will be removed from the computer at startup.","a":false,"e":"It's just the auto-tune that goes off."},
-   {"s":"The voltage readings in HWiNFO are as accurate as a multimeter reading.","a":false,"e":"Plata sensorlari taxminiy; aniq o‘lchov uchun multimetr kerak."},
-   {"s":"If the Windows Update is busy, it's recommended to stop using End task.","a":false,"e":"Disabling the update may damage system files. It is wise to wait and plan ahead."}]
+  [{"s":"Before closing an unknown process, check its file location and publisher.","a":true,"e":"Names resembling system processes are a common malware trick."},
+   {"s":"A program set to “Disable” in Startup is removed from the computer.","a":false,"e":"Only automatic startup is turned off."},
+   {"s":"Voltage readings in HWiNFO are as accurate as a multimeter measurement.","a":false,"e":"Board sensors are approximate; a multimeter is needed for an accurate measurement."},
+   {"s":"If a Windows update occupies the disk, it is recommended to stop it with End task.","a":false,"e":"Interrupting an update may damage system files. Waiting and scheduling is the right way."}]
   </script></div>
 
   <h3>7. Monitoring on a real computer</h3>
@@ -983,10 +983,10 @@ Processes (CPU bo‘yicha): Video muharrir 82%, Chrome (31) 11%, OneDrive 3%
 HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
         CPU Fan 2150 RPM (Max 2200), GPU 54 °C, Drive (HDD) 49 °C</pre></div>
     <div class="w-quiz" data-title="Boss: list of problems"><script type="application/json">
-    [{"q":"Nega Speed 2.1 GHz, Base speed esa 3.6 GHz?","o":["Throttling: CPU has reduced the frequency at 99100 °C","The power saving mode is always","Xotira oqishi","Internet sekin"],"a":0,"e":"Thermal Throttling at HWiNFO: Yes Not enough cooling (lab 15: cleaning, thermoplasty)."},
-     {"q":"The conclusion from memory?","o":["94% band, Committed limitga yaqin — sahifalash; Chrome tablarini yopish va/yoki RAM qo‘shish kerak","Xotira yetarli","No memory is being used","Only GPU memory is important"],"a":0,"e":"High In use and Committed Not enough memory to export."},
-     {"q":"Disk 1 (HDD) is 100% full.","o":["Move project files to SSD (or set cache on the SSD)","Format the HDD","Defender’ni o‘chirish","Monitor almashtirish"],"a":0,"e":"The HDD is a narrow junction when working with video files."},
-     {"q":"What is the best way to resolve problems?","o":["Avval sovutish (throttling), keyin xotira va disk; har qadamdan keyin qayta o‘lchash","All at once, without scale","Close only Chrome","Reinstalling Windows"],"a":0,"e":"Eng katta ta’sirli va arzon chora — sovutish; har o‘zgarishdan keyin o‘lchov ta’sirni ko‘rsatadi."}]
+    [{"q":"Why is Speed 2.1 GHz while Base speed is 3.6 GHz?","o":["Throttling: the CPU lowered its frequency at 99–100 °C","Power saving mode is always like that","Memory leak","The internet is slow"],"a":0,"e":"Thermal Throttling: Yes in HWiNFO — cooling is insufficient (Lab 15: cleaning, thermal paste)."},
+     {"q":"The conclusion about memory?","o":["94% used, Committed close to the limit — paging; close Chrome tabs and/or add RAM","There is enough memory","Memory is not being used at all","Only GPU memory matters"],"a":0,"e":"High In use and Committed — not enough memory for the export."},
+     {"q":"Disk 1 (HDD) is 100% busy. The most useful advice?","o":["Move the project files to an SSD (or set the cache on an SSD)","Format the HDD","Turn off Defender","Replacing the monitor"],"a":0,"e":"An HDD becomes the bottleneck when working with video files."},
+     {"q":"What troubleshooting order is preferable?","o":["Cooling first (throttling), then memory and disk; measure again after each step","Everything at once, without measuring","Only close Chrome","Reinstalling Windows"],"a":0,"e":"Cooling is the most effective and cheapest measure; measuring after each change shows its effect."}]
     </script></div>
   </div>
 </section>
@@ -994,11 +994,11 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the fastest keyboard shortcut to open Task Manager?","o":["Ctrl + Shift + Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc directly opens the Task Manager."},
-   {"q":"Where do you see the process's PID and exe name?","o":["Details bo‘limida","Startup apps","App history","Users"],"a":0,"e":"Details The complete technical list of processes."},
-   {"q":"What does HWiNFO mean by Min/Max/Average cleanup?","o":["Reset","Logging","Summary","Export"],"a":0,"e":"The reset button returns the statistic to zero."},
-   {"q":"In what situation is the End task the right solution?","o":["Not responding , unimportant program or verified malicious process","Antimalware Service Executable is being scanned","When Windows Update is running","System jarayoni"],"a":0,"e":"You can't finish the system and protection processes."},
-   {"q":"What two metrics should be seen together to confirm throttling?","o":["Temperature (CPU Package) and frequency (Core Clocks)","Disk and network","Memory and disk","CPU usage only"],"a":0,"e":"High temperature + low frequency under load throttling."}]
+  [{"q":"What is the fastest keyboard shortcut to open Task Manager?","o":["Ctrl+Shift+Esc","Ctrl+Alt+T","Win+E","Alt+F4"],"a":0,"e":"Ctrl+Shift+Esc opens Task Manager directly."},
+   {"q":"Where do you see a process’s PID and exe name?","o":["In the Details tab","Startup apps","App history","Users"],"a":0,"e":"Details is the full technical list of processes."},
+   {"q":"What is clearing Min/Max/Average in HWiNFO called?","o":["Reset","Logging","Summary","Export"],"a":0,"e":"The Reset button sets the statistics back to zero."},
+   {"q":"In which case is “End task” the right measure?","o":["A non-responding, non-critical program or a confirmed malicious process","Antimalware Service Executable during a scan","While Windows Update is running","The System process"],"a":0,"e":"System and protection processes must not be ended."},
+   {"q":"Which two readings should be viewed together to confirm throttling?","o":["Temperature (CPU Package) and frequency (Core Clocks)","Disk and network","Memory and disk","CPU usage only"],"a":0,"e":"High temperature + frequency dropping under load means throttling."}]
   </script></div>
 </section>
 
@@ -1020,18 +1020,18 @@ HWiNFO: CPU Package 99 °C (Max 100), Thermal Throttling: Yes
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“The HWiNFO program and hardware monitoring”</b> (2 hours). Carry out monitoring or research for your variant and show the results with a table/graph.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Write a 15-minute HWiNFO log on your computer (idle → loaded → idle) and plot the temperature/frequency in Excel.",
-   "Compare the three modes of HWiNFO (Sensors-only, Summary-only, Full): what information is captured in each.",
-   "Select 15 HWiNFO sensors, and write the meaning of each sensor and its range (in general) on a table.",
-   "Study and evaluate the designated/full charge capacity, wear level of a laptop's battery using HWiNFO.",
-   "Graphics card monitoring: monitor GPU temperature, load, frequency and memory usage while playing.",
-   "Disk sensors: Compare the data from HWiNFO and CrystalDiskInfo (temperature, total written volume)",
-   "Task Manager va HWiNFO’da bir xil ko‘rsatkichlar (CPU usage, chastota) qiymatlarini solishtiring; farqlarni tushuntiring.",
-   "Develop a form of \"monitoring passport\" for the computer classroom: which indicators, when, with what constraints.",
-   "Learn how to set alerts in HWiNFO and create a temperature alert plan.",
-   "Ventilators and voltage monitoring: a brief study of the accuracy and limitations of readings.",
-   "Compare HWiNFO with the Resource Monitor and Performance Monitor (perfmon) in terms of their functions.",
-   "Create a diagnostic manual for the small office: Task Manager + HWiNFO steps and decision table."]
+  ["Record a 15-minute HWiNFO log on your computer (idle → load → idle) and plot temperature/frequency in Excel.",
+   "Compare the three HWiNFO modes (Sensors-only, Summary-only, full): what information each provides.",
+   "Choose 15 HWiNFO sensors and tabulate the meaning and normal range (in general) of each.",
+   "Study laptop battery readings (Designed/Full charge capacity, wear level) with HWiNFO and assess them.",
+   "Video card monitoring: watch GPU temperature, load, frequency and memory use during a game.",
+   "Disk sensors: compare HWiNFO and CrystalDiskInfo data (temperature, total data written).",
+   "Compare the same readings (CPU usage, frequency) in Task Manager and HWiNFO; explain the differences.",
+   "Design a “monitoring passport” form for a computer lab: which readings, when, with what limits.",
+   "Study the alert settings in HWiNFO and draw up a temperature alert plan.",
+   "Fan and voltage monitoring: a short study of the accuracy and limits of the readings.",
+   "Compare Resource Monitor and Performance Monitor (perfmon) with HWiNFO by their tasks.",
+   "Write a “slow computer” diagnostic guide for a small office: Task Manager + HWiNFO steps and a decision table."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"Drayver (driver)","d":"Программа является \"переводчиком\" между операционной системой и устройством. Она не распознает устройство Windows и не может работать с ним."},
-   {"t":"Device Manager (devmgmt.msc)","d":"Управление устройствами и их драйверами в Windows. Win+X → Device Manager."},
-   {"t":"Hardware ID","d":"Qurilmaning identifikatori: PCI\\VEN_10EC&DEV_8168&SUBSYS_…&REV_… — VEN (ishlab chiqaruvchi) va DEV (qurilma) kodlari drayverni aniq tanlashga imkon beradi."},
-   {"t":"INF fayl","d":"Паспорт пакета драйверов: текстовый файл, в котором указано, какие идентификаторы оборудования предназначены и куда копировать файлы."},
-   {"t":"Driver Store","d":"Доверенное хранилище драйверов Windows. pnputil добавляет, экспортирует и удаляет драйверы здесь."},
-   {"t":"Code 28","d":"The drivers for this device are not installed Драйверы для этого устройства не установлены."},
-   {"t":"Code 43","d":"Windows has stopped this device because it has reported problems Ошибка устройства или драйвера."},
-   {"t":"Roll Back Driver","d":"Восстановление драйвера. Первое средство, если после обновления возникают проблемы."},
-   {"t":"Raqamli imzo","d":"Подпись производителя драйвера, подтверждающая, что он не был изменен. Драйверы ядра Windows 64-бит должны быть подписаны."},
-   {"t":"Универсальный пакет драйверов","d":"Пакет драйверов и установщик для многих устройств (например, открытого кода Snappy Driver Installer Origin)."}
+   {"t":"Драйвер (driver)","d":"Программа-«переводчик» между операционной системой и устройством. Без неё Windows может распознать устройство, но не сможет с ним работать."},
+   {"t":"Диспетчер устройств (Device Manager, devmgmt.msc)","d":"Средство Windows для управления устройствами и их драйверами. Win+X → Device Manager."},
+   {"t":"ИД оборудования (Hardware ID)","d":"Идентификатор устройства: PCI\\VEN_10EC&DEV_8168&SUBSYS_…&REV_… — коды VEN (производитель) и DEV (устройство) позволяют точно подобрать драйвер."},
+   {"t":"Файл INF","d":"«Паспорт» пакета драйверов: текстовый файл, где записано, для каких Hardware ID он предназначен и какие файлы куда копировать."},
+   {"t":"Хранилище драйверов (Driver Store)","d":"Хранилище доверенных драйверов Windows. pnputil добавляет сюда драйверы, экспортирует и удаляет их."},
+   {"t":"Code 28","d":"«The drivers for this device are not installed» — драйвер не установлен. Часто в списке «Other devices»."},
+   {"t":"Code 43","d":"«Windows has stopped this device because it has reported problems» — устройство или драйвер сообщили об ошибке. Часто бывает у видеокарт и USB."},
+   {"t":"Откатить драйвер (Roll Back Driver)","d":"Возврат драйвера к предыдущей версии. Если проблема появилась после обновления — это первое средство."},
+   {"t":"Цифровая подпись","d":"Подпись, подтверждающая, что драйвер получен от производителя и не изменён. Драйверы ядра в 64-битной Windows обязательно должны быть подписаны."},
+   {"t":"Универсальный пакет драйверов","d":"Набор драйверов для множества устройств с установщиком (например, открытый Snappy Driver Installer Origin). Удобен, но требует осторожности."}
   ]
   </script></div>
 </section>
@@ -715,10 +715,10 @@ code{color:var(--accent)}
     <figcaption>Рис. 13.1. Hardware ID: при поиске драйвера важнее всего пара VEN и DEV. У USB-устройств используются аналогичные VID и PID.</figcaption>
   </figure>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"The best drivers for your device are already installed сообщение о том, что драйвер действительно является новейшим и верным.","a":false,"e":"Это означает, что только источники, которые знают сами Windows (Дизайн драйверов, Обновление Windows), не имеют лучших. Возможно, на сайте производителя есть новые."},
-   {"s":"Вам необходимо переустановить драйвер, чтобы исправить устройство Code 22.","a":false,"e":"Код 22 устройство отключено. Enable device достаточно."},
-   {"s":"VEN_8086 Код производителя PCI от компании Intel.","a":true,"e":"Другие примеры: 10DE NVIDIA, 1002 AMD/ATI графики, 10EC Realtek."},
-   {"s":"pnputil /export-driver * D:\\Drv buyrug‘i barcha uchinchi tomon drayverlarini D:\\Drv ga nusxalaydi.","a":true,"e":"Qayta o‘rnatishdan keyin pnputil /add-driver D:\\Drv\\*.inf /subdirs /install bilan tiklanadi."}]
+  [{"s":"Сообщение «The best drivers for your device are already installed» означает, что драйвер точно самый новый и правильный.","a":false,"e":"Это значит лишь, что в известных Windows источниках (Driver Store, Windows Update) нет лучшего. На сайте производителя может быть более новый."},
+   {"s":"Чтобы исправить устройство с Code 22, драйвер нужно переустановить.","a":false,"e":"Code 22 — устройство отключено. Достаточно «Enable device»."},
+   {"s":"VEN_8086 — код производителя PCI компании Intel.","a":true,"e":"Другие примеры: 10DE — NVIDIA, 1002 — графика AMD/ATI, 10EC — Realtek."},
+   {"s":"Команда pnputil /export-driver * D:\\Drv копирует все сторонние драйверы в D:\\Drv.","a":true,"e":"После переустановки они восстанавливаются командой pnputil /add-driver D:\\Drv\\*.inf /subdirs /install."}]
   </script></div>
 </section>
 
@@ -824,22 +824,22 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     var D, sel=null, pending=null;
     function init(){
       D=[
-        {id:'lan',cat:'Other devices',name:'Ethernet Controller',fix:'Realtek PCIe GbE Family Controller',fcat:'Network adapters',code:28,hw:'PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15',folder:'LAN',drv:'—',st:'Драйверы для этого устройства не установлены . (Код 28)'},
-        {id:'me',cat:'Other devices',name:'PCI Simple Communications Controller',fix:'Intel(R) Management Engine Interface',fcat:'System devices',code:28,hw:'PCI\\VEN_8086&DEV_7AE8&SUBSYS_86941043&REV_11',folder:'Chipset',drv:'—',st:'Драйверы для этого устройства не установлены . (Код 28)'},
-        {id:'wifi',cat:'Network adapters',name:'Беспроводный LAN- адаптер',code:22,hw:'PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A',drv:'Intel · imzolangan',st:'Это устройство отключено (код 22)'},
-        {id:'gpu',cat:'Display adapters',name:'NVIDIA GeForce (образец)',code:43,hw:'PCI\\VEN_10DE&DEV_2487&SUBSYS_87A01043&REV_A1',drv:'Yangi versiya (kecha yangilangan); oldingi versiya saqlangan',rb:true,st:'Windows остановила это устройство , потому что оно сообщило о проблемах . (Код 43)'},
-        {id:'aud',cat:'Sound, video and game controllers',name:'Аудио устройство высокой четкости',code:10,hw:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438694',drv:'Поврежденный файл (последняя установка была прервана)',st:'Это устройство не может быть запущено (код 10)'},
-        {id:'usb',cat:'Universal Serial Bus controllers',name:'Unknown USB Device (Device Descriptor Request Failed)',code:43,hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',drv:'—',phys:true,st:'Windows остановила это устройство , потому что оно сообщило о проблемах . (Код 43)'},
-        {id:'kb',cat:'Keyboards',name:'HID Keyboard Device',code:0,hw:'HID\\VID_046D&PID_C31C',drv:'Microsoft · imzolangan',st:'Это устройство работает правильно.'},
-        {id:'dsk',cat:'Disk drives',name:'SSD NVMe 512 ГБ',code:0,hw:'SCSI\\DiskNVMe____SSD_512GB',drv:'Microsoft · imzolangan',st:'Это устройство работает правильно.'}
+        {id:'lan',cat:'Other devices',name:'Ethernet Controller',fix:'Realtek PCIe GbE Family Controller',fcat:'Network adapters',code:28,hw:'PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15',folder:'LAN',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'me',cat:'Other devices',name:'PCI Simple Communications Controller',fix:'Intel(R) Management Engine Interface',fcat:'System devices',code:28,hw:'PCI\\VEN_8086&DEV_7AE8&SUBSYS_86941043&REV_11',folder:'Чипсет',drv:'—',st:'The drivers for this device are not installed. (Code 28)'},
+        {id:'wifi',cat:'Network adapters',name:'Wireless LAN Adapter',code:22,hw:'PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A',drv:'Intel · подписан',st:'This device is disabled. (Code 22)'},
+        {id:'gpu',cat:'Display adapters',name:'NVIDIA GeForce (пример)',code:43,hw:'PCI\\VEN_10DE&DEV_2487&SUBSYS_87A01043&REV_A1',drv:'Новая версия (обновлена вчера); предыдущая версия сохранена',rb:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'aud',cat:'Sound, video and game controllers',name:'High Definition Audio Device',code:10,hw:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438694',drv:'Повреждённый файл (последняя установка прервалась)',st:'This device cannot start. (Code 10)'},
+        {id:'usb',cat:'Universal Serial Bus controllers',name:'Unknown USB Device (Device Descriptor Request Failed)',code:43,hw:'USB\\DEVICE_DESCRIPTOR_FAILURE',drv:'—',phys:true,st:'Windows has stopped this device because it has reported problems. (Code 43)'},
+        {id:'kb',cat:'Keyboards',name:'HID Keyboard Device',code:0,hw:'HID\\VID_046D&PID_C31C',drv:'Microsoft · подписан',st:'This device is working properly.'},
+        {id:'dsk',cat:'Disk drives',name:'NVMe SSD 512 GB',code:0,hw:'SCSI\\DiskNVMe____SSD_512GB',drv:'Microsoft · подписан',st:'This device is working properly.'}
       ];
       D.forEach(function(d){ d.ok=d.code===0; d.unin=false; });
       sel=null; pending=null; $('.a13-msg').className='a13-msg'; draw();
     }
-    var NAMES={lan:'Контроллер Ethernet (код 28)',me:'Контроллер PCI Simple Communications (код 28)',wifi:'Беспроводный LAN- адаптер (код 22)',gpu:'Videokarta (Code 43)',aud:'Аудиоустройство (Code 10)',usb:'Неизвестное USB устройство (код 43)'};
+    var NAMES={lan:'Ethernet Controller (Code 28)',me:'PCI Simple Communications Controller (Code 28)',wifi:'Wireless LAN Adapter (Code 22)',gpu:'Видеокарта (Code 43)',aud:'Аудиоустройство (Code 10)',usb:'Unknown USB Device (Code 43)'};
     function dev(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; return null; }
     function msg(cls,h){ var m=$('.a13-msg'); m.className='a13-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=h; }
-    function solve(d,name,cat){ d.code=0; d.ok=true; if(name) d.name=name; if(cat) d.cat=cat; d.st='Это устройство работает правильно.'; }
+    function solve(d,name,cat){ d.code=0; d.ok=true; if(name) d.name=name; if(cat) d.cat=cat; d.st='This device is working properly.'; }
     function draw(){
       var cats={}; D.forEach(function(d){ if(d.unin) return; (cats[d.cat]=cats[d.cat]||[]).push(d); });
       var h='<div class="a13-cat">:ik-kompyuter: DESKTOP-TX07</div>';
@@ -858,34 +858,34 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     $('.a13-tree').addEventListener('click',function(e){ var r=e.target.closest('.a13-dev'); if(!r) return; sel=r.getAttribute('data-id'); draw(); });
     w.querySelector('.a13-tb').addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||b.disabled) return; var a=b.getAttribute('data-a'), d=sel?dev(sel):null;
-      if(a==='scan'){ var any=false; D.forEach(function(x){ if(x.unin){ x.unin=false; any=true; if(x.id==='aud'&&x.purge){ solve(x,'Realtek High Definition Audio (Аудио высокой четкости)'); x.drv='Чисто установлен · подписан'; msg('ok',':ik-ok: Audio qurilma qayta topildi va drayver Driver Store’dagi toza nusxadan o‘rnatildi. Code 10 yo‘qoldi.'); } else if(x.id==='aud'){ x.code=10; x.st='Это устройство не может быть запущено (код 10)'; msg('warn','Устройство было обнаружено, но <b>тот же поврежденный драйвер</b> В окне удаления необходимо было отметить Attempt to remove the driver for this device.'); } else { msg('info','Устройство восстановлено, его состояние неизменно.'); } } }); if(!any) msg('info','Никаких изменений устройства не найдено.'); draw(); return; }
+      if(a==='scan'){ var any=false; D.forEach(function(x){ if(x.unin){ x.unin=false; any=true; if(x.id==='aud'&&x.purge){ solve(x,'Realtek High Definition Audio'); x.drv='Чистая установка · подписан'; msg('ok',':ik-ok: Аудиоустройство обнаружено заново, и драйвер установлен из чистой копии в Driver Store. Code 10 исчез.'); } else if(x.id==='aud'){ x.code=10; x.st='This device cannot start. (Code 10)'; msg('warn','Устройство обнаружено заново, но подключился <b>тот же самый повреждённый драйвер</b>. В окне Uninstall нужно было отметить «Attempt to remove the driver for this device».'); } else { msg('info','Устройство обнаружено заново, состояние не изменилось.'); } } }); if(!any) msg('info','Изменений оборудования не обнаружено.'); draw(); return; }
       if(!d) return;
-      if(a==='en'){ if(d.code===22){ solve(d); d.drv='Intel · imzolangan'; msg('ok',':ik-ok: Wi-Fi adapteri yoqildi. Code 22 — faqat «o‘chirilgan» degani edi, drayverga tegish shart emas edi.'); } else msg('info','Устройство уже включено.'); draw(); return; }
-      if(a==='dis'){ if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan qurilmani o‘chirish — yangi muammo yaratish. Simulyator buni qilmaydi.'); return; } d.code=22; d.ok=false; d.st='Это устройство отключено (код 22)'; msg('info','Устройство отключено (код 22).'); draw(); return; }
-      if(a==='rb'){ if(d.id==='gpu'){ solve(d); d.rb=false; d.drv='Предыдущая стабильная версия'; msg('ok',':ik-ok: Roll Back bajarildi: videokarta oldingi drayver bilan ishlayapti. Keyingi yangilanishni ishlab chiqaruvchi saytidan, toza o‘rnatish bilan qilib ko‘ring.'); } draw(); return; }
-      if(a==='phys'){ if(d.phys){ solve(d,'USB- устройство массового хранения','Universal Serial Bus controllers'); d.hw='USB\\VID_0781&PID_5583&REV_0100'; d.drv='Microsoft · imzolangan'; msg('ok',':ik-ok: Fleshka orqa paneldagi portga ulanganda o‘zini to‘g‘ri tanishtirdi. Muammo drayverda emas, old panel ulanishida edi (9-laboratoriyani eslang).'); } else msg('info','Это не изменило физического состояния устройства, когда его пересоединили.'); draw(); return; }
-      if(a==='un'){ dialog('<b>Удалить устройство</b><br><label><input type="checkbox" class="a13-pg"> Попытка удаления драйвера для этого устройства</label><br><button type="button" class="btn sm primary a13-uok">Удалить</button><button type="button" class="btn sm a13-ucn">Отменить</button>');
+      if(a==='en'){ if(d.code===22){ solve(d); d.drv='Intel · подписан'; msg('ok',':ik-ok: Wi-Fi-адаптер включён. Code 22 означал лишь «отключено», трогать драйвер не требовалось.'); } else msg('info','Устройство уже включено.'); draw(); return; }
+      if(a==='dis'){ if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Отключить работающее устройство — значит создать новую проблему. Симулятор этого не делает.'); return; } d.code=22; d.ok=false; d.st='This device is disabled. (Code 22)'; msg('info','Устройство отключено (Code 22).'); draw(); return; }
+      if(a==='rb'){ if(d.id==='gpu'){ solve(d); d.rb=false; d.drv='Предыдущая стабильная версия'; msg('ok',':ik-ok: Roll Back выполнен: видеокарта работает на прежнем драйвере. Следующее обновление попробуйте с сайта производителя чистой установкой.'); } draw(); return; }
+      if(a==='phys'){ if(d.phys){ solve(d,'USB Mass Storage Device','Universal Serial Bus controllers'); d.hw='USB\\VID_0781&PID_5583&REV_0100'; d.drv='Microsoft · подписан'; msg('ok',':ik-ok: При подключении к порту на задней панели флешка определилась правильно. Дело было не в драйвере, а в подключении передней панели (вспомните лабораторную 9).'); } else msg('info','Физическое переподключение не изменило состояние этого устройства.'); draw(); return; }
+      if(a==='un'){ dialog('<b>Uninstall Device</b><br><label><input type="checkbox" class="a13-pg"> Attempt to remove the driver for this device</label><br><button type="button" class="btn sm primary a13-uok">Uninstall</button><button type="button" class="btn sm a13-ucn">Cancel</button>');
         w.querySelector('.a13-ucn').onclick=function(){ draw(); };
-        w.querySelector('.a13-uok').onclick=function(){ var pg=w.querySelector('.a13-pg').checked; if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Ishlayotgan tizim diski yoki klaviaturani o‘chirish — xavfli tajriba. Bu simulyatorda bekor qilindi.'); draw(); return; }
-          d.unin=true; d.purge=pg; sel=null; msg('info','Устройство удалено из списка'+(pg?' и драйвер удален из хранилища':'')+'. Endi «Scan for hardware changes».'); draw(); };
+        w.querySelector('.a13-uok').onclick=function(){ var pg=w.querySelector('.a13-pg').checked; if(d.id==='kb'||d.id==='dsk'){ msg('warn',':ik-ogoh: Удалять работающий системный диск или клавиатуру — опасный эксперимент. В этом симуляторе он отменён.'); draw(); return; }
+          d.unin=true; d.purge=pg; sel=null; msg('info','Устройство удалено из списка'+(pg?' и драйвер удалён из хранилища':'')+'. Теперь «Scan for hardware changes».'); draw(); };
         return; }
       if(a==='upd'){
-        dialog('<b>Как вы хотите искать драйверы?</b><br><button type="button" class="btn sm a13-auto">Поиск драйверов автоматически</button><button type="button" class="btn sm a13-br">Просмотр моего компьютера для драйверов</button>');
+        dialog('<b>How do you want to search for drivers?</b><br><button type="button" class="btn sm a13-auto">Search automatically for drivers</button><button type="button" class="btn sm a13-br">Browse my computer for drivers</button>');
         w.querySelector('.a13-auto').onclick=function(){
-          if(d.code===0) msg('info','Лучшие драйверы для вашего устройства уже установлены.');
-          else if(d.id==='gpu') msg('warn','<b>Лучшие драйверы для вашего устройства уже установлены.</b> но устройство все равно является кодом 43! Это сообщение означает, что только в источниках, известных Windows, нет обновлений. Возвращайте на новый драйвер проблемы.');
-          else if(d.id==='lan'||d.id==='me') msg('warn','<b>Windows не смогла найти драйверы для вашего устройства.</b> Нет интернета (и нет драйвера LAN!), Соответствующий драйвер не найден в Driver Store. Установите его из папки флеш-карты.');
-          else if(d.id==='usb') msg('warn','Не удалось найти драйвер: запрос описателя устройства не выполнен. Это не проблема с драйвером.');
-          else if(d.id==='aud') msg('warn','Лучшие драйверы для вашего устройства уже установлены. но файл поврежден, остался код 10. Удалить и переустановить драйвер.');
-          else if(d.code===22) msg('warn','Устройство просто отключено (код 22).');
+          if(d.code===0) msg('info','The best drivers for your device are already installed.');
+          else if(d.id==='gpu') msg('warn','<b>The best drivers for your device are already installed.</b> — а у устройства всё равно Code 43! Это сообщение значит лишь, что в известных Windows источниках нет более нового. Проблема в новом драйвере — откатите его.');
+          else if(d.id==='lan'||d.id==='me') msg('warn','<b>Windows could not find drivers for your device.</b> Интернета нет (нет и драйвера LAN!), подходящий драйвер в Driver Store не найден. Установите из папки на флешке.');
+          else if(d.id==='usb') msg('warn','Драйвер не найден: устройство не смогло себя идентифицировать (Device Descriptor Request Failed). Это не проблема драйвера.');
+          else if(d.id==='aud') msg('warn','The best drivers for your device are already installed. — но файл повреждён, Code 10 остался. Удалите драйвер и установите заново.');
+          else if(d.code===22) msg('warn','Драйвер на месте. Устройство просто отключено (Code 22).');
           draw(); };
         w.querySelector('.a13-br').onclick=function(){
           dialog('<b>Browse for drivers on your computer</b><br><select class="a13-fd"><option>D:\\Drivers\\Audio</option><option>D:\\Drivers\\Chipset</option><option>D:\\Drivers\\GPU</option><option>D:\\Drivers\\LAN</option><option>D:\\Drivers\\WiFi</option></select> <label><input type="checkbox" checked> Include subfolders</label><br><button type="button" class="btn sm primary a13-go">Next</button>');
           w.querySelector('.a13-go').onclick=function(){ var f=w.querySelector('.a13-fd').value.split('\\').pop();
-            if(d.folder&&f===d.folder&&d.code){ solve(d,d.fix,d.fcat); d.drv=(d.id==='lan'?'Realtek':'Intel')+' · imzolangan (INF: '+f+')'; msg('ok',':ik-ok: Windows has successfully updated your drivers. INF fayldagi Hardware ID qurilmaga mos keldi.'+(d.id==='lan'?' Теперь у компьютера есть Интернет!':'')); }
-            else if(d.id==='aud'&&f==='Audio'){ msg('warn','Драйвер перезаписан, но сохранен код 10 из-за остатков поврежденных файлов. Полный путь: Uninstall device + Attempt to remove the driver → Scan for hardware changes.'); }
-            else if(d.code===0) msg('info','Лучшие драйверы для вашего устройства уже установлены.');
-            else msg('bad','<b>Windows не смогла найти драйверы для вашего устройства.</b> Файлы INF в этой папке не соответствуют этому идентификатору оборудования. Перечитайте VEN/DEV');
+            if(d.folder&&f===d.folder&&d.code){ solve(d,d.fix,d.fcat); d.drv=(d.id==='lan'?'Realtek':'Intel')+' · подписан (INF: '+f+')'; msg('ok',':ik-ok: Windows has successfully updated your drivers. Hardware ID в INF-файле совпал с устройством.'+(d.id==='lan'?' Теперь на компьютере есть Интернет!':'')); }
+            else if(d.id==='aud'&&f==='Audio'){ msg('warn','Драйвер перезаписан, но из-за остатков повреждённого файла Code 10 сохранился. Полный путь: Uninstall device + «Attempt to remove the driver» → Scan for hardware changes.'); }
+            else if(d.code===0) msg('info','The best drivers for your device are already installed.');
+            else msg('bad','<b>Windows could not find drivers for your device.</b> INF-файлы из этой папки не подходят к этому Hardware ID. Перечитайте VEN/DEV.');
             draw(); };
         };
       }
@@ -896,10 +896,10 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Автоматический поиск и Code 43","task":"<p>Выберите видеокарту в симуляторе и нажмите Update driver → Search automatically.</p>","predict":{"q":"Natija?","o":["Установка нового драйвера устраняет проблему","The best drivers... already installed, проблема остается","Videokarta o‘chiriladi","Компьютер перезагрузится"],"a":1},"result":"Сообщение выглядит положительным, но сохранит код 43.","why":"Windows o‘z manbalarida yangisi yo‘qligini aytadi; muammoli versiya aynan eng yangisi.","more":"Правильный путь Roll Back Driver."},
-   {"t":"Uninstall belgisiz","task":"<p>Отключите аудиоустройство без отметки Attempt to remove the driver и нажмите Scan for hardware changes .</p>","predict":{"q":"Nima bo‘ladi?","o":["Проблема решена","Устройство возвращается с тем же поврежденным драйвером Code 10","Потеря устройства","Зажигание голосовой карты"],"a":1},"result":"Code 10 qaytdi.","why":"Пакет драйверов сохранен Windows перезагрузит его.","more":"Если вы отметите это, будет установлена чистая копия."},
-   {"t":"Noto‘g‘ri papka","task":"<p>Ethernet Controller uchun Browse → D:\\Drivers\\WiFi.</p>","predict":{"q":"Natija?","o":["Drayver o‘rnatiladi","Windows не смогла найти драйверы для вашего устройства","Установка драйвера Wi-Fi на Ethernet","Ko‘k ekran"],"a":1},"result":"Соответствующая INF не найдена","why":"Windows INF ichidagi Hardware ID ro‘yxatini qurilma ID si bilan solishtiradi; mos kelmasa o‘rnatmaydi.","more":"Папка LAN VEN_10EC (Realtek) и DEV_8168 в идентификаторе оборудования."},
-   {"t":"Неизвестное USB- устройство","task":"<p>Поиск драйверов для Unknown USB Device (Device Descriptor Request Failed) .</p>","predict":{"q":"Yordam beradimi?","o":["Да, находит специальный USB-накопитель","Нет устройство не может идентифицировать себя, потому что подключение или аппарат","Да, универсальный пакет поможет","Помощь только при обновлении BIOS"],"a":1},"result":"Drayver topilmaydi.","why":"Идентификатор оборудования отсутствует (DEVICE_DESCRIPTOR_FAILURE) Windows не идентифицирует устройство.","more":"Другой порт, другой кабель, другой компьютер - диагностическая цепочка в лаборатории 9."}]
+  [{"t":"Автоматический поиск и Code 43","task":"<p>В симуляторе выберите видеокарту, затем Update driver → Search automatically.</p>","predict":{"q":"Результат?","o":["Установится новый драйвер, и проблема исчезнет","«The best drivers… already installed», проблема остаётся","Видеокарта отключится","Компьютер перезагрузится"],"a":1},"result":"Сообщение выглядит обнадёживающе, но Code 43 остаётся.","why":"Windows сообщает, что в её источниках нет более нового; проблемная версия и есть самая новая.","more":"Правильный путь — Roll Back Driver."},
+   {"t":"Uninstall без галочки","task":"<p>Удалите аудиоустройство без галочки «Attempt to remove the driver» и нажмите Scan for hardware changes.</p>","predict":{"q":"Что произойдёт?","o":["Проблема решится","Устройство вернётся с тем же повреждённым драйвером — Code 10","Устройство исчезнет совсем","Звуковая карта сгорит"],"a":1},"result":"Code 10 появился снова.","why":"Пакет драйвера остался в хранилище — Windows подключает его снова.","more":"Если поставить галочку, установится чистая копия."},
+   {"t":"Не та папка","task":"<p>Для Ethernet Controller: Browse → D:\\Drivers\\WiFi.</p>","predict":{"q":"Результат?","o":["Драйвер установится","Windows could not find drivers for your device","Драйвер Wi-Fi установится на Ethernet","Синий экран"],"a":1},"result":"Подходящий INF не найден.","why":"Windows сравнивает список Hardware ID в INF с идентификатором устройства и не устанавливает драйвер при несовпадении.","more":"VEN_10EC (Realtek) и DEV_8168 в Hardware ID означают папку LAN."},
+   {"t":"Unknown USB Device","task":"<p>Поиск драйвера для «Unknown USB Device (Device Descriptor Request Failed)».</p>","predict":{"q":"Поможет ли?","o":["Да, найдётся специальный USB-драйвер","Нет — устройство не смогло себя назвать, причина в подключении или железе","Да, поможет универсальный пакет","Поможет только обновление BIOS"],"a":1},"result":"Драйвер не найден.","why":"Нет даже Hardware ID (DEVICE_DESCRIPTOR_FAILURE) — Windows не знает, что это за устройство.","more":"Другой порт, другой кабель, другой компьютер — цепочка диагностики из лабораторной 9."}]
   </script></div>
 </section>
 
@@ -910,7 +910,7 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
   <div class="card"><h4 style="margin-top:0">1. Симулятор Device Manager: 6 / 6</h4><p style="margin:0">Исправьте все 6 проблем правильным способом (счётчик <b>6 / 6 ✓</b>). В отчёте составьте для каждой таблицу «код → причина → действие».</p></div>
 
   <div class="w-match" data-title="2. Код ↔ первое действие" data-desc="Сопоставьте код ошибки Device Manager с правильным первоочередным действием."><script type="application/json">
-  [["Code 22","Enable device"],["Code 28","Установка драйверов по идентификатору оборудования"],["Code 43 (после обновления)","Roll Back Driver"],["Код 10 (нарушенный драйвер)","Удалить + удалить драйвер, а затем переустановить"],["Code 45","Не подключено устройство обычно не требуется действие"],["Code 52","Установка подписанного официального драйвера"]]
+  [["Code 22","Enable device"],["Code 28","Установка драйвера по Hardware ID"],["Code 43 (после обновления)","Откатить драйвер (Roll Back Driver)"],["Code 10 (повреждённый драйвер)","Uninstall + удалить драйвер, затем установить заново"],["Code 45","Устройство не подключено — обычно действий не требуется"],["Code 52","Установить подписанный официальный драйвер"]]
   </script></div>
 
   <div class="w-match" data-title="3. Код VEN ↔ производитель" data-desc="Сопоставьте код VEN из PCI Hardware ID с производителем."><script type="application/json">
@@ -918,14 +918,14 @@ C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
   </script></div>
 
   <div class="w-order" data-title="4. Переустановка с сохранением драйверов" data-desc="Составьте порядок действий по сохранению драйверов при переустановке Windows."><script type="application/json">
-  ["Открыть командную строку администратора","pnputil /export-driver * D:\\DriversBackup bilan drayverlarni fleshkaga eksport qilish","Переустановка Windows","pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install buyrug‘ini bajarish","Проверка отсутствия желтых устройств в Диспетчере устройств","Установка обновлений от Windows Update"]
+  ["Открыть командную строку от имени администратора","Экспортировать драйверы на флешку командой pnputil /export-driver * D:\\DriversBackup","Переустановка Windows","Выполнить команду pnputil /add-driver D:\\DriversBackup\\*.inf /subdirs /install","Проверить в Device Manager, что не осталось устройств с жёлтым значком","Установить оставшиеся обновления из Windows Update"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Анализатор Hardware ID" data-desc="Одна строка — Hardware ID (например, PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15). Выделите значения VEN и DEV заглавными буквами. Справочник: 8086 — Intel, 10DE — NVIDIA, 1002 — AMD, 10EC — Realtek, 14E4 — Broadcom, 144D — Samsung. Вывод: «Ishlab chiqaruvchi: …» (если неизвестен — «noma’lum»), «VEN: …», «DEV: …». Если нет VEN или DEV — только «Xato: VEN/DEV topilmadi»." data-stdin="PCI\VEN_10EC&amp;DEV_8168&amp;SUBSYS_86771043&amp;REV_15">
   <script type="text/plain" class="kod">
 hwid = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in":"PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15","out":"Ishlab chiqaruvchi: Realtek\nVEN: 10EC\nDEV: 8168"},{"in":"PCI\\VEN_10de&DEV_2487&SUBSYS_87A01043&REV_A1","out":"Ishlab chiqaruvchi: NVIDIA\nVEN: 10DE\nDEV: 2487","nom":"kichik harflar"},{"in":"PCI\\VEN_1B21&DEV_1242","out":"Ishlab chiqaruvchi: noma’lum\nVEN: 1B21\nDEV: 1242"},{"in":"USB\\DEVICE_DESCRIPTOR_FAILURE","out":"Xato: VEN/DEV topilmadi"},{"in":"PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A","out":"Ishlab chiqaruvchi: Intel\nVEN: 8086\nDEV: 2725"}]</script>
+  <script type="application/json" class="testlar">[{"in":"PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15","out":"Ishlab chiqaruvchi: Realtek\nVEN: 10EC\nDEV: 8168"},{"in":"PCI\\VEN_10de&DEV_2487&SUBSYS_87A01043&REV_A1","out":"Ishlab chiqaruvchi: NVIDIA\nVEN: 10DE\nDEV: 2487","nom":"строчные буквы"},{"in":"PCI\\VEN_1B21&DEV_1242","out":"Ishlab chiqaruvchi: noma’lum\nVEN: 1B21\nDEV: 1242"},{"in":"USB\\DEVICE_DESCRIPTOR_FAILURE","out":"Xato: VEN/DEV topilmadi"},{"in":"PCI\\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A","out":"Ishlab chiqaruvchi: Intel\nVEN: 8086\nDEV: 2725"}]</script>
   <script type="text/plain" class="yechim">
 hwid = input().strip().upper()
 royxat = {"8086": "Intel", "10DE": "NVIDIA", "1002": "AMD", "10EC": "Realtek", "14E4": "Broadcom", "144D": "Samsung"}
@@ -999,7 +999,7 @@ print(f"Muammoli: {k} ta")
 m = int(input())
 # papkalarni o‘qing, keyin qurilmalarni tahlil qiling
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\nLAN VEN_10EC&DEV_8168,VEN_10EC&DEV_8125\nChipset VEN_8086&DEV_7AE8\n5\nEthernet PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15 28\nWiFi PCI\\VEN_8086&DEV_2725&SUBSYS_00248086 22\nGPU PCI\\VEN_10DE&DEV_2487&REV_A1 28\nUSBdisk USB\\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\\VID_046D&PID_C31C 0","out":"Ethernet: pnputil /add-driver D:\\Drivers\\LAN\\*.inf /install\nWiFi: Enable device\nGPU: drayver yo‘q (VEN_10DE&DEV_2487)\nUSBdisk: fizik tekshiruv\nMuammoli: 4 ta"},{"in":"1\nChipset VEN_8086&DEV_7AE8\n2\nME PCI\\ven_8086&dev_7ae8&rev_11 28\nPrinter USB\\VID_03F0&PID_2B17 45","out":"ME: pnputil /add-driver D:\\Drivers\\Chipset\\*.inf /install\nPrinter: ulanmagan\nMuammoli: 2 ta","nom":"kichik harfli ID"},{"in":"1\nAudio VEN_10EC&DEV_0897\n1\nSSD SCSI\\DiskNVMe 0","out":"Muammoli: 0 ta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\nLAN VEN_10EC&DEV_8168,VEN_10EC&DEV_8125\nChipset VEN_8086&DEV_7AE8\n5\nEthernet PCI\\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15 28\nWiFi PCI\\VEN_8086&DEV_2725&SUBSYS_00248086 22\nGPU PCI\\VEN_10DE&DEV_2487&REV_A1 28\nUSBdisk USB\\DEVICE_DESCRIPTOR_FAILURE 43\nKlaviatura HID\\VID_046D&PID_C31C 0","out":"Ethernet: pnputil /add-driver D:\\Drivers\\LAN\\*.inf /install\nWiFi: Enable device\nGPU: drayver yo‘q (VEN_10DE&DEV_2487)\nUSBdisk: fizik tekshiruv\nMuammoli: 4 ta"},{"in":"1\nChipset VEN_8086&DEV_7AE8\n2\nME PCI\\ven_8086&dev_7ae8&rev_11 28\nPrinter USB\\VID_03F0&PID_2B17 45","out":"ME: pnputil /add-driver D:\\Drivers\\Chipset\\*.inf /install\nPrinter: ulanmagan\nMuammoli: 2 ta","nom":"ID строчными буквами"},{"in":"1\nAudio VEN_10EC&DEV_0897\n1\nSSD SCSI\\DiskNVMe 0","out":"Muammoli: 0 ta"}]</script>
     <script type="text/plain" class="yechim">
 m = int(input())
 baza = {}
@@ -1043,11 +1043,11 @@ print(f"Muammoli: {soni} ta")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Что означает код 28?","o":["Нет установленного драйвера устройства","Qurilma o‘chirilgan","Qurilma ulanmagan","Drayver imzosiz"],"a":0,"e":"Драйверы для этого устройства не установлены."},
-   {"q":"После обновления драйвера видеокарты появился код 43.","o":["Roll Back Driver","Search automatically","Videokartani almashtirish","Переустановка Windows"],"a":0,"e":"Самый быстрый способ диагностики и лечения - это вернуться к предыдущей версии, в которой началась проблема с обновлением."},
-   {"q":"Команда для резервного копирования драйверов перед переустановкой?","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"Yoki dism /online /export-driver /destination:D:\\DriversBackup."},
-   {"q":"Что означает часть VEN в идентификаторе оборудования?","o":["Код производителя","Drayver versiyasini","Серийный номер устройства","Port raqamini"],"a":0,"e":"VEN — vendor; DEV — chip modeli."},
-   {"q":"Аудиоустройство Код 10.Удалить и отсканировать, но возвращается Код 10.Что вы пропустили?","o":["Значок Attempt to remove the driver for this device","Disable device","Roll Back","Показать скрытые устройства"],"a":0,"e":"Если это не сделано, поврежденный пакет драйверов останется в хранилище и будет повторно подключен."}]
+  [{"q":"Что означает Code 28?","o":["Для устройства не установлен драйвер","Устройство выключено","Устройство не подключено","Драйвер не подписан"],"a":0,"e":"The drivers for this device are not installed."},
+   {"q":"После обновления драйвера видеокарты появился Code 43. Первое действие?","o":["Откатить драйвер (Roll Back Driver)","Search automatically","Заменить видеокарту","Переустановка Windows"],"a":0,"e":"Проблема началась с обновления — откат к прежней версии даёт самую быструю диагностику и лечение."},
+   {"q":"Какая команда делает резервную копию драйверов перед переустановкой?","o":["pnputil /export-driver * D:\\DriversBackup","pnputil /delete-driver *","sfc /scannow","chkdsk /f"],"a":0,"e":"Или dism /online /export-driver /destination:D:\\DriversBackup."},
+   {"q":"Что означает часть VEN в Hardware ID?","o":["Код производителя","Версию драйвера","Серийный номер устройства","Номер порта"],"a":0,"e":"VEN — vendor; DEV — модель чипа."},
+   {"q":"У аудиоустройства Code 10. Сделали Uninstall и нажали Scan, но Code 10 вернулся. Что пропущено?","o":["Галочка «Attempt to remove the driver for this device»","Disable device","Roll Back","Show hidden devices"],"a":0,"e":"Без галочки повреждённый пакет драйвера остаётся в хранилище и подключается снова."}]
   </script></div>
 </section>
 
@@ -1069,18 +1069,18 @@ print(f"Muammoli: {soni} ta")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Интерфейс PCI Express и его поколения»</b> (4 часа). Идентификаторы <code>PCI\VEN_…&amp;DEV_…</code>, которые вы видели при работе с драйверами, относятся именно к устройствам PCI/PCI Express. Напишите анализ по теме своего варианта и приложите список PCIe-устройств своего компьютера (Device Manager или HWiNFO): какое устройство работает на каком поколении и на скольких линиях.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Поколения PCIe: как изменилась пропускная способность одной линии в каждом поколении (таблица и график).",
-   "Линии PCIe (x1, x4, x8, x16): разница в размерах слотов и количестве линий питания.",
-   "Линии процессора и чипсета PCIe: какие устройства подключаются к чему.",
-   "NVMe SSD va PCIe: M.2 slotdagi liniyalar va avlod tezlikka qanday ta’sir qiladi.",
-   "Видеокарты и PCIe: сколько производительности меняется при понижении генерации.",
-   "Система идентификации оборудования PCI: VEN, DEV, SUBSYS, REV и их справочники.",
-   "PCIe обратная совместимость: новая карта в старом слоте и наоборот.",
-   "Бифуркация и карты расширения PCIe (несколько адаптеров NVMe).",
-   "Энергосбережение в устройствах PCIe (ASPM) и связанные с ним проблемы.",
-   "Tarmoq kartalari va PCIe: 1, 2.5 va 10 Gbit/s adapterlar uchun yetarli liniyalar.",
+  ["Поколения PCIe: как менялась пропускная способность одной линии в каждом поколении (таблица и график).",
+   "Линии PCIe (x1, x4, x8, x16): разница между размером слота и числом электрических линий.",
+   "Линии PCIe процессора и чипсета: какие устройства куда подключаются.",
+   "NVMe SSD и PCIe: как линии и поколение слота M.2 влияют на скорость.",
+   "Видеокарта и PCIe: насколько меняется производительность при понижении поколения.",
+   "Система PCI Hardware ID: VEN, DEV, SUBSYS, REV и их справочники.",
+   "Обратная совместимость PCIe: новая карта в старом слоте и наоборот.",
+   "Бифуркация PCIe и платы расширения (адаптеры для нескольких NVMe).",
+   "Энергосбережение PCIe-устройств (ASPM) и связанные с ним проблемы.",
+   "Сетевые карты и PCIe: достаточное число линий для адаптеров 1, 2,5 и 10 Гбит/с.",
    "Внешний PCIe: внешние видеокарты и диски через Thunderbolt и USB4.",
-   "Методы определения текущего поколения и линий устройства PCIe (GPU-Z, HWiNFO, Device Manager)."]
+   "Способы определить текущее поколение и число линий PCIe-устройства (GPU-Z, HWiNFO, Device Manager)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1300,7 +1300,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1423,7 +1423,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

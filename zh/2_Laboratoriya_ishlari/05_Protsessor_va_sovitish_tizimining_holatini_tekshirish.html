@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "laboratoriya", "num": 5, "prog": "ktx", "title": "检查处理器和冷却系统的状态（以Core Temp、HWiNFO程序为例）", "lead": "电脑在游戏里“卡顿”，风扇狂转——原因可能是处理器过热。今天我们使用两个工具：<b>Core Temp</b>是一款能准确显示核心温度的轻量级程序，<b>HWiNFO</b>是把数百个传感器汇集到一个窗口的“医用监护仪”。我们给处理器<b>施加负载</b>，观察温度、频率和风扇的表现，对散热系统作出诊断。", "duration": "2 个学时（80 分钟）", "goals": ["从官方网站安装并设置 Core Temp 和 HWiNFO（Sensors-only）", "读取 Tj. Max、Distance to TjMax、Package 与 Core 温度、Thermal Throttling 等指标，并解释其含义", "在空闲（idle）和负载（load）状态下测量温度、频率、功耗和风扇转速", "安全地进行压力测试并记录监控日志（CSV log）", "根据测量结果判断散热系统的故障类型（积尘、硅脂干化、风扇停转、散热器安装不当）", "根据检查结果撰写技术结论和建议"], "plan": ["检查处理器和冷却系统的状态（以Core Temp、HWiNFO程序为例）"], "file": "05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "laboratoriya", "num": 5, "prog": "ktx", "title": "检查处理器和冷却系统的状态（以Core Temp、HWiNFO程序为例）", "lead": "电脑在游戏里“卡顿”，风扇狂转——原因可能是处理器过热。今天我们使用两个工具：<b>Core Temp</b>是一款能准确显示核心温度的轻量级程序，<b>HWiNFO</b>是把数百个传感器汇集到一个窗口的“医用监护仪”。我们给处理器<b>施加负载</b>，观察温度、频率和风扇的表现，对散热系统作出诊断。", "duration": "2课时（80分钟）", "goals": ["从官方网站安装并设置 Core Temp 和 HWiNFO（Sensors-only）", "读取 Tj. Max、Distance to TjMax、Package 与 Core 温度、Thermal Throttling 等指标，并解释其含义", "在空闲（idle）和负载（load）状态下测量温度、频率、功耗和风扇转速", "安全地进行压力测试并记录监控日志（CSV log）", "根据测量结果判断散热系统的故障类型（积尘、硅脂干化、风扇停转、散热器安装不当）", "根据检查结果撰写技术结论和建议"], "plan": ["检查处理器和冷却系统的状态（以Core Temp、HWiNFO程序为例）"], "file": "05_Protsessor_va_sovitish_tizimining_holatini_tekshirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"这就是TjMax","d":"处理器晶体的温度是制造商规定的最高允许温度. 当它达到这个温度时，处理器就会开始保护自己. 在大多数英特尔处理器中，100°C."},
-   {"t":"距离到TjMax","d":"Joriy harorat TjMax dan necha gradus pastda ekani. Ba’zi dasturlar haroratni shu ko‘rinishda ko‘rsatadi: 25 → harorat = TjMax − 25."},
-   {"t":"CPU Package","d":"整个处理器箱的温度或功率，通常是接近最热的核心或略高于它."},
-   {"t":"Core Temperatures","d":"每个原子核都有自己的内部传感器 （DTS） 指数. 原子核之间的巨大差异可能是库勒压力不均的迹象."},
-   {"t":"Thermal Throttling","d":"为了防止被引：当处理器达到TjMax时，它会降低频率和电压.计算机可以工作，但速度会慢下来."},
-   {"t":"Idle / Load","d":"低负荷 （最小负载） 和高负荷 （压力测试，染，游戏）. 冷却系统的评估是当它处于负载状态时."},
-   {"t":"Stress-test","d":"检查处理器的稳定性和冷却情况，并将其调整为一个特殊的程序或模式 （例如 CPU-Z → Bench → Stress CPU，OCCT，Prime95）."},
-   {"t":"RPM","d":"风扇每分钟的转速. 在0 RPM负载下，是一个危险标志 （风扇停机或不连接）."},
-   {"t":"Sensors-only rejimi","d":"只有开启传感器窗口的WiNFO模式：温度，电压，功率，频率，风扇 Current/Minimum/Maximum/Average柱."},
-   {"t":"Log (jurnal)","d":"将传感器的值记录在一个时间文件 （通常是CSV） 中. 然后可以使用Excel绘制图表来确定事件发生的时间."}
+   {"t":"Tj. Max（TjMax）","d":"厂商规定的处理器核心最高允许温度。达到此值时处理器开始自我保护。很多Intel处理器为100 °C。"},
+   {"t":"Distance to TjMax","d":"当前温度比TjMax低多少度。有些程序以此方式显示温度：25 → 温度 = TjMax − 25。"},
+   {"t":"CPU Package","d":"整个处理器封装的温度或功耗。通常接近最热核心或略高于它。"},
+   {"t":"Core Temperatures","d":"每个核心内部传感器（DTS）的读数。核心间温差过大可能说明散热器压力不均。"},
+   {"t":"过热降频（Thermal Throttling）","d":"过热保护：处理器达到TjMax时降低频率和电压。电脑仍能运行，但会变慢。"},
+   {"t":"空闲 / 负载（Idle / Load）","d":"空闲（最小负载）与满载（压力测试、渲染、游戏）。散热系统正是在Load状态下评判。"},
+   {"t":"压力测试","d":"让处理器满负荷的专用程序或模式（如CPU-Z → Bench → Stress CPU、OCCT、Prime95）。用于检查稳定性和散热。"},
+   {"t":"RPM","d":"风扇每分钟转数。负载下0 RPM是危险信号（风扇停转或未接）。"},
+   {"t":"Sensors-only 模式","d":"HWiNFO仅打开传感器窗口的模式：温度、电压、功耗、频率、风扇，带Current/Minimum/Maximum/Average列。"},
+   {"t":"日志（log）","d":"把传感器数值按时间记录到文件（通常为CSV）。之后可在Excel中画图，确定事件发生时间。"}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">重要说明</span><p>表中的界限是维修实践中的参考标准，并非官方规范。对每款处理器，应以制造商规格（TjMax、TDP/功耗限制）为准。有些现代处理器在负载下会有意提高频率直至较高温度（接近 TjMax）；笔记本也比台式机运行得更热。因此主要判据是<b>是否出现降频</b>、频率是否稳定，以及情况是否随时间恶化。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"Core Temp’da «Distance to TjMax» rejimida 30 ko‘rsatilsa va TjMax = 100 °C bo‘lsa, haqiqiy harorat 70 °C.","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
-   {"s":"电脑会自动关闭，因为它在加速.","a":false,"e":"节是将频率降低.电脑在运行，只是减慢了速度. 切换是另一种更激烈的防护方式."},
-   {"s":"我们只需要用空气温度来评估冷却系统.","a":false,"e":"问题主要出现在负载下.在40°C的置状态下，计算机可能会在负载中发生压缩."},
-   {"s":"在HWiNFO中，最大列显示了该程序启动以来的最高值.","a":true,"e":"所以在测试之前，我们需要将Minimum/Max设置为零."}]
+  [{"s":"若Core Temp在“Distance to TjMax”模式下显示30，且TjMax = 100 °C，则实际温度为70 °C。","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
+   {"s":"降频时电脑一定会关机。","a":false,"e":"降频是降低频率。电脑仍在运行，只是变慢。关机是更严厉的下一级保护。"},
+   {"s":"只看空闲温度就足以评判散热系统。","a":false,"e":"问题主要在负载下暴露。空闲40 °C的电脑在负载下仍可能降频。"},
+   {"s":"HWiNFO的Maximum列显示程序启动以来记录到的最高值。","a":true,"e":"因此测试前要清零Min/Max（带时钟图标的按钮）。"}]
   </script></div>
 </section>
 
@@ -786,10 +786,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="解读监测指标"><script type="application/json">
-  [{"t":"Tez ko‘tarilish","task":"<p>置：48°C. 在压力测试开始后，Package在810秒内降低99°C的频率. 通风机是2200RPM （最大）.</p>","predict":{"q":"最可能的原因？","o":["热带干燥或基不适合处理器","Xona salqin","处理器太强大","Windows yangilanishi"],"a":0},"result":"热量没有从晶体转移到灰","why":"散热器和风机都在运行 （高RPM），但温度会在几秒钟内达到，这就是处理器与之间.","more":"在灰尘罩的散热器中，温度会慢慢升高，在几分钟内\"升\"."},
-   {"t":"Yadrolar farqi","task":"<p>核心#0#2： 7880 °C，核心 #3#5： 9496 °C.</p>","predict":{"q":"Nima tekshiriladi?","o":["球压平面性 （螺丝，推杆脚） 和面包分布","Videokarta drayveri","Disk holati","Monitor kabeli"],"a":0},"result":"设置了不规则的护肤品","why":"一组更热的原子核在一个侧面，或是一个紧固体.","more":"拿起子，看一下面包的痕迹：不平衡的痕迹，不平衡的压力."},
-   {"t":"0 RPM","task":"<p>HWiNFO：CPU风扇0 RPM，在静止状态下温度约为60°C，加载时快100°C.</p>","predict":{"q":"Birinchi harakat?","o":["暂停测试，关机并检查风扇和 CPU_FAN 的连接","继续测试","Termopastani surtish","更新BIOS"],"a":0},"result":"Ventilyator ishlamayapti","why":"电线断开，错误的头部连接或风扇故障.","more":"在某些 BIOS 设置中，风扇在低温时会停止运行 （零 RPM 模式），但必须在充电时启动."},
-   {"t":"距离到TjMax","task":"<p>Dastur «Distance to TjMax» rejimida: Core #0 — 12, Core #1 — 14. TjMax = 100 °C.</p>","predict":{"q":"最热的原子核温度是？","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"Kichik masofa — yuqori harorat: 100 − 12 = 88.","more":"这种模式可能会导致误导，所以请在报告中始终记录实际温度."}]
+  [{"t":"迅速升温","task":"<p>空闲：48 °C。压力测试开始后8–10秒内Package达99 °C，频率跳降。风扇2200 RPM（最高）。</p>","predict":{"q":"最可能的原因？","o":["导热硅脂干涸或散热器底座与处理器接触不良","房间凉爽","处理器性能太强","Windows 更新"],"a":0},"result":"热量无法从核心传到散热器","why":"散热片和风扇在工作（高转速），但温度几秒内就到上限——说明“堵点”在处理器与散热器之间。","more":"如果是散热片积灰，温度则是在几分钟内缓慢“爬升”。"},
+   {"t":"核心温差","task":"<p>负载下Core #0–#2：78–80 °C，Core #3–#5：94–96 °C。</p>","predict":{"q":"检查的是什么？","o":["散热器压力是否均匀（螺丝、按压扣脚）及硅脂铺展","显卡驱动","磁盘状态","显示器线缆"],"a":0},"result":"散热器安装不平","why":"一组核心明显更热——散热器向一侧倾斜或某个固定件松动。","more":"取下散热器查看硅脂印迹：印迹不均说明压力不均。"},
+   {"t":"0 RPM","task":"<p>HWiNFO：CPU fan——0 RPM，空闲时温度也约60 °C，负载下很快到100 °C。</p>","predict":{"q":"首先应做什么？","o":["停止测试，关机并检查风扇及CPU_FAN接线","继续测试","涂导热硅脂","更新BIOS"],"a":0},"result":"风扇没有运转","why":"线缆断开、接错插针或风扇故障。","more":"某些BIOS设置下低温时风扇停转（零转速模式），但负载下必须启动。"},
+   {"t":"Distance to TjMax","task":"<p>程序处于“Distance to TjMax”模式：Core #0 — 12，Core #1 — 14。TjMax = 100 °C。</p>","predict":{"q":"最热核心的温度是多少？","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"距离越小温度越高：100 − 12 = 88。","more":"这种模式容易误导——报告中务必写实际温度。"}]
   </script></div>
 </section>
 
@@ -819,29 +819,29 @@ code{color:var(--accent)}
 
   <h3>任务 3。症状 → 原因</h3>
   <div class="w-match" data-title="将监测迹象与原因匹配"><script type="application/json">
-  [["在上传时 TjMax， RPM 最大","干燥的热水 / 煤层没有触摸"],["温度在几分钟内缓慢上升，最后杀","散热器和过器充满了灰尘"],["CPU 学习 0 RPM","风扇已关闭或未连接"],["原子核之间的温度差超过15°C","画幅不均"],["封闭时热，打开时正常","机身空气流量不足"],["伊德勒的频率也是最大，温度高","背景过程或能量模式  高效率"]]
+  [["负载下几秒内达到TjMax，转速最高","硅脂干涸/散热器底座未贴合"],["温度在几分钟内缓慢上升，最后降频","散热片和防尘网积满灰尘"],["CPU fan 0 RPM","风扇停转或未连接"],["核心间温差超过15 °C","散热器压力不均"],["机箱关闭时过热，打开后正常","机箱风道气流不足"],["空闲时频率也拉满、温度偏高","后台进程或“高性能”电源模式"]]
   </script></div>
 
   <h3>任务 4：压力测试规程顺序</h3>
   <div class="w-order" data-title="正确顺序"><script type="application/json">
-  ["下载室温并关闭重型应用程序","启动Core Temp和HWiNFO （仅用于传感器）","记录 5 分钟的空时间","在 HWiNFO 中重置 Min/Max 并启动日志","进行压力测试，观察10分钟","立即停机 ，如果发生压缩或过高温度","测试结束后，监控冷却速度并停止记录","将结果与标准进行比较，并得出结论"]
+  ["记录室温并关闭大型程序","启动Core Temp和HWiNFO（Sensors-only）","记录5分钟空闲读数","在HWiNFO中清零Min/Max并开启记录","启动压力测试并观察10分钟","出现降频或危险温度时立即停止","结束测试，观察降温速度并停止记录","将结果与标准对照并写出结论"]
   </script></div>
 
   <h3>任务 5：软件设置问题</h3>
   <div class="w-quiz" data-title="Core Temp 与 HWiNFO"><script type="application/json">
-  [{"q":"如何设置HWiNFO只能通过传感器窗口打开？","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"在启动窗口上显示的 Sensors-only符号."},
-   {"q":"在测试之前，HWiNFO会做什么？","o":["将最小/最大/平均值设为零","关闭所有传感器","重新安装应用程序","Ventilyatorni to‘xtatish"],"a":0,"e":"否则，Max列会保留测试前的随机值."},
-   {"q":"在Core Temp中启动日志记录的位置？","o":["选项 → 设置 （启动时允许登录）","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"在设置的通用部分."},
-   {"q":"在Core Temp中，Load表示什么？","o":["Yadro yuklamasi, %","Ventilyator tezligi","Kuchlanish","Kesh hajmi"],"a":0,"e":"每个原子核都能有多忙."},
-   {"q":"你怎么知道HWiNFO有没有被压缩？","o":["在Thermal Throttling行里面 ， Yes （也可以在Maximum列中）","仅限于风扇噪声","在磁盘温度行中","Monitor chastotasidan"],"a":0,"e":"核心/包装热阻力 是 / 不."}]
+  [{"q":"要只打开传感器窗口启动HWiNFO，应勾选什么？","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"启动窗口中的“Sensors-only”复选框。"},
+   {"q":"测试前在HWiNFO中要做什么？","o":["清零Min/Max/Average","关闭所有传感器","重新安装程序","让风扇停转"],"a":0,"e":"否则Max列会保留测试前的偶然数值。"},
+   {"q":"Core Temp在哪里开启日志记录？","o":["Options → Settings (Enable logging on start-up)","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"在设置的General页。"},
+   {"q":"Core Temp的“Load”列显示什么？","o":["核心占用率，%","风扇转速","电压","缓存容量"],"a":0,"e":"每个核心的忙碌程度。"},
+   {"q":"在HWiNFO中如何知道发生过降频？","o":["Thermal Throttling行显示“Yes”（Maximum列也是）","只能凭风扇噪音","看硬盘温度行","看显示器刷新率"],"a":0,"e":"Core/Package Thermal Throttling的Yes/No指标。"}]
   </script></div>
 
   <h3>任务 6：判断正误</h3>
   <div class="w-tf" data-title="散热误区"><script type="application/json">
-  [{"s":"风扇越快旋转，热带就会更好地弥补干燥.","a":false,"e":"问题就在于晶体的边界：不管你多吹热器，热量都不会到达它."},
-   {"s":"清理灰尘通常可以显著降低温度和噪音.","a":true,"e":"散热器的肋骨可以打开，恢复空气流动."},
-   {"s":"笔记本电脑在负载下升高的温度总是故障的标志.","a":false,"e":"Noutbuklar ixcham va issiqroq ishlaydi; asosiy mezon — throttling va vaqt o‘tib yomonlashish."},
-   {"s":"让压力测试无人照顾几个小时是安全的.","a":false,"e":"在实验室中，测试是在有限的时间和持续监督下进行的."}]
+  [{"s":"风扇转得越快，就越能弥补硅脂干涸。","a":false,"e":"问题出在核心与散热器的接触面：散热片吹得再猛，热量也传不过去。"},
+   {"s":"清灰往往能明显降低温度和噪音。","a":true,"e":"散热鳍片畅通，气流恢复。"},
+   {"s":"笔记本负载下温度高一定是故障。","a":false,"e":"笔记本结构紧凑、温度本就偏高；主要看是否降频以及是否随时间恶化。"},
+   {"s":"让压力测试无人看管运行数小时是安全的。","a":false,"e":"实验室中测试须全程看护并限定时间。"}]
   </script></div>
 
   <h3>任务 7：在真实电脑上测量</h3>
@@ -920,11 +920,11 @@ code{color:var(--accent)}
   /* ---------- Termomonitor ---------- */
   // idle: bo‘sh harorat; R: °C/W (issiqlik qarshiligi); tau: s; fanI/fanL: RPM; sp: yadrolar farqi (°C, yuklamada)
   var S=[
-    {n:"软冷却系统",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
-    {n:"散热器充满了灰尘",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
-    {n:"在热带干燥",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
-    {n:"已关闭CPU风扇",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
-    {n:"设置为狭窄 / 空白",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
+    {n:"正常的散热系统",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
+    {n:"散热片积灰",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
+    {n:"硅脂干涸",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
+    {n:"CPU风扇停转",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
+    {n:"散热器装歪/松动",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
   ];
   var TJ=100, AMB=25, PMAX=65, FMAX=3990, FIDLE=1100;
   var tm=document.getElementById('a05-tm');
@@ -935,7 +935,7 @@ code{color:var(--accent)}
     var mystery=false, mIdx=0, mRound=0, mGood=0, mAns=false, order=[];
     var cores=[0,1,2,3,4,5], offs=[0,0.3,0.6,0.15,0.8,0.45];
     for(var i=0;i<6;i++){ ctb.appendChild(el('tr','','<td>Core #'+i+'</td><td></td><td></td><td></td><td></td>')); }
-    var HW=["CPU Package [°C]","Core Max [°C]","核心时钟 （MHz）","处理器的功率[W]","Core Thermal Throttling","在CPU科学中[RPM]"];
+    var HW=["CPU Package [°C]","Core Max [°C]","Core Clocks (avg) [MHz]","CPU Package Power [W]","Core Thermal Throttling","CPU fan [RPM]"];
     HW.forEach(function(h){ hwb.appendChild(el('tr','','<td>'+h+'</td><td></td><td></td><td></td><td></td>')); });
     function resetStats(){ mn={}; mx={}; sum={}; n=0; everThr=false; }
     function setSc(s){ cur=s; T=s.idle; fan=s.fanI; f=FIDLE; P=9; t=0; loadT=0; thr=false; hist=[]; resetStats(); stop(); render(); }
@@ -959,7 +959,7 @@ code{color:var(--accent)}
     }
     function cls(v){ return v>=95?'hot':(v>=85?'warm':''); }
     function render(){
-      tEl.textContent='Vaqt: '+t+' s'+(load?' · yuklama: '+loadT+' s':'');
+      tEl.textContent='时间： '+t+' s'+(load?' · 负载： '+loadT+' s':'');
       fEl.textContent=(f/1000).toFixed(2)+' GHz (x '+(f/99.76).toFixed(1)+')'; pEl.textContent=P.toFixed(1)+' W';
       cores.forEach(function(i){ var v=coreT(i), td=ctb.rows[i].cells; stat('c'+i,v); td[1].textContent=Math.round(v)+'°C'; td[1].className=cls(v); td[2].textContent=Math.round(mn['c'+i])+'°C'; td[3].textContent=Math.round(mx['c'+i])+'°C'; td[4].textContent=(load?(97+Math.round(Math.random()*3)):(2+Math.round(Math.random()*5)))+'%'; });
       var cm=Math.max.apply(null,cores.map(coreT));
@@ -980,13 +980,13 @@ code{color:var(--accent)}
     }
     function start(){ if(timer) return; timer=setInterval(step,250); }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: To‘xtatish'; } else { go.innerHTML=':ik-ijro: 加载负载'; } start(); });
+    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: 停止'; } else { go.innerHTML=':ik-ijro: 加载负载'; } start(); });
     rs.addEventListener('click',function(){ resetStats(); render(); });
     function newRound(){ mAns=false; var k=order[mRound]; setSc(S[k]); mIdx=k; dx.style.display='none'; fb.className='fb a05-fb'; rnd.textContent=(mRound+1)+'-raund / 3'; start(); load=false; go.innerHTML=':ik-ijro: 加载负载'; }
     S.forEach(function(s,i){ var b=el('button','btn sm',s.n); b.type='button'; b.addEventListener('click',function(){ if(mAns) return; mAns=true; var ok=i===mIdx; if(ok) mGood++;
-      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Noto‘g‘ri. Bu — <b>'+S[mIdx].n+'</b>. ')+['温度是正常的，没有压力.','标志：温度缓慢上升，速度达到极限，最后接近极限.','标志：热在机时，TjMax 在秒内，RPM 最大.','标志：0 RPM，热在置状态下.','标志：原子核间的温度差超过15°C.'][mIdx]+(mRound<2?' 点击下一个轮.':' Natija: '+mGood+' / 3.');
-      if(mRound<2){ var nb=el('button','btn sm primary','Keyingi raund →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
-      else { score('a05-tm',mGood,3,'有趣的计算机诊断'); }
+      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: 正确！ ':':ik-xato: 错误。这是<b>'+S[mIdx].n+'</b>. ')+['温度正常，没有降频。','特征：温度缓慢爬升，转速最高，最终接近上限。','特征：空闲时就偏热，负载下几秒内到TjMax，转速最高。','特征：0 RPM，空闲时也很热。','特征：核心间温差超过15 °C。'][mIdx]+(mRound<2?' 请按“下一轮”按钮。':' Natija: '+mGood+' / 3.');
+      if(mRound<2){ var nb=el('button','btn sm primary','下一轮 →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
+      else { score('a05-tm',mGood,3,'神秘电脑诊断'); }
     }); ans.appendChild(b); });
     scSel.addEventListener('change',function(){
       if(scSel.value==='x'){ mystery=true; mRound=0; mGood=0; order=[0,1,2,3,4].sort(function(){return Math.random()-.5;}).slice(0,3); newRound(); }
@@ -999,32 +999,32 @@ code{color:var(--accent)}
   function numq(rootId,Q,id,label){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector('div'), b=w.querySelector('button'), fb=w.querySelector('.fb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a05-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
+      if(d.o){ inp=el('select'); ['——请选择——'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     b.addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var v=x[1].value, ok; if(x[2].o) ok=v===x[2].a; else { var nv=parseFloat(String(v).replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-x[2].a)<=(x[2].tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+x[2].a); });
-      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: Hammasi to‘g‘ri! '+(Q.done||''):':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. To‘g‘ri javoblar — '+wr.join('; ')+'.';
+      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: 全部正确！ '+(Q.done||''):':ik-xato: 正确答案： '+g+' / '+Q.length+'。正确答案—— '+wr.join('; ')+'.';
       score(id,g,Q.length,label); });
   }
   var LQ=[
-    {q:"什么时候首次发现了压缩？",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
-    {q:"Throttling’gacha (00:30–01:30) o‘rtacha chastota, MHz?",a:3990,tol:5},
-    {q:"03:00 dagi chastota maksimaldan necha foiz past? (butun son)",a:19,tol:1},
-    {q:"这扇风机在负载下是如何工作的？",o:["To‘xtagan","接近最大旋转","Umuman o‘zgarmagan","Pasaygan"],a:"接近最大旋转"},
-    {q:"最可能的结论是？",o:["Ventilyator nosoz","热通道堵塞：灰尘和/或干燥的热","Protsessor soxta","Hammasi normal"],a:"热通道堵塞：灰尘和/或干燥的热"}
+    {q:"首次记录到降频是在什么时间？",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
+    {q:"降频前（00:30–01:30）的平均频率（MHz）？",a:3990,tol:5},
+    {q:"03:00的频率比最高值低百分之几？（整数）",a:19,tol:1},
+    {q:"负载下风扇表现如何？",o:["停转了","接近最高转速运转","完全没有变化","Pasaygan"],a:"接近最高转速运转"},
+    {q:"最可能的结论是？",o:["风扇故障","导热路径受阻：积灰和/或硅脂干涸","处理器是假货","一切正常"],a:"导热路径受阻：积灰和/或硅脂干涸"}
   ];
-  LQ.done='Throttling 02:00 da boshlangan; 3990 → 3250 MHz ≈ 19% yo‘qotish. Ventilyator ishlayapti — demak, muammo issiqlik o‘tkazishda.';
-  numq('a05-log',LQ,'a05-log','记录传输分析');
+  LQ.done='02:00开始降频；3990 → 3250 MHz ≈ 损失19%。风扇在转——问题出在导热上。';
+  numq('a05-log',LQ,'a05-log','日志节选分析');
   var BQ=[
-    {q:"在维修前的最大包装温度，°C",a:100,tol:0},
-    {q:"维修后的最大包装温度， °C",a:71,tol:0},
+    {q:"维修前Package最高温度（°C）",a:100,tol:0},
+    {q:"维修后Package最高温度（°C）",a:71,tol:0},
     {q:"温度下降了多少度？",a:29,tol:0},
-    {q:"03:00 dagi chastota necha MHz ga oshdi?",a:740,tol:5},
-    {q:"风扇的转速下降了多少%？ （整数， 2160 → 1450）",a:33,tol:1},
-    {q:"Yakuniy xulosa",o:["恢复了冷却系统：没有压力，TjMax低于29°C","无法修复","需要更换处理器","需要关闭通风机"],a:"恢复了冷却系统：没有压力，TjMax低于29°C"}
+    {q:"03:00 时的频率提高了多少 MHz？",a:740,tol:5},
+    {q:"负载下风扇转速降低了百分之几？（整数，2160 → 1450）",a:33,tol:1},
+    {q:"最终结论",o:["散热系统已恢复：无降频，温度比TjMax低29 °C","维修没有效果","需要更换处理器","应该关掉风扇"],a:"散热系统已恢复：无降频，温度比TjMax低29 °C"}
   ];
-  BQ.done='您的报告证明了这一点：温度为100°C→71°C，频率为3250 MHz→3990 MHz，噪声降低 （RPM约33%）.';
-  numq('a05-boss',BQ,'a05-boss','上司：之前/之后的报道');
+  BQ.done='你的报告有据可依：温度100 → 71 °C，频率3250 → 3990 MHz，噪音降低（转速低约33%）。';
+  numq('a05-boss',BQ,'a05-boss','终极挑战：维修前后对比报告');
 })();
 </script>
 </section>
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是热阻塞？","o":["降低频率和电压以防止引力","Ventilyatorni o‘chirish","清除缓存","Overklok"],"a":0,"e":"当处理器达到TjMax时，它会自行减速."},
-   {"q":"TjMax = 100 °C, Distance to TjMax = 20. Harorat?","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
-   {"q":"一个热带的特征是什么？","o":["在负载时，TjMax在秒内，风扇最大","0 RPM","只有GPU可用","Idle’da 30 °C, yuklamada 65 °C"],"a":0,"e":"热量不会从晶体转移到中."},
-   {"q":"在 HWiNFO 测试前的操作？","o":["设置最小/最大/平均值为零并启动日志","Dasturni yopish","Sensorlarni yashirish","Ventilyatorni to‘xtatish"],"a":0,"e":"纯粹是为了统计和时间证明."},
-   {"q":"原子核之间的17°C差距意味着什么？","o":["设置了不规则的护肤品","Normal holat","Disk nosozligi","RAM yetishmaydi"],"a":0,"e":"一方面，压力低，接触不好."}]
+  [{"q":"什么是thermal throttling？","o":["为防过热而降低频率和电压","关闭风扇","清理缓存","超频"],"a":0,"e":"处理器达到TjMax时自行降速。"},
+   {"q":"TjMax = 100 °C，Distance to TjMax = 20。温度是多少？","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
+   {"q":"哪种现象是硅脂干涸的典型表现？","o":["负载下几秒内到TjMax，风扇全速","0 RPM","只有GPU发热","空闲30 °C，负载65 °C"],"a":0,"e":"热量无法从核心传到散热器——温度陡升。"},
+   {"q":"测试前在HWiNFO中要执行什么操作？","o":["清零Min/Max/Average并开启记录","关闭程序","隐藏传感器","让风扇停转"],"a":0,"e":"为了得到干净的统计数据和按时间的证据。"},
+   {"q":"核心间17 °C的温差说明什么？","o":["散热器安装不平","正常情况","磁盘故障","内存不足"],"a":0,"e":"一侧压力不足——接触不良。"}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“Core Temp 软件与处理器温度监测”</b>（4 学时）。按照你的题号开展研究：测量表、Excel 图表和 1–2 页分析结论。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["O‘z kompyuteringizda idle, brauzer (10 ta vkladka), video va stress-test rejimlarida protsessor haroratini o‘lchang; 4 rejimni solishtiring.",
-   "笔记本电脑：比较电源和电池的温度与频率.",
-   "了解 Windows 的能量模式 （节能，平衡，高效） 对置和负载温度的影响.",
-   "Noutbukni stolda, tagiga tirgak qo‘yib va yumshoq yuzada (qisqa vaqt, kuzatuv ostida) ishlatganda harorat farqini o‘lchang; xulosa.",
-   "同时比较CoreTemp和HWiNFO：是否相同，如果有差异，请说明原因.",
-   "记录30分钟的核心节奏日记 （阅读，视频，游戏），然后在Excel中绘制图表以确定最热的时刻.",
-   "Korpus yon qopqog‘i yopiq va ochiq holatda yuklama ostidagi haroratni solishtiring; korpus havo oqimi haqida xulosa.",
-   "风扇曲线：查看 BIOS 的设置 ，并创建温度RPM 的图表 （不更改设置）.",
-   "在各个处理器的TjMax值 （至少有5种模型） 找出，并编制表格.",
-   "Kompyuter xonasidagi 5 ta kompyuterning idle va qisqa yuklamadagi haroratini solishtiring; eng ko‘p profilaktika talab qiladiganini aniqlang.",
-   "室温的影响：比较早晨和下午 （或有空调和没有空调） 的测量.",
-   "了解Core Temp的过热保护功能：如何设置，何时有用，有哪些危害."]
+  ["在自己电脑上分别测量空闲、浏览器（10个标签页）、视频和压力测试下的处理器温度；比较4种状态。",
+   "笔记本：比较接电源和用电池时负载下的温度与频率。",
+   "研究Windows电源模式（节能、平衡、高性能）对空闲和负载温度的影响。",
+   "测量笔记本放在桌上、垫高和放在柔软表面（短时间、有人看护）时的温度差异；总结。",
+   "同时对比Core Temp和HWiNFO读数：是否一致？若有差异，解释原因。",
+   "记录30分钟Core Temp日志（阅读、视频、游戏），在Excel中画图并找出最热的时段。",
+   "比较机箱侧板关闭和打开时负载下的温度；总结机箱风道情况。",
+   "风扇曲线（fan curve）：查看BIOS设置，列出温度与转速关系表（不修改设置）。",
+   "在厂商网站查找不同处理器的TjMax值（至少5个型号）并列表。",
+   "比较机房5台电脑空闲和短时负载温度；找出最需要保养的一台。",
+   "室温的影响：比较早上与白天（或开空调与不开空调）的测量结果。",
+   "研究Core Temp的Overheat Protection功能：如何设置、何时有用、有何风险——写一份简短指南。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1267,7 +1267,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1281,7 +1281,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1302,7 +1302,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "检查BIOS/UEFI设置并识别启动问题", "lead": "从开机到出现Windows徽标的短短几秒里发生了很多事：POST自检、设备初始化、选择启动设备。今天你将学习进入<b>BIOS/UEFI</b>，检查启动顺序以及XMP/EXPO、Secure Boot和TPM设置，在模拟器中修改它们，并解决诸如“Reboot and Select proper Boot device”之类的启动问题。", "duration": "2 个学时（80 分钟）", "goals": ["解释 BIOS 与 UEFI 的区别、POST 以及启动顺序", "用多种方式（按键、从 Windows、用命令）进入 BIOS/UEFI 设置", "修改启动顺序并使用一次性启动菜单", "检查 XMP/EXPO、Secure Boot、CSM 和 fTPM/PTT 设置并调整到正确状态", "在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果", "根据启动错误信息判断原因并排除故障"], "plan": ["检查BIOS/UEFI设置并识别启动问题"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "laboratoriya", "num": 11, "prog": "ktx", "title": "检查BIOS/UEFI设置并识别启动问题", "lead": "从开机到出现Windows徽标的短短几秒里发生了很多事：POST自检、设备初始化、选择启动设备。今天你将学习进入<b>BIOS/UEFI</b>，检查启动顺序以及XMP/EXPO、Secure Boot和TPM设置，在模拟器中修改它们，并解决诸如“Reboot and Select proper Boot device”之类的启动问题。", "duration": "2课时（80分钟）", "goals": ["解释 BIOS 与 UEFI 的区别、POST 以及启动顺序", "用多种方式（按键、从 Windows、用命令）进入 BIOS/UEFI 设置", "修改启动顺序并使用一次性启动菜单", "检查 XMP/EXPO、Secure Boot、CSM 和 fTPM/PTT 设置并调整到正确状态", "在Windows中（msinfo32、tpm.msc、PowerShell）确认设置结果", "根据启动错误信息判断原因并排除故障"], "plan": ["检查BIOS/UEFI设置并识别启动问题"], "file": "11_BIOS_UEFI_sozlamalarini_tekshirish_va_yuklanish_muammolarini.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"基本输入/输出系统 （BIOS）","d":"固件：当电脑启动时，它检查设备并运行操作系统的安装程序.这是一个古老的16位传统."},
-   {"t":"UEFI","d":"现代的BIOS替代品：图形界面，鼠标，2TB以上的GPT磁盘，安全启动，加载速度快.通常被简称为\"BIOS\"."},
-   {"t":"启动自测 （POST）","d":"自检错误：处理器，内存，显卡.如果有问题，则需要信号 （beep） 代码或主板上的调试灯."},
-   {"t":"在 CMOS / NVRAM 和 CR2032","d":"存储设置的内存. 电池手表CR2032保存了时钟和 （在某些板上） 的设置. 当它坐下来的时候，每次日期都会降低."},
-   {"t":"上载顺序 （boot order）","d":"固件从哪些设备上搜索，并以何种顺序进行.启动菜单允许您在不更改顺序的情况下选择固件."},
-   {"t":"CSM （兼容性支持模块）","d":"在 UEFI 中使用旧的 BIOS 兼容模式 （Legacy）. 如果启动了，则 Secure Boot 不能工作."},
-   {"t":"Secure Boot","d":"仅启动数字签名上传器的 UEFI 保护. 对抗引导式恶意软件 （bootkit）. Windows 11 的一个要求."},
-   {"t":"TPM 2.0 (fTPM / PTT)","d":"存储密钥的安全模块. 在现代处理器中以软件形式： AMD 的 fTPM， Intel 的 PTT. BitLocker 和 Windows 11 都需要它."},
-   {"t":"XMP / EXPO","d":"快速的RAM配置文件 （Intel XMP， AMD EXPO）.如果没有损失，则会使用标准频率."},
-   {"t":"GPT 和 EFI 系统部分 （ESP）","d":"GPT  UEFI 的现代分区表. ESP  FAT32 格式的子分区，它包含加载文件 （例如 Windows 引导管理器）."}
+   {"t":"BIOS（Basic Input/Output System）","d":"主板上的固件（firmware）：开机时检查硬件并启动操作系统引导程序。是旧式的16位传统。"},
+   {"t":"UEFI","d":"BIOS的现代替代品：图形界面、支持鼠标、大于2 TB的GPT硬盘、Secure Boot、启动更快。人们常习惯性地仍称之为“BIOS”。"},
+   {"t":"POST（Power-On Self-Test）","d":"开机自检：处理器、内存、显卡。出错时给出蜂鸣（beep）代码或主板上的debug指示灯。"},
+   {"t":"CMOS / NVRAM与CR2032","d":"保存设置的存储器。CR2032纽扣电池维持时钟和（部分主板的）设置。电池没电后，日期时间每次都会丢失。"},
+   {"t":"启动顺序（Boot order）","d":"固件在哪些设备上、按什么顺序查找引导程序。一次性启动菜单（Boot Menu）可在不改变顺序的情况下进行选择。"},
+   {"t":"CSM（Compatibility Support Module）","d":"UEFI中的“兼容旧BIOS”模式（Legacy）。启用时Secure Boot无法工作。"},
+   {"t":"Secure Boot","d":"只运行带数字签名引导程序的UEFI保护机制。用于防范启动阶段的恶意软件（bootkit）。是Windows 11的要求之一。"},
+   {"t":"TPM 2.0 (fTPM / PTT)","d":"存储加密密钥的安全模块。现代处理器中以固件形式实现：AMD为fTPM，Intel为PTT。BitLocker和Windows 11需要它。"},
+   {"t":"XMP / EXPO","d":"内存的高速配置文件（Intel XMP、AMD EXPO）。不启用时内存以标准（较低）频率运行。"},
+   {"t":"GPT与EFI系统分区（ESP）","d":"GPT是UEFI使用的现代分区表。ESP是FAT32格式的小分区，存放引导文件（如Windows Boot Manager）。"}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <p><b>启动故障快速判断：</b>如果屏幕上连主板厂商的标志都不出现，问题就出在 POST 完成之前（供电、处理器、内存、显卡；查看蜂鸣代码和 debug 指示灯，其含义见主板说明书）。如果标志出现后才报错，问题在启动设备、引导程序或操作系统阶段。</p>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"当CSM已启动时，也可以启用Secure Boot.","a":false,"e":"Secure Boot faqat sof UEFI rejimida ishlaydi; avval CSM o‘chiriladi."},
-   {"s":"如果每次电脑启动时都会把日期倒退到2020年，那么你就需要更换CMOS电池.","a":true,"e":"CR2032 没有保存电池时钟和 （在某些板上） 的设置."},
-   {"s":"启动菜单可以永久地改变启动的顺序.","a":false,"e":"Boot Menu faqat shu safar uchun tanlaydi; doimiy tartib BIOS/UEFI’dagi Boot bo‘limida."},
-   {"s":"如果不启动XMP/EXPO，RAM的运行速度可能会低于护照.","a":true,"e":"Standart (JEDEC) rejimda xotira konservativ chastotada ishlaydi; profil yoqilganda e’lon qilingan tezlikka chiqadi."}]
+  [{"s":"即使开启CSM也能启用Secure Boot。","a":false,"e":"Secure Boot只在纯UEFI模式下工作；须先关闭CSM。"},
+   {"s":"如果每次开机日期都回到2020年，应更换CMOS电池。","a":true,"e":"CR2032电池没电了——时钟和（部分主板的）设置无法保存。"},
+   {"s":"一次性启动菜单（Boot Menu）会永久改变启动顺序。","a":false,"e":"Boot Menu只对本次启动生效；永久顺序在BIOS/UEFI的Boot部分设置。"},
+   {"s":"不启用XMP/EXPO时，内存可能低于标称速度运行。","a":true,"e":"标准（JEDEC）模式下内存以保守频率运行；启用配置文件后达到标称速度。"}]
   </script></div>
 </section>
 
@@ -806,28 +806,28 @@ TpmPresent TpmReady
     var w=document.getElementById('a11-bios'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var SC=[
-      {dev:['Windows 启动管理器 （NVMe SSD）','UEFI： USB 硬盘 （Windows 11 安装器）','UEFI： 网络 （PXE IPv4）'],
+      {dev:['Windows Boot Manager (NVMe SSD)','UEFI: U盘（Windows 11安装盘）','UEFI: Network (PXE IPv4)'],
        init:{date:'2026-11-28',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Disabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['usb','USB 存储器 启动选项 #1',function(s){return s.boot[0]===1;}],
-          ['xmp','XMP/EXPO  Profile 1 （RAM 6000 MT/s） 在线存储',function(s){return s.xmp==='Profile 1';}],
-          ['sb','已启用安全引导 （可使用CSM）',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+       t:[['usb','U盘——Boot Option #1',function(s){return s.boot[0]===1;}],
+          ['xmp','XMP/EXPO——Profile 1（RAM 6000 MT/s）',function(s){return s.xmp==='Profile 1';}],
+          ['sb','Secure Boot——Enabled（需CSM——Disabled）',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
           ['tpm','fTPM/PTT — Enabled (TPM 2.0)',function(s){return s.ftpm==='Enabled';}]]},
-      {dev:['SATA： 新的SSD 1TB （空白）','Windows 启动管理器 （NVMe SSD）','UEFI： 网络 （PXE IPv4）'],
+      {dev:['SATA：新SSD 1 TB（空盘）','Windows Boot Manager (NVMe SSD)','UEFI: Network (PXE IPv4)'],
        init:{date:'2020-01-01',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Enabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['wbm','在Windows启动管理器中，选择# 1',function(s){return s.boot[0]===1;}],
-          ['date','日期修正为当年 （2026年）',function(s){return s.date.slice(0,4)==='2026';}],
-          ['sb','已重新启动安全引导 （CSM  Disabled）',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
-          ['boot','没有错误地启动Windows （正确的启动程序和时间）',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
+       t:[['wbm','Windows Boot Manager——Boot Option #1',function(s){return s.boot[0]===1;}],
+          ['date','日期已校正为当前年份（2026）',function(s){return s.date.slice(0,4)==='2026';}],
+          ['sb','Secure Boot已重新启用（CSM——Disabled）',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+          ['boot','Windows正常启动（引导程序和时间均正确）',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
     ];
-    var HELP={date:'系统日期. 每次CMOS电池耗尽时，它都会返回工厂日期证书和更新给出错误.',
-      xmp:'RAM 速度概况. Disabled 标准频率. Profile 1 在模块中所写的公布速率.',
-      svm:'处理器虚拟化 （AMD SVM / Intel VT-x）.对于虚拟机和WSL2来说是必要的.',
-      ftpm:'Protsessor ichidagi dasturiy TPM 2.0 (AMD fTPM / Intel PTT). Windows 11 va BitLocker uchun.',
-      sata:'SATA 控制器模式. AHCI 是普通计算机的标准. 在已安装的 Windows 中，更改模式可能会导致无法加载.',
-      fast:'快速启动会缩短 POST. 在启动时，BIOS 登录按可能不会出现.',
-      csm:'兼容性支持模块 旧的BIOS模式. 如果启用了，则不会启动安全引导. 在现代Windows中，已禁用.',
-      sb:'只有已签名的下载者才能启动. 要求：CSM  Disabled',
-      b0:'固件也会以这种方式搜索下载程序.如果您将设备移动，它们就会被交换掉.'};
+    var HELP={date:'系统日期。CMOS电池没电时每次回到出厂日期——导致证书和更新报错。',
+      xmp:'内存高速配置。Disabled——标准频率。Profile 1——内存条中记录的标称速度。',
+      svm:'处理器虚拟化（AMD SVM / Intel VT-x）。虚拟机和WSL2需要。',
+      ftpm:'处理器内置的固件TPM 2.0（AMD fTPM / Intel PTT）。用于Windows 11和BitLocker。',
+      sata:'SATA控制器模式。AHCI是普通电脑的标准。对已安装的Windows更改模式可能导致无法启动。',
+      fast:'Fast Boot缩短POST。启用后进入BIOS的按键可能“捕捉不到”——请从Windows进入。',
+      csm:'Compatibility Support Module——旧BIOS模式。Enabled时无法启用Secure Boot。现代Windows应设为Disabled。',
+      sb:'只运行已签名的引导程序。前提：CSM——Disabled。',
+      b0:'固件按此顺序查找引导程序。把设备放到另一位置时两者互换。'};
     var TABS=['Main','Ai Tweaker','Advanced','Boot','Security','Save & Exit'], tab=0, scn=0, st, saved, done={};
     function clone(o){ return JSON.parse(JSON.stringify(o)); }
     function reset(){ var sc=SC[scn]; st=clone(sc.init); saved=clone(sc.init); done={}; tasks(); $('.a11-msg').className='a11-msg'; $('.a11-out').className='a11-out'; render(); }
@@ -836,15 +836,15 @@ TpmPresent TpmReady
     function row(lbl,val,key){ return '<div class="a11-row'+(key?'':' ro')+'"'+(key?' data-h="'+key+'"':'')+'><span>'+lbl+'</span><span class="v">'+val+'</span></div>'; }
     function render(){
       var tb=''; TABS.forEach(function(t,i){ tb+='<button type="button" data-t="'+i+'" class="'+(i===tab?'cur':'')+'">'+t+'</button>'; }); $('.a11-tabs').innerHTML=tb;
-      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS: namuna';
+      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS：示例';
       var h='', dev=SC[scn].dev, mem=saved.xmp==='Profile 1'?'6000':'4800';
-      if(tab===0){ h+=row('BIOS Information','o‘quv modeli')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">Sana</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
-      if(tab===1){ h+=row('目标DRAM频率',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('内存配置文件 （XMP/EXPO）',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU 核心比例','Auto')+row('CPU Core Voltage','Auto (tegmang!)'); }
-      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('SVM 模式 / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
-      if(tab===3){ h+=row('Fast Boot',sel('fast',['Disabled','Enabled']),'fast')+row('CSM (Legacy)',sel('csm',['Disabled','Enabled']),'csm')+'<div class="a11-sub">启动选项优先级</div>';
+      if(tab===0){ h+=row('BIOS Information','教学模型')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">日期</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
+      if(tab===1){ h+=row('Target DRAM Frequency',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('Memory Profile (XMP/EXPO)',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU Core Ratio','Auto')+row('CPU Core Voltage','Auto（请勿改动！）'); }
+      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('SVM Mode / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
+      if(tab===3){ h+=row('Fast Boot',sel('fast',['Disabled','Enabled']),'fast')+row('CSM (Legacy)',sel('csm',['Disabled','Enabled']),'csm')+'<div class="a11-sub">Boot Option Priorities</div>';
         for(var i=0;i<3;i++){ h+='<div class="a11-row" data-h="b0"><span>Boot Option #'+(i+1)+'</span><span class="v"><select data-b="'+i+'">'+dev.map(function(d,j){ return '<option value="'+j+'"'+(st.boot[i]===j?' selected':'')+'>'+d+'</option>'; }).join('')+'</select></span></div>'; } }
-      if(tab===4){ h+=row('Secure Boot State',saved.sb==='Enabled'&&saved.csm==='Disabled'?'Active':'Not Active')+row('Secure Boot',sel('sb',['Disabled','Enabled']),'sb')+row('安全启动模式','Standard')+row('Administrator Password','Not Installed'); }
-      if(tab===5){ h+='<div class="a11-sub">使用下面的按</div>'+row('保存更改并重置','F10')+row('丢弃更改并退出','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">启动重置 （一次性）</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
+      if(tab===4){ h+=row('Secure Boot State',saved.sb==='Enabled'&&saved.csm==='Disabled'?'Active':'Not Active')+row('Secure Boot',sel('sb',['Disabled','Enabled']),'sb')+row('Secure Boot Mode','Standard')+row('Administrator Password','Not Installed'); }
+      if(tab===5){ h+='<div class="a11-sub">请使用下方按钮</div>'+row('Save Changes and Reset','F10')+row('Discard Changes and Exit','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">Boot Override（一次性）</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
       $('.a11-list').innerHTML=h;
     }
     function msg(cls,html){ var m=$('.a11-msg'); m.className='a11-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=html; }
@@ -854,30 +854,30 @@ TpmPresent TpmReady
     $('.a11-list').addEventListener('change',function(e){
       var t=e.target, k=t.getAttribute('data-k'), b=t.getAttribute('data-b');
       if(k){ var v=t.value;
-        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> Avval Boot bo‘limida CSM ni o‘chiring.'); return; }
-        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','启用CSM  自动关闭安全引导.'); }
+        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> 请先在Boot部分关闭CSM。'); return; }
+        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','CSM已启用——Secure Boot自动关闭。'); }
         if(k==='date'&&!v){ return; }
-        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: O‘rnatilgan Windows’da SATA rejimini o‘zgartirish yuklanmaslikka olib kelishi mumkin. Bu topshiriqda kerak emas.');
+        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: 对已安装的Windows更改SATA模式可能导致无法启动。本任务无需更改。');
         render(); return; }
       if(b!==null){ var i=+b, j=+t.value, old=st.boot.indexOf(j); st.boot[old]=st.boot[i]; st.boot[i]=j; render(); }
     });
     $('.a11-ft').addEventListener('click',function(e){ var bt=e.target.closest('button'); if(!bt) return; var a=bt.getAttribute('data-a');
-      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','负载默认： 将脚本恢复到原始状态 （尚未保存）.'); return; }
-      if(a==='esc'){ st=clone(saved); render(); msg('info','已取消更改，保留了此状态.'); return; }
+      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','Load Defaults：已恢复场景初始状态（尚未保存）。'); return; }
+      if(a==='esc'){ st=clone(saved); render(); msg('info','更改已放弃，保留已保存的状态。'); return; }
       saved=clone(st); var dev=SC[scn].dev, first=dev[st.boot[0]], out=[];
       SC[scn].t.forEach(function(t){ if(t[2](saved)) done[t[0]]=true; else delete done[t[0]]; }); tasks();
-      out.push('已保存. 正在重新加载...','POST： 处理器 OK · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' 在MT/s OK · VGA OK','Boot Option #1: '+first);
+      out.push('已保存。正在重启...','POST: CPU OK · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' MT/s OK · VGA OK','Boot Option #1: '+first);
       if(scn===0){
-        if(st.boot[0]===1) out.push('','正在加载Windows设置 （从闪存）...'); else if(st.boot[0]===0) out.push('','已加载Windows （没有启动Flash安装器）.'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','转到下一个设备...');
+        if(st.boot[0]===1) out.push('','正在加载Windows Setup（从U盘）…'); else if(st.boot[0]===0) out.push('','已启动Windows（不是从U盘——安装程序未运行）。'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','转到下一个设备…');
       } else {
-        if(st.boot[0]===0){ out.push('','重启并选择适当的引导设备','在所选的引导设备中插入启动媒体并按一键_'); }
+        if(st.boot[0]===0){ out.push('','Reboot and Select proper Boot device','or Insert Boot Media in selected Boot device and press a key_'); }
         else if(st.boot[0]===2){ out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.'); }
-        else { out.push('','Windows yuklandi.'); if(saved.date.slice(0,4)!=='2026') out.push('警告：系统时间不正确浏览器出现了证书错误，无法更新.'); }
+        else { out.push('','Windows 已启动。'); if(saved.date.slice(0,4)!=='2026') out.push('警告：系统时间错误——浏览器报“证书错误”，更新无法进行。'); }
       }
-      out.push('','msinfo32 → BIOS 模式： UEFI','           安全启动状态： '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'无法找到兼容的 TPM'));
+      out.push('','msinfo32 → BIOS Mode: UEFI','           Secure Boot State: '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'Compatible TPM cannot be found'));
       var o=$('.a11-out'); o.className='a11-out on'; o.textContent=out.join('\n');
       var n=Object.keys(done).length, all=n===SC[scn].t.length;
-      msg(all?'ok':'warn',all?':ik-kubok: Barcha topshiriqlar bajarildi!':'已完成的任务： '+n+' / '+SC[scn].t.length+'. Qolganlarini toping.');
+      msg(all?'ok':'warn',all?':ik-kubok: 全部任务完成！':'已保存。已完成任务： '+n+' / '+SC[scn].t.length+'。请找出其余项。');
       render();
     });
     $('.a11-scn').addEventListener('change',function(){ scn=+this.value; tab=0; reset(); });
@@ -888,10 +888,10 @@ TpmPresent TpmReady
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"在没有CSM的情况下安全启动","task":"<p>在模拟器中，选择安全 → 安全启动 → 已启用.</p>","predict":{"q":"Nima bo‘ladi?","o":["Yoqiladi","拒绝：您必须先删除 CSM","计算机会重启","TPM o‘chadi"],"a":1},"result":"只有当CSM被禁用时才能启动安全引导.","why":"Secure Boot imzolarni tekshirish UEFI mexanizmi; Legacy rejimida bunday tekshiruv yo‘q.","more":"在实体板上，菜单项也可能是灰色的 （不活跃）."},
-   {"t":"首先是空的磁盘","task":"<p>按F10在主机的脚本中不改变任何东西.</p>","predict":{"q":"屏幕上会显示什么？","o":["Windows yuklanadi","重启并选择正确的引导设备...","Secure Boot Violation","BOOTMGR 没有了"],"a":1},"result":"固件无法在空的SSD上找到安装器.","why":"排名第一的设备没有ESP和.efi安装程序，也不是总是自动转换到下一个.","more":"解决方案：首先使用Windows启动管理器."},
-   {"t":"XMP 和 不稳定性","task":"<p>虽然XMP已经启动了，但Windows会偶尔出现蓝屏幕 （BSOD）.</p>","predict":{"q":"Birinchi qadam?","o":["关闭XMP并检查稳定性","重新安装 Windows","Videokartani almashtirish","关闭安全启动"],"a":0},"result":"删除个人资料后，错误消失了.","why":"配置文件是模块制造商的保证，但是处理器内存控制器或主机并不总能稳定地维护它.","more":"Keyin BIOS yangilanishi yoki pastroq profil bilan qayta sinash mumkin; MemTest86 bilan xotirani tekshirish foydali."},
-   {"t":"遗留的 Windows 和 CSM","task":"<p>msinfo32： BIOS 模式 <b>继承权</b>主持人关闭了Windows 11的CSM，然后按F10.</p>","predict":{"q":"Natija?","o":["启动 Windows 正常方式","无法加载Windows 没有磁盘MBR，UEFI启动器","自动启动安全引导","关闭BIOS"],"a":1},"result":"Yuklovchi topilmaydi.","why":"在没有ESP的Windows MBR磁盘上安装了Legacy. 纯UEFI模式无法加载它.","more":"首先要知道 Windows 的 <code>mbr2gpt</code> 需要将磁盘转移到 GPT （备份！）， 然后删除 CSM."}]
+  [{"t":"开启CSM时启用Secure Boot","task":"<p>在模拟器中选择Security → Secure Boot → Enabled，而CSM保持Enabled。</p>","predict":{"q":"会发生什么？","o":["可以启用","被拒绝：须先关闭CSM","计算机会重启","TPM会关闭"],"a":1},"result":"“Secure Boot can only be enabled when CSM is disabled.”","why":"Secure Boot是UEFI的签名校验机制；Legacy模式没有这种校验。","more":"在实际主板上，该菜单项也可能是灰色（不可用）的。"},
+   {"t":"空盘排在第一位","task":"<p>在终极挑战场景中不做任何改动直接按F10。</p>","predict":{"q":"屏幕上会显示什么？","o":["Windows正常启动","Reboot and Select proper Boot device…","Secure Boot Violation","BOOTMGR is missing"],"a":1},"result":"固件在空白SSD上找不到引导程序。","why":"首位设备上没有ESP和.efi引导程序，而且也不一定会自动转到下一个设备。","more":"解决办法是把Windows Boot Manager设为第一项。"},
+   {"t":"XMP与不稳定","task":"<p>启用XMP后，Windows不时蓝屏（BSOD）死机。以前从未出现过。</p>","predict":{"q":"第一步做什么？","o":["关闭XMP并检查稳定性","重新安装 Windows","更换显卡","关闭Secure Boot"],"a":0},"result":"关闭配置文件后错误消失。","why":"配置文件是内存厂商的保证，但处理器的内存控制器或主板未必总能让它稳定运行。","more":"之后可以更新 BIOS 或换用较低的配置文件重新测试；用 MemTest86 检查内存很有帮助。"},
+   {"t":"传统模式的 Windows 与 CSM","task":"<p>msinfo32：BIOS Mode — <b>Legacy</b>。维修员为安装 Windows 11 关闭了 CSM 并按下 F10。</p>","predict":{"q":"结果是什么？","o":["Windows 照常启动","Windows 无法启动——磁盘是 MBR，没有 UEFI 引导程序","Secure Boot 自动生效","BIOS 自动关闭"],"a":1},"result":"找不到引导程序。","why":"以传统模式安装的 Windows 位于没有 ESP 的 MBR 磁盘上。纯 UEFI 模式无法启动它。","more":"应先用 Windows 的 <code>mbr2gpt</code> 工具将磁盘转换为 GPT（先做好备份！），然后再关闭 CSM。"}]
   </script></div>
 </section>
 
@@ -902,25 +902,25 @@ TpmPresent TpmReady
   <div class="card"><h4 style="margin-top:0">1. 模拟器：场景 1</h4><p style="margin:0">在 BIOS/UEFI 模拟器中完成场景 1 的 4 个任务（计数器 <b>4 / 4 ✓</b>）。把下方出现的“msinfo32 / tpm.msc”结果附到报告中。</p></div>
 
   <div class="w-match" data-title="2. 提示信息 ↔ 原因" data-desc="把启动时的提示信息或现象与最可能的原因配对。"><script type="application/json">
-  [["重启并选择适当的引导设备","在上传顺序中没有加载器 设备或磁盘未显示为首位"],["每次返回 2020 年 1 月 1 日","CMOS 电池 （CR2032） 在位"],["Secure Boot Violation","运行未签名的加载程序"],["主卡的 DRAM 调试灯正在点亮","存储模块安装不当或有故障"],["BOOTMGR 没有了","没有在Legacy/MBR模式下活跃的分区上的Windows安装程序"],["没有标志，也没有旋转.","在 POST 阶段的问题：CPU，RAM，GPU或功率"]]
+  [["Reboot and Select proper Boot device","启动顺序中排第一的设备没有引导程序，或检测不到磁盘"],["日期每次都回到 2020 年 1 月 1 日","CMOS 电池（CR2032）没电了"],["Secure Boot Violation","在启用 Secure Boot 的情况下启动未签名的引导程序"],["主板上的 DRAM 调试指示灯亮着","内存条安装不当或已损坏"],["BOOTMGR is missing","在 Legacy/MBR 模式下，活动分区上没有 Windows 引导程序"],["连徽标都不显示，风扇在转","POST 阶段出现问题：CPU、内存、显卡或电源"]]
   </script></div>
 
   <div class="w-order" data-title="3. 从 U 盘一次性启动" data-desc="把在不改动启动顺序的情况下从 U 盘启动的步骤排好顺序。"><script type="application/json">
-  ["将闪存卡连接到后面的 USB 端口","重启计算机","在启动屏幕上按住引导菜单键 （F8/F11/F12/Esc  ，取决于盘）","从列表中选择带有UEFI： ...前的字符串","检查闪存安装或恢复环境是否已加载"]
+  ["将 U 盘插入机箱后面板的 USB 接口","重启计算机","在开机画面按住启动菜单键（F8/F11/F12/Esc——取决于主板）","在列表中选择带“UEFI: …”前缀的 U 盘项","确认 U 盘上的安装程序或恢复环境已经加载"]
   </script></div>
 
   <div class="w-quiz" data-title="4. BIOS/UEFI 问题"><script type="application/json">
-  [{"q":"在Windows中直接重启 UEFI 设置的命令是什么？","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — keyingi yuklanishda firmware interfeysiga kirish."},
-   {"q":"在 PowerShell 中，哪个命令可以显示安全启动状态？","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Administrator sifatida bajariladi; True — yoqilgan."},
-   {"q":"哪个文件系统是 EFI 的 ESP？","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"UEFI spetsifikatsiyasi FAT asosidagi fayl tizimini talab qiladi; amalda FAT32."},
-   {"q":"在AMD平台上的软件叫什么TPM？","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel’da — PTT (Platform Trust Technology); SVM — AMD virtualizatsiyasi."}]
+  [{"q":"在 Windows 中，哪条命令可立即重启进入 UEFI 设置？","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw——下次启动时进入固件界面。"},
+   {"q":"在 PowerShell 中哪条命令可显示 Secure Boot 状态？","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"需以管理员身份运行；True 表示已启用。"},
+   {"q":"EFI 系统分区（ESP）使用哪种文件系统？","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"UEFI 规范要求使用基于 FAT 的文件系统；实际使用 FAT32。"},
+   {"q":"AMD 平台上的软件 TPM 叫什么？","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel 平台上叫 PTT（Platform Trust Technology）；SVM 是 AMD 的虚拟化技术。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. MBR 还是 GPT？" data-desc="输入硬盘容量（单位 GB，1 GB = 10⁹ 字节，整数）。在 512 字节扇区下，MBR 最多支持 2³² × 512 字节。计算这一上限的 GB 数（除以 10⁹ 后向下取整）。如果硬盘不超过该上限，输出“MBR: to‘liq ishlatiladi”，否则输出“MBR: faqat X GB ishlatiladi, Y GB yo‘qoladi”。第二行固定输出“GPT: to‘liq ishlatiladi”。" data-stdin="4000">
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"chegarada"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"处于边界值"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 chegara = 2**32 * 512 // 10**9
@@ -992,11 +992,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在启动 Secure Boot 之前，需要删除哪些设置？","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM — Legacy moslik rejimi; u yoqiq bo‘lsa Secure Boot ishlamaydi."},
-   {"q":"在 UEFI 系统中，Windows 安装程序在哪里？","o":["在 EFI 系统分区 （ESP） 中作为 .","在磁盘的第一个部门","BIOS mikrosxemasida","RAM’da"],"a":0,"e":"Windows Boot Manager — ESP’dagi bootmgfw.efi."},
-   {"q":"如果计算机启动了Fast Boot，Del按无法使用，如何访问 UEFI？","o":["开启Windows → 扩展运行 → UEFI固件设置","Kompyuterni ochib","仅使用CMOS清理","Klaviaturani almashtirib"],"a":0,"e":"或使用 /r /fw /t0 命令."},
-   {"q":"在启动 XMP/EXPO 之后，在 Windows 中检查 RAM 的速度的位置是什么？","o":["任务管理器 →性能 →内存 →速度","Device Manager","Disk Management","Event Viewer"],"a":0,"e":"CPU-Z 存储表也可以 （节拍 × 2）."},
-   {"q":"在新添加空白磁盘后，出现了\"重新启动并选择正确的引导设备\". 最好的做法是？","o":["在 UEFI 中优先使用 Windows 启动管理器","重新安装 Windows","格式化一个新的磁盘","CMOS’ni tozalash"],"a":0,"e":"在Windows环境中， 的加载顺序被打破了."}]
+  [{"q":"启用 Secure Boot 之前必须关闭哪项设置？","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM 是传统兼容模式；开启时 Secure Boot 无法工作。"},
+   {"q":"在 UEFI 系统中，Windows 引导程序位于哪里？","o":["以 .efi 文件形式位于 EFI 系统分区（ESP）中","在磁盘的第一个扇区中","BIOS mikrosxemasida","在内存（RAM）中"],"a":0,"e":"Windows Boot Manager 就是 ESP 中的 bootmgfw.efi。"},
+   {"q":"启用了 Fast Boot 的电脑上 Del 键无效时，如何进入 UEFI？","o":["Windows → 高级启动 → UEFI Firmware Settings","打开机箱","只能通过清除 CMOS","更换键盘"],"a":0,"e":"或者使用命令 shutdown /r /fw /t 0。"},
+   {"q":"启用 XMP/EXPO 后，在 Windows 的哪里查看内存速度？","o":["Task Manager → Performance → Memory → Speed","设备管理器（Device Manager）","Disk Management","Event Viewer"],"a":0,"e":"CPU-Z 的 Memory 选项卡也可以（频率 × 2）。"},
+   {"q":"加装一块新的空硬盘后出现“Reboot and Select proper Boot device”。最正确的做法是什么？","o":["在 UEFI 中将 Windows Boot Manager 设为第一启动项","重新安装 Windows","格式化新硬盘","清除 CMOS"],"a":0,"e":"Windows 还在原处——只是启动顺序乱了。"}]
   </script></div>
 </section>
 
@@ -1018,18 +1018,18 @@ else:
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“BIOS 与 UEFI 技术的发展”</b>（2 学时）。按你编号对应的题目写一篇 2–3 页的分析报告：该技术解决什么问题、如何工作、对维修工程师的实际意义以及检查方法。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["从Legacy BIOS切换到UEFI：原因和主要差异",
-   "MBR 和 GPT 分区表：结构，限制和 mbr2gpt 工具.",
-   "安全启动：密钥等级 （PK， KEK， db，dbx） 和签名检查.",
-   "TPM 2.0: diskret TPM, fTPM va PTT; BitLocker bilan bog‘liqligi.",
-   "什么时候使用CSM模式，以及为什么它在现代计算机中被遗弃.",
-   "POST，信号码和主卡调试灯：用于诊断.",
-   "XMP和EXPO的配置文件：工作原理，稳定性和记忆测试.",
-   "安全更新BIOS/UEFI：方法 （内置UEFI更新器，USB恢复功能） 和风险.",
-   "在 UEFI 启动管理器和 NVRAM 中的加载记录： bcdedit 和 efibootmgr 的例子.",
-   "快速启动和Windows的不同之处",
-   "防范和应对固件级威胁 （如引导软件，rootkit）",
-   "笔记本电脑的 UEFI特性：密码，设备关闭和恢复模式."]
+  ["从传统 BIOS 转向 UEFI：原因与主要区别。",
+   "MBR 与 GPT 分区表：结构、限制及 mbr2gpt 工具。",
+   "Secure Boot：密钥层级（PK、KEK、db、dbx）与签名验证。",
+   "TPM 2.0：独立 TPM、fTPM 与 PTT；与 BitLocker 的关系。",
+   "CSM 模式：何时需要，以及现代电脑为何逐步放弃它。",
+   "POST、蜂鸣代码与主板调试指示灯：在故障诊断中的应用。",
+   "XMP 与 EXPO 配置文件：工作原理、稳定性与内存测试。",
+   "安全更新 BIOS/UEFI：方法（UEFI 内置更新程序、USB 恢复功能）与风险。",
+   "UEFI Boot Manager 与 NVRAM 中的启动项：以 bcdedit 和 efibootmgr 为例。",
+   "Fast Boot 与 Windows“快速启动”（Fast Startup）的区别。",
+   "固件级威胁（bootkit、rootkit）及其防护。",
+   "笔记本电脑的 UEFI 功能：密码、禁用设备、恢复模式。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1226,7 +1226,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1240,7 +1240,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

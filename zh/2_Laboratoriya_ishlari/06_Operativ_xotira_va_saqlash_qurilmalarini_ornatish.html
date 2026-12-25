@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ktx", "title": "安装内存和存储设备", "lead": "“让电脑快一点”是维修店里最常见的订单。答案往往是两项工作：<b>加内存</b>和<b>用SSD替换HDD</b>。今天我们安装DDR4/DDR5和SO-DIMM内存条、2.5″/3.5″硬盘和M.2 SSD，然后在Windows中让新硬盘<b>做好使用准备</b>——初始化、创建分区并格式化。", "duration": "2 个学时（80 分钟）", "goals": ["根据缺口、触点数量和标识区分 DDR3、DDR4、DDR5 和 SO-DIMM 内存", "按正确的插槽和顺序在台式机和笔记本中安装内存", "安装2.5″ SSD、3.5″ HDD（SATA数据线 + SATA电源线）和M.2 SSD", "通过 BIOS/UEFI、Task Manager 和 Disk Management 检查已安装的设备", "在 Disk Management 中以 GPT 初始化新硬盘并创建 NTFS 分区", "计算并解释硬盘“消失”的容量（GB 与 GiB 之差）"], "plan": ["安装内存和存储设备"], "file": "06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "laboratoriya", "num": 6, "prog": "ktx", "title": "安装内存和存储设备", "lead": "“让电脑快一点”是维修店里最常见的订单。答案往往是两项工作：<b>加内存</b>和<b>用SSD替换HDD</b>。今天我们安装DDR4/DDR5和SO-DIMM内存条、2.5″/3.5″硬盘和M.2 SSD，然后在Windows中让新硬盘<b>做好使用准备</b>——初始化、创建分区并格式化。", "duration": "2课时（80分钟）", "goals": ["根据缺口、触点数量和标识区分 DDR3、DDR4、DDR5 和 SO-DIMM 内存", "按正确的插槽和顺序在台式机和笔记本中安装内存", "安装2.5″ SSD、3.5″ HDD（SATA数据线 + SATA电源线）和M.2 SSD", "通过 BIOS/UEFI、Task Manager 和 Disk Management 检查已安装的设备", "在 Disk Management 中以 GPT 初始化新硬盘并创建 NTFS 分区", "计算并解释硬盘“消失”的容量（GB 与 GiB 之差）"], "plan": ["安装内存和存储设备"], "file": "06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"DIMM 和 SO-DIMM","d":"DIMM 桌面电脑模块 （长）. SO-DIMM 笔记本电脑和迷你电脑模块 （短）. 他们不会进入彼此的插槽."},
-   {"t":"Kontaktlar soni","d":"DIMM：DDR3  240，DDR4  288，DDR5  288. SO-DIMM：DDR 3  204，DDR 4  260，DDR 5  262.DDR 4 和DDR 5 的接口数量相同，但切割点不同."},
-   {"t":"Kesik (notch)","d":"模块是连接器列中的一个孔.在每一代的不同位置，不会物理地进入错误类型的插槽."},
-   {"t":"PMIC","d":"在DDR5模块中的电源控制微晶体：该模块本身稳定了电压 （在DDR4中 ，这是主板的任务）."},
-   {"t":"SATA 数据和电源","d":"磁盘通过两个电缆连接： 7-pin 数据电缆 （到主板） 和 15- pin 电源电缆 （从电源）. 两者都有L形的键."},
-   {"t":"M.2 kalitlari","d":"M kaliti — NVMe (PCIe x4) va ba’zi SATA SSD lar; B+M kaliti — odatda SATA M.2 SSD. Slot qo‘llab-quvvatlaydigan protokolni qo‘llanmadan tekshiring."},
-   {"t":"Form-faktor 2280","d":"M.2 o‘lchami: eni 22 mm, uzunligi 80 mm. Boshqalari: 2230, 2242, 22110."},
-   {"t":"启动磁盘","d":"将分区表写入新的磁盘. 如果没有它，磁盘管理器将不会显示该分区表的初始化状态，而浏览器则会完全看不到它."},
-   {"t":"GPT 和 MBR","d":"分区表类型. GPT 现代 （UEFI，磁盘大于 2 TiB，多个分区）. MBR 旧 （Legacy BIOS，高达 2 TiB）."},
-   {"t":"GB 与 GiB","d":"GB = 10⁹ bayt (ishlab chiqaruvchi), GiB = 2³⁰ bayt (Windows hisobi). Shuning uchun 1 TB disk Windows’da ~931 «GB» bo‘lib ko‘rinadi."}
+   {"t":"DIMM与SO-DIMM","d":"DIMM是台式机内存（长）。SO-DIMM是笔记本和迷你电脑内存（短）。两者插不进对方的插槽。"},
+   {"t":"触点数量","d":"DIMM：DDR3——240，DDR4——288，DDR5——288。SO-DIMM：DDR3——204，DDR4——260，DDR5——262。DDR4与DDR5触点数相同，但缺口位置不同。"},
+   {"t":"缺口（notch）","d":"内存条金手指上的缺口。每一代位置不同——类型错误在物理上插不进插槽。"},
+   {"t":"PMIC","d":"DDR5内存条上的电源管理芯片：由内存自己稳压（DDR4时代这是主板的任务）。"},
+   {"t":"SATA数据线与SATA电源线","d":"硬盘用两根线连接：7针数据线（接主板）和15针电源线（接电源）。两者都有“L”形防呆键。"},
+   {"t":"M.2 接口键位","d":"M键——NVMe（PCIe x4）及部分SATA SSD；B+M键——通常是SATA M.2 SSD。请查手册确认插槽支持哪种协议。"},
+   {"t":"2280 规格","d":"M.2尺寸：宽22 mm，长80 mm。其他还有2230、2242、22110。"},
+   {"t":"磁盘初始化（Initialize）","d":"向新磁盘写入分区表。没有它，磁盘在磁盘管理中显示“Not Initialized”，资源管理器中完全看不到。"},
+   {"t":"GPT与MBR","d":"分区表类型。GPT是现代格式（UEFI、大于2 TiB的磁盘、更多分区）。MBR是旧格式（Legacy BIOS、最大2 TiB）。"},
+   {"t":"GB 与 GiB","d":"GB = 10⁹字节（厂商），GiB = 2³⁰字节（Windows算法）。因此1 TB硬盘在Windows中显示约931“GB”。"}
   ]
   </script></div>
 </section>
@@ -702,7 +702,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 6.1 内存各代产品（主要区别）</div>
   <table><thead><tr><th>指标</th><th>DDR3</th><th>DDR4</th><th>DDR5</th></tr></thead><tbody>
     <tr><td>触点数：DIMM / SO-DIMM</td><td>240 / 204</td><td>288 / 260</td><td>288 / 262</td></tr>
-    <tr><td>标准电压</td><td>1.5 V（DDR3L 为 1.35 V）</td><td>1,2 V</td><td>1,1 V</td></tr>
+    <tr><td>标准电压</td><td>1.5 V（DDR3L 为 1.35 V）</td><td>1.2 V</td><td>1.1 V</td></tr>
     <tr><td>电压管理</td><td>在主板上</td><td>在主板上</td><td>在内存条上（PMIC）</td></tr>
     <tr><td>外观区别</td><td>金手指边缘平直</td><td>金手指边缘中部略微凸起</td><td>缺口位置不同，常可看到 PMIC</td></tr>
     <tr><td>兼容性</td><td colspan="3">各代互不兼容：缺口位置不同——内存条插不进其他代次的插槽。主板和处理器只支持其中一代。</td></tr>
@@ -716,10 +716,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>有些笔记本的内存是直接<b>焊接</b>在主板上的（soldered），无法更换；有些留有一个空插槽。升级前请查阅该型号的维修手册或技术规格。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"DDR4和DDR5的DIMM模块具有相同数量的接口，因此它们可以互换.","a":false,"e":"接口数量相同 （288个），但切割点和电力要求不符合其他 DDR5模块的DDR4插槽."},
-   {"s":"为了让SATA磁盘工作，它需要两个电缆：数据和电源.","a":true,"e":"数据传输到主板，电源传输到PSU."},
-   {"s":"如果新安装的SSD没有在Explorer中显示，那么它可能是故障的.","a":false,"e":"磁盘可能还没有启动，也没有分区.请在磁盘管理中查看."},
-   {"s":"如果设置两个不同频率的模块，它们通常会在较低频率运行.","a":true,"e":"存储控制器为所有模块选择一个模式."}]
+  [{"s":"DDR4和DDR5 DIMM内存触点数相同，因此可以互换使用。","a":false,"e":"触点数相同（288），但缺口位置和电气要求不同——DDR5内存插不进DDR4插槽。"},
+   {"s":"SATA硬盘工作需要两根线：数据线和电源线。","a":true,"e":"数据线接主板，电源线接电源。"},
+   {"s":"新装的SSD在资源管理器中看不到，就一定是坏了。","a":false,"e":"多半是磁盘还未初始化、没有分区。请在磁盘管理中检查。"},
+   {"s":"安装两条不同频率的内存时，通常按较慢那条的频率运行。","a":true,"e":"内存控制器为所有内存条选择同一种模式。"}]
   </script></div>
 </section>
 
@@ -793,10 +793,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="预测安装结果"><script type="application/json">
-  [{"t":"两种频率","task":"<p>电脑上有8GB的DDR4-3200. 还安装了另外8GB的DDR4-2666 （B2）.</p>","predict":{"q":"Natija?","o":["Ikkalasi 3200 da","它们通常都在2666 （或更低） 上运行","Kompyuter yonmaydi","只有8GB可见"],"a":1},"result":"总频率 第二","why":"控制器为所有模块选择一个模式，适应最弱的模块.","more":"因此，我们建议在升级时采用与现有模块 （或相同的套件） 相匹配."},
-   {"t":"没有新的SSD","task":"<p>M.2 SSD o‘rnatildi, BIOS uni ko‘rsatadi, Explorer’da esa yangi disk yo‘q.</p>","predict":{"q":"该怎么做？","o":["恢复SSD","在磁盘管理 （GPT） 中运行并创建分区","更新BIOS","Drayverni o‘chirish"],"a":1},"result":"需要准备磁盘","why":"新的磁盘没有分区表和文件系统.  Explorer只显示带字母的分区.","more":"现在 BIOS 表示，这意味着硬件连接是正确的."},
-   {"t":"没有电源线的HDD","task":"<p>只有SATA数据线连接到3.5英寸硬盘.</p>","predict":{"q":"在BIOS中显示磁盘？","o":["是的，只需要数据线","没有 磁盘失电，无法旋转","可以，但很慢","Faqat Windows’da"],"a":1},"result":"Ko‘rinmaydi","why":"SATA ma’lumot kabeli quvvat uzatmaydi; disk elektronikasi va dvigateli PSU dan quvvat oladi.","more":"两个电缆都是强制性的."},
-   {"t":"1 TB = ?","task":"<p>制造商： 1TB （1012字节）. Windows 将容量划分为230表示GB.</p>","predict":{"q":"探索器会显示多少 （大约）？","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"没有体积，只有尺寸不同."}]
+  [{"t":"两种不同频率","task":"<p>电脑原有8 GB DDR4-3200，又加装了8 GB DDR4-2666（插在B2）。</p>","predict":{"q":"结果是什么？","o":["两条都运行在 3200","两条通常都按2666（或更低）运行","电脑不通电","只识别到8 GB"],"a":1},"result":"整体频率以慢者为准","why":"控制器为所有内存条选同一模式——迁就最“弱”的那条。","more":"因此升级时建议购买与现有内存匹配的型号（或同款套装）。"},
+   {"t":"看不到新SSD","task":"<p>装了M.2固态硬盘，BIOS能看到，资源管理器里却没有新盘。</p>","predict":{"q":"该怎么做？","o":["退回SSD","在磁盘管理中初始化（GPT）并新建分区","更新BIOS","卸载驱动"],"a":1},"result":"需要先准备磁盘","why":"新磁盘没有分区表和文件系统——资源管理器只显示分配了盘符的分区。","more":"BIOS能识别，说明硬件连接正确。"},
+   {"t":"没接电源线的机械硬盘","task":"<p>3.5″机械硬盘只接了SATA数据线。</p>","predict":{"q":"BIOS中能看到这块硬盘吗？","o":["能，只接数据线就够了","不能——硬盘没有供电，不会转动","能，但很慢","只能在Windows中看到"],"a":1},"result":"不会出现","why":"SATA数据线不供电；硬盘的电路和电机从电源取电。","more":"两根线缺一不可。"},
+   {"t":"1 TB = ?","task":"<p>厂商标称：1 TB（10¹²字节）。Windows将容量除以2³⁰并显示为“GB”。</p>","predict":{"q":"资源管理器大约显示多少？","o":["1000 GB","931 GB","1024 GB","900 GB"],"a":1},"result":"≈ 931 GB","why":"10¹² / 1 073 741 824 ≈ 931,3.","more":"容量并没有丢失——只是计量单位不同。"}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
 
   <h3>任务 4：笔记本 SO-DIMM 更换顺序</h3>
   <div class="w-order" data-title="正确顺序"><script type="application/json">
-  ["完全关闭笔记本电脑并解开充电器","用塑料打开机开底盖的螺丝","切断电池连接器 （按照服务手册）","移动切换器到侧面，然后将旧模块取出","在3045°的切口上插入新模块，按一下直到扣子开","连接电池并关闭盖子","在任务管理器中记录并检查容量，速度和SODIMM"]
+  ["将笔记本完全关机并拔掉充电器","拧下底盖螺丝，用塑料撬棒打开底盖","断开电池接头（按维修手册操作）","向两侧拨开卡扣，取出旧内存条","对准缺口以30–45°插入新内存条，按下直到卡扣“咔”地扣住","接回电池并装好底盖","开机后在任务管理器中核对容量、速度和SODIMM"]
   </script></div>
 
   <h3>任务 5：2.5″ SSD 安装顺序</h3>
   <div class="w-order" data-title="台式计算机"><script type="application/json">
-  ["关闭电脑，切断网络并戴上安全带","用4个螺丝将SSD固定到2.5\"位 （或适配器插座）","将 SATA 数据线连接到 SSD 和主板上的 SATA 端口","将PSU和SATA电源线连接到SSD","启动计算机并在BIOS中检查磁盘","在Windows中使用磁盘管理创建GPT和NTFS分区"]
+  ["关机、拔掉电源并戴上防静电手环","用4颗螺丝把SSD固定在2.5″硬盘位（或转接托架）上","用SATA数据线连接SSD和主板SATA口","将电源的SATA供电线接到SSD","开机并在BIOS中检查硬盘","在Windows磁盘管理中创建GPT和NTFS分区"]
   </script></div>
 
   <h3>任务 6：接口与用途</h3>
   <div class="w-match" data-title="请匹配"><script type="application/json">
-  [["SATA 7-pin","磁盘数据电缆到主板"],["SATA 15-pin","磁盘电源线从PSU"],["M.2 M kaliti","这是一个NVMe SSD （PCIe x4）"],["M.2 B+M kaliti","Odatda SATA M.2 SSD"],["SO-DIMM 262-pin","笔记本 DDR5 模块"],["有PMIC的DIMM288引脚","桌面计算机 DDR5模块"]]
+  [["SATA 7-pin","硬盘数据线——接主板"],["SATA 15-pin","硬盘电源线——来自电源"],["M.2 M 键","NVMe SSD（PCIe x4）"],["M.2 B+M 键","通常是 SATA M.2 SSD"],["SO-DIMM 262-pin","笔记本DDR5内存条"],["288针DIMM，带PMIC","台式机DDR5内存条"]]
   </script></div>
 
   <h3>任务 7：情境题</h3>
   <div class="w-quiz" data-title="5 个情境"><script type="application/json">
-  [{"q":"在安装新的RAM之后，显示器会在3060秒内变黑，然后正常加载.这是什么？","o":["记忆训练 （第一次调整） 正常","Videokarta kuygan","BIOS buzildi","Disk nosoz"],"a":0,"e":"在DDR4/DDR5系统中，新的配置可能需要更长的初始启动时间."},
-   {"q":"任务管理器：使用了2个插槽中的1个，但安装了两个模块. 为什么？","o":["其中一个模块未安装完毕或有故障","Windows litsenziyasi","Videokarta xotirasi","Disk to‘lgan"],"a":0,"e":"Modulni qayta o‘rnating; muammo qolsa — modulni alohida sinang."},
-   {"q":"对于一个 3 TB 的硬盘，哪些区块表？","o":["GPT","MBR","Farqi yo‘q","FAT32"],"a":0,"e":"MBR 不能完全使用大于 2 TiB 的容量."},
-   {"q":"磁盘管理有两个未分配的磁盘： 0 （C：存在） 和 1 （新）. 要格式化哪一个？","o":["仅检查新的磁盘1型号和大小","Disk 0","Ikkalasi","Hech biri"],"a":0,"e":"系统磁盘和数据磁盘是不可访问的."},
-   {"q":"笔记本电脑的插槽里没有DDR4 SO-DIMM，旧模块是DDR5 SO-DIMM. 你会怎么办？","o":["购买 DDR5 SO-DIMM","强按一下","Kesikni egovlash","Slotni kesish"],"a":0,"e":"代子不匹配，切割位置不同."}]
+  [{"q":"装上新内存后，显示器黑屏30–60秒，随后一切正常启动。这是什么？","o":["内存“训练”（首次自适应）——正常","显卡烧毁","BIOS 损坏","磁盘故障"],"a":0,"e":"DDR4/DDR5系统在更换配置后首次启动可能耗时更长。"},
+   {"q":"任务管理器显示“Slots used: 1 of 2”，但装了两条内存。原因是？","o":["有一条内存没插到位或已损坏","Windows 许可证","显存","磁盘已满"],"a":0,"e":"重新插拔内存；若问题依旧，单独测试该内存条。"},
+   {"q":"3 TB机械硬盘应使用哪种分区表？","o":["GPT","MBR","没有区别","FAT32"],"a":0,"e":"MBR无法完整利用超过2 TiB的容量。"},
+   {"q":"磁盘管理中有两块带“Unallocated”的磁盘：Disk 0（含C:）和Disk 1（新盘）。应格式化哪一块？","o":["只格式化新的Disk 1，并核对型号和容量","Disk 0","两者","以上都不是"],"a":0,"e":"系统盘和数据盘不可触碰。"},
+   {"q":"DDR4 SO-DIMM插不进笔记本插槽，旧内存是DDR5 SO-DIMM。怎么办？","o":["购买DDR5 SO-DIMM","用力按压","把缺口锉大","切改插槽"],"a":0,"e":"代次不兼容——缺口位置不同。"}]
   </script></div>
 
   <h3>任务 8：实物实验台操作</h3>
@@ -916,27 +916,27 @@ code{color:var(--accent)}
       if(M.pmic) gm.appendChild(sv('rect',{x:x0+M.len/2-14,y:52,width:28,height:14,rx:2,fill:'#F59E0B'}));
       gm.appendChild(sv('rect',{x:x0+4,y:70,width:M.len-8,height:10,fill:'#FACC15'}));
       var kx=x0+M.len*M.k; gm.appendChild(sv('rect',{x:kx-4,y:68,width:8,height:14,fill:'#0B1020'}));
-      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='Modul: '+M.n+(M.pmic?' (PMIC — sariq)':''); gm.appendChild(t);
+      var t=sv('text',{x:260,y:10,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t.textContent='模块： '+M.n+(M.pmic?' （PMIC——黄色）':''); gm.appendChild(t);
       var sx0=(520-S.len)/2; gs.appendChild(sv('rect',{x:sx0-8,y:96,width:S.len+16,height:34,rx:4,fill:'#1F2937',stroke:'#9CA3AF'}));
       gs.appendChild(sv('rect',{x:sx0,y:100,width:S.len,height:10,fill:'#374151'}));
       var bx=sx0+S.len*S.k; gs.appendChild(sv('rect',{x:bx-3,y:96,width:6,height:16,fill:'#F87171'}));
-      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' (bo‘rtiq — qizil)'; gs.appendChild(t2);
+      var t2=sv('text',{x:260,y:146,'text-anchor':'middle','font-family':'Fira Code,monospace','font-size':'10',fill:'#E5E7EB'}); t2.textContent='Slot: '+S.n+' （凸起为红色）'; gs.appendChild(t2);
       var same=ss.value===ms.value, sizeOk=(S.len===M.len);
-      ver.innerHTML=same?':ik-ok: Mos keladi: kesik bo‘rtiq ustiga tushadi, uzunlik bir xil. Ikkala chetidan bosing — qulflar yopiladi.':(!sizeOk?':ik-xato: Mos emas: uzunligi boshqa ('+(M.len>S.len?'在 DIMM 笔记本电脑槽中':'在SO-DIMM桌面机槽中')+' to‘g‘ri kelmaydi).':':ik-xato: Mos emas: kesik bo‘rtiqqa to‘g‘ri kelmaydi — boshqa avlod. Kuch ishlatmang!');
+      ver.innerHTML=same?':ik-ok: 匹配：缺口正对凸起，长度一致。按住两端下压——卡扣闭合。':(!sizeOk?':ik-xato: 不匹配：长度不同（'+(M.len>S.len?'DIMM插进笔记本插槽':'SO-DIMM插进台式机插槽')+' 无法适配）。':':ik-xato: 不匹配：缺口对不上凸起——代次不同。切勿用力！');
     }
     ss.addEventListener('change',draw); ms.addEventListener('change',draw); draw();
     var FQ=[
-      {q:"DDR5 DIMM → 带有 DDR4 插槽的主盘",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"带有 DDR4 SO-DIMM 的笔记本电脑",o:["Mos","Mos emas"],a:"Mos"},
-      {q:"DDR3 DIMM → DDR4 插槽",o:["Mos","Mos emas"],a:"Mos emas"},
-      {q:"DDR5 SO-DIMM 的联系人数",o:["204","260","262","288"],a:"262"},
-      {q:"电压控制模块 （PMIC） 是在哪个世代？",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
-      {q:"DDR4 标准电压",o:["1,5 V","1,35 V","1,2 V","1,1 V"],a:"1,2 V"}
+      {q:"DDR5 DIMM → DDR4插槽主板",o:["Mos","不兼容"],a:"不兼容"},
+      {q:"DDR4 SO-DIMM → DDR4 SO-DIMM插槽笔记本",o:["Mos","不兼容"],a:"Mos"},
+      {q:"DDR3 DIMM → DDR4插槽",o:["Mos","不兼容"],a:"不兼容"},
+      {q:"DDR5 SO-DIMM的触点数",o:["204","260","262","288"],a:"262"},
+      {q:"哪一代内存把电源管理（PMIC）做在内存条上？",o:["DDR3","DDR4","DDR5"],a:"DDR5"},
+      {q:"DDR4标准电压",o:["1,5 V","1,35 V","1.2 V","1.1 V"],a:"1.2 V"}
     ];
     var fq=fit.querySelector('.a06-qs'), ffb=fit.querySelector('.a06-ffb'), fr=[];
-    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
+    FQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); ['——请选择——'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); fq.appendChild(r); fr.push([r,s,d]); });
     fit.querySelector('.a06-fchk').addEventListener('click',function(){ var g=0; fr.forEach(function(x){ var ok=x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: Hammasi to‘g‘ri!':':ik-xato: To‘g‘ri: '+g+' / '+FQ.length+'. 6.1-jadvalga qarang.'; score('a06-fit',g,FQ.length,'Xotira mosligi'); });
+      ffb.className='fb a06-ffb show '+(g===FQ.length?'ok':'no'); ffb.innerHTML=g===FQ.length?':ik-ok: 全部正确！':':ik-xato: 正确答案： '+g+' / '+FQ.length+'。见表 6.1。'; score('a06-fit',g,FQ.length,'内存兼容性'); });
   }
   /* ---------- Disk Management simulyatori ---------- */
   var dm=document.getElementById('a06-dm');
@@ -944,13 +944,13 @@ code{color:var(--accent)}
     var vol=dm.querySelector('.a06-vol'), dk=dm.querySelector('.a06-disks'), menu=dm.querySelector('.a06-menu'), log=dm.querySelector('.a06-log'), dst=dm.querySelector('.a06-dst');
     var st, err;
     function reset(){ st={init:null,vol:false,letter:null,fs:null,label:''}; err=0; render(); log.innerHTML='请选择磁盘。'; menu.className='a06-menu'; }
-    function upd(){ dst.textContent='Xatolar: '+err; }
+    function upd(){ dst.textContent='错误： '+err; }
     function bad(m){ err++; upd(); log.innerHTML=':ik-xato: '+m; }
     function render(){
-      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'Yangi tom')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         健康 （基本数据分区）':'');
+      vol.textContent='Volume        Layout  Type   File System  Status\n(C:)          Simple  Basic  NTFS         Healthy (Boot, Page File, Basic Data Partition)\n(Disk 0 part.) Simple  Basic               Healthy (EFI System Partition)'+(st.vol?'\n'+(st.label||'新建卷')+' ('+st.letter+':)  Simple  Basic  '+st.fs+'         Healthy (Basic Data Partition)':'');
       dk.innerHTML='';
-      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>磁盘为 0</b><br>没有Base<br>476，92 GB 的<br>在线</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB 的<br>EFI</div><div class="a06-pt" data-d="0c"><b>（C：） 没有</b><br>476.82 GB NTFS 文件格式<br>健康 （Boot）</div></div>');
-      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'Yangi tom')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
+      var d0=el('div','a06-disk','<div class="a06-dl" data-d="0"><b>Disk 0</b><br>Basic<br>476,92 GB<br>Online</div><div class="a06-parts"><div class="a06-pt sys" data-d="0p">100 MB<br>EFI</div><div class="a06-pt" data-d="0c"><b>(C:)</b><br>476,82 GB NTFS<br>Healthy (Boot)</div></div>');
+      var d1=el('div','a06-disk','<div class="a06-dl" data-d="1"><b>Disk 1</b><br>'+(st.init?'Basic':'Unknown')+'<br>931,51 GB<br>'+(st.init?'Online':'Not Initialized')+'</div><div class="a06-parts">'+(st.vol?'<div class="a06-pt" data-d="1v"><b>'+(st.label||'新建卷')+' ('+st.letter+':)</b><br>931,51 GB '+st.fs+'<br>Healthy</div>':'<div class="a06-pt un" data-d="1u">931,51 GB<br>Unallocated</div>')+'</div>');
       dk.appendChild(d0); dk.appendChild(d1);
       [].forEach.call(dk.querySelectorAll('[data-d]'),function(x){ x.addEventListener('click',function(){ open(x.dataset.d); }); });
       upd();
@@ -958,37 +958,37 @@ code{color:var(--accent)}
     function btn(t,f){ var b=el('button','',t); b.type='button'; b.addEventListener('click',f); menu.appendChild(b); return b; }
     function open(d){
       menu.innerHTML=''; menu.className='a06-menu on';
-      if(d[0]==='0'){ menu.appendChild(el('div','','<b>磁盘为 0</b> 系统磁盘 （C：）')); btn('Format…',function(){ bad('这就是 <b>系统磁盘</b> （C：，启动）. 格式化它会删除Windows和所有的数据！ 新磁盘 1 （931.51 GB，未初始化） 磁盘.'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('无法删除系统分区，而且很危险.请使用磁盘1.'); menu.className='a06-menu'; }); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+      if(d[0]==='0'){ menu.appendChild(el('div','','<b>Disk 0</b>——系统盘（C:）')); btn('Format…',function(){ bad('这是<b>系统盘</b>（C:，Boot）。格式化会删除Windows和全部数据！新盘是Disk 1（931.51 GB，Not Initialized）。'); menu.className='a06-menu'; }); btn('Delete Volume…',function(){ bad('删除系统分区不可行且危险。请操作Disk 1。'); menu.className='a06-menu'; }); btn('取消',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1'){
         menu.appendChild(el('div','','<b>Disk 1</b>'));
-        if(!st.init){ var lb=el('label','','Bo‘limlar jadvali: '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
-          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: Disk MBR bilan ishga tushirildi. 1 TB uchun ishlaydi, lekin zamonaviy UEFI tizimlarda <b>GPT</b> tavsiya etiladi (bu xato hisoblanadi). «↻ Qaytadan» bilan GPT ni sinang.'; err++; } else log.innerHTML=':ik-ok: Disk 1 GPT bilan ishga tushirildi: endi «Basic, Online». Keyingi qadam — «Unallocated» maydonida yangi tom.'; menu.className='a06-menu'; render(); }); }
+        if(!st.init){ var lb=el('label','','分区表： '); var s=el('select'); ['GPT (GUID Partition Table)','MBR (Master Boot Record)'].forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); lb.appendChild(s); menu.appendChild(lb);
+          btn('Initialize Disk',function(){ st.init=s.value.slice(0,3); if(st.init==='MBR'){ log.innerHTML=':ik-ogoh: 磁盘以MBR初始化。1 TB可以用，但现代UEFI系统建议用<b>GPT</b>（此项计为错误）。点“↻ 重新开始”试试GPT。'; err++; } else log.innerHTML=':ik-ok: Disk 1已用GPT初始化：现在是“Basic, Online”。下一步——在“Unallocated”区域新建卷。'; menu.className='a06-menu'; render(); }); }
         else btn('Properties',function(){ log.innerHTML='Disk 1: Basic, '+st.init+', 931,51 GB.'; menu.className='a06-menu'; });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('取消',function(){ menu.className='a06-menu'; }); return; }
       if(d==='1u'){
         menu.appendChild(el('div','','<b>Unallocated, 931,51 GB</b>'));
         btn('New Simple Volume…',function(){
-          if(!st.init){ bad('磁盘尚未启动 先按一下"磁盘1"， <b>启动磁盘</b> 让我们来看一下.'); menu.className='a06-menu'; return; }
-          menu.innerHTML='<div><b>新简单卷向导</b></div>';
-          var a=el('label','','Hajm (MB): '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
-          var b=el('label','','Harf: '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
-          var c=el('label','','Fayl tizimi: '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
-          var e=el('label','','Nom: '); var nm=el('input'); nm.value='Malumotlar'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
-          var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' 执行一个快速格式')); menu.appendChild(f);
+          if(!st.init){ bad('磁盘尚未初始化——先点击Disk 1名称并执行<b>Initialize Disk</b>。'); menu.className='a06-menu'; return; }
+          menu.innerHTML='<div><b>New Simple Volume Wizard</b></div>';
+          var a=el('label','','容量（MB）： '); var sz=el('input'); sz.value='953852'; sz.size=8; a.appendChild(sz); menu.appendChild(a);
+          var b=el('label','','盘符： '); var lt=el('select'); ['C','D','E','F'].forEach(function(o){ var op=el('option'); op.textContent=o; lt.appendChild(op); }); lt.value='D'; b.appendChild(lt); menu.appendChild(b);
+          var c=el('label','','文件系统： '); var fs=el('select'); ['NTFS','FAT32','exFAT'].forEach(function(o){ var op=el('option'); op.textContent=o; fs.appendChild(op); }); c.appendChild(fs); menu.appendChild(c);
+          var e=el('label','','Nom: '); var nm=el('input'); nm.value='数据'; nm.size=10; e.appendChild(nm); menu.appendChild(e);
+          var f=el('label',''); var q=el('input'); q.type='checkbox'; q.checked=true; f.appendChild(q); f.appendChild(document.createTextNode(' Perform a quick format')); menu.appendChild(f);
           menu.appendChild(el('br'));
           btn('Finish',function(){
-            if(lt.value==='C'){ bad('C：在字母系统部分中，请选择空的其他字符.'); return; }
-            if(fs.value==='FAT32'){ bad('FAT32 无法存储超过 4 GB 的单个文件，并且 Windows 磁盘管理不会为大于 32 GB 的磁盘提供它.对于内部磁盘 <b>NTFS</b>.'); return; }
-            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT — fleshka va tashqi disklar uchun qulay, lekin ichki Windows diskida ruxsatlar va jurnal yo‘q. NTFS tanlang.'; err++; upd(); return; }
-            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: Diskning bir qismi «Unallocated» qolardi. Mijoz bitta to‘liq bo‘lim so‘ragan — maksimal hajmni qoldiring.'; err++; upd(); return; }
+            if(lt.value==='C'){ bad('盘符C:已被系统分区占用——请选其他盘符。'); return; }
+            if(fs.value==='FAT32'){ bad('FAT32无法存放超过4 GB的单个文件，Windows磁盘管理也不为超过32 GB的卷提供该格式。内置硬盘请用<b>NTFS</b>。'); return; }
+            if(fs.value==='exFAT'){ log.innerHTML=':ik-ogoh: exFAT适合U盘和移动硬盘，但用于Windows内置盘缺少权限和日志功能。请选NTFS。'; err++; upd(); return; }
+            var v=parseInt(sz.value,10); if(!(v>=950000)){ log.innerHTML=':ik-ogoh: 这样会有部分空间留作“Unallocated”。客户要求一个完整分区——请保留最大容量。'; err++; upd(); return; }
             st.vol=true; st.letter=lt.value; st.fs=fs.value; st.label=nm.value; render(); menu.className='a06-menu';
-            log.innerHTML=':ik-kubok: Tayyor! ('+st.letter+':) NTFS, 931,51 GB — Explorer’da ko‘rinadi. Xatolar: <b>'+err+'</b>.'+(q.checked?'':' (To‘liq formatlash uzoq davom etardi; yangi SSD uchun tezkor formatlash yetarli.)');
+            log.innerHTML=':ik-kubok: 完成！（'+st.letter+':) NTFS，931.51 GB——资源管理器中可见。错误数：<b>'+err+'</b>.'+(q.checked?'':' （完全格式化耗时很长；新SSD快速格式化即可。）');
             score('a06-dm',Math.max(0,4-err),4,'磁盘管理模拟器');
           });
-          btn('Bekor qilish',function(){ menu.className='a06-menu'; });
+          btn('取消',function(){ menu.className='a06-menu'; });
         });
-        btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
-      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b> — tayyor tom')); btn('Bekor qilish',function(){ menu.className='a06-menu'; }); return; }
+        btn('取消',function(){ menu.className='a06-menu'; }); return; }
+      if(d==='1v'){ menu.appendChild(el('div','','<b>('+st.letter+':)</b>——卷已就绪')); btn('取消',function(){ menu.className='a06-menu'; }); return; }
       if(d==='0p'||d==='0c'){ open('0'); }
     }
     dm.querySelector('.a06-drst').addEventListener('click',reset); reset();
@@ -996,28 +996,28 @@ code{color:var(--accent)}
   /* ---------- GiB kalkulyatori ---------- */
   var gw=document.getElementById('a06-gib');
   if(gw){
-    var GQ=[{q:"在Windows中480GB的SSD是多少？ （精确度为1位）",a:447.0,tol:0.15},{q:"在Windows中，2TB硬盘有多少GB？ （整数）",a:1863,tol:1},{q:"在Windows中看到238.47GB的SSD，根据厂商有多少GB？ （整数）",a:256,tol:1},{q:"一个TB的磁盘中看上去有多少% 缺失？ （1位）",a:6.9,tol:0.15}];
+    var GQ=[{q:"480 GB的SSD在Windows中是多少“GB”？（保留1位小数）",a:447.0,tol:0.15},{q:"2 TB机械硬盘在Windows中是多少“GB”？（整数）",a:1863,tol:1},{q:"某SSD在Windows中显示238.47 GB。按厂商算法是多少GB？（整数）",a:256,tol:1},{q:"1 TB硬盘看起来“少了”百分之几？（保留1位）",a:6.9,tol:0.15}];
     var gq=gw.querySelector('.a06-gq'), gfb=gw.querySelector('.a06-gfb'), gr=[];
-    gq.appendChild(el('p','','Formula: <code>GiB = bayt / 1 073 741 824</code>, ishlab chiqaruvchi <code>GB = 10⁹ bayt</code>. Ya’ni GiB ≈ GB × 0,9313.'));
+    gq.appendChild(el('p','','公式：<code>GiB = 字节 / 1 073 741 824</code>，厂商<code>GB = 10⁹字节</code>。即GiB ≈ GB × 0.9313。'));
     GQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); gq.appendChild(r); gr.push([r,inp,d]); });
     gw.querySelector('.a06-gchk').addEventListener('click',function(){ var g=0; gr.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: To‘g‘ri! 480 GB → 447,0; 2 TB → 1862,6; 256 GB → 238,4; farq ≈ 6,9%.':':ik-xato: To‘g‘ri: '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB 与 GiB'); });
+      gfb.className='fb a06-gfb show '+(g===GQ.length?'ok':'no'); gfb.innerHTML=g===GQ.length?':ik-ok: 正确！480 GB → 447.0；2 TB → 1862.6；256 GB → 238.4；差距 ≈ 6.9%。':':ik-xato: 正确答案： '+g+' / '+GQ.length+'. GB × 10⁹ / 2³⁰ = GiB.'; score('a06-gib',g,GQ.length,'GB 与 GiB'); });
   }
   /* ---------- Boss ---------- */
   var BQ=[
-    {q:"你会买什么样的存储器？",o:["8 GB DDR4-3200 CL16 （与现有的相同）","8 GB DDR5-5600","8 GB DDR4-2666","8 GB DDR4 SO-DIMM 3200 没有"],a:0,e:"保持相同的类型和参数双模式和3200."},
-    {q:"这个新模块在哪个插槽里？",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","用# 2替换"],a:0,e:"在模块A2中，对是B2."},
-    {q:"哪一个SSD是系统磁盘？",o:["M.2 NVMe 2280 (PCIe 3.0 yoki 4.0)","M.2 SATA (B+M) SSD","2,5″ SATA SSD","Ikkinchi HDD"],a:0,e:"Slot faqat NVMe — SATA M.2 tanilmaydi; NVMe eng tez. Gen4 SSD ham ishlaydi, faqat Gen3 tezligida."},
-    {q:"在新磁盘上设置分区表？",o:["GPT","MBR"],a:0,e:"对于UEFI系统和现代磁盘."},
-    {q:"什么是强制性的下班检查？",o:["CPU-Z: Channel # Dual, DRAM Frequency ≈ 1600 MHz; BIOS va Disk Management’da SSD","只有在电脑启动时显示","只有Windows更新","仅对硬盘进行格式化"],a:0,e:"通过测量结果来验证服务规则."}
+    {q:"你会买哪条内存？",o:["8 GB DDR4-3200 CL16（与现有相同）","8 GB DDR5-5600","8 GB DDR4-2666","8 GB DDR4 SO-DIMM 3200"],a:0,e:"类型和参数相同——保持双通道和3200。"},
+    {q:"新内存插哪个插槽？",o:["Slot #4 (B2)","Slot #1 (A1)","Slot #3 (B1)","与Slot #2对调"],a:0,e:"现有内存在A2——配对插槽是B2。"},
+    {q:"系统盘选哪种SSD？",o:["M.2 NVMe 2280（PCIe 3.0或4.0）","M.2 SATA (B+M) SSD","2,5″ SATA SSD","第二块 HDD"],a:0,e:"该插槽仅支持NVMe——SATA M.2识别不到；NVMe最快。Gen4 SSD也能用，只是按Gen3速度。"},
+    {q:"新磁盘用什么分区表？",o:["GPT","MBR"],a:0,e:"适用于UEFI系统和现代磁盘。"},
+    {q:"完工后哪项检查是必须的？",o:["CPU-Z：Channel # Dual、DRAM Frequency ≈ 1600 MHz；BIOS和磁盘管理中能见到SSD","只看电脑能否开机","只做Windows更新","只格式化机械硬盘"],a:0,e:"用测量来确认结果——这是维修服务的规矩。"}
   ];
   var bw=document.getElementById('a06-boss');
   if(bw){
     var bq=bw.querySelector('.a06-bq'), bfb=bw.querySelector('.a06-bfb'), br=[];
-    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='— tanlang —'; op0.value=''; s.appendChild(op0);
+    BQ.forEach(function(d,i){ var r=el('div','a06-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var s=el('select'); s.setAttribute('aria-label',d.q); var op0=el('option'); op0.textContent='——请选择——'; op0.value=''; s.appendChild(op0);
       d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; s.appendChild(op); }); r.appendChild(s); bq.appendChild(r); br.push([r,s,d]); });
     bw.querySelector('.a06-bchk').addEventListener('click',function(){ var g=0, m=[]; br.forEach(function(x,i){ var ok=x[1].value!==''&&+x[1].value===x[2].a; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else m.push((i+1)+') '+x[2].o[x[2].a]+' — '+x[2].e); });
-      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: Loyiha mukammal: 16 GB Dual, NVMe tizim diski, eski HDD — arxiv. Mijoz kompyuteri soniyalarda yuklanadi.':':ik-xato: To‘g‘ri: '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'管理员：升级项目'); });
+      bfb.className='fb a06-bfb show '+(g===BQ.length?'ok':'no'); bfb.innerHTML=g===BQ.length?':ik-kubok: 方案完美：16 GB双通道、NVMe系统盘、旧机械硬盘作归档。客户电脑几秒即可启动。':':ik-xato: 正确答案： '+g+' / '+BQ.length+'.<br>'+m.join('<br>'); score('a06-boss',g,BQ.length,'终极挑战：升级方案'); });
   }
 })();
 </script>
@@ -1026,11 +1026,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"笔记本电脑的存储模块叫什么？","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"小概要 DIMM 是一个简短的模块."},
-   {"q":"您需要连接多少个 SATA 磁盘？","o":["两个：数据和电源","1 ta","3 ta","Kabelsiz"],"a":0,"e":"7 个引脚的数据+15 个引脚的功率."},
-   {"q":"在新的磁盘管理中，Not Initialized. 第一个动作？","o":["启动磁盘 （GPT）","Format","Delete Volume","改变驱动字母"],"a":0,"e":"首先是章节表，然后是天花板."},
-   {"q":"两个模块的推插槽 （多板）？","o":["A2 va B2","A1 va A2","B1 va B2","Istalgan ikkitasi"],"a":0,"e":"在多个频道上的双模式."},
-   {"q":"在 Windows 中，大约 2 TB 的磁盘容量是多少？","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
+  [{"q":"笔记本内存条叫什么？","o":["SO-DIMM","DIMM","M.2","SATA"],"a":0,"e":"Small Outline DIMM——短款内存条。"},
+   {"q":"SATA硬盘要接几根线？","o":["2根：数据线和电源线","1 ta","3 ta","无需线缆"],"a":0,"e":"7针数据 + 15针电源。"},
+   {"q":"新磁盘在磁盘管理中显示“Not Initialized”。第一步做什么？","o":["Initialize Disk (GPT)","格式","Delete Volume","Change Drive Letter"],"a":0,"e":"先建分区表，再建卷。"},
+   {"q":"两条内存的推荐插槽（多数主板）？","o":["A2 和 B2","A1 和 A2","B1 和 B2","任意两个"],"a":0,"e":"分处不同通道——即双通道。"},
+   {"q":"2 TB硬盘在Windows中大约显示多少？","o":["≈ 1863 GB","2000 GB","2048 GB","1500 GB"],"a":0,"e":"2·10¹² / 2³⁰ ≈ 1862,6."}]
   </script></div>
 </section>
 
@@ -1053,18 +1053,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“内存类型：DDR3、DDR4 和 DDR5”</b>（2 学时）和<b>“M.2 接口与 NVMe 技术”</b>（2 学时）。按照你的题号准备 3–4 页分析报告、对比表和实践部分。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["DDR3，DDR4，DDR5：电压，频率，连接器，切断，PMIC 比较表和相容性结论.",
-   "Noutbuklarda xotira: SO-DIMM, kavsharlangan (soldered) xotira, LPDDR — upgrade imkoniyatlari; 3 ta noutbuk modeli misolida.",
-   "XMP和EXPO的配置文件：是什么，如何启动，风险和稳定性检查方法.",
-   "Xotira kanallari: Single, Dual, Quad; to‘g‘ri slotlarni tanlash, aralash hajmli modullar (flex rejim — ishlab chiqaruvchi hujjatlari asosida).",
-   "M.2 form-faktorlari va kalitlari (B, M, B+M; 2230, 2242, 2280): qaysi qurilmalarda qaysi biri ishlatiladi.",
-   "NVMe protokoli: AHCI bilan farqi, navbatlar (queues), kechikish; nima uchun SSD lar uchun yaratilgan.",
-   "PCIe 3.0, 4.0 va 5.0 NVMe SSD lar: o‘tkazuvchanlik chegaralari, qizish va radiator zarurati.",
-   "SATA SSD 和 NVMe SSD：实际使用的差异 （加载，文件拷贝）  在您自己的计算机上测量 （随意的测试程序）.",
-   "Noutbukka ikkinchi disk qo‘shish: M.2 slot, 2,5″ joy yoki optik diskovod o‘rniga adapter — variantlar tahlili.",
-   "磁盘管理和diskpart：指导创建新磁盘，更改字母，扩展分区的命令 （仅在测试磁盘上！）.",
-   "从HDD迁移到SSD （克隆）：准备，风险，GPT/UEFI问题 阶段性计划.",
-   "记忆缺陷：如何检查其特征 （BSOD，结），使用 MemTest86 和 Windows Memory Diagnostic."]
+  ["DDR3、DDR4、DDR5：电压、频率、触点、缺口、PMIC——对比表及兼容性结论。",
+   "笔记本内存：SO-DIMM、板载（soldered）内存、LPDDR——升级可能性；以3款笔记本为例。",
+   "XMP和EXPO配置文件：是什么、如何启用、风险及稳定性检测方法。",
+   "内存通道：单通道、双通道、四通道；正确选择插槽；混合容量内存（flex模式——以厂商文档为依据）。",
+   "M.2外形规格和键位（B、M、B+M；2230、2242、2280）：各用于哪些设备。",
+   "NVMe协议：与AHCI的区别、队列（queues）、延迟；为什么专为SSD而设计。",
+   "PCIe 3.0、4.0、5.0 NVMe SSD：带宽上限、发热及散热片需求。",
+   "SATA SSD与NVMe SSD：实际使用差异（启动、复制文件）——在自己电脑上测量（任选测试软件）。",
+   "给笔记本加第二块硬盘：M.2插槽、2.5″硬盘位或光驱位转接架——方案分析。",
+   "磁盘管理与diskpart：准备新磁盘、更改盘符、扩展分区——附命令的操作指南（仅限测试盘！）。",
+   "把系统从机械硬盘迁移到SSD（克隆）：准备、风险、GPT/UEFI问题——分步方案。",
+   "内存故障：现象（蓝屏、死机），用MemTest86和Windows内存诊断工具的检测步骤。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1262,7 +1262,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1276,7 +1276,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1285,7 +1285,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1297,7 +1297,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1408,7 +1408,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

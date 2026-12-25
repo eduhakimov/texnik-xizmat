@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "laboratoriya", "num": 7, "prog": "ktx", "title": "诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）", "lead": "硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的<b>S.M.A.R.T.</b>系统一直在统计错误、工作时数和剩余寿命。今天我们用<b>CrystalDiskInfo</b>读取HDD、SATA SSD和NVMe硬盘的健康状况，换算原始（raw）值，并为每块硬盘做出正确决定：继续观察、更换线缆，还是<b>立即备份</b>。", "duration": "2 个学时（80 分钟）", "goals": ["从官方网站安装 CrystalDiskInfo，读取硬盘列表、健康状态（Health Status）和主要字段", "说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义", "分析 HDD 的重要属性（05、C5、C6、C7、09）和 NVMe 指标（Percentage Used、Available Spare、Media Errors）", "把十六进制（HEX）raw 值换算为十进制（DEC），并计算寿命（TBW）使用百分比", "区分硬盘问题与线缆/连接问题（CRC 错误、Transfer Mode）", "根据诊断结果制定安全的行动方案（备份、更换、观察）"], "plan": ["诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）"], "file": "07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "laboratoriya", "num": 7, "prog": "ktx", "title": "诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）", "lead": "硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的<b>S.M.A.R.T.</b>系统一直在统计错误、工作时数和剩余寿命。今天我们用<b>CrystalDiskInfo</b>读取HDD、SATA SSD和NVMe硬盘的健康状况，换算原始（raw）值，并为每块硬盘做出正确决定：继续观察、更换线缆，还是<b>立即备份</b>。", "duration": "2课时（80分钟）", "goals": ["从官方网站安装 CrystalDiskInfo，读取硬盘列表、健康状态（Health Status）和主要字段", "说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义", "分析 HDD 的重要属性（05、C5、C6、C7、09）和 NVMe 指标（Percentage Used、Available Spare、Media Errors）", "把十六进制（HEX）raw 值换算为十进制（DEC），并计算寿命（TBW）使用百分比", "区分硬盘问题与线缆/连接问题（CRC 错误、Transfer Mode）", "根据诊断结果制定安全的行动方案（备份、更换、观察）"], "plan": ["诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）"], "file": "07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"S.M.A.R.T.","d":"磁盘内部的自我监测系统会计算错误，运行时间，温度和资源等属性."},
-   {"t":"Atribut ID","d":"Har bir S.M.A.R.T. ko‘rsatkichining raqami (odatda o‘n oltilik): 05 — qayta tayinlangan sektorlar, 09 — ish soatlari, C7 — CRC xatolar va h.k."},
-   {"t":"目前 / 最差 / 门","d":"正常化值 （通常低于100或200）：当前，最差和极限. 当前 ≤ Threshold 属性 失败."},
-   {"t":"Raw Values","d":"Hisoblagichning xom qiymati (masalan, sektorlar soni yoki soatlar). CrystalDiskInfo ularni odatda HEX da ko‘rsatadi; DEC ga o‘tkazish mumkin."},
-   {"t":"Reallocated Sectors (05)","d":"由于故障而被移动到备份区域的部门数. 如果大于0且不断增长，则 HDD 正在被破坏."},
-   {"t":"目前未完成的部门 （C5）","d":"没有阅读过的可疑部门，等待重新分配. 这是数据丢失风险最明显的迹象之一."},
-   {"t":"超DMA CRC错误数 （C7）","d":"磁盘和控制器之间的传输故障.通常不是磁盘的问题，而是电缆，连接器或端口问题."},
-   {"t":"使用百分比 （NVMe）","d":"据SSD厂商估计的资源消耗率，%.CrystalDiskInfo计算了健康百分比：3%消耗 → 97%."},
-   {"t":"TBW","d":"编写的Terabytes 是制造商保证的总体写入量.写入量/TBW 资源消耗."},
-   {"t":"Health Status","d":"CrystalDiskInfo bahosi: Good (ko‘k), Caution (sariq), Bad (qizil), Unknown (kulrang — S.M.A.R.T. o‘qilmadi)."}
+   {"t":"S.M.A.R.T.","d":"硬盘内置的自我监测系统：持续统计错误、通电时间、温度、寿命等指标（属性）。"},
+   {"t":"属性 ID","d":"每个S.M.A.R.T.属性的编号（通常为十六进制）：05——重映射扇区，09——通电小时，C7——CRC错误等。"},
+   {"t":"Current / Worst / Threshold","d":"归一化数值（多从100或200向下递减）：当前值、最差值和阈值。Current ≤ Threshold表示该属性“不合格”。"},
+   {"t":"原始值（Raw Values）","d":"计数器的原始值（如扇区数或小时数）。CrystalDiskInfo通常以HEX显示，可切换为DEC。"},
+   {"t":"重映射扇区（Reallocated Sectors，05）","d":"因损坏而转移到备用区的扇区数。若大于0且持续增长，说明机械硬盘正在劣化。"},
+   {"t":"Current Pending Sectors (C5)","d":"读取失败、等待重映射的“可疑”扇区。这是数据丢失风险最明确的信号之一。"},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"硬盘与控制器之间的传输错误。通常不是硬盘问题，而是线缆、接头或端口的问题。"},
+   {"t":"Percentage Used (NVMe)","d":"按厂商估算的SSD寿命已消耗比例（%）。CrystalDiskInfo据此计算“Health”百分比：已用3% → 97%。"},
+   {"t":"TBW","d":"Terabytes Written——厂商质保的总写入量。已写入量 / TBW即寿命消耗。"},
+   {"t":"健康状态（Health Status）","d":"CrystalDiskInfo评级：Good（蓝）、Caution（黄）、Bad（红）、Unknown（灰——无法读取S.M.A.R.T.）。"}
   ]
   </script></div>
 </section>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">CrystalDiskInfo 的评级是怎么得出的？</span><p>简单地说：只要某个属性的归一化值达到阈值（Threshold），就是 <b>Bad</b>；如果出现重映射、待处理或无法纠正的扇区（raw &gt; 0），或 SSD 剩余寿命很少，就是 <b>Caution</b>。警告阈值可以在软件设置中修改。要注意：<b>Good</b> 并不意味着“永远能用”；S.M.A.R.T. 无法预见所有故障（例如电路突然烧毁）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果UltraDMA CRC错误很常见，首先要检查SATA电缆和端口.","a":true,"e":"C7 传输错误：通常是电缆，连接器或端口造成的，而不是磁盘."},
-   {"s":"原始值是0000000000A8 ，这就是8个部门.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
-   {"s":"NVMe’da Percentage Used = 3% bo‘lsa, CrystalDiskInfo «Good (97 %)» ko‘rsatadi.","a":true,"e":"Health foizi = 100 − Percentage Used."},
-   {"s":"处于\"好\"状态的磁盘永远不会突然故障.","a":false,"e":"S.M.A.R.T. barcha nosozliklarni oldindan ko‘rmaydi — shuning uchun muntazam zaxira kerak."}]
+  [{"s":"UltraDMA CRC错误增多时，应首先检查SATA线缆和接口。","a":true,"e":"C7是传输错误：通常怪线缆、接头或端口，而非盘片。"},
+   {"s":"原始值0000000000A8表示8个扇区。","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
+   {"s":"NVMe硬盘Percentage Used = 3%时，CrystalDiskInfo显示“Good (97 %)”。","a":true,"e":"Health 百分比 = 100 − Percentage Used。"},
+   {"s":"状态为“Good”的硬盘绝不会突然损坏。","a":false,"e":"S.M.A.R.T.无法预见所有故障——因此需要定期备份。"}]
   </script></div>
 </section>
 
@@ -783,10 +783,10 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="解读 S.M.A.R.T."><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 va har kuni o‘smoqda. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Birinchi harakat?","o":["立即更换磁盘","换一个 SATA 电缆并连接到另一个端口","Diskni formatlash","什么都不做"],"a":1},"result":"替换电缆/端口","why":"Sektorlar sog‘lom; xatolar uzatish yo‘lida. Rejimning SATA/300 ga tushishi ham ulanish sifati past ekanini ko‘rsatadi.","more":"C7计数器不会回归零，它应该在换后不再增长."},
-   {"t":"Kutilayotgan sektorlar","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Ichida buxgalteriya bazasi.</p>","predict":{"q":"To‘g‘ri tartib?","o":["首先 chkdsk /r，然后备份","首先备份 （从重要文件开始），然后更换","Defragmentatsiya","将磁盘放入冰箱"],"a":1},"result":"先备份","why":"Disk yemirilmoqda; uzoq testlar uni tezroq ishdan chiqarishi mumkin. Avval eng muhim ma’lumot ko‘chiriladi.","more":"Keyin — yangi disk va ma’lumotlarni tiklash; eski disk ishlatilmaydi."},
-   {"t":"NVMe resursi","task":"<p>总主机写入： 18 432 GB 生产者TBW： 600 TB.</p>","predict":{"q":"估计TBW的资源使用了多少？","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18,4 TB; 18,4 / 600 ≈ 0,031 → 3%. Bu Percentage Used bilan mos.","more":"百分比使用率是根据制造商的算法计算，大致相当于TBW."},
-   {"t":"Unknown holat","task":"<p>外部USB磁盘盒中的硬盘：CrystalDiskInfo显示的是\"未知\"，或者无法查看磁盘.</p>","predict":{"q":"最可能的原因？","o":["磁盘可能故障","USB ko‘prigi S.M.A.R.T. so‘rovlarini o‘tkazmayapti","Windows litsenziyasi","温度过低"],"a":1},"result":"在USB-SATA桥上设置","why":"Ba’zi USB qutilari S.M.A.R.T. buyruqlarini uzatmaydi.","more":"您可以通过临时连接到 SATA 端口来检查磁盘."}]
+  [{"t":"CRC 错误","task":"<p>机械硬盘：Health——Good。C7（UltraDMA CRC）原始值：1 543且每天增长。05、C5、C6为0。Transfer Mode：SATA/300 | SATA/600。</p>","predict":{"q":"首先应做什么？","o":["立即更换硬盘","更换SATA线并换一个接口","格式化磁盘","什么都不做"],"a":1},"result":"更换线缆/接口","why":"扇区是健康的；错误出在传输链路上。速率降到SATA/300也说明连接质量差。","more":"C7计数器不会归零——更换后应不再增长。"},
+   {"t":"待映射扇区","task":"<p>HDD：Caution。05 = 168，C5 = 8，C6 = 0。里面存有会计数据库。</p>","predict":{"q":"正确的顺序是？","o":["先chkdsk /r，再备份","先备份（从重要文件开始），再更换","碎片整理","把硬盘放进冰箱冷冻"],"a":1},"result":"先备份","why":"硬盘正在劣化；长时间测试可能加速报废。应先转移最重要的数据。","more":"然后换新盘并恢复数据；旧盘不再使用。"},
+   {"t":"NVMe 寿命","task":"<p>NVMe：Health——Good (97 %)。Total Host Writes：18 432 GB。厂商TBW：600 TB。</p>","predict":{"q":"TBW寿命大约消耗了多少？","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18.4 TB；18.4 / 600 ≈ 0.031 → 3%。与Percentage Used一致。","more":"Percentage Used按厂商算法计算，大致与TBW比例相符。"},
+   {"t":"Unknown 状态","task":"<p>USB硬盘盒中的机械硬盘：CrystalDiskInfo显示“Unknown”或根本看不到硬盘。</p>","predict":{"q":"最可能的原因？","o":["硬盘肯定坏了","USB桥接芯片未转发S.M.A.R.T.请求","Windows 许可证","温度太低"],"a":1},"result":"USB-SATA桥接芯片的限制","why":"有些USB硬盘盒不传递S.M.A.R.T.命令。","more":"可暂时将硬盘接到SATA口进行检查。"}]
   </script></div>
 </section>
 
@@ -809,21 +809,21 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
 
   <h3>任务 4：属性及其含义</h3>
   <div class="w-match" data-title="请匹配"><script type="application/json">
-  [["05 真实配置的字段数","转移到储备区的部门"],["C5 当前待定部门数","尚未阅读的等待部门"],["C7 UltraDMA CRC 错误数量","电缆或端口传输错误"],["09 Power-On Hours","磁盘运行时间"],["使用百分比 （NVMe）","资源使用率"],["不安全关机 （NVMe）","突发停电次数"]]
+  [["05 Reallocated Sectors Count","已转移到备用区的扇区"],["C5 Current Pending Sector Count","读取失败、待处理的扇区"],["C7 UltraDMA CRC Error Count","线缆或接口的传输错误"],["09 Power-On Hours","硬盘已工作小时数"],["Percentage Used (NVMe)","寿命已消耗百分比"],["Unsafe Shutdowns (NVMe)","突然断电次数"]]
   </script></div>
 
   <h3>任务 5：诊断流程</h3>
   <div class="w-order" data-title="正确顺序"><script type="application/json">
-  ["查询客户端的特征 （缓慢，噪音，错误） 并检测磁盘列表","在 CrystalDiskInfo 中查看每个磁盘的健康状态和温度","将原始值传输到DEC并对05，C5，C6，C7 （或NVMe域） 进行分析","Caution/ 如果不好，立即备份重要数据","区分线缆/端口问题 （C7，传输模式） 和磁盘问题","通过 PowerShell 或开发人员的工具验证结果","向客户书面提交结论和行动计划"]
+  ["向客户询问现象（卡顿、异响、错误）并列出硬盘清单","在CrystalDiskInfo中查看每块硬盘的Health Status和温度","将原始值切换为DEC，分析05、C5、C6、C7（或NVMe字段）","若为Caution/Bad，立即备份重要数据","区分线缆/接口问题（C7、Transfer Mode）与硬盘问题","用PowerShell或厂商工具确认结果","向客户提交书面结论和处理方案"]
   </script></div>
 
   <h3>任务 6：情境题</h3>
   <div class="w-quiz" data-title="5 个情境"><script type="application/json">
-  [{"q":"硬盘发出音，窗户也在固化.第一动作？","o":["关闭计算机 ，并将数据置于专家或谨慎备份中","Defragmentatsiya","设置chkdsk / r为几个小时","Diskni silkitish"],"a":0,"e":"机械故障符号是，每一分钟的工作都会让剩余的数据处于危险之中."},
-   {"q":"在CrystalDiskInfo中将原始值转换为小数点的位置？","o":["函数 → 高级特征 → 原始值 → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"标准格式是16 [HEX]."},
-   {"q":"Transfer Mode «SATA/300 | SATA/600». Ma’nosi?","o":["磁盘支持SATA III，但现在是以SATA II速度连接","Disk nosoz","Disk NVMe","Hammasi ideal"],"a":0,"e":"Joriy | maksimal. Kabel, port yoki kontroller rejimini tekshiring."},
-   {"q":"你会做些什么？","o":["备份数据并计划更换","继续使用格式化","关闭 TRIM","Hech narsa"],"a":0,"e":"资源几乎用尽，写错和突然只读模式的可能性会增加."},
-   {"q":"为什么新的硬盘驱动器也没有0的启动时间？","o":["在工厂测试期间工作","已使用的磁盘一定是骗局","CrystalDiskInfo xato","Harorat tufayli"],"a":0,"e":"Bir necha soat — normal; yuzlab-minglab soat esa «yangi» emasligini bildiradi."}]
+  [{"q":"机械硬盘发出有规律的“咔嗒”声，Windows卡死。第一步做什么？","o":["关机；若数据贵重，找专业人员或小心备份","碎片整理","运行chkdsk /r数小时","摇晃硬盘"],"a":0,"e":"这是机械故障征兆——每多运转一分钟，剩余数据就多一分危险。"},
+   {"q":"CrystalDiskInfo中在哪里把原始值改为十进制？","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"默认显示为16 [HEX]。"},
+   {"q":"Transfer Mode显示“SATA/300 | SATA/600”。是什么意思？","o":["硬盘支持SATA III，但目前以SATA II速度连接","磁盘故障","Disk NVMe","一切理想"],"a":0,"e":"当前值 | 最大值。请检查线缆、接口或控制器模式。"},
+   {"q":"SSD：Health——Caution (8 %)。怎么办？","o":["备份数据并尽快安排更换","格式化后继续使用","关闭TRIM","什么都没有"],"a":0,"e":"寿命几乎耗尽——出现写入错误和突然变为“只读”的概率上升。"},
+   {"q":"为什么新机械硬盘的Power On Hours也可能不是0？","o":["出厂测试时运行过","硬盘被用过——肯定是欺诈","CrystalDiskInfo 错误","由于温度"],"a":0,"e":"几小时属正常；几百上千小时说明并非“全新”。"}]
   </script></div>
 
   <h3>任务 7：在真实电脑上操作</h3>
@@ -901,20 +901,20 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
   var COL={Good:'#2563EB',Caution:'#D97706',Bad:'#DC2626',Unknown:'#6B7280'};
   // [ID, nom, current, worst, threshold, raw(dec), holat]
   var DK=[
-    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"1TB 的 NVMe SSD （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
-     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","可用的备用门",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","数据单位阅读",42003900,"× 512 000 bayt"],["07","Data Units Written",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","错误信息日志条目数",0,""]]},
-    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB （阅读模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
-     a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","预期的电量损失数",100,100,0,61],["E7","固态硬盘生命",8,8,5,8],["F1","总主机写入 （GB）",100,100,0,181400],["F2","总主机读数 （GB）",100,100,0,64120]]},
-    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"硬盘 1TB 7200 RPM （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
-     a:[["01","阅读错误率",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
-    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"硬盘 2TB 5400 RPM （学习模型）",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
-     a:[["01","阅读错误率",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
+    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1TB（教学模拟）",fw:"（模拟界面）",sn:"（已隐藏）",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
+     nv:1,a:[["01","Critical Warning",0,"0——无警告"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Spare Threshold",10,"%"],["05","Percentage Used",3,"%——已消耗寿命"],["06","Data Units Read",42003900,"× 512,000 字节"],["07","Data Units Written",36000000,"× 512,000 字节 ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","Number of Error Information Log Entries",0,""]]},
+    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB（教学模拟）",fw:"（模拟界面）",sn:"（已隐藏）",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
+     a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","Unexpected Power Loss Count",100,100,0,61],["E7","SSD Life Left",8,8,5,8],["F1","Total Host Writes (GB)",100,100,0,181400],["F2","Total Host Reads (GB)",100,100,0,64120]]},
+    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1TB 7200 RPM（教学模拟）",fw:"（模拟界面）",sn:"（已隐藏）",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
+    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2TB 5400 RPM（教学模拟）",fw:"（模拟界面）",sn:"（已隐藏）",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
   ];
   var cdi=document.getElementById('a07-cdi');
   if(cdi){
     var dec=false, cur=0;
-    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo （一个学习模型）</span><span>— ▢ ✕</span>'));
-    var mn=el('div','a07-menu','<span>文件：</span><span>编辑</span><span>函数</span><span>主题：</span><span>磁盘：</span><span>帮助：</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
+    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo（教学模拟）</span><span>— ▢ ✕</span>'));
+    var mn=el('div','a07-menu','<span>File</span><span>Edit</span><span>Function</span><span>Theme</span><span>Disk</span><span>Help</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
     var bar=el('div','a07-dbar'); w.appendChild(bar); var body=el('div'); w.appendChild(body); cdi.appendChild(w);
     DK.forEach(function(d,i){ var b=el('button','a07-db','<i style="background:'+COL[d.h]+'"></i>'+d.h+'<br>'+d.t+' °C<br>'+d.l); b.type='button'; b.setAttribute('aria-label',d.b+' '+d.h); b.addEventListener('click',function(){ cur=i; show(); }); bar.appendChild(b); });
     function rv(n){ return dec?String(n):hex(n); }
@@ -925,10 +925,10 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
       var hd=el('div','a07-hd');
       var left=el('div',''); left.appendChild(el('div','a07-hs','<small>Health Status</small><b>'+d.h+'</b>'+(d.p?'<small>'+d.p+'</small>':'')).cloneNode(true)); left.firstChild.style.background=COL[d.h];
       var tp=el('div','a07-tp','<small style="display:block;font-size:11px">Temperature</small>'+d.t+' °C'); left.appendChild(tp); hd.appendChild(left);
-      var kv=el('div','a07-kv'); [["Model",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["在Power On Count中",d.pc],["Power On Hours",d.ph],["总主机阅读",d.hr],["总主机写入",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
+      var kv=el('div','a07-kv'); [["模型",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["Power On Count",d.pc],["Power On Hours",d.ph],["Total Host Reads",d.hr],["Total Host Writes",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
       var tw=el('div','a07-tw'), tb=el('table','a07-at');
-      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>属性Name</th><th>原始值</th><th>标记 （模型）</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
-      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>属性Name</th><th>目前的</th><th>最糟糕的</th><th>值限值 （T）</th><th>原始值</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
+      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Raw Values</th><th>说明（模拟）</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
+      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Current</th><th>Worst</th><th>Threshold</th><th>Raw Values</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
       tw.appendChild(tb); body.appendChild(tw);
     }
     rb.addEventListener('click',function(){ dec=!dec; rb.textContent=dec?'Raw: 10 [DEC]':'Raw: 16 [HEX]'; show(); });
@@ -937,54 +937,54 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
   function qset(rootId,boxSel,btnSel,fbSel,Q,id,label,okMsg){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector(boxSel), fb=w.querySelector(fbSel), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a07-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— tanlang —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
+      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='——请选择——'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
       else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     w.querySelector(btnSel).addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var d=x[2], v=x[1].value, ok;
       if(d.o) ok=v!==''&&+v===d.a; else { var nv=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-d.a)<=(d.tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+(d.o?d.o[d.a]:d.a)+(d.e?' ('+d.e+')':'')); });
-      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
+      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: 正确答案： '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
   }
   qset('a07-q','.a07-qs','.a07-chk','.a07-fb',[
-    {q:"C： （NVMe） 的情况和百分比？",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
-    {q:"C： 盘子运行了多少小时？",a:3120,tol:0},
-    {q:"E： （HDD 1TB） 实际配置的部门是多少？",a:168,tol:0,e:"HEX 0000000000A8"},
-    {q:"E： 磁盘中等待的 （C5） 的部门数？",a:8,tol:0},
-    {q:"哪个磁盘有连接 （电缆/端口） 的问题？",o:["F: (HDD 2TB) — C7 = 1543 va SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
-    {q:"D： （SATA SSD） 为什么要使用Caution？",o:["几乎没有资源 （SSD Life Left 8%）","Harorat yuqori","CRC xatolari","磁盘不是NVMe"],a:0},
-    {q:"D： 磁盘存储量是多少 （TB，整数）？",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
-    {q:"最迫切的事情？",o:["立即备份磁盘数据","F: diskini almashtirish","C: diskini formatlash","D： 驱动器去碎片"],a:0}
-  ],'a07-q','CrystalDiskInfo maketi','很棒！你读得对了这四张磁盘.');
+    {q:"C:（NVMe）的状态和百分比是多少？",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
+    {q:"C:盘已运行多少小时？",a:3120,tol:0},
+    {q:"E:（HDD 1TB）Reallocated Sectors原始值（DEC）是多少？",a:168,tol:0,e:"HEX 0000000000A8"},
+    {q:"E:盘上待映射（C5）扇区数是多少？",a:8,tol:0},
+    {q:"哪块硬盘存在连接（线缆/接口）问题？",o:["F:（HDD 2TB）——C7 = 1543且为SATA/300","E: (HDD 1TB)","C:（NVMe）","D: (SATA SSD)"],a:0},
+    {q:"D:（SATA SSD）为什么是Caution？",o:["寿命几乎耗尽（SSD Life Left 8%）","温度过高","CRC 错误","硬盘不是NVMe"],a:0},
+    {q:"D:盘累计写入多少（TB，整数）？",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
+    {q:"最紧急的事是什么？",o:["立即备份E:盘数据","更换F:盘","格式化 C: 盘","对D:盘做碎片整理"],a:0}
+  ],'a07-q','CrystalDiskInfo 模拟界面','太棒了！四块硬盘你都“读”对了。');
   qset('a07-hex','.a07-hq','.a07-hchk','.a07-hfb',[
-    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC （这是CRC错误的次数）",a:1544},{q:"000000009537 → DEC (soatlar)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120小时是多少天的连续工作？ （整数）",a:130,tol:0}
-  ],'a07-hex','HEX → DEC','Hammasi to‘g‘ri! Eslatma: har bir HEX xona 16 ning darajasi: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
+    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC（这是CRC错误数）",a:1544},{q:"000000009537 → DEC（小时）",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120小时相当于连续运行多少天？（整数）",a:130,tol:0}
+  ],'a07-hex','HEX → DEC','全部正确！提示：每位HEX是16的幂：9537₁₆ = 9·4096 + 5·256 + 3·16 + 7。');
   qset('a07-tbw','.a07-tq','.a07-tchk','.a07-tfb',[
-    {q:"NVMe: Data Units Written = 36 000 000. Necha TB yozilgan? (1 birlik = 512 000 bayt; 1 xona)",a:18.4,tol:0.1},
-    {q:"TBW = 600 TB bo‘lsa, resursning necha foizi sarflangan? (1 xona)",a:3.1,tol:0.1},
-    {q:"Disk 3120 soatda shuncha yozgan. O‘rtacha kuniga necha GB yoziladi (24 soat ish deb; butun son)?",a:142,tol:2},
-    {q:"这样一来，我们需要多久才能达到TBW （600 TB）？ （整数）",a:11,tol:1},
-    {q:"SATA SSD：存储181，400GB，TBW为200TB.使用的比例是多少？ （整数）",a:91,tol:1}
-  ],'a07-tbw','资源 （TBW） 的计算','Hammasi to‘g‘ri! NVMe resursi bo‘yicha xotirjamsiz; SATA SSD esa TBW ning ~91% ini sarflagan — SSD Life Left 8% bilan mos.');
+    {q:"NVMe：Data Units Written = 36 000 000。写入了多少TB？（1单位 = 512 000字节；保留1位小数）",a:18.4,tol:0.1},
+    {q:"若TBW = 600 TB，寿命消耗了百分之几？（保留1位小数）",a:3.1,tol:0.1},
+    {q:"硬盘在3120小时内写了这么多。平均每天写多少GB（按24小时运行算；整数）？",a:142,tol:2},
+    {q:"按此速度，距离TBW（600 TB）还要多少年？（整数）",a:11,tol:1},
+    {q:"SATA SSD：已写入181 400 GB，TBW为200 TB。消耗了百分之几？（整数）",a:91,tol:1}
+  ],'a07-tbw','寿命（TBW）计算','全部正确！NVMe寿命无须担心；SATA SSD已用掉约91%的TBW——与SSD Life Left 8%吻合。');
   qset('a07-boss','.a07-bq','.a07-bchk','.a07-bfb',[
-    {q:"C: — NVMe, Good 97 %",o:["继续观看 （定期备份）","Darhol almashtirish","Kabelni almashtirish","Formatlash"],a:0},
-    {q:"D：  SATA SSD， 注意率为8%",o:["备份并计划更换","继续观看","Kabelni almashtirish","chkdsk /r"],a:0},
-    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["立即备份和替换","Kuzatish","仅更换电缆","Defragmentatsiya"],a:0},
-    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["替换 SATA 电缆和端口，然后观察 C7 不增长","Diskni almashtirish","Formatlash","Hech narsa"],a:0},
-    {q:"你想找什么工作？",o:["将磁盘上的重要数据复制到另一个磁盘","F: kabelini almashtirish","D: ni almashtirish","在所有磁盘上 chkdsk / r"],a:0}
-  ],'a07-boss','老板： 决策','To‘g‘ri reja: eng xavfli disk (E:) — birinchi; F: — arzon yechim (kabel); D: — rejali almashtirish; C: — kuzatish. Byudjet tejaldi, ma’lumotlar saqlandi.');
+    {q:"C:——NVMe，Good 97 %",o:["继续观察（并定期备份）","立即更换","更换网线","格式化"],a:0},
+    {q:"D:——SATA SSD，Caution 8 %",o:["备份并近期安排更换","继续观察","更换网线","chkdsk /r"],a:0},
+    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["立即备份并更换","Kuzatish","只更换线缆","Defragmentatsiya"],a:0},
+    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["更换SATA线和接口，再观察C7是否不再增长","更换硬盘","格式化","什么都没有"],a:0},
+    {q:"你从哪项工作开始？",o:["把E:盘重要数据复制到另一块盘","更换F:盘的线缆","更换D:盘","对所有硬盘运行chkdsk /r"],a:0}
+  ],'a07-boss','终极挑战：做出决策','正确方案：最危险的盘（E:）优先；F:——低成本解决（换线）；D:——按计划更换；C:——继续观察。省了预算，保住了数据。');
   /* ---------- Atribut tahlilchisi ---------- */
   var an=document.getElementById('a07-an');
   if(an){
     var at=an.querySelector('.a07-at'), rvI=an.querySelector('.a07-rv'), out=an.querySelector('.a07-out');
     function parse(s){ s=String(s).trim(); if(/^0x/i.test(s)) return parseInt(s,16); if(/^[0-9A-F]{12}$/i.test(s)||/[A-F]/i.test(s)) return parseInt(s,16); return parseInt(s.replace(/\s/g,''),10); }
-    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Qiymatni o‘qib bo‘lmadi.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
-      if(k==='05') t+= v===0?'好：没有移动的部门.':v<10?'低流动性部门：监控，备份，随着价值的增加进行替换.':'多部门移动的磁盘正在被破坏：备份和替换.';
-      else if(k==='C5') t+= v===0?'yaxshi.':'有未读过的行业 数据丢失风险：当前备份.';
-      else if(k==='C6') t+= v===0?'yaxshi.':'没有修复的部门备份和替换.';
-      else if(k==='C7') t+= v===0?'yaxshi.':'uzatish xatolari: SATA kabel/port/ulagichni almashtiring; keyin qiymat o‘smasligini kuzating (hisoblagich nolga qaytmaydi).';
-      else if(k==='09') t+= '≈ '+Math.round(v/24)+' kun yoki ≈ '+(v/8760).toFixed(1)+' 磁盘损伤本身并不是故障.';
-      else if(k==='PU') t+= v<50?'resurs yetarli.':v<90?'计划更换，这耗费了大部分的资源.':'资源几乎耗尽或过剩的备份和替换.';
-      else if(k==='ME') t+= v===0?'yaxshi.':'有数据完整性缺陷的备份，检查和替换.';
+    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: 无法读取该值。'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
+      if(k==='05') t+= v===0?'良好：没有重映射扇区。':v<10?'少量重映射扇区——观察、备份，若数值持续增长则更换。':'大量扇区被重映射——硬盘正在劣化：备份并更换。';
+      else if(k==='C5') t+= v===0?'yaxshi.':'存在读取失败的扇区——有丢数据风险：立即备份。';
+      else if(k==='C6') t+= v===0?'yaxshi.':'不可纠正扇区——备份并更换。';
+      else if(k==='C7') t+= v===0?'yaxshi.':'传输错误：更换SATA线/接口/接头；之后观察数值是否停止增长（计数器不会归零）。';
+      else if(k==='09') t+= '≈ '+Math.round(v/24)+' 天，约 '+(v/8760).toFixed(1)+' 年连续运行。硬盘“年龄”本身并非故障。';
+      else if(k==='PU') t+= v<50?'剩余寿命充足。':v<90?'寿命已消耗大半——请计划更换。':'寿命即将耗尽或已超出——备份并更换。';
+      else if(k==='ME') t+= v===0?'yaxshi.':'存在数据完整性错误——备份，用厂商工具检测，更换。';
       out.innerHTML=t; }
     an.querySelector('.a07-go').addEventListener('click',go); go();
   }
@@ -995,11 +995,11 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"S.M.A.R.T. jadvalida xatolarning haqiqiy soni qaysi ustunda?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"当前/最差/门  正常化值."},
-   {"q":"哪个属性表明有线问题？","o":["C7 UltraDMA CRC 错误数量","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Uzatish xatolari."},
-   {"q":"NVMe: Percentage Used = 12%. CrystalDiskInfo Health foizi?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
-   {"q":"这是第一个使用 Caution 状态的硬盘？","o":["备份重要数据","chkdsk /r","Defragmentatsiya","Firmware yangilash"],"a":0,"e":"信息是最有价值的东西."},
-   {"q":"显示十进制值的菜单？","o":["函数 → 高级特征 → 原始值 → 10 [DEC]","Edit → Copy","Theme","Disk"],"a":0,"e":"Standart — HEX."}]
+  [{"q":"S.M.A.R.T.表格中哪一列是实际的错误数量？","o":["原始值（Raw Values）","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold是归一化值。"},
+   {"q":"哪个属性表明线缆问题？","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"传输错误。"},
+   {"q":"NVMe：Percentage Used = 12%。CrystalDiskInfo 的 Health 百分比是多少？","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
+   {"q":"机械硬盘处于Caution状态时首先做什么？","o":["备份重要数据","chkdsk /r","碎片整理","固件更新"],"a":0,"e":"数据是最宝贵的。"},
+   {"q":"以十进制显示原始值的菜单是？","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Theme","磁盘"],"a":0,"e":"默认是 HEX。"}]
   </script></div>
 </section>
 
@@ -1022,18 +1022,18 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“CrystalDiskInfo 软件与硬盘状态诊断”</b>（2 学时）。按照你的题号开展研究：CrystalDiskInfo 截图、属性表（DEC）、计算和结论。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["您的计算机 （或笔记本电脑） 所有磁盘的完整诊断：健康，属性表，总结和备份计划.",
-   "HDD va SSD ning S.M.A.R.T. atributlari to‘plamlarini solishtiring: umumiy va farqli atributlar, ularning ma’nosi.",
-   "NVMe SMART/Health Information 杂志：每个字段都代表一个表格，例如你的磁盘.",
-   "固态硬盘资源：为您的固态硬盘找出制造商TBW，计算已写容量和剩余时间.",
-   "UltraDMA CRC xatolari: sabablari, aniqlash va bartaraf etish; eksperiment g‘oyasi (kabelni almashtirib, qiymatni kuzatish).",
-   "CrystalDiskInfo va PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter) natijalarini solishtiring; farqlarni izohlang.",
-   "查找磁盘制造商的官方诊断工具并与 CrystalDiskInfo （功能，测试） 相比较.",
-   "简要评价和更换优先计划，根据该部门计算机室的5个电脑磁盘的状态.",
-   "CrystalDiskInfo 提示功能： 设置指南和使用情况",
-   "Tashqi USB disklar va S.M.A.R.T.: nega ba’zilari «Unknown»; o‘z tashqi diskingiz misolida tekshiruv.",
-   "HDD nosozliklari belgilari (tovushlar, sekinlik, xatolar) va S.M.A.R.T. atributlari o‘rtasidagi bog‘liqlik — jadval.",
-   "磁盘死亡之前：根据Backblaze等开放式磁盘统计报告 ，分析哪些属性会引起更多的警报 （请注明来源）."]
+  ["对自己电脑（或笔记本）所有硬盘做完整诊断：Health、属性表、结论和备份计划。",
+   "比较机械硬盘和固态硬盘的S.M.A.R.T.属性集：相同和不同属性及其含义。",
+   "NVMe SMART/Health Information日志：以自己的硬盘为例，列表说明每个字段含义。",
+   "SSD寿命：查找自己SSD的厂商TBW，计算已写入量和剩余年限。",
+   "UltraDMA CRC错误：原因、检测和排除；实验思路（更换线缆后观察数值）。",
+   "比较CrystalDiskInfo与PowerShell（Get-PhysicalDisk、Get-StorageReliabilityCounter）的结果；解释差异。",
+   "找到硬盘厂商的官方诊断工具，与CrystalDiskInfo比较（功能、测试项）。",
+   "为教研室机房5台电脑的硬盘状况做简短评级，并制定更换优先级计划。",
+   "CrystalDiskInfo的警报（Alert）功能：设置指南及适用场景。",
+   "移动硬盘与S.M.A.R.T.：为什么有些显示“Unknown”；以自己的移动硬盘做检查。",
+   "机械硬盘故障征兆（异响、卡顿、错误）与S.M.A.R.T.属性的对应关系——列表。",
+   "硬盘“死亡”之前：基于Backblaze等公开硬盘统计报告之一，分析哪些属性更常发出预警（注明来源）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1231,7 +1231,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1245,7 +1245,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1254,7 +1254,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1266,7 +1266,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1377,7 +1377,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

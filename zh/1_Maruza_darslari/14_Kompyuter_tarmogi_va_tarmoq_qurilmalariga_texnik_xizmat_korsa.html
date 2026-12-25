@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "ktx", "title": "计算机网络和网络设备的技术维护", "lead": "“没网了！”是办公室里传得最快的消息。可背后可能有几十种原因：网线断了、DHCP失效、DNS出错、网关不对，或者运营商故障。本课你将复习网络结构和设备，在模拟终端中练习“读懂”ipconfig、ping、tracert和nslookup的结果，并在网络排障游戏中像师傅一样下诊断。", "duration": "2 个学时（80 分钟）", "goals": ["说明计算机网络的类型、拓扑结构和基本工作原理（IP、掩码、网关、DNS、DHCP）", "区分网络适配器、交换机、路由器、接入点、调制解调器/ONT的作用", "根据ipconfig、ping、tracert、nslookup的结果判断故障所在的层次", "正确配置并检查IP参数（DHCP或静态）", "用“自下而上”的诊断算法找出典型的网络问题", "编制网络设备的预防性维护清单"], "plan": ["计算机网络的结构、类型和工作原理", "网络设备及其任务", "诊断网络连接并配置网络参数", "计算机网络和网络设备的技术维护"], "file": "14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M14", "kind": "maruza", "num": 14, "prog": "ktx", "title": "计算机网络和网络设备的技术维护", "lead": "“没网了！”是办公室里传得最快的消息。可背后可能有几十种原因：网线断了、DHCP失效、DNS出错、网关不对，或者运营商故障。本课你将复习网络结构和设备，在模拟终端中练习“读懂”ipconfig、ping、tracert和nslookup的结果，并在网络排障游戏中像师傅一样下诊断。", "duration": "2课时（80分钟）", "goals": ["说明计算机网络的类型、拓扑结构和基本工作原理（IP、掩码、网关、DNS、DHCP）", "区分网络适配器、交换机、路由器、接入点、调制解调器/ONT的作用", "根据ipconfig、ping、tracert、nslookup的结果判断故障所在的层次", "正确配置并检查IP参数（DHCP或静态）", "用“自下而上”的诊断算法找出典型的网络问题", "编制网络设备的预防性维护清单"], "plan": ["计算机网络的结构、类型和工作原理", "网络设备及其任务", "诊断网络连接并配置网络参数", "计算机网络和网络设备的技术维护"], "file": "14_Kompyuter_tarmogi_va_tarmoq_qurilmalariga_texnik_xizmat_korsa.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回忆这个术语，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"LAN / WAN","d":"LAN (Local Area Network) — bino yoki ofis ichidagi lokal tarmoq; WAN (Wide Area Network) — shahar, mamlakat miqyosidagi global tarmoq, masalan Internet."},
-   {"t":"IP manzil","d":"Tarmoqdagi qurilmaning mantiqiy manzili, IPv4 da 4 ta oktet: <code>192.168.1.105</code>."},
-   {"t":"子网掩码（subnet mask）","d":"IP manzilning qaysi qismi tarmoqni, qaysi qismi qurilmani bildirishini ko‘rsatadi: <code>255.255.255.0</code> (/24)."},
+   {"t":"LAN / WAN","d":"LAN（局域网）是楼宇或办公室内部的网络；WAN（广域网）是城市、国家级的大范围网络，例如Internet。"},
+   {"t":"IP 地址","d":"设备在网络中的逻辑地址，IPv4中由4个字节组成：<code>192.168.1.105</code>。"},
+   {"t":"子网掩码（subnet mask）","d":"表明IP地址中哪部分代表网络、哪部分代表设备：<code>255.255.255.0</code>（/24）。"},
    {"t":"默认网关（default gateway）","d":"数据包要访问其他网络（互联网）时发往的路由器地址。"},
-   {"t":"DNS","d":"Domain Name System — <code>google.com</code> kabi nomlarni IP manzilga o‘giruvchi xizmat. «Internetning telefon kitobi»."},
+   {"t":"DNS","d":"域名系统——把<code>google.com</code>这类名称转换为IP地址的服务。“互联网的电话簿”。"},
    {"t":"DHCP","d":"Dynamic Host Configuration Protocol——自动给设备分配IP、掩码、网关和DNS的服务（通常在路由器上）。"},
-   {"t":"MAC manzil","d":"网络适配器的48位硬件地址，例如<code>3C-52-82-1A-7F-07</code>。"},
-   {"t":"APIPA","d":"DHCP javob bermaganda Windows o‘ziga beradigan <code>169.254.x.x</code> manzil — «DHCP ishlamayapti» belgisi."},
-   {"t":"ping / tracert","d":"ping — tugunga yetib borish va kechikishni tekshiradi (ICMP); tracert — paket yo‘lidagi har bir marshrutizatorni ko‘rsatadi."},
-   {"t":"Kommutator / marshrutizator","d":"Switch — lokal tarmoq ichida MAC bo‘yicha kadrlarni uzatadi; router — tarmoqlar orasida IP bo‘yicha paketlarni yo‘naltiradi."}
+   {"t":"MAC 地址","d":"网络适配器的48位硬件地址，例如<code>3C-52-82-1A-7F-07</code>。"},
+   {"t":"APIPA","d":"DHCP无响应时Windows自行分配的<code>169.254.x.x</code>地址——“DHCP失效”的标志。"},
+   {"t":"ping / tracert","d":"ping检查节点是否可达及延迟（ICMP）；tracert显示数据包路径上的每一台路由器。"},
+   {"t":"交换机 / 路由器","d":"交换机在局域网内按MAC转发帧；路由器在网络之间按IP转发数据包。"}
   ]
   </script></div>
 </section>
@@ -683,8 +683,8 @@ code{color:var(--accent)}
       <g font-family="Source Sans 3, sans-serif" font-size="12.5">
         <rect x="20" y="90" width="90" height="44" rx="9" fill="#94A3B8" fill-opacity=".18" stroke="#94A3B8"/><text x="65" y="110" text-anchor="middle" class="svg-text" font-weight="700">服务商</text><text x="65" y="125" text-anchor="middle" class="svg-muted">光纤（WAN）</text>
         <rect x="140" y="90" width="80" height="44" rx="9" fill="#FB923C" fill-opacity=".18" stroke="#FB923C"/><text x="180" y="110" text-anchor="middle" class="svg-text" font-weight="700">ONT</text><text x="180" y="125" text-anchor="middle" class="svg-muted">调制解调器</text>
-        <rect x="250" y="90" width="100" height="44" rx="9" fill="#FACC15" fill-opacity=".18" stroke="#FACC15"/><text x="300" y="108" text-anchor="middle" class="svg-text" font-weight="700">Router</text><text x="300" y="124" text-anchor="middle" class="svg-muted">NAT、DHCP、DNS</text>
-        <rect x="390" y="90" width="90" height="44" rx="9" fill="#4ADE80" fill-opacity=".18" stroke="#4ADE80"/><text x="435" y="110" text-anchor="middle" class="svg-text" font-weight="700">Switch</text><text x="435" y="125" text-anchor="middle" class="svg-muted">24口</text>
+        <rect x="250" y="90" width="100" height="44" rx="9" fill="#FACC15" fill-opacity=".18" stroke="#FACC15"/><text x="300" y="108" text-anchor="middle" class="svg-text" font-weight="700">路由器</text><text x="300" y="124" text-anchor="middle" class="svg-muted">NAT、DHCP、DNS</text>
+        <rect x="390" y="90" width="90" height="44" rx="9" fill="#4ADE80" fill-opacity=".18" stroke="#4ADE80"/><text x="435" y="110" text-anchor="middle" class="svg-text" font-weight="700">交换机</text><text x="435" y="125" text-anchor="middle" class="svg-muted">24口</text>
         <rect x="250" y="176" width="100" height="40" rx="9" fill="#60A5FA" fill-opacity=".18" stroke="#60A5FA"/><text x="300" y="200" text-anchor="middle" class="svg-text">Wi-Fi接入点</text>
         <rect x="520" y="20" width="100" height="34" rx="8" fill="#4ADE80" fill-opacity=".1" stroke="#4ADE80"/><text x="570" y="42" text-anchor="middle" class="svg-text">PC-01</text>
         <rect x="520" y="66" width="100" height="34" rx="8" fill="#4ADE80" fill-opacity=".1" stroke="#4ADE80"/><text x="570" y="88" text-anchor="middle" class="svg-text">PC-02</text>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>本地网络有专门划出的“私有”地址段：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>和<code>192.168.0.0/16</code>。它们不会在互联网上路由，所以路由器借助<b>NAT</b>让它们通过一个外部地址上网。你家里所有设备，在外界看来都“藏”在同一个IP后面。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 14.1"><script type="application/json">
-  [{"s":"在星型拓扑中，一根线缆断了，整个网络就不能用了。","a":false,"e":"Faqat shu kabel ulangan qurilma uziladi; markaziy kommutator o‘chsa — hamma."},
-   {"s":"网关不对时，本地打印机可能还能用，但没有互联网。","a":true,"e":"Lokal aloqa shlyuzsiz amalga oshadi; tashqi tarmoqqa chiqish uchun shlyuz kerak."},
-   {"s":"192.168.x.x manzillar Internetda to‘g‘ridan-to‘g‘ri marshrutlanadi.","a":false,"e":"Bu xususiy diapazon; Internetga NAT orqali chiqiladi."},
-   {"s":"DNS不工作时，可以按IP地址ping网站，但不能按名称ping。","a":true,"e":"DNS faqat nomni IP ga o‘giradi; IP bo‘yicha aloqa unga bog‘liq emas."}]
+  [{"s":"在星型拓扑中，一根线缆断了，整个网络就不能用了。","a":false,"e":"只有该网线连接的设备断网；中心交换机停机则全部断网。"},
+   {"s":"网关不对时，本地打印机可能还能用，但没有互联网。","a":true,"e":"本地通信不需要网关；访问外部网络才需要网关。"},
+   {"s":"192.168.x.x地址在互联网上直接路由。","a":false,"e":"这是私有地址段；通过NAT访问互联网。"},
+   {"s":"DNS不工作时，可以按IP地址ping网站，但不能按名称ping。","a":true,"e":"DNS只把名称转换为IP；按IP通信与它无关。"}]
   </script></div>
 </section>
 
@@ -743,7 +743,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">注意</span><p>ONT或调制解调器上红色的<b>LOS</b>灯通常表示没有光信号——是运营商一侧或光缆的问题。这种情况下“重新配置”路由器没有用：应联系运营商。指示灯的确切含义请查设备手册——各厂商不同。</p></div>
 
   <div class="w-match" data-title="设备——作用"><script type="application/json">
-  [["Switch","在局域网内按MAC地址转发帧"],["Router","在网络之间转发IP数据包，执行NAT"],["Access point","把Wi-Fi设备接入有线网络"],["ONT","把运营商的光信号转换为Ethernet"],["NIC","计算机的网络适配器"],["PoE injektor","通过Ethernet网线给设备供电"]]
+  [["交换机","在局域网内按MAC地址转发帧"],["路由器","在网络之间转发IP数据包，执行NAT"],["Access point","把Wi-Fi设备接入有线网络"],["ONT","把运营商的光信号转换为Ethernet"],["NIC","计算机的网络适配器"],["PoE injektor","通过Ethernet网线给设备供电"]]
   </script></div>
 </section>
 
@@ -795,12 +795,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-net'); if(!w) return;
-    var DX=[['cab','网线 / 物理连接'],['dhcp','DHCP（未获取到IP）'],['gw','网关设置错误'],['dns','DNS muammosi'],['isp','运营商 / 外部网络'],['wifi','Wi-Fi信号弱']];
+    var DX=[['cab','网线 / 物理连接'],['dhcp','DHCP（未获取到IP）'],['gw','网关设置错误'],['dns','DNS 问题'],['isp','运营商 / 外部网络'],['wifi','Wi-Fi信号弱']];
     var S=[
       {f:'cab',d:'会计：“昨天我们把桌子挪了，今天既没有网络，1C也用不了。”计算机通过Ethernet连接。',fix:'网线从switch或墙上插座里脱落/断开了。把网线接好，必要时用测试仪检查并更换。标志：“Media disconnected”和“General failure”。'},
-      {f:'dhcp',d:'教学机房：“不是一台，整个房间的计算机都没有网。早上重启过路由器。”',fix:'Kompyuter DHCP dan javob olmagan va o‘ziga APIPA (169.254.x.x) bergan. Routerdagi DHCP xizmatini yoqish/pulini tekshirish, keyin ipconfig /renew.'},
+      {f:'dhcp',d:'教学机房：“不是一台，整个房间的计算机都没有网。早上重启过路由器。”',fix:'电脑未收到DHCP响应，自行分配了APIPA地址（169.254.x.x）。启用路由器的DHCP服务或检查地址池，然后执行ipconfig /renew。'},
       {f:'dns',d:'图书管理员：“Telegram能用，但浏览器里一个网站都打不开。”',fix:'按IP通信正常，名称无法解析。检查DNS服务器设置（在路由器上或适配器中），指定可用的DNS，执行ipconfig /flushdns。'},
-      {f:'gw',d:'教务处：“有人在计算机上手动填了IP。网络打印机能打印，但没有互联网。”',fix:'Statik sozlamada shlyuz noto‘g‘ri (mavjud bo‘lmagan 192.168.1.254). Shlyuzni 192.168.1.1 ga to‘g‘rilash yoki DHCP ga qaytarish.'},
+      {f:'gw',d:'教务处：“有人在计算机上手动填了IP。网络打印机能打印，但没有互联网。”',fix:'静态配置中的网关错误（不存在的192.168.1.254）。改为192.168.1.1，或改回DHCP。'},
       {f:'isp',d:'商店：“所有设备的网络突然没了。路由器的灯都亮着。”',fix:'本地网络和路由器正常，数据包过不了运营商这一关。检查ONT/调制解调器的指示灯（LOS），并联系运营商。'},
       {f:'wifi',d:'宿舍里的学生：“有网，但视频卡顿，打游戏ping值乱跳。”笔记本用Wi-Fi，路由器在另一层楼。',fix:'信号弱，数据包丢失，延迟大。靠近路由器、使用5 GHz频段或换信道、使用Wi-Fi信号放大器/mesh，或者改用网线。'}
     ];
@@ -886,12 +886,12 @@ code{color:var(--accent)}
       cmds++;
       var p=x.split(' ');
       if(x==='cls'){scr.textContent='';cmds--;return null;}
-      if(x==='help') {cmds--; return 'Mavjud buyruqlar:\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
+      if(x==='help') {cmds--; return '可用命令：\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
       if(p[0]==='ipconfig'){
         if(!p[1]) return ipconfig(false);
         if(p[1]==='/all') return ipconfig(true);
         if(p[1]==='/flushdns') return '\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.\n';
-        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n(IP manzil bo‘shatildi)\n');
+        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n（IP地址已释放）\n');
         if(p[1]==='/renew'){
           if(f==='cab') return '\nThe operation failed as no adapter is in the state permissible for this operation.\n';
           if(f==='dhcp') return '\nWindows IP Configuration\n\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.\n';
@@ -920,22 +920,22 @@ code{color:var(--accent)}
       solved=false; cmds=0;
       var s=cur();
       w.querySelector('.m14-rn').textContent=(r+1);
-      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>Mijoz:</b> '+s.d;
+      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>客户：</b> '+s.d;
       scr.textContent='Microsoft Windows [Version 10.0.xxxxx]\n(c) Microsoft Corporation. All rights reserved.\n\n';
       w.querySelector('.m14-res').textContent='';
       w.querySelector('.m14-next').disabled=true;
       var dx=w.querySelector('.m14-dx'); dx.innerHTML='';
       DX.forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d[1];b.addEventListener('click',function(){
         if(solved) return;
-        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: Avval kamida bitta buyruq bilan tekshiring — usta taxmin bilan emas, dalil bilan ishlaydi.';return;}
+        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: 请先至少用一条命令检查——高手靠证据而不是猜测。';return;}
         solved=true;
         var ok=d[0]===s.f;
         var msg;
-        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: To‘g‘ri! +'+pts+' ball ('+cmds+' ta buyruq). '+s.fix;}
-        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: Noto‘g‘ri. '+s.fix;}
-        w.querySelector('.m14-sc').textContent='Ball: '+score;
+        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: 正确！+'+pts+' ball ('+cmds+' 条命令）。 '+s.fix;}
+        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: 错误。 '+s.fix;}
+        w.querySelector('.m14-sc').textContent='得分： '+score;
         var nb=w.querySelector('.m14-next'); nb.disabled=(r>=S.length-1);
-        if(r>=S.length-1) msg+='<br><b>:ik-kubok: O‘yin tugadi! Yakuniy ball: '+score+' / 180.</b> '+(score>=150?'你是真正的网络师傅！':'点击“重来”，提高你的成绩。');
+        if(r>=S.length-1) msg+='<br><b>:ik-kubok: 游戏结束！最终得分： '+score+' / 180.</b> '+(score>=150?'你是真正的网络师傅！':'点击“重来”，提高你的成绩。');
         w.querySelector('.m14-res').innerHTML=msg;
       });dx.appendChild(b);});
       inp.value='';
@@ -984,9 +984,9 @@ C:\&gt; ipconfig /renew</pre></div>
   </div>
 
   <div class="w-trials" data-title="请预测：从哪里开始？"><script type="application/json">
-  [{"t":"只有一台计算机","task":"<p>办公室12台计算机中只有一台没有网络，Device Manager中适配器无错误。</p>","predict":{"q":"你首先检查什么？","o":["这台计算机的网线、插座和switch端口","Provayder liniyasi","Routerdagi DHCP","所有计算机的DNS"],"a":0},"result":"问题出在一台设备上——所以公共节点（router、运营商）几乎可以排除。","why":"问题的范围（一台/一组/所有）决定检查哪台设备。在星型拓扑中，一台设备有它自己单独的路径。"},
-   {"t":"Kechqurun sekinlashadi","task":"<p>宿舍里的Wi-Fi白天很好，晚上非常慢。能看到很多邻近网络，全是2.4 GHz。</p>","predict":{"q":"Ehtimoliy sabab?","o":["无线信道拥挤、占用率高","Kabel uzilgan","DHCP ishlamayapti","Noto‘g‘ri DNS"],"a":0},"result":"晚上用户增多，2.4 GHz上信道少，而且彼此干扰。","why":"解决办法：使用5 GHz频段，换用较空闲的信道，合理布置接入点，条件允许时用网线。"},
-   {"t":"Switch issiq","task":"<p>网络机柜里的交换机在夏天下午会时不时重启。</p>","predict":{"q":"Nima tekshiriladi?","o":["机柜温度、通风、灰尘和供电（UPS）","Kompyuterlardagi brauzer","DNS sozlamalari","Foydalanuvchi parollari"],"a":0},"result":"过热和供电不稳是网络设备典型的硬件问题。","why":"预防：清理机柜、空气流通、UPS、温度监控。"}]
+  [{"t":"只有一台计算机","task":"<p>办公室12台计算机中只有一台没有网络，Device Manager中适配器无错误。</p>","predict":{"q":"你首先检查什么？","o":["这台计算机的网线、插座和switch端口","运营商线路","路由器中的 DHCP","所有计算机的DNS"],"a":0},"result":"问题出在一台设备上——所以公共节点（router、运营商）几乎可以排除。","why":"问题的范围（一台/一组/所有）决定检查哪台设备。在星型拓扑中，一台设备有它自己单独的路径。"},
+   {"t":"晚上变慢","task":"<p>宿舍里的Wi-Fi白天很好，晚上非常慢。能看到很多邻近网络，全是2.4 GHz。</p>","predict":{"q":"可能的原因？","o":["无线信道拥挤、占用率高","网线断了","DHCP 未工作","DNS配置错误"],"a":0},"result":"晚上用户增多，2.4 GHz上信道少，而且彼此干扰。","why":"解决办法：使用5 GHz频段，换用较空闲的信道，合理布置接入点，条件允许时用网线。"},
+   {"t":"交换机过热","task":"<p>网络机柜里的交换机在夏天下午会时不时重启。</p>","predict":{"q":"检查的是什么？","o":["机柜温度、通风、灰尘和供电（UPS）","电脑上的浏览器","DNS 设置","用户密码"],"a":0},"result":"过热和供电不稳是网络设备典型的硬件问题。","why":"预防：清理机柜、空气流通、UPS、温度监控。"}]
   </script></div>
 
   <div class="boss">
@@ -1024,27 +1024,27 @@ C:\&gt; ipconfig /renew</pre></div>
     <div><span class="e">:ik-savat:</span><b>商店收银台</b>给支付终端设置静态IP，并备有备用移动网络：即使运营商断网，销售也不会中断。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"169.254.x.x manzil — kompyuter DHCP serverdan manzil ololmaganining belgisi.","a":true,"e":"这是APIPA——自动私有地址。"},
+  [{"s":"169.254.x.x地址表明电脑未能从DHCP服务器获得地址。","a":true,"e":"这是APIPA——自动私有地址。"},
    {"s":"tracert显示数据包路径上的每台路由器。","a":true,"e":"每一跳（hop）都会显示延迟和地址。"},
-   {"s":"nslookup向IP地址发送ping。","a":false,"e":"nslookup DNS serverdan nomni so‘raydi; ping bilan aloqasi yo‘q."},
+   {"s":"nslookup向IP地址发送ping。","a":false,"e":"nslookup向DNS服务器查询名称；与ping无关。"},
    {"s":"在2.4 GHz频段，1、6、11信道互不重叠。","a":true,"e":"在20 MHz带宽下，这三个信道被认为互不干扰。"},
-   {"s":"交换机在网络之间路由IP数据包并执行NAT。","a":false,"e":"Bu router vazifasi; oddiy switch LAN ichida MAC bo‘yicha ishlaydi."}]
+   {"s":"交换机在网络之间路由IP数据包并执行NAT。","a":false,"e":"这是路由器的工作；普通交换机在LAN内按MAC工作。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 14 结业测试"><script type="application/json">
-  [{"q":"ipconfig的结果是“Media disconnected”。最可能的原因？","o":["没有网线或物理连接","DNS服务器错误","Provayderda avariya","Brauzer eskirgan"],"a":0,"e":"适配器没有检测到物理连接。"},
-   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"按IP通信正常，名称未被解析。"},
-   {"q":"Kompyuter IP si 169.254.23.7. Bu nimani bildiradi?","o":["没有从DHCP服务器获得地址","静态IP配置正确","网速很高","DNS ishlayapti"],"a":0,"e":"APIPA——DHCP没有响应。"},
-   {"q":"哪种设备在网络之间转发数据包并执行NAT？","o":["Router","Switch","Patch-panel","Tarmoq kabeli"],"a":0,"e":"Router是第3层设备。"},
-   {"q":"本地打印机能用，没有互联网，IP是手动输入的。你首先检查什么？","o":["Default Gateway的值","Monitor kabelini","Printer drayverini","Brauzer keshini"],"a":0,"e":"本地通信正常——就看通向外面的“门”（网关）。"},
-   {"q":"tracert的结果中第1跳（router）有响应，后面的都是“Request timed out”。怀疑什么？","o":["运营商或路由器的WAN一侧","Kompyuter kabeli","Kompyuterdagi DNS","Sichqoncha drayveri"],"a":0,"e":"数据包过不了本地路由器。"},
-   {"q":"哪条命令会向DHCP重新申请地址？","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release — bo‘shatadi, /renew — yangisini so‘raydi."},
+  [{"q":"ipconfig的结果是“Media disconnected”。最可能的原因？","o":["没有网线或物理连接","DNS服务器错误","运营商故障","浏览器版本过旧"],"a":0,"e":"适配器没有检测到物理连接。"},
+   {"q":"ping 8.8.8.8 正常，ping google.com 提示“could not find host”。问题是什么？","o":["DNS","线缆","网关","DHCP"],"a":0,"e":"按IP通信正常，名称未被解析。"},
+   {"q":"电脑的IP是169.254.23.7。这说明什么？","o":["没有从DHCP服务器获得地址","静态IP配置正确","网速很高","DNS 工作正常"],"a":0,"e":"APIPA——DHCP没有响应。"},
+   {"q":"哪种设备在网络之间转发数据包并执行NAT？","o":["路由器","交换机","配线架","网线"],"a":0,"e":"Router是第3层设备。"},
+   {"q":"本地打印机能用，没有互联网，IP是手动输入的。你首先检查什么？","o":["Default Gateway的值","显示器线缆","打印机驱动程序","浏览器缓存"],"a":0,"e":"本地通信正常——就看通向外面的“门”（网关）。"},
+   {"q":"tracert的结果中第1跳（router）有响应，后面的都是“Request timed out”。怀疑什么？","o":["运营商或路由器的WAN一侧","电脑的线缆","电脑上的 DNS","鼠标驱动"],"a":0,"e":"数据包过不了本地路由器。"},
+   {"q":"哪条命令会向DHCP重新申请地址？","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release释放地址，/renew申请新地址。"},
    {"q":"网络诊断的正确顺序是哪个？","o":["物理 → IP → 网关 → 互联网 → DNS","DNS → 互联网 → 物理","重置路由器 → 然后检查","应用 → 网线 → DNS"],"a":0,"e":"自下而上——按OSI层次。"},
    {"q":"给打印机分配固定地址的正确方法是？","o":["DHCP地址池之外的静态IP，或DHCP地址保留","地址池内的任意IP","169.254.1.1","填写网关地址"],"a":0,"e":"否则会发生IP冲突。"},
-   {"q":"路由器安全首先要做什么？","o":["更改默认管理员密码并使用WPA2/WPA3","增加天线数量","Routerni bo‘yash","关闭DNS"],"a":0,"e":"默认密码人人皆知。"}]
+   {"q":"路由器安全首先要做什么？","o":["更改默认管理员密码并使用WPA2/WPA3","增加天线数量","给路由器刷漆","关闭DNS"],"a":0,"e":"默认密码人人皆知。"}]
   </script></div>
 </section>
 
@@ -1073,7 +1073,7 @@ C:\&gt; ipconfig /renew</pre></div>
     <li>按你的题号分析故障情景：迹象、检查命令及预期结果、解决办法。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：网络情景"><script type="application/json">
-  ["Ethernet适配器以100 Mbit/s而不是1 Gbit/s连接——原因和检查方法。","笔记本能看到Wi-Fi网络但连不上（“Can’t connect to this network”）。","办公室里有两台计算机时不时把对方“挤”下网络（IP冲突）。","所有计算机都找不到网络打印机了——打印机的地址变了。","只有一个网站打不开，其他的都正常——是DNS缓存还是网站本身的问题？","Device Manager中网络适配器出现Code 10错误——诊断和解决办法。","大学Wi-Fi上网页打开慢，延迟300+ ms——信号和信道分析。","Router qayta yoqilgandan keyin barcha qurilmalarda 169.254.x.x manzil.","计算机能上网，但看不到局域网中的共享文件夹。","安装新switch后，有几台计算机掉出了网络。","连上VPN后互联网能用，而本地打印机不能用——说明原因。","光纤ONT上红色LOS灯亮——师傅和运营商的处理顺序。"]
+  ["Ethernet适配器以100 Mbit/s而不是1 Gbit/s连接——原因和检查方法。","笔记本能看到Wi-Fi网络但连不上（“Can’t connect to this network”）。","办公室里有两台计算机时不时把对方“挤”下网络（IP冲突）。","所有计算机都找不到网络打印机了——打印机的地址变了。","只有一个网站打不开，其他的都正常——是DNS缓存还是网站本身的问题？","Device Manager中网络适配器出现Code 10错误——诊断和解决办法。","大学Wi-Fi上网页打开慢，延迟300+ ms——信号和信道分析。","路由器重启后，所有设备的地址都是169.254.x.x。","计算机能上网，但看不到局域网中的共享文件夹。","安装新switch后，有几台计算机掉出了网络。","连上VPN后互联网能用，而本地打印机不能用——说明原因。","光纤ONT上红色LOS灯亮——师傅和运营商的处理顺序。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1272,7 +1272,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1286,7 +1286,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1295,7 +1295,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1418,7 +1418,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

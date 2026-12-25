@@ -651,14 +651,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Backup","d":"A copy of the original data kept somewhere else, used for recovery when the original is lost."},
-   {"t":"Tiklash (restore)","d":"Returning data, or a whole system, from a backup to a working state."},
+   {"t":"Restore","d":"Returning data, or a whole system, from a backup to a working state."},
    {"t":"Full backup","d":"A complete copy of all the selected data. Easy to restore, but needs a lot of space and time."},
    {"t":"Incremental backup","d":"Only the data changed since the last backup of any kind. Fast and compact, but a restore needs the whole chain."},
    {"t":"Differential backup","d":"All data changed since the last full backup. To restore, the full backup + the latest differential is enough."},
    {"t":"Disk image","d":"A complete “snapshot” of a disk or partition, with partitions, boot loader and OS. For restoring the whole system."},
    {"t":"RPO","d":"Recovery Point Objective — how much time's worth of data we accept losing. With a daily backup RPO ≈ 24 hours."},
    {"t":"RTO","d":"Recovery Time Objective — how soon the system must work again after a disaster."},
-   {"t":"3-2-1 qoidasi","d":"At least 3 copies, on 2 different types of storage media, with 1 of them in another place (offsite)."},
+   {"t":"The 3-2-1 rule","d":"At least 3 copies, on 2 different types of storage media, with 1 of them in another place (offsite)."},
    {"t":"Ransomware (encrypting virus)","d":"Malware that encrypts files and demands payment to unlock them. The most reliable defence against it is an offline or immutable backup."}
   ]
   </script></div>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
   <p>For a shop's cash register RPO may be 1 hour and RTO 2 hours — if yesterday's sales are lost, the tax report breaks. For a student's coursework a daily backup (RPO 24 hours) and a few hours of recovery are enough. The stricter the requirement, the more expensive the backup system.</p>
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
-  [{"s":"A RAID 1 array fully replaces a backup.","a":false,"e":"RAID faqat disk nosozligidan himoya qiladi; o‘chirilgan yoki shifrlangan fayl ikkala diskda ham yo‘qoladi."},
+  [{"s":"A RAID 1 array fully replaces a backup.","a":false,"e":"RAID protects only against drive failure; a deleted or encrypted file is lost on both drives."},
    {"s":"With a daily backup, in the worst case a day of data can be lost (RPO ≈ 24 hours).","a":true,"e":"If the disaster happens before the next backup, changes since the last backup are lost."},
    {"s":"A copy on partition D: of the same disk survives a disk failure.","a":false,"e":"The partitions are on one physical disk — they are lost together with the disk."},
    {"s":"RTO states how soon the system must work again.","a":true,"e":"Recovery Time Objective — the time allowed until recovery."}]
@@ -812,7 +812,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Situation — the best-fitting method"><script type="application/json">
-  [["The laptop disk is being replaced completely, and all programs and settings must be kept","Disk image"],["Getting back a single Word file deleted yesterday","File History / file-level backup"],["One full backup a week, minimal space every day","To‘liq + inkremental"],["Working with only two copies when restoring","To‘liq + differensial"],["Data must survive even a fire","Offsite (cloud or another building)"]]
+  [["The laptop disk is being replaced completely, and all programs and settings must be kept","Disk image"],["Getting back a single Word file deleted yesterday","File History / file-level backup"],["One full backup a week, minimal space every day","Full + incremental"],["Working with only two copies when restoring","Full + differential"],["Data must survive even a fire","Offsite (cloud or another building)"]]
   </script></div>
 </section>
 
@@ -881,7 +881,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m13-rr'); if(!w) return;
     function q(c){return w.querySelector('.'+c);}
     var SP={usb:120,ssd:400,nas:100};
-    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' soat'+(M?' '+M+' daq':'');}
+    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' h'+(M?' '+M+' daq':'');}
     function calc(){
       var iv=+q('r-int').value, V=Math.max(0,+q('r-v').value||0), m=q('r-m').value, net=Math.max(1,+q('r-net').value||1), prep=Math.max(0,+q('r-prep').value||0);
       var trpo=+q('r-trpo').value, trto=+q('r-trto').value;
@@ -891,9 +891,9 @@ code{color:var(--accent)}
       var okR=iv<=trpo, okT=rto<=trto;
       q('r-o1').className='o r-o1 '+(okR?'ok':'no'); q('r-o2').className='o r-o2 '+(okT?'ok':'no');
       var t=[];
-      t.push(okR?':ik-ok: RPO maqsadga mos.':':ik-xato: RPO maqsaddan katta — zaxirani tez-tez oling (masalan, inkremental har '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' soatda).');
-      if(okT) t.push(':ik-ok: RTO maqsadga mos.');
-      else t.push(':ik-xato: RTO maqsaddan katta — '+(m==='cloud'?'restoring from the cloud depends on the Internet: add a local copy (USB/NAS) — that is exactly why the 3-2-1 rule exists.':'tezroq vosita (SSD, NAS) yoki oldindan tayyor zaxira kompyuter/disk tasviri kerak; birinchi navbatda eng muhim ma’lumotni tiklang.'));
+      t.push(okR?':ik-ok: RPO meets the target.':':ik-xato: RPO exceeds the target — back up more often (for example, incrementals every '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' hours).');
+      if(okT) t.push(':ik-ok: RTO meets the target.');
+      else t.push(':ik-xato: RTO exceeds the target — '+(m==='cloud'?'restoring from the cloud depends on the Internet: add a local copy (USB/NAS) — that is exactly why the 3-2-1 rule exists.':'you need a faster medium (SSD, NAS) or a ready spare computer/disk image; restore the most important data first.'));
       q('m13-tip').innerHTML=t.join('<br>');
     }
     w.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
@@ -902,9 +902,9 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"One copy in an incremental chain is damaged","task":"<p>Sunday — full, Mon–Fri — incremental. The Tuesday incremental file is damaged. The disaster is on Friday.</p>","predict":{"q":"What state can you restore to?","o":["Only to the Monday state","Juma holatigacha","Nothing can be restored","Faqat seshanbagacha"],"a":0},"result":"Yakshanba + dushanba — butun; seshanba buzilgani uchun undan keyingi inkrementallar ham foydasiz.","why":"Every link in an incremental chain depends on the previous one. That is why backup programs have a copy validation function and the full backup is refreshed regularly."},
+  [{"t":"One copy in an incremental chain is damaged","task":"<p>Sunday — full, Mon–Fri — incremental. The Tuesday incremental file is damaged. The disaster is on Friday.</p>","predict":{"q":"What state can you restore to?","o":["Only to the Monday state","To Friday’s state","Nothing can be restored","Only up to Tuesday"],"a":0},"result":"Sunday + Monday are intact; because Tuesday is damaged, the later incrementals are also useless.","why":"Every link in an incremental chain depends on the previous one. That is why backup programs have a copy validation function and the full backup is refreshed regularly."},
    {"t":"A file deleted from an SSD","task":"<p>A student deleted a folder on an NVMe SSD with Shift+Delete and ran a recovery program a day later. There is no backup.</p>","predict":{"q":"What are the chances of recovery?","o":["Very low — TRIM may have cleared the blocks","100% — it is always recovered","Only if there is RAID","Nothing can be deleted from an SSD"],"a":0},"result":"In most cases the recovery program finds empty (zeroed) blocks.","why":"Thanks to TRIM, data deleted from an SSD is physically cleared soon after. The only reliable protection is a backup made in advance."},
-   {"t":"Ransomware and a connected disk","task":"<p>An office computer is backed up every day to a permanently connected external disk. Ransomware got into the system.</p>","predict":{"q":"What can happen to the backup on the external disk?","o":["It can be encrypted too","It will certainly stay safe","Avtomatik tozalanadi","The virus affects only C:"],"a":0},"result":"A connected disk with a drive letter is an ordinary disk to the system — the virus can encrypt it too.","why":"That is why at least one copy must be <b>offline</b> (disconnected) or immutable."}]
+   {"t":"Ransomware and a connected disk","task":"<p>An office computer is backed up every day to a permanently connected external disk. Ransomware got into the system.</p>","predict":{"q":"What can happen to the backup on the external disk?","o":["It can be encrypted too","It will certainly stay safe","It is cleaned automatically","The virus affects only C:"],"a":0},"result":"A connected disk with a drive letter is an ordinary disk to the system — the virus can encrypt it too.","why":"So at least one copy must be <b>offline</b> (disconnected) or immutable."}]
   </script></div>
 </section>
 
@@ -947,9 +947,9 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m13-pl'); if(!w) return;
-    var MED={hdd:'External HDD',ssd2:'External SSD',usb:'Flash drive',nas:'NAS',cloud:'Bulut xizmati',tape:'Magnit lenta',same:'Another folder on the same SSD'};
-    var LOC={pc:'inside this computer',room:'this room/building',home:'another building/city',cl:'bulut (provayder)'};
-    var CON={on:'doim ulangan',off:'kept disconnected (offline)',imm:'immutable'};
+    var MED={hdd:'External HDD',ssd2:'External SSD',usb:'Flash drive',nas:'NAS',cloud:'Cloud service',tape:'Magnetic tape',same:'Another folder on the same SSD'};
+    var LOC={pc:'inside this computer',room:'this room/building',home:'another building/city',cl:'cloud (provider)'};
+    var CON={on:'always connected',off:'kept disconnected (offline)',imm:'immutable'};
     var L=[{m:'hdd',l:'room',c:'on'}];
     function opt(o,v){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+o[k]+'</option>';}).join('');}
     function draw(){
@@ -968,18 +968,18 @@ code{color:var(--accent)}
       var off=L.some(function(x){return (x.l==='home'||x.l==='cl')&&x.m!=='same';});
       var air=L.some(function(x){return x.c!=='on'&&x.m!=='same';});
       function set(c,ok,txt){var d=w.querySelector('.'+c);d.className=c+' '+(ok?'ok':'no');d.querySelector('b').textContent=txt;}
-      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'yo‘q'); set('c0',air,air?'bor':'yo‘q');
+      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'no'); set('c0',air,air?'bor':'no');
       if(!msg) return;
       var t=[];
-      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: «Shu SSD dagi boshqa papka» — disk buzilsa, u ham yo‘qoladi; bu nusxa xavfsizlikni oshirmaydi.');
-      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: Fleshka — ishonchliligi past vosita, uni yagona ofsayt nusxa qilmang.');
-      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Eslatma: «shu SSD» faqat kompyuter ichida bo‘la oladi.');
-      if(copies<3) t.push(':ik-xato: Nusxalar kam — kamida 2 ta zaxira kerak.');
-      if(media<2) t.push(':ik-xato: Barcha nusxalar bir xil vositada.');
-      if(!off) t.push(':ik-xato: Ofsayt nusxa yo‘q — yong‘in yoki o‘g‘irlikda hammasi birga yo‘qoladi.');
-      if(!air) t.push(':ik-ogoh: Oflayn/immutable nusxa yo‘q — ransomware hamma ulangan nusxalarni shifrlashi mumkin.');
-      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Ajoyib! Reja 3-2-1-1 talablariga javob beradi. Endi tiklashni muntazam sinashni (…-0) unutmang.');
-      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 bajarildi. Mukammallik uchun bitta oflayn yoki immutable nusxa qo‘shing.');
+      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: “Another folder on this SSD” — if the drive fails, it is lost too; this copy does not add safety.');
+      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: A flash drive is a low-reliability medium; do not make it your only offsite copy.');
+      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Note: “this SSD” can only be inside the computer.');
+      if(copies<3) t.push(':ik-xato: Too few copies — at least 2 backups are needed.');
+      if(media<2) t.push(':ik-xato: All copies are on the same type of media.');
+      if(!off) t.push(':ik-xato: No offsite copy — in a fire or theft everything is lost together.');
+      if(!air) t.push(':ik-ogoh: No offline/immutable copy — ransomware could encrypt every connected copy.');
+      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Excellent! The plan meets the 3-2-1-1 requirements. Now do not forget to test restoring regularly (…-0).');
+      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 is met. To perfect it, add one offline or immutable copy.');
       w.querySelector('.m13-msg').innerHTML=t.join('<br>');
     }
     w.querySelector('.m13-add').addEventListener('click',function(){if(L.length>=5)return;L.push({m:'cloud',l:'cl',c:'on'});draw();check(false);});
@@ -1048,14 +1048,14 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="Final test for Lecture 13"><script type="application/json">
   [{"q":"What does an incremental backup save?","o":["The data changed since the last backup of any kind","All the data every time","Only the changes since the last full backup","Only system files"],"a":0,"e":"Incremental — the changes since the previous backup (full or incremental)."},
    {"q":"Sunday full + a differential every day. The disaster is on Thursday. What is needed to restore?","o":["Sunday full + Thursday differential","The copies of all days","Only the Thursday copy","Sunday and Monday"],"a":0,"e":"A differential contains all changes since the last full backup."},
-   {"q":"What does RPO mean?","o":["The permitted period of data loss","The time to restore the system","Disk tezligi","Zaxira hajmi"],"a":0,"e":"Recovery Point Objective — the point in time up to which we can restore."},
+   {"q":"What does RPO mean?","o":["The permitted period of data loss","The time to restore the system","Disk speed","Backup size"],"a":0,"e":"Recovery Point Objective — the point in time up to which we can restore."},
    {"q":"Why does RAID 1 not replace a backup?","o":["A deleted or encrypted file changes on both disks at the same time","RAID 1 is very slow","RAID 1 exists only on servers","RAID 1 compresses the data"],"a":0,"e":"RAID only protects against disk failure."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy in another place (offsite)","One full backup","Backup once a day","Bitta parol"],"a":0,"e":"3 copies, 2 kinds of media, 1 offsite."},
-   {"q":"Which copy protects best against ransomware?","o":["An offline or immutable copy","An always-connected external disk","Partition D: on the same disk","Sinxronlanadigan papka"],"a":0,"e":"A copy the virus cannot reach or change."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy in another place (offsite)","One full backup","Backup once a day","One password"],"a":0,"e":"3 copies, 2 kinds of media, 1 offsite."},
+   {"q":"Which copy protects best against ransomware?","o":["An offline or immutable copy","An always-connected external disk","Partition D: on the same disk","Synced folder"],"a":0,"e":"A copy the virus cannot reach or change."},
    {"q":"Which technology does Windows use to back up open files consistently?","o":["Volume Shadow Copy (VSS)","TRIM","S.M.A.R.T.","Secure Boot"],"a":0,"e":"VSS creates a momentary snapshot."},
    {"q":"Why is it often hard to recover a file deleted from an SSD?","o":["Thanks to TRIM the controller clears the freed blocks","An SSD has no file system","An SSD is read-only","A recovery program cannot be installed on an SSD"],"a":0,"e":"TRIM informs the disk about deleted blocks."},
-   {"q":"What is it called when, after a disk is fully replaced, everything is restored together with the OS and programs?","o":["Bare-metal tiklash","Inkremental tiklash","Sinxronlash","Defragmentatsiya"],"a":0,"e":"Restoring onto an empty disk from a full image."},
-   {"q":"300 GB of data is being restored from the cloud over a 100 Mbit/s Internet connection. The approximate time?","o":["Taxminan 7 soat","10 daqiqa","1 soat","3 kun"],"a":0,"e":"100 Mbit/s ≈ 12,5 MB/s; 300 × 1024 / 12,5 ≈ 24 600 s ≈ 6,8 soat (+ amaliy yo‘qotishlar)."}]
+   {"q":"What is it called when, after a disk is fully replaced, everything is restored together with the OS and programs?","o":["Bare-metal recovery","Incremental restore","Synchronisation","Defragmentation"],"a":0,"e":"Restoring onto an empty disk from a full image."},
+   {"q":"300 GB of data is being restored from the cloud over a 100 Mbit/s Internet connection. The approximate time?","o":["About 7 hours","10 minutes","1 hour","3 days"],"a":0,"e":"100 Mbit/s ≈ 12.5 MB/s; 300 × 1024 / 12.5 ≈ 24 600 s ≈ 6.8 hours (+ practical losses)."}]
   </script></div>
 </section>
 
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

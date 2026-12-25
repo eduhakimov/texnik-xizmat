@@ -675,15 +675,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Ticket (order, service card) is required","d":"The written record of the client's complaint: number, date, device, complaint, agreed actions, status."},
-   {"t":"S.M.A.R.T.","d":"Self-monitoring technology for disks: provides information about the health of a disk through attributes (ID, Current, Worst, Threshold, Raw)."},
-   {"t":"Reallocated Sectors Count (05)","d":"The number of sectors (HDDs) found to be bad and moved to the backup sector. Disk is being destroyed as the raw value increases."},
-   {"t":"Current pending sector (C5)","d":"Unread and unstable sectors waiting to be redistributed, with at least zero risk of data loss."},
-   {"t":"The number of UltraDMA CRC error counts","d":"Transmission errors between the disk and controller. It's often not the disk, but a SATA cable or connector that is to blame."},
-   {"t":"Percentage Used (NVMe)","d":"If the manufacturer's estimated percentage of NVMe SSD resources consumed is close to 100, should be scheduled for replacement."},
-   {"t":"OCCT","d":"Stress-test va monitoring dasturi: CPU, xotira, 3D/VRAM va quvvat (Power — CPU+GPU birga) testlari; hisoblash xatolarini aniqlaydi va sensorlarni kuzatadi."},
-   {"t":"The voltage drop","d":"Yuklama ostida quvvat manbai kuchlanishining pasayishi. ATX me’yori bo‘yicha +12V uchun ruxsat etilgan og‘ish taxminan ±5% (11.40–12.60 V)."},
-   {"t":"Verification is performed","d":"After repair, validate the result with those same tests."}
+   {"t":"Ticket (order, service card)","d":"The written record of a customer request: number, date, device, complaint, agreed work, status. The job begins and ends with this document."},
+   {"t":"S.M.A.R.T.","d":"The self-monitoring technology of drives: attributes (ID, Current, Worst, Threshold, Raw) report on disk health."},
+   {"t":"Reallocated Sectors Count (05)","d":"The number of sectors found bad and moved to spare sectors (HDD). If the Raw value keeps growing, the disk is deteriorating."},
+   {"t":"Current Pending Sector (C5)","d":"“Unstable” sectors that could not be read and are awaiting reallocation. If not zero, there is a risk of data loss."},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"Transfer errors between the disk and the controller. Often the culprit is the SATA cable or connector rather than the disk."},
+   {"t":"Percentage Used (NVMe)","d":"The manufacturer’s estimate of the used share of an NVMe SSD’s endurance (%). Near 100, plan a replacement."},
+   {"t":"OCCT","d":"A stress test and monitoring program: CPU, memory, 3D/VRAM and power tests (Power — CPU+GPU together); it detects calculation errors and watches the sensors."},
+   {"t":"Voltage droop","d":"A drop in power supply voltage under load. By the ATX standard the permitted deviation for +12V is about ±5% (11.40–12.60 V)."},
+   {"t":"Verification (retest)","d":"Confirming the result after repair with exactly the same tests. It is the basis of the “before/after” table in the report."}
   ]
   </script></div>
 </section>
@@ -727,11 +727,11 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><b>Note:</b> the voltages shown by HWiNFO and OCCT are read from motherboard sensors and are approximate. If a program shows +12V as 11.2 V, the professional approach is to confirm it with a multimeter or by testing with a known-good power supply.</div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"If CrystalDiskInfo shows Caution, the first thing to do is treat the disk with chkdsk /r.","a":false,"e":"Heavy checks can cause a corrupted disk to fail faster. The first step is to move the data."},
-   {"s":"UltraDMA CRC errors are often related to a SATA cable or connector.","a":true,"e":"The problem was solved when the attribute stopped growing after replacing the cable."},
-   {"s":"A single computer can have two failures at the same time.","a":true,"e":"For example, an outdated HDD and a weak PSU, so the diagnosis doesn't stop with the first discovery."},
-   {"s":"If the computer shuts down during an OCCT Power test, it is obviously a CPU failure.","a":false,"e":"Ko‘pincha quvvat manbai yuklamani ko‘tara olmaydi; harorat va boshqa ko‘rsatkichlar bilan solishtirish kerak."},
-   {"s":"A mandatory part of the post-repair retest report.","a":true,"e":"Otherwise, you can't prove that the problem is fixed."}]
+  [{"s":"If CrystalDiskInfo shows “Caution”, the disk should first be “cured” with chkdsk /r.","a":false,"e":"Heavy checks can make a deteriorating disk fail sooner. The first step is to move the data off."},
+   {"s":"UltraDMA CRC errors are often linked to the SATA cable or connector.","a":true,"e":"If the attribute stops growing after the cable is replaced, the problem is solved."},
+   {"s":"One computer can have two different faults at the same time.","a":true,"e":"For example, an old HDD and a weak PSU. So diagnostics do not stop at the first finding."},
+   {"s":"If the computer shuts down during the OCCT Power test, it is definitely a CPU fault.","a":false,"e":"Usually the power supply cannot handle the load; compare with temperature and other readings."},
+   {"s":"Retesting after repair is a mandatory part of the report.","a":true,"e":"Otherwise you cannot prove the problem has been fixed."}]
   </script></div>
 </section>
 
@@ -816,46 +816,46 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   (function(){
     var w=document.getElementById('a21-svc'); if(!w) return;
     var O=[
-      {id:'TX-2611-014',dev:'Desktop computer (included), Intel Core i5, 8 GB RAM, HDD 1 TB, PSU 400 W (name unknown), discrete video card',
-       comp:'When I run a more complicated program or write an article, it turns off and starts up again. The files open slowly, there\'s a crackling sound inside. 1C is on this computer.',
-       q:[['How long has the problem been going on, and how often?',1,'For about a month, it\'s been going up 2-3 times per day in the last week.'],['Recently installed a new device or application?',1,'A more powerful graphics card was installed two months ago (the power supply has not changed).'],['Are there important data and backup?',1,'1C database and documents No backup!'],['Will there be a message or audio on the screen before you turn it off?',1,'There is no message, it\'s like being drained out of a socket.'],['What color is the hull?',0,''],['Which browser does the customer prefer?',0,'']],
+      {id:'TX-2611-014',dev:'Desktop computer (accounting), Intel Core i5, 8 GB RAM, 1 TB HDD, 400 W PSU (unknown brand), discrete video card',
+       comp:'“When I open a heavier program or produce a report, the computer suddenly shuts down and restarts. Files open slowly and there is a ‘tick-tick’ sound inside. The 1C database is on this computer.”',
+       q:[['Since when has the problem occurred and how often?',1,'For about a month, 2–3 times a day, more often in the last week.'],['Has a new device or program been installed recently?',1,'A more powerful video card was installed two months ago (the power supply was not changed).'],['Is there important data, and is there a backup?',1,'The 1C database and documents — no backup!'],['Is there a message on the screen or a sound before it shuts down?',1,'No message at all — it goes off as if unplugged from the socket.'],['What colour is the case?',0,''],['Which browser does the customer like?',0,'']],
        tools:{
         cdi:'CrystalDiskInfo — Disk 0 (HDD, 1 TB)\nHealth Status : Caution        Temperature : 43 °C\nPower On Hours: 31 260 hours    Power On Count: 4 410 count\n\nID  Attribute Name                 Cur Worst Thr  Raw Values\n05  Reallocated Sectors Count      98   98   36  0000000000A8\n09  Power-On Hours                 65   65    0  000000007A1C\nC5  Current Pending Sector Count  100  100    0  000000000018\nC6  Uncorrectable Sector Count    100  100    0  000000000006\nC7  UltraDMA CRC Error Count      200  200    0  000000000000',
-        hw:'HWiNFO — Sensors (OCCT CPU testi, 15 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               74 °C     36 °C    78 °C    69 °C\nThermal Throttling        No        No       No\nCore Clocks (avg)         3 700 MHz           3 900 MHz\nGPU Temperature           49 °C     38 °C    51 °C\n+12V                      11.86 V   11.79 V  12.10 V\n+5V                       5.04 V    5.01 V   5.08 V\nCPU Fan                   1 640 RPM          1 720 RPM',
-        occt:'OCCT — natijalar\nCPU (15 daq)      : xatolar 0, harorat max 78 °C\nMemory (15 daq)   : xatolar 0\nPower (CPU+GPU)   : 3 daq 40 s da tizim kutilmaganda qayta yuklandi\n                    oxirgi qayd: +12V min 11.21 V (sensor, taxminiy)\nEslatma: 3D testida yolg‘iz o‘zi 8 daq barqaror, +12V min 11.62 V'},
-       f:[['HDD yemirilmoqda: 05, C5, C6 Raw > 0, holat «Caution»',1],['Quvvat manbai CPU+GPU yuklamasida +12V ni ushlay olmaydi (≈11.2 V, qayta yuklanish)',1],['Processor is overheating and throttling',0],['There are errors in the RAM module',0],['SATA cable failure (C7 errors)',0],['The video card is overheated',0]],
-       a:[['backup','Immediately move client data (database 1C, documents) to an external drive',2],['ssd','Replace the HDD with an SSD, clone the system or restore from image',2],['psu','Installing a high-quality PSU with sufficient power and new graphics card',2],['clean','Preventive cleaning of the corpus from dust',1],['chk','"treat" the HDD with chkdsk /r, leaving it on this disk',-1],['ram','Replacing the RAM modules',-1],['os','Reinstall Windows as the first step',-1],['volt','Increase processor power in BIOS',-1]],
+        hw:'HWiNFO — Sensors (OCCT CPU test, 15 minutes)\nSensor                    Current   Min      Max      Avg\nCPU Package               74 °C     36 °C    78 °C    69 °C\nThermal Throttling        No        No       No\nCore Clocks (avg)         3 700 MHz           3 900 MHz\nGPU Temperature           49 °C     38 °C    51 °C\n+12V                      11.86 V   11.79 V  12.10 V\n+5V                       5.04 V    5.01 V   5.08 V\nCPU Fan                   1 640 RPM          1 720 RPM',
+        occt:'OCCT — results\nCPU (15 min)      : errors 0, max temperature 78 °C\nMemory (15 min)   : errors 0\nPower (CPU+GPU)   : the system restarted unexpectedly at 3 min 40 s\n                    last record: +12V min 11.21 V (sensor, approximate)\nNote: the 3D test alone is stable for 8 min, +12V min 11.62 V'},
+       f:[['The HDD is deteriorating: 05, C5, C6 Raw > 0, status “Caution”',1],['The power supply cannot hold +12V under CPU+GPU load (≈11.2 V, restart)',1],['The CPU is overheating and throttling',0],['There are errors in a RAM module',0],['The SATA cable is faulty (C7 errors)',0],['The video card is overheating',0]],
+       a:[['backup','Urgently copy the customer’s data (1C database, documents) to an external disk',2],['ssd','Replace the HDD with an SSD, clone the system or restore it from an image',2],['psu','Install a quality PSU with enough power for the new video card',2],['clean','Clean the dust out of the case as maintenance',1],['chk','“Cure” the HDD with chkdsk /r and keep using that disk',-1],['ram','Replace the RAM modules',-1],['os','Reinstall Windows as the first step',-1],['volt','Raise the CPU voltage in BIOS',-1]],
        first:'backup',
-       retest:'Qayta sinov (yangi SSD + yangi PSU):\nCrystalDiskInfo (SSD) : Health Status Good (100 %), 41 °C\nOCCT Power (CPU+GPU) : 30 daq, xatolar 0, qayta yuklanish yo‘q\nHWiNFO +12V          : min 11.94 V, max 12.06 V\nCPU Package max      : 77 °C, Throttling: No\n1C bazasi va hujjatlar: ochildi, butun',
-       res:'full',rec:['Establish weekly automatic backup (3-2-1) for important data.','Calculate the power reserve before adding a new unit.','Check disk status with CrystalDiskInfo every 6 months.']},
-      {id:'TX-2611-022',dev:'Laptop (student), 16 GB of RAM (2×8 GB, replaceable), NVMe SSD 512 GB, 3 years old and is available for purchase',
-       comp:'FPS drops after 20 minutes of play, fan is too high. Occasionally a blue screen appears: MEMORY_MANAGEMENT. My diploma is on this laptop.',
-       q:[['When does the blue screen appear, and with what code?',1,'Asosan o‘yin yoki ko‘p tab paytida; kod — MEMORY_MANAGEMENT.'],['Where and on what surfaces will the laptop be used?',1,'Ko‘pincha karavotda; hech qachon tozalanmagan.'],['Recently added memory or other part?',1,'Half a year ago, the store added an extra 8GB module.'],['Are there important data and backup?',1,'The diploma work only has an old copy on Google Drive.'],['Do you have a laptop bag?',0,''],['What games does he like?',0,'']],
+       retest:'Retest (new SSD + new PSU):\nCrystalDiskInfo (SSD) : Health Status Good (100 %), 41 °C\nOCCT Power (CPU+GPU) : 30 min, errors 0, no restarts\nHWiNFO +12V          : min 11.94 V, max 12.06 V\nCPU Package max      : 77 °C, Throttling: No\n1C database and documents: opened, intact',
+       res:'full',rec:['Set up a weekly automatic backup (3-2-1) for important data.','Calculate the power supply headroom before adding new hardware.','Check disk health with CrystalDiskInfo every 6 months.']},
+      {id:'TX-2611-022',dev:'Laptop (student), 16 GB RAM (2×8 GB, replaceable), 512 GB NVMe SSD, 3 years old',
+       comp:'“After 20 minutes of gaming FPS drops sharply and the fan is very loud. Sometimes a blue screen appears: MEMORY_MANAGEMENT. My thesis is on this laptop.”',
+       q:[['When does the blue screen appear and with which code?',1,'Mostly while gaming or with many tabs open; the code is MEMORY_MANAGEMENT.'],['Where and on what surface is the laptop used?',1,'Mostly on the bed; never cleaned.'],['Was memory or another part added recently?',1,'Half a year ago a shop added an extra 8 GB module.'],['Is there important data, and is there a backup?',1,'The thesis — there is only an old copy on Google Drive.'],['Does the laptop have a bag?',0,''],['Which games do they like?',0,'']],
        tools:{
         cdi:'CrystalDiskInfo — Disk 0 (NVMe, 512 GB)\nHealth Status : Good (96 %)      Temperature : 46 °C\nPower On Hours: 6 120 hours      Power On Count: 1 480 count\n\nID  Attribute Name                          Raw Values\n01  Critical Warning                        000000000000\n03  Available Spare                         000000000064\n05  Percentage Used                         000000000004\n0E  Media and Data Integrity Errors         000000000000\n0D  Unsafe Shutdowns                        00000000002F',
-        hw:'HWiNFO — Sensors (o‘yin, 25 daqiqa)\nSensor                    Current   Min      Max      Avg\nCPU Package               99 °C     47 °C    100 °C   91 °C\nThermal Throttling        Yes       No       Yes\nCore Clocks (avg)         1 900 MHz           4 200 MHz\nGPU Temperature           87 °C     45 °C    88 °C\nCPU Fan                   5 900 RPM          6 000 RPM\nBattery / AC              AC adapter, 19.5 V',
-        occt:'OCCT — natijalar\nCPU (10 daq)       : xatolar 0, 2-daqiqadan throttling, max 100 °C\nMemory (20 daq)    : xatolar 7 (dastlabki 6 daqiqada)\n                     Memory testi XMP o‘chiq holatda ham xato berdi\nPower              : o‘tkazilmadi (harorat sababli)\nQo‘shimcha: MemTest86 bilan modullar alohida sinalganda\n            2-slotdagi (qo‘shilgan) modulda xatolar, 1-modul xatosiz'},
-       f:[['Protsessor qizib throttling qilmoqda (99–100 °C, chastota 1.9 GHz)',1],['Added RAM module is faulty (OCCT and MemTest86 errors)',1],['NVMe SSD is cracked',0],['Power adapter does not hold voltage',0],['Unsafe Shutdowns (0D) value requires disk replacement',0],['Malware is loading the processor',0]],
-       a:[['backup','Quickly back up diploma work and important files',2],['cool','Cleaning of cooling system and replacement of thermostat',2],['ram','Replacing a faulty RAM module (a new one of the same type)',2],['advice','Recommend using the notebook on a hard surface',1],['nvme','Replacing the NVMe SSD',-1],['os','Reinstalling Windows',-1],['fan','Set the fan to minimum speed in BIOS (for noise)',-1],['pagefile','Delete the pagination file',-1]],
+        hw:'HWiNFO — Sensors (game, 25 minutes)\nSensor                    Current   Min      Max      Avg\nCPU Package               99 °C     47 °C    100 °C   91 °C\nThermal Throttling        Yes       No       Yes\nCore Clocks (avg)         1 900 MHz           4 200 MHz\nGPU Temperature           87 °C     45 °C    88 °C\nCPU Fan                   5 900 RPM          6 000 RPM\nBattery / AC              AC adapter, 19.5 V',
+        occt:'OCCT — results\nCPU (10 min)       : errors 0, throttling from minute 2, max 100 °C\nMemory (20 min)    : errors 7 (in the first 6 minutes)\n                     The memory test failed even with XMP off\nPower              : not run (because of temperature)\nAdditionally: when the modules were tested separately with MemTest86\n            errors in the module in slot 2 (the added one), none in module 1'},
+       f:[['The CPU is overheating and throttling (99–100 °C, frequency 1.9 GHz)',1],['The added RAM module is faulty (OCCT and MemTest86 errors)',1],['The NVMe SSD is deteriorating',0],['The power adapter cannot hold the voltage',0],['The Unsafe Shutdowns (0D) value requires replacing the disk',0],['Malware is loading the CPU',0]],
+       a:[['backup','Back up the thesis and important files urgently',2],['cool','Clean the cooling system and replace the thermal paste',2],['ram','Replace the faulty RAM module (with a new one of a compatible type)',2],['advice','Advise using the laptop on a hard surface',1],['nvme','Replace the NVMe SSD',-1],['os','Reinstalling Windows',-1],['fan','Set the fan to minimum speed in BIOS (because of noise)',-1],['pagefile','Turn off the page file',-1]],
        first:'backup',
-       retest:'Qayta sinov (tozalangan sovutish + yangi RAM moduli):\nHWiNFO (o‘yin 30 daq) : CPU Package max 86 °C, Throttling: No, chastota barqaror\nOCCT Memory (30 daq)  : xatolar 0\nMemTest86 (1 to‘liq o‘tish) : xatolar 0\n3 kunlik foydalanish  : ko‘k ekran yo‘q (mijoz bilan qo‘ng‘iroq)',
-       res:'full',rec:['Don\'t use the nozzle on a soft surface, cool it down if necessary.','Annual preventive cleaning of the cooling system.','Xotira qo‘shishda modullar mosligi (tur, chastota, kuchlanish) tekshirilsin; diplom ishi uchun muntazam zaxira.']}
+       retest:'Retest (cleaned cooling + new RAM module):\nHWiNFO (game 30 min) : CPU Package max 86 °C, Throttling: No, stable frequency\nOCCT Memory (30 min)  : errors 0\nMemTest86 (1 full pass) : errors 0\n3 days of use         : no blue screens (phone call with the customer)',
+       res:'full',rec:['Do not use the laptop on a soft surface; use a cooling pad if needed.','Clean the cooling system every year as maintenance.','When adding memory, check module compatibility (type, frequency, voltage); back up the thesis regularly.']}
     ];
     var cur=0, stg=0, st=[{},{}], closed={}, seen={};
     var orders=w.querySelector('.a21-orders'), body=w.querySelector('.a21-body'), out=w.querySelector('.a21-out'), nx=w.querySelector('.a21-next');
-    O.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'-buyurtma ('+o.id+')';b.addEventListener('click',function(){pick(k);});orders.appendChild(b);});
+    O.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'th order ('+o.id+')';b.addEventListener('click',function(){pick(k);});orders.appendChild(b);});
     function steps(){[].forEach.call(w.querySelectorAll('.a21-steps span'),function(s,i){s.className=(i<stg||(closed[cur]&&i<=4))?'done':(i===stg?'cur':'');});}
     function pick(k){cur=k;stg=st[k].stg||0;seen={};[].forEach.call(orders.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!closed[j]);});
-      var o=O[k];w.querySelector('.a21-ticket').innerHTML='<b>Tiket '+o.id+'</b> · '+o.dev+'<br><b>Shikoyat:</b> '+o.comp;render();}
+      var o=O[k];w.querySelector('.a21-ticket').innerHTML='<b>Ticket '+o.id+'</b> · '+o.dev+'<br><b>Complaint:</b> '+o.comp;render();}
     function list(arr,name){return '<ul>'+arr.map(function(x,i){return '<li><label><input type="checkbox" name="'+name+'" value="'+i+'"> <span>'+x[0]+'</span></label></li>';}).join('')+'</ul>';}
     function render(){var o=O[cur];steps();nx.disabled=true;out.style.border='';
-      if(stg===0){body.innerHTML='<b>1. the receipt.</b> Identify questions that are important for the diagnosis (not unnecessary):'+list(o.q,'q');out.textContent='Select the questions and test them.';}
-      else if(stg===1){body.innerHTML='<b>2 Diagnostics is the first step.</b> Launch tools (all three):<div class="a21-tools"><button class="btn sm" type="button" data-t="cdi">This is CrystalDiskInfo</button><button class="btn sm" type="button" data-t="hw">HWiNFO is</button><button class="btn sm" type="button" data-t="occt">OCCT</button></div><div class="a21-panel">And that\'s where it comes in.</div><p style="margin:10px 0 0"><b>Collected works</b> Select all lines:</p>'+list(o.f,'f');
+      if(stg===0){body.innerHTML='<b>1. Intake.</b> Tick the questions that matter for diagnostics (not the unnecessary ones):'+list(o.q,'q');out.textContent='Choose the questions and check.';}
+      else if(stg===1){body.innerHTML='<b>2. Diagnostics.</b> Run the tools (all three):<div class="a21-tools"><button class="btn sm" type="button" data-t="cdi">CrystalDiskInfo</button><button class="btn sm" type="button" data-t="hw">HWiNFO</button><button class="btn sm" type="button" data-t="occt">OCCT</button></div><div class="a21-panel">The result appears here.</div><p style="margin:10px 0 0"><b>Findings</b> — tick all the correct ones:</p>'+list(o.f,'f');
         [].forEach.call(body.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');seen[t]=1;b.classList.add('seen');body.querySelector('.a21-panel').textContent=o.tools[t];});});
-        out.textContent='Read the results from all three instruments, then mark your findings.';}
-      else if(stg===2){body.innerHTML='<b>3. Plan of repair.</b> Mark the work to be done:'+list(o.a,'a')+'<label>The first thing to do:<select class="a21-first"><option value="">Select</option>'+o.a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';out.textContent='Make a plan and check it.';}
-      else if(stg===3){body.innerHTML='<b>4. Qayta sinov.</b><div class="a21-panel">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><label style="display:block;margin-top:8px">Conclusion on the result:<select class="a21-res"><option value="">Select</option><option value="full">All malfunctions have been resolved and the plant is ready for commissioning</option><option value="part">Partially eliminated, requires additional repair</option><option value="no">The problem is fixed</option></select></label>';out.textContent='Read the test results again and choose your conclusion.';}
-      else {body.innerHTML='<b>5. Hisobot.</b><div class="a21-g2"><label>Usta (F.I.Sh.):<input type="text" class="a21-who" placeholder="masalan, Aliyev Sardor"></label><label>Guruh:<input type="text" class="a21-grp" placeholder="masalan, 301-guruh"></label></div><div class="a21-rep-wrap"></div>';out.textContent='Enter the data and a Check step report will be created.';
+        out.textContent='Read the results of all three tools, then tick the findings.';}
+      else if(stg===2){body.innerHTML='<b>3. Repair plan.</b> Tick the work to be done:'+list(o.a,'a')+'<label>The first job to do:<select class="a21-first"><option value="">— select —</option>'+o.a.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></label>';out.textContent='Make the plan and check it.';}
+      else if(stg===3){body.innerHTML='<b>4. Retest.</b><div class="a21-panel">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><label style="display:block;margin-top:8px">Conclusion from the result:<select class="a21-res"><option value="">— select —</option><option value="full">All faults fixed, the device is ready to hand over</option><option value="part">Partly fixed, further repair needed</option><option value="no">The problem remains</option></select></label>';out.textContent='Read the retest result and choose a conclusion.';}
+      else {body.innerHTML='<b>5. Hisobot.</b><div class="a21-g2"><label>Usta (F.I.Sh.):<input type="text" class="a21-who" placeholder="masalan, Aliyev Sardor"></label><label>Guruh:<input type="text" class="a21-grp" placeholder="masalan, 301-guruh"></label></div><div class="a21-rep-wrap"></div>';out.textContent='Enter the data and click “Check the stage” — the report will be generated.';
         if(closed[cur]) build();}
     }
     function checked(name){return [].map.call(body.querySelectorAll('input[name='+name+']:checked'),function(i){return +i.value;});}
@@ -863,23 +863,23 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
       var F=o.f.filter(function(x){return x[1];}).map(function(x){return '<li>'+x[0]+'</li>';}).join('');
       var A=(st[cur].acts||[]).map(function(i){return '<li>'+o.a[i][1]+'</li>';}).join('');
       var d=new Date(), ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
-      body.querySelector('.a21-rep-wrap').innerHTML='<div class="a21-rep"><b>SERVIS HISOBOTI · '+o.id+'</b> · '+ds+'<table><tr><td>Qurilma</td><td>'+o.dev+'</td></tr><tr><td>Shikoyat</td><td>'+o.comp+'</td></tr><tr><td>Diagnostics and</td><td>CrystalDiskInfo, HWiNFO, OCCT (results are included)</td></tr><tr><td>Diagnosis of</td><td><ul>'+F+'</ul></td></tr><tr><td>Bajarilgan ishlar</td><td><ol>'+A+'</ol></td></tr><tr><td>Qayta sinov</td><td style="white-space:pre-wrap;font-family:var(--f-mono);font-size:.85rem">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td></tr><tr><td>Tavsiyalar</td><td><ul>'+o.rec.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></td></tr><tr><td>Usta</td><td>'+who.replace(/</g,'&lt;')+' ('+grp.replace(/</g,'&lt;')+')</td></tr></table><small>Save the report as a screenshot, or copy its text and paste it on your service card.</small></div>';}
+      body.querySelector('.a21-rep-wrap').innerHTML='<div class="a21-rep"><b>SERVICE REPORT · '+o.id+'</b> · '+ds+'<table><tr><td>Device</td><td>'+o.dev+'</td></tr><tr><td>Complaint</td><td>'+o.comp+'</td></tr><tr><td>Diagnostics</td><td>CrystalDiskInfo, HWiNFO, OCCT (results attached)</td></tr><tr><td>Diagnosis</td><td><ul>'+F+'</ul></td></tr><tr><td>Work done</td><td><ol>'+A+'</ol></td></tr><tr><td>Retest</td><td style="white-space:pre-wrap;font-family:var(--f-mono);font-size:.85rem">'+o.retest.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td></tr><tr><td>Recommendations</td><td><ul>'+o.rec.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></td></tr><tr><td>Technician</td><td>'+who.replace(/</g,'&lt;')+' ('+grp.replace(/</g,'&lt;')+')</td></tr></table><small>Save the report as a screenshot or copy its text and add it to your service card.</small></div>';}
     w.querySelector('.a21-chk').addEventListener('click',function(){var o=O[cur],ok=false,msg='';
       if(stg===0){var c=checked('q'),need=o.q.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
         var miss=need.filter(function(i){return c.indexOf(i)<0;}).length, extra=c.filter(function(i){return !o.q[i][1];}).length;
-        [].forEach.call(body.querySelectorAll('input[name=q]'),function(i){var x=o.q[+i.value];if(i.checked&&x[1]){var lb=i.parentNode;lb.classList.add('ans');if(!lb.querySelector('small'))lb.querySelector('span').insertAdjacentHTML('beforeend','<small>Mijoz: '+x[2]+'</small>');}});
-        ok=!miss&&!extra; msg=ok?':ik-ok: Yaxshi suhbat! Javoblarni o‘qing — ular tashxisga yo‘l ko‘rsatadi (ayniqsa zaxira masalasi).':':ik-xato: '+(miss?miss+' There was no real question asked. ':'')+(extra?extra+' It\'s not about the diagnosis. ':'');}
-      else if(stg===1){ if(!(seen.cdi&&seen.hw&&seen.occt)){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: Avval uchala asbobning natijasini oching.';return;}
+        [].forEach.call(body.querySelectorAll('input[name=q]'),function(i){var x=o.q[+i.value];if(i.checked&&x[1]){var lb=i.parentNode;lb.classList.add('ans');if(!lb.querySelector('small'))lb.querySelector('span').insertAdjacentHTML('beforeend','<small>Client: '+x[2]+'</small>');}});
+        ok=!miss&&!extra; msg=ok?':ik-ok: Good conversation! Read the answers — they point the way to the diagnosis (especially the backup issue).':':ik-xato: '+(miss?miss+' important question(s) not asked. ':'')+(extra?extra+' question(s) unrelated to diagnostics. ':'');}
+      else if(stg===1){ if(!(seen.cdi&&seen.hw&&seen.occt)){out.style.border='1px solid var(--warn)';out.innerHTML=':ik-ogoh: First open the results of all three tools.';return;}
         var c2=checked('f'),need2=o.f.map(function(x,i){return x[1]?i:-1;}).filter(function(i){return i>=0;});
         var miss2=need2.filter(function(i){return c2.indexOf(i)<0;}).length, extra2=c2.filter(function(i){return !o.f[i][1];}).length;
-        ok=!miss2&&!extra2; msg=ok?':ik-ok: Tashxis to‘g‘ri: '+need2.length+' We\'ve found independent failures, and each has been substantiated.':':ik-xato: '+(miss2?miss2+' The real failure was overlooked. ':'')+(extra2?extra2+' the findings are not supported by evidence (read numbers: Raw, Max, number of errors). ':'');}
+        ok=!miss2&&!extra2; msg=ok?':ik-ok: The diagnosis is correct: '+need2.length+' independent fault(s) found, each backed by evidence.':':ik-xato: '+(miss2?miss2+' real fault(s) were overlooked. ':'')+(extra2?extra2+' finding(s) are not supported by evidence (re-read the numbers: Raw, Max, error count). ':'');}
       else if(stg===2){var c3=checked('a'),fs=(body.querySelector('.a21-first')||{}).value;
         var miss3=o.a.filter(function(x,i){return x[2]===2&&c3.indexOf(i)<0;}).length, bad3=c3.filter(function(i){return o.a[i][2]<0;});
         ok=!miss3&&!bad3.length&&fs===o.first&&c3.indexOf(o.a.map(function(x){return x[0];}).indexOf(o.first))>=0;
         if(ok){st[cur].acts=c3.slice().sort(function(a,b){return (o.a[a][0]===o.first?-1:0)-(o.a[b][0]===o.first?-1:0);});}
-        msg=ok?':ik-ok: Reja to‘g‘ri: avval mijoz ma’lumotlari, keyin sababni bartaraf etuvchi ishlar.':':ik-xato: '+(miss3?miss3+' There\'s not a lot of work that needs to be done. ':'')+(bad3.length?'The plan contains a harmful or unnecessary task:'+o.a[bad3[0]][1]+'». ':'')+(fs!==o.first?'Think back to step one: What\'s the most valuable thing you have if your disk or system is unstable? ':'');}
-      else if(stg===3){var r=(body.querySelector('.a21-res')||{}).value; ok=r===o.res; msg=ok?':ik-ok: To‘g‘ri — barcha testlar xatosiz, belgilar yo‘qolgan.':':ik-xato: Qayta sinov raqamlarini o‘qing: xatolar soni, harorat, kuchlanish, qayta yuklanish.';}
-      else {build();ok=true;closed[cur]=true;orders.children[cur].classList.add('ok');var n=Object.keys(closed).length;w.querySelector('.a21-score').textContent=n+' / 2 buyurtma yopildi';msg=':ik-kubok: Buyurtma yopildi! Hisobot tayyor.'+(n===2?' <b>Both orders closed Add screenshots to the report.</b>':'');steps();}
+        msg=ok?':ik-ok: The plan is correct: the customer’s data first, then the work that removes the cause.':':ik-xato: '+(miss3?miss3+' necessary job(s) missing from the plan. ':'')+(bad3.length?'The plan contains a harmful or unnecessary job: «'+o.a[bad3[0]][1]+'». ':'')+(fs!==o.first?'Rethink the first step: if the disk or system is unstable, what is the most valuable thing? ':'');}
+      else if(stg===3){var r=(body.querySelector('.a21-res')||{}).value; ok=r===o.res; msg=ok?':ik-ok: Correct — all tests are error-free and the symptoms are gone.':':ik-xato: Read the retest numbers: error count, temperature, voltage, restarts.';}
+      else {build();ok=true;closed[cur]=true;orders.children[cur].classList.add('ok');var n=Object.keys(closed).length;w.querySelector('.a21-score').textContent=n+' / 2 buyurtma yopildi';msg=':ik-kubok: The order is closed! The report is ready.'+(n===2?' <b>Both orders are closed — add the screenshots to your report.</b>':'');steps();}
       out.style.border='1px solid '+(ok?'var(--ok)':'var(--bad)');out.innerHTML=msg;nx.disabled=!(ok&&stg<4);});
     nx.addEventListener('click',function(){if(stg<4){stg++;st[cur].stg=stg;render();}});
     pick(0);
@@ -888,10 +888,10 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the technician's decision"><script type="application/json">
-  [{"t":"CRC errors are increasing","task":"<p>CrystalDiskInfo: Health Status Good, 05 = 0, C5 = 0, lekin C7 (UltraDMA CRC Error Count) bir haftada 12 dan 340 ga o‘sdi. Kompyuter ba’zan bir necha soniya «qotadi».</p>","predict":{"q":"Birinchi amal?","o":["Replace the SATA cable (and connector) and watch C7 grow","Immediately replace disk","Reinstalling Windows","Replacing the RAM"],"a":0},"result":"Replacing the SATA cable","why":"CRC Transmission errors, not disk space. If the attribute stops growing when the cable is replaced Problem solved.","more":"C7 doesn't decrease (it's a counter) the important thing is that it doesn't increase."},
-   {"t":"Switching only in Power test","task":"<p>OCCT CPU 30 minutes without error, 3D 30 minutes without mistake, Power (CPU+GPU combined) 4 minutes to shut down.</p>","predict":{"q":"The most likely culprit?","o":["Power source (cannot support the total load)","Protsessor","Videokarta","Disk"],"a":0},"result":"Quvvat manbai","why":"Each component is individually stable, switching only when their combined consumption exceeds the PSU's capacity typical PSU scenario.","more":"Verification: Test with a given password and an adequate power output."},
-   {"t":"Caution and chkdsk","task":"<p>HDD «Caution», Pending = 24. Hamkasbingiz: «Keling, chkdsk /r ni ishga tushiraylik, u yomon sektorlarni tuzatadi».</p>","predict":{"q":"To‘g‘ri yondashuv?","o":["Move data/image first, then replace the disk","Start chkdsk / r immediately","Defragmenting the disk","Doing nothing"],"a":0},"result":"Avval ma’lumotlar","why":"chkdsk /r reads the entire disk A large load on a crashed disk. Increases the risk of data loss.","more":"When copying a disk, the most important files are moved first (in agreement with the client)."},
-   {"t":"Ikki nosozlik","task":"<p>The laptop has throttling (100 °C) and errors in the RAM test.</p>","predict":{"q":"Natija?","o":["FPS drops will disappear, but blue screens continue","Hammasi tuzaladi","Nothing changes","Noutbuk yonmaydi"],"a":0},"result":"Qisman tuzalish","why":"Two independent causes two repairs.","more":"So the diagnosis doesn't stop with the first finding."}]
+  [{"t":"CRC errors are growing","task":"<p>CrystalDiskInfo: Health Status Good, 05 = 0, C5 = 0, but C7 (UltraDMA CRC Error Count) grew from 12 to 340 in a week. The computer sometimes “freezes” for a few seconds.</p>","predict":{"q":"The first action?","o":["Replace the SATA cable (and connector) and watch whether C7 keeps growing","Replacing the disk at once","Reinstalling Windows","Replace the RAM"],"a":0},"result":"Replace the SATA cable","why":"CRC means transfer errors, not the disk surface. If the attribute stops growing after the cable is replaced, the problem is solved.","more":"The C7 value does not decrease (it is a counter) — what matters is that it no longer grows."},
+   {"t":"Shutdown only in the Power test","task":"<p>OCCT CPU — 30 min without errors, 3D — 30 min without errors, Power (CPU+GPU together) — the computer shut down after 4 minutes. Temperature always normal.</p>","predict":{"q":"The most likely culprit?","o":["The power supply (cannot handle the combined load)","Processor","Graphics card","Disk"],"a":0},"result":"Power supply","why":"Each component is stable alone; shutdown only when their combined draw exceeds the PSU’s capability is the typical PSU picture.","more":"Confirmation: test with a known-good PSU of sufficient power."},
+   {"t":"Caution and chkdsk","task":"<p>HDD “Caution”, Pending = 24. Your colleague: “Let’s run chkdsk /r, it will fix the bad sectors”.</p>","predict":{"q":"The right approach?","o":["First copy/image the data, then replace the disk","Run chkdsk /r at once","Defragmenting the disk","Doing nothing"],"a":0},"result":"Data first","why":"chkdsk /r reads through the whole disk — a heavy load on a deteriorating disk. The risk of data loss grows.","more":"When copying from the disk, the most important files go first (agreed with the customer)."},
+   {"t":"Two faults","task":"<p>A laptop has throttling (100 °C) and errors in the RAM test. The technician only replaced the thermal paste.</p>","predict":{"q":"Result?","o":["The FPS drops stop, but the blue screens continue","Everything gets fixed","Nothing changes","The laptop does not turn on"],"a":0},"result":"Partial fix","why":"Two independent causes mean two repairs. In the retest the Memory test still fails.","more":"That is why diagnostics do not stop at the first finding."}]
   </script></div>
 </section>
 
@@ -901,31 +901,31 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   <div class="callout note"><b>Task 1.</b> Fully close both orders in the “Service workbench” simulator (2 / 2) and save both reports. For each order, write in 2–3 sentences why the “first step” is exactly that one.</div>
 
   <div class="w-match" data-title="2. Tool → what it detects"><script type="application/json">
-  [["CrystalDiskInfo","Disk sog‘ligi (S.M.A.R.T.), harorat, ishlagan soatlar"],["HWiNFO","Temperature, frequency, throttling, voltage and fans"],["OCCT CPU","Processor stability under load and computational errors"],["OCCT Memory","Operating memory errors"],["OCCT Power","Stability of the power supply on CPU+GPU co-load"],["CrystalDiskMark","Read/write disk speed"]]
+  [["CrystalDiskInfo","Disk health (S.M.A.R.T.), temperature, hours of operation"],["HWiNFO","Temperature, frequency, throttling, voltage, fans"],["OCCT CPU","CPU stability under load and calculation errors"],["OCCT Memory","RAM errors"],["OCCT Power","Power supply stability under combined CPU+GPU load"],["CrystalDiskMark","Disk read/write speed"]]
   </script></div>
 
   <div class="w-order" data-title="3. Sequence of comprehensive service"><script type="application/json">
-  ["Opening a ticket and writing the complaint with the client ' s words","Questions: when, under what conditions, changes, reserve","Taking pictures of the landscape and finds","Check the disk status with CrystalDiskInfo","Move data if the disk is suspicious","OCCT tests under HWiNFO (CPU → Memory → Power)","Agreeing the diagnosis and repair plan with the client","Repair, retest and reporting"]
+  ["Open a ticket and record the complaint in the customer’s words","Questions: since when, under what conditions, changes, backup","Visual inspection and photographing the findings","Check the disk health with CrystalDiskInfo","If the disk is suspect, move the data off","OCCT tests under HWiNFO monitoring (CPU → Memory → Power)","Agree the diagnosis and repair plan with the customer","Repair, retest and hand over with a report"]
   </script></div>
 
   <div class="w-quiz" data-title="4. S.M.A.R.T. and hex"><script type="application/json">
-  [{"q":"CrystalDiskInfo: 05 Reallocated Sectors Count, Raw = <code>0000000000A8</code>. Necha sektor?","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
-   {"q":"NVMe: Percentage Used = 4%, Available Spare = 100%, Integrity Errors = 0. Xulosa?","o":["The disk is empty, a small amount of resources has been consumed","Disk needs to be replaced","Disk 4% sog‘","Disk ishlamayapti"],"a":0,"e":"Percentage Used — sarflangan resurs; 4% juda kam."},
-   {"q":"Which attribute most often indicates a cable/plug problem?","o":["C7 UltraDMA CRC Error Count is used","05 Reallocated Sectors Count","09 Power-On Hours","C5 Current Pending Sector"],"a":0,"e":"CRC transmission errors"},
-   {"q":"What is the most common reason for Health Status Caution?","o":["Raw value of an important attribute such as 05, C5 or C6 is greater than zero","Disk yangi","Harorat 35 °C","Disk SSD"],"a":0,"e":"CrystalDiskInfo will warn about these attributes in the default setting."}]
+  [{"q":"CrystalDiskInfo: 05 Reallocated Sectors Count, Raw = <code>0000000000A8</code>. How many sectors?","o":["168","8","10","A8 ta"],"a":0,"e":"0xA8 = 10×16 + 8 = 168."},
+   {"q":"NVMe: Percentage Used = 4%, Available Spare = 100%, Integrity Errors = 0. Conclusion?","o":["The disk is healthy, a small part of its endurance is used","The disk must be replaced","Disk health 4%","The disk is not working"],"a":0,"e":"Percentage Used is the consumed resource; 4% is very little."},
+   {"q":"Which attribute often points to a cable/connector problem?","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors Count","09 Power-On Hours","C5 Current Pending Sector"],"a":0,"e":"CRC means transfer errors."},
+   {"q":"The usual reason for Health Status “Caution”?","o":["The Raw value of important attributes such as 05, C5 or C6 is greater than zero","The disk is new","Temperature 35 °C","Disk SSD"],"a":0,"e":"With default settings CrystalDiskInfo warns based on these attributes."}]
   </script></div>
 
   <div class="w-quiz" data-title="5. OCCT and HWiNFO results"><script type="application/json">
-  [{"q":"HWiNFO: +12V Min 11.18 V (Power testi paytida). ATX me’yori ±5% bo‘lsa, bu qanday baholanadi?","o":["Me’yordan past (11.40 V dan kam) — PSU ni tekshirish kerak","Me’yorda","Juda yuqori","Ahamiyatsiz"],"a":0,"e":"12 V × 0.95 = 11.40 V. Sensor taxminiy bo‘lsa ham, bu jiddiy signal — multimetr yoki boshqa PSU bilan tasdiqlang."},
-   {"q":"OCCT Memory: There are errors when XMP is turned on, there are none when XMP is turned off.","o":["Modules are unstable at XMP frequency/times standard mode or other setting","RAM is completely faulty","Protsessor nosoz","Disk nosoz"],"a":0,"e":"The problem is in the configuration (the accelerated profile), not the module."},
-   {"q":"The CPU test temperature is 100°C, throttling Yes, errors 0.","o":["Cleaning the cooler and replacing the thermostat","Replacing the CPU","Replacing the RAM","Increase the voltage in BIOS"],"a":0,"e":"Xatolar yo‘q — protsessor soz; muammo issiqlikni chiqarishda."}]
+  [{"q":"HWiNFO: +12V Min 11.18 V (during the Power test). With the ATX standard of ±5%, how is this assessed?","o":["Below the standard (less than 11.40 V) — the PSU should be checked","Normal","Very high","Insignificant"],"a":0,"e":"12 V × 0.95 = 11.40 V. Even if the sensor is approximate, this is a serious signal — confirm with a multimeter or another PSU."},
+   {"q":"OCCT Memory: errors with XMP on, none with XMP off. Conclusion?","o":["The modules are unstable at the XMP frequency/timings — use standard mode or other settings","The RAM is completely faulty","The processor is faulty","Faulty disk"],"a":0,"e":"The problem is in the setting (the overclocked profile), not the module."},
+   {"q":"In the CPU test: temperature 100 °C, throttling Yes, errors 0. The first repair?","o":["Clean the cooling system and replace the thermal paste","Replace the CPU","Replace the RAM","Raise the voltage in BIOS"],"a":0,"e":"No errors, so the CPU is healthy; the problem is in removing the heat."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Service ethics and procedure"><script type="application/json">
-  [{"s":"The patient's personal files can be viewed during the diagnosis.","a":false,"e":"Only within the agreed work and if necessary (e.g., checking file names when transferring data)."},
-   {"s":"The customer is informed about the replaced old part.","a":true,"e":"The old part is returned to the customer or recycled with his consent."},
-   {"s":"The customer's consent is obtained before a part replacement.","a":true,"e":"Price and term are agreed upon."},
-   {"s":"Without retesting, the device can be handed over as \"ready\" if the master is trustworthy.","a":false,"e":"It's not belief, it's the measure that counts."}]
+  [{"s":"The customer’s personal files may be looked through during diagnostics.","a":false,"e":"Only within the agreed work and if necessary (for example, checking file names while moving data)."},
+   {"s":"The customer is informed about a replaced old part.","a":true,"e":"The old part is returned to the customer or disposed of with their consent."},
+   {"s":"The customer’s consent is obtained before replacing a part.","a":true,"e":"With the price and deadline agreed."},
+   {"s":"A device may be handed over as “ready” without a retest if the technician is confident.","a":false,"e":"Evidence comes from measurement, not confidence."}]
   </script></div>
 
   <h3>7. Comprehensive diagnostics on a real computer</h3>
@@ -964,10 +964,10 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
       <li>Submit a full service report similar to the form in the simulator.</li>
     </ol>
     <div class="w-quiz" data-title="Boss: quick diagnosis practice"><script type="application/json">
-    [{"q":"When the computer starts up, it says \"CPU Fan Error\", but there's a lot of noise.","o":["The cooler cable is connected to a connector other than CPU_FAN","Protsessor nosoz","Disk to‘lgan","DNS noto‘g‘ri"],"a":0,"e":"Plata is not seeing a rotation signal in CPU_FAN."},
-     {"q":"CrystalDiskInfo has C7 growing, and the system gets stuck from time to time.","o":["Check/replace SATA cable and connector","Diskni formatlash","RAM almashtirish","Reinstalling the OS"],"a":0,"e":"CRC is a transmission error."},
-     {"q":"Although Task Manager has 50% memory, Performance → Memory → Slots used: 1 of 2, half the expected amount.","o":["One module is not fully in the slot or unrecognized","Windows litsenziyasi","Disk nosoz","Tarmoq kartasi"],"a":0,"e":"You need to reinstall the module and check the volume in BIOS."},
-     {"q":"ping 8.8.8.8 ishlaydi, saytlar ochilmaydi. Tekshiriladigan sozlama?","o":["DNS servers (ipconfig / all)","Kuler tezligi","SATA rejimi","Ekran yorqinligi"],"a":0,"e":"Name not recognized DNS (lab 18)."}]
+    [{"q":"When the computer is turned on, “CPU Fan Error” appears, but the cooler is spinning. A likely cause?","o":["The cooler cable is plugged into another header, not CPU_FAN","The processor is faulty","The disk is full","Wrong DNS"],"a":0,"e":"The board sees no rotation signal on CPU_FAN."},
+     {"q":"In CrystalDiskInfo C7 keeps growing and the system freezes from time to time. The first action?","o":["Check/replace the SATA cable and connector","Formatting a disk","Replace the RAM","Reinstall the OS"],"a":0,"e":"CRC is a transfer error."},
+     {"q":"Memory in Task Manager is at 50%, but Performance → Memory → Slots used: 1 of 2, and the size is half of what was expected. Cause?","o":["One module is not fully seated in its slot or is not recognised","Windows license","Faulty disk","Network card"],"a":0,"e":"Reseat the module and check the size in BIOS."},
+     {"q":"ping 8.8.8.8 works, sites do not open. Which setting should be checked?","o":["DNS servers (ipconfig /all)","Cooler speed","SATA mode","Screen brightness"],"a":0,"e":"Names are not being resolved — DNS (Lab 18)."}]
     </script></div>
   </div>
 </section>
@@ -975,11 +975,11 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In complex diagnostics, why is CrystalDiskInfo launched first?","o":["It doesn't load the disk and allows you to save data in a timely manner if the disk is suspicious","It ' s the most beautiful program","U protsessorni sinaydi","U tarmoqni tekshiradi"],"a":0,"e":"You need to know the health of your disk before you can do any hard tests."},
-   {"q":"Which OCCT test takes up the most power?","o":["Power (CPU + GPU combined)","Memory","CPU (yengil)","Hech qaysi"],"a":0,"e":"At the same time, the processor and graphics card are fully loaded."},
-   {"q":"S.M.A.R.T. Raw qiymati <code>000000000018</code> o‘nlikda nechaga teng?","o":["24","18","12","180"],"a":0,"e":"0x18 = 16 + 8 = 24."},
-   {"q":"What is the mandatory part of a service report?","o":["Results of retesting (before/after)","Favourite app of the teacher","Mijozning parollari","Qurilmaning rangi"],"a":0,"e":"Repeat test proof of repair."},
-   {"q":"Throttling and RAM errors were detected on one PC.","o":["Eliminate both causes and then retest all tests","Fix only one","Reinstalling Windows","Recommend a new computer to the client"],"a":0,"e":"Har bir mustaqil sabab — alohida ta’mir; qayta sinov ikkalasini ham tasdiqlaydi."}]
+  [{"q":"Why is CrystalDiskInfo run first in comprehensive diagnostics?","o":["It does not load the disk and, if the disk is suspect, lets you move to saving the data in time","It is the nicest-looking program","It tests the processor","It checks the network"],"a":0,"e":"The disk’s health must be known before heavy tests."},
+   {"q":"Which OCCT test loads the power supply the most?","o":["Power (CPU+GPU together)","Memory","CPU (light)","None of them"],"a":0,"e":"The CPU and video card are fully loaded at the same time."},
+   {"q":"What is the S.M.A.R.T. Raw value <code>000000000018</code> in decimal?","o":["24","18","12","180"],"a":0,"e":"0x18 = 16 + 8 = 24."},
+   {"q":"Which is a mandatory part of a service report?","o":["Retest results (“before/after”)","The technician’s favourite program","The customer's passwords","The color of the device"],"a":0,"e":"A retest is proof that the repair worked."},
+   {"q":"Throttling and RAM errors were found on one computer. The right approach?","o":["Remove both causes, then run all the tests again","Fix only one of them","Reinstalling Windows","Advise the customer to buy a new computer"],"a":0,"e":"Each independent cause needs its own repair; the retest confirms both."}]
   </script></div>
 </section>
 
@@ -1001,18 +1001,18 @@ C7  UltraDMA CRC Error Count           200   200        0   000000000000</pre></
   <h2>Independent work</h2>
   <p>Independent study topics from the course syllabus: <b>“Comprehensive computer maintenance: hardware diagnostics, cleaning, BIOS/UEFI, drivers, disks and operating system maintenance”</b> (4 hours) and <b>“Using HWiNFO, AIDA64, CPU-Z and other utilities in computer diagnostics”</b> (2 hours). Carry out a complete service job (or a plan for it) for your variant.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Do a full service on your home computer (or the one you know): ticketing, diagnostics, prevention, reporting.",
-   "Develop a ticket/service card form for the service center (with all fields and filling pattern).",
-   "Diagnostic tree (block-scheme) for a complaint about Computer shuts down: overheating, PSU, RAM, disk, and driver networks.",
-   "Construct a semafor evaluation table based on the results of CrystalDiskInfo, HWiNFO and OCCT (green/yellow/red borders in general).",
-   "AIDA64, HWiNFO va CPU-Z ni diagnostika imkoniyatlari bo‘yicha qiyoslang; qaysi vazifaga qaysi biri qulay.",
-   "A yearly complex service plan for the computer classroom: prevention, disk check, BIOS/UEFI and driver updates, backup.",
-   "The laptop has a comprehensive service: battery status, cooling, disk, OT manual and check sheet.",
-   "Modernization project: How to upgrade an old computer (HDD, 8 GB RAM) Diagnostic-based advice.",
-   "Instructions for safely moving data from a corrupted disk (protection, tools, hazards).",
-   "Safe passing protocol for OCCT tests (CPU, Memory, 3D, Power): duration, parameters to be followed, and criteria to stop.",
-   "BIOS/UEFI and driver update service routines: when to use, threats, recovery plan.",
-   "Ethics and documentation of the service: confidentiality of customer data, consent, warranty, obsolete parts Write a brief."]
+  ["Do a full service job on a computer at home (or a friend’s): ticket, diagnostics, maintenance, report.",
+   "Design a ticket/service card form for a service centre (with all fields and a filled-in example).",
+   "A diagnostic tree (flowchart) for the “computer shuts down” complaint: overheating, PSU, RAM, disk, driver branches.",
+   "Make a “traffic light” assessment table from CrystalDiskInfo, HWiNFO and OCCT results (green/yellow/red limits, in general terms).",
+   "Compare AIDA64, HWiNFO and CPU-Z by diagnostic capability; which suits which task.",
+   "An annual comprehensive service plan for a computer lab: maintenance, disk checks, BIOS/UEFI and driver updates, backup.",
+   "Comprehensive laptop service: battery condition, cooling, disk, OS — a guide and checklist.",
+   "Upgrade project: how to modernise an old computer (HDD, 8 GB RAM) — a recommendation grounded in diagnostics.",
+   "A guide to safely moving data off a deteriorating disk (priorities, tools, risks).",
+   "A safety protocol for OCCT tests (CPU, Memory, 3D, Power): duration, readings to watch, stopping criteria.",
+   "A service procedure for updating BIOS/UEFI and drivers: when needed, risks, recovery plan.",
+   "Service ethics and documentation: customer data confidentiality, consent, warranty, old parts — draw up a short code of rules."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1232,7 +1232,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1244,7 +1244,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1355,7 +1355,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

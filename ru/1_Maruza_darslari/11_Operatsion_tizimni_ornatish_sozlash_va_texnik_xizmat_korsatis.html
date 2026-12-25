@@ -651,8 +651,8 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Операционная система (ОС, operating system)","d":"Основное программное обеспечение, которое управляет аппаратными ресурсами и создаёт среду для работы программ: Windows, Linux, macOS, Android."},
-   {"t":"Yadro (kernel)","d":"Центральная часть ОС: управляет процессами, памятью, устройствами и доступом к файлам. Работает в привилегированном режиме."},
-   {"t":"Drayver (driver)","d":"Программа-«переводчик» между ОС и конкретным устройством (видеокартой, сетевым адаптером, принтером)."},
+   {"t":"Ядро (kernel)","d":"Центральная часть ОС: управляет процессами, памятью, устройствами и доступом к файлам. Работает в привилегированном режиме."},
+   {"t":"Драйвер (driver)","d":"Программа-«переводчик» между ОС и конкретным устройством (видеокартой, сетевым адаптером, принтером)."},
    {"t":"Файловая система (file system)","d":"Способ организации данных на диске в виде файлов и папок: NTFS, FAT32, exFAT, ext4."},
    {"t":"UEFI","d":"Unified Extensible Firmware Interface — современный интерфейс прошивки, заменивший старый BIOS. Загружается с GPT-диска, поддерживает Secure Boot."},
    {"t":"GPT / MBR","d":"Форматы таблицы разделов на диске. MBR — старый (4 основных раздела, предел около 2 ТиБ при секторах по 512 байт), GPT — современный (до 128 разделов в Windows, очень большие диски)."},
@@ -717,7 +717,7 @@ code{color:var(--accent)}
 
   <h3>Популярные семейства ОС</h3>
   <div class="table-wrap"><div class="cap">Таблица 11.2. ОС на персональных компьютерах и устройствах</div>
-  <table><thead><tr><th>ОС</th><th>Основная файловая система</th><th>Где распространена</th><th>Особенность</th></tr></thead><tbody>
+  <table><thead><tr><th>СУЩ.</th><th>Основная файловая система</th><th>Где распространена</th><th>Особенность</th></tr></thead><tbody>
     <tr><td>Windows 10 / 11</td><td>NTFS</td><td>Офис, дом, учебные классы</td><td>Больше всего программ и игр; официальная поддержка Windows 10 закончилась в октябре 2025 года</td></tr>
     <tr><td>Linux (Ubuntu, Debian, Fedora…)</td><td>ext4, Btrfs</td><td>Серверы, разработчики, старые компьютеры</td><td>Бесплатная, с открытым кодом, нетребовательная к ресурсам</td></tr>
     <tr><td>macOS</td><td>APFS</td><td>Компьютеры Apple</td><td>Официально работает только на оборудовании Apple</td></tr>
@@ -725,7 +725,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="Сопоставьте компонент с его назначением"><script type="application/json">
-  [["Yadro","Распределяет процессорное время и память между программами"],["Drayver","Переводчик между конкретным устройством и ОС"],["Fayl tizimi","Упорядочивает файлы и папки на диске"],["Yuklovchi","Загружает ядро в память и запускает его"],["Qobiq","Рабочий стол, меню «Пуск», окна"],["Xizmat (service)","Системный процесс, работающий в фоне"]]
+  [["Ядро","Распределяет процессорное время и память между программами"],["Драйвер","Переводчик между конкретным устройством и ОС"],["Файловая система","Упорядочивает файлы и папки на диске"],["Загрузчик","Загружает ядро в память и запускает его"],["Оболочка","Рабочий стол, меню «Пуск», окна"],["Служба (service)","Системный процесс, работающий в фоне"]]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-wiz'); if(!w) return;
     function v(c){return w.querySelector('.'+c).value;}
-    var ACH=[['tpm','TPM xatosi'],['ram','RAM yetmaydi'],['disk','Disk kichik'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','2 TiB chegarasi'],['ok','Muvaffaqiyatli o‘rnatish']];
+    var ACH=[['tpm','Ошибка TPM'],['ram','Не хватает ОЗУ'],['disk','Диск слишком мал'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','Предел 2 TiB'],['ok','Успешная установка']];
     var got={};
     function ach(){w.querySelector('.m11-ach').innerHTML=ACH.map(function(a){return '<span class="'+(got[a[0]]?'on':'')+'">'+(got[a[0]]?'✓ ':'')+a[1]+'</span>';}).join('');}
     function map(parts){
@@ -828,29 +828,29 @@ code{color:var(--accent)}
     }
     function run(){
       var os=v('m11-os'),fw=v('m11-fw'),sb=v('m11-sb')==='1',tpm=v('m11-tpm')==='1',ram=+v('m11-ram'),disk=+v('m11-disk'),pt=v('m11-pt'),act=v('m11-act');
-      var L=['> Fleshkadan yuklandi: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' rejimi','> Windows Setup ishga tushdi, til va klaviatura tanlandi','> Apparat talablari tekshirilmoqda…'];
+      var L=['> Загрузка с флешки: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' режим','> Запущена Windows Setup, выбраны язык и клавиатура','> Проверка требований к оборудованию…'];
       var need=os==='w11'?{ram:4,disk:64}:{ram:2,disk:32};
       var out=function(t,cls){w.querySelector('.m11-log').textContent=L.concat(t).join('\n');ach();};
       if(os==='w11'&&(!tpm||!sb||fw==='bios')){
-        if(!tpm)got.tpm=true; map([['tekshiruvdan o‘tmadi',1,'#FB7185']]);
-        return out(['','[XATO] This PC can’t run Windows 11','Sabab: '+(!tpm?'TPM 2.0 topilmadi. ':'')+(!sb?'Secure Boot не поддерживается. ':'')+(fw==='bios'?'Компьютер загружен в режиме Legacy BIOS (CSM), а Windows 11 требует UEFI. ':''),'Yechim: UEFI sozlamalarida CSM ni o‘chiring, Secure Boot va TPM (PTT/fTPM) ni yoqing; fleshkani GPT sxemasida qayta yozing.']);
+        if(!tpm)got.tpm=true; map([['не прошёл проверку',1,'#FB7185']]);
+        return out(['','[XATO] This PC can’t run Windows 11','Причина: '+(!tpm?'TPM 2.0 не найден. ':'')+(!sb?'Secure Boot не поддерживается. ':'')+(fw==='bios'?'Компьютер загружен в режиме Legacy BIOS (CSM), а Windows 11 требует UEFI. ':''),'Решение: в настройках UEFI отключите CSM, включите Secure Boot и TPM (PTT/fTPM); перезапишите флешку по схеме GPT.']);
       }
-      if(ram<need.ram){got.ram=true;map([['RAM yetmaydi',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','Решение: добавьте модуль RAM или выберите ОС с более низкими требованиями.']);}
-      if(disk<need.disk){got.disk=true;map([['joy yetmaydi',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','Решение: установите диск большего объёма (SSD).']);}
-      L.push('  ✓ talablar bajarildi');
+      if(ram<need.ram){got.ram=true;map([['Не хватает ОЗУ',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','Решение: добавьте модуль RAM или выберите ОС с более низкими требованиями.']);}
+      if(disk<need.disk){got.disk=true;map([['не хватает места',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','Решение: установите диск большего объёма (SSD).']);}
+      L.push('  ✓ требования выполнены');
       var table=pt;
-      if(act==='del'){L.push('> Barcha bo‘limlar o‘chirildi → «Drive 0 Unallocated Space»');table='none';}
+      if(act==='del'){L.push('> Все разделы удалены → «Drive 0 Unallocated Space»');table='none';}
       if(table==='mbr'&&fw==='uefi'){got.mbr=true;map([['MBR: старые разделы',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk has an MBR partition table. On EFI systems, Windows can only be installed to GPT disks.','Решение: если данные сохранены в резервной копии — удалите разделы (Setup сам создаст GPT) или нажмите Shift+F10 → diskpart → clean → convert gpt. Для преобразования с сохранением данных в Windows есть утилита MBR2GPT.']);}
       if(table==='gpt'&&fw==='bios'){got.gpt=true;map([['GPT: старые разделы',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk is of the GPT partition style.','Решение: загрузитесь с флешки в режиме UEFI (пункт «UEFI: …» в меню загрузки) — это самый правильный путь. Если BIOS старый, диск нужно преобразовать в MBR (данные будут стёрты).']);}
       var scheme=(table==='none')?(fw==='uefi'?'gpt':'mbr'):table;
       var usable=disk;
       if(scheme==='mbr'&&disk>2199){got.big=true;usable=2048;L.push('','[OGOHLANTIRISH] MBR sxemasida '+disk+' ГБ диск: используется только около 2 ТиБ, остальное «не видно».','Совет: используйте UEFI + GPT.');}
-      if(table==='none') L.push('> Ajratilmagan joy tanlandi → Setup '+scheme.toUpperCase()+' и служебные разделы');
-      else L.push('> Mavjud '+scheme.toUpperCase()+' (NTFS)');
-      L.push('> Fayllar nusxalanmoqda… 100%','> Komponentlar o‘rnatilmoqda… 100%','> Qayta yuklash → OOBE: hudud, klaviatura, tarmoq, hisob','  ✓ Windows успешно установлена ('+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
+      if(table==='none') L.push('> Выбрано незанятое место → Setup '+scheme.toUpperCase()+' и служебные разделы');
+      else L.push('> Доступно '+scheme.toUpperCase()+' (NTFS)');
+      L.push('> Копирование файлов… 100%','> Установка компонентов… 100%','> Перезагрузка → OOBE: регион, клавиатура, сеть, учётная запись','  ✓ Windows успешно установлена ('+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
       if(os==='w10') L.push('[ESLATMA] Windows 10 ning rasmiy qo‘llab-quvvatlanishi 2025-yil oktabrda tugagan — xavfsizlik yangilanishlari uchun Windows 11 yoki boshqa qo‘llab-quvvatlanadigan OT tavsiya etiladi.');
       got.ok=true;
-      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ko‘rinmaydi',20,'#475569']]:[]));
+      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['не видно',20,'#475569']]:[]));
       else map([['System Reserved',6,'#FB923C'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ishlatilmaydi',40,'#475569']]:[]));
       out([]);
     }
@@ -952,15 +952,15 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="table-wrap"><div class="cap">Таблица 11.7. Периодичность профилактического обслуживания ОС (рекомендуется)</div>
   <table><thead><tr><th>Периодичность</th><th>Работа</th></tr></thead><tbody>
     <tr><td>Каждую неделю (автоматически)</td><td>Проверить антивирусную базу, состояние Windows Update и успешность резервного копирования</td></tr>
-    <tr><td>Har oy</td><td>Установить обновления и перезагрузиться, контролировать свободное место на диске (не менее 15–20% свободно), удалять ненужные программы</td></tr>
+    <tr><td>Каждый месяц</td><td>Установить обновления и перезагрузиться, контролировать свободное место на диске (не менее 15–20% свободно), удалять ненужные программы</td></tr>
     <tr><td>Каждый квартал</td><td>Просмотреть журнал событий и монитор стабильности, обновить драйверы, очистить список автозагрузки</td></tr>
     <tr><td>Каждые полгода / год</td><td>Проверить восстановление из резервной копии, функциональное обновление, чистота аппаратуры и состояние диска по S.M.A.R.T.</td></tr>
   </tbody></table></div>
 
   <div class="w-trials" data-title="Предскажите: какое средство?"><script type="application/json">
-  [{"t":"Системные файлы повреждены","task":"<p>На компьютере клиента не открывается окно «Settings», некоторые системные программы выдают ошибки. Диск исправен.</p>","predict":{"q":"Что вы сделаете в первую очередь?","o":["Сразу переустановлю Windows","Запущу DISM от имени администратора, затем sfc /scannow","BIOS’ni yangilayman","Diskni formatlayman"],"a":1},"result":"DISM восстанавливает хранилище компонентов, а sfc — системные файлы; в большинстве случаев переустановка не нужна.","why":"Начинать с наименее «затратного» метода — золотое правило сервисной работы: сначала средства восстановления, переустановка — в последнюю очередь."},
+  [{"t":"Системные файлы повреждены","task":"<p>На компьютере клиента не открывается окно «Settings», некоторые системные программы выдают ошибки. Диск исправен.</p>","predict":{"q":"Что вы сделаете в первую очередь?","o":["Сразу переустановлю Windows","Запущу DISM от имени администратора, затем sfc /scannow","Обновлю BIOS","Отформатирую диск"],"a":1},"result":"DISM восстанавливает хранилище компонентов, а sfc — системные файлы; в большинстве случаев переустановка не нужна.","why":"Начинать с наименее «затратного» метода — золотое правило сервисной работы: сначала средства восстановления, переустановка — в последнюю очередь."},
    {"t":"Синий экран после драйвера","task":"<p>Вчера установили новый видеодрайвер, а сегодня система часто выдаёт синий экран (BSOD).</p>","predict":{"q":"Какое решение самое быстрое?","o":["Вернуть систему к вчерашней точке восстановления или откатить драйвер (Roll Back)","Купить новую видеокарту","chkdsk /f","Заменить RAM"],"a":0},"result":"Проблема явно началась после изменения — это изменение нужно отменить.","why":"Принцип «последнего изменения»: что изменилось перед началом проблемы? Откат этого изменения — наиболее вероятное лекарство."},
-   {"t":"Qachondan buzildi?","task":"<p>Пользователь говорит: «компьютер иногда сам выключается», но не помнит, с каких пор.</p>","predict":{"q":"Какое средство показывает историю по времени?","o":["Монитор стабильности (perfmon /rel) и журнал событий","Очистка диска","Kalkulyator","winver"],"a":0},"result":"Ishonchlilik monitori har kunning xatolarini grafikda ko‘rsatadi; hodisalar jurnalida «Kernel-Power» kabi yozuvlar kutilmagan o‘chishni bildiradi.","why":"Журналы — «медицинская карта» компьютера. Они превращают подозрение в доказательство."}]
+   {"t":"С какого момента сломалось?","task":"<p>Пользователь говорит: «компьютер иногда сам выключается», но не помнит, с каких пор.</p>","predict":{"q":"Какое средство показывает историю по времени?","o":["Монитор стабильности (perfmon /rel) и журнал событий","Очистка диска","Калькулятор","winver"],"a":0},"result":"Монитор стабильности показывает ошибки по дням на графике; в журнале событий записи вроде «Kernel-Power» означают неожиданное отключение.","why":"Журналы — «медицинская карта» компьютера. Они превращают подозрение в доказательство."}]
   </script></div>
 
   <div class="boss">
@@ -1000,25 +1000,25 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"В режиме UEFI Windows устанавливается только на GPT-диск.","a":true,"e":"Именно такое сообщение выдаёт Setup: «On EFI systems, Windows can only be installed to GPT disks»."},
    {"s":"Диск MBR поддерживает до 8 основных разделов.","a":false,"e":"MBR — 4 основных раздела (или 3 основных + логические диски внутри расширенного раздела)."},
-   {"s":"sfc /scannow восстанавливает личные фотографии.","a":false,"e":"sfc faqat himoyalangan tizim fayllarini tekshiradi; shaxsiy fayllar zaxiradan tiklanadi."},
-   {"s":"Восстановление системы (rstrui), как правило, не затрагивает личные документы.","a":true,"e":"U tizim fayllari, dasturlar va sozlamalarni qaytaradi; hujjatlar o‘zgarmaydi (lekin zaxirani bu o‘rnini bosmaydi)."},
-   {"s":"По требованиям Windows 11 необходимы не менее 4 ГБ RAM и диск 64 ГБ.","a":true,"e":"Bu rasmiy minimal talab; amalda 8 GB RAM va SSD qulayroq."}]
+   {"s":"sfc /scannow восстанавливает личные фотографии.","a":false,"e":"sfc проверяет только защищённые системные файлы; личные файлы восстанавливаются из резервной копии."},
+   {"s":"Восстановление системы (rstrui), как правило, не затрагивает личные документы.","a":true,"e":"Возвращает системные файлы, программы и настройки; документы не меняются (но резервную копию это не заменяет)."},
+   {"s":"По требованиям Windows 11 необходимы не менее 4 ГБ RAM и диск 64 ГБ.","a":true,"e":"Это официальный минимум; на практике удобнее 8 ГБ ОЗУ и SSD."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 11"><script type="application/json">
-  [{"q":"Какая часть ОС распределяет процессорное время между программами?","o":["Yadro (kernel)","Qobiq (shell)","Drayver","Fayl tizimi"],"a":0,"e":"Планирование процессов — основная задача ядра."},
-   {"q":"В системе UEFI появилась ошибка «The selected disk has an MBR partition table». Данные не нужны. Самое простое решение?","o":["Удалить разделы и установить в неразмеченное место","RAM qo‘shish","Fleshkani formatlash","Отключить TPM"],"a":0,"e":"В неразмеченном месте Setup сам создаёт таблицу GPT и нужные разделы."},
-   {"q":"Какая часть диска на 3 ТБ используется при схеме Legacy BIOS + MBR (сектор 512 байт)?","o":["Taxminan 2 TiB","Hammasi","1 TB","64 GB"],"a":0,"e":"MBR ограничен ~2 ТиБ из-за 32-битных адресов секторов."},
-   {"q":"Что из перечисленного НЕ является обязательным требованием для Windows 11?","o":["Diskret videokarta","TPM 2.0","UEFI и поддержка Secure Boot","64 GB disk"],"a":0,"e":"Нужен видеоадаптер, совместимый с DirectX 12; это может быть и графика, встроенная в процессор."},
-   {"q":"В какой файловой системе находится системный раздел EFI?","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"UEFI mikrodasturi FAT oilasidagi bo‘limni o‘qiydi; ESP odatda FAT32."},
-   {"q":"Когда системные файлы были повреждены, sfc не помог. Следующий шаг?","o":["DISM /Online /Cleanup-Image /RestoreHealth, затем снова sfc","Diskni formatlash","BIOS’ni tiklash","Antivirusni o‘chirish"],"a":0,"e":"DISM восстанавливает хранилище компонентов, после чего sfc может использовать правильную копию."},
-   {"q":"Где можно увидеть, в каком режиме установлен компьютер (UEFI/Legacy)?","o":["msinfo32 → BIOS Mode","winver","Kalkulyator","cleanmgr"],"a":0,"e":"В окне «Сведения о системе» есть строки «BIOS Mode» и «Secure Boot State»."},
-   {"q":"Какой тип учётной записи рекомендуется студентам на компьютерах учебного класса?","o":["Standart foydalanuvchi","Administrator","Администратор при отключённой гостевой учётной записи","Parolsiz administrator"],"a":0,"e":"Стандартная учётная запись не позволяет менять системные настройки."},
-   {"q":"Как часто обычно выходят обновления безопасности Windows?","o":["Har oy","Har 5 yilda","Только с новой версией","Hech qachon"],"a":0,"e":"Каждый месяц (обычно во второй вторник), в срочных случаях — внепланово."},
-   {"q":"Синий экран начался после установки нового драйвера. Самый логичный первый шаг?","o":["Откатить драйвер или вернуться к точке восстановления","Переустановка Windows","Diskni almashtirish","Monitorni almashtirish"],"a":0,"e":"Проблема явно началась после изменения — отменяем это изменение."}]
+  [{"q":"Какая часть ОС распределяет процессорное время между программами?","o":["Ядро (kernel)","Оболочка (shell)","Драйвер","Файловая система"],"a":0,"e":"Планирование процессов — основная задача ядра."},
+   {"q":"В системе UEFI появилась ошибка «The selected disk has an MBR partition table». Данные не нужны. Самое простое решение?","o":["Удалить разделы и установить в неразмеченное место","Добавить RAM","Форматирование флешки","Отключить TPM"],"a":0,"e":"В неразмеченном месте Setup сам создаёт таблицу GPT и нужные разделы."},
+   {"q":"Какая часть диска на 3 ТБ используется при схеме Legacy BIOS + MBR (сектор 512 байт)?","o":["Примерно 2 TiB","Все","1 TB","64 GB"],"a":0,"e":"MBR ограничен ~2 ТиБ из-за 32-битных адресов секторов."},
+   {"q":"Что из перечисленного НЕ является обязательным требованием для Windows 11?","o":["Дискретная видеокарта","TPM 2.0","UEFI и поддержка Secure Boot","64 GB disk"],"a":0,"e":"Нужен видеоадаптер, совместимый с DirectX 12; это может быть и графика, встроенная в процессор."},
+   {"q":"В какой файловой системе находится системный раздел EFI?","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"Микропрограмма UEFI читает раздел семейства FAT; ESP обычно в FAT32."},
+   {"q":"Когда системные файлы были повреждены, sfc не помог. Следующий шаг?","o":["DISM /Online /Cleanup-Image /RestoreHealth, затем снова sfc","Форматирование диска","Восстановить BIOS","Отключить антивирус"],"a":0,"e":"DISM восстанавливает хранилище компонентов, после чего sfc может использовать правильную копию."},
+   {"q":"Где можно увидеть, в каком режиме установлен компьютер (UEFI/Legacy)?","o":["msinfo32 → BIOS Mode","winver","Калькулятор","cleanmgr"],"a":0,"e":"В окне «Сведения о системе» есть строки «BIOS Mode» и «Secure Boot State»."},
+   {"q":"Какой тип учётной записи рекомендуется студентам на компьютерах учебного класса?","o":["Обычный пользователь","Администратор","Администратор при отключённой гостевой учётной записи","Администратор без пароля"],"a":0,"e":"Стандартная учётная запись не позволяет менять системные настройки."},
+   {"q":"Как часто обычно выходят обновления безопасности Windows?","o":["Каждый месяц","Каждые 5 лет","Только с новой версией","Никогда"],"a":0,"e":"Каждый месяц (обычно во второй вторник), в срочных случаях — внепланово."},
+   {"q":"Синий экран начался после установки нового драйвера. Самый логичный первый шаг?","o":["Откатить драйвер или вернуться к точке восстановления","Переустановка Windows","Заменить диск","Заменить монитор"],"a":0,"e":"Проблема явно началась после изменения — отменяем это изменение."}]
   </script></div>
 </section>
 
@@ -1270,7 +1270,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1393,7 +1393,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

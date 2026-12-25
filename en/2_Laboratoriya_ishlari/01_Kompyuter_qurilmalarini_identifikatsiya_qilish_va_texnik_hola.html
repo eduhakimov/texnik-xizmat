@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Identifikatsiya","d":"Determining the exact model, manufacturer and main parameters of a device. Repair, upgrade and driver selection all start here."},
-   {"t":"CPU-Z","d":"CPUID kompaniyasining bepul diagnostika utilitasi: protsessor, kesh, ona plata, operativ xotira va videokarta haqida ma’lumot beradi. Rasmiy sayti — cpuid.com."},
-   {"t":"Socket (Socket / Package)","d":"The type of socket the processor is installed in: for example, LGA1700 (Intel), AM4 and AM5 (AMD). Processor–motherboard compatibility is determined by it."},
-   {"t":"Code Name","d":"Protsessor avlodi (mikroarxitektura)ning ichki nomi: Alder Lake, Raptor Lake, Vermeer, Raphael va h.k."},
-   {"t":"Multiplier and Bus Speed","d":"Yadro chastotasi = ko‘paytuvchi (multiplier) × tayanch shina chastotasi (Bus Speed, odatda ~100 MHz). Masalan, 40 × 100 MHz ≈ 4,0 GHz."},
-   {"t":"Kesh (L1, L2, L3)","d":"Levels of very fast memory inside the processor. L1 and L2 are separate for each core, L3 is usually shared by all cores."},
-   {"t":"SPD (Serial Presence Detect)","d":"A small chip on the RAM module: it stores the module size, manufacturer, standard (JEDEC) and XMP/EXPO profiles."},
-   {"t":"XMP / EXPO","d":"The memory’s factory “overclocked” profile (Intel XMP, AMD EXPO). If it is not enabled in BIOS/UEFI, the module runs at a low standard frequency."},
-   {"t":"Channel mode (Single / Dual)","d":"The number of parallel paths between the RAM controller and the modules. Two channels (Dual) — nearly double the bandwidth."},
-   {"t":"Texnik pasport","d":"A document listing all the main components of a computer, their models and measured parameters. In service it works as the “patient card”."}
+   {"t":"Identity","d":"Determining the exact model, manufacturer and main parameters of the device. Repair, upgrade and driver selection start from this."},
+   {"t":"CPU-Z","d":"A free diagnostic utility from CPUID: gives information about the processor, cache, motherboard, memory and graphics card. Official site: cpuid.com."},
+   {"t":"Socket (Socket / Package)","d":"The type of socket the processor goes into: for example, LGA1700 (Intel), AM4 and AM5 (AMD). It determines processor and motherboard compatibility."},
+   {"t":"Code Name","d":"The internal name of the processor generation (microarchitecture): Alder Lake, Raptor Lake, Vermeer, Raphael and so on."},
+   {"t":"Multiplier and Bus Speed","d":"Core frequency = multiplier × base bus frequency (Bus Speed, usually ~100 MHz). For example, 40 × 100 MHz ≈ 4.0 GHz."},
+   {"t":"Cache (L1, L2, L3)","d":"Very fast memory levels inside the processor. L1 and L2 are separate for each core; L3 is usually shared by all cores."},
+   {"t":"SPD (Serial Presence Detect)","d":"A small chip on a memory module: it stores the module size, manufacturer, standard (JEDEC) and XMP/EXPO profiles."},
+   {"t":"XMP / EXPO","d":"The “accelerated” factory profile of memory (Intel XMP, AMD EXPO). If not enabled in BIOS/UEFI, the module runs at a low standard frequency."},
+   {"t":"Channel mode (Single / Dual)","d":"The number of parallel paths between the memory controller and the modules. Two channels (Dual) give almost twice the bandwidth."},
+   {"t":"Technical passport","d":"A document listing all the main components of a computer, their models and measured parameters. In a service centre it serves as the “patient card”."}
   ]
   </script></div>
 </section>
@@ -724,8 +724,8 @@ code{color:var(--accent)}
         <text x="30" y="95">model, socket,</text><text x="30" y="112">cores/threads,</text><text x="30" y="129">frequency,</text><text x="30" y="146">voltage</text>
         <text x="130" y="95">L1, L2, L3</text><text x="130" y="112">size and</text><text x="130" y="129">assotsiativligi</text>
         <text x="230" y="95">motherboard,</text><text x="230" y="112">chipset, BIOS,</text><text x="230" y="129">PCIe link</text><text x="230" y="146">width</text>
-        <text x="340" y="95">type, capacity,</text><text x="340" y="112">channel mode,</text><text x="340" y="129">operating frequency,</text><text x="340" y="146">taymingilar</text>
-        <text x="440" y="95">module in</text><text x="440" y="112">slotdagi</text><text x="440" y="129">module, XMP</text>
+        <text x="340" y="95">type, capacity,</text><text x="340" y="112">channel mode,</text><text x="340" y="129">operating frequency,</text><text x="340" y="146">timings</text>
+        <text x="440" y="95">module in</text><text x="440" y="112">in the slot</text><text x="440" y="129">module, XMP</text>
         <text x="520" y="95">GPU name,</text><text x="520" y="112">process (nm),</text><text x="520" y="129">video memory</text>
         <text x="630" y="95">speed test,</text><text x="630" y="112">report (TXT/</text><text x="630" y="129">HTML), Validate</text>
       </g>
@@ -737,10 +737,10 @@ code{color:var(--accent)}
   </figure>
 
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If DRAM Frequency on the CPU-Z “Memory” tab is 1600 MHz, the memory is running in DDR4-3200 mode.","a":true,"e":"DDR (Double Data Rate) — har taktda ikki marta uzatish. Samarali tezlik = 1600 × 2 = 3200 MT/s."},
-   {"s":"A drop in core frequency in CPU-Z while the processor is idle is a sign of a fault.","a":false,"e":"This is power saving (Intel SpeedStep / AMD Cool’n’Quiet) — a normal state. The frequency rises when a load is applied."},
-   {"s":"The “Slots used: 2 of 4” entry in Task Manager shows exactly which slots are occupied.","a":false,"e":"Task Manager shows only the number. You find out which slot is occupied from the Slot # list on the SPD tab in CPU-Z."},
-   {"s":"The “Chipset” and “Southbridge” fields on the Mainboard tab help to identify the motherboard chipset.","a":true,"e":"For example, on Intel systems the chipset name such as B660 or Z790 appears on the Southbridge line."}]
+  [{"s":"If the CPU-Z “Memory” tab shows DRAM Frequency 1600 MHz, the memory is running in DDR4-3200 mode.","a":true,"e":"DDR (Double Data Rate) means two transfers per clock. Effective speed = 1600 × 2 = 3200 MT/s."},
+   {"s":"A drop in core frequency in CPU-Z while the processor is idle is a sign of a fault.","a":false,"e":"This is power saving (Intel SpeedStep / AMD Cool’n’Quiet) — normal. The frequency rises under load."},
+   {"s":"The “Slots used: 2 of 4” line in Task Manager shows exactly which slots are occupied.","a":false,"e":"Task Manager shows only the number. Which slot is occupied you learn from the Slot # list on the SPD tab of CPU-Z."},
+   {"s":"The “Chipset” and “Southbridge” fields on the Mainboard tab help identify the motherboard chipset.","a":true,"e":"For example, on Intel systems the Southbridge line shows a chipset name such as B660 or Z790."}]
   </script></div>
 </section>
 
@@ -804,10 +804,10 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Interpret the CPU-Z values"><script type="application/json">
-  [{"t":"DDR chastotasi","task":"<p>CPU-Z → Memory: <code>DRAM Frequency: 1796.3 MHz</code>, Type: DDR4.</p>","predict":{"q":"Which mode is the memory running in?","o":["DDR4-1800","DDR4-3600","DDR4-7200","DDR4-900"],"a":1},"result":"<b>DDR4-3600</b> (≈ 3600 MT/s)","why":"DDR transfers data on both edges of the clock: 1796 × 2 ≈ 3593 → the 3600 mode from the module label.","more":"The “3600” on the module is MT/s (millions of transfers per second), while CPU-Z shows the real clock frequency (MHz)."},
-   {"t":"Idle processor","task":"<p>Kompyuter yangi yoqilgan, hech qanday dastur ishlamayapti. CPU-Z: <code>Core Speed: 798 MHz, Multiplier: x 8.0</code>. Protsessor turbo rejimda 4,4 GHz gacha chiqadi.</p>","predict":{"q":"What does this mean?","o":["Protsessor nosoz","Power-saving mode — normal","BIOS buzilgan","Protsessor soxta"],"a":1},"result":"Normal holat","why":"When there is no load, the processor lowers the multiplier, which reduces voltage and heat.","more":"To check, apply a load (for example, CPU-Z → Bench → Stress CPU) — Core Speed rises immediately."},
-   {"t":"Empty slot in SPD","task":"<p>On the SPD tab, when Slot #1 is selected all fields are empty, and Slot #2 shows an 8 GB DDR4 module. On the Memory tab: Size: 8 GBytes.</p>","predict":{"q":"Xulosa?","o":["Slot #1 nosoz","The computer has one 8 GB module, in slot 2","There are two modules, one is hidden","CPU-Z is malfunctioning"],"a":1},"result":"One module, in slot 2","why":"An empty slot has no SPD data. The total size is also 8 GB — so there is no other module.","more":"Most motherboards recommend putting a single module in slot 2 (A2) — see the manual."},
-   {"t":"Hyper-Threading","task":"<p>CPU tab: <code>Cores: 6, Threads: 12</code>. Task Manager → Performance → CPU.</p>","predict":{"q":"How many will the “Logical processors” line show in Task Manager?","o":["6","12","24","1"],"a":1},"result":"<b>12</b>","why":"Each physical core runs two threads (Intel Hyper-Threading, AMD SMT). Windows sees them as 12 logical processors.","more":"“Cores” are physical cores, “Logical processors” is the number of threads that Windows sees."}]
+  [{"t":"DDR frequency","task":"<p>CPU-Z → Memory: <code>DRAM Frequency: 1796.3 MHz</code>, Type: DDR4.</p>","predict":{"q":"In which mode is the memory running?","o":["DDR4-1800","DDR4-3600","DDR4-7200","DDR4-900"],"a":1},"result":"<b>DDR4-3600</b> (≈ 3600 MT/s)","why":"DDR transfers data twice per clock, on both edges: 1796 × 2 ≈ 3593 → the 3600 mode in the module marking.","more":"The “3600” on the module is MT/s (million transfers per second), while CPU-Z shows the actual clock frequency (MHz)."},
+   {"t":"Idle processor","task":"<p>The computer has just been switched on and no program is running. CPU-Z: <code>Core Speed: 798 MHz, Multiplier: x 8.0</code>. The processor reaches 4.4 GHz in turbo mode.</p>","predict":{"q":"What does this mean?","o":["The processor is faulty","Power-saving mode — normal","The BIOS is corrupted","The processor is fake"],"a":1},"result":"Normal case","why":"With no load, the processor lowers the multiplier to reduce voltage and heat.","more":"To check, apply a load (for example, CPU-Z → Bench → Stress CPU) — Core Speed rises immediately."},
+   {"t":"Empty slot in SPD","task":"<p>On the SPD tab, all fields are empty when Slot #1 is selected, while Slot #2 shows an 8 GB DDR4 module. On the Memory tab, Size: 8 GBytes.</p>","predict":{"q":"Conclusion?","o":["Slot #1 is faulty","The computer has one 8 GB module, in slot 2","There are two modules, one hidden","CPU-Z is working wrongly"],"a":1},"result":"One module, in slot 2","why":"An empty slot has no SPD data. The total size is also 8 GB, so there is no other module.","more":"Most motherboards recommend installing a single module in slot 2 (A2) — see the manual."},
+   {"t":"Hyper-Threading","task":"<p>CPU tab: <code>Cores: 6, Threads: 12</code>. Task Manager → Performance → CPU.</p>","predict":{"q":"How many will the “Logical processors” line in Task Manager show?","o":["6","12","24","1"],"a":1},"result":"<b>12</b>","why":"Each physical core runs two threads (Intel Hyper-Threading, AMD SMT). Windows sees them as 12 logical processors.","more":"“Cores” are physical cores; “Logical processors” is the number of threads Windows sees."}]
   </script></div>
 </section>
 
@@ -817,7 +817,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>Task 1. A field and its meaning</h3>
   <div class="w-match" data-title="Match the CPU-Z fields"><script type="application/json">
-  [["Package","Processor socket (the type of slot)"],["Code Name","Name of the microarchitecture generation"],["Technology","Manufacturing process (nm)"],["Channel #","Memory channel mode"],["Southbridge","Motherboard chipset"],["Current Link Width","Number of PCIe lanes allocated to the graphics card"],["Timings Table","Module JEDEC and XMP profiles in SPD"]]
+  [["Package","Processor socket (slot type)"],["Code Name","Name of the microarchitecture generation"],["Technology","Manufacturing process (nm)"],["Channel #","Memory channel mode"],["Southbridge","Motherboard chipset"],["Current Link Width","Number of PCIe lanes allotted to the graphics card"],["Timings Table","JEDEC and XMP profiles in the module SPD"]]
   </script></div>
 
   <h3>Task 2. Frequency calculation</h3>
@@ -830,21 +830,21 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 
   <h3>Task 3. Identification algorithm</h3>
   <div class="w-order" data-title="Procedure for taking in a computer at a service centre"><script type="application/json">
-  ["Write the customer’s complaint and the computer’s data on the intake sheet","Prepare the portable version of CPU-Z from the official site","Launch CPU-Z and record the CPU and Mainboard tabs","Compare the Memory and SPD tabs (frequency, channel, slots)","Check Graphics and Graphic Interface (PCIe width)","Confirm the result with msinfo32 or PowerShell","Save the report (Save Report) and write the conclusion on technical condition"]
+  ["Recording the client's complaint and the computer details on an intake form","Preparing the portable version of CPU-Z from the official site","Running CPU-Z and noting down the CPU and Mainboard tabs","Comparing the Memory and SPD tabs (frequency, channel, slots)","Checking Graphics and Graphic Interface (PCIe width)","Confirming the result with msinfo32 or PowerShell","Saving the report (Save Report) and writing a conclusion on the technical condition"]
   </script></div>
 
   <h3>Task 4. Which tab do you look in?</h3>
   <div class="w-quiz" data-title="5 situations"><script type="application/json">
-  [{"q":"The customer said “I want to add one more memory module to the laptop.” Where do you find the current module’s manufacturer and size?","o":["SPD yorlig‘i","CPU label","Caches yorlig‘i","Bench yorlig‘i"],"a":0,"e":"SPD — the manufacturer, size and profiles of the module in each slot."},
-   {"q":"Before buying a new processor you need to know the motherboard model.","o":["Mainboard → Manufacturer / Model","Memory → Size","Graphics → Name","CPU → Core Voltage"],"a":0,"e":"Check the “CPU Support List” on the manufacturer’s site by the motherboard model."},
-   {"q":"The graphics card is slower than expected in games. Where do you see which PCIe mode it is running in?","o":["Mainboard → Graphic Interface","CPU → Instructions","Caches → Level 3","About → Tools"],"a":0,"e":"Graphic Interface: Bus, Current Link Width, Max. Supported, Current Link Speed."},
-   {"q":"The memory was bought as 3200 MT/s. Where do you find out what frequency it is running at now?","o":["Memory → DRAM Frequency","SPD → Part Number","CPU → Bus Speed","Graphics → Memory Size"],"a":0,"e":"Memory — joriy rejim. DRAM Frequency × 2 = samarali tezlik."},
-   {"q":"Does the processor support AVX2 instructions (some programs require them)?","o":["CPU → Instructions","Mainboard → Chipset","Memory → Channel #","SPD → Week/Year"],"a":0,"e":"Instructions qatori: SSE4.2, AVX, AVX2, AES, SHA va boshqalar."}]
+  [{"q":"A client says: “I want to add another memory module to my laptop”. Where do you find the maker and size of the current module?","o":["SPD tab","CPU label","The Caches tab","Bench tab"],"a":0,"e":"SPD shows the manufacturer, size and profiles of the module in each slot."},
+   {"q":"You need to know the motherboard model before buying a new processor.","o":["Mainboard → Manufacturer / Model","Memory → Size","Graphics → Name","CPU → Core Voltage"],"a":0,"e":"The “CPU Support List” on the manufacturer's site is checked by the motherboard model."},
+   {"q":"The graphics card is slower in games than expected. Where do you see which PCIe mode it is running in?","o":["Mainboard → Graphic Interface","CPU → Instructions","Caches → Level 3","About → Tools"],"a":0,"e":"Graphic Interface: Bus, Current Link Width, Max. Supported, Current Link Speed."},
+   {"q":"The memory was bought as 3200 MT/s. Where do you find the frequency it runs at now?","o":["Memory → DRAM Frequency","SPD → Part Number","CPU → Bus Speed","Graphics → Memory Size"],"a":0,"e":"Memory shows the current mode. DRAM Frequency × 2 = effective speed."},
+   {"q":"Does the processor support AVX2 instructions (some programs require them)?","o":["CPU → Instructions","Mainboard → Chipset","Memory → Channel #","SPD → Week/Year"],"a":0,"e":"The Instructions line: SSE4.2, AVX, AVX2, AES, SHA and others."}]
   </script></div>
 
   <h3>Task 5. Complaint → CPU-Z evidence</h3>
   <div class="w-match" data-title="Match the symptom with the evidence"><script type="application/json">
-  [["“I installed 16 GB, Windows shows 8 GB”","One slot is empty in SPD, Memory → Size 8 GB"],["“The memory was 3600, the computer is slow”","DRAM Frequency 1066 MHz, an XMP profile exists"],["“FPS in games is lower than expected, the card is new”","Graphic Interface: Link Width x4 / Max x16"],["“There are two modules, but the speed did not increase”","Channel #: Single"],["“The processor stays at 800 MHz even under load”","Core Speed does not rise under load"]]
+  [["“I installed 16 GB, Windows shows 8 GB”","One slot is empty in SPD, Memory → Size is 8 GB"],["“The memory was 3600, the computer is slow”","DRAM Frequency 1066 MHz, an XMP profile exists"],["“FPS in games is lower than expected, the card is new”","Graphic Interface: Link Width x4 / Max x16"],["“There are two modules, but speed did not increase”","Channel #: Single"],["“Even under load the processor stays at 800 MHz”","Core Speed does not rise under load"]]
   </script></div>
 
   <h3>Task 6. Your own computer: technical passport generator</h3>
@@ -928,7 +928,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   function el(t,c,h){var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   /* ---------- CPU-Z maketi ---------- */
-  var PC1={title:"CPU-Z — laboratory computer (mockup)",
+  var PC1={title:"CPU-Z — laboratory computer (mock-up)",
     tabs:{
       "CPU":[{g:"Processor",r:[["Name","Intel Core i5-12400"],["Code Name","Alder Lake"],["Max TDP","65.0 W"],["Package","Socket 1700 LGA"],["Technology","10 nm"],["Core Voltage","1.104 V"],["Specification","12th Gen Intel(R) Core(TM) i5-12400"],["Instructions","MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, EM64T, VT-x, AES, AVX, AVX2, FMA3, SHA"]]},
              {g:"Clocks (Core #0)",r:[["Core Speed","3990.4 MHz"],["Multiplier","x 40.0 (4.0 - 44.0)"],["Bus Speed","99.76 MHz"]]},
@@ -936,7 +936,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
              {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
       "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 48 KBytes"],["Descriptor","12-way set associative, 64-byte line"]]},{g:"L1 I-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 1.25 MBytes"],["Descriptor","10-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","18 MBytes"],["Descriptor","12-way set associative, 64-byte line"]]}],
       "Mainboard":[{g:"Motherboard",r:[["Manufacturer","ASUSTeK COMPUTER INC."],["Model","PRIME B660M-A D4"],["Chipset","Intel Alder Lake"],["Southbridge","Intel B660"],["LPCIO","Nuvoton"]]},
-                   {g:"BIOS",r:[["Brand","American Megatrends Inc."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends Inc."],["Version","(hidden in the mock-up)"],["Date","2023 yil"]]},
                    {g:"Graphic Interface",r:[["Bus","PCI-Express 4.0"],["Current Link Width","x16"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","16.0 GT/s"]]}],
       "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Dual"],["Uncore Frequency","3591.4 MHz"]]},
                 {g:"Timings",r:[["DRAM Frequency","1596.2 MHz"],["CAS# Latency (CL)","16.0 clocks"],["RAS# to CAS# Delay (tRCD)","18 clocks"],["RAS# Precharge (tRP)","18 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","2T"]]}],
@@ -944,7 +944,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
       "Graphics":[{g:"Display Device Selection",r:[["Device","NVIDIA GeForce RTX 3060"]]},{g:"GPU",r:[["Name","NVIDIA GeForce RTX 3060"],["Code Name","GA106"],["Technology","8 nm"]]},{g:"Memory",r:[["Size","12 GBytes"],["Type","GDDR6"],["Bus Width","192 bits"]]}],
       "About":"about"
     }};
-  var PC2={title:"CPU-Z — customer computer (mockup)",
+  var PC2={title:"CPU-Z — client's computer (mock-up)",
     tabs:{
       "CPU":[{g:"Processor",r:[["Name","AMD Ryzen 5 5600"],["Code Name","Vermeer"],["Max TDP","65.0 W"],["Package","Socket AM4 (1331)"],["Technology","7 nm"],["Core Voltage","1.256 V"],["Specification","AMD Ryzen 5 5600 6-Core Processor"],["Instructions","MMX(+), SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, SSE4A, x86-64, AMD-V, AES, AVX, AVX2, FMA3, SHA"]]},
              {g:"Clocks (Core #0)",r:[["Core Speed","4389.7 MHz"],["Multiplier","x 44.0"],["Bus Speed","99.77 MHz"]]},
@@ -952,7 +952,7 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
              {g:"Selection",r:[["Socket","Socket #1"],["Cores","6"],["Threads","12"]]}],
       "Caches":[{g:"L1 D-Cache",r:[["Size","6 x 32 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L2 Cache",r:[["Size","6 x 512 KBytes"],["Descriptor","8-way set associative, 64-byte line"]]},{g:"L3 Cache",r:[["Size","32 MBytes"],["Descriptor","16-way set associative, 64-byte line"]]}],
       "Mainboard":[{g:"Motherboard",r:[["Manufacturer","Micro-Star International Co. Ltd."],["Model","B550-A PRO"],["Chipset","AMD Ryzen SOC"],["Southbridge","AMD B550"],["LPCIO","Nuvoton"]]},
-                   {g:"BIOS",r:[["Brand","American Megatrends International LLC."],["Version","(maketda yashirilgan)"],["Date","2023 yil"]]},
+                   {g:"BIOS",r:[["Brand","American Megatrends International LLC."],["Version","(hidden in the mock-up)"],["Date","2023 yil"]]},
                    {g:"Graphic Interface",r:[["Bus","PCI-Express 3.0"],["Current Link Width","x4"],["Max. Supported","x16"],["Current Link Speed","2.5 GT/s"],["Max. Supported","8.0 GT/s"]]}],
       "Memory":[{g:"General",r:[["Type","DDR4"],["Size","16 GBytes"],["Channel #","Single"],["Uncore Frequency","1066.4 MHz"]]},
                 {g:"Timings",r:[["DRAM Frequency","1066.4 MHz"],["CAS# Latency (CL)","15.0 clocks"],["RAS# to CAS# Delay (tRCD)","15 clocks"],["RAS# Precharge (tRP)","15 clocks"],["Cycle Time (tRAS)","36 clocks"],["Command Rate (CR)","1T"]]}],
@@ -961,14 +961,14 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
       "About":"about"
     }};
   function grp(g){ var d=el('div','a01-gr'); d.appendChild(el('b','',g.g)); g.r.forEach(function(r){ var w=el('div','a01-rw'); w.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; w.appendChild(v); d.appendChild(w); }); return d; }
-  function report(D){ var s="CPU-Z TXT Report (o‘quv maketi)\n-------------------------------\n"; Object.keys(D.tabs).forEach(function(k){ var t=D.tabs[k]; if(Array.isArray(t)){ s+="\n["+k+"]\n"; t.forEach(function(g){ g.r.forEach(function(r){ s+=("  "+r[0]+"                          ").slice(0,28)+r[1]+"\n"; }); }); } else if(t.slots){ s+="\n[SPD]\n"; Object.keys(t.slots).forEach(function(sl){ var m=t.slots[sl]; s+="  "+sl+": "+(m?(m.t+", "+m.s+", "+m.m+", "+m.tt):"bo‘sh")+"\n"; }); } }); return s; }
+  function report(D){ var s="CPU-Z TXT Report (training mock-up)\n-------------------------------\n"; Object.keys(D.tabs).forEach(function(k){ var t=D.tabs[k]; if(Array.isArray(t)){ s+="\n["+k+"]\n"; t.forEach(function(g){ g.r.forEach(function(r){ s+=("  "+r[0]+"                          ").slice(0,28)+r[1]+"\n"; }); }); } else if(t.slots){ s+="\n[SPD]\n"; Object.keys(t.slots).forEach(function(sl){ var m=t.slots[sl]; s+="  "+sl+": "+(m?(m.t+", "+m.s+", "+m.m+", "+m.tt):"empty")+"\n"; }); } }); return s; }
   function buildCZ(root,D){
     if(!root) return; root.innerHTML='';
     var w=el('div','a01-win'); w.appendChild(el('div','a01-tb','<span>'+D.title+'</span><span>— ▢ ✕</span>'));
     var tabs=el('div','a01-tabs'), body=el('div','a01-body'); w.appendChild(tabs); w.appendChild(body);
-    var ft=el('div','a01-ft','<span>CPU-Z · maket</span>'); var vb=el('button','',"Validate"); vb.type='button'; ft.appendChild(vb); w.appendChild(ft);
+    var ft=el('div','a01-ft','<span>CPU-Z · mock-up</span>'); var vb=el('button','',"Validate"); vb.type='button'; ft.appendChild(vb); w.appendChild(ft);
     var rep=el('pre','a01-rep'); root.appendChild(w); root.appendChild(rep);
-    vb.addEventListener('click',function(){ rep.style.display='block'; rep.textContent="Diqqat: haqiqiy CPU-Z da «Validate» ma’lumotlarni internetdagi bazaga yuboradi.\nMijoz kompyuterida buni faqat uning roziligi bilan qiling. Hisobot uchun About → Tools → Save Report dan foydalaning."; });
+    vb.addEventListener('click',function(){ rep.style.display='block'; rep.textContent="Note: in real CPU-Z, “Validate” sends data to an online database.\nDo this on a client's computer only with their consent. For a report use About → Tools → Save Report."; });
     function show(k){
       [].forEach.call(tabs.children,function(b){ b.classList.toggle('on',b.textContent===k); });
       body.innerHTML=''; var t=D.tabs[k];
@@ -976,10 +976,10 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
       else if(t&&t.slots){
         var s=el('div','a01-sel','<b style="color:#1F3B73">Memory Slot Selection </b>'); var sel=el('select'); Object.keys(t.slots).forEach(function(n){ var o=el('option'); o.textContent=n; sel.appendChild(o); }); s.appendChild(sel); body.appendChild(s);
         var box=el('div'); body.appendChild(box);
-        var upd=function(){ var m=t.slots[sel.value]; box.innerHTML=''; box.appendChild(grp({g:"Module",r:[["Type",m?m.t:""],["Module Size",m?m.s:""],["Max Bandwidth",m?m.bw:""],["Module Manuf.",m?m.m:""],["Part Number",m?"(o‘quv maketi)":""],["SPD Ext.",m?m.x:""]]})); box.appendChild(grp({g:"Timings Table",r:[["Profillar",m?m.tt:""]]})); };
+        var upd=function(){ var m=t.slots[sel.value]; box.innerHTML=''; box.appendChild(grp({g:"Module",r:[["Type",m?m.t:""],["Module Size",m?m.s:""],["Max Bandwidth",m?m.bw:""],["Module Manuf.",m?m.m:""],["Part Number",m?"(training mock-up)":""],["SPD Ext.",m?m.x:""]]})); box.appendChild(grp({g:"Timings Table",r:[["Profillar",m?m.tt:""]]})); };
         sel.addEventListener('change',upd); upd();
       } else {
-        body.appendChild(el('div','a01-gr','<b>About</b><p style="margin:6px 0">CPU-Z — CPUID kompaniyasining bepul diagnostika dasturi (cpuid.com). Haqiqiy dasturda bu yorliqda <b>Tools</b> menyusi joylashgan: <i style="font-style:normal">Save Report (.TXT)</i>, <i style="font-style:normal">Save Report (.HTML)</i>, <i style="font-style:normal">Clocks</i>, <i style="font-style:normal">Timers</i>.</p>'));
+        body.appendChild(el('div','a01-gr','<b>About</b><p style="margin:6px 0">CPU-Z is a free diagnostic program from CPUID (cpuid.com). In the real program this tab has the <b>Tools</b> menu: <i style="font-style:normal">Save Report (.TXT)</i>, <i style="font-style:normal">Save Report (.HTML)</i>, <i style="font-style:normal">Clocks</i>, <i style="font-style:normal">Timers</i>.</p>'));
         var b=el('button','',"Tools → Save Report (.TXT)"); b.type='button'; b.style.cssText='font:12px Segoe UI,sans-serif;padding:3px 10px;border:1px solid #8C8C8C;background:#E6E6E6;border-radius:3px;cursor:pointer;color:#111';
         b.addEventListener('click',function(){ rep.style.display='block'; rep.textContent=report(D); }); body.appendChild(b);
       }
@@ -995,27 +995,27 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   var Q=[
     {q:"How many physical cores does the processor have?",h:"CPU → Selection",t:'n',ok:function(v){return num(v)===6;},a:"6"},
     {q:"How many threads are executed?",h:"CPU → Threads",t:'n',ok:function(v){return num(v)===12;},a:"12"},
-    {q:"Which socket does the processor use?",h:"CPU → Package",t:'s',o:["— tanlang —","AM4","LGA1700","LGA1200","AM5"],ok:function(v){return v==="LGA1700";},a:"LGA1700"},
+    {q:"Which is the processor socket?",h:"CPU → Package",t:'s',o:["— choose —","AM4","LGA1700","LGA1200","AM5"],ok:function(v){return v==="LGA1700";},a:"LGA1700"},
     {q:"What is the L3 cache size in MB?",h:"CPU or Caches",t:'n',ok:function(v){return num(v)===18;},a:"18"},
-    {q:"What is the multiplier equal to right now?",h:"Core Speed ÷ Bus Speed",t:'n',ok:function(v){return num(v)===40;},a:"40"},
-    {q:"Which is the motherboard chipset?",h:"Mainboard → Southbridge",t:'s',o:["— tanlang —","Z790","B660","H610","B550"],ok:function(v){return v==="B660";},a:"B660"},
+    {q:"What is the multiplier now?",h:"Core Speed ÷ Bus Speed",t:'n',ok:function(v){return num(v)===40;},a:"40"},
+    {q:"Which is the motherboard chipset?",h:"Mainboard → Southbridge",t:'s',o:["— choose —","Z790","B660","H610","B550"],ok:function(v){return v==="B660";},a:"B660"},
     {q:"What is the effective memory speed in MT/s?",h:"DRAM Frequency × 2",t:'n',ok:function(v){var x=num(v);return x>=3180&&x<=3200;},a:"≈ 3200"},
-    {q:"In which slots are the memory modules?",h:"SPD → Slot #",t:'s',o:["— tanlang —","1 va 2","2 va 4","1 va 3","3 va 4"],ok:function(v){return v==="2 va 4";},a:"2 va 4"},
-    {q:"Are the memory modules running at the XMP profile?",h:"Memory ↔ SPD",t:'s',o:["— tanlang —","Yes, at XMP-3200","No, at JEDEC 2666","Yo‘q, 2133 da"],ok:function(v){return v==="Yes, at XMP-3200";},a:"Yes, at XMP-3200"}
+    {q:"In which slots are the memory modules?",h:"SPD → Slot #",t:'s',o:["— choose —","1 and 2","2 va 4","1 and 3","3 and 4"],ok:function(v){return v==="2 va 4";},a:"2 va 4"},
+    {q:"Are the memory modules running with the XMP profile?",h:"Memory ↔ SPD",t:'s',o:["— choose —","Yes, at XMP-3200","No, at JEDEC 2666","No, at 2133"],ok:function(v){return v==="Yes, at XMP-3200";},a:"Yes, at XMP-3200"}
   ];
   var qw=document.getElementById('a01-q1');
   if(qw){
     var box=qw.querySelector('.a01-qs'), fb=qw.querySelector('.a01-fb'), rows=[];
     Q.forEach(function(d,i){
-      var r=el('div','a01-q'); r.appendChild(el('div','', '<b>'+(i+1)+'.</b> '+d.q+'<small>Maslahat: '+d.h+'</small>'));
+      var r=el('div','a01-q'); r.appendChild(el('div','', '<b>'+(i+1)+'.</b> '+d.q+'<small>Tip: '+d.h+'</small>'));
       var inp; if(d.t==='s'){ inp=el('select'); d.o.forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='son'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]);
     });
     qw.querySelector('.a01-chk').addEventListener('click',function(){
       var g=0, wrong=[]; rows.forEach(function(x,i){ var ok=x[2].ok(x[1].value); x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wrong.push((i+1)+'-savol: '+x[2].a); });
       fb.className='fb show '+(g===Q.length?'ok':'no');
-      fb.innerHTML=(g===Q.length?':ik-ok: Ajoyib! Barcha '+g+' answers are correct — you read the CPU-Z window like a service technician.':':ik-xato: To‘g‘ri: <b>'+g+' / '+Q.length+'</b>. Qayta qarang: '+wrong.join('; ')+'.');
-      score('a01-q1',g,Q.length,'CPU-Z mockup questions');
+      fb.innerHTML=(g===Q.length?':ik-ok: Excellent! All '+g+' answers correct — you read the CPU-Z window like a service technician.':':ik-xato: Correct: <b>'+g+' / '+Q.length+'</b>. Look again: '+wrong.join('; ')+'.');
+      score('a01-q1',g,Q.length,'CPU-Z mock-up questions');
     });
     qw.querySelector('.a01-rst').addEventListener('click',function(){ rows.forEach(function(x){ x[1].value=x[2].t==='s'?x[2].o[0]:''; x[0].classList.remove('ok','no'); }); fb.className='fb'; });
   }
@@ -1024,9 +1024,9 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   var C=[
     {q:"Multiplier = 36, Bus Speed = 100 MHz. Core Speed (MHz) = ?",a:3600,tol:5},
     {q:"Core Speed = 4700 MHz, Bus Speed = 100 MHz. Multiplier = ?",a:47,tol:0.2},
-    {q:"DDR4: DRAM Frequency = 1333 MHz. Samarali tezlik (MT/s) = ?",a:2666,tol:6},
-    {q:"DDR5: modul markirovkasi DDR5-6000. CPU-Z dagi DRAM Frequency (MHz) = ?",a:3000,tol:5},
-    {q:"Protsessorda 6 ta yadro, har biriga L2 = 1,25 MB. Jami L2 (MB, kasr bilan) = ?",a:7.5,tol:0.05}
+    {q:"DDR4: DRAM Frequency = 1333 MHz. Effective speed (MT/s) = ?",a:2666,tol:6},
+    {q:"DDR5: the module is marked DDR5-6000. DRAM Frequency (MHz) in CPU-Z = ?",a:3000,tol:5},
+    {q:"A processor has 6 cores, each with L2 = 1.25 MB. Total L2 (MB, decimal) = ?",a:7.5,tol:0.05}
   ];
   var cw=document.getElementById('a01-calc');
   if(cw){
@@ -1035,13 +1035,13 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
     cw.querySelector('.a01-cchk').addEventListener('click',function(){
       var g=0; cr.forEach(function(x){ var v=num(x[1].value); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
       cfb.className='fb show '+(g===C.length?'ok':'no');
-      cfb.innerHTML=g===C.length?':ik-ok: Hammasi to‘g‘ri! Formulalar: Core Speed = Multiplier × Bus; DDR samarali tezligi = DRAM Frequency × 2.':':ik-xato: To‘g‘ri: '+g+' / '+C.length+'. Eslatma: DDR uchun ×2 (yoki ÷2), L2 — har bir yadroga alohida, jami = yadrolar × hajm.';
-      score('a01-calc',g,C.length,'Chastota hisob-kitobi');
+      cfb.innerHTML=g===C.length?':ik-ok: All correct! Formulas: Core Speed = Multiplier × Bus; DDR effective speed = DRAM Frequency × 2.':':ik-xato: Correct: '+g+' / '+C.length+'. Note: for DDR multiply (or divide) by 2; L2 is separate for each core, total = cores × size.';
+      score('a01-calc',g,C.length,'Frequency calculation');
     });
   }
 
   /* ---------- 6-topshiriq: texnik pasport ---------- */
-  var F=[["cpu","Protsessor (Name)","for example, Intel Core i5-12400"],["sok","Soket (Package)","masalan, LGA1700"],["yo","Yadro / oqim","masalan, 6 / 12"],["mb","Motherboard (Model)","for example, PRIME B660M-A D4"],["ch","Chipset (Southbridge)","masalan, B660"],["bd","BIOS date","masalan, 2023"],["rt","RAM turi","DDR4"],["rs","RAM size (GB)","16"],["rf","DRAM Frequency (MHz)","1596"],["rx","Module capability (SPD, MT/s)","3200"],["kn","Kanal (Channel #)","Dual"],["sl","Band slotlar","2, 4"],["gp","Videokarta","for example, RTX 3060 or Intel UHD"],["lw","PCIe width (Current / Max)","x16 / x16"]];
+  var F=[["cpu","Processor (Name)","for example, Intel Core i5-12400"],["sok","Socket (Package)","for example, LGA1700"],["yo","Cores / threads","for example, 6 / 12"],["mb","Motherboard (Model)","for example, PRIME B660M-A D4"],["ch","Chipset (Southbridge)","for example, B660"],["bd","BIOS date","for example, 2023"],["rt","RAM type","DDR4"],["rs","RAM size (GB)","16"],["rf","DRAM Frequency (MHz)","1596"],["rx","Module capability (SPD, MT/s)","3200"],["kn","Channel (Channel #)","Dual"],["sl","Occupied slots","2, 4"],["gp","Graphics card","for example, RTX 3060 or Intel UHD"],["lw","PCIe width (Current / Max)","x16 / x16"]];
   var pw=document.getElementById('a01-pas');
   if(pw){
     var pg=pw.querySelector('.a01-pg'), out=pw.querySelector('.a01-pout'), I={};
@@ -1052,30 +1052,30 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
       var v=function(k){ return (I[k].value||'—').trim()||'—'; };
       var s="TEXNIK PASPORT\n==============\n";
       F.forEach(function(f){ s+=(f[1]+":                                   ").slice(0,32)+v(f[0])+"\n"; });
-      s+="\nAVTOMATIK TAHLIL\n----------------\n";
+      s+="\nAUTOMATIC ANALYSIS\n----------------\n";
       var rf=num(I.rf.value), rx=num(I.rx.value), n=0;
-      if(!isNaN(rf)&&!isNaN(rx)&&rx>0){ var eff=Math.round(rf*2); if(eff<rx*0.95){ s+="[!] Xotira "+eff+" MT/s, capable of "+rx+" MT/s. XMP/EXPO profilini yoqish tavsiya etiladi.\n"; n++; } else s+="[ok] Xotira o‘z imkoniyatida ishlayapti ("+eff+" MT/s).\n"; } else s+="[?] Xotira chastotasi tahlili uchun DRAM Frequency va SPD qiymatini kiriting.\n";
+      if(!isNaN(rf)&&!isNaN(rx)&&rx>0){ var eff=Math.round(rf*2); if(eff<rx*0.95){ s+="[!] Memory "+eff+" MT/s now, while capable of "+rx+" MT/s. Enabling the XMP/EXPO profile is recommended.\n"; n++; } else s+="[ok] Xotira o‘z imkoniyatida ishlayapti ("+eff+" MT/s).\n"; } else s+="[?] Xotira chastotasi tahlili uchun DRAM Frequency va SPD qiymatini kiriting.\n";
       var sl=(I.sl.value.match(/\d/g)||[]).length;
-      if(I.kn.value==='Single'&&sl>=2){ s+="[!] "+sl+" ta modul bor, lekin rejim Single. Modullarni qo‘llanmadagi juft slotlarga (odatda A2 va B2) ko‘chiring.\n"; n++; }
+      if(I.kn.value==='Single'&&sl>=2){ s+="[!] "+sl+" modules installed, but the mode is Single. Move the modules to the paired slots given in the manual (usually A2 and B2).\n"; n++; }
       else if(I.kn.value==='Single'&&sl===1){ s+="[i] Bitta modul — Single rejim tabiiy. Ikkinchi bir xil modul qo‘shilsa, Dual rejim o‘tkazuvchanlikni oshiradi.\n"; }
       else if(I.kn.value==='Dual') s+="[ok] Ikki kanalli rejim.\n";
       var lw=(I.lw.value.match(/x\s*(\d+)/gi)||[]).map(function(x){return parseInt(x.replace(/\D/g,''),10);});
-      if(lw.length===2){ if(lw[0]<lw[1]){ s+="[!] Videokarta x"+lw[0]+" (capable of x"+lw[1]+"). Kartani yuqori (CPU ga ulangan) x16 slotga ko‘chirish va kontaktlarni tekshirish kerak.\n"; n++; } else s+="[ok] PCIe kengligi to‘liq (x"+lw[0]+").\n"; }
-      s+="\nXulosa: "+(n?n+" issues found — give recommendations in the report.":"no serious issues found (based on the entered data).")+"\n";
+      if(lw.length===2){ if(lw[0]<lw[1]){ s+="[!] Graphics card x"+lw[0]+" is in use (capability x"+lw[1]+"). Move the card to the upper x16 slot (connected to the CPU) and check the contacts.\n"; n++; } else s+="[ok] PCIe kengligi to‘liq (x"+lw[0]+").\n"; }
+      s+="\nXulosa: "+(n?n+" shortcomings found — give recommendations in the report.":"no serious shortcomings found (based on the entered data).")+"\n";
       out.textContent=s;
     });
-    pw.querySelector('.a01-pcp').addEventListener('click',function(){ var t=out.textContent; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('Pasport nusxalandi'); },function(){ if(window.KG) KG.toast('The browser did not allow copying — select the text manually'); }); }catch(e){} });
+    pw.querySelector('.a01-pcp').addEventListener('click',function(){ var t=out.textContent; try{ navigator.clipboard.writeText(t).then(function(){ if(window.KG) KG.toast('The passport has been copied'); },function(){ if(window.KG) KG.toast('The browser did not allow copying — select the text manually'); }); }catch(e){} });
   }
 
   /* ---------- Boss ---------- */
   var B=[
-    {t:"The memory is running at the standard 2133 MT/s instead of XMP-3600 (XMP is off)",ok:true},
-    {t:"Two modules are in the slots of one channel — Single mode",ok:true},
-    {t:"The graphics card runs at x4 instead of x16 (in the lower slot)",ok:true},
-    {t:"The processor has fewer cores than advertised",ok:false},
-    {t:"L3 cache is 32 MB — far too little for this processor",ok:false},
-    {t:"Bus Speed 99.77 MHz — 100 MHz emas, shina nosoz",ok:false},
-    {t:"Current Link Speed 2.5 GT/s — videokarta buzilgan",ok:false}
+    {t:"Memory runs at the standard 2133 MT/s instead of XMP-3600 (XMP is off)",ok:true},
+    {t:"Two modules in slots of the same channel — Single mode",ok:true},
+    {t:"The graphics card is in x4 mode instead of x16 (in the lower slot)",ok:true},
+    {t:"Fewer processor cores than advertised",ok:false},
+    {t:"L3 cache of 32 MB is far too small for this processor",ok:false},
+    {t:"Bus Speed is 99.77 MHz, not 100 MHz — the bus is faulty",ok:false},
+    {t:"Current Link Speed 2.5 GT/s — the graphics card is broken",ok:false}
   ];
   var bw=document.getElementById('a01-boss');
   if(bw){
@@ -1084,8 +1084,8 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
     bw.querySelector('.a01-bchk').addEventListener('click',function(){
       var g=0; cb.forEach(function(x){ var ok=x[1].checked===x[2].ok; x[0].classList.toggle('ok',ok&&x[2].ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
       bfb.className='fb show '+(g===B.length?'ok':'no');
-      bfb.innerHTML=g===B.length?':ik-kubok: Tashxis aniq! Uchala nosozlik: <b>1)</b> BIOS da XMP/DOCP ni yoqish; <b>2)</b> modullarni A2 va B2 slotlarga (ona plata qo‘llanmasi bo‘yicha) ko‘chirish; <b>3)</b> videokartani yuqori PCIe x16 slotga o‘rnatish. Bus Speed’ning 99.77 bo‘lishi va idle’da past Link Speed — normal.':':ik-xato: '+g+' / '+B.length+' assessed correctly. Compare Memory ↔ SPD, the slot numbers in SPD and Mainboard → Graphic Interface again. Do not mark normal values as faults.';
-      score('a01-boss',g,B.length,'Boss: slow computer diagnosis');
+      bfb.innerHTML=g===B.length?':ik-kubok: Precise diagnosis! All three faults: <b>1)</b> enable XMP/DOCP in BIOS; <b>2)</b> move the modules to slots A2 and B2 (per the motherboard manual); <b>3)</b> install the graphics card in the upper PCIe x16 slot. Bus Speed of 99.77 and a low Link Speed at idle are normal.':':ik-xato: '+g+' / '+B.length+' marked correctly. Compare Memory ↔ SPD, the slot numbers in SPD and Mainboard → Graphic Interface again. Do not mark normal values as faults.';
+      score('a01-boss',g,B.length,'Boss: diagnosing a slow computer');
     });
   }
 })();
@@ -1095,11 +1095,11 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In CPU-Z, Core Speed is 4400 MHz and Bus Speed is 100 MHz. What is the multiplier?","o":["44","4,4","440","22"],"a":0,"e":"Core Speed = Multiplier × Bus Speed → 4400 / 100 = 44."},
-   {"q":"On the Memory tab “Channel #: Single”, and in SPD Slot #1 and Slot #2 are occupied. What is the most likely cause?","o":["The modules are in the slots of one channel","Protsessor nosoz","The graphics card driver is outdated","The BIOS date is wrong"],"a":0,"e":"On many motherboards slots 1 and 2 belong to the same channel. For a pair, A2 and B2 (2 and 4) are usually recommended."},
-   {"q":"Which tab shows the memory module’s XMP profile?","o":["SPD","Memory","CPU","Graphics"],"a":0,"e":"SPD → Timings Table: the JEDEC and XMP/EXPO profiles."},
-   {"q":"What is the correct way to save a CPU-Z result without sending customer data to the internet?","o":["About → Tools → Save Report (.TXT/.HTML)","Validate tugmasi","Bench → Submit","Photographing the screen with a phone is enough"],"a":0,"e":"Save Report fayl yaratadi; Validate esa ma’lumotni onlayn bazaga yuboradi."},
-   {"q":"In PowerShell, which property shows the memory’s currently configured speed?","o":["ConfiguredClockSpeed","Capacity","BankLabel","MaxClockSpeed"],"a":0,"e":"Win32_PhysicalMemory: Speed — the module’s capability, ConfiguredClockSpeed — the current setting."}]
+  [{"q":"In CPU-Z, Core Speed is 4400 MHz and Bus Speed is 100 MHz. What is the Multiplier?","o":["44","4,4","440","22"],"a":0,"e":"Core Speed = Multiplier × Bus Speed → 4400 / 100 = 44."},
+   {"q":"The Memory tab shows “Channel #: Single”, and SPD shows Slot #1 and Slot #2 occupied. The most likely cause?","o":["The modules are in slots of the same channel","The processor is faulty","The graphics card driver is old","The BIOS date is wrong"],"a":0,"e":"On many motherboards slots 1 and 2 belong to one channel. For a pair, A2 and B2 (2 and 4) are usually recommended."},
+   {"q":"Which tab shows the XMP profile of a memory module?","o":["SPD","Memory","CPU","Graphics"],"a":0,"e":"SPD → Timings Table: JEDEC and XMP/EXPO profiles."},
+   {"q":"The right way to save CPU-Z results without sending client data to the internet?","o":["About → Tools → Save Report (.TXT/.HTML)","The Validate button","Bench → Submit","Photographing the screen with a phone is enough"],"a":0,"e":"Save Report creates a file, while Validate sends the data to an online database."},
+   {"q":"Which property in PowerShell shows the currently configured memory speed?","o":["ConfiguredClockSpeed","Capacity","BankLabel","MaxClockSpeed"],"a":0,"e":"Win32_PhysicalMemory: Speed is the module capability, ConfiguredClockSpeed the current setting."}]
   </script></div>
 </section>
 
@@ -1122,18 +1122,18 @@ PS C:\&gt; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Devic
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“The CPU-Z program and determining processor parameters”</b> (2 hours). Carry out the study for your variant: prepare CPU-Z screenshots, a technical passport and a 1-page analytical conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A home computer or laptop: a full technical passport (CPU, Mainboard, Memory, SPD, Graphics) and a conclusion on the XMP state of the memory.",
-   "Compare the processors of two different computers (for example, the department’s and your home one) using CPU-Z: socket, cores/threads, cache, manufacturing process, TDP.",
-   "CPU-Z → Bench yorlig‘ida Single Thread va Multi Thread natijalarini o‘lchang; nima uchun ko‘p oqimli natija yadrolar sonidan kamroq marta katta ekanini tushuntiring.",
-   "Bo‘sh turgan va yuklama ostidagi (Bench → Stress CPU) Core Speed, Multiplier va Core Voltage qiymatlarini 1 daqiqa davomida kuzating; jadval va xulosa.",
-   "Noutbukni elektr tarmog‘idan uzib (batareyada) va ulab CPU-Z dagi chastotalarni solishtiring; Windows energiya rejimi ta’sirini tushuntiring.",
-   "SPD yorlig‘i bo‘yicha xotira modullaringizning JEDEC va XMP/EXPO profillari jadvalini tuzing; taymingilar (CL-tRCD-tRP-tRAS) ma’nosini yozing.",
-   "Ona platangiz modelini aniqlab, ishlab chiqaruvchi saytidan qo‘llab-quvvatlanadigan protsessorlar ro‘yxati (CPU Support List) va eng so‘nggi BIOS sanasini toping; o‘zingizdagi BIOS bilan solishtiring.",
-   "Get the Win32_Processor, Win32_BaseBoard, Win32_BIOS and Win32_PhysicalMemory results in PowerShell and build a comparison table with CPU-Z (at least 8 parameters).",
-   "Intel va AMD protsessorli ikki kompyuterning CPU yorlig‘idagi Instructions qatorini solishtiring; umumiy va farqli buyruqlar to‘plamlarini izohlang.",
-   "Build a short inventory table for 5 computers in the department’s computer room (CPU, RAM size and mode, graphics card) and identify the weakest computer.",
-   "Mainboard → Graphic Interface qiymatlarini bo‘sh turganda va 3D yuklama (o‘yin yoki GPU testi) paytida yozib oling; Link Speed o‘zgarishini tushuntiring.",
-   "Telefon uchun CPU-Z (Android) ilovasi bilan smartfoningiz SoC, yadrolar va xotira ma’lumotlarini aniqlang; shaxsiy kompyuter bilan farqlarini yozing."]
+  ["Home computer or laptop: a full technical passport (CPU, Mainboard, Memory, SPD, Graphics) and a conclusion on the XMP status of the memory.",
+   "Compare the processors of two different computers (for example, at the department and at home) using CPU-Z: socket, cores/threads, cache, process technology, TDP.",
+   "Measure the Single Thread and Multi Thread results on the CPU-Z → Bench tab; explain why the multithread result is fewer times larger than the number of cores.",
+   "Watch Core Speed, Multiplier and Core Voltage for 1 minute at idle and under load (Bench → Stress CPU); make a table and a conclusion.",
+   "Compare the CPU-Z frequencies with the laptop unplugged (on battery) and plugged in; explain the effect of the Windows power mode.",
+   "From the SPD tab, make a table of the JEDEC and XMP/EXPO profiles of your memory modules; write what the timings (CL-tRCD-tRP-tRAS) mean.",
+   "Identify your motherboard model, find the supported processor list (CPU Support List) and the latest BIOS date on the manufacturer's site; compare with your BIOS.",
+   "Get Win32_Processor, Win32_BaseBoard, Win32_BIOS and Win32_PhysicalMemory results in PowerShell and make a comparison table with CPU-Z (at least 8 parameters).",
+   "Compare the Instructions line of the CPU tab on two computers with Intel and AMD processors; comment on the common and differing instruction sets.",
+   "Make a short inventory table of 5 computers in the department computer room (CPU, RAM size and mode, graphics card) and identify the weakest one.",
+   "Record the Mainboard → Graphic Interface values at idle and during a 3D load (a game or GPU test); explain the change in Link Speed.",
+   "Use the CPU-Z (Android) phone app to identify your smartphone's SoC, cores and memory; write how it differs from a PC."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1354,7 +1354,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1366,7 +1366,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1477,7 +1477,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

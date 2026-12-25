@@ -659,7 +659,7 @@ code{color:var(--accent)}
    {"t":"MBR and GPT","d":"Schemes for dividing a disk into partitions. MBR is old (up to 2 TiB with 512-byte sectors, 4 primary partitions); GPT is modern and works with UEFI."},
    {"t":"ESP (EFI System Partition)","d":"A small FAT32 partition on a GPT disk: UEFI bootloaders (.efi files) are stored here."},
    {"t":"Secure Boot","d":"A UEFI feature: it runs only bootloaders signed with a trusted key — protection against malware at the boot stage."},
-   {"t":"TPM (Trusted Platform Module)","d":"Kriptografik kalitlarni xavfsiz saqlovchi modul (alohida chip yoki protsessor ichida: AMD fTPM, Intel PTT). Windows 11 uchun TPM 2.0 talab qilinadi."}
+   {"t":"TPM (Trusted Platform Module)","d":"A module that securely stores cryptographic keys (a separate chip or inside the processor: AMD fTPM, Intel PTT). Windows 11 requires TPM 2.0."}
   ]
   </script></div>
 </section>
@@ -702,10 +702,10 @@ Secure Boot State .............. On
 C:\&gt; shutdown /r /fw /t 0</div>
 
   <div class="w-tf" data-title="Quick check: Topic 10.1"><script type="application/json">
-  [{"s":"The BIOS/UEFI code is stored on the hard disk.","a":false,"e":"Ona platadagi SPI flesh-mikrosxemada; disk bo‘lmasa ham BIOS ishlaydi."},
+  [{"s":"The BIOS/UEFI code is stored on the hard disk.","a":false,"e":"In an SPI flash chip on the motherboard; BIOS works even without a drive."},
    {"s":"If the motherboard battery runs down, the date and time may reset every time the computer is switched on.","a":true,"e":"The battery powers the RTC and, on older boards, the CMOS settings."},
-   {"s":"A disk with the MBR scheme cannot fully use more than 2 TiB with 512-byte sectors.","a":true,"e":"MBR 32 bitli sektor manzillaridan foydalanadi: 2³² × 512 bayt = 2 TiB."},
-   {"s":"Windows 11 ni rasmiy talablar bo‘yicha o‘rnatish uchun TPM 2.0 kerak.","a":true,"e":"UEFI, Secure Boot qo‘llashi va TPM 2.0 — rasmiy talablar."}]
+   {"s":"A disk with the MBR scheme cannot fully use more than 2 TiB with 512-byte sectors.","a":true,"e":"MBR uses 32-bit sector addresses: 2³² × 512 bytes = 2 TiB."},
+   {"s":"Installing Windows 11 to the official requirements needs TPM 2.0.","a":true,"e":"UEFI with Secure Boot support and TPM 2.0 are the official requirements."}]
   </script></div>
 </section>
 
@@ -764,14 +764,14 @@ C:\&gt; shutdown /r /fw /t 0</div>
     var D0={boot:['win','hdd','usb','pxe'],csm:1,sb:0,tpm:0,xmp:0,vt:0,sata:'AHCI',fast:1};
     var S=JSON.parse(JSON.stringify(D0)), saved=JSON.parse(JSON.stringify(D0)), tab='Main', mis=0, done={};
     var BN={win:'Windows Boot Manager (NVMe SSD)',hdd:'SATA HDD (data disk)',usb:'UEFI: USB Flash 16GB',pxe:'Network PXE (from the network)'};
-    var M=[{t:'1. Fleshkadan o‘rnatish',d:'To boot from the Windows installation flash drive, put it first in the boot order.',ok:function(s){return s.boot[0]==='usb';}},
-           {t:'2. Windows 11 talablari',d:'Pure UEFI mode (CSM off), with Secure Boot and TPM enabled.',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
-           {t:'3. Xotira tezligi',d:'DDR5-6000 modules are running at 4800 MT/s. Enable the rated speed.',ok:function(s){return s.xmp===1;}},
-           {t:'4. Virtual mashinalar',d:'VirtualBox says “VT-x/AMD-V is disabled”. Enable virtualization.',ok:function(s){return s.vt===1;}}];
+    var M=[{t:'1. Installing from a flash drive',d:'To boot from the Windows installation flash drive, put it first in the boot order.',ok:function(s){return s.boot[0]==='usb';}},
+           {t:'2. Windows 11 requirements',d:'Pure UEFI mode (CSM off), with Secure Boot and TPM enabled.',ok:function(s){return !s.csm&&s.sb&&s.tpm;}},
+           {t:'3. Memory speed',d:'DDR5-6000 modules are running at 4800 MT/s. Enable the rated speed.',ok:function(s){return s.xmp===1;}},
+           {t:'4. Virtual machines',d:'VirtualBox says “VT-x/AMD-V is disabled”. Enable virtualization.',ok:function(s){return s.vt===1;}}];
     var TABS=['Main','Advanced','Ai Tweaker','Boot','Security','Save & Exit'];
     var ms=w.querySelector('.m10-ms'), tb=w.querySelector('.m10-tabs'), body=w.querySelector('.m10-body'), res=w.querySelector('.m10-res');
     function drawM(){ms.innerHTML=M.map(function(m,i){return '<button type="button" class="m10-m'+(i===mis?' on':'')+(done[i]?' done':'')+'" data-i="'+i+'"><b>'+(done[i]?'✓ ':'')+m.t+'</b>'+m.d+'</button>';}).join('');
-      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Topshiriq: '+M[mis].d;});});}
+      ms.querySelectorAll('.m10-m').forEach(function(b){b.addEventListener('click',function(){mis=+b.getAttribute('data-i');drawM();res.innerHTML=':ik-maqsad: Task: '+M[mis].d;});});}
     function drawT(){tb.innerHTML=TABS.map(function(t){return '<button type="button" class="'+(t===tab?'on':'')+'">'+t+'</button>';}).join('');
       tb.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tab=b.textContent;drawT();drawB();});});}
     function row(l,v,k){return '<div class="m10-row"><span>'+l+'</span>'+(k?'<button type="button" class="m10-val" data-k="'+k+'">'+v+'</button>':'<b>'+v+'</b>')+'</div>';}
@@ -789,32 +789,32 @@ C:\&gt; shutdown /r /fw /t 0</div>
       body.querySelectorAll('[data-u]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-u');if(i>0){var t=S.boot[i];S.boot[i]=S.boot[i-1];S.boot[i-1]=t;drawB();}});});
       body.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-d');if(i<3){var t=S.boot[i];S.boot[i]=S.boot[i+1];S.boot[i+1]=t;drawB();}});});
       var sv=body.querySelector('.m10-save'); if(sv) sv.addEventListener('click',save);
-      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: O‘zgarishlar bekor qilindi.';drawB();});
-      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Optimal standart sozlamalar yuklandi (hali saqlanmadi). Diqqat: haqiqiy kompyuterda bu XMP, yuklanish tartibi va boshqa qo‘lda sozlangan narsalarni ham qaytaradi.';drawB();});
+      var dc=body.querySelector('.m10-disc'); if(dc) dc.addEventListener('click',function(){S=JSON.parse(JSON.stringify(saved));res.innerHTML=':ik-takror: Changes were discarded.';drawB();});
+      var df=body.querySelector('.m10-def'); if(df) df.addEventListener('click',function(){S=JSON.parse(JSON.stringify(D0));res.innerHTML=':ik-info: Optimized default settings loaded (not saved yet). Note: on a real computer this also resets XMP, the boot order and other manual settings.';drawB();});
     }
     function tog(k){
-      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot yoqilmaydi: CSM (Legacy moslik) yoqilgan. Avval Boot bo‘limida CSM ni o‘chiring — Secure Boot faqat sof UEFI rejimida ishlaydi.';return;} S.sb=S.sb?0:1; }
-      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: CSM yoqilgani uchun Secure Boot avtomatik o‘chirildi.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM o‘chirildi. Eslatma: agar Windows eski MBR diskda Legacy rejimda o‘rnatilgan bo‘lsa, endi u yuklanmaydi — avval diskni GPT ga o‘tkazish kerak (mbr2gpt). Bu simulyatorda Windows GPT diskda.'; }
-      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA rejimi RAID ga o‘zgardi. Agar Windows AHCI da o‘rnatilgan bo‘lsa, saqlagandan keyin <b>INACCESSIBLE_BOOT_DEVICE</b> ko‘k ekrani chiqishi mumkin — kerakli drayver yuklanmaydi.':'The SATA mode was set back to AHCI.'; }
+      if(k==='sb'){ if(S.csm&&!S.sb){res.innerHTML=':ik-taqiq: Secure Boot cannot be enabled: CSM (Legacy compatibility) is on. First disable CSM in the Boot section — Secure Boot works only in pure UEFI mode.';return;} S.sb=S.sb?0:1; }
+      else if(k==='csm'){ S.csm=S.csm?0:1; if(S.csm&&S.sb){S.sb=0;res.innerHTML=':ik-info: Secure Boot was turned off automatically because CSM is enabled.';} else if(!S.csm) res.innerHTML=':ik-ogoh: CSM is disabled. Note: if Windows was installed in Legacy mode on an old MBR disk, it will no longer boot — convert the disk to GPT first (mbr2gpt). In this simulator Windows is on a GPT disk.'; }
+      else if(k==='sata'){ S.sata=S.sata==='AHCI'?'RAID':'AHCI'; res.innerHTML=S.sata==='RAID'?':ik-ogoh: SATA mode changed to RAID. If Windows was installed in AHCI, after saving you may get the <b>INACCESSIBLE_BOOT_DEVICE</b> blue screen — the required driver will not load.':'The SATA mode was set back to AHCI.'; }
       else S[k]=S[k]?0:1;
       drawB();
     }
     function diff(){var d=[];['csm','sb','tpm','xmp','vt','fast','sata'].forEach(function(k){if(S[k]!==saved[k])d.push(k);});if(S.boot.join()!==saved.boot.join())d.push('boot');return d;}
     function save(){
       var d=diff(); saved=JSON.parse(JSON.stringify(S));
-      var msg=':ik-saqlash: Saqlandi, qayta yuklanmoqda… ('+d.length+' ta o‘zgarish)<br>';
+      var msg=':ik-saqlash: Saved, rebooting… ('+d.length+' changes)<br>';
       M.forEach(function(m,i){if(m.ok(S))done[i]=1;});
-      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — bajarildi!';
+      if(M[mis].ok(S)) msg+=':ik-ok: <b>'+M[mis].t+'</b> — done!';
       else msg+=':ik-xato: <b>'+M[mis].t+'</b> — not completed yet. Re-read the task condition.';
-      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Yuklanish: Windows logosi → INACCESSIBLE_BOOT_DEVICE. SATA ni AHCI ga qaytaring!';
-      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: Kompyuter avval tarmoqdan yuklanishga urinadi («PXE-E61…») — sekin yuklanish.';
-      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: Birinchi qurilma — ma’lumotlar diski, unda yuklovchi yo‘q: firmware keyingisiga o‘tadi yoki «Reboot and Select proper Boot device» deydi.';
-      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Fleshkadan yuklanish boshlandi: «Press any key to boot from USB…». O‘rnatib bo‘lgach, tartibni qaytarishni yoki fleshkani sug‘urishni unutmang!';
-      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: Barcha 4 topshiriq bajarildi — siz UEFI ustasisiz!';
+      if(S.sata==='RAID') msg+='<br>:ik-bosh-suyak: Boot: Windows logo → INACCESSIBLE_BOOT_DEVICE. Switch SATA back to AHCI!';
+      else if(S.boot[0]==='pxe') msg+='<br>:ik-ogoh: The computer first tries to boot from the network (“PXE-E61…”) — slow boot.';
+      else if(S.boot[0]==='hdd') msg+='<br>:ik-ogoh: The first device is a data disk with no boot loader: the firmware moves to the next one or says “Reboot and Select proper Boot device”.';
+      else if(S.boot[0]==='usb') msg+='<br>:ik-info: Booting from the flash drive started: “Press any key to boot from USB…”. After installation, remember to restore the boot order or remove the flash drive!';
+      var all=Object.keys(done).length; if(all===M.length) msg+='<br>:ik-kubok: All 4 tasks completed — you are a UEFI expert!';
       res.innerHTML=msg; drawM(); drawB();
     }
     function tick(){var d=new Date(),t=d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU').slice(0,5);var a=w.querySelector('.m10-clock');if(a)a.textContent=t;var b=w.querySelector('.m10-clock2');if(b)b.textContent=t;}
-    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Topshiriq: '+M[0].d;
+    drawM(); drawT(); drawB(); res.innerHTML=':ik-maqsad: Task: '+M[0].d;
   })();
   </script>
 
@@ -885,25 +885,25 @@ C:\&gt; shutdown /r /fw /t 0</div>
   <script>
   (function(){
     var w=document.getElementById('m10-flow'); if(!w) return;
-    var ST=[['Quvvat','PSU, tugma'],['POST','CPU, RAM, GPU'],['Firmware','qurilma tanlash'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Kirish','profil, xizmatlar']];
+    var ST=[['Power','PSU, button'],['POST','CPU, RAM, GPU'],['Firmware','device selection'],['Yuklovchi','bootmgr, BCD'],['OT yadrosi','drayverlar'],['Introduction','profile, services']];
     var P=[{s:'Nothing happens when you press the button — no light, no fan',k:0,c:['Wall socket, extension cord and the switch on the back of the PSU','The 24-pin connector and the PWR_SW front-panel connection','PSU paper-clip test or a PSU tester (Lecture 7)']},
-           {s:'Ventilyatorlar aylanadi, ekran qora; signal kodlari yoki Debug LED (CPU/DRAM/VGA) yonib turadi',k:1,c:['Find the meaning of the beep or LED in the board manual','DRAM — modullarni qayta o‘rnating, bittadan sinang; VGA — videokarta va monitor kabeli','CPU — EPS12V kabeli; yangi protsessor bo‘lsa — BIOS versiyasi','If XMP/voltage was changed recently — clear CMOS']},
+           {s:'The fans spin, the screen is black; beep codes or a Debug LED (CPU/DRAM/VGA) stay on',k:1,c:['Find the meaning of the beep or LED in the board manual','DRAM — reseat the modules, test one at a time; VGA — graphics card and monitor cable','CPU — the EPS12V cable; if the processor is new, the BIOS version','If XMP/voltage was changed recently — clear CMOS']},
            {s:'“CMOS checksum error”, the date and time revert to the old values every time',k:1,c:['The motherboard battery (usually CR2032) has run down — replace it','Then set the date, time and the needed settings again','If the problem remains — clear CMOS and load the optimized defaults']},
-           {s:'“Reboot and Select proper Boot device” or “No bootable device”',k:2,c:['UEFI da disk umuman ko‘rinayaptimi? Ko‘rinmasa — kabel, M.2 o‘rnatilishi, disk nosozligi (6-ma’ruza)','Is the right disk (Windows Boot Manager) first in the boot order?','Do the CSM/Legacy and UEFI mode match the OS mode on the disk (MBR — Legacy, GPT — UEFI)?','If a flash drive is connected, it sometimes stays first — try pulling it out']},
-           {s:'“Secure Boot Violation” or “Invalid signature detected”',k:2,c:['The bootloader being started is unsigned or is not in the key database','Use a signed installation tool obtained from a trusted source','Zarurat bo‘lsa va xavfsiz ekaniga ishonch bo‘lsa — Secure Boot ni vaqtincha o‘chirish; keyin qayta yoqish','If the keys are damaged — restore the default keys in the Security section']},
-           {s:'“BOOTMGR is missing”, “An operating system wasn’t found” or a BCD error (0xc000000f)',k:3,c:['Boot from the Windows installation flash drive, “Repair your computer” → Startup Repair','Command Prompt: bootrec /scanos, bootrec /rebuildbcd','UEFI da ESP ni qayta yaratish: bcdboot C:\\Windows /f UEFI','In Legacy: bootrec /fixmbr and /fixboot']},
-           {s:'Blue screen INACCESSIBLE_BOOT_DEVICE after the Windows logo',k:4,c:['Was the SATA mode (AHCI ↔ RAID) changed in UEFI recently? Change it back','A disk controller driver or update problem — Safe Mode, a system restore point','Diskning S.M.A.R.T. holatini tekshiring']},
-           {s:'An endless “Automatic Repair” / “Preparing Automatic Repair” loop',k:4,c:['Advanced options → Startup Repair, then Safe Mode','Remove the latest update or driver, a system restore point','Buyruqlar satri: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','Check disk health (Lecture 6)']},
+           {s:'“Reboot and Select proper Boot device” or “No bootable device”',k:2,c:['Is the drive visible in UEFI at all? If not — cable, M.2 installation, drive fault (Lecture 6)','Is the right disk (Windows Boot Manager) first in the boot order?','Do the CSM/Legacy and UEFI mode match the OS mode on the disk (MBR — Legacy, GPT — UEFI)?','If a flash drive is connected, it sometimes stays first — try pulling it out']},
+           {s:'“Secure Boot Violation” or “Invalid signature detected”',k:2,c:['The bootloader being started is unsigned or is not in the key database','Use a signed installation tool obtained from a trusted source','If necessary and you are sure it is safe, disable Secure Boot temporarily; then turn it back on','If the keys are damaged — restore the default keys in the Security section']},
+           {s:'“BOOTMGR is missing”, “An operating system wasn’t found” or a BCD error (0xc000000f)',k:3,c:['Boot from the Windows installation flash drive, “Repair your computer” → Startup Repair','Command Prompt: bootrec /scanos, bootrec /rebuildbcd','Recreate the ESP in UEFI: bcdboot C:\\Windows /f UEFI','In Legacy: bootrec /fixmbr and /fixboot']},
+           {s:'Blue screen INACCESSIBLE_BOOT_DEVICE after the Windows logo',k:4,c:['Was the SATA mode (AHCI ↔ RAID) changed in UEFI recently? Change it back','A disk controller driver or update problem — Safe Mode, a system restore point','Check the S.M.A.R.T. status of the drive']},
+           {s:'An endless “Automatic Repair” / “Preparing Automatic Repair” loop',k:4,c:['Advanced options → Startup Repair, then Safe Mode','Remove the latest update or driver, a system restore point','Command prompt: chkdsk C: /f, sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows','Check disk health (Lecture 6)']},
            {s:'Windows boots, but after sign-in there is a black screen or a profile error',k:5,c:['This is not a firmware problem — it is at the OS level (Lectures 11 and 12)','Safe Mode, reinstalling the video driver, a new user profile','Scan for malware (Lab work 16)']}];
     var sel=w.querySelector('.m10-sel'), ch=w.querySelector('.m10-ch'), o=w.querySelector('.m10-o');
-    sel.innerHTML='<option value="">— belgini tanlang —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
+    sel.innerHTML='<option value="">— choose a symptom —</option>'+P.map(function(p,i){return '<option value="'+i+'">'+p.s+'</option>';}).join('');
     ch.innerHTML=ST.map(function(s,i){return '<div class="m10-st"><b>'+(i+1)+'. '+s[0]+'</b>'+s[1]+'</div>';}).join('');
     function f(){
       var v=sel.value, sts=ch.querySelectorAll('.m10-st');
       if(v===''){sts.forEach(function(d){d.className='m10-st';});o.innerHTML='Choose a symptom: the stages of the chain that passed successfully turn green, the stage that “dropped out” turns red.';return;}
       var p=P[+v];
       sts.forEach(function(d,i){d.className='m10-st '+(i<p.k?'ok':(i===p.k?'bad':'no'));});
-      o.innerHTML='<b>:ik-qidiruv: Muammo bosqichi: '+ST[p.k][0]+'</b> — the stages before it passed successfully, so there is no need to check them.<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
+      o.innerHTML='<b>:ik-qidiruv: Problem stage: '+ST[p.k][0]+'</b> — the stages before it passed successfully, so there is no need to check them.<ol><li>'+p.c.join('</li><li>')+'</li></ol>';
     }
     sel.addEventListener('change',f); f();
   })();
@@ -955,9 +955,9 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
   <p>Note: in the recovery environment the drive letters may be different — check which disk the Windows folder is on with <code>dir C:\</code> and <code>dir D:\</code>. Before <code>mbr2gpt</code>, make a backup and suspend BitLocker.</p>
 
   <div class="w-trials" data-title="Predict: what does the technician do?"><script type="application/json">
-  [{"t":"A black screen after XMP","task":"<p>A user enabled XMP in UEFI and also raised the voltage “a little”. Now the computer powers on, but there is no picture and the Debug LED is on DRAM.</p>","predict":{"q":"What is the fastest and safest solution?","o":["Replace the motherboard","Clear CMOS and restart with the default settings","Reinstall Windows","Videokartani almashtirish"],"a":1},"result":"CMOS was cleared and the computer booted at the default frequency. Then only XMP (without the voltage change) was enabled and checked with MemTest86.","why":"Noto‘g‘ri xotira sozlamalari POST ni to‘xtatadi; CMOS ni tozalash ularni zavod holatiga qaytaradi."},
-   {"t":"Old Windows 10, moving to Windows 11","task":"<p>The computer is in “Legacy” mode, the disk is MBR, Windows 10 is installed. Windows 11 says “no Secure Boot”. They turned CSM off and Secure Boot on — now it says “No bootable device”.</p>","predict":{"q":"What should the correct order have been?","o":["First convert the disk to GPT with mbr2gpt, then turn CSM off and Secure Boot on","Diskni formatlash","Turn off the TPM","Roll the BIOS back to an older version"],"a":0},"result":"CSM qayta yoqildi, Windows yuklandi; zaxira olindi, mbr2gpt /convert bajarildi, so‘ng CSM o‘chirildi va Secure Boot yoqildi — Windows UEFI rejimida yuklandi.","why":"UEFI mode boots from the ESP on a GPT disk. An MBR disk has no ESP — that is why the firmware did not find a bootloader."},
-   {"t":"Every day is 2009","task":"<p>The old computer in the department shows the year 2009 every time it is switched on, and the browser refuses to open sites, calling them “not secure”.</p>","predict":{"q":"Cause and solution?","o":["A virus — install an antivirus","The motherboard battery has run down — replace the CR2032","The internet is slow — call the provider","Monitor eskirgan"],"a":1},"result":"The battery was replaced, the time was corrected, the sites opened.","why":"A wrong date makes certificates look “expired/not yet valid” — HTTPS does not work. The root cause is the RTC battery."}]
+  [{"t":"A black screen after XMP","task":"<p>A user enabled XMP in UEFI and also raised the voltage “a little”. Now the computer powers on, but there is no picture and the Debug LED is on DRAM.</p>","predict":{"q":"What is the fastest and safest solution?","o":["Replace the motherboard","Clear CMOS and restart with the default settings","Reinstall Windows","Replace the graphics card"],"a":1},"result":"CMOS was cleared and the computer booted at the default frequency. Then only XMP (without the voltage change) was enabled and checked with MemTest86.","why":"Wrong memory settings stop POST; clearing CMOS returns them to factory state."},
+   {"t":"Old Windows 10, moving to Windows 11","task":"<p>The computer is in “Legacy” mode, the disk is MBR, Windows 10 is installed. Windows 11 says “no Secure Boot”. They turned CSM off and Secure Boot on — now it says “No bootable device”.</p>","predict":{"q":"What should the correct order have been?","o":["First convert the disk to GPT with mbr2gpt, then turn CSM off and Secure Boot on","Formatting a disk","Turn off the TPM","Roll the BIOS back to an older version"],"a":0},"result":"CSM was re-enabled and Windows booted; a backup was made, mbr2gpt /convert was run, then CSM was disabled and Secure Boot enabled — Windows booted in UEFI mode.","why":"UEFI mode boots from the ESP on a GPT disk. An MBR disk has no ESP — that is why the firmware did not find a bootloader."},
+   {"t":"Every day is 2009","task":"<p>The old computer in the department shows the year 2009 every time it is switched on, and the browser refuses to open sites, calling them “not secure”.</p>","predict":{"q":"Cause and solution?","o":["A virus — install an antivirus","The motherboard battery has run down — replace the CR2032","The internet is slow — call the provider","The monitor is outdated"],"a":1},"result":"The battery was replaced, the time was corrected, the sites opened.","why":"A wrong date makes certificates look “expired/not yet valid” — HTTPS does not work. The root cause is the RTC battery."}]
   </script></div>
 
   <div class="w-order" data-title="“No bootable device” — order of checks" data-desc="Sort from the simplest and safest to the most complex."><script type="application/json">
@@ -998,21 +998,21 @@ X:\&gt; mbr2gpt /convert /disk:0</div>
     <div><span class="e">:ik-qulf:</span><b>Banks and government offices</b>Secure Boot + TPM + BitLocker — even the data on a stolen laptop is protected.</div>
   </div>
   <div class="w-match" data-title="Message → stage in the chain"><script type="application/json">
-  [["No reaction at all","Quvvat"],["The DRAM Debug LED stays lit","POST"],["Reboot and Select proper Boot device","Firmware: device selection"],["BOOTMGR is missing","Yuklovchi"],["INACCESSIBLE_BOOT_DEVICE","OS kernel and drivers"],["CMOS checksum error","Battery, firmware settings"]]
+  [["No reaction at all","Power"],["The DRAM Debug LED stays lit","POST"],["Reboot and Select proper Boot device","Firmware: device selection"],["BOOTMGR is missing","Boot loader"],["INACCESSIBLE_BOOT_DEVICE","OS kernel and drivers"],["CMOS checksum error","Battery, firmware settings"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
-  [{"q":"Where is the BIOS/UEFI code stored?","o":["In the SPI flash chip on the motherboard","In the first sector of the hard disk","Operativ xotirada","Protsessor keshida"],"a":0,"e":"Flash memory retains data without power and can be rewritten."},
-   {"q":"What is the main job of the coin-cell battery on the motherboard?","o":["Keeping the real-time clock and some settings","Protsessorni ta’minlash","Running the computer during a power cut","Charging USB devices"],"a":0,"e":"The RTC and (on older boards) the CMOS settings."},
-   {"q":"What is the limit of the MBR scheme (with 512-byte sectors)?","o":["2 TiB and 4 primary partitions","128 GB and 2 partitions","16 TiB and 128 partitions","Cheklovi yo‘q"],"a":0,"e":"A 32-bit sector address: 2³² × 512 bytes."},
-   {"q":"Where is the Windows bootloader located on a UEFI system?","o":["ESP bo‘limidagi \\EFI\\Microsoft\\Boot\\bootmgfw.efi","In the 446 bytes of sector 0 of the disk","C:\\Windows\\System32 da","NVRAM ichida"],"a":0,"e":"NVRAM stores only the boot entry (which file to run)."},
-   {"q":"What does Secure Boot verify?","o":["The digital signature of the bootloader and firmware drivers","Disk hajmini","Xotira chastotasini","Internet ulanishini"],"a":0,"e":"Only those signed with a trusted key are allowed to run."},
+  [{"q":"Where is the BIOS/UEFI code stored?","o":["In the SPI flash chip on the motherboard","In the first sector of the hard disk","In RAM","In the processor cache"],"a":0,"e":"Flash memory retains data without power and can be rewritten."},
+   {"q":"What is the main job of the coin-cell battery on the motherboard?","o":["Keeping the real-time clock and some settings","Powering the processor","Running the computer during a power cut","Charging USB devices"],"a":0,"e":"The RTC and (on older boards) the CMOS settings."},
+   {"q":"What is the limit of the MBR scheme (with 512-byte sectors)?","o":["2 TiB and 4 primary partitions","128 GB and 2 partitions","16 TiB and 128 partitions","No limit"],"a":0,"e":"A 32-bit sector address: 2³² × 512 bytes."},
+   {"q":"Where is the Windows bootloader located on a UEFI system?","o":["\\EFI\\Microsoft\\Boot\\bootmgfw.efi on the ESP partition","In the 446 bytes of sector 0 of the disk","C:\\Windows\\System32 da","Inside NVRAM"],"a":0,"e":"NVRAM stores only the boot entry (which file to run)."},
+   {"q":"What does Secure Boot verify?","o":["The digital signature of the bootloader and firmware drivers","Disk size","The memory frequency","The internet connection"],"a":0,"e":"Only those signed with a trusted key are allowed to run."},
    {"q":"Why can Secure Boot usually not be enabled while CSM is on?","o":["Secure Boot works only in pure UEFI mode","CSM turns the TPM off","CSM takes up memory","The two are the same thing"],"a":0,"e":"Legacy emulation bypasses signature verification."},
-   {"q":"After Windows was installed, the SATA mode was changed from AHCI to RAID. What is the likely result?","o":["An INACCESSIBLE_BOOT_DEVICE blue screen","Speed doubles","Nothing changes","Monitor o‘chadi"],"a":0,"e":"Windows does not load the driver for the new controller."},
-   {"q":"No POST after a wrong XMP setting. What is the safest first step?","o":["Clear CMOS","Update the BIOS","Diskni formatlash","Protsessorni almashtirish"],"a":0,"e":"The settings return to the factory state."},
+   {"q":"After Windows was installed, the SATA mode was changed from AHCI to RAID. What is the likely result?","o":["An INACCESSIBLE_BOOT_DEVICE blue screen","Speed doubles","Nothing changes","The monitor turns off"],"a":0,"e":"Windows does not load the driver for the new controller."},
+   {"q":"No POST after a wrong XMP setting. What is the safest first step?","o":["Clear CMOS","Update the BIOS","Formatting a disk","Replacing the processor"],"a":0,"e":"The settings return to the factory state."},
    {"q":"Which command rewrites damaged bootloader files to the ESP on a UEFI system?","o":["bcdboot C:\\Windows /f UEFI","bootrec /fixmbr","chkdsk /r","ipconfig /renew"],"a":0,"e":"bcdboot copies the bootloader files from the Windows folder and creates the BCD."},
    {"q":"Which action is forbidden when updating the BIOS?","o":["Switching the computer off during the process","Getting the file for the exact model from the official site","Using a UPS","Reading the release notes"],"a":0,"e":"An interruption can ruin the board."}]
   </script></div>
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1276,7 +1276,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

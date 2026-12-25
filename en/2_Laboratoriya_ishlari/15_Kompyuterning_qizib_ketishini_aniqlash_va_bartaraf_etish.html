@@ -677,14 +677,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Throttling (thermal restriction)","d":"The processor or graphics card automatically decreases its speed and power when the temperature reaches a certain threshold. The computer doesn't \"break down\", but slows down."},
-   {"t":"TjMax","d":"Kristall (junction) uchun ishlab chiqaruvchi belgilagan eng yuqori ruxsat etilgan harorat. Unga yetganda throttling boshlanadi; undan ham oshsa — favqulodda o‘chish."},
-   {"t":"Idle (time to idle)","d":"The state where the computer is turned on but not performing any heavy work."},
-   {"t":"Stress-test","d":"Komponentni maksimal yuklab, barqarorlik va haroratni sinash (OCCT, Prime95, AIDA64 System Stability Test va h.k.)."},
-   {"t":"Termopasta (termointerfeys)","d":"It's a paste that fills the microscopic gaps between the processor cap and the radiator, improving heat transfer."},
-   {"t":"Radiator and heat tubes","d":"Metal ribs that take heat from the processor and distribute it over a large area, and copper tubes (heat pipes) in which liquid is vaporized and condensed."},
-   {"t":"RPM","d":"The fan (or pump) rotation rate is the number of revolutions per minute. Under a 0 RPM load, means that the ventilator isn't working."},
-   {"t":"ΔT (harorat farqi)","d":"Component temperature minus room temperature. ΔT is used to fairly compare the measured results on different days."}
+   {"t":"Throttling (thermal limiting)","d":"The CPU or GPU automatically lowering its frequency and power when its temperature reaches the limit. The computer does not “break”, but it slows down."},
+   {"t":"TjMax","d":"The highest permitted temperature of the die (junction) set by the manufacturer. Reaching it starts throttling; going further causes an emergency shutdown."},
+   {"t":"Idle","d":"The computer is on but not doing heavy work. The idle temperature shows the “baseline” state of the cooling."},
+   {"t":"Stress test","d":"Loading a component to the maximum to test stability and temperature (OCCT, Prime95, AIDA64 System Stability Test etc.)."},
+   {"t":"Thermal paste (thermal interface)","d":"A paste that fills microscopic gaps between the CPU lid and the heatsink, improving heat transfer. It dries out over time."},
+   {"t":"Heatsink and heat pipes","d":"Metal fins that take heat from the CPU and spread it over a large area, and copper heat pipes in which a liquid evaporates and condenses."},
+   {"t":"RPM","d":"The speed of a fan (or pump) in revolutions per minute. 0 RPM under load means the fan is not working."},
+   {"t":"ΔT (temperature difference)","d":"Component temperature minus room temperature. ΔT is used to compare measurements taken on different days fairly."}
   ]
   </script></div>
 </section>
@@ -697,7 +697,7 @@ code{color:var(--accent)}
       <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FACC15"/></marker></defs>
       <g font-family="Fira Code,monospace" font-size="12" text-anchor="middle">
         <rect x="8" y="50" width="100" height="60" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="58" y="76" fill="currentColor">Die</text><text x="58" y="94" fill="#FB7185">heat source</text>
-        <rect x="132" y="50" width="100" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="182" y="76" fill="currentColor">Thermal paste</text><text x="182" y="94" fill="#FACC15">quriydi</text>
+        <rect x="132" y="50" width="100" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="182" y="76" fill="currentColor">Thermal paste</text><text x="182" y="94" fill="#FACC15">dries out</text>
         <rect x="256" y="50" width="110" height="60" rx="10" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="311" y="76" fill="currentColor">Heatsink +</text><text x="311" y="94" fill="currentColor">heat pipe</text>
         <rect x="390" y="50" width="110" height="60" rx="10" fill="rgba(250,204,21,.14)" stroke="#FACC15"/><text x="445" y="76" fill="currentColor">Fins</text><text x="445" y="94" fill="#FACC15">dust blocks</text>
         <rect x="524" y="50" width="100" height="60" rx="10" fill="rgba(96,165,250,.14)" stroke="#60A5FA"/><text x="574" y="76" fill="currentColor">Fan</text><text x="574" y="94" fill="#60A5FA">RPM</text>
@@ -727,11 +727,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-noutbuk:</span><b>A laptop in the dormitory</b>On a blanket or pillow the bottom air intakes get covered — the cooling system “can't breathe”.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"The cooling system cools the CPU to below room temperature.","a":false,"e":"Air cooling (and plain liquid cooling) gives heat to the air, so component temperature cannot fall below room temperature."},
-   {"s":"Throttling is when the CPU protects itself by lowering its frequency.","a":true,"e":"This is a defense mechanism: the yield drops, but the crystal doesn't get damaged."},
-   {"s":"It's always possible to find out why the idle temperature is heating up.","a":false,"e":"Many failures only show up under load, so the idle and stress test results are compared."},
-   {"s":"The thicker the thermostat, the better the heat will be transferred.","a":false,"e":"Termopasta metalldan yomonroq o‘tkazadi; u faqat mikro-bo‘shliqlarni to‘ldirishi kerak. Ortiqcha qatlam aksincha haroratni oshiradi."},
-   {"s":"ΔT (component − room) is more convenient for comparing measurements on different days.","a":true,"e":"Xona harorati o‘zgaradi; ΔT esa sovutish tizimining o‘z samaradorligini ko‘rsatadi."}]
+  [{"s":"The cooling system can cool the CPU even below room temperature.","a":false,"e":"Air cooling (and ordinary liquid cooling) gives heat off to the air, so a component cannot be colder than the room."},
+   {"s":"Throttling is the CPU lowering its frequency to protect itself.","a":true,"e":"It is a protection mechanism: performance drops, but the die is not damaged."},
+   {"s":"The cause of overheating can always be determined from the idle temperature alone.","a":false,"e":"Many faults show up only under load. That is why idle and stress-test results are compared."},
+   {"s":"The thicker the thermal paste, the better the heat transfer.","a":false,"e":"Thermal paste conducts heat worse than metal; it should only fill micro-gaps. An excess layer actually raises the temperature."},
+   {"s":"When comparing measurements from different days, ΔT (component − room) is more convenient.","a":true,"e":"Room temperature varies, while ΔT shows the cooling system’s own efficiency."}]
   </script></div>
 </section>
 
@@ -798,17 +798,17 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
   <script>
   (function(){
     var w=document.getElementById('a15-det'); if(!w) return;
-    var CAUSES=[['dust','Radiator and ventilator filled with dust'],['paste','Dry in the thermostat / bad contact'],['fan','CPU fan is not working'],['vent','Air intake ports blocked'],['proc','The background process is loading the CPU'],['room','Room (environment) temperature is too high'],['pump','AIO fluid coolant pump not working']];
-    var FIXES=[['clean','Compressed air and brush cleaning'],['repaste','Clean the thermostat and replace it'],['fanrep','Connect or replace the fan to CPU_FAN'],['flat','Placing on a hard flat surface, cooling bottom'],['kill','Finding a process in the Task Manager + antivirus scanner'],['aircon','Room ventilation/conditioning, adjustment of working hours'],['pumpfix','Check pump connection (AIO_PUMP) or replace the AIO'],['bios','Increase the voltage in BIOS']];
+    var CAUSES=[['dust','The heatsink and fan are clogged with dust'],['paste','Dried-out thermal paste / poor contact'],['fan','The CPU fan is not working'],['vent','The air intake openings are blocked'],['proc','A background process is loading the CPU'],['room','The room (ambient) temperature is too high'],['pump','The AIO liquid cooler pump is not working']];
+    var FIXES=[['clean','Clean with compressed air and a brush'],['repaste','Clean off the thermal paste and apply new paste'],['fanrep','Connect the fan to CPU_FAN or replace it'],['flat','Place on a hard flat surface, use a cooling pad'],['kill','Find the process in Task Manager + antivirus scan'],['aircon','Ventilate or air-condition the room, adjust working hours'],['pumpfix','Check the pump connection (AIO_PUMP) or replace the AIO'],['bios','Raise the voltage in BIOS']];
     // a: xona, i: idle, L: yuklama maqsadi, tau: soniyalarda, rpmI/rpmL, loadI: idle yuklama
     var C=[
-      {t:'Desk, internet cafe. Hasn\'t been opened in 3 years. Freezes after 1520 minutes per month. Room 27 °C.',a:27,i:52,L:104,tau:150,rpmI:1300,rpmL:2200,loadI:3,c:'dust',f:'clean',after:[38,78,90]},
-      {t:'A desk, 5 years old. The temperature jumps instantly when the stress test starts. The cooler is freshly cleaned.',a:25,i:49,L:108,tau:12,rpmI:1100,rpmL:2150,loadI:2,c:'paste',f:'repaste',after:[36,74,40]},
-      {t:'Desktop. Fire goes out in a few minutes, there\'s no noise inside. Room is 24 °C.',a:24,i:71,L:115,tau:35,rpmI:0,rpmL:0,loadI:3,c:'fan',f:'fanrep',after:[35,76,60]},
-      {t:'The laptop, the bedroom. I use it on my bed, on my couch. It\'s too hot for video editing and the fan is blowing. Room temperature 26 degrees Celsius.',a:26,i:61,L:102,tau:60,rpmI:3200,rpmL:5400,loadI:4,c:'vent',f:'flat',after:[46,86,70]},
-      {t:'A desk, an office. The fan is loud when I don\'t turn anything on, the computer is slow. Room temperature 25 degrees Celsius.',a:25,i:84,L:92,tau:90,rpmI:2050,rpmL:2150,loadI:98,c:'proc',f:'kill',after:[37,79,90]},
-      {t:'The desk, July, a study without air conditioning.',a:38,i:58,L:99,tau:110,rpmI:1500,rpmL:2200,loadI:3,c:'room',f:'aircon',after:[45,84,100]},
-      {t:'The desk, the AIO fluid cooler. The radiator fans are spinning but the processor is heating up fast. Room 25 °C.',a:25,i:66,L:110,tau:25,rpmI:1200,rpmL:2000,loadI:2,c:'pump',f:'pumpfix',pump:true,after:[34,72,60]}
+      {t:'Desktop, internet café. “Not opened for 3 years. Freezes after 15–20 minutes of gaming.” Room 27 °C.',a:27,i:52,L:104,tau:150,rpmI:1300,rpmL:2200,loadI:3,c:'dust',f:'clean',after:[38,78,90]},
+      {t:'Desktop, 5 years old. “As soon as the stress test starts, the temperature jumps instantly.” The cooler was just cleaned. Room 25 °C.',a:25,i:49,L:108,tau:12,rpmI:1100,rpmL:2150,loadI:2,c:'paste',f:'repaste',after:[36,74,40]},
+      {t:'Desktop. “Shuts down a few minutes after power-on, no noise inside.” Room 24 °C.',a:24,i:71,L:115,tau:35,rpmI:0,rpmL:0,loadI:3,c:'fan',f:'fanrep',after:[35,76,60]},
+      {t:'Laptop, dormitory. “I use it on the bed, on a blanket. Gets very hot when editing video and the fan ‘howls’.” Room 26 °C.',a:26,i:61,L:102,tau:60,rpmI:3200,rpmL:5400,loadI:4,c:'vent',f:'flat',after:[46,86,70]},
+      {t:'Desktop, office. “The fan is loud even when I open nothing, the computer is slow.” Room 25 °C.',a:25,i:84,L:92,tau:90,rpmI:2050,rpmL:2150,loadI:98,c:'proc',f:'kill',after:[37,79,90]},
+      {t:'Desktop, July, classroom without air conditioning. The cooler is clean, the thermal paste is new. Room 38 °C.',a:38,i:58,L:99,tau:110,rpmI:1500,rpmL:2200,loadI:3,c:'room',f:'aircon',after:[45,84,100]},
+      {t:'Desktop, AIO liquid cooler. “The radiator fans spin, but the CPU heats up fast.” Room 25 °C.',a:25,i:66,L:110,tau:25,rpmI:1200,rpmL:2000,loadI:2,c:'pump',f:'pumpfix',pump:true,after:[34,72,60]}
     ];
     var cur=0, solved={}, mode=null, fixed=false;
     var cs=w.querySelector('.a15-c'), fs=w.querySelector('.a15-f'), out=w.querySelector('.a15-out'), svg=w.querySelector('.a15-svg'), tb=w.querySelector('.a15-tab tbody');
@@ -835,47 +835,47 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
       if(mode){
         var d=mode==='load'?600:180, p=series(c,mode==='load',null);
         h+='<polyline fill="none" stroke="#FACC15" stroke-width="2.2" points="'+p.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';
-        if(fixed){ var p2=series(c,mode==='load',c.after); h+='<polyline fill="none" stroke="#4ADE80" stroke-width="2.4" points="'+p2.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/><text x="408" y="226" font-size="10" text-anchor="end" fill="#4ADE80">yashil — ta’mirdan keyin</text>'; }
-        h+='<text x="225" y="226" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">vaqt: 0 … '+(d/60)+' minute · yellow CPU Package, °C</text>';
-      } else h+='<text x="225" y="115" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">O‘lchovni boshlang</text>';
+        if(fixed){ var p2=series(c,mode==='load',c.after); h+='<polyline fill="none" stroke="#4ADE80" stroke-width="2.4" points="'+p2.map(function(q){return X(q[0],d).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/><text x="408" y="226" font-size="10" text-anchor="end" fill="#4ADE80">green — after repair</text>'; }
+        h+='<text x="225" y="226" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">time: 0 … '+(d/60)+' min · yellow — CPU Package, °C</text>';
+      } else h+='<text x="225" y="115" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">Start measuring</text>';
       svg.innerHTML=h;
       var rows=[];
       if(mode){
         var p3=series(c,mode==='load',null), mx=0, last=p3[p3.length-1][1]; p3.forEach(function(q){if(q[1]>mx)mx=q[1];});
         var thr=mode==='load'&&mx>=97, load=mode==='load'?100:c.loadI, rpm=mode==='load'?c.rpmL:c.rpmI;
         var clk=thr?Math.round(4300-(mx-95)*260):(load>50?4200:1200);
-        if(c.c==='fan'&&mode==='load') { rows.push(['Holat','<span class="hot">~3 daqiqada favqulodda o‘chdi</span>']); }
-        rows.push(['CPU Package (Current) is',cls(last)+'°C</span>']);
-        rows.push(['The CPU Package (Max)',cls(mx)+'°C</span>']);
+        if(c.c==='fan'&&mode==='load') { rows.push(['Status','<span class="hot">Emergency shutdown after ~3 minutes</span>']); }
+        rows.push(['CPU Package (Current)',cls(last)+'°C</span>']);
+        rows.push(['CPU Package (Max)',cls(mx)+'°C</span>']);
         rows.push(['Thermal Throttling',thr?'<span class="hot">Yes</span>':'No']);
-        rows.push(['Core Clocks (four.)',clk+' MHz']);
+        rows.push(['Core Clocks (avg.)',clk+' MHz']);
         rows.push(['Total CPU Usage',load+' %']);
         rows.push([c.pump?'Radiator fan':'CPU fan',(rpm===0?'<span class="hot">0 RPM</span>':rpm+' RPM')]);
-        if(c.pump) rows.push(['Pump (AIO_PUMP) is','<span class="hot">0 RPM</span>']);
-        rows.push(['Xona harorati',c.a+' °C']);
-        rows.push(['ΔT (Max − xona)',Math.round(mx-c.a)+' °C']);
-      } else rows.push(['Sensorlar','o‘lchov kutilmoqda']);
+        if(c.pump) rows.push(['Pump (AIO_PUMP)','<span class="hot">0 RPM</span>']);
+        rows.push(['Room temperature',c.a+' °C']);
+        rows.push(['ΔT (Max − room)',Math.round(mx-c.a)+' °C']);
+      } else rows.push(['Sensorlar','awaiting measurement']);
       tb.innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
     }
     function cls(t){t=Math.round(t);return '<span class="'+(t>=95?'hot':t>=80?'warm':'')+'">'+t+' ';}
     function pick(k){cur=k;mode=null;fixed=!!solved[k];cs.value='';fs.value='';
       [].forEach.call(bx.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!solved[j]);});
       w.querySelector('.a15-ticket').innerHTML='<b>Shikoyat #'+(k+1)+':</b> '+C[k].t;
-      out.className='a15-out'; out.textContent=solved[k]?'So this is solved.':'Measure it: first Idle, then Stress Test.'; draw();}
+      out.className='a15-out'; out.textContent=solved[k]?'This case is solved. You can view the graphs again.':'Take measurements: first Idle, then Stress test.'; draw();}
     w.querySelector('.a15-idle').addEventListener('click',function(){mode='idle';draw();});
     w.querySelector('.a15-load').addEventListener('click',function(){mode='load';draw();});
-    var HINT={dust:'Temperature even when the fan is running at maximum <b>slowly, but continuously</b> The heat is not going from the radiator to the air.',paste:'Temperature several <b>in seconds</b> The heat is not getting from the crystal to the radiator, and the cooler is clean.',fan:'Ventilator with load <b>RPM is 0</b>The idle temperature is also very high.',vent:'The soft surface of the notebook has lower air inlets that are closed, and the ventilator can\'t suck air out.',proc:'Do not load even in idle mode when you have nothing running <b>~100%</b>It\'s not cooling, it\'s a software issue.',room:'ΔT, but the room is 38°C The entire graph has been upside down.',pump:'The fans are turning, but <b>the pump 0 RPM</b>The heat is not getting to the radiator.'};
+    var HINT={dust:'Even with the fan at maximum, the temperature rises <b>slowly but without stopping</b> — heat is not passing from the heatsink to the air.',paste:'The temperature jumps within a few <b>seconds</b>: heat is not getting from the die to the heatsink. Yet the cooler is clean.',fan:'The fan stays at <b>0 RPM</b> even under load. The idle temperature is also very high.',vent:'The laptop is on a soft surface — the bottom air intakes are covered and the fan cannot “draw in” air.',proc:'Even at Idle, when you have started nothing, the load is <b>~100%</b>. This is a software problem, not a cooling one.',room:'ΔT is normal, but the room is 38 °C — the whole graph is “shifted” upwards.',pump:'The fans spin, but the <b>pump is at 0 RPM</b>: the liquid is not circulating and heat does not reach the radiator.'};
     w.querySelector('.a15-chk').addEventListener('click',function(){
       var c=C[cur];
-      if(!mode){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Tashxisdan oldin kamida bitta o‘lchov o‘tkazing — o‘lchovsiz tashxis taxmindir.';return;}
-      if(!cs.value||!fs.value){out.className='a15-out bad';out.textContent='Choose a cause and a remedy.';return;}
-      if(fs.value==='bios'){out.className='a15-out bad';out.innerHTML=':ik-xato: Kuchlanishni oshirish issiqlikni <b>ko‘paytiradi</b>! Qizib ketayotgan tizimda bu xavfli.';return;}
+      if(!mode){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Take at least one measurement before diagnosing — a diagnosis without measurement is a guess.';return;}
+      if(!cs.value||!fs.value){out.className='a15-out bad';out.textContent='Choose the cause and the repair method.';return;}
+      if(fs.value==='bios'){out.className='a15-out bad';out.innerHTML=':ik-xato: Raising the voltage <b>increases</b> heat! On an overheating system this is dangerous.';return;}
       if(cs.value===c.c&&fs.value===c.f){solved[cur]=true;fixed=true;mode='load';draw();
         var n=Object.keys(solved).length; w.querySelector('.a15-score').textContent=n+' / 7';
         bx.children[cur].classList.add('ok');
-        out.className='a15-out ok';out.innerHTML=':ik-ok: To‘g‘ri! '+HINT[c.c]+' Maximum unloaded after repair ≈ '+c.after[1]+' °C (yashil chiziq).'+(n===7?' <b>All 7 cases solved Add the screenshot to your report!</b>':'');}
-      else if(cs.value===c.c){out.className='a15-out bad';out.innerHTML=':ik-ogoh: Sabab to‘g‘ri, lekin ta’mir usuli unga mos emas. Sababni bartaraf etadigan amalni tanlang.';}
-      else {out.className='a15-out bad';out.innerHTML=':ik-xato: Sabab noto‘g‘ri. Ma’lumotlarni qayta ko‘ring: ventilyator RPM, Idle dagi yuklama, harorat qanchalik <b>tez</b> ko‘tarilgani, xona harorati.';}
+        out.className='a15-out ok';out.innerHTML=':ik-ok: Correct! '+HINT[c.c]+' Maximum under load after repair ≈ '+c.after[1]+' °C (green line).'+(n===7?' <b>All 7 cases solved — add a screenshot to your report!</b>':'');}
+      else if(cs.value===c.c){out.className='a15-out bad';out.innerHTML=':ik-ogoh: The cause is right, but the repair method does not match it. Choose the action that removes the cause.';}
+      else {out.className='a15-out bad';out.innerHTML=':ik-xato: Wrong cause. Look at the data again: fan RPM, load at Idle, how <b>fast</b> the temperature rose, room temperature.';}
     });
     pick(0);
   })();
@@ -916,14 +916,14 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
   (function(){
     var w=document.getElementById('a15-air'); if(!w) return;
     var svg=w.querySelector('svg'), msg=w.querySelector('.a15-msg');
-    var F=[{k:'front1',x:30,y:110,n:'Old (yuqori)'},{k:'front2',x:30,y:200,n:'Old (pastki)'},{k:'rear',x:370,y:90,n:'Orqa'},{k:'top',x:250,y:22,n:'Yuqori'}];
+    var F=[{k:'front1',x:30,y:110,n:'Front (top)'},{k:'front2',x:30,y:200,n:'Front (lower)'},{k:'rear',x:370,y:90,n:'Rear'},{k:'top',x:250,y:22,n:'High'}];
     var START=['out','off','in','in'], st=START.slice();
-    var COL={in:'#60A5FA',out:'#FB7185',off:'#6C8C7A'}, TXT={in:'kirish',out:'chiqish',off:'o‘chiq'};
+    var COL={in:'#60A5FA',out:'#FB7185',off:'#6C8C7A'}, TXT={in:'kirish',out:'chiqish',off:'removed'};
     function draw(){
       var h='<rect x="20" y="10" width="360" height="280" rx="14" fill="rgba(255,255,255,.03)" stroke="currentColor" stroke-opacity=".35"/>';
-      h+='<rect x="160" y="80" width="90" height="70" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="120" font-size="12" text-anchor="middle" fill="currentColor">CPU kuler</text>';
-      h+='<rect x="110" y="200" width="200" height="34" rx="6" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="210" y="222" font-size="12" text-anchor="middle" fill="currentColor">Videokarta</text>';
-      h+='<rect x="250" y="250" width="110" height="32" rx="6" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-opacity=".3"/><text x="305" y="270" font-size="11" text-anchor="middle" fill="currentColor">PSU (own air)</text>';
+      h+='<rect x="160" y="80" width="90" height="70" rx="8" fill="rgba(250,204,21,.15)" stroke="#FACC15"/><text x="205" y="120" font-size="12" text-anchor="middle" fill="currentColor">CPU cooler</text>';
+      h+='<rect x="110" y="200" width="200" height="34" rx="6" fill="rgba(74,222,128,.12)" stroke="#4ADE80"/><text x="210" y="222" font-size="12" text-anchor="middle" fill="currentColor">Graphics card</text>';
+      h+='<rect x="250" y="250" width="110" height="32" rx="6" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-opacity=".3"/><text x="305" y="270" font-size="11" text-anchor="middle" fill="currentColor">PSU (own airflow)</text>';
       F.forEach(function(f,i){var s=st[i], c=COL[s];
         h+='<g class="a15-fan" data-i="'+i+'"><circle cx="'+f.x+'" cy="'+f.y+'" r="22" fill="'+c+'" fill-opacity=".25" stroke="'+c+'" stroke-width="2"/>';
         var arrow='';
@@ -940,14 +940,14 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
     w.querySelector('.a15-ach').addEventListener('click',function(){
       var nin=0,nout=0,err=[];
       st.forEach(function(s){if(s==='in')nin++;if(s==='out')nout++;});
-      if(st[0]!=='in'&&st[1]!=='in') err.push('The video card and the CPU are cooled by hot air, preventing cold air from entering the front panel.');
-      if(st[0]==='out'||st[1]==='out') err.push('Putting the front fan out against the natural flow (bottom-up, top-down).');
-      if(st[2]==='in') err.push('The rear fan returns the hot air released by the CPU cooler back inside.');
-      if(st[3]==='in') err.push('Issiq havo yuqoriga ko‘tariladi; yuqori ventilyator uni chiqarishi kerak.');
-      if(nout===0) err.push('No exhaust fan Hot air is stored in the housing.');
-      if(nin<nout) err.push('Input current is less than output (negative pressure): air is sucked out of the unfiltered nozzles, increasing dust.');
+      if(st[0]!=='in'&&st[1]!=='in') err.push('No cool air comes in through the front panel — the video card and CPU are being cooled with “hot air”.');
+      if(st[0]==='out'||st[1]==='out') err.push('Setting the front fan to exhaust goes against the natural flow (in from the bottom front, out through the top rear).');
+      if(st[2]==='in') err.push('The rear fan pushes the hot air from the CPU cooler back inside.');
+      if(st[3]==='in') err.push('Hot air rises; the top fan should exhaust it.');
+      if(nout===0) err.push('There is no exhaust fan — hot air gets “trapped” in the case.');
+      if(nin<nout) err.push('Less air comes in than goes out (negative pressure): air is sucked in through unfiltered gaps and dust builds up.');
       if(err.length){msg.className='a15-msg bad';msg.innerHTML=':ik-xato: '+err.join('<br>');}
-      else {msg.className='a15-msg ok';msg.innerHTML=':ik-ok: Ajoyib! Kirish: '+nin+', chiqish: '+nout+'. Sovuq havo oldidan kirib, CPU va videokartadan o‘tib, orqa/yuqoridan chiqadi'+(nin>nout?'; yengil musbat bosim changni filtrlar orqali ushlaydi.':'.');}
+      else {msg.className='a15-msg ok';msg.innerHTML=':ik-ok: Excellent! Intake: '+nin+', exhaust: '+nout+'. Cool air enters from the front, passes the CPU and video card and leaves through the rear/top'+(nin>nout?'; slight positive pressure catches dust in the filters.':'.');}
     });
     draw();
   })();
@@ -955,10 +955,10 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the result of the repair"><script type="application/json">
-  [{"t":"Software only Cooling","task":"<p>A user downloaded and installed a program called CPU Cooler Booster. The computer's radiator is full of dust.</p>","predict":{"q":"How does the temperature change in a load?","o":["10–15 °C pasayadi","Deyarli o‘zgarmaydi","Decreases by half","The computer won ' t start up at all"],"a":1},"result":"Temperature is virtually constant","why":"Heat is a physical process, and no software can release heat because the dust in the radiator blocks airflow.","more":"Programmatically only heat <b>the source</b> You can do this by shutting down unnecessary processes, switching power modes."},
-   {"t":"Ortiqcha termopasta","task":"<p>The student thickened the thermoplastic over and around the entire lid, saying \"more is better\".</p>","predict":{"q":"What will the result be?","o":["Temperature will be the lowest","The temperature is slightly above the thin layer, and the pasta flows out.","Kompyuter yoqilmaydi","Throttling is completely eliminated"],"a":1},"result":"Temperature is worse than in the thin film, excess gets pushed out.","why":"Thermoplastic is a much worse conductor of heat than metal, and its function is to fill microscopic voids rather than create thick layers.","more":"There is also a risk of short circuit if electrically conductive pastes (such as liquid metal) flow outward."},
-   {"t":"Konditsionerli xona","task":"<p>The unwashed computer showed 96 degrees in a load room at 34 °C. They moved it to a room with 22 °C air conditioning, and nothing else was done.</p>","predict":{"q":"What is the estimated new maximum temperature?","o":["~96 °C (o‘zgarmaydi)","~84 °C atrofida","~60 °C","~22 °C"],"a":1},"result":"Taxminan 84 °C atrofida","why":"The cooling system maintains the same ΔT (≈62 °C): 22 + 62 ≈ 84 °C. Room is 12 °C colder processor is also colder.","more":"But that doesn't eliminate the dust problem it just makes it smaller."},
-   {"t":"The cooler cable is connected to SYS_FAN","task":"<p>In the assembly, the CPU kuler cable is connected to the SYS_FAN connector instead of the CPU_FAN. A warning appears on the screen when the computer starts up.</p>","predict":{"q":"What's the potential warning?","o":["CPU Fan Error! is the default.","No bootable device","DRAM Error","Keyboard not found"],"a":0},"result":"CPU Fan Error! (varies by manufacturer)","why":"Most circuit boards wait for a turn signal on the CPU_FAN connector. If it doesn't find one, it stops loading and warns you. Additionally, the SYS_FAN fan can be controlled by the circuit board temperature rather than the CPU temperature.","more":"Solution: Connect the cable to CPU_FAN. Pump AIO to AIO_PUMP (or CPU_FAN), depending on the board manual."}]
+  [{"t":"Software-only “cooling”","task":"<p>A user installed a program called “CPU Cooler Booster” from the Internet. The computer’s heatsink is full of dust.</p>","predict":{"q":"How will the temperature under load change?","o":["It drops by 10–15 °C","It hardly changes at all","It halves","The computer no longer heats up at all"],"a":1},"result":"The temperature practically does not change","why":"Heat is a physical process. While dust blocks the airflow, no program can carry the heat away. Such “boosters” often turn out to be unwanted adware.","more":"Software can only reduce the <b>source</b> of heat: closing an unneeded process or changing the power plan."},
+   {"t":"Excess thermal paste","task":"<p>A student, thinking “more paste is better”, spread a thick layer over the whole lid and around it.</p>","predict":{"q":"What will the result be?","o":["The temperature will be the lowest","The temperature will be a bit higher than with a thin layer, and paste will squeeze out at the edges","The computer does not turn on","Throttling disappears completely"],"a":1},"result":"The temperature is worse than with a thin layer, and the excess squeezes out","why":"Thermal paste conducts heat much worse than metal. Its job is to fill microscopic gaps, not to create a thick layer.","more":"Electrically conductive pastes (such as liquid metal) also carry a risk of a short circuit if they spill over."},
+   {"t":"Air-conditioned room","task":"<p>An uncleaned computer in a 34 °C room reached 96 °C under load. It was moved to an air-conditioned room at 22 °C and nothing else was done.</p>","predict":{"q":"Approximate new maximum temperature?","o":["~96 °C (unchanged)","around 84 °C","~60 °C","~22 °C"],"a":1},"result":"At around 84 °C","why":"The cooling system keeps the same ΔT (≈62 °C): 22 + 62 ≈ 84 °C. The room is 12 °C cooler, so the CPU is that much cooler too.","more":"But this does not remove the dust problem — it only “hides” it. To lower ΔT you still need to clean."},
+   {"t":"The cooler cable is connected to SYS_FAN","task":"<p>During assembly the CPU cooler cable was plugged into the SYS_FAN header instead of CPU_FAN. At power-on a warning appeared on the screen.</p>","predict":{"q":"What is the likely warning?","o":["CPU Fan Error!","No bootable device","DRAM Error","Keyboard not found"],"a":0},"result":"“CPU Fan Error!” (the text varies by manufacturer)","why":"Many boards expect a rotation signal on the CPU_FAN header. If there is none, they stop booting and warn. Also, a SYS_FAN fan may be controlled by board temperature rather than CPU temperature.","more":"Solution: connect the cable to CPU_FAN. With an AIO, connect the pump to AIO_PUMP (or CPU_FAN), following the board manual."}]
   </script></div>
 </section>
 
@@ -968,30 +968,30 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
   <div class="callout note"><b>Task 1.</b> Solve all 7 cases in “Heat detective”. <b>Task 2.</b> Build the correct layout in the airflow trainer and explain it: why is it better to have slightly more intake than exhaust?</div>
 
   <div class="w-order" data-title="3. Sequence for replacing thermal paste"><script type="application/json">
-  ["Turning off the computer, removing the wire, wearing an anti-static bracelet","Photographing of ventilator connectors and disconnecting the cooler cable","Loosening the couler screws in a diagonal order and unwinding the wells","Cleaning of old pasta with isopropyl alcohol","Place a new pasta in the center of the lid as an indent","Drawing the screws diagonally in a straight line with the coils down","Connect the cable to CPU_FAN and check temperature/RPM in BIOS","Repeat idle and stress test measurements in Windows"]
+  ["Shut down the computer, unplug it, put on an antistatic wrist strap","Photograph the fan connectors and unplug the cooler cable","Loosen the cooler screws diagonally and twist the cooler off","Clean off the old paste with isopropyl alcohol","Put a pea-sized drop of new paste in the centre of the lid","Set the cooler down properly and tighten the screws evenly in a diagonal order","Connect the cable to CPU_FAN and check temperature/RPM in BIOS","Repeat the idle and stress-test measurements in Windows"]
   </script></div>
 
   <div class="w-match" data-title="4. Symptom → probable cause"><script type="application/json">
-  [["95 °C in 10 seconds with start of stress test","The thermostat is dry or the cooler is not installed properly"],
-   ["CPU fan 0 RPM at load, computer shuts down","Ventilator not working or not connected"],
-   ["The fan is at maximum, the temperature rises slowly but steadily","The radiator is full of dust"],
-   ["Loading in idle mode 95100%","Background process (such as a hidden miner)"],
-   ["AIO fans are spinning, pump is 0 RPM","Suyuqlik aylanmayapti"],
-   ["It's all clear, ΔT normal, but the temperature is high.","Room temperature is high"]]
+  [["95 °C within 10 seconds of starting the stress test","The thermal paste has dried out or the cooler is mounted incorrectly"],
+   ["CPU fan at 0 RPM under load, the computer shuts down","The fan is not working or not connected"],
+   ["Fan at maximum, temperature rises slowly but steadily","Heatsink clogged with dust"],
+   ["Load of 95–100% at Idle","A background process (for example, a hidden miner)"],
+   ["AIO fans spin, pump at 0 RPM","The liquid is not circulating"],
+   ["Everything is clean and ΔT is normal, but the temperature is high","The room temperature is high"]]
   </script></div>
 
   <div class="w-quiz" data-title="5. Reading HWiNFO values"><script type="application/json">
-  [{"q":"HWiNFO: CPU Package Max 99 °C, Thermal Throttling Yes, Core Clocks 4500 → 2600 MHz What does the user feel?","o":["Games and applications slow down significantly","Changes the screen color","Internet uziladi","Not aware of anything"],"a":0,"e":"Throttling is less frequent, so productivity is lower: fewer frames, longer rendering time."},
-   {"q":"Room temperature is 25°C, idle 40°C, load 79°C. What is ΔT?","o":["54 °C","39 °C","79 °C","15 °C"],"a":0,"e":"ΔT = 79 − 25 = 54 °C."},
-   {"q":"Which column shows the maximum temperature during a stress test?","o":["Maximum","Current","Minimum","Average"],"a":0,"e":"Maximum The largest value recorded since the measurement started (or reset)."},
-   {"q":"The graphics card fan at idle 0 RPM, the GPU 41 °C. What is this?","o":["Often the standard passive (stopped ventilator) mode","The fan is definitely broken","GPU not working at all","Sensor buzilgan"],"a":0,"e":"Most video cards will stop the fan at low temperature. The problem is that loads when it's 0 RPM as well."}]
+  [{"q":"HWiNFO: CPU Package Max 99 °C, Thermal Throttling — Yes, Core Clocks 4500 → 2600 MHz. What will the user notice?","o":["Games and programs slow down noticeably","The screen colours change","The Internet disconnects","They notice nothing"],"a":0,"e":"Throttling means the frequency has dropped, so performance has too: fewer frames, longer rendering."},
+   {"q":"Room 25 °C, idle 40 °C, load 79 °C. What is ΔT (load)?","o":["54 °C","39 °C","79 °C","15 °C"],"a":0,"e":"ΔT = 79 − 25 = 54 °C."},
+   {"q":"Which column shows the highest temperature during the stress test?","o":["Maximum","Current","Minimum","Average"],"a":0,"e":"Maximum is the highest value recorded since measurement started (or since Reset)."},
+   {"q":"The video card fan is at 0 RPM at idle, GPU 41 °C. What is this?","o":["Usually normal — passive (stopped-fan) mode","The fan is definitely broken","The GPU is not working at all","The sensor is broken"],"a":0,"e":"Many video cards stop the fan at low temperature. It is a problem if it stays at 0 RPM under load too."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Cleaning safety"><script type="application/json">
-  [{"s":"When you're blowing compressed air, hold the fan cap down.","a":true,"e":"Otherwise, it could spin too fast and cause damage to the podshipper and create tension."},
-   {"s":"It is a safe method to apply the dust by touching the vacuum tube directly to the plate.","a":false,"e":"When the plastic film splits, it creates a static charge that can scratch or break small parts."},
-   {"s":"Isopropyl alcohol is used to clean the thermoplastic.","a":true,"e":"It evaporates rapidly and leaves no residue (90% or higher is desirable)."},
-   {"s":"Opening and cleaning the inside of a power supply (PSU) is simple prevention.","a":false,"e":"The PSU's capacitors store a hazardous charge that can only be blown through the grille from outside."}]
+  [{"s":"When blowing with compressed air, you should hold the fan blades still.","a":true,"e":"Otherwise it may spin too fast, damaging the bearing and generating voltage."},
+   {"s":"Vacuuming dust with a vacuum cleaner nozzle touching the board directly is a safe method.","a":false,"e":"The friction of a plastic nozzle creates static charge, and small parts may be sucked off or broken."},
+   {"s":"Isopropyl alcohol is used to clean off thermal paste.","a":true,"e":"It evaporates quickly and leaves no residue (90% concentration or higher is preferable)."},
+   {"s":"Opening the power supply (PSU) to clean inside is routine maintenance.","a":false,"e":"PSU capacitors hold a dangerous charge. You may only blow it out from outside, through the grille."}]
   </script></div>
 
   <h3>7. Real measurement (on your own or a laboratory computer)</h3>
@@ -1039,20 +1039,20 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
     <script>
     (function(){
       var w=document.getElementById('a15-boss'); if(!w) return;
-      var OPT=[['','— choose —'],['dust','Chang'],['paste','Thermal paste'],['fan','Ventilyator ishlamaydi'],['proc','Fon jarayoni'],['air','Corpus airflow is incorrect'],['ok','Minor, does not need repair']];
+      var OPT=[['','— choose —'],['dust','Chang'],['paste','Thermal paste'],['fan','The fan does not work'],['proc','Background process'],['air','Incorrect case airflow'],['ok','Normal, no repair needed']];
       var P=[
-        {d:'Idle 46 °C, load 10 min: Max 83 °C, throttling No, CPU fan is 1900 RPM. Last cleaned 2 months ago.',a:'ok',e:'ΔT = 83 − 31 = 52 °C, throttling yo‘q — issiq xona uchun yaxshi natija.'},
-        {d:'Idle 82 °C, Total CPU Usage idle da 97%, Task Manager’da noma’lum «svchosts.exe» (harf ortiqcha!) jarayoni.',a:'proc',e:'The load is not from cooling by an unknown process. Excess s in the name of a malicious program (a further laboratory topic).'},
-        {d:'Idle 50 °C, load: 96 °C in 15 seconds, throttling Yes. The cooler was dusted last week, but the thermostat hasn\'t been replaced for 6 years.',a:'paste',e:'Within a few seconds, the heat transfer from the crystal to the radiator was disrupted.'},
-        {d:'Idle 49 °C, load: CPU 88 °C, GPU 91 °C. The front fan is mounted on the exit and the rear fan is mounted in the entrance, the interior of the housing is hot.',a:'air',e:'The components are reusing their own hot air, so you have to set it up as front input and back/upper output.'}
+        {d:'Idle 46 °C, 10 min load: Max 83 °C, throttling No, CPU fan 1900 RPM. Last cleaned 2 months ago.',a:'ok',e:'ΔT = 83 − 31 = 52 °C, no throttling — a good result for a hot room.'},
+        {d:'Idle 82 °C, Total CPU Usage at idle 97%, an unknown “svchosts.exe” process (one letter too many!) in Task Manager.',a:'proc',e:'The load comes from an unknown process, not from cooling. The extra “s” in the name is a sign of malware (topic of the next lab).'},
+        {d:'Idle 50 °C, load: 96 °C within 15 seconds, throttling Yes. The cooler was cleaned of dust last week, but the thermal paste has not been replaced for 6 years.',a:'paste',e:'A “jump” within a few seconds means heat transfer from the die to the heatsink is broken.'},
+        {d:'Idle 49 °C, load: CPU 88 °C, GPU 91 °C. The front fan is set to exhaust and the rear one to intake; it is hot inside the case.',a:'air',e:'The components are drawing in their own hot air again. Set the front as intake and the rear/top as exhaust.'}
       ];
       var tb=w.querySelector('.a15-bt');
       tb.innerHTML=P.map(function(p,i){return '<tr><td><b>PC-'+(i+1)+'</b></td><td>'+p.d+'</td><td><select data-i="'+i+'">'+OPT.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></td></tr>';}).join('');
       w.querySelector('.a15-bc').addEventListener('click',function(){
         var ok=0, r=[];
         [].forEach.call(tb.querySelectorAll('select'),function(s){var i=+s.getAttribute('data-i');
-          if(s.value===P[i].a){ok++;r.push('✓ PC-'+(i+1)+': '+P[i].e);} else r.push('✗ PC-'+(i+1)+': '+(s.value?'That\'s not true, think again.':'tanlanmagan.'));});
-        var m=w.querySelector('.a15-bm'); m.innerHTML='<b>'+ok+' / 4</b><br>'+r.join('<br>')+(ok===4?'<br>:ik-kubok: <b>Boss mag‘lub etildi!</b> Endi har bir kompyuter uchun ta’mir rejasini hisobotga yozing.':'');
+          if(s.value===P[i].a){ok++;r.push('✓ PC-'+(i+1)+': '+P[i].e);} else r.push('✗ PC-'+(i+1)+': '+(s.value?'wrong, think again.':'tanlanmagan.'));});
+        var m=w.querySelector('.a15-bm'); m.innerHTML='<b>'+ok+' / 4</b><br>'+r.join('<br>')+(ok===4?'<br>:ik-kubok: <b>Boss defeated!</b> Now write a repair plan for each computer in your report.':'');
         m.style.border='1px solid '+(ok===4?'var(--ok)':'var(--bad)');
       });
     })();
@@ -1064,11 +1064,11 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the first thing that happens when it reaches TjMax?","o":["Frequency and power throttling","Disk formatlanadi","Monitor o‘chadi","Reinstalling the operating system"],"a":0,"e":"Throttling is the first line of defense, and if that doesn't work, there will be an emergency switch."},
-   {"q":"What's the most typical sign of a dry thermopast?","o":["The temperature rises sharply in a few seconds with the start of loading","Loading in idle 100%","Ventilyator 0 RPM","Hot only in summer"],"a":0,"e":"If the contact is bad, the crystal heat doesn't get through to the radiator and the temperature jumps very quickly."},
-   {"q":"After cleaning, how do you prove the result?","o":["In the same situation, we can compare ΔT by repeating the idle and stress tests.","Foydalanuvchidan so‘rab","According to the appearance of the body","Depending on the fan noise"],"a":0,"e":"Only a measurement under the same conditions compares oldin/keyin fairly."},
-   {"q":"How is a standard airflow organized in the housing?","o":["Enter from the front/bottom, exit from the back/top","Hammasi kirish","Hammasi chiqish","Enter from the top, exit from the front"],"a":0,"e":"Issiq havo tabiiy ravishda yuqoriga ko‘tariladi; oqim shu yo‘nalishda tashkil etiladi."},
-   {"q":"The idle load is 98% and the temperature is 84°C. Step one?","o":["Find the current process in Task Manager","Termopastani almashtirish","Kulerni almashtirish","BIOS’ni yangilash"],"a":0,"e":"The problem is that the heat source overloads the CPU, so you have to find it first."}]
+  [{"q":"What happens first when the CPU reaches TjMax?","o":["Frequency and power are reduced (throttling)","The drive gets formatted","The monitor turns off","The operating system is reinstalled"],"a":0,"e":"Throttling is the first level of protection. If it does not help either, an emergency shutdown follows."},
+   {"q":"Which sign is most typical of dried-out thermal paste?","o":["The temperature rises sharply within a few seconds of load starting","Load of 100% at idle","Fan 0 RPM","It heats up only in summer"],"a":0,"e":"With poor contact, the die’s heat does not pass to the heatsink and the temperature jumps very fast."},
+   {"q":"How do you prove the result after cleaning?","o":["By repeating the idle and stress tests under the same conditions and comparing ΔT","By asking the user","By the outward appearance of the case","By the sound of the fan"],"a":0,"e":"Only a measurement under the same conditions compares “before/after” fairly."},
+   {"q":"How is standard case airflow organised?","o":["In from the front/bottom, out through the rear/top","All intake","All exhaust","In from the top, out through the front"],"a":0,"e":"Hot air naturally rises, so the flow is arranged in that direction."},
+   {"q":"Load is 98% at Idle and the temperature is 84 °C. First step?","o":["Find the process causing the load in Task Manager","Replace the thermal paste","Replace the cooler","Update the BIOS"],"a":0,"e":"The problem is at the source of heat — a program overloading the CPU. Find it first."}]
   </script></div>
 </section>
 
@@ -1090,18 +1090,18 @@ GPU Temperature                    51 °C       38 °C       53 °C       47 °C
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Computer cooling systems: air and liquid cooling, fans, thermal paste and temperature monitoring”</b> (2 hours). Do a short study for your variant: draw up a “before/after” measurement plan for a real or described system, justify the cause and write a repair/maintenance recommendation.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["On your home computer or laptop, idle and do a 10-minute load measurement, calculate ΔT, and rate it.",
-   "Compare air-cooled (towered tower) and AIO liquid cooler: design, advantages, signs of failure, service life.",
-   "Draw a diagram of the laptop cooling system (heat pipes, ventilator, air vents) and write down cleaning instructions.",
-   "Compare thermoplastics, thermal cladding and liquid metal: where are they used, what are the risks and benefits.",
-   "Create an annual prevention schedule for the Internet cafe: cleaning frequency, thermoplastics, filters, form of measurement journal.",
-   "Compare Core Temp and HWiNFO from the point of view of temperature monitoring (indicators, logging, comfort).",
-   "Draw the three schemes of hull airflow (positive, negative, equilibrium pressure) and explain how each affects dust and temperature.",
-   "Videokartaning qizib ketish belgilari va sabablarini o‘rganing; GPU uchun «oldin/keyin» o‘lchov rejasini tuzing.",
-   "NVMe SSD qizishi va radiator (heatsink) zarurati haqida qisqa tadqiqot; disk haroratini qaysi dasturlar bilan kuzatish mumkin?",
-   "Learn the fan curve and temperature protection settings in BIOS/UEFI, write down a safe setting recommendation.",
-   "Create a heat reduction plan for the computer class that runs in a hot summer room (3540 °C).",
-   "Create a complete diagnostic algorithm (block diagram) for the computer that is switching off from curiosity: measurement → signs → cause → repair → check."]
+  ["On your home computer or laptop, measure at idle and after 10 minutes of load, calculate ΔT and assess it.",
+   "Compare air cooling (a tower cooler) with an AIO liquid cooler: design, advantages, fault signs, maintenance.",
+   "Draw a diagram of a laptop cooling system (heat pipes, fan, air vents) and write cleaning instructions.",
+   "Compare thermal paste, thermal pads and liquid metal: where they are used and their risks and advantages.",
+   "Draw up an annual maintenance schedule for an internet café: cleaning frequency, thermal paste, filters, measurement log form.",
+   "Compare Core Temp and HWiNFO for temperature monitoring (readings, logging, ease of use).",
+   "Draw three case airflow schemes (positive, negative, balanced pressure) and explain the effect of each on dust and temperature.",
+   "Study the signs and causes of video card overheating; draw up a “before/after” measurement plan for the GPU.",
+   "A short study of NVMe SSD heating and the need for a heatsink; which programs can monitor drive temperature?",
+   "Study the fan curve and temperature protection settings in BIOS/UEFI and write recommendations for safe configuration.",
+   "Draw up a plan to reduce heat problems for a computer lab working in a hot summer room (35–40 °C).",
+   "Create a full diagnostic algorithm (flowchart) for a computer that shuts down from overheating: measurement → signs → cause → repair → verification."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1321,7 +1321,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1333,7 +1333,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1444,7 +1444,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

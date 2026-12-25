@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Tj. Max (TjMax) is","d":"This is the manufacturer's maximum allowable temperature of the processor crystal, which when reached causes the processor to start protecting itself."},
-   {"t":"Distance to TjMax","d":"Joriy harorat TjMax dan necha gradus pastda ekani. Ba’zi dasturlar haroratni shu ko‘rinishda ko‘rsatadi: 25 → harorat = TjMax − 25."},
-   {"t":"CPU Package","d":"This is the temperature or power across the entire processor housing, typically near or slightly above its hottest core."},
-   {"t":"Core Temperatures","d":"Each core has its own internal sensor (DTS) indicator. A large difference between the cores can be a sign of kuler pressure irregularity."},
-   {"t":"Thermal Throttling","d":"Curiosity protection: the CPU will decrease its frequency and voltage when it reaches TjMax."},
-   {"t":"Idle / Load","d":"The cooling system is evaluated at the Load state, which means that it can be used for a variety of tasks."},
-   {"t":"Stress-test","d":"A special program or mode that maximizes the CPU load (e.g., CPU-Z → Bench → Stress CPU, OCCT, Prime95) checks for stability and cooling."},
-   {"t":"RPM","d":"The number of rotations per minute of the fan. Under a 0 RPM load, an alarm sign (the fan is stopped or not connected)."},
-   {"t":"Sensors-only rejimi","d":"A mode of HWiNFO that opens only the sensor window: temperature, voltage, power, frequency, fan with columns Current/Minimum/Maximum/Average."},
-   {"t":"Log (jurnal)","d":"Writing the sensor values to a time file (usually CSV) and then graphing them in Excel to determine when an event occurred."}
+   {"t":"Tj. Max (TjMax)","d":"The maximum permitted temperature of the processor die set by the maker. When it is reached, the processor starts protecting itself. 100 °C on many Intel processors."},
+   {"t":"Distance to TjMax","d":"How many degrees the current temperature is below TjMax. Some programs show temperature this way: 25 → temperature = TjMax − 25."},
+   {"t":"CPU Package","d":"Temperature or power for the whole processor package. Usually close to the hottest core or slightly above it."},
+   {"t":"Core Temperatures","d":"The reading of each core's own internal sensor (DTS). A large difference between cores may indicate uneven cooler pressure."},
+   {"t":"Thermal Throttling","d":"Overheating protection: when the processor reaches TjMax, it lowers frequency and voltage. The computer works but slows down."},
+   {"t":"Idle / Load","d":"Idle (minimal load) and full load (stress test, render, game). The cooling system is judged precisely in the Load state."},
+   {"t":"Stress test","d":"A special program or mode that loads the processor to the maximum (for example, CPU-Z → Bench → Stress CPU, OCCT, Prime95). Checks stability and cooling."},
+   {"t":"RPM","d":"Fan revolutions per minute. 0 RPM under load is a dangerous sign (the fan has stopped or is not connected)."},
+   {"t":"Sensors-only mode","d":"The HWiNFO mode that opens only the sensors window: temperature, voltage, power, frequency, fan — with Current/Minimum/Maximum/Average columns."},
+   {"t":"Log","d":"Logging sensor values over time to a file (usually CSV). Later you can chart them in Excel and pinpoint the time of an event."}
   ]
   </script></div>
 </section>
@@ -709,10 +709,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">Important note</span><p>The limits in the table are approximate criteria from service practice, not an official standard. For each processor the manufacturer’s specification (TjMax, TDP/power limits) takes precedence. Some modern processors deliberately boost their frequency under load up to a high temperature (close to TjMax); laptops also run hotter than desktops. So the main criterion is <b>whether there is throttling</b>, the stability of the frequency and deterioration over time.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Core Temp’da «Distance to TjMax» rejimida 30 ko‘rsatilsa va TjMax = 100 °C bo‘lsa, haqiqiy harorat 70 °C.","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
-   {"s":"When throttling, the computer automatically shuts down.","a":false,"e":"Throttling decreasing the frequency. The computer is running, but it's slowing down. Switching is another, more drastic level of protection."},
-   {"s":"It's just a matter of evaluating the cooling system at its vacuum temperature.","a":false,"e":"The problems are mainly seen under load. A computer at idle 40 °C may throttle under load."},
-   {"s":"In HWiNFO, the Maximum column displays the highest value recorded since the program started.","a":true,"e":"So before the test, you need to reset Min/Max (the time button)."}]
+  [{"s":"If Core Temp shows 30 in “Distance to TjMax” mode and TjMax = 100 °C, the real temperature is 70 °C.","a":true,"e":"Harorat = TjMax − masofa = 100 − 30 = 70 °C."},
+   {"s":"During throttling the computer definitely shuts down.","a":false,"e":"Throttling is lowering the frequency. The computer works, just slower. Shutdown is a further, harsher protection stage."},
+   {"s":"It is enough to judge the cooling system by idle temperature alone.","a":false,"e":"Problems show mainly under load. A computer at 40 °C idle may throttle under load."},
+   {"s":"The Maximum column in HWiNFO shows the highest value recorded since the program started.","a":true,"e":"So reset Min/Max (the clock-icon button) before a test."}]
   </script></div>
 </section>
 
@@ -786,10 +786,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Interpret the monitoring readings"><script type="application/json">
-  [{"t":"Tez ko‘tarilish","task":"<p>Idle: 48 °C. As the stress test begins, Package is dropping 99 °C in 810 seconds at a frequency of 2200 RPM (maximum).</p>","predict":{"q":"Most likely cause?","o":["The thermostat is drying or the clutch base isn ' t touching the processor properly","Xona salqin","Processor too powerful","Windows yangilanishi"],"a":0},"result":"Heat is not passing from the crystal to the ash","why":"The radiator and fan are running (high RPM), but the temperature is crossing a threshold in seconds between the processor and the coil.","more":"In a dusty radiator, the temperature rises more slowly and \"swiftly\" over minutes."},
-   {"t":"Yadrolar farqi","task":"<p>Uploaded by Core #0#2: 7880 °C, Core #3#5: 9496 °C.</p>","predict":{"q":"Nima tekshiriladi?","o":["Cooler pressure flatness (wheels, push-pin feet) and pasta spread","Videokarta drayveri","Disk holati","Monitor kabeli"],"a":0},"result":"Cooler installed unevenly","why":"A group of nuclei is much hotter when they are clustered on one side or loose in a lattice.","more":"Take the spoon and look at the pasta trace: uneven trace uneven pressure."},
-   {"t":"0 RPM","task":"<p>HWiNFO: CPU fan 0 RPM, the temperature is around 60 °C in idle as well, 100 °C fast on load.</p>","predict":{"q":"Birinchi harakat?","o":["Pause the test, shut down the computer and check the fan and CPU_FAN connection","Continue the test","Termopastani surtish","Updating the BIOS"],"a":0},"result":"Ventilyator ishlamayapti","why":"The cable is broken, the header is connected incorrectly, or the fan is malfunctioning.","more":"In some BIOS settings, the fan stops at low temperature (zero RPM mode) but must be started on load."},
-   {"t":"Distance to TjMax","task":"<p>Dastur «Distance to TjMax» rejimida: Core #0 — 12, Core #1 — 14. TjMax = 100 °C.</p>","predict":{"q":"The hottest core temperature?","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"Kichik masofa — yuqori harorat: 100 − 12 = 88.","more":"This mode can be confusing Always record the actual temperature in your report."}]
+  [{"t":"Rapid rise","task":"<p>Idle: 48 °C. After the stress test starts, in 8–10 seconds Package is 99 °C and the frequency jumps down. Fan 2200 RPM (maximum).</p>","predict":{"q":"Most likely cause?","o":["The thermal paste has dried out or the cooler base does not contact the processor well","The room is cool","The processor is very powerful","A Windows update"],"a":0},"result":"Heat is not passing from the die to the cooler","why":"The heatsink and fan are working (high RPM), but the temperature hits the limit within seconds — so the “blockage” is between processor and cooler.","more":"With a dusty heatsink, the temperature instead creeps up slowly over minutes."},
+   {"t":"Core difference","task":"<p>Under load Core #0–#2: 78–80 °C, Core #3–#5: 94–96 °C.</p>","predict":{"q":"What is checked?","o":["Even cooler pressure (screws, push-pin legs) and paste spread","Graphics driver","Disk health","Monitor cable"],"a":0},"result":"The cooler is mounted unevenly","why":"One group of cores is much hotter — the cooler is tilted to one side or one fastener is loose.","more":"Remove the cooler and look at the paste print: an uneven print means uneven pressure."},
+   {"t":"0 RPM","task":"<p>HWiNFO: CPU fan — 0 RPM, temperature around 60 °C even at idle, quickly 100 °C under load.</p>","predict":{"q":"The first action?","o":["Stop the test, switch off the computer and check the fan and CPU_FAN connection","Continue the test","Apply thermal paste","Update the BIOS"],"a":0},"result":"The fan is not working","why":"The cable is broken, plugged into the wrong header, or the fan is faulty.","more":"In some BIOS settings the fan stops at low temperature (zero RPM mode), but it must start under load."},
+   {"t":"Distance to TjMax","task":"<p>The program is in “Distance to TjMax” mode: Core #0 — 12, Core #1 — 14. TjMax = 100 °C.</p>","predict":{"q":"The temperature of the hottest core?","o":["88 °C","12 °C","14 °C","112 °C"],"a":0},"result":"88 °C","why":"A small distance means a high temperature: 100 − 12 = 88.","more":"This mode can mislead — always write the real temperature in the report."}]
   </script></div>
 </section>
 
@@ -819,29 +819,29 @@ code{color:var(--accent)}
 
   <h3>Task 3. Symptom → cause</h3>
   <div class="w-match" data-title="Match each monitoring sign with its cause"><script type="application/json">
-  [["TjMax, RPM max in seconds at load","Dry thermostat / cooler base not touching"],["Temperature rises slowly over minutes, eventually throttling","Radiator and filters filled with dust"],["CPU science at 0 RPM","Ventilator stopped or not connected"],["Difference between cores greater than 15 °C","Collar is unevenly printed"],["Warm when closed, normal when open","Insufficient airflow of the hull"],["Idle also has a maximum frequency and high temperature","Background process or energy mode High efficiency"]]
+  [["TjMax within seconds under load, maximum RPM","Dried thermal paste / cooler base not touching"],["Temperature rises slowly over minutes, ending in throttling","Heatsink and filters clogged with dust"],["CPU fan 0 RPM","The fan has stopped or is not connected"],["More than 15 °C difference between cores","The cooler is pressed unevenly"],["Hot with the case closed, normal with it open","Insufficient case airflow"],["Maximum frequency and high temperature even at idle","A background process or the “High performance” power mode"]]
   </script></div>
 
   <h3>Task 4. Order of the stress-test protocol</h3>
   <div class="w-order" data-title="The correct order"><script type="application/json">
-  ["Download room temperature and close heavy applications","Running Core Temp and HWiNFO (Sensors-only)","Write idle rates of 5 minutes","Reset Min/Max in HWiNFO and start the log","Run a stress test and observe for 10 minutes","Stop immediately in case of throttling or dangerous temperature","After testing, monitor cooling rate and stop logging","Comparing results with criteria and drawing conclusions"]
+  ["Noting the room temperature and closing heavy programs","Starting Core Temp and HWiNFO (Sensors-only)","Recording 5 minutes of idle readings","Resetting Min/Max in HWiNFO and enabling the log","Starting the stress test and watching for 10 minutes","Stopping immediately on throttling or a dangerous temperature","Ending the test, watching the cool-down speed and stopping the log","Comparing results with the criteria and writing a conclusion"]
   </script></div>
 
   <h3>Task 5. Questions on program settings</h3>
   <div class="w-quiz" data-title="Core Temp and HWiNFO"><script type="application/json">
-  [{"q":"What do you set to open HWiNFO with the sensor window only?","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"The Sensors-only symbol in the start window."},
-   {"q":"What does HWiNFO do before the test?","o":["Min/Max/Average to zero","Turn off all sensors","Reinstalling the program","Ventilyatorni to‘xtatish"],"a":0,"e":"Otherwise, the Max column will have random values from before the test."},
-   {"q":"Where to turn on Core Temp logging?","o":["Options → Settings (Enable logging on start-up)","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"It's in the General section of Settings."},
-   {"q":"What does the Load column mean in Core Temp?","o":["Yadro yuklamasi, %","Ventilyator tezligi","Kuchlanish","Kesh hajmi"],"a":0,"e":"How busy each nucleus is."},
-   {"q":"How do you know that HWiNFO is throttling?","o":["In the Thermal Throttling rows , Yes (also in the Maximum column)","Except from ventilator noise","From the Disk Temperature Row","Monitor chastotasidan"],"a":0,"e":"Core/Package Thermal Throttling Yes/No is the ratio."}]
+  [{"q":"What is ticked to open HWiNFO with only the sensors window?","o":["Sensors-only","Summary-only","Debug mode","Portable"],"a":0,"e":"The “Sensors-only” checkbox in the start window."},
+   {"q":"What is done in HWiNFO before a test?","o":["Reset Min/Max/Average","Turn off all sensors","Reinstall the program","Stop the fan"],"a":0,"e":"Otherwise the Max column keeps random values from before the test."},
+   {"q":"Where do you enable logging in Core Temp?","o":["Options → Settings (Enable logging on start-up)","Help → About","File → Exit","Tools → Validate"],"a":0,"e":"In the General section of the settings."},
+   {"q":"What does the “Load” column in Core Temp show?","o":["Core load, %","Fan speed","Voltage","Cache size"],"a":0,"e":"How busy each core is."},
+   {"q":"How do you know in HWiNFO that throttling occurred?","o":["“Yes” in the Thermal Throttling rows (also in the Maximum column)","Only by the fan noise","From the drive temperature row","From the monitor refresh rate"],"a":0,"e":"The Core/Package Thermal Throttling Yes/No indicators."}]
   </script></div>
 
   <h3>Task 6. True or false?</h3>
   <div class="w-tf" data-title="Cooling myths"><script type="application/json">
-  [{"s":"The faster the fan spins, the better the thermostat will cover up its dryness.","a":false,"e":"The problem is the crystalline boundary: no matter how hard you blow on a radiator, heat never gets to it."},
-   {"s":"Dust removal often significantly reduces temperature and noise.","a":true,"e":"The radiator ribs open, restoring airflow."},
-   {"s":"In a laptop, high temperature under load is always an indication of failure.","a":false,"e":"Noutbuklar ixcham va issiqroq ishlaydi; asosiy mezon — throttling va vaqt o‘tib yomonlashish."},
-   {"s":"It's safe to leave a stress test unattended for several hours.","a":false,"e":"In the laboratory, testing is done under constant supervision and for a limited time."}]
+  [{"s":"The faster the fan spins, the better it compensates for dried thermal paste.","a":false,"e":"The problem is at the die–cooler boundary: however hard you blow on the heatsink, the heat does not reach it."},
+   {"s":"Cleaning out dust often noticeably lowers temperature and noise.","a":true,"e":"The heatsink fins open up and airflow is restored."},
+   {"s":"A high temperature under load on a laptop is always a sign of a fault.","a":false,"e":"Laptops are compact and run hotter; the main criteria are throttling and worsening over time."},
+   {"s":"It is safe to leave a stress test unattended for several hours.","a":false,"e":"In the laboratory, the test is run under constant supervision and for a limited time."}]
   </script></div>
 
   <h3>Task 7. Measurement on a real computer</h3>
@@ -920,11 +920,11 @@ code{color:var(--accent)}
   /* ---------- Termomonitor ---------- */
   // idle: bo‘sh harorat; R: °C/W (issiqlik qarshiligi); tau: s; fanI/fanL: RPM; sp: yadrolar farqi (°C, yuklamada)
   var S=[
-    {n:"Cooling system",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
-    {n:"The radiator is full of dust",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
-    {n:"Dry in the thermostat",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
-    {n:"The CPU fan has stopped",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
-    {n:"Cooler is set to narrow / blank",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
+    {n:"Healthy cooling system",idle:35,R:0.55,tau:22,fanI:780,fanL:1500,sp:4},
+    {n:"Heatsink clogged with dust",idle:45,R:0.88,tau:35,fanI:1300,fanL:2200,sp:4},
+    {n:"Dried thermal paste",idle:47,R:1.15,tau:5,fanI:1100,fanL:2200,sp:7},
+    {n:"CPU fan stopped",idle:58,R:1.6,tau:30,fanI:0,fanL:0,sp:5},
+    {n:"Cooler mounted crooked / loose",idle:42,R:0.9,tau:14,fanI:900,fanL:2000,sp:17}
   ];
   var TJ=100, AMB=25, PMAX=65, FMAX=3990, FIDLE=1100;
   var tm=document.getElementById('a05-tm');
@@ -935,7 +935,7 @@ code{color:var(--accent)}
     var mystery=false, mIdx=0, mRound=0, mGood=0, mAns=false, order=[];
     var cores=[0,1,2,3,4,5], offs=[0,0.3,0.6,0.15,0.8,0.45];
     for(var i=0;i<6;i++){ ctb.appendChild(el('tr','','<td>Core #'+i+'</td><td></td><td></td><td></td><td></td>')); }
-    var HW=["CPU Package [°C]","Core Max [°C]","Core clocks (MHz)","CPU Package Power [W]","Core Thermal Throttling","CPU science [RPM]"];
+    var HW=["CPU Package [°C]","Core Max [°C]","Core Clocks (avg) [MHz]","CPU Package Power [W]","Core Thermal Throttling","CPU fan [RPM]"];
     HW.forEach(function(h){ hwb.appendChild(el('tr','','<td>'+h+'</td><td></td><td></td><td></td><td></td>')); });
     function resetStats(){ mn={}; mx={}; sum={}; n=0; everThr=false; }
     function setSc(s){ cur=s; T=s.idle; fan=s.fanI; f=FIDLE; P=9; t=0; loadT=0; thr=false; hist=[]; resetStats(); stop(); render(); }
@@ -959,7 +959,7 @@ code{color:var(--accent)}
     }
     function cls(v){ return v>=95?'hot':(v>=85?'warm':''); }
     function render(){
-      tEl.textContent='Vaqt: '+t+' s'+(load?' · yuklama: '+loadT+' s':'');
+      tEl.textContent='Time: '+t+' s'+(load?' · load: '+loadT+' s':'');
       fEl.textContent=(f/1000).toFixed(2)+' GHz (x '+(f/99.76).toFixed(1)+')'; pEl.textContent=P.toFixed(1)+' W';
       cores.forEach(function(i){ var v=coreT(i), td=ctb.rows[i].cells; stat('c'+i,v); td[1].textContent=Math.round(v)+'°C'; td[1].className=cls(v); td[2].textContent=Math.round(mn['c'+i])+'°C'; td[3].textContent=Math.round(mx['c'+i])+'°C'; td[4].textContent=(load?(97+Math.round(Math.random()*3)):(2+Math.round(Math.random()*5)))+'%'; });
       var cm=Math.max.apply(null,cores.map(coreT));
@@ -980,13 +980,13 @@ code{color:var(--accent)}
     }
     function start(){ if(timer) return; timer=setInterval(step,250); }
     function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: To‘xtatish'; } else { go.innerHTML=':ik-ijro: Load'; } start(); });
+    go.addEventListener('click',function(){ load=!load; if(load){ loadT=0; go.innerHTML=':ik-toxta: Stop'; } else { go.innerHTML=':ik-ijro: Load'; } start(); });
     rs.addEventListener('click',function(){ resetStats(); render(); });
     function newRound(){ mAns=false; var k=order[mRound]; setSc(S[k]); mIdx=k; dx.style.display='none'; fb.className='fb a05-fb'; rnd.textContent=(mRound+1)+'-raund / 3'; start(); load=false; go.innerHTML=':ik-ijro: Load'; }
     S.forEach(function(s,i){ var b=el('button','btn sm',s.n); b.type='button'; b.addEventListener('click',function(){ if(mAns) return; mAns=true; var ok=i===mIdx; if(ok) mGood++;
-      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: To‘g‘ri! ':':ik-xato: Noto‘g‘ri. Bu — <b>'+S[mIdx].n+'</b>. ')+['Temperature is normal, there\'s no throttling.','Symbols: temperature rises slowly, RPM is maximal, and finally close to the limit.','The symbols are: warm in idle, TjMax in seconds on load, RPM max.','Characteristics: 0 RPM, hot when idle.','Signs: The difference between the nuclei is greater than 15 °C.'][mIdx]+(mRound<2?' Click the Next round button.':' Natija: '+mGood+' / 3.');
-      if(mRound<2){ var nb=el('button','btn sm primary','Keyingi raund →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
-      else { score('a05-tm',mGood,3,'Mysterious computer diagnosis'); }
+      fb.className='fb a05-fb show '+(ok?'ok':'no'); fb.innerHTML=(ok?':ik-ok: Correct! ':':ik-xato: Wrong. This is <b>'+S[mIdx].n+'</b>. ')+['Temperature is normal, no throttling.','Signs: temperature creeps up slowly, RPM maximum, ends near the limit.','Signs: warm even at idle, TjMax within seconds under load, maximum RPM.','Signs: 0 RPM, hot even at idle.','Signs: more than 15 °C difference between cores.'][mIdx]+(mRound<2?' Press the “Next round” button.':' Natija: '+mGood+' / 3.');
+      if(mRound<2){ var nb=el('button','btn sm primary','Next round →'); nb.type='button'; nb.style.marginLeft='8px'; nb.addEventListener('click',function(){ mRound++; newRound(); }); fb.appendChild(nb); }
+      else { score('a05-tm',mGood,3,'Mystery computer diagnosis'); }
     }); ans.appendChild(b); });
     scSel.addEventListener('change',function(){
       if(scSel.value==='x'){ mystery=true; mRound=0; mGood=0; order=[0,1,2,3,4].sort(function(){return Math.random()-.5;}).slice(0,3); newRound(); }
@@ -999,32 +999,32 @@ code{color:var(--accent)}
   function numq(rootId,Q,id,label){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector('div'), b=w.querySelector('button'), fb=w.querySelector('.fb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a05-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); ['— tanlang —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
+      if(d.o){ inp=el('select'); ['— choose —'].concat(d.o).forEach(function(o){ var op=el('option'); op.textContent=o; inp.appendChild(op); }); } else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     b.addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var v=x[1].value, ok; if(x[2].o) ok=v===x[2].a; else { var nv=parseFloat(String(v).replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-x[2].a)<=(x[2].tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+x[2].a); });
-      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: Hammasi to‘g‘ri! '+(Q.done||''):':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. To‘g‘ri javoblar — '+wr.join('; ')+'.';
+      fb.className='fb show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: All correct! '+(Q.done||''):':ik-xato: Correct: '+g+' / '+Q.length+'. Correct answers — '+wr.join('; ')+'.';
       score(id,g,Q.length,label); });
   }
   var LQ=[
-    {q:"When was throttling first observed?",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
-    {q:"Throttling’gacha (00:30–01:30) o‘rtacha chastota, MHz?",a:3990,tol:5},
-    {q:"03:00 dagi chastota maksimaldan necha foiz past? (butun son)",a:19,tol:1},
-    {q:"How did the fan work under load?",o:["To‘xtagan","Rotated near maximum","Umuman o‘zgarmagan","Pasaygan"],a:"Rotated near maximum"},
-    {q:"The most likely conclusion?",o:["Ventilyator nosoz","Heat path clogged: dust and / or dried thermoplastic","Protsessor soxta","Hammasi normal"],a:"Heat path clogged: dust and / or dried thermoplastic"}
+    {q:"When was throttling first recorded?",o:["00:30","01:30","02:00","03:00"],a:"02:00"},
+    {q:"Average frequency before throttling (00:30–01:30), MHz?",a:3990,tol:5},
+    {q:"By what percentage is the frequency at 03:00 below the maximum? (whole number)",a:19,tol:1},
+    {q:"How did the fan behave under load?",o:["It stopped","It spun near maximum","It did not change at all","Pasaygan"],a:"It spun near maximum"},
+    {q:"The most likely conclusion?",o:["The fan is faulty","The heat path is blocked: dust and/or dried thermal paste","The processor is fake","Everything is normal"],a:"The heat path is blocked: dust and/or dried thermal paste"}
   ];
-  LQ.done='Throttling 02:00 da boshlangan; 3990 → 3250 MHz ≈ 19% yo‘qotish. Ventilyator ishlayapti — demak, muammo issiqlik o‘tkazishda.';
-  numq('a05-log',LQ,'a05-log','Analyzing the log copy');
+  LQ.done='Throttling began at 02:00; 3990 → 3250 MHz ≈ a 19% loss. The fan works, so the problem is heat transfer.';
+  numq('a05-log',LQ,'a05-log','Analysis of a log extract');
   var BQ=[
     {q:"Maximum Package temperature before repair, °C",a:100,tol:0},
     {q:"Maximum Package temperature after repair, °C",a:71,tol:0},
-    {q:"How many degrees does the temperature drop?",a:29,tol:0},
-    {q:"03:00 dagi chastota necha MHz ga oshdi?",a:740,tol:5},
-    {q:"What percentage of the fan's RPM has decreased in unloading? (total, 2160 → 1450)",a:33,tol:1},
-    {q:"Yakuniy xulosa",o:["Cooling system restored: no throttling, the temperature is below 29 °C TjMax","Repair failed","Processor needs to be replaced","You need to turn off the fan"],a:"Cooling system restored: no throttling, the temperature is below 29 °C TjMax"}
+    {q:"By how many degrees did the temperature drop?",a:29,tol:0},
+    {q:"By how many MHz did the frequency at 03:00 rise?",a:740,tol:5},
+    {q:"By what percentage did fan RPM under load decrease? (whole number, 2160 → 1450)",a:33,tol:1},
+    {q:"Final conclusion",o:["The cooling system is restored: no throttling, temperature 29 °C below TjMax","The repair had no effect","The processor needs replacing","The fan should be switched off"],a:"The cooling system is restored: no throttling, temperature 29 °C below TjMax"}
   ];
-  BQ.done='Your report is supported: temperature 100 → 71 °C, frequency 3250 → 3990 MHz, noise decreased (RPM ≈ 33% lower).';
-  numq('a05-boss',BQ,'a05-boss','Boss: report before/after');
+  BQ.done='Your report is evidence-based: temperature 100 → 71 °C, frequency 3250 → 3990 MHz, less noise (RPM ≈ 33% lower).';
+  numq('a05-boss',BQ,'a05-boss','Boss: before/after report');
 })();
 </script>
 </section>
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is thermal throttling?","o":["Lowering the frequency and voltage to protect against excitation","Ventilyatorni o‘chirish","Clear the cache","Overklok"],"a":0,"e":"The processor slows down when it reaches TjMax."},
-   {"q":"TjMax = 100 °C, Distance to TjMax = 20. Harorat?","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
-   {"q":"What is the sign of a dry thermopast?","o":["TjMax in seconds at load, fan maximum","0 RPM","GPU only","Idle’da 30 °C, yuklamada 65 °C"],"a":0,"e":"Heat does not pass from the crystal to the ash sharp jump."},
-   {"q":"What do you do before a test in HWiNFO?","o":["Reset Min/Max/Average and start the log","Dasturni yopish","Sensorlarni yashirish","Ventilyatorni to‘xtatish"],"a":0,"e":"For pure statistics and proof over time."},
-   {"q":"What does the 17°C difference between the nuclei mean?","o":["Cooler installed unevenly","Normal holat","Disk nosozligi","RAM yetishmaydi"],"a":0,"e":"On the one hand, if there's no pressure, it makes a bad contact."}]
+  [{"q":"What is thermal throttling?","o":["Lowering frequency and voltage to protect against overheating","Switching off the fan","Clearing the cache","Overclocking"],"a":0,"e":"The processor slows itself down on reaching TjMax."},
+   {"q":"TjMax = 100 °C, Distance to TjMax = 20. The temperature?","o":["80 °C","20 °C","120 °C","100 °C"],"a":0,"e":"100 − 20 = 80."},
+   {"q":"Which sign is typical of dried thermal paste?","o":["TjMax within seconds under load, fan at maximum","0 RPM","Only the GPU heats up","30 °C at idle, 65 °C under load"],"a":0,"e":"Heat does not pass from the die to the cooler — a sharp jump."},
+   {"q":"The action done in HWiNFO before a test?","o":["Reset Min/Max/Average and enable the log","Close the program","Hide the sensors","Stop the fan"],"a":0,"e":"For clean statistics and time-based evidence."},
+   {"q":"What does a 17 °C difference between cores point to?","o":["The cooler is mounted unevenly","Normal case","Disk failure","Not enough RAM"],"a":0,"e":"Weak pressure on one side — poor contact."}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“The Core Temp program and monitoring processor temperature”</b> (4 hours). Carry out the study for your variant: a measurement table, an Excel graph and a 1–2-page analytical conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["O‘z kompyuteringizda idle, brauzer (10 ta vkladka), video va stress-test rejimlarida protsessor haroratini o‘lchang; 4 rejimni solishtiring.",
-   "Notebook: Compare the temperature and frequency when powered from mains to battery.",
-   "Study the effects of Windows power modes (efficient, balanced, high performance) on idle and load temperatures.",
-   "Noutbukni stolda, tagiga tirgak qo‘yib va yumshoq yuzada (qisqa vaqt, kuzatuv ostida) ishlatganda harorat farqini o‘lchang; xulosa.",
-   "Compare Core Temp and HWiNFO at the same time: if they are the same, explain why .",
-   "Record 30 minutes of Core Temp journaling (reading, video, gameplay) and plot the hottest moments in Excel.",
-   "Korpus yon qopqog‘i yopiq va ochiq holatda yuklama ostidagi haroratni solishtiring; korpus havo oqimi haqida xulosa.",
-   "Fan curve: Study the settings in BIOS and create a table of temperatureRPM (without changing the settings).",
-   "Find the TjMax values for different processors from manufacturer sites (at least 5 models) and make a table.",
-   "Kompyuter xonasidagi 5 ta kompyuterning idle va qisqa yuklamadagi haroratini solishtiring; eng ko‘p profilaktika talab qiladiganini aniqlang.",
-   "Effect of room temperature: compare measurements in the morning and afternoon (with or without air conditioning).",
-   "Learn about Core Temp's Overheat Protection feature: how to set it up, when it is useful, what are the risks Write a short tutorial."]
+  ["Measure your processor temperature at idle, in a browser (10 tabs), with video and in a stress test; compare the 4 modes.",
+   "Laptop: compare temperature and frequency under load on mains power and on battery.",
+   "Study the effect of the Windows power modes (power saver, balanced, high performance) on idle and load temperature.",
+   "Measure the temperature difference when the laptop is on a table, propped up, and on a soft surface (briefly, under supervision); draw a conclusion.",
+   "Compare the Core Temp and HWiNFO readings at the same time: are they equal; if not, explain why.",
+   "Record a Core Temp log for 30 minutes (reading, video, game), chart it in Excel and find the hottest minutes.",
+   "Compare the temperature under load with the case side panel closed and open; conclude about case airflow.",
+   "Fan curve: study the BIOS settings and make a table of temperature versus RPM (without changing the settings).",
+   "Find TjMax values for different processors on makers' sites (at least 5 models) and make a table.",
+   "Compare the idle and short-load temperatures of 5 computers in the computer room; find the one most in need of maintenance.",
+   "The effect of room temperature: compare measurements in the morning and afternoon (or with and without air conditioning).",
+   "Study Core Temp's Overheat Protection feature: how to set it, when it helps, what risks it has — write a short guide."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1302,7 +1302,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1413,7 +1413,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

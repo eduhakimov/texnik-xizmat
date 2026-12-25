@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала вспомните термин сами, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"LAN / WAN","d":"LAN (Local Area Network) — bino yoki ofis ichidagi lokal tarmoq; WAN (Wide Area Network) — shahar, mamlakat miqyosidagi global tarmoq, masalan Internet."},
-   {"t":"IP manzil","d":"Tarmoqdagi qurilmaning mantiqiy manzili, IPv4 da 4 ta oktet: <code>192.168.1.105</code>."},
-   {"t":"Маска сети (subnet mask)","d":"IP manzilning qaysi qismi tarmoqni, qaysi qismi qurilmani bildirishini ko‘rsatadi: <code>255.255.255.0</code> (/24)."},
+   {"t":"LAN / WAN","d":"LAN (Local Area Network) — локальная сеть внутри здания или офиса; WAN (Wide Area Network) — глобальная сеть масштаба города или страны, например Интернет."},
+   {"t":"IP-адрес","d":"Логический адрес устройства в сети, в IPv4 — 4 октета: <code>192.168.1.105</code>."},
+   {"t":"Маска сети (subnet mask)","d":"Показывает, какая часть IP-адреса обозначает сеть, а какая — устройство: <code>255.255.255.0</code> (/24)."},
    {"t":"Основной шлюз (default gateway)","d":"Адрес маршрутизатора, на который отправляются пакеты для выхода в другие сети (в Интернет)."},
-   {"t":"DNS","d":"Domain Name System — <code>google.com</code> kabi nomlarni IP manzilga o‘giruvchi xizmat. «Internetning telefon kitobi»."},
+   {"t":"DNS","d":"Domain Name System — служба, преобразующая имена вроде <code>google.com</code> в IP-адреса. «Телефонная книга Интернета»."},
    {"t":"DHCP","d":"Dynamic Host Configuration Protocol — служба, автоматически выдающая устройствам IP, маску, шлюз и DNS (обычно на роутере)."},
-   {"t":"MAC manzil","d":"48-битный аппаратный адрес сетевого адаптера, например <code>3C-52-82-1A-7F-07</code>."},
-   {"t":"APIPA","d":"DHCP javob bermaganda Windows o‘ziga beradigan <code>169.254.x.x</code> manzil — «DHCP ishlamayapti» belgisi."},
-   {"t":"ping / tracert","d":"ping — tugunga yetib borish va kechikishni tekshiradi (ICMP); tracert — paket yo‘lidagi har bir marshrutizatorni ko‘rsatadi."},
-   {"t":"Kommutator / marshrutizator","d":"Switch — lokal tarmoq ichida MAC bo‘yicha kadrlarni uzatadi; router — tarmoqlar orasida IP bo‘yicha paketlarni yo‘naltiradi."}
+   {"t":"MAC-адрес","d":"48-битный аппаратный адрес сетевого адаптера, например <code>3C-52-82-1A-7F-07</code>."},
+   {"t":"APIPA","d":"Адрес <code>169.254.x.x</code>, который Windows назначает себе, когда DHCP не отвечает, — признак «DHCP не работает»."},
+   {"t":"ping / tracert","d":"ping проверяет достижимость узла и задержку (ICMP); tracert показывает каждый маршрутизатор на пути пакета."},
+   {"t":"Коммутатор / маршрутизатор","d":"Коммутатор передаёт кадры по MAC внутри локальной сети; маршрутизатор направляет пакеты по IP между сетями."}
   ]
   </script></div>
 </section>
@@ -683,7 +683,7 @@ code{color:var(--accent)}
       <g font-family="Source Sans 3, sans-serif" font-size="12.5">
         <rect x="20" y="90" width="90" height="44" rx="9" fill="#94A3B8" fill-opacity=".18" stroke="#94A3B8"/><text x="65" y="110" text-anchor="middle" class="svg-text" font-weight="700">Провайдер</text><text x="65" y="125" text-anchor="middle" class="svg-muted">оптика (WAN)</text>
         <rect x="140" y="90" width="80" height="44" rx="9" fill="#FB923C" fill-opacity=".18" stroke="#FB923C"/><text x="180" y="110" text-anchor="middle" class="svg-text" font-weight="700">ONT</text><text x="180" y="125" text-anchor="middle" class="svg-muted">модем</text>
-        <rect x="250" y="90" width="100" height="44" rx="9" fill="#FACC15" fill-opacity=".18" stroke="#FACC15"/><text x="300" y="108" text-anchor="middle" class="svg-text" font-weight="700">Router</text><text x="300" y="124" text-anchor="middle" class="svg-muted">NAT, DHCP, DNS</text>
+        <rect x="250" y="90" width="100" height="44" rx="9" fill="#FACC15" fill-opacity=".18" stroke="#FACC15"/><text x="300" y="108" text-anchor="middle" class="svg-text" font-weight="700">Маршрутизатор</text><text x="300" y="124" text-anchor="middle" class="svg-muted">NAT, DHCP, DNS</text>
         <rect x="390" y="90" width="90" height="44" rx="9" fill="#4ADE80" fill-opacity=".18" stroke="#4ADE80"/><text x="435" y="110" text-anchor="middle" class="svg-text" font-weight="700">Switch</text><text x="435" y="125" text-anchor="middle" class="svg-muted">24 порта</text>
         <rect x="250" y="176" width="100" height="40" rx="9" fill="#60A5FA" fill-opacity=".18" stroke="#60A5FA"/><text x="300" y="200" text-anchor="middle" class="svg-text">Точка Wi-Fi</text>
         <rect x="520" y="20" width="100" height="34" rx="8" fill="#4ADE80" fill-opacity=".1" stroke="#4ADE80"/><text x="570" y="42" text-anchor="middle" class="svg-text">PC-01</text>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Для локальных сетей выделены особые «частные» диапазоны: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> и <code>192.168.0.0/16</code>. В Интернете они не маршрутизируются, поэтому роутер с помощью <b>NAT</b> выпускает их в Интернет через один внешний адрес. Все ваши домашние устройства для внешнего мира «прячутся» за одним IP.</p></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 14.1"><script type="application/json">
-  [{"s":"В топологии «звезда», если оборвётся один кабель, вся сеть перестанет работать.","a":false,"e":"Faqat shu kabel ulangan qurilma uziladi; markaziy kommutator o‘chsa — hamma."},
-   {"s":"Если шлюз неверный, локальный принтер может работать, но Интернета не будет.","a":true,"e":"Lokal aloqa shlyuzsiz amalga oshadi; tashqi tarmoqqa chiqish uchun shlyuz kerak."},
-   {"s":"192.168.x.x manzillar Internetda to‘g‘ridan-to‘g‘ri marshrutlanadi.","a":false,"e":"Bu xususiy diapazon; Internetga NAT orqali chiqiladi."},
-   {"s":"Если DNS не работает, сайт можно пинговать по IP-адресу, но не по имени.","a":true,"e":"DNS faqat nomni IP ga o‘giradi; IP bo‘yicha aloqa unga bog‘liq emas."}]
+  [{"s":"В топологии «звезда», если оборвётся один кабель, вся сеть перестанет работать.","a":false,"e":"Отключается только устройство на этом кабеле; если погаснет центральный коммутатор — все."},
+   {"s":"Если шлюз неверный, локальный принтер может работать, но Интернета не будет.","a":true,"e":"Локальный обмен идёт без шлюза; для выхода во внешнюю сеть нужен шлюз."},
+   {"s":"Адреса 192.168.x.x напрямую маршрутизируются в Интернете.","a":false,"e":"Это частный диапазон; в Интернет выходят через NAT."},
+   {"s":"Если DNS не работает, сайт можно пинговать по IP-адресу, но не по имени.","a":true,"e":"DNS только преобразует имя в IP; связь по IP от него не зависит."}]
   </script></div>
 </section>
 
@@ -743,7 +743,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Внимание</span><p>Красный индикатор <b>LOS</b> на ONT или модеме обычно означает отсутствие оптического сигнала — проблема на стороне провайдера или в оптическом кабеле. В этом случае «перенастройка» роутера не поможет: нужно обратиться к провайдеру. Точное значение индикаторов уточняйте в руководстве устройства — у производителей есть различия.</p></div>
 
   <div class="w-match" data-title="Устройство — назначение"><script type="application/json">
-  [["Switch","Передаёт кадры внутри LAN по MAC-адресу"],["Router","Направляет IP-пакеты между сетями, выполняет NAT"],["Access point","Подключает устройства Wi-Fi к проводной сети"],["ONT","Преобразует оптический сигнал провайдера в Ethernet"],["NIC","Сетевой адаптер компьютера"],["PoE injektor","Подаёт питание на устройство по кабелю Ethernet"]]
+  [["Switch","Передаёт кадры внутри LAN по MAC-адресу"],["Маршрутизатор","Направляет IP-пакеты между сетями, выполняет NAT"],["Access point","Подключает устройства Wi-Fi к проводной сети"],["ONT","Преобразует оптический сигнал провайдера в Ethernet"],["NIC","Сетевой адаптер компьютера"],["PoE injektor","Подаёт питание на устройство по кабелю Ethernet"]]
   </script></div>
 </section>
 
@@ -795,12 +795,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m14-net'); if(!w) return;
-    var DX=[['cab','Кабель / физическое подключение'],['dhcp','DHCP (IP не получен)'],['gw','Неверная настройка шлюза'],['dns','DNS muammosi'],['isp','Провайдер / внешняя сеть'],['wifi','Слабый сигнал Wi-Fi']];
+    var DX=[['cab','Кабель / физическое подключение'],['dhcp','DHCP (IP не получен)'],['gw','Неверная настройка шлюза'],['dns','Проблема с DNS'],['isp','Провайдер / внешняя сеть'],['wifi','Слабый сигнал Wi-Fi']];
     var S=[
       {f:'cab',d:'Бухгалтер: «Вчера передвинули стол, а сегодня нет ни Интернета, ни 1С». Компьютер подключён по Ethernet.',fix:'Кабель выпал или отсоединился от switch или розетки. Подключить кабель, при необходимости проверить тестером и заменить. Признак: «Media disconnected» и «General failure».'},
-      {f:'dhcp',d:'Учебный класс: «Интернета нет не на одном, а на всех компьютерах в комнате. Утром перезапускали роутер».',fix:'Kompyuter DHCP dan javob olmagan va o‘ziga APIPA (169.254.x.x) bergan. Routerdagi DHCP xizmatini yoqish/pulini tekshirish, keyin ipconfig /renew.'},
+      {f:'dhcp',d:'Учебный класс: «Интернета нет не на одном, а на всех компьютерах в комнате. Утром перезапускали роутер».',fix:'Компьютер не получил ответа от DHCP и назначил себе APIPA (169.254.x.x). Включите службу DHCP на роутере или проверьте пул, затем ipconfig /renew.'},
       {f:'dns',d:'Библиотекарь: «Telegram работает, а в браузере не открывается ни один сайт».',fix:'Связь по IP есть, имена не преобразуются. Проверить настройку DNS-сервера (на роутере или в адаптере), указать рабочий DNS, ipconfig /flushdns.'},
-      {f:'gw',d:'Деканат: «Кто-то вручную вписал на компьютере IP. Сетевой принтер печатает, а Интернета нет».',fix:'Statik sozlamada shlyuz noto‘g‘ri (mavjud bo‘lmagan 192.168.1.254). Shlyuzni 192.168.1.1 ga to‘g‘rilash yoki DHCP ga qaytarish.'},
+      {f:'gw',d:'Деканат: «Кто-то вручную вписал на компьютере IP. Сетевой принтер печатает, а Интернета нет».',fix:'В статических настройках неверный шлюз (несуществующий 192.168.1.254). Исправьте на 192.168.1.1 или вернитесь к DHCP.'},
       {f:'isp',d:'Магазин: «Интернет разом пропал на всех устройствах. Индикаторы роутера горят».',fix:'Локальная сеть и роутер работают, пакеты не проходят дальше провайдера. Проверить индикаторы ONT/модема (LOS) и обратиться к провайдеру.'},
       {f:'wifi',d:'Студент в общежитии: «Интернет есть, но видео зависает, а в игре ping скачет». Ноутбук по Wi-Fi, роутер на другом этаже.',fix:'Сигнал слабый, пакеты теряются, задержка большая. Приблизиться к роутеру, использовать диапазон 5 GHz или другой канал, усилитель Wi-Fi/mesh или кабель.'}
     ];
@@ -886,12 +886,12 @@ code{color:var(--accent)}
       cmds++;
       var p=x.split(' ');
       if(x==='cls'){scr.textContent='';cmds--;return null;}
-      if(x==='help') {cmds--; return 'Mavjud buyruqlar:\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
+      if(x==='help') {cmds--; return 'Доступные команды:\n  ipconfig | ipconfig /all | ipconfig /release | ipconfig /renew | ipconfig /flushdns\n  ping <manzil>   (127.0.0.1, 192.168.1.1, 8.8.8.8, google.com …)\n  tracert <manzil>\n  nslookup <nom>\n  netsh wlan show interfaces\n  cls\n';}
       if(p[0]==='ipconfig'){
         if(!p[1]) return ipconfig(false);
         if(p[1]==='/all') return ipconfig(true);
         if(p[1]==='/flushdns') return '\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.\n';
-        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n(IP manzil bo‘shatildi)\n');
+        if(p[1]==='/release') return f==='cab'?'\nThe operation failed as no adapter is in the state permissible for this operation.\n':(ipInfo(f).dhcp==='No'?'\nAdapter Ethernet is not enabled for DHCP.\n':'\nWindows IP Configuration\n\n(IP-адрес освобождён)\n');
         if(p[1]==='/renew'){
           if(f==='cab') return '\nThe operation failed as no adapter is in the state permissible for this operation.\n';
           if(f==='dhcp') return '\nWindows IP Configuration\n\nAn error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.\n';
@@ -920,22 +920,22 @@ code{color:var(--accent)}
       solved=false; cmds=0;
       var s=cur();
       w.querySelector('.m14-rn').textContent=(r+1);
-      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>Mijoz:</b> '+s.d;
+      w.querySelector('.m14-scn').innerHTML=':ik-chat: <b>Клиент:</b> '+s.d;
       scr.textContent='Microsoft Windows [Version 10.0.xxxxx]\n(c) Microsoft Corporation. All rights reserved.\n\n';
       w.querySelector('.m14-res').textContent='';
       w.querySelector('.m14-next').disabled=true;
       var dx=w.querySelector('.m14-dx'); dx.innerHTML='';
       DX.forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d[1];b.addEventListener('click',function(){
         if(solved) return;
-        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: Avval kamida bitta buyruq bilan tekshiring — usta taxmin bilan emas, dalil bilan ishlaydi.';return;}
+        if(cmds===0){w.querySelector('.m14-res').innerHTML=':ik-ogoh: Сначала проверьте хотя бы одной командой — мастер работает не на догадках, а на доказательствах.';return;}
         solved=true;
         var ok=d[0]===s.f;
         var msg;
-        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: To‘g‘ri! +'+pts+' ball ('+cmds+' ta buyruq). '+s.fix;}
-        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: Noto‘g‘ri. '+s.fix;}
-        w.querySelector('.m14-sc').textContent='Ball: '+score;
+        if(ok){var pts=Math.max(10,30-Math.max(0,cmds-2)*4);score+=pts;b.className='ok';msg=':ik-ok: Верно! +'+pts+' ball ('+cmds+' ком.). '+s.fix;}
+        else {b.className='no';dx.querySelectorAll('button')[DX.map(function(z){return z[0];}).indexOf(s.f)].className='ok';msg=':ik-xato: Неверно. '+s.fix;}
+        w.querySelector('.m14-sc').textContent='Баллы: '+score;
         var nb=w.querySelector('.m14-next'); nb.disabled=(r>=S.length-1);
-        if(r>=S.length-1) msg+='<br><b>:ik-kubok: O‘yin tugadi! Yakuniy ball: '+score+' / 180.</b> '+(score>=150?'Вы настоящий сетевой мастер!':'Нажмите «Заново» и улучшите результат.');
+        if(r>=S.length-1) msg+='<br><b>:ik-kubok: Игра окончена! Итоговый балл: '+score+' / 180.</b> '+(score>=150?'Вы настоящий сетевой мастер!':'Нажмите «Заново» и улучшите результат.');
         w.querySelector('.m14-res').innerHTML=msg;
       });dx.appendChild(b);});
       inp.value='';
@@ -984,9 +984,9 @@ C:\&gt; ipconfig /renew</pre></div>
   </div>
 
   <div class="w-trials" data-title="Предскажите: с чего начнём?"><script type="application/json">
-  [{"t":"Только один компьютер","task":"<p>Из 12 компьютеров в офисе сети нет только на одном, в Device Manager у адаптера нет ошибок.</p>","predict":{"q":"Что вы проверите в первую очередь?","o":["Кабель этого компьютера, розетку и порт switch","Provayder liniyasi","Routerdagi DHCP","DNS всех компьютеров"],"a":0},"result":"Проблема на одном устройстве — значит, общие узлы (router, провайдер) почти точно ни при чём.","why":"Охват проблемы (одно устройство / группа / все) определяет, какое устройство проверять. В топологии «звезда» у одного устройства свой отдельный путь."},
-   {"t":"Kechqurun sekinlashadi","task":"<p>В общежитии днём Wi-Fi работает хорошо, а вечером очень медленно. Видно много соседних сетей, все на 2,4 GHz.</p>","predict":{"q":"Ehtimoliy sabab?","o":["Перегруженность радиоканалов","Kabel uzilgan","DHCP ishlamayapti","Noto‘g‘ri DNS"],"a":0},"result":"Вечером пользователей становится больше, а на 2,4 GHz каналов мало, и они мешают друг другу.","why":"Решение: диапазон 5 GHz, менее занятый канал, правильное размещение точек доступа, по возможности кабель."},
-   {"t":"Switch issiq","task":"<p>Коммутатор в сетевом шкафу в летние дни после обеда время от времени перезагружается.</p>","predict":{"q":"Nima tekshiriladi?","o":["Температура шкафа, вентиляция, пыль и питание (UPS)","Kompyuterlardagi brauzer","DNS sozlamalari","Foydalanuvchi parollari"],"a":0},"result":"Перегрев и нестабильное питание — типичные аппаратные проблемы сетевых устройств.","why":"Профилактика: чистка шкафа, воздухообмен, UPS, мониторинг температуры."}]
+  [{"t":"Только один компьютер","task":"<p>Из 12 компьютеров в офисе сети нет только на одном, в Device Manager у адаптера нет ошибок.</p>","predict":{"q":"Что вы проверите в первую очередь?","o":["Кабель этого компьютера, розетку и порт switch","Линия провайдера","DHCP в роутере","DNS всех компьютеров"],"a":0},"result":"Проблема на одном устройстве — значит, общие узлы (router, провайдер) почти точно ни при чём.","why":"Охват проблемы (одно устройство / группа / все) определяет, какое устройство проверять. В топологии «звезда» у одного устройства свой отдельный путь."},
+   {"t":"Вечером замедляется","task":"<p>В общежитии днём Wi-Fi работает хорошо, а вечером очень медленно. Видно много соседних сетей, все на 2,4 GHz.</p>","predict":{"q":"Вероятная причина?","o":["Перегруженность радиоканалов","Оборван кабель","Не работает DHCP","Неверный DNS"],"a":0},"result":"Вечером пользователей становится больше, а на 2,4 GHz каналов мало, и они мешают друг другу.","why":"Решение: диапазон 5 GHz, менее занятый канал, правильное размещение точек доступа, по возможности кабель."},
+   {"t":"Коммутатор горячий","task":"<p>Коммутатор в сетевом шкафу в летние дни после обеда время от времени перезагружается.</p>","predict":{"q":"Что проверяется?","o":["Температура шкафа, вентиляция, пыль и питание (UPS)","Браузер на компьютерах","Настройки DNS","Пароли пользователей"],"a":0},"result":"Перегрев и нестабильное питание — типичные аппаратные проблемы сетевых устройств.","why":"Профилактика: чистка шкафа, воздухообмен, UPS, мониторинг температуры."}]
   </script></div>
 
   <div class="boss">
@@ -1024,27 +1024,27 @@ C:\&gt; ipconfig /renew</pre></div>
     <div><span class="e">:ik-savat:</span><b>Касса магазина</b>Статический IP для платёжного терминала и резервный мобильный Интернет: даже если у провайдера сбой, торговля не останавливается.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"169.254.x.x manzil — kompyuter DHCP serverdan manzil ololmaganining belgisi.","a":true,"e":"Это APIPA — автоматический частный адрес."},
+  [{"s":"Адрес 169.254.x.x — признак того, что компьютер не получил адрес от DHCP-сервера.","a":true,"e":"Это APIPA — автоматический частный адрес."},
    {"s":"tracert показывает каждый маршрутизатор на пути пакета.","a":true,"e":"Для каждого hop выводятся задержка и адрес."},
-   {"s":"nslookup отправляет ping на IP-адрес.","a":false,"e":"nslookup DNS serverdan nomni so‘raydi; ping bilan aloqasi yo‘q."},
+   {"s":"nslookup отправляет ping на IP-адрес.","a":false,"e":"nslookup запрашивает имя у DNS-сервера; с ping это не связано."},
    {"s":"В диапазоне 2,4 GHz каналы 1, 6 и 11 не перекрываются друг с другом.","a":true,"e":"При ширине 20 MHz эти три канала считаются не мешающими друг другу."},
-   {"s":"Коммутатор маршрутизирует IP-пакеты между сетями и выполняет NAT.","a":false,"e":"Bu router vazifasi; oddiy switch LAN ichida MAC bo‘yicha ishlaydi."}]
+   {"s":"Коммутатор маршрутизирует IP-пакеты между сетями и выполняет NAT.","a":false,"e":"Это задача маршрутизатора; обычный коммутатор работает по MAC внутри LAN."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 14"><script type="application/json">
-  [{"q":"В результате ipconfig — «Media disconnected». Наиболее вероятная причина?","o":["Нет кабеля или физического подключения","Неверный DNS-сервер","Provayderda avariya","Brauzer eskirgan"],"a":0,"e":"Адаптер не видит физического подключения."},
-   {"q":"ping 8.8.8.8 ishlaydi, ping google.com — «could not find host». Muammo?","o":["DNS","Kabel","Shlyuz","DHCP"],"a":0,"e":"Связь по IP есть, имя не преобразуется."},
-   {"q":"Kompyuter IP si 169.254.23.7. Bu nimani bildiradi?","o":["Адрес от DHCP-сервера не получен","Статический IP настроен верно","Скорость Интернета высокая","DNS ishlayapti"],"a":0,"e":"APIPA — DHCP не ответил."},
-   {"q":"Какое устройство направляет пакеты между сетями и выполняет NAT?","o":["Router","Switch","Patch-panel","Tarmoq kabeli"],"a":0,"e":"Router — устройство 3-го уровня."},
-   {"q":"Локальный принтер работает, Интернета нет, IP введён вручную. Что проверите в первую очередь?","o":["Значение Default Gateway","Monitor kabelini","Printer drayverini","Brauzer keshini"],"a":0,"e":"Локальная связь есть — смотрим дверь наружу (шлюз)."},
-   {"q":"В результате tracert отвечает 1-й hop (router), следующие — «Request timed out». Подозрение?","o":["Провайдер или WAN-сторона роутера","Kompyuter kabeli","Kompyuterdagi DNS","Sichqoncha drayveri"],"a":0,"e":"Пакеты не проходят дальше локального роутера."},
-   {"q":"Какая команда заново запрашивает адрес у DHCP?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release — bo‘shatadi, /renew — yangisini so‘raydi."},
+  [{"q":"В результате ipconfig — «Media disconnected». Наиболее вероятная причина?","o":["Нет кабеля или физического подключения","Неверный DNS-сервер","Авария у провайдера","Браузер устарел"],"a":0,"e":"Адаптер не видит физического подключения."},
+   {"q":"ping 8.8.8.8 проходит, ping google.com — «could not find host». В чём проблема?","o":["DNS","Кабель","Шлюз","DHCP"],"a":0,"e":"Связь по IP есть, имя не преобразуется."},
+   {"q":"IP компьютера — 169.254.23.7. Что это означает?","o":["Адрес от DHCP-сервера не получен","Статический IP настроен верно","Скорость Интернета высокая","DNS работает"],"a":0,"e":"APIPA — DHCP не ответил."},
+   {"q":"Какое устройство направляет пакеты между сетями и выполняет NAT?","o":["Маршрутизатор","Switch","Патч-панель","Сетевой кабель"],"a":0,"e":"Router — устройство 3-го уровня."},
+   {"q":"Локальный принтер работает, Интернета нет, IP введён вручную. Что проверите в первую очередь?","o":["Значение Default Gateway","Кабель монитора","Драйвер принтера","Кэш браузера"],"a":0,"e":"Локальная связь есть — смотрим дверь наружу (шлюз)."},
+   {"q":"В результате tracert отвечает 1-й hop (router), следующие — «Request timed out». Подозрение?","o":["Провайдер или WAN-сторона роутера","Кабель компьютера","DNS на компьютере","Драйвер мыши"],"a":0,"e":"Пакеты не проходят дальше локального роутера."},
+   {"q":"Какая команда заново запрашивает адрес у DHCP?","o":["ipconfig /renew","ipconfig /flushdns","ping -t","nslookup"],"a":0,"e":"/release освобождает адрес, /renew запрашивает новый."},
    {"q":"Каков правильный порядок диагностики сети?","o":["Физика → IP → шлюз → Интернет → DNS","DNS → Интернет → физика","Сброс роутера → затем проверка","Приложение → кабель → DNS"],"a":0,"e":"Снизу вверх — по уровням OSI."},
    {"q":"Как правильно дать принтеру постоянный адрес?","o":["Статический IP вне пула DHCP или резервирование DHCP","Любой IP из пула","169.254.1.1","Выдать адрес шлюза"],"a":0,"e":"Иначе возникнет конфликт IP."},
-   {"q":"Что в первую очередь нужно сделать для безопасности роутера?","o":["Сменить стандартный пароль администратора и включить WPA2/WPA3","Увеличить число антенн","Routerni bo‘yash","Отключить DNS"],"a":0,"e":"Стандартные пароли известны всем."}]
+   {"q":"Что в первую очередь нужно сделать для безопасности роутера?","o":["Сменить стандартный пароль администратора и включить WPA2/WPA3","Увеличить число антенн","Покрасить роутер","Отключить DNS"],"a":0,"e":"Стандартные пароли известны всем."}]
   </script></div>
 </section>
 
@@ -1073,7 +1073,7 @@ C:\&gt; ipconfig /renew</pre></div>
     <li>Проанализируйте сценарий неисправности по своему варианту: признаки, проверочные команды и ожидаемые результаты, решение.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: сетевой сценарий"><script type="application/json">
-  ["Адаптер Ethernet подключается на 100 Мбит/с вместо 1 Гбит/с — причины и проверка.","Ноутбук видит сеть Wi-Fi, но не подключается («Can’t connect to this network»).","В офисе два компьютера время от времени «выбивают» друг друга из сети (конфликт IP).","Все компьютеры потеряли сетевой принтер — адрес принтера изменился.","Не открывается только один сайт, остальные работают — кэш DNS или проблема сайта?","Сетевой адаптер в Device Manager с ошибкой Code 10 — диагностика и решение.","В Wi-Fi университета страницы открываются медленно, задержка 300+ ms — анализ сигнала и канала.","Router qayta yoqilgandan keyin barcha qurilmalarda 169.254.x.x manzil.","Компьютер подключается к Интернету, но общая папка в локальной сети не видна.","После установки нового switch несколько компьютеров отключились от сети.","При подключённом VPN Интернет работает, а локальный принтер — нет; объясните причину.","Красный индикатор LOS на оптическом ONT — порядок действий мастера и провайдера."]
+  ["Адаптер Ethernet подключается на 100 Мбит/с вместо 1 Гбит/с — причины и проверка.","Ноутбук видит сеть Wi-Fi, но не подключается («Can’t connect to this network»).","В офисе два компьютера время от времени «выбивают» друг друга из сети (конфликт IP).","Все компьютеры потеряли сетевой принтер — адрес принтера изменился.","Не открывается только один сайт, остальные работают — кэш DNS или проблема сайта?","Сетевой адаптер в Device Manager с ошибкой Code 10 — диагностика и решение.","В Wi-Fi университета страницы открываются медленно, задержка 300+ ms — анализ сигнала и канала.","После перезагрузки роутера у всех устройств адрес 169.254.x.x.","Компьютер подключается к Интернету, но общая папка в локальной сети не видна.","После установки нового switch несколько компьютеров отключились от сети.","При подключённом VPN Интернет работает, а локальный принтер — нет; объясните причину.","Красный индикатор LOS на оптическом ONT — порядок действий мастера и провайдера."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1295,7 +1295,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1418,7 +1418,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

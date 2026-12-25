@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ktx", "title": "操作系统的安装、配置和技术维护", "lead": "买了新笔记本、旧电脑“卡死”了，或者病毒搞坏了系统——师傅首先做什么？没错：全新安装或恢复操作系统。本课你将在维修车间模拟器中练习：操作系统内部有什么、如何做安装准备（UEFI还是BIOS、GPT还是MBR、分哪些区）、安装后要设置什么，以及如何让系统多年保持稳定。", "duration": "2 个学时（80 分钟）", "goals": ["说明操作系统的功能和主要组成部分（内核、驱动、文件系统、外壳、服务）", "在安装前完成硬件要求检查、数据备份并制作可启动U盘", "判断UEFI/GPT与Legacy BIOS/MBR的兼容性，并正确规划磁盘分区", "掌握安装后主要设置（账户、更新、驱动、电源、安全）的执行顺序", "借助sfc、DISM、chkdsk、系统还原和事件日志来保证操作系统的稳定", "够“读懂”安装过程中出现的典型错误信息并找出原因"], "plan": ["操作系统的概念、任务和主要组件", "安装操作系统的准备工作及安装过程", "操作系统的主要设置与用户环境的设置", "操作系统的技术维护、更新及系统稳定性的保障"], "file": "11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "ktx", "title": "操作系统的安装、配置和技术维护", "lead": "买了新笔记本、旧电脑“卡死”了，或者病毒搞坏了系统——师傅首先做什么？没错：全新安装或恢复操作系统。本课你将在维修车间模拟器中练习：操作系统内部有什么、如何做安装准备（UEFI还是BIOS、GPT还是MBR、分哪些区）、安装后要设置什么，以及如何让系统多年保持稳定。", "duration": "2课时（80分钟）", "goals": ["说明操作系统的功能和主要组成部分（内核、驱动、文件系统、外壳、服务）", "在安装前完成硬件要求检查、数据备份并制作可启动U盘", "判断UEFI/GPT与Legacy BIOS/MBR的兼容性，并正确规划磁盘分区", "掌握安装后主要设置（账户、更新、驱动、电源、安全）的执行顺序", "借助sfc、DISM、chkdsk、系统还原和事件日志来保证操作系统的稳定", "够“读懂”安装过程中出现的典型错误信息并找出原因"], "plan": ["操作系统的概念、任务和主要组件", "安装操作系统的准备工作及安装过程", "操作系统的主要设置与用户环境的设置", "操作系统的技术维护、更新及系统稳定性的保障"], "file": "11_Operatsion_tizimni_ornatish_sozlash_va_texnik_xizmat_korsatis.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -651,8 +651,8 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"操作系统（OS，operating system）","d":"管理硬件资源并为程序运行创造环境的核心软件：Windows、Linux、macOS、Android。"},
-   {"t":"Yadro (kernel)","d":"操作系统的核心部分：管理进程、内存、设备和对文件的访问。运行在特权模式下。"},
-   {"t":"Drayver (driver)","d":"操作系统与某个具体设备（显卡、网卡、打印机）之间的“翻译”程序。"},
+   {"t":"内核（kernel）","d":"操作系统的核心部分：管理进程、内存、设备和对文件的访问。运行在特权模式下。"},
+   {"t":"驱动程序（driver）","d":"操作系统与某个具体设备（显卡、网卡、打印机）之间的“翻译”程序。"},
    {"t":"文件系统（file system）","d":"在磁盘上以文件和文件夹形式组织数据的方式：NTFS、FAT32、exFAT、ext4。"},
    {"t":"UEFI","d":"Unified Extensible Firmware Interface——取代旧BIOS的现代固件接口。从GPT磁盘启动，支持Secure Boot。"},
    {"t":"GPT / MBR","d":"磁盘分区表的格式。MBR较旧（4个主分区，512字节扇区下上限约2 TiB），GPT较新（Windows中最多128个分区，支持超大磁盘）。"},
@@ -717,7 +717,7 @@ code{color:var(--accent)}
 
   <h3>常见的操作系统家族</h3>
   <div class="table-wrap"><div class="cap">表11.2　个人计算机和设备上的操作系统</div>
-  <table><thead><tr><th>操作系统</th><th>主要文件系统</th><th>常见场景</th><th>特点</th></tr></thead><tbody>
+  <table><thead><tr><th>名词</th><th>主要文件系统</th><th>常见场景</th><th>特点</th></tr></thead><tbody>
     <tr><td>Windows 10 / 11</td><td>NTFS</td><td>办公室、家庭、教室</td><td>程序和游戏最多；Windows 10的官方支持已于2025年10月结束</td></tr>
     <tr><td>Linux (Ubuntu, Debian, Fedora…)</td><td>ext4, Btrfs</td><td>服务器、开发者、旧计算机</td><td>免费、开源、对资源要求低</td></tr>
     <tr><td>macOS</td><td>APFS</td><td>Apple计算机</td><td>官方仅能在Apple硬件上运行</td></tr>
@@ -725,7 +725,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="把组件与其功能配对"><script type="application/json">
-  [["Yadro","在程序之间分配处理器时间和内存"],["Drayver","具体设备与操作系统之间的翻译"],["Fayl tizimi","在磁盘上组织文件和文件夹"],["Yuklovchi","把内核加载到内存并启动它"],["Qobiq","桌面、开始菜单、窗口"],["Xizmat (service)","在后台运行的系统进程"]]
+  [["内核","在程序之间分配处理器时间和内存"],["驱动程序","具体设备与操作系统之间的翻译"],["文件系统","在磁盘上组织文件和文件夹"],["引导加载程序","把内核加载到内存并启动它"],["外壳（shell）","桌面、开始菜单、窗口"],["服务（service）","在后台运行的系统进程"]]
   </script></div>
 </section>
 
@@ -819,7 +819,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-wiz'); if(!w) return;
     function v(c){return w.querySelector('.'+c).value;}
-    var ACH=[['tpm','TPM xatosi'],['ram','RAM yetmaydi'],['disk','Disk kichik'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','2 TiB chegarasi'],['ok','Muvaffaqiyatli o‘rnatish']];
+    var ACH=[['tpm','TPM 错误'],['ram','内存不足'],['disk','磁盘空间太小'],['mbr','MBR + UEFI'],['gpt','GPT + BIOS'],['big','2 TiB 上限'],['ok','安装成功']];
     var got={};
     function ach(){w.querySelector('.m11-ach').innerHTML=ACH.map(function(a){return '<span class="'+(got[a[0]]?'on':'')+'">'+(got[a[0]]?'✓ ':'')+a[1]+'</span>';}).join('');}
     function map(parts){
@@ -828,29 +828,29 @@ code{color:var(--accent)}
     }
     function run(){
       var os=v('m11-os'),fw=v('m11-fw'),sb=v('m11-sb')==='1',tpm=v('m11-tpm')==='1',ram=+v('m11-ram'),disk=+v('m11-disk'),pt=v('m11-pt'),act=v('m11-act');
-      var L=['> Fleshkadan yuklandi: '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' rejimi','> Windows Setup ishga tushdi, til va klaviatura tanlandi','> Apparat talablari tekshirilmoqda…'];
+      var L=['> 已从U盘启动： '+(fw==='uefi'?'UEFI':'Legacy BIOS')+' 模式','> Windows Setup已启动，语言和键盘已选择','> 正在检查硬件要求……'];
       var need=os==='w11'?{ram:4,disk:64}:{ram:2,disk:32};
       var out=function(t,cls){w.querySelector('.m11-log').textContent=L.concat(t).join('\n');ach();};
       if(os==='w11'&&(!tpm||!sb||fw==='bios')){
-        if(!tpm)got.tpm=true; map([['tekshiruvdan o‘tmadi',1,'#FB7185']]);
-        return out(['','[XATO] This PC can’t run Windows 11','Sabab: '+(!tpm?'TPM 2.0 topilmadi. ':'')+(!sb?'不支持Secure Boot。 ':'')+(fw==='bios'?'计算机以Legacy BIOS（CSM）模式启动，而Windows 11要求UEFI。 ':''),'Yechim: UEFI sozlamalarida CSM ni o‘chiring, Secure Boot va TPM (PTT/fTPM) ni yoqing; fleshkani GPT sxemasida qayta yozing.']);
+        if(!tpm)got.tpm=true; map([['未通过检查',1,'#FB7185']]);
+        return out(['','[XATO] This PC can’t run Windows 11','原因： '+(!tpm?'未找到TPM 2.0。 ':'')+(!sb?'不支持Secure Boot。 ':'')+(fw==='bios'?'计算机以Legacy BIOS（CSM）模式启动，而Windows 11要求UEFI。 ':''),'解决办法：在UEFI设置中关闭CSM，开启Secure Boot和TPM（PTT/fTPM）；按GPT方案重新制作U盘。']);
       }
-      if(ram<need.ram){got.ram=true;map([['RAM yetmaydi',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','解决办法：增加RAM内存条，或选择要求较低的操作系统。']);}
-      if(disk<need.disk){got.disk=true;map([['joy yetmaydi',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','解决办法：安装容量更大的磁盘（SSD）。']);}
-      L.push('  ✓ talablar bajarildi');
+      if(ram<need.ram){got.ram=true;map([['内存不足',1,'#FB7185']]);return out(['','[XATO] Operativ xotira yetarli emas: '+ram+' GB < '+need.ram+' GB','解决办法：增加RAM内存条，或选择要求较低的操作系统。']);}
+      if(disk<need.disk){got.disk=true;map([['空间不足',1,'#FB7185']]);return out(['','[XATO] Diskda joy yetarli emas: '+disk+' GB < '+need.disk+' GB','解决办法：安装容量更大的磁盘（SSD）。']);}
+      L.push('  ✓ 满足要求');
       var table=pt;
-      if(act==='del'){L.push('> Barcha bo‘limlar o‘chirildi → «Drive 0 Unallocated Space»');table='none';}
+      if(act==='del'){L.push('> 已删除所有分区 → “Drive 0 Unallocated Space”');table='none';}
       if(table==='mbr'&&fw==='uefi'){got.mbr=true;map([['MBR：旧分区',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk has an MBR partition table. On EFI systems, Windows can only be installed to GPT disks.','解决办法：如果数据已备份——删除分区（Setup会自行创建GPT），或按Shift+F10 → diskpart → clean → convert gpt。若要在保留数据的情况下转换，可使用Windows内置的MBR2GPT工具。']);}
       if(table==='gpt'&&fw==='bios'){got.gpt=true;map([['GPT：旧分区',1,'#FB923C']]);return out(['','[XATO] Windows cannot be installed to this disk. The selected disk is of the GPT partition style.','解决办法：以UEFI模式从U盘启动（启动菜单中的“UEFI: …”项）——这是最正确的做法。如果是旧BIOS，则需把磁盘转换为MBR（数据会被清除）。']);}
       var scheme=(table==='none')?(fw==='uefi'?'gpt':'mbr'):table;
       var usable=disk;
       if(scheme==='mbr'&&disk>2199){got.big=true;usable=2048;L.push('','[OGOHLANTIRISH] MBR sxemasida '+disk+' GB的磁盘，只用到约2 TiB，其余部分“看不到”。','提示：请使用UEFI + GPT。');}
-      if(table==='none') L.push('> Ajratilmagan joy tanlandi → Setup '+scheme.toUpperCase()+' 分区表和系统分区');
-      else L.push('> Mavjud '+scheme.toUpperCase()+' 磁盘上的分区（NTFS）');
-      L.push('> Fayllar nusxalanmoqda… 100%','> Komponentlar o‘rnatilmoqda… 100%','> Qayta yuklash → OOBE: hudud, klaviatura, tarmoq, hisob','  ✓ Windows安装成功（'+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
+      if(table==='none') L.push('> 已选择未分配空间 → Setup '+scheme.toUpperCase()+' 分区表和系统分区');
+      else L.push('> 现有 '+scheme.toUpperCase()+' 磁盘上的分区（NTFS）');
+      L.push('> 正在复制文件……100%','> 正在安装组件……100%','> 重新启动 → OOBE：地区、键盘、网络、账户','  ✓ Windows安装成功（'+(os==='w11'?'Windows 11':'Windows 10')+', '+scheme.toUpperCase()+')');
       if(os==='w10') L.push('[ESLATMA] Windows 10 ning rasmiy qo‘llab-quvvatlanishi 2025-yil oktabrda tugagan — xavfsizlik yangilanishlari uchun Windows 11 yoki boshqa qo‘llab-quvvatlanadigan OT tavsiya etiladi.');
       got.ok=true;
-      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ko‘rinmaydi',20,'#475569']]:[]));
+      if(scheme==='gpt') map([['EFI',4,'#FACC15'],['MSR',2,'#94A3B8'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['看不到',20,'#475569']]:[]));
       else map([['System Reserved',6,'#FB923C'],['C: Windows (NTFS)',80,'#4ADE80'],['Recovery',6,'#60A5FA']].concat(usable<disk?[['ishlatilmaydi',40,'#475569']]:[]));
       out([]);
     }
@@ -952,15 +952,15 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="table-wrap"><div class="cap">表11.7　操作系统预防性维护的周期（建议）</div>
   <table><thead><tr><th>周期</th><th>工作</th></tr></thead><tbody>
     <tr><td>每周（自动）</td><td>检查杀毒软件病毒库、Windows Update状态，以及备份是否成功</td></tr>
-    <tr><td>Har oy</td><td>安装更新并重启，监控磁盘可用空间（至少保持15–20%空闲），卸载不需要的程序</td></tr>
+    <tr><td>每月</td><td>安装更新并重启，监控磁盘可用空间（至少保持15–20%空闲），卸载不需要的程序</td></tr>
     <tr><td>每季度</td><td>查看事件日志和可靠性监视器，更新驱动，清理启动项列表</td></tr>
     <tr><td>每半年 / 每年</td><td>测试从备份还原、功能更新、硬件清洁度，以及磁盘的S.M.A.R.T.状态</td></tr>
   </tbody></table></div>
 
   <div class="w-trials" data-title="预测一下：用哪个工具？"><script type="application/json">
-  [{"t":"系统文件已损坏","task":"<p>客户的计算机上“Settings”窗口打不开，一些系统程序报错。磁盘是正常的。</p>","predict":{"q":"你首先做什么？","o":["立刻重装Windows","以管理员身份运行DISM，然后运行sfc /scannow","BIOS’ni yangilayman","Diskni formatlayman"],"a":1},"result":"DISM修复组件存储，sfc修复系统文件——大多数情况下无需重装。","why":"从“成本”最低的方法入手是维修工作的黄金法则：先用还原工具，最后才重装。"},
+  [{"t":"系统文件已损坏","task":"<p>客户的计算机上“Settings”窗口打不开，一些系统程序报错。磁盘是正常的。</p>","predict":{"q":"你首先做什么？","o":["立刻重装Windows","以管理员身份运行DISM，然后运行sfc /scannow","我来更新BIOS","格式化磁盘"],"a":1},"result":"DISM修复组件存储，sfc修复系统文件——大多数情况下无需重装。","why":"从“成本”最低的方法入手是维修工作的黄金法则：先用还原工具，最后才重装。"},
    {"t":"安装驱动后蓝屏","task":"<p>昨天安装了新的显卡驱动，今天系统经常蓝屏（BSOD）。</p>","predict":{"q":"最快的解决办法是什么？","o":["把系统还原到昨天的还原点，或回滚驱动（Roll Back）","购买新显卡","chkdsk /f","更换RAM"],"a":0},"result":"问题明显是在一次更改之后开始的——需要撤销这次更改。","why":"“最后一次更改”原则：问题出现之前改动了什么？撤销这次改动就是最可能的解决办法。"},
-   {"t":"Qachondan buzildi?","task":"<p>用户说“计算机有时会自己关机”，但不记得是从什么时候开始的。</p>","predict":{"q":"哪个工具能按时间显示历史记录？","o":["可靠性监视器（perfmon /rel）和事件日志","磁盘清理","Kalkulyator","winver"],"a":0},"result":"Ishonchlilik monitori har kunning xatolarini grafikda ko‘rsatadi; hodisalar jurnalida «Kernel-Power» kabi yozuvlar kutilmagan o‘chishni bildiradi.","why":"日志是计算机的“病历”。它们能把怀疑变成证据。"}]
+   {"t":"从什么时候开始出故障的？","task":"<p>用户说“计算机有时会自己关机”，但不记得是从什么时候开始的。</p>","predict":{"q":"哪个工具能按时间显示历史记录？","o":["可靠性监视器（perfmon /rel）和事件日志","磁盘清理","计算器","winver"],"a":0},"result":"可靠性监视器以图表显示每天的错误；事件日志中“Kernel-Power”之类的记录表示意外关机。","why":"日志是计算机的“病历”。它们能把怀疑变成证据。"}]
   </script></div>
 
   <div class="boss">
@@ -1000,25 +1000,25 @@ Windows Resource Protection found corrupt files and successfully repaired them.<
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"在UEFI模式下，Windows只能安装到GPT磁盘上。","a":true,"e":"Setup给出的正是这样的提示：“On EFI systems, Windows can only be installed to GPT disks”。"},
    {"s":"MBR磁盘最多支持8个主分区。","a":false,"e":"MBR——4个主分区（或3个主分区 + 扩展分区内的逻辑驱动器）。"},
-   {"s":"sfc /scannow可以恢复个人照片。","a":false,"e":"sfc faqat himoyalangan tizim fayllarini tekshiradi; shaxsiy fayllar zaxiradan tiklanadi."},
-   {"s":"系统还原（rstrui）通常不会影响个人文档。","a":true,"e":"U tizim fayllari, dasturlar va sozlamalarni qaytaradi; hujjatlar o‘zgarmaydi (lekin zaxirani bu o‘rnini bosmaydi)."},
-   {"s":"按Windows 11的要求，至少需要4 GB RAM和64 GB磁盘。","a":true,"e":"Bu rasmiy minimal talab; amalda 8 GB RAM va SSD qulayroq."}]
+   {"s":"sfc /scannow可以恢复个人照片。","a":false,"e":"sfc只检查受保护的系统文件；个人文件要从备份中恢复。"},
+   {"s":"系统还原（rstrui）通常不会影响个人文档。","a":true,"e":"它还原系统文件、程序和设置；文档不受影响（但不能替代备份）。"},
+   {"s":"按Windows 11的要求，至少需要4 GB RAM和64 GB磁盘。","a":true,"e":"这是官方最低要求；实际使用中8 GB内存和SSD更舒适。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 11 结业测试"><script type="application/json">
-  [{"q":"操作系统的哪一部分在程序之间分配处理器时间？","o":["Yadro (kernel)","Qobiq (shell)","Drayver","Fayl tizimi"],"a":0,"e":"进程调度是内核的主要任务。"},
-   {"q":"在UEFI系统上出现了“The selected disk has an MBR partition table”错误。数据不需要保留。最简单的解决办法是？","o":["删除分区，安装到未分配空间","RAM qo‘shish","Fleshkani formatlash","关闭TPM"],"a":0,"e":"Setup会在未分配空间上自行创建GPT分区表和所需的分区。"},
-   {"q":"在Legacy BIOS + MBR方案下（512字节扇区），3 TB磁盘能使用多少？","o":["Taxminan 2 TiB","Hammasi","1 TB","64 GB"],"a":0,"e":"由于采用32位扇区地址，MBR被限制在约2 TiB。"},
-   {"q":"下列哪一项不是Windows 11的强制要求？","o":["Diskret videokarta","TPM 2.0","UEFI和Secure Boot支持","64 GB disk"],"a":0,"e":"需要兼容DirectX 12的显示适配器；也可以是处理器内置的显卡。"},
-   {"q":"EFI系统分区采用哪种文件系统？","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"UEFI mikrodasturi FAT oilasidagi bo‘limni o‘qiydi; ESP odatda FAT32."},
-   {"q":"系统文件损坏时，sfc没有解决问题。下一步是什么？","o":["DISM /Online /Cleanup-Image /RestoreHealth，然后再次运行sfc","Diskni formatlash","BIOS’ni tiklash","Antivirusni o‘chirish"],"a":0,"e":"DISM修复组件存储，之后sfc就能使用正确的副本。"},
-   {"q":"在哪里可以看到计算机是以哪种模式安装的（UEFI/Legacy）？","o":["msinfo32 → BIOS Mode","winver","Kalkulyator","cleanmgr"],"a":0,"e":"系统信息窗口中有“BIOS Mode”和“Secure Boot State”两行。"},
-   {"q":"在教学机房的计算机上，建议给学生使用哪种账户类型？","o":["Standart foydalanuvchi","Administrator","已禁用Guest账户的管理员","Parolsiz administrator"],"a":0,"e":"标准账户不允许更改系统设置。"},
-   {"q":"Windows安全更新通常多久发布一次？","o":["Har oy","Har 5 yilda","只随新版本发布","Hech qachon"],"a":0,"e":"每月一次（通常在第二个星期二），紧急情况下会临时发布。"},
-   {"q":"安装新驱动后开始蓝屏。最合理的第一步是什么？","o":["回滚驱动或还原到还原点","重新安装 Windows","Diskni almashtirish","Monitorni almashtirish"],"a":0,"e":"问题明显是在一次更改之后开始的——我们撤销这次更改。"}]
+  [{"q":"操作系统的哪一部分在程序之间分配处理器时间？","o":["内核（kernel）","外壳程序（shell）","驱动程序","文件系统"],"a":0,"e":"进程调度是内核的主要任务。"},
+   {"q":"在UEFI系统上出现了“The selected disk has an MBR partition table”错误。数据不需要保留。最简单的解决办法是？","o":["删除分区，安装到未分配空间","增加 RAM","格式化 U 盘","关闭TPM"],"a":0,"e":"Setup会在未分配空间上自行创建GPT分区表和所需的分区。"},
+   {"q":"在Legacy BIOS + MBR方案下（512字节扇区），3 TB磁盘能使用多少？","o":["约 2 TiB","全部","1 TB","64 GB"],"a":0,"e":"由于采用32位扇区地址，MBR被限制在约2 TiB。"},
+   {"q":"下列哪一项不是Windows 11的强制要求？","o":["独立显卡","TPM 2.0","UEFI和Secure Boot支持","64 GB disk"],"a":0,"e":"需要兼容DirectX 12的显示适配器；也可以是处理器内置的显卡。"},
+   {"q":"EFI系统分区采用哪种文件系统？","o":["FAT32","NTFS","ext4","exFAT"],"a":0,"e":"UEFI固件读取FAT系列分区；ESP通常为FAT32。"},
+   {"q":"系统文件损坏时，sfc没有解决问题。下一步是什么？","o":["DISM /Online /Cleanup-Image /RestoreHealth，然后再次运行sfc","格式化磁盘","恢复BIOS","关闭杀毒软件"],"a":0,"e":"DISM修复组件存储，之后sfc就能使用正确的副本。"},
+   {"q":"在哪里可以看到计算机是以哪种模式安装的（UEFI/Legacy）？","o":["msinfo32 → BIOS Mode","winver","计算器","cleanmgr"],"a":0,"e":"系统信息窗口中有“BIOS Mode”和“Secure Boot State”两行。"},
+   {"q":"在教学机房的计算机上，建议给学生使用哪种账户类型？","o":["标准用户","管理员","已禁用Guest账户的管理员","无密码的管理员账户"],"a":0,"e":"标准账户不允许更改系统设置。"},
+   {"q":"Windows安全更新通常多久发布一次？","o":["每月","每5年","只随新版本发布","从不"],"a":0,"e":"每月一次（通常在第二个星期二），紧急情况下会临时发布。"},
+   {"q":"安装新驱动后开始蓝屏。最合理的第一步是什么？","o":["回滚驱动或还原到还原点","重新安装 Windows","更换硬盘","更换显示器"],"a":0,"e":"问题明显是在一次更改之后开始的——我们撤销这次更改。"}]
   </script></div>
 </section>
 
@@ -1247,7 +1247,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1261,7 +1261,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1270,7 +1270,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1393,7 +1393,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

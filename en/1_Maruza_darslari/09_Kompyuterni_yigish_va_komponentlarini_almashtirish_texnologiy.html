@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Konfiguratsiya","d":"The set of components that make up a computer and their parameters: processor, motherboard, memory, drives, graphics card, power supply, case, cooling."},
-   {"t":"Moslik (compatibility)","d":"The ability of components to work together with each other physically, electrically and in software."},
-   {"t":"Soket (socket)","d":"The processor socket on the motherboard: AM5, LGA1700, LGA1851 and others. The processor and the board must have the same socket."},
-   {"t":"Form-faktor","d":"Ona plata, korpus yoki quvvat manbaining standart o‘lcham va mahkamlash nuqtalari: ATX, micro-ATX, Mini-ITX; SFX blok."},
+   {"t":"Configuration","d":"The set of components that make up a computer and their parameters: processor, motherboard, memory, drives, graphics card, power supply, case, cooling."},
+   {"t":"Compatibility","d":"The ability of components to work together with each other physically, electrically and in software."},
+   {"t":"Socket","d":"The processor socket on the motherboard: AM5, LGA1700, LGA1851 and others. The processor and the board must have the same socket."},
+   {"t":"Form factor","d":"Standard dimensions and mounting points of a motherboard, case or power supply: ATX, micro-ATX, Mini-ITX; SFX unit."},
    {"t":"QVL (Qualified Vendor List)","d":"The list of memory modules and other devices tested by the motherboard manufacturer."},
    {"t":"ESD (electrostatic discharge)","d":"Electrostatic discharge: static charge built up on the body \"jumping\" to a component. Even a discharge a person cannot feel can damage a chip."},
    {"t":"Thermal paste","d":"A substance that fills the microscopic gaps between the processor lid and the cooler base and improves heat transfer."},
-   {"t":"Standoffs","d":"Ona platani korpusdan ko‘tarib turuvchi metall tirgaklar; plata korpusga tegib qisqa tutashmasligi uchun kerak."},
+   {"t":"Standoffs","d":"Metal standoffs that lift the motherboard off the case; needed so the board does not touch the case and short-circuit."},
    {"t":"POST (Power-On Self-Test)","d":"The self-test BIOS/UEFI performs at power-on: processor, memory, graphics card and so on."},
-   {"t":"XMP / EXPO","d":"Xotira modulining zavod tomonidan sinalgan yuqori chastota va kechikish profillari; BIOS da yoqilmasa, xotira odatda sekinroq standart rejimda ishlaydi."}
+   {"t":"XMP / EXPO","d":"Factory-tested high frequency and timing profiles of a memory module; if not enabled in BIOS, memory usually runs in a slower standard mode."}
   ]
   </script></div>
 </section>
@@ -758,27 +758,27 @@ code{color:var(--accent)}
     function go(){
       var c=CPU[v('m09-cpu')], m=MB[v('m09-mb')], r=RAM[v('m09-ram')], g=GPU[v('m09-gpu')], k=CASE[v('m09-case')], p=PSU[v('m09-psu')], o=CO[v('m09-cool')], L=[], bad=0, warn=0;
       function add(cls,t){L.push('<div class="'+cls+'">'+t+'</div>'); if(cls==='no')bad++; if(cls==='wr')warn++;}
-      if(c.s===m.s) add('ok','✓ Socket: processor and board — '+c.s+'. (Plataning CPU Support List va BIOS versiyasini baribir tekshiring.)'); else add('no','✕ Socket mismatch: processor '+c.s+', plata '+m.s+'. Protsessor jismonan o‘rnatilmaydi.');
-      if(r.m===m.m) add('ok','✓ Xotira turi: '+r.m+'.'); else add('no','✕ Memory type mismatch: the board supports '+m.m+', the module is '+r.m+'. O‘yiq boshqa joyda — modul slotga kirmaydi.');
-      if(r.n===1) add('wr',':ik-ogoh: Bitta modul — xotira bir kanalli rejimda ishlaydi; ikki modul (to‘plam) o‘tkazish qobiliyatini oshiradi, ayniqsa integrallashgan grafikada.');
-      if(k.mb.indexOf(m.f)>=0) add('ok','✓ Form-faktor: '+FN[m.f]+' board fits the case.'); else add('no','✕ '+FN[m.f]+' board does not fit this case.');
-      if(g.l){ if(g.l<=k.g) add('ok','✓ Videokarta uzunligi '+g.l+' mm ≤ case limit '+k.g+' mm.'); else add('no','✕ Videokarta '+g.l+' mm, the case accepts only up to '+k.g+' mm.'); }
+      if(c.s===m.s) add('ok','✓ Socket: processor and board — '+c.s+'. (Still check the board\'s CPU Support List and BIOS version.)'); else add('no','✕ Socket mismatch: processor '+c.s+', board '+m.s+'. The processor cannot be physically installed.');
+      if(r.m===m.m) add('ok','✓ Memory type: '+r.m+'.'); else add('no','✕ Memory type mismatch: the board supports '+m.m+', the module is '+r.m+'. The notch is in a different place — the module will not go into the slot.');
+      if(r.n===1) add('wr',':ik-ogoh: One module means memory runs in single-channel mode; two modules (a kit) raise bandwidth, especially with integrated graphics.');
+      if(k.mb.indexOf(m.f)>=0) add('ok','✓ Form factor: '+FN[m.f]+' board fits the case.'); else add('no','✕ '+FN[m.f]+' board does not fit this case.');
+      if(g.l){ if(g.l<=k.g) add('ok','✓ Graphics card length '+g.l+' mm ≤ case limit '+k.g+' mm.'); else add('no','✕ Graphics card '+g.l+' mm, the case accepts only up to '+k.g+' mm.'); }
       if(!g.l&&!c.ig) add('no','✕ The processor has no graphics core and no graphics card is selected — there will be no image on the monitor.');
       if(!g.l&&c.ig) add('ok','✓ The image comes from the integrated graphics — plug the monitor into the motherboard port.');
-      if(k.p.indexOf(p.f)>=0) add('ok','✓ Blok form-faktori ('+p.f.toUpperCase()+') korpusga mos.'); else add('no','✕ The case accepts only an SFX unit, the selected one is ATX.');
-      if(p.f==='sfx'&&k.p.indexOf('atx')>=0) add('wr',':ik-ogoh: SFX blok ATX korpusga maxsus o‘tkazgich (bracket) bilan o‘rnatiladi — u to‘plamda bormi, tekshiring.');
+      if(k.p.indexOf(p.f)>=0) add('ok','✓ PSU form factor ('+p.f.toUpperCase()+') fits the case.'); else add('no','✕ The case accepts only an SFX unit, the selected one is ATX.');
+      if(p.f==='sfx'&&k.p.indexOf('atx')>=0) add('wr',':ik-ogoh: An SFX unit is mounted in an ATX case with a special bracket — check that it is included.');
       var load=c.t+g.w+90, need=load/0.65;
-      if(p.w>=need) add('ok','✓ Power: under load ~'+Math.round(load)+' W, blok '+p.w+' W (yuklama ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Quvvat: ~'+Math.round(load)+' W ga '+p.w+' W — it works, but the headroom is small ('+Math.round(load/p.w*100)+'%). A bigger unit is preferable.'); else add('no','✕ Quvvat yetmaydi: ~'+Math.round(load)+' W ga '+p.w+' W.');
-      if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ The unit has the graphics card power connectors.'); else if(g.c==='hp') add('wr',':ik-ogoh: Videokarta 12V-2x6 talab qiladi, blokda yo‘q — faqat karta bilan kelgan adapter orqali, yetarli sondagi alohida PCIe kabellar bilan. Yangi ATX 3.x blok afzal.'); else add('no','✕ The graphics card requires 2 PCIe 8-pin connectors, the unit has only one.'); }
-      if(o.s.indexOf(c.s)>=0) add('ok','✓ The cooler supports the socket.'); else add('no','✕ Kuler '+c.s+' socket is not supported (no mounting kit).');
-      if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' mm radiator fits the case.'); else add('no','✕ Korpusda '+o.r+' mm radiator.'); }
-      else { if(o.h<=k.k) add('ok','✓ Kuler balandligi '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Kuler '+o.h+' mm, the case accepts only up to '+k.k+' mm — the side panel will not close.'); }
-      if(o.t>=c.t) add('ok','✓ Sovutish quvvati (~'+o.t+' W) protsessor issiqligiga ('+c.t+' W) yetadi.'); else add('wr',':ik-ogoh: Kuler (~'+o.t+' W) '+c.t+' W processor — too much for it: under load it overheats and the frequency drops (throttling).');
+      if(p.w>=need) add('ok','✓ Power: under load ~'+Math.round(load)+' W, PSU '+p.w+' W (load ~'+Math.round(load/p.w*100)+'%).'); else if(p.w>=load*1.15) add('wr',':ik-ogoh: Power: ~'+Math.round(load)+' W ga '+p.w+' W — it works, but the headroom is small ('+Math.round(load/p.w*100)+'%). A bigger unit is preferable.'); else add('no','✕ Not enough power: ~'+Math.round(load)+' W ga '+p.w+' W.');
+      if(g.c){ if(p.c.indexOf(g.c)>=0) add('ok','✓ The unit has the graphics card power connectors.'); else if(g.c==='hp') add('wr',':ik-ogoh: The graphics card needs 12V-2x6, which the unit lacks — use only the adapter supplied with the card, with enough separate PCIe cables. A new ATX 3.x unit is preferable.'); else add('no','✕ The graphics card requires 2 PCIe 8-pin connectors, the unit has only one.'); }
+      if(o.s.indexOf(c.s)>=0) add('ok','✓ The cooler supports the socket.'); else add('no','✕ Cooler '+c.s+' socket is not supported (no mounting kit).');
+      if(o.r){ if(k.r>=o.r) add('ok','✓ '+o.r+' mm radiator fits the case.'); else add('no','✕ In the case '+o.r+' mm radiator.'); }
+      else { if(o.h<=k.k) add('ok','✓ Cooler height '+o.h+' mm ≤ '+k.k+' mm.'); else add('no','✕ Cooler '+o.h+' mm, the case accepts only up to '+k.k+' mm — the side panel will not close.'); }
+      if(o.t>=c.t) add('ok','✓ Cooling capacity (~'+o.t+' W) for the processor heat ('+c.t+' W) is enough.'); else add('wr',':ik-ogoh: Cooler (~'+o.t+' W) '+c.t+' W processor — too much for it: under load it overheats and the frequency drops (throttling).');
       w.querySelector('.m09-l').innerHTML=L.join('');
       var s=w.querySelector('.m09-sum');
       if(bad){s.style.background='rgba(251,113,133,.12)';s.innerHTML=':ik-xato: '+bad+' serious incompatibilities — this configuration will not assemble or will not work.';}
-      else if(warn){s.style.background='rgba(250,204,21,.12)';s.innerHTML=':ik-ogoh: Yig‘iladi va ishlaydi, lekin '+warn+' warnings.';}
-      else {s.style.background='rgba(74,222,128,.12)';s.innerHTML=':ik-ok: Konfiguratsiya mos — yig‘ishga tayyor!';}
+      else if(warn){s.style.background='rgba(250,204,21,.12)';s.innerHTML=':ik-ogoh: It can be assembled and will work, but '+warn+' warnings.';}
+      else {s.style.background='rgba(74,222,128,.12)';s.innerHTML=':ik-ok: The configuration is compatible — ready to assemble!';}
     }
     w.querySelectorAll('select').forEach(function(x){x.addEventListener('change',go);});
     w.querySelector('.m09-go').addEventListener('click',go);
@@ -852,28 +852,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-asm'); if(!w) return;
     var E=[{t:'The computer plug is pulled from the outlet',ok:1},{t:'The antistatic wrist strap is connected to an unpainted metal part of the case',ok:1},{t:'Working on a carpet in a wool sweater — comfortable and warm',ok:0},{t:'Components stay in antistatic bags, cards are held by the edge',ok:1},{t:'Touching the processor contacts with a finger to check they are clean',ok:0},{t:'Vacuuming the motherboard with an ordinary vacuum cleaner to remove dust',ok:0}];
-    var S=[{t:'ESD protection and preparing the workplace',g:1},{t:'Installing the processor in the socket (outside the case)',g:2},{t:'Installing the RAM modules in slots A2/B2',g:3},{t:'M.2 SSD ni o‘rnatish',g:3},{t:'Installing the thermal paste and the processor cooler',g:4},{t:'Placing the standoffs, I/O shield and power supply in the case',g:5},{t:'Fixing the motherboard in the case',g:6},{t:'Connecting the 24-pin, EPS12V and front panel cables',g:7},{t:'Installing and connecting the SATA drives',g:7},{t:'Installing the graphics card and connecting the PCIe power',g:8},{t:'Tidying the cables and final inspection',g:9},{t:'First power-on: POST and BIOS check',g:10}];
+    var S=[{t:'ESD protection and preparing the workplace',g:1},{t:'Installing the processor in the socket (outside the case)',g:2},{t:'Installing the RAM modules in slots A2/B2',g:3},{t:'Installing the M.2 SSD',g:3},{t:'Installing the thermal paste and the processor cooler',g:4},{t:'Placing the standoffs, I/O shield and power supply in the case',g:5},{t:'Fixing the motherboard in the case',g:6},{t:'Connecting the 24-pin, EPS12V and front panel cables',g:7},{t:'Installing and connecting the SATA drives',g:7},{t:'Installing the graphics card and connecting the PCIe power',g:8},{t:'Tidying the cables and final inspection',g:9},{t:'First power-on: POST and BIOS check',g:10}];
     var es=w.querySelector('.m09-esd'), pool=w.querySelector('.m09-pool'), seq=w.querySelector('.m09-seq'), so=w.querySelector('.m09-so'), eo=w.querySelector('.m09-eo'), chosen=[];
     es.innerHTML=E.map(function(e,i){return '<label><input type="checkbox" data-i="'+i+'"> <span>'+e.t+'</span></label>';}).join('');
     w.querySelector('.m09-start').addEventListener('click',function(){
       var wrong=0;
       es.querySelectorAll('label').forEach(function(l,i){var c=l.querySelector('input').checked;l.className=(c===!!E[i].ok)?'ok':'no';if(c!==!!E[i].ok)wrong++;});
       if(wrong){eo.innerHTML=':ik-xato: '+wrong+' marks are wrong. A carpet and wool clothing accumulate static charge, touching the processor contacts contaminates them and carries an ESD risk, and the nozzle of a vacuum cleaner can also generate static charge. Fix the red rows.';w.className='card';}
-      else {eo.innerHTML=':ik-ok: Ish joyi xavfsiz. Yig‘ishni boshlashingiz mumkin!';w.className='card go';}
+      else {eo.innerHTML=':ik-ok: The workplace is safe. You can start assembling!';w.className='card go';}
     });
     function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
     var order=shuffle(S.map(function(_,i){return i;}));
     function draw(){
       pool.innerHTML=order.filter(function(i){return chosen.indexOf(i)<0;}).map(function(i){return '<button type="button" class="m09-ch" data-i="'+i+'">'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">All steps are selected.</span>';
-      seq.innerHTML=chosen.map(function(i,k){return '<button type="button" class="m09-ch" data-i="'+i+'"><b>'+(k+1)+'.</b>'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Bo‘sh</span>';
+      seq.innerHTML=chosen.map(function(i,k){return '<button type="button" class="m09-ch" data-i="'+i+'"><b>'+(k+1)+'.</b>'+S[i].t+'</button>';}).join('')||'<span style="color:var(--muted);font-size:.85rem">Empty</span>';
       pool.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){chosen.push(+b.getAttribute('data-i'));draw();});});
       seq.querySelectorAll('.m09-ch').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');chosen.splice(chosen.indexOf(i),1);draw();});});
     }
     w.querySelector('.m09-chk').addEventListener('click',function(){
-      if(chosen.length<S.length){so.innerHTML=':ik-ogoh: Avval barcha '+S.length+' steps in order ('+chosen.length+' ta tanlandi).';return;}
+      if(chosen.length<S.length){so.innerHTML=':ik-ogoh: First, all '+S.length+' steps in order ('+chosen.length+' selected).';return;}
       var err=0, mx=0, items=seq.querySelectorAll('.m09-ch');
       chosen.forEach(function(i,k){var g=S[i].g, ok=g>=mx; if(ok) mx=g; else err++; items[k].className='m09-ch '+(ok?'ok':'no');});
-      so.innerHTML=err?':ik-xato: '+err+' steps are out of place (red). Think: before this step, was something done that gets in its way or makes it impossible? For example, once the graphics card is installed, it becomes hard to reach the 24-pin and EPS cables.':':ik-tabrik: Ajoyib! Ketma-ketlik to‘g‘ri — kompyuter birinchi urinishda yoqiladi.';
+      so.innerHTML=err?':ik-xato: '+err+' steps are out of place (red). Think: before this step, was something done that gets in its way or makes it impossible? For example, once the graphics card is installed, it becomes hard to reach the 24-pin and EPS cables.':':ik-tabrik: Excellent! The order is correct — the computer powers on at the first attempt.';
     });
     w.querySelector('.m09-rs').addEventListener('click',function(){chosen=[];order=shuffle(order);so.textContent='Click the steps.';draw();});
     draw();
@@ -892,10 +892,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Quick check: Topic 9.2"><script type="application/json">
-  [{"s":"The processor must be pressed into the socket with force.","a":false,"e":"Protsessor belgi bo‘yicha erkin tushadi; kuch — pin yoki kontaktlarni bukadi."},
+  [{"s":"The processor must be pressed into the socket with force.","a":false,"e":"The processor drops in freely when aligned with the marks; force bends pins or contacts."},
    {"s":"Not removing the protective film on the cooler base makes the processor overheat.","a":true,"e":"The film blocks heat transfer — a classic beginner's mistake."},
    {"s":"If an extra standoff is left under the board, a short circuit can occur.","a":true,"e":"Metal touches the conductors under the board."},
-   {"s":"If you connect the PWR_SW connector backwards, the computer will not start.","a":false,"e":"Tugma qutbsiz; teskari ulanish faqat LED larga ta’sir qiladi."}]
+   {"s":"If you connect the PWR_SW connector backwards, the computer will not start.","a":false,"e":"The button has no polarity; reversed connection affects only the LEDs."}]
   </script></div>
 </section>
 
@@ -918,9 +918,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Warranty and documentation</span><p>Before replacing: check the warranty seals and terms (on laptops and branded computers, opening may void the warranty). The serial number of the old part and the model and date of the new part are written in the <b>service log</b>. Keep a removed processor's contacts in its protective cap or package.</p></div>
 
   <div class="w-trials" data-title="Predict: what happens after replacement?"><script type="application/json">
-  [{"t":"New processor, old BIOS","task":"<p>A student put a newer-generation processor for the same socket into his old board. The BIOS was not updated.</p>","predict":{"q":"The most probable result?","o":["Everything works as usual","It does not pass POST — no image, the Debug LED stops at \"CPU\"","Protsessor kuyadi","Only the sound is missing"],"a":1},"result":"The old processor was put back, the BIOS updated, and then the new processor worked. Some boards have a button to update the BIOS without a processor (BIOS Flashback).","why":"The BIOS must know the microcode to start the new processor. The same socket is not yet full compatibility."},
+  [{"t":"New processor, old BIOS","task":"<p>A student put a newer-generation processor for the same socket into his old board. The BIOS was not updated.</p>","predict":{"q":"The most probable result?","o":["Everything works as usual","It does not pass POST — no image, the Debug LED stops at \"CPU\"","The processor burns out","Only the sound is missing"],"a":1},"result":"The old processor was put back, the BIOS updated, and then the new processor worked. Some boards have a button to update the BIOS without a processor (BIOS Flashback).","why":"The BIOS must know the microcode to start the new processor. The same socket is not yet full compatibility."},
    {"t":"Different memory modules","task":"<p>An 8 GB DDR4-2666 module from another manufacturer was added to an 8 GB DDR4-3200.</p>","predict":{"q":"How does the system work?","o":["Both at 3200","Usually both adapt to the slower module (2666 or lower)","The computer does not turn on at all","Only the new module works"],"a":1},"result":"16 GB, 2666 MT/s. Sometimes mixed modules cause instability — checking with MemTest86 is a must.","why":"All modules must run at one common frequency and latency — they adapt to the slowest one."},
-   {"t":"Videokarta almashtirildi","task":"<p>The old graphics card was replaced by a new one, and the old drivers were not removed. There is an image in Windows, but games close with errors.</p>","predict":{"q":"Birinchi qadam?","o":["Videokartani qaytarish","Remove the old drivers completely and do a clean installation of the new one","Blokni almashtirish","Reinstall Windows"],"a":1},"result":"After a clean driver installation, the games ran stably.","why":"Remnants of the old driver can conflict with the new card — especially when the manufacturer changes."}]
+   {"t":"The graphics card was replaced","task":"<p>The old graphics card was replaced by a new one, and the old drivers were not removed. There is an image in Windows, but games close with errors.</p>","predict":{"q":"First step?","o":["Returning the graphics card","Remove the old drivers completely and do a clean installation of the new one","Replacing the unit","Reinstall Windows"],"a":1},"result":"After a clean driver installation, the games ran stably.","why":"Remnants of the old driver can conflict with the new card — especially when the manufacturer changes."}]
   </script></div>
 </section>
 
@@ -1001,7 +1001,7 @@ code{color:var(--accent)}
   [{"s":"A DDR4 module cannot be put into a DDR5 slot.","a":true,"e":"The notch (key) is in a different place."},
    {"s":"It is easier to install the processor and memory after the motherboard is in the case.","a":false,"e":"It is easier and safer on the table, outside the case."},
    {"s":"RAM can be replaced while the computer is running.","a":false,"e":"RAM is replaced cold only."},
-   {"s":"It can be normal for a new system with DDR5 to wait longer on first power-on before showing an image.","a":true,"e":"Xotira treningi."},
+   {"s":"It can be normal for a new system with DDR5 to wait longer on first power-on before showing an image.","a":true,"e":"Memory training."},
    {"s":"Before installing a new graphics card, you must check the power supply wattage and connectors.","a":true,"e":"Otherwise it may shut off under load or the card may not work at all."}]
   </script></div>
 </section>
@@ -1010,14 +1010,14 @@ code{color:var(--accent)}
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
   [{"q":"The first condition for processor and motherboard compatibility?","o":["The sockets are the same (and the BIOS supports the processor)","The same color","The same manufacturer","The same price"],"a":0,"e":"Socket + CPU Support List + BIOS version."},
-   {"q":"Into which case can an ATX motherboard not be installed?","o":["Mini-ITX korpus","ATX Mid-tower","Full-tower","A case that supports E-ATX"],"a":0,"e":"A Mini-ITX case is only for 170 × 170 mm boards."},
-   {"q":"The main means of protection against ESD?","o":["An antistatic wrist strap connected to a metal part of the case","Rezina qo‘lqop","Jun gilam","Magnitli otvyortka"],"a":0,"e":"It equalizes the potentials of the body and the case."},
-   {"q":"In which slots is it usually recommended to install two RAM modules on a four-slot board?","o":["A2 and B2 (per the manual)","A1 va A2","Istalgan ikkitasiga","B1 va B2"],"a":0,"e":"For dual-channel mode — the pair shown in the manual."},
+   {"q":"Into which case can an ATX motherboard not be installed?","o":["Mini-ITX case","ATX Mid-tower","Full-tower","A case that supports E-ATX"],"a":0,"e":"A Mini-ITX case is only for 170 × 170 mm boards."},
+   {"q":"The main means of protection against ESD?","o":["An antistatic wrist strap connected to a metal part of the case","Rubber gloves","Wool carpet","Magnetic screwdriver"],"a":0,"e":"It equalizes the potentials of the body and the case."},
+   {"q":"In which slots is it usually recommended to install two RAM modules on a four-slot board?","o":["A2 and B2 (per the manual)","A1 and A2","Into any two","B1 and B2"],"a":0,"e":"For dual-channel mode — the pair shown in the manual."},
    {"q":"The most common mistake when installing a cooler?","o":["Not removing the protective film on the cooler base","Tightening the screws diagonally","Plugging the fan into CPU_FAN","Applying less thermal paste"],"a":0,"e":"The film blocks heat transfer."},
    {"q":"On which front panel connector does polarity (+/−) matter?","o":["PLED (power light)","PWR_SW","RESET_SW","It does not matter on any of them"],"a":0,"e":"An LED is a diode, current flows in only one direction."},
-   {"q":"On the Debug LED the \"CPU\" light stays on. What do you check first?","o":["The EPS12V cable and the processor installation","Monitor kabeli","Klaviatura","Wi-Fi antennasi"],"a":0,"e":"Processor power or installation."},
+   {"q":"On the Debug LED the \"CPU\" light stays on. What do you check first?","o":["The EPS12V cable and the processor installation","Monitor cable","Keyboard","Wi-Fi antenna"],"a":0,"e":"Processor power or installation."},
    {"q":"Which component can be replaced while the system is running?","o":["A USB external drive","RAM","Video card","Processor"],"a":0,"e":"USB supports hot plugging."},
-   {"q":"What is often done before using a newer-generation processor on an old board?","o":["BIOS yangilanadi","Windows is reinstalled","RAM almashtiriladi","Blok almashtiriladi"],"a":0,"e":"The BIOS must know the processor microcode."},
+   {"q":"What is often done before using a newer-generation processor on an old board?","o":["The BIOS gets updated","Windows is reinstalled","The RAM is replaced","The unit is replaced"],"a":0,"e":"The BIOS must know the processor microcode."},
    {"q":"After a computer is assembled, which pair is suitable for checking stability?","o":["OCCT (stress) and MemTest86 (memory)","Word and Excel","Paint and Notepad","A browser and a player"],"a":0,"e":"Stability under load and memory errors."}]
   </script></div>
 </section>
@@ -1268,7 +1268,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1391,7 +1391,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

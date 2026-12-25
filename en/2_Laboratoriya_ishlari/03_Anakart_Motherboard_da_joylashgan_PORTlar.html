@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"Port","d":"The port to which the external device cable connects. Rear I/O ports on the motherboard's back panel are visible from the rear of the case."},
-   {"t":"Header (internal connector)","d":"A set of pins on the surface of the plate: this is where the front panel of the hull, fans, lighting and other internal devices connect."},
-   {"t":"USB 3.2 Gen 1 / Gen 2 / Gen 2x2","d":"USB tezlik avlodlari: 5, 10 va 20 Gbit/s. USB 2.0 — 480 Mbit/s. USB4 — 40 Gbit/s gacha (yangi versiyalari undan ham yuqori)."},
-   {"t":"USB-C","d":"Simmetrik (ikki tomondan ham kiradigan) ulagich shakli. Shakl tezlikni bildirmaydi: USB-C ortida USB 2.0 ham, USB4 ham bo‘lishi mumkin."},
-   {"t":"HDMI and DisplayPort","d":"Digital video (and audio) interfaces. The motherboard's video output only works if the graphics are integrated into the processor."},
-   {"t":"RJ-45","d":"Simli Ethernet tarmoq porti. Yonidagi indikatorlar ulanish va faollikni ko‘rsatadi; tezligi 1, 2.5 yoki 10 Gbit/s bo‘lishi mumkin."},
-   {"t":"S/PDIF (optik)","d":"Digital audio output: transmits sound through light to an amplifier or a soundbar."},
-   {"t":"F_PANEL (JFP1)","d":"Front panel header: Power and Reset buttons, power and disk indicator wires are connected."},
-   {"t":"PWM science (4th pin)","d":"Fan connector: 12 V, GND, speed signal (touch) and PWM control. 3-pin fan is also connected speed is controlled by voltage."},
-   {"t":"RGB and ARGB","d":"Lighting headers: 4-pin 12 V RGB (the entire tape is one color) and 3-pin 5 V ARGB (each LED separately)."}
+   {"t":"Port","d":"A socket for an external device cable. Ports on the motherboard's rear I/O panel are visible at the back of the case."},
+   {"t":"Header (internal connector)","d":"A set of pins on the board surface: the case front panel, fans, lighting and other internal devices connect here."},
+   {"t":"USB 3.2 Gen 1 / Gen 2 / Gen 2x2","d":"USB speed generations: 5, 10 and 20 Gbit/s. USB 2.0 is 480 Mbit/s. USB4 is up to 40 Gbit/s (newer versions even higher)."},
+   {"t":"USB-C","d":"A symmetrical (fits either way) connector shape. The shape does not indicate speed: behind a USB-C there may be USB 2.0 or USB4."},
+   {"t":"HDMI and DisplayPort","d":"Digital video (and audio) interfaces. The video outputs on a motherboard work only if the processor has integrated graphics."},
+   {"t":"RJ-45","d":"A wired Ethernet network port. The indicators beside it show the link and activity; speed may be 1, 2.5 or 10 Gbit/s."},
+   {"t":"S/PDIF (optical)","d":"A digital audio output: sends sound by light to an amplifier or soundbar. When unused it is covered by a small cap."},
+   {"t":"F_PANEL (JFP1)","d":"Front panel header: the wires of the Power and Reset buttons and the power and drive indicators connect here."},
+   {"t":"PWM fan (4-pin)","d":"Fan connector: 12 V, GND, speed signal (tach) and PWM control. A 3-pin fan can also be connected — its speed is controlled by voltage."},
+   {"t":"RGB and ARGB","d":"Lighting headers: 4-pin 12 V RGB (the whole strip one colour) and 3-pin 5 V ARGB (each LED separately). Swapping them can burn out the device."}
   ]
   </script></div>
 </section>
@@ -725,10 +725,10 @@ code{color:var(--accent)}
     <tr><td><span style="color:#60A5FA">●</span> Blue</td><td>Line In: input from an external source</td><td><span style="color:#9CA3AF">●</span> Grey</td><td>Side speakers (7.1)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If it's a USB-C connector, the port must be 10 Gbit/s or faster.","a":false,"e":"USB-C — faqat shakl. Ba’zi USB-C portlar USB 2.0 tezligida ishlaydi; tezlik qo‘llanma va yozuvdan aniqlanadi."},
-   {"s":"On a computer with a discrete video card installed, the monitor typically connects to the video card port.","a":true,"e":"Ona plata video chiqishlari integratsiyalashgan grafika uchun; ko‘p tizimlarda karta o‘rnatilgach ular o‘chadi yoki ishlatilmaydi."},
-   {"s":"A 3.5 mm slot with a purple color microphone input.","a":true,"e":"PC 99 is color coded as pink Mic In, green Line Out, blue Line In."},
-   {"s":"It is recommended that you connect the PS/2 keyboard to a running computer.","a":false,"e":"PS/2 is not a hot-plug interface: the computer connects open, otherwise it may not recognize the device."}]
+  [{"s":"If there is a USB-C connector, the port is definitely 10 Gbit/s or faster.","a":false,"e":"USB-C is only a shape. Some USB-C ports run at USB 2.0 speed; the speed is found from the manual and the labelling."},
+   {"s":"In a computer with a discrete graphics card, the monitor is usually connected to the card's port.","a":true,"e":"The motherboard video outputs are for integrated graphics; on many systems they are disabled or unused once a card is installed."},
+   {"s":"The pink 3.5 mm jack is the microphone input.","a":true,"e":"PC 99 colour code: pink is Mic In, green Line Out, blue Line In."},
+   {"s":"It is recommended to plug and unplug a PS/2 keyboard while the computer is running.","a":false,"e":"PS/2 is not a hot-plug interface: connect it with the computer off, otherwise the device may not be recognised."}]
   </script></div>
 </section>
 
@@ -840,10 +840,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say what follows from the choice of port"><script type="application/json">
-  [{"t":"HDMI to F processor and motherboard","task":"<p>The computer has an Intel Core i5-12400F and a discrete video card. The client temporarily removes the video card and connects the monitor to the motherboard's HDMI port.</p>","predict":{"q":"Tasvir chiqadimi?","o":["Ha, darhol","No F models do not have an integrated graph","Displays only the BIOS screen","Audio only"],"a":1},"result":"Tasvir yo‘q","why":"Ona plata video portlari protsessordagi grafika yadrosiga ulangan. Intel’ning «F» bilan tugaydigan modellarida u o‘chirilgan; AMD’ning ko‘p AM4 protsessorlarida (G seriyasidan tashqari) umuman yo‘q.","more":"In a system like this, the image is only through discrete video cards."},
-   {"t":"Fast SSD and black port","task":"<p>10 Gbit/s ni qo‘llab-quvvatlaydigan tashqi SSD qora rangli USB-A portga ulandi (qo‘llanma: USB 2.0).</p>","predict":{"q":"Nima bo‘ladi?","o":["Ishlamaydi","Ishlaydi, lekin USB 2.0 tezligida (480 Mbit/s, amalda ~30–40 MB/s)","It runs at 10 Gbit/s","Port kuyadi"],"a":1},"result":"USB 2.0 tezligida ishlaydi","why":"USB backward compatible: the device and port converge fastest in common mode. 480 Mbit/s is actually a few dozen MB/s.","more":"You must connect to a red (Gen 2) or USB-C (10 Gbit/s in the manual) port."},
-   {"t":"5 V ARGB and 12 V header","task":"<p>The 3 pin 5 V ARGB connector of the fan was pressed against a 4 pin 12 V RGB header.</p>","predict":{"q":"Most likely consequence?","o":["Colors are brighter","LEDs may be damaged (burned)","Nothing will happen","Kompyuter tezlashadi"],"a":1},"result":"LED burn hazard","why":"A microchip LED designed for 5 V can fail if given 12 V. The connectors are intentionally switched in different ways.","more":"Plata yozuvi: ARGB / ADD_GEN2 / JRAINBOW — 5 V; RGB / JRGB — 12 V."},
-   {"t":"The microphone is in the blue slot","task":"<p>The student connects the microphone to a blue Line In cell for an online class.</p>","predict":{"q":"Nima bo‘ladi?","o":["The microphone is too loud","Sound too low or not at all (without Line In microphone amplifier)","Karnaylar o‘chadi","The computer restarts"],"a":1},"result":"No or too low volume","why":"Line In yuqori darajali signal uchun; mikrofon esa kuchsiz signal beradi va pushti Mic In dagi kuchaytirgichga muhtoj.","more":"Many audio drivers allow for cell reassignment, but the correct one is pink cell."}]
+  [{"t":"An F processor and the motherboard HDMI","task":"<p>The computer has an Intel Core i5-12400F and a discrete graphics card. The client temporarily removed the card and connected the monitor to the motherboard HDMI port.</p>","predict":{"q":"Does an image appear?","o":["Yes, immediately","No — “F” models have no integrated graphics","Only the BIOS screen appears","Only sound comes out"],"a":1},"result":"No picture","why":"The motherboard video ports connect to the graphics core in the processor. Intel models ending in “F” have it disabled; many AMD AM4 processors (except the G series) have none at all.","more":"In such a system the picture comes only through the discrete card."},
+   {"t":"A fast SSD and a black port","task":"<p>An external SSD supporting 10 Gbit/s was connected to a black USB-A port (manual: USB 2.0).</p>","predict":{"q":"What happens?","o":["Does not work","It works, but at USB 2.0 speed (480 Mbit/s, about 30–40 MB/s in practice)","It works at 10 Gbit/s","The port burns out"],"a":1},"result":"Works at USB 2.0 speed","why":"USB is backward compatible: the device and port agree on the fastest common mode. 480 Mbit/s gives a few tens of MB/s in practice.","more":"Connect it to the red (Gen 2) or USB-C port (10 Gbit/s in the manual)."},
+   {"t":"5 V ARGB and a 12 V header","task":"<p>A fan's 3-pin 5 V ARGB connector was forced to “fit” a 4-pin 12 V RGB header.</p>","predict":{"q":"Most likely consequence?","o":["The colours will be prettier","The LEDs may be damaged (burnt out)","Nothing will happen","The computer gets faster"],"a":1},"result":"Risk of burning the LEDs","why":"If LEDs with chips designed for 5 V are given 12 V, they can fail. The connectors are deliberately keyed differently.","more":"Board labels: ARGB / ADD_GEN2 / JRAINBOW are 5 V; RGB / JRGB are 12 V."},
+   {"t":"Microphone in the blue jack","task":"<p>A student plugged the microphone into the blue (Line In) jack for an online class.</p>","predict":{"q":"What happens?","o":["The microphone is heard very loudly","The sound is very quiet or absent (Line In has no microphone preamp)","The speakers switch off","The computer restarts"],"a":1},"result":"The sound is very quiet or absent","why":"Line In is for high-level signals; a microphone gives a weak signal and needs the amplifier on the pink Mic In.","more":"Many audio drivers allow a jack to be reassigned, but the right one is the pink jack."}]
   </script></div>
 </section>
 
@@ -855,26 +855,26 @@ code{color:var(--accent)}
 
   <h3>Task 3. A port and what it can do</h3>
   <div class="w-match" data-title="Match each port with its maximum speed"><script type="application/json">
-  [["USB 2.0","480 Mbit/s"],["USB 3.2 Gen 1","5 Gbit/s"],["USB 3.2 Gen 2","10 Gbit/s"],["USB 3.2 Gen 2x2 (faqat USB-C)","20 Gbit/s"],["USB4","40 Gbit/s"],["SATA III","6 Gbit/s"]]
+  [["USB 2.0","480 Mbit/s"],["USB 3.2 Gen 1","5 Gbit/s"],["USB 3.2 Gen 2","10 Gbit/s"],["USB 3.2 Gen 2x2 (USB-C only)","20 Gbit/s"],["USB4","40 Gbit/s"],["SATA III","6 Gbit/s"]]
   </script></div>
 
   <h3>Task 4. Audio colour code</h3>
   <div class="w-match" data-title="Jack colour → function"><script type="application/json">
-  [["Yashil","Line Out speaker or headset"],["Pushti","Mic In: microphone"],["Ko‘k","Line In: input from an external source"],["To‘q sariq","Centre speaker / subwoofer"],["Qora","Rear speakers"],["Kulrang","Yon karnaylar"]]
+  [["Green","Line Out — speakers or headphones"],["Pink","Mic In: microphone"],["Blue","Line In: input from an external source"],["Orange","Centre speaker / subwoofer"],["Black","Rear speakers"],["Gray","Side speakers"]]
   </script></div>
 
   <h3>Task 5. Header → what connects to it</h3>
   <div class="w-match" data-title="Match the internal connector with the device"><script type="application/json">
-  [["EPS 8-pin (CPU_PWR) is used","Processor power (from the PSU)"],["CPU_FAN","Ventilator of processor coils"],["USB 3.x header (19-pin)","Blue USB-A ports on the case front panel"],["HD_AUDIO","Front panel headphone and microphone slots"],["F_PANEL","Power/Reset buttons and indicators"],["SATA","2.5′′ SSD or 3.5′′ HDD data cable"],["ARGB (3-pin, 5 V)","Ventilator or tape with directional lighting"]]
+  [["EPS 8-pin (CPU_PWR)","Processor power (from the PSU)"],["CPU_FAN","CPU cooler fan"],["USB 3.x header (19-pin)","Blue USB-A ports on the case front panel"],["HD_AUDIO","Headphone and microphone jacks on the front panel"],["F_PANEL","Power/Reset buttons and indicators"],["SATA","Data cable of a 2.5″ SSD or 3.5″ HDD"],["ARGB (3-pin, 5 V)","Addressable lit fan or strip"]]
   </script></div>
 
   <h3>Task 6. Situational questions</h3>
   <div class="w-quiz" data-title="Which port do you connect to?"><script type="application/json">
-  [{"q":"A 144 Hz gaming monitor and a discrete video card.","o":["Set the video card to a DisplayPort (or compatible HDMI) output","To the HDMI port of the motherboard","To the USB-C port of the motherboard","S/PDIF ga"],"a":0,"e":"DisplayPort supports a wide range of higher frequencies."},
-   {"q":"Klaviatura va sichqoncha (USB 2.0 qurilmalari) uchun eng oqilona port?","o":["Qora USB 2.0 portlar","The fastest USB-C port","S/PDIF","RJ-45"],"a":0,"e":"Leave the fast ports empty for faster devices (SSD, camera)."},
-   {"q":"If you have a Wi-Fi motherboard, the Internet is very slow and the signal is weak, what do you check first?","o":["Whether the antennas are connected to connectors on the back panel","BIOS batareyasini","USB 2.0 portlarni","Audio drayverni"],"a":0,"e":"A Wi-Fi module without an antenna receives a very weak signal."},
-   {"q":"The soundbar connects to an optical cable.","o":["S/PDIF optical output","Pushti audio slot","PS/2","DisplayPort"],"a":0,"e":"Optical S/PDIF is a digital audio output."},
-   {"q":"The blue USB ports on the fuselage front panel don't work, but the black ones do.","o":["USB 3.x header (19-pin) kabeli platadagi header’ga ulanmagan","USB 2.0 drayveri yo‘q","Videokarta nosoz","RAM kam"],"a":0,"e":"The front blue ports are connected to the board by a separate 19-pin cable."}]
+  [{"q":"A 144 Hz gaming monitor and a discrete graphics card. Where is the monitor connected?","o":["To the graphics card's DisplayPort (or suitable HDMI) output","To the motherboard HDMI port","To the motherboard USB-C port","S/PDIF ga"],"a":0,"e":"With a discrete card, the monitor goes to the card's output. DisplayPort widely supports high refresh rates."},
+   {"q":"The most sensible port for a keyboard and mouse (USB 2.0 devices)?","o":["The black USB 2.0 ports","The fastest USB-C port","S/PDIF","RJ-45"],"a":0,"e":"Keep the fast ports free for fast devices (SSD, camera)."},
+   {"q":"On a motherboard with Wi-Fi, the Internet is very slow and the signal weak. What do you check first?","o":["That the antennas are screwed onto the rear panel connectors","The BIOS battery","The USB 2.0 ports","The audio driver"],"a":0,"e":"A Wi-Fi module without an antenna receives a very weak signal."},
+   {"q":"A soundbar connects with an optical cable. Which port?","o":["S/PDIF optical output","The pink audio jack","PS/2","DisplayPort"],"a":0,"e":"Optical S/PDIF is a digital audio output."},
+   {"q":"The blue USB ports on the case front do not work, the black front ones do. Likely cause?","o":["The USB 3.x header (19-pin) cable is not connected to the board header","There is no USB 2.0 driver","The graphics card is faulty","Not enough RAM"],"a":0,"e":"The blue front ports connect to the board with a separate 19-pin cable."}]
   </script></div>
 
   <h3>Task 7. Port passport of a lab computer</h3>
@@ -942,45 +942,45 @@ code{color:var(--accent)}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   var REAR={
-    fb:["The flashback button of the BIOS","It allows you to update the BIOS from a dedicated USB flash drive, and even the processor and RAM (not on all boards)."],
-    cmos:["The Clear CMOS button","Resets BIOS/UEFI to factory settings (e.g., after an unsuccessful overclock)."],
-    ps2:["PS/2 combined port","It's for an old keyboard (purple) or mouse (green)."],
-    usb2:["USB 2.0 (Type-A, qora)","480 Mbit/s for the keyboard, mouse, printer and BIOS flashback."],
-    hdmi:["HDMI chiqishi","Integrated graphics video output (video + audio). is connected to the monitor card if there is a discrete card."],
-    dp:["DisplayPort chiqishi","Integratsiyalashgan grafika uchun; qiyshiq kesilgan burchak, ko‘pincha qulfli kabel."],
-    usb5:["USB 3.2 Gen 1 (Type-A, ko‘k)","5 Gbit/s. It has a flash drive, an external HDD, and a webcam."],
-    usb10:["USB 3.2 Gen 2 (Type-A, qizil)","10 Gbit/s. Compatible with external SSD. Verify with manufacturer-specific color manual"],
-    usbc:["USB-C (USB 3.2 Gen 2x2, 20 Gbit/s — qo‘llanma bo‘yicha)","Fastest for external SSDs. The shape does not indicate speed the manual on this panel says 20 Gbit/s."],
-    usb20c:["USB-C (USB 2.0 tezligida — qo‘llanma bo‘yicha)","On some boards, the USB-C port only provides 480 Mbit/s: for charging your phone or other basic devices."],
-    lan:["RJ-45 (Ethernet, 2.5 Gbit/s)","Wired network. Green and yellow indicators indicate connection/activity."],
-    wifi:["Wi-Fi/Bluetooth antenna connectors are","Tashqi antennalar burab ulanadi; antennasiz signal juda zaif."],
+    fb:["BIOS Flashback button","Lets you update the BIOS from a flash drive in a special USB port, even without a processor or RAM (not on all boards). Only as the manual says!"],
+    cmos:["Clear CMOS button","Returns BIOS/UEFI settings to factory state (for example, after a failed overclock). The computer must be off."],
+    ps2:["PS/2 combo port","For an old keyboard (purple) or mouse (green). Not hot-plug."],
+    usb2:["USB 2.0 (Type-A, black)","480 Mbit/s. For a keyboard, mouse, printer, BIOS Flashback flash drive."],
+    hdmi:["HDMI output","Integrated graphics video output (video + audio). With a discrete card, the monitor connects to the card."],
+    dp:["DisplayPort output","For integrated graphics; one corner is cut off, often a locking cable."],
+    usb5:["USB 3.2 Gen 1 (Type-A, blue)","5 Gbit/s. Flash drive, external HDD, webcam."],
+    usb10:["USB 3.2 Gen 2 (Type-A, red)","10 Gbit/s. Suitable for an external SSD. The colour depends on the maker — confirm with the manual."],
+    usbc:["USB-C (USB 3.2 Gen 2x2, 20 Gbit/s per the manual)","For the fastest external SSDs. The shape does not indicate speed — for this panel the manual states 20 Gbit/s."],
+    usb20c:["USB-C (at USB 2.0 speed per the manual)","On some boards the USB-C port gives only 480 Mbit/s: for charging a phone or simple devices."],
+    lan:["RJ-45 (Ethernet, 2.5 Gbit/s)","Wired network. The green and yellow indicators show link/activity."],
+    wifi:["Wi-Fi/Bluetooth antenna connectors","External antennas screw on; without them the signal is very weak."],
     spdif:["S/PDIF optical output","For a digital audio amplifier or soundbar."],
-    center:["Audio: central / subwoofer (dark yellow)","5.1 va 7.1 tizimlarda."],
-    rear:["Audio: back speakers (black)","5.1 va 7.1 tizimlarda."],
-    linein:["Audio: Line In (blue)","Input from an external source (pleer, mixer)."],
-    side:["Audio: side speakers (color)","7.1 tizimlarda."],
-    lineout:["Audio: Line Out (green)","A basic speaker or headset."],
-    mic:["Audio: Mic In (song)","Mikrofon kirishi."]
+    center:["Audio: center / subwoofer (orange)","In 5.1 and 7.1 systems."],
+    rear:["Audio: rear speakers (black)","In 5.1 and 7.1 systems."],
+    linein:["Audio: Line In (blue)","Input from an external source (player, mixer)."],
+    side:["Audio: side speakers (grey)","In 7.1 systems."],
+    lineout:["Audio: Line Out (green)","Main speakers or headphones."],
+    mic:["Audio: Mic In (pink)","Microphone input."]
   };
   var INT={
-    eps:["EPS 12 V (8-pin, CPU_PWR / ATX12V) and the following","Processor power. The system won't boot if it isn't connected."],
-    cpufan:["CPU_FAN (4-pin PWM) is","The processor is a fan, and the BIOS controls the rotation of this connector."],
-    socket:["Protsessor soketi","LGA (pins on board) or PGA (pins on processor). is the key sign."],
-    dimm:["DIMM slots (RAM) is","Usually 2 or 4. Slots recommended by the manual for two modules (often A2/B2)."],
-    atx24:["24 pin ATS power connector","The motherboard's main power."],
-    usb3h:["USB 3.x header (19-pin, ko‘k)","The case is for the 5 Gbit/s USB-A ports on the front panel."],
-    pcie:["PCIe x16 slot","For a graphics card, the one above is typically a full x16 connected to the CPU."],
-    m2:["M.2 slot","NVMe (yoki SATA) M.2 SSD uchun. Uchida mahkamlash vinti yoki qulf."],
-    pciex1:["PCIe x1 slot","For small expansion boards like Wi-Fi, networking, sound cards."],
-    bat:["Battery with CMOS (CR2032)","The BIOS stores settings and the time. Nominal 3 V"],
-    clr:["CLR_CMOS / JBAT1 jumper is not supported","Short-circuit the two pins and reset BIOS settings. Only on an open computer."],
-    sata:["SATA ports (pin 7)","2.5′′/3.5′′ disks and optical disc bodies for the data cable. L shape key."],
-    sysfan:["SYS_FAN / CHA_FAN (the fourth pin)","It's for the hull fans."],
-    hdaudio:["HD_AUDIO / JAUD1","Front panel audio cables (headphone, microphone) without a single pin key."],
-    argb:["ARGB (3-pin, 5 V)","Directional lighting: 5V, D (data), blank, G. Do not confuse 12 V with RGB!"],
-    rgb:["RGB (4-pin, 12 V)","The usual RGB tape: 12V, G, R, B."],
-    usb2h:["USB 2.0 header (9-pin)","Front panel black USB ports or internal devices (such as AIO cooler, cartridge)."],
-    fpanel:["F_PANEL / JFP1 (front panel) is the","Power and Reset buttons, power and disk indicator wires."]
+    eps:["EPS 12 V (8-pin, CPU_PWR / ATX12V)","Processor power. Without it the system will not start."],
+    cpufan:["CPU_FAN (4-pin PWM)","CPU cooler fan. The BIOS monitors the speed on this connector."],
+    socket:["Processor socket","LGA (pins on the board) or PGA (pins on the processor). The triangle in the corner is the key mark."],
+    dimm:["DIMM slots (RAM)","Usually 2 or 4. For two modules use the slots the manual recommends (often A2/B2)."],
+    atx24:["24-pin ATX power connector","Main motherboard power. The latch must click shut."],
+    usb3h:["USB 3.x header (19-pin, blue)","For the 5 Gbit/s USB-A ports on the case front. The key is the bump in the middle."],
+    pcie:["PCIe x16 slot","For the graphics card. The upper one is usually a full x16 connected to the processor."],
+    m2:["M.2 slot","For an NVMe (or SATA) M.2 SSD. A screw or latch at the end fixes it."],
+    pciex1:["PCIe x1 slot","For small expansion cards such as Wi-Fi, network and sound cards."],
+    bat:["CMOS battery (CR2032)","Keeps BIOS settings and the clock. Nominal 3 V."],
+    clr:["CLR_CMOS / JBAT1 jumper","Short two pins to reset BIOS settings. Only with the computer off."],
+    sata:["SATA ports (7-pin)","For the data cables of 2.5″/3.5″ drives and optical drives. The “L” shape is the key."],
+    sysfan:["SYS_FAN / CHA_FAN (4-pin)","For case fans."],
+    hdaudio:["HD_AUDIO / JAUD1","Cable of the front audio jacks (headphones, microphone). One pin is missing — the key."],
+    argb:["ARGB (3-pin, 5 V)","Addressable lighting: 5V, D (data), empty, G. Do not confuse it with 12 V RGB!"],
+    rgb:["RGB (4-pin, 12 V)","Ordinary RGB strip: 12V, G, R, B."],
+    usb2h:["USB 2.0 header (9-pin)","Black front-panel USB ports or internal devices (for example, an AIO cooler, card reader). One pin is missing — the key."],
+    fpanel:["F_PANEL / JFP1 (front panel)","Wires of the Power and Reset buttons and the power and drive indicators."]
   };
   function finder(rootId, DB, id, label){
     var root=document.getElementById(rootId); if(!root) return;
@@ -988,22 +988,22 @@ code{color:var(--accent)}
     var mode='l', q=[], qi=0, first=true, got=0;
     ts.forEach(function(t){ t.setAttribute('tabindex','0'); t.setAttribute('role','button'); t.setAttribute('aria-label','ulagich'); });
     function clear(){ ts.forEach(function(t){ t.classList.remove('on','ok','no'); }); }
-    function ask(){ if(qi>=q.length){ pr.innerHTML=':ik-kubok: Sinov tugadi: birinchi urinishda '+got+' / '+q.length+'.'; sc.textContent=got+' / '+q.length; score(id,got,q.length,label); return; } first=true; pr.innerHTML='Toping: <b>'+DB[q[qi]][0]+'</b>'; sc.textContent=(qi+1)+' / '+q.length+' · to‘g‘ri: '+got; }
+    function ask(){ if(qi>=q.length){ pr.innerHTML=':ik-kubok: Test complete: on the first attempt '+got+' / '+q.length+'.'; sc.textContent=got+' / '+q.length; score(id,got,q.length,label); return; } first=true; pr.innerHTML='Find: <b>'+DB[q[qi]][0]+'</b>'; sc.textContent=(qi+1)+' / '+q.length+' · correct: '+got; }
     function setMode(m){ mode=m; clear(); [].forEach.call(mb,function(b){ b.classList.toggle('primary',b.dataset.m===m); });
-      if(m==='l'){ pr.textContent='Click on the port and it\'ll give you a name and function.'; sc.textContent=''; info.textContent='No connector selected.'; }
-      else { q=shuffle(Object.keys(DB)); qi=0; got=0; info.textContent='Locate and click. If you click wrongly, the name of the connector that you clicked on will be displayed.'; ask(); } }
+      if(m==='l'){ pr.textContent='Click a port — its name and purpose appear.'; sc.textContent=''; info.textContent='No connector selected.'; }
+      else { q=shuffle(Object.keys(DB)); qi=0; got=0; info.textContent='Find it and click. If you click wrongly, the name of the connector you clicked is shown.'; ask(); } }
     function hit(t){ var k=t.dataset.k;
       if(mode==='l'){ clear(); ts.forEach(function(x){ if(x.dataset.k===k) x.classList.add('on'); }); info.innerHTML='<b>'+DB[k][0]+'</b><br>'+DB[k][1]; return; }
       if(qi>=q.length) return;
-      if(k===q[qi]){ ts.forEach(function(x){ if(x.dataset.k===k){ x.classList.remove('no'); x.classList.add('ok'); } }); if(first) got++; info.innerHTML=':ik-ok: To‘g‘ri — <b>'+DB[k][0]+'</b>. '+DB[k][1]; qi++; setTimeout(function(){ clear(); ask(); },650); }
-      else { first=false; t.classList.add('no'); info.innerHTML=':ik-xato: Bu — <b>'+DB[k][0]+'</b>. Yana urinib ko‘ring.'; setTimeout(function(){ t.classList.remove('no'); },700); }
+      if(k===q[qi]){ ts.forEach(function(x){ if(x.dataset.k===k){ x.classList.remove('no'); x.classList.add('ok'); } }); if(first) got++; info.innerHTML=':ik-ok: Correct — <b>'+DB[k][0]+'</b>. '+DB[k][1]; qi++; setTimeout(function(){ clear(); ask(); },650); }
+      else { first=false; t.classList.add('no'); info.innerHTML=':ik-xato: This is — <b>'+DB[k][0]+'</b>. Try again.'; setTimeout(function(){ t.classList.remove('no'); },700); }
     }
     ts.forEach(function(t){ t.addEventListener('click',function(){ hit(t); }); t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hit(t); } }); });
     [].forEach.call(mb,function(b){ b.addEventListener('click',function(){ setMode(b.dataset.m); }); });
     setMode('l');
   }
-  finder('a03-rear',REAR,'a03-rear','Back panel ports');
-  finder('a03-int',INT,'a03-int','Ichki ulagichlar');
+  finder('a03-rear',REAR,'a03-rear','Rear panel ports');
+  finder('a03-int',INT,'a03-int','Internal connectors');
 
   /* ---------- F_PANEL ---------- */
   var fp=document.getElementById('a03-fp');
@@ -1019,7 +1019,7 @@ code{color:var(--accent)}
       else if(p===9){ c.setAttribute('fill','#57534E'); }
     }
     function paint(){ Object.keys(pinEl).forEach(function(p){ var w=asg[p]; pinEl[p].setAttribute('fill',w?W.filter(function(x){return x.k===w;})[0].c:'#CA8A04'); }); }
-    function pin(p){ if(!cur){ ffb.className='fb a03-ffb show no'; ffb.innerHTML='First, select the wire on the left.'; return; }
+    function pin(p){ if(!cur){ ffb.className='fb a03-ffb show no'; ffb.innerHTML='First choose a wire on the left.'; return; }
       var mine=Object.keys(asg).filter(function(k){return asg[k]===cur;});
       if(asg[p]===cur){ delete asg[p]; } else { if(mine.length>=2) delete asg[mine[0]]; asg[p]=cur; }
       paint(); ffb.className='fb a03-ffb'; }
@@ -1027,23 +1027,23 @@ code{color:var(--accent)}
     fp.querySelector('.a03-fchk').addEventListener('click',function(){
       var ok=0; W.forEach(function(w){ var mine=Object.keys(asg).filter(function(k){return asg[k]===w.k;}).map(Number).sort(); if(mine.length===2&&mine[0]===w.pins[0]&&mine[1]===w.pins[1]) ok++; });
       ffb.className='fb a03-ffb show '+(ok===4?'ok':'no');
-      ffb.innerHTML=ok===4?':ik-ok: Hammasi to‘g‘ri! HDD LED — 1(+)/3(−), POWER LED — 2(+)/4(−), RESET — 5/7, POWER SW — 6/8. 9-pin (+5 V) bo‘sh qoladi, 10-pin — kalit (yo‘q).':':ik-xato: To‘g‘ri ulangan simlar: '+ok+' / 4. Eslatma: LED lar — chap ustunlarda, «+» birinchi pinda; tugmalar — o‘rta ustunlarda (5/7 va 6/8).';
+      ffb.innerHTML=ok===4?':ik-ok: All correct! HDD LED — 1(+)/3(−), POWER LED — 2(+)/4(−), RESET — 5/7, POWER SW — 6/8. Pin 9 (+5 V) stays empty, pin 10 is the key (absent).':':ik-xato: Correctly connected wires: '+ok+' / 4. Note: the LEDs are in the left columns, “+” on the first pin; the buttons are in the middle columns (5/7 and 6/8).';
       score('a03-fp',ok,4,'F_PANEL ulanishi');
     });
     fp.querySelector('.a03-frst').addEventListener('click',function(){ asg={}; paint(); ffb.className='fb a03-ffb'; });
   }
 
   /* ---------- Boss ---------- */
-  var OPTS=["— port tanlang —","Videokarta DisplayPort","HDMI to motherboard","USB 2.0 (qora)","USB 3.2 Gen 1 (ko‘k)","USB 3.2 Gen 2 (qizil)","USB-C 20 Gbit/s","USB-C (USB 2.0)","RJ-45","Audio: yashil","Audio: pushti","Audio: ko‘k","S/PDIF optical"];
+  var OPTS=["— choose a port —","Graphics card DisplayPort","Motherboard HDMI","USB 2.0 (black)","USB 3.2 Gen 1 (blue)","USB 3.2 Gen 2 (red)","USB-C 20 Gbit/s","USB-C (USB 2.0)","RJ-45","Audio: green","Audio: pink","Audio: blue","S/PDIF optical"];
   var DEV=[
-    ["Basic 4K monitor with DisplayPort cable","Videokarta DisplayPort","Monitor to the discrete card output."],
-    ["External NVMe SSD box (USB-C, 20 Gbit/s) is included","USB-C 20 Gbit/s","Fastest port to the fastest device."],
-    ["External SATA SSD to be installed (USB-A, 10 Gbit/s)","USB 3.2 Gen 2 (qizil)","A 10 Gbit/s device to a 10 Gbit/s port."],
-    ["Wired Internet (patch cord from provider)","RJ-45","Wired network RJ-45."],
-    ["The microphone of the studio (3.5 mm)","Audio: pushti","Mic is Mic In."],
-    ["Monitor speakers / headphones (3.5 mm)","Audio: yashil","Line Out green."],
-    ["Soundbar (optical cable)","S/PDIF optical","It's digital optical audio."],
-    ["Simli klaviatura","USB 2.0 (qora)","A slow device doesn't occupy the fast ports."]
+    ["Main 4K monitor (DisplayPort cable)","Graphics card DisplayPort","The monitor goes to the discrete card's output."],
+    ["External NVMe SSD enclosure (USB-C, 20 Gbit/s)","USB-C 20 Gbit/s","The fastest port for the fastest device."],
+    ["External SATA SSD for video editing (USB-A, 10 Gbit/s)","USB 3.2 Gen 2 (red)","A 10 Gbit/s device to a 10 Gbit/s port."],
+    ["Wired Internet (patch cord from the provider)","RJ-45","Wired network — RJ-45."],
+    ["Studio microphone (3.5 mm)","Audio: pink","The microphone goes to Mic In."],
+    ["Monitor speakers / headphones (3.5 mm)","Audio: green","Line Out — green."],
+    ["Soundbar (optical cable)","S/PDIF optical","Digital optical audio."],
+    ["Wired keyboard","USB 2.0 (black)","A slow device does not occupy the fast ports."]
   ];
   var bw=document.getElementById('a03-boss');
   if(bw){
@@ -1051,10 +1051,10 @@ code{color:var(--accent)}
     DEV.forEach(function(d){ var r=el('div','a03-br'); r.appendChild(el('div','',d[0])); var s=el('select'); s.setAttribute('aria-label',d[0]); OPTS.forEach(function(o){ var op=el('option'); op.textContent=o; s.appendChild(op); }); r.appendChild(s); bl.appendChild(r); rows.push([r,s,d]); });
     bw.querySelector('.a03-bchk').addEventListener('click',function(){
       var g=0, used={}, dup=false, msg=[];
-      rows.forEach(function(x){ var v=x[1].value; if(v!==OPTS[0]){ if(used[v]&&v!=="USB 2.0 (qora)") dup=true; used[v]=1; } var ok=v===x[2][1]; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else msg.push(x[2][0]+' → '+x[2][1]+' ('+x[2][2]+')'); });
+      rows.forEach(function(x){ var v=x[1].value; if(v!==OPTS[0]){ if(used[v]&&v!=="USB 2.0 (black)") dup=true; used[v]=1; } var ok=v===x[2][1]; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else msg.push(x[2][0]+' → '+x[2][1]+' ('+x[2][2]+')'); });
       bfb.className='fb a03-bfb show '+(g===DEV.length?'ok':'no');
-      bfb.innerHTML=(g===DEV.length?':ik-kubok: Ideal reja! Har bir qurilma o‘z tezligi va vazifasiga mos portda.':':ik-xato: To‘g‘ri: '+g+' / '+DEV.length+'.<br>'+msg.join('<br>'))+(dup?'<br>:ik-ogoh: Bitta portga ikki qurilma tanlangan — jismonan mumkin emas.':'');
-      score('a03-boss',g,DEV.length,'Boss: ports plan');
+      bfb.innerHTML=(g===DEV.length?':ik-kubok: Perfect plan! Every device is on a port that matches its speed and purpose.':':ik-xato: Correct: '+g+' / '+DEV.length+'.<br>'+msg.join('<br>'))+(dup?'<br>:ik-ogoh: Two devices are assigned to one port — physically impossible.':'');
+      score('a03-boss',g,DEV.length,'Boss: port plan');
     });
   }
 })();
@@ -1064,11 +1064,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"USB 3.2 Gen 1 portining maksimal tezligi?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","20 Gbit/s"],"a":0,"e":"Gen 1 = 5 Gbit/s (eski nomi USB 3.0)."},
-   {"q":"Which internal connector powers the CPU?","o":["EPS 8-pin (CPU_PWR) is used","SATA","HD_AUDIO","F_PANEL"],"a":0,"e":"The EPS 12 V processor is for VRM."},
-   {"q":"In F_PANEL, for which wires is the pole (+/−) important?","o":["PWR_LED va HDD_LED","PWR_SW va RESET_SW","Hammasi uchun","For None"],"a":0,"e":"LED — diod, bir yo‘nalishda o‘tkazadi; tugmalar esa oddiy kontakt."},
-   {"q":"What do you need for the motherboard to have an HDMI port?","o":["Whether the processor has integrated graphics","Diskret videokarta","Wi-Fi moduli","USB 3.x header"],"a":0,"e":"The video output of the board receives a signal from the GPU."},
-   {"q":"There's a 5V D G next to the 3-pin header.","o":["ARGB header (local lighting)","Ventilyator header’i","12 V RGB header","CMOS jumper"],"a":0,"e":"RGB with 5V, Data, Ground addressed"}]
+  [{"q":"What is the maximum speed of a USB 3.2 Gen 1 port?","o":["5 Gbit/s","480 Mbit/s","10 Gbit/s","20 Gbit/s"],"a":0,"e":"Gen 1 = 5 Gbit/s (formerly called USB 3.0)."},
+   {"q":"Which internal connector powers the processor?","o":["EPS 8-pin (CPU_PWR)","SATA","HD_AUDIO","F_PANEL"],"a":0,"e":"EPS 12 V feeds the processor VRM."},
+   {"q":"On F_PANEL, for which wires does polarity (+/−) matter?","o":["PWR_LED va HDD_LED","PWR_SW va RESET_SW","For all of them","For none of them"],"a":0,"e":"An LED is a diode and conducts one way; buttons are simple contacts."},
+   {"q":"What is needed for the motherboard HDMI port to work?","o":["The processor must have integrated graphics","Discrete graphics card","Wi-Fi module","USB 3.x header"],"a":0,"e":"The board's video outputs take their signal from the processor's graphics core."},
+   {"q":"Next to a 3-pin header is printed “5V D G”. What is it?","o":["An ARGB (addressable lighting) header","A fan header","12 V RGB header","CMOS jumper"],"a":0,"e":"5V, Data, Ground — addressable RGB."}]
   </script></div>
 </section>
 
@@ -1091,18 +1091,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topics from the course syllabus: <b>“The USB interface and the development of USB devices”</b> (2 hours) and <b>“HDMI, DisplayPort and other video interfaces”</b> (4 hours). For your variant prepare a 3–4-page analytical paper, a comparison table and a practical part based on your own computer.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["USB 1.1 dan USB4 gacha: avlodlar, tezliklar va nomlanish chalkashligi (USB 3.0 → 3.1 Gen 1 → 3.2 Gen 1); jadval va xulosa.",
-   "USB ulagich shakllari (A, B, mini, micro, C): tarixi, afzalliklari, mexanik chidamliligi; uyingizdagi qurilmalar inventari.",
-   "USB Power Delivery: Rules for charging and cable selection via USB-C.",
-   "HDMI avlodlari: o‘tkazuvchanlik, qo‘llab-quvvatlanadigan ruxsat va chastotalar, ARC/eARC; televizor va monitor misolida.",
-   "DisplayPort: avlodlari, MST (bir kabeldan bir nechta monitor), qulfli ulagich; o‘yin monitorlari uchun ahamiyati.",
-   "VGA and DVI: the difference between analogue and digital signals, adapters (DVI-D → HDMI, DP → VGA) and their limitations.",
-   "Video over USB-C (DisplayPort Alt Mode) and Thunderbolt: connecting the laptop to a monitor with one cable.",
-   "Criteria for choosing a motherboard back panel: A comparison of three boards for the video editor, gamer and office worker.",
-   "Audio interfeyslar: 3,5 mm analog, S/PDIF optik va koaksial, HDMI orqali audio; uy kinoteatrini kompyuterga ulash sxemasi.",
-   "Ethernet portlari: 1G, 2.5G va 10G; kabel kategoriyalari (Cat5e, Cat6, Cat6a) va port indikatorlari ma’nosi.",
-   "Ichki USB header’lar (USB 2.0, USB 3.x 19-pin, USB-C Key-A): korpus va plata mosligini tekshirish, adapterlar.",
-   "Portlar nosozliklari: bo‘shagan USB/HDMI, egilgan pin, oksidlanish; diagnostika va ta’mirlash usullari bo‘yicha qo‘llanma."]
+  ["From USB 1.1 to USB4: generations, speeds and the naming confusion (USB 3.0 → 3.1 Gen 1 → 3.2 Gen 1); a table and a conclusion.",
+   "USB connector shapes (A, B, mini, micro, C): history, advantages, mechanical durability; an inventory of the devices at home.",
+   "USB Power Delivery: power over USB-C, rules for choosing a charger and cable.",
+   "HDMI generations: bandwidth, supported resolutions and refresh rates, ARC/eARC; using a TV and monitor as examples.",
+   "DisplayPort: generations, MST (several monitors on one cable), locking connector; importance for gaming monitors.",
+   "VGA and DVI: analog versus digital signal, adapters (DVI-D → HDMI, DP → VGA) and their limits.",
+   "Video over USB-C (DisplayPort Alt Mode) and Thunderbolt: connecting a laptop to a monitor with a single cable.",
+   "Criteria for choosing a motherboard rear panel: comparing three boards for a video editor, a gamer and an office worker.",
+   "Audio interfaces: 3.5 mm analog, S/PDIF optical and coaxial, audio over HDMI; a diagram of connecting a home theatre to a computer.",
+   "Ethernet ports: 1G, 2.5G and 10G; cable categories (Cat5e, Cat6, Cat6a) and the meaning of port indicators.",
+   "Internal USB headers (USB 2.0, USB 3.x 19-pin, USB-C Key-A): checking case and board compatibility, adapters.",
+   "Port faults: a loose USB/HDMI, a bent pin, oxidation; a guide to diagnostic and repair methods."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1323,7 +1323,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1335,7 +1335,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1446,7 +1446,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

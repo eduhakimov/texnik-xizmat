@@ -653,7 +653,7 @@ code{color:var(--accent)}
    {"t":"HDD (Hard Disk Drive)","d":"A hard magnetic disk: data is written to spinning magnetic platters with a head. Large capacity and cheap, but mechanical and slow."},
    {"t":"SSD (Solid State Drive)","d":"A solid-state drive: data is stored in NAND flash memory chips, with no moving parts."},
    {"t":"NVMe (Non-Volatile Memory Express)","d":"A fast protocol for SSDs that runs over the PCI Express bus. Many times faster than the old SATA/AHCI and with lower latency."},
-   {"t":"M.2","d":"Kichik plata ko‘rinishidagi to‘plovchilar uchun ulagich (form-faktor). M.2 disk SATA ham, NVMe ham bo‘lishi mumkin — bu muhim!"},
+   {"t":"M.2","d":"A connector (form factor) for drives shaped as a small board. An M.2 drive can be either SATA or NVMe — this matters!"},
    {"t":"RPM (revolutions per minute)","d":"The number of platter revolutions per minute of an HDD: 5400, 7200, and 10,000–15,000 in servers."},
    {"t":"IOPS","d":"Input/Output Operations Per Second — the number of read/write operations a disk performs per second. The main indicator when working with small files."},
    {"t":"S.M.A.R.T.","d":"Self-Monitoring, Analysis and Reporting Technology — the disk's self-monitoring system: errors, temperature, power-on hours and wear counters."},
@@ -717,7 +717,7 @@ code{color:var(--accent)}
       var b=v*Math.pow(10,p), gib=b/Math.pow(2,30), tib=b/Math.pow(2,40);
       var big=gib>=1024, shown=big?(tib.toFixed(2)+' "TB" (actually TiB)'):(gib.toFixed(1)+' "GB" (actually GiB)');
       var r=b>0?(big?tib/(b/1e12):gib/(b/1e9)):1;
-      out.innerHTML='Baytlarda: <b>'+b.toLocaleString('ru-RU')+'</b> bytes<br>Windows shows: <b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>The "missing" share in the number: <b>'+((1-r)*100).toFixed(1)+'%</b> — disk to‘liq, faqat o‘lchov birligi boshqa.<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">Eslatma: formatlangandan keyin fayl tizimi va tiklash bo‘limi (Recovery) ham bir oz joy egallaydi.</small>';
+      out.innerHTML='In bytes: <b>'+b.toLocaleString('ru-RU')+'</b> bytes<br>Windows shows: <b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>The "missing" share in the number: <b>'+((1-r)*100).toFixed(1)+'%</b> — the drive is complete, only the unit of measure differs.<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">Note: after formatting, the file system and the recovery partition (Recovery) also take up some space.</small>';
     }
     w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
     f();
@@ -774,9 +774,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 6.2. NAND cell types</div>
   <table><thead><tr><th>Type</th><th>Bits per cell</th><th>Endurance</th><th>Price / capacity</th><th>Where</th></tr></thead><tbody>
     <tr><td>SLC</td><td>1</td><td>highest</td><td>most expensive</td><td>industrial, cache layer</td></tr>
-    <tr><td>MLC</td><td>2</td><td>high</td><td>qimmat</td><td>old high-end SSDs</td></tr>
+    <tr><td>MLC</td><td>2</td><td>high</td><td>expensive</td><td>old high-end SSDs</td></tr>
     <tr><td>TLC</td><td>3</td><td>medium</td><td>medium</td><td>most of today's mass-market SSDs</td></tr>
-    <tr><td>QLC</td><td>4</td><td>pastroq</td><td>cheap, high-capacity</td><td>cheap high-capacity SSDs</td></tr>
+    <tr><td>QLC</td><td>4</td><td>lower</td><td>cheap, high-capacity</td><td>cheap high-capacity SSDs</td></tr>
   </tbody></table></div>
   <p>The more bits you fit in a cell, the more tightly the charge levels are packed: the disk gets cheaper, but writes more slowly and endures fewer rewrites. That is why an SSD box states <b>TBW</b> (for example, "600 TBW") or <b>DWPD</b> (how many times per day the whole disk can be rewritten).</p>
 
@@ -828,13 +828,13 @@ code{color:var(--accent)}
     function tm(d,t){return t.f*d.lat/1000 + t.mb/d.seq;}
     function fmt(s){return s>=60?(Math.floor(s/60)+' daq '+Math.round(s%60)+' s'):(s>=10?s.toFixed(0)+' s':s.toFixed(1)+' s');}
     var raf=null;
-    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='Tayyor: «'+T[cur].n+'”. Press Start.';}
+    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='Done: “'+T[cur].n+'”. Press Start.';}
     w.querySelector('.m06-go').addEventListener('click',function(){
       reset(); var t=T[cur], ts=D.map(function(d){return tm(d,t);}), mx=Math.max.apply(null,ts), dur=6000, st=null;
       var bars=ln.querySelectorAll('i'), lab=ln.querySelectorAll('.m06-t');
       function step(){ var now=Date.now(); if(!st) st=now; var e=(now-st)/dur*mx;
         ts.forEach(function(x,i){var p=Math.min(1,e/x);bars[i].style.width=(p*100)+'%'; if(p>=1&&lab[i].textContent==='—') lab[i].textContent=fmt(x);});
-        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: Natija: HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — taxminan <b>'+(r>=10?Math.round(r):r.toFixed(1))+' marta</b> farq.<br>'+t.why; }
+        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: Result: HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — about <b>'+(r>=10?Math.round(r):r.toFixed(1))+' -fold</b> difference.<br>'+t.why; }
       }
       raf=setTimeout(step,30);
     });
@@ -964,31 +964,31 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
       var t=q('m06-type').value, a=n('m06-a05'), p=n('m06-c5'), u=n('m06-c6'), crc=n('m06-c7'), h=n('m06-poh'), tm=n('m06-tmp'), pu=n('m06-pu'), sp=q('m06-sp').value===''?100:n('m06-sp');
       var lvl=0, L=[], act=[];
       function up(x){if(x>lvl)lvl=x;}
-      if(a===0) L.push(':ik-ok: 05 = 0 — ko‘chirilgan sektorlar yo‘q.');
+      if(a===0) L.push(':ik-ok: 05 = 0 — there are no reallocated sectors.');
       else if(a<10){up(1);L.push(':ik-ogoh: 05 = '+a+' — a few sectors have been replaced. Keep watching: if it does not grow, the disk may work for a long time yet.');}
-      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' — noticeable wear of the surface/memory.');act.push('har hafta qayta tekshiring; o‘sishda davom etsa — almashtiring');}
+      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' — noticeable wear of the surface/memory.');act.push('check again every week; if it keeps growing, replace it');}
       else {up(2);L.push(':ik-xato: 05 = '+a+' — very many remapped sectors, the spare area is running out.');}
       if(p>0){up(p>=10?2:1);L.push((p>=10?':ik-xato: ':':ik-ogoh: ')+'C5 = '+p+' — there are "suspicious" sectors that cannot be read. Files in these sectors may be damaged.');act.push('<b>immediately</b> copy important files to another disk');}
       if(u>0){up(u>=10?2:1);L.push(':ik-xato: C6 = '+u+' — uncorrectable errors.');}
-      if(crc>0){L.push(':ik-info: C7 = '+crc+' — transfer (interface) errors. This is usually a problem with the <b>SATA cable, port or connector</b>, not the platter. The counter does not reset to zero by itself — after replacing the cable, watch that it <b>stops growing</b>.');act.push('SATA kabelni yangisiga, boshqa portga almashtiring; quvvat ulagichini tekshiring');}
+      if(crc>0){L.push(':ik-info: C7 = '+crc+' — transfer (interface) errors. This is usually a problem with the <b>SATA cable, port or connector</b>, not the platter. The counter does not reset to zero by itself — after replacing the cable, watch that it <b>stops growing</b>.');act.push('Replace the SATA cable and use another port; check the power connector');}
       if(t==='hdd'){
-        if(h>35000){L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' years of continuous operation. The HDD is "old": its mechanical parts are worn, so plan a replacement even if there are no errors.');act.push('plan to buy a new disk and migrate to it');if(lvl<1)up(1);}
-        else L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' years — an age indicator.');
+        if(h>35000){L.push(':ik-soat: '+h+' h ≈ '+(h/8760).toFixed(1)+' years of continuous operation. The HDD is "old": its mechanical parts are worn, so plan a replacement even if there are no errors.');act.push('plan to buy a new disk and migrate to it');if(lvl<1)up(1);}
+        else L.push(':ik-soat: '+h+' h ≈ '+(h/8760).toFixed(1)+' years — an age indicator.');
         if(tm>=55){up(1);L.push(':ik-olov: '+tm+' °C — hot for an HDD. 25–45 °C is usually considered comfortable.');act.push('check case cooling and the fan in front of the disk');}
       } else {
-        L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' yil.');
+        L.push(':ik-soat: '+h+' h ≈ '+(h/8760).toFixed(1)+' yil.');
         if(pu>=100){up(2);L.push(':ik-xato: Percentage Used = '+pu+'% — the manufacturer\'s estimated resource is used up.');}
         else if(pu>=80){up(1);L.push(':ik-ogoh: Percentage Used = '+pu+'% — a large part of the resource has been used.');act.push('plan a replacement, refresh the backup');}
-        else L.push(':ik-ok: Percentage Used = '+pu+'% — eskirish normada.');
+        else L.push(':ik-ok: Percentage Used = '+pu+'% — wear is normal.');
         if(sp<=10){up(2);L.push(':ik-xato: Available Spare = '+sp+'% — the spare blocks are almost gone.');}
         else if(sp<50){up(1);L.push(':ik-ogoh: Available Spare = '+sp+'% — the spare blocks are decreasing.');}
-        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C — NVMe uchun yuqori; disk tezligini pasaytirishi (throttling) mumkin.');act.push('install a heatsink, improve the case airflow');}
+        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C is high for NVMe; it may reduce drive speed (throttling).');act.push('install a heatsink, improve the case airflow');}
       }
-      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05 va C5 birga o‘smoqda — klassik «o‘layotgan disk» manzarasi.');}
+      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05 and C5 are growing together — the classic picture of a “dying drive”.');}
       if(lvl===2) act.unshift('<b>stop using</b> the disk: backup first (clone with a special copy tool if needed), then replace');
       if(lvl===0&&!act.length) act.push('nothing is required — usual prevention and regular backups');
-      var cls=['g','c','b'][lvl], nm=['YAXSHI','EHTIYOT','YOMON'][lvl];
-      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo shows a similar color: blue/green — Good, yellow — Caution, red — Bad.</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: Usta tavsiyasi:</b> '+act.join('; ')+'.</div>';
+      var cls=['g','c','b'][lvl], nm=['GOOD','CAUTION','BAD'][lvl];
+      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo shows a similar color: blue/green — Good, yellow — Caution, red — Bad.</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: Technician\'s advice:</b> '+act.join('; ')+'.</div>';
     }
     w.querySelector('.m06-go').addEventListener('click',go);
     sync(); go();
@@ -999,10 +999,10 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
   <p>CrystalDiskMark runs four kinds of tests. <b>SEQ1M Q8T1</b> — large blocks, deep queue: the record speed "on the box". <b>RND4K Q1T1</b> — small 4 KB blocks, queue depth 1: closest to an ordinary user's daily work. If a new NVMe disk gives SATA-level results (~500 MB/s) in SEQ, the cause is often not the disk: it is placed in a <b>slow M.2 slot connected through the chipset</b> or in a slot with few PCIe lanes, or it has overheated.</p>
 
   <div class="w-trials" data-title="Predict: what will the technician say?"><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>CrystalDiskInfo: 05 = 0, C5 = 0, C7 = 2 400. Disk vaqti-vaqti bilan «yo‘qolib» qoladi.</p>","predict":{"q":"What will you replace first?","o":["Diskni","The SATA cable and port","Ona platani","Operatsion tizimni"],"a":1},"result":"The cable was replaced, C7 stopped growing, the disk works stably.","why":"C7 counts transfer errors between the disk and the controller. The surface is clean (05 and C5 are zero), so the communication path is to blame."},
-   {"t":"Pending sektorlar","task":"<p>HDD: 05 = 0, C5 = 8. Foydalanuvchi bitta papka ochilmayotganidan shikoyat qilyapti.</p>","predict":{"q":"Birinchi qadam?","o":["Run chkdsk /r right away","Copy the important data to another disk","Defragmentatsiya qilish","Diskni formatlash"],"a":1},"result":"After the backup the disk was tested and it was decided to replace it.","why":"C5 means sectors that cannot be read. Any heavy operation (defrag, a long chkdsk /r) puts extra load on a failing disk. Data first!"},
-   {"t":"Sekin NVMe","task":"<p>Yangi PCIe 4.0 NVMe disk CrystalDiskMark’da SEQ o‘qish ≈ 1 600 MB/s ko‘rsatdi (qutida ~7 000 MB/s).</p>","predict":{"q":"Most likely cause?","o":["Disk soxta","Disk PCIe 3.0 ×2 yoki chipset orqali ulangan sekin uyada turibdi","Windows eskirgan","The disk is full"],"a":1},"result":"Disk protsessorga ulangan asosiy M.2_1 uyasiga ko‘chirildi — SEQ ≈ 6 800 MB/s.","why":"Ona platadagi M.2 uyalari bir xil emas: ba’zilari kamroq PCIe liniyasiga yoki eski avlodga ega. Ona plata qo‘llanmasidagi «M.2 slot specifications» jadvaliga qarang."},
-   {"t":"Issiq SSD","task":"<p>During video export the NVMe speed is high at first, then drops several times after 30 seconds. Temperature is 81 °C.</p>","predict":{"q":"Nima bo‘lyapti?","o":["Disk buzilmoqda","Thermal throttling — the controller reduces speed because it is overheating","Internet sekin","RAM yetmaydi"],"a":1},"result":"A heatsink was installed — temperature ~60 °C, speed is stable.","why":"When NVMe controllers exceed a certain temperature they reduce speed to protect themselves. A heatsink and airflow are the solution. (An SLC cache filling up during a long write also drops the speed — that is a different, normal phenomenon.)"}]
+  [{"t":"CRC errors","task":"<p>CrystalDiskInfo: 05 = 0, C5 = 0, C7 = 2 400. The drive “disappears” from time to time.</p>","predict":{"q":"What will you replace first?","o":["The disk","The SATA cable and port","The motherboard","The operating system"],"a":1},"result":"The cable was replaced, C7 stopped growing, the disk works stably.","why":"C7 counts transfer errors between the disk and the controller. The surface is clean (05 and C5 are zero), so the communication path is to blame."},
+   {"t":"Pending sectors","task":"<p>HDD: 05 = 0, C5 = 8. The user complains that one folder will not open.</p>","predict":{"q":"First step?","o":["Run chkdsk /r right away","Copy the important data to another disk","Defragmenting","Formatting a disk"],"a":1},"result":"After the backup the disk was tested and it was decided to replace it.","why":"C5 means sectors that cannot be read. Any heavy operation (defrag, a long chkdsk /r) puts extra load on a failing disk. Data first!"},
+   {"t":"A slow NVMe","task":"<p>A new PCIe 4.0 NVMe drive showed SEQ read ≈ 1 600 MB/s in CrystalDiskMark (the box says ~7 000 MB/s).</p>","predict":{"q":"Most likely cause?","o":["The disk is fake","The drive sits in a slower slot connected via PCIe 3.0 ×2 or through the chipset","Windows is outdated","The disk is full"],"a":1},"result":"The drive was moved to the main M.2_1 slot connected to the processor — SEQ ≈ 6 800 MB/s.","why":"The M.2 slots on a motherboard are not all the same: some have fewer PCIe lanes or an older generation. See the “M.2 slot specifications” table in the motherboard manual."},
+   {"t":"Hot SSD","task":"<p>During video export the NVMe speed is high at first, then drops several times after 30 seconds. Temperature is 81 °C.</p>","predict":{"q":"What is happening?","o":["The drive is failing","Thermal throttling — the controller reduces speed because it is overheating","The internet is slow","Not enough RAM"],"a":1},"result":"A heatsink was installed — temperature ~60 °C, speed is stable.","why":"When NVMe controllers exceed a certain temperature they reduce speed to protect themselves. A heatsink and airflow are the solution. (An SLC cache filling up during a long write also drops the speed — that is a different, normal phenomenon.)"}]
   </script></div>
 </section>
 
@@ -1057,7 +1057,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
       var tb=parseFloat(t.value)||0, gb=parseFloat(g.value)||0;
       if(gb<=0){o.textContent='Enter the daily write volume.';return;}
       var days=tb*1000/gb, y=days/365;
-      o.innerHTML='Resurs taxminan <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' years</b> .<br>'+(y>10?':ik-ok: Amalda disk yozish resursi tugashidan ancha oldin ma’naviy eskiradi.':(y>4?':ik-info: Yaxshi zaxira bor, lekin Percentage Used ni yiliga kuzatib boring.':':ik-ogoh: Og‘ir yuk: yuqori TBW li (yoki MLC/TLC, katta hajmli) disk tanlash va ish fayllarini alohida diskka chiqarish ma’qul.'))+'<br><small style="color:var(--muted)">TBW — kafolat chegarasi; ko‘p disklar undan ko‘proq ishlaydi, lekin kafolat shu hajm yoki muddat (qaysi biri oldin kelsa) bilan tugaydi.</small>';
+      o.innerHTML='The endurance is about <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' years</b> .<br>'+(y>10?':ik-ok: In practice the drive will become obsolete long before its write endurance runs out.':(y>4?':ik-info: There is a good margin, but check Percentage Used once a year.':':ik-ogoh: Heavy load: choose a drive with high TBW (or MLC/TLC, large capacity) and move working files to a separate drive.'))+'<br><small style="color:var(--muted)">TBW is the warranty limit; many drives last longer, but the warranty ends at this volume or term (whichever comes first).</small>';
     }
     u.addEventListener('change',function(){if(u.value!=='0') g.value=u.value; f();});
     [t,g].forEach(function(x){x.addEventListener('input',function(){if(x===g)u.value='0';f();});});
@@ -1071,7 +1071,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 
   <h3>Order of actions when a "yellow" disk is found</h3>
   <div class="w-order" data-title="Restore the correct order" data-desc="CrystalDiskInfo showed &quot;Caution&quot; on a department computer (C5 &gt; 0). Put the technician's actions in the correct order."><script type="application/json">
-  ["Warn the user and stop writing new data to the disk","Copy the most important files to another disk or the cloud","If needed, clone the whole disk to a new disk","Install the new disk and check that the system boots","Test the old disk with the manufacturer's utility and decide about warranty or disposal","Xizmat jurnaliga S.M.A.R.T. qiymatlari va bajarilgan ishlarni yozish"]
+  ["Warn the user and stop writing new data to the disk","Copy the most important files to another disk or the cloud","If needed, clone the whole disk to a new disk","Install the new disk and check that the system boots","Test the old disk with the manufacturer's utility and decide about warranty or disposal","Writing S.M.A.R.T. values and the work done into the service log"]
   </script></div>
 
   <h3>Safe erasure and disposal</h3>
@@ -1111,10 +1111,10 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <div><span class="e">:ik-bino:</span><b>Department computer lab</b>At the start of each semester, an "inspection" with CrystalDiskInfo: yellow disks are logged and replaced.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"A growing C7 (UDMA CRC Error) often points to a cable or port problem.","a":true,"e":"Bu uzatish xatolari hisoblagichi; disk sirtiga bevosita aloqasi yo‘q."},
+  [{"s":"A growing C7 (UDMA CRC Error) often points to a cable or port problem.","a":true,"e":"This is a counter of transfer errors; it has no direct relation to the disk surface."},
    {"s":"Regularly defragmenting an SSD noticeably increases its speed.","a":false,"e":"Random access on an SSD is fast — fragmentation hardly matters, while extra writes use up the endurance."},
    {"s":"The average rotational latency of a 7200 rpm HDD is ≈ 4.17 ms.","a":true,"e":"One revolution is 60/7200 ≈ 8.33 ms, the average wait is half of that."},
-   {"s":"Har qanday M.2 uyasiga har qanday M.2 SSD mos keladi.","a":false,"e":"The key (M, B+M), the interface (SATA/PCIe) and the length (2242/2280) must match."},
+   {"s":"Any M.2 SSD fits any M.2 slot.","a":false,"e":"The key (M, B+M), the interface (SATA/PCIe) and the length (2242/2280) must match."},
    {"s":"QLC memory is cheaper than TLC, but usually endures fewer rewrites.","a":true,"e":"4 bits per cell — denser, cheaper, but lower endurance."}]
   </script></div>
 </section>
@@ -1122,16 +1122,16 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
-  [{"q":"Which of the following is <b>volatile</b> memory?","o":["DDR5 main memory","NVMe SSD","HDD","microSD karta"],"a":0,"e":"RAM tok o‘chishi bilan tozalanadi; qolganlari ma’lumotni saqlab qoladi."},
+  [{"q":"Which of the following is <b>volatile</b> memory?","o":["DDR5 main memory","NVMe SSD","HDD","microSD card"],"a":0,"e":"RAM is cleared when power is off; the others keep their data."},
    {"q":"What is the main reason random reads are slow on an HDD?","o":["Moving the head and waiting for the platter to rotate (mechanical latency)","The SATA cable has low speed","The NTFS file system","No cache memory"],"a":0,"e":"Seek time + rotational latency add up to milliseconds."},
-   {"q":"«M.2 2280» yozuvi nimani bildiradi?","o":["Width 22 mm, length 80 mm","PCIe 2.0, 280 MB/s","22 NAND chips, 80 GB","2280 TBW"],"a":0,"e":"M.2 dagi raqam — o‘lcham (mm)."},
+   {"q":"What does the marking “M.2 2280” mean?","o":["Width 22 mm, length 80 mm","PCIe 2.0, 280 MB/s","22 NAND chips, 80 GB","2280 TBW"],"a":0,"e":"The number in M.2 is the size (mm)."},
    {"q":"One of the main advantages of NVMe over AHCI?","o":["Many parallel command queues and low latency","The cable can be longer","Works only with HDDs","Needs no defragmentation, while AHCI does"],"a":0,"e":"NVMe was designed for flash memory: up to 65,535 queues."},
-   {"q":"S.M.A.R.T. da C5 (Current Pending Sector) xom qiymati 15. Birinchi harakat?","o":["Immediately copy the important data elsewhere","Defragmenting the disk","Update the BIOS","Nothing — this is normal"],"a":0,"e":"Suspicious sectors — risk of data loss."},
-   {"q":"C7 UDMA CRC Error Count is growing fast, 05 and C5 are zero. Most likely culprit?","o":["SATA cable or port","Magnit plastina","NAND xotira","Operatsion tizim"],"a":0,"e":"These are transfer errors over the interface."},
+   {"q":"In S.M.A.R.T., the raw value of C5 (Current Pending Sector) is 15. What is the first action?","o":["Immediately copy the important data elsewhere","Defragmenting the disk","Update the BIOS","Nothing — this is normal"],"a":0,"e":"Suspicious sectors — risk of data loss."},
+   {"q":"C7 UDMA CRC Error Count is growing fast, 05 and C5 are zero. Most likely culprit?","o":["SATA cable or port","Magnetic platter","NAND memory","Operating system"],"a":0,"e":"These are transfer errors over the interface."},
    {"q":"About how large will a 500 GB disk (by the manufacturer) show in Windows?","o":["≈ 465 GB","≈ 500 GB","≈ 512 GB","≈ 476 GB"],"a":0,"e":"500·10⁹ / 2³⁰ ≈ 465,7."},
-   {"q":"Why does an SSD need TRIM?","o":["To tell the controller which blocks have been freed, preserving speed and endurance","To make the disk spin faster","To encrypt files","S.M.A.R.T. ni nolga qaytarish uchun"],"a":0,"e":"TRIM is the OS notification about deleted data."},
+   {"q":"Why does an SSD need TRIM?","o":["To tell the controller which blocks have been freed, preserving speed and endurance","To make the disk spin faster","To encrypt files","To reset S.M.A.R.T. to zero"],"a":0,"e":"TRIM is the OS notification about deleted data."},
    {"q":"Which CrystalDiskMark test is closest to ordinary daily work (OS, programs)?","o":["RND4K Q1T1","SEQ1M Q8T1","SEQ128K Q32T1","All the same"],"a":0,"e":"Small blocks, queue depth 1 — a typical user load."},
-   {"q":"What is the correct way to reliably destroy data before giving an SSD to someone else?","o":["Secure Erase / Sanitize in the manufacturer's utility","Tezkor formatlash","Dragging files to the recycle bin","Defragmenting the disk"],"a":0,"e":"Wear leveling tufayli oddiy ustidan yozish hamma hujayraga yetmasligi mumkin; Secure Erase kontroller darajasida tozalaydi."}]
+   {"q":"What is the correct way to reliably destroy data before giving an SSD to someone else?","o":["Secure Erase / Sanitize in the manufacturer's utility","Quick format","Dragging files to the recycle bin","Defragmenting the disk"],"a":0,"e":"Because of wear leveling, simple overwriting may not reach every cell; Secure Erase wipes at the controller level."}]
   </script></div>
 </section>
 
@@ -1160,7 +1160,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <li>For the situation in your variant, build a comparison table of HDD, SATA SSD and NVMe SSD on at least 6 criteria (speed, IOPS, capacity, price per 1 GB, endurance, interface compatibility) and give a justified recommendation.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Talaba noutbuki (2,5″ HDD, bitta M.2 uyasi bor): qanday yangilash eng foydali?","Video editing workstation: 4K projects, ~200 GB written per day.","Department computer lab: 20 old office computers, limited budget.","Home media archive: 6 TB of family photos and videos, rarely changes.","Gaming computer: 15 large games, fast loading matters.","Small office file server (NAS): 5 employees, daily documents.","Video surveillance recorder: 8 cameras, continuous 24/7 recording.","Developer laptop: containers, compilation, many small files.","Designer computer: large PSD/AI files, a collection of fonts and plugins.","Accounting computer: 1C database, reliability comes first.","Ixcham mini-PC (faqat M.2 2242 uyasi): ofis ishi uchun.","University server: virtual machines and a database."]
+  ["A student's laptop (2.5″ HDD, one M.2 slot): which upgrade is the most useful?","Video editing workstation: 4K projects, ~200 GB written per day.","Department computer lab: 20 old office computers, limited budget.","Home media archive: 6 TB of family photos and videos, rarely changes.","Gaming computer: 15 large games, fast loading matters.","Small office file server (NAS): 5 employees, daily documents.","Video surveillance recorder: 8 cameras, continuous 24/7 recording.","Developer laptop: containers, compilation, many small files.","Designer computer: large PSD/AI files, a collection of fonts and plugins.","Accounting computer: 1C database, reliability comes first.","A compact mini-PC (only an M.2 2242 slot): for office work.","University server: virtual machines and a database."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1381,7 +1381,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1504,7 +1504,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

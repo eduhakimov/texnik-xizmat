@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ktx", "title": "识别计算机组件并学习其技术特点", "lead": "广告上都写着“Core i7、16 GB、1 TB”的两台电脑，性能可能相差好几倍：处理器代次、内存通道、硬盘类型、显存……今天你将用<b>Windows自带工具、CPU-Z、HWiNFO和GPU-Z</b>识别电脑内的每个组件，学会阅读规格表，并在配置器中用合适的部件组装一台视频剪辑工作站。", "duration": "2 个学时（80 分钟）", "goals": ["使用 Windows 工具（设置、msinfo32、dxdiag、Task Manager、PowerShell）识别电脑部件", "读懂 CPU-Z、HWiNFO 和 GPU-Z 窗口中的主要参数并解释其含义", "把处理器、主板、内存、硬盘、显卡和电源的主要技术参数相互联系起来", "检查部件兼容性（插槽、内存类型、板型、供电）", "比较两套配置的规格，并有依据地选出适合任务的一套", "为自己的电脑编制技术档案"], "plan": ["识别计算机组件并学习其技术特点"], "file": "10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "laboratoriya", "num": 10, "prog": "ktx", "title": "识别计算机组件并学习其技术特点", "lead": "广告上都写着“Core i7、16 GB、1 TB”的两台电脑，性能可能相差好几倍：处理器代次、内存通道、硬盘类型、显存……今天你将用<b>Windows自带工具、CPU-Z、HWiNFO和GPU-Z</b>识别电脑内的每个组件，学会阅读规格表，并在配置器中用合适的部件组装一台视频剪辑工作站。", "duration": "2课时（80分钟）", "goals": ["使用 Windows 工具（设置、msinfo32、dxdiag、Task Manager、PowerShell）识别电脑部件", "读懂 CPU-Z、HWiNFO 和 GPU-Z 窗口中的主要参数并解释其含义", "把处理器、主板、内存、硬盘、显卡和电源的主要技术参数相互联系起来", "检查部件兼容性（插槽、内存类型、板型、供电）", "比较两套配置的规格，并有依据地选出适合任务的一套", "为自己的电脑编制技术档案"], "plan": ["识别计算机组件并学习其技术特点"], "file": "10_Kompyuter_komponentlarini_aniqlash_va_ularning_texnik_xususiy.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"Konfiguratsiya","d":"计算机中的所有组件及其参数的集合. 技术护照是该配置的文本形式."},
-   {"t":"接口 （处理器）","d":"主板上安装处理器的插座类型：例如AM5或LGA1700. 处理器和主板套件必须相同."},
-   {"t":"Chipset","d":"主板上的芯片组：取决于哪些处理器，有多少USB，SATA和PCIe线路，以及是否可以进行超时."},
-   {"t":"核心和流 （core / thread）","d":"核心是一个独立的计算块.流量是指内核可以同时执行的命令 （在SMT/Hyper-Threading的情况下，一个内核有2个）."},
-   {"t":"TDP","d":"热量包：冷却系统在长时间负载中所需的热功率 （W）.接近消耗电力，但不完全等同."},
-   {"t":"双通道模式","d":"两个RAM模块在单独的通道上运行，使传输量增加了一倍. 一个大模块是单通道模式."},
-   {"t":"XMP / EXPO","d":"RAM 模块中的快速配置文件.如果没有，内存通常会在较低的标准频率上运行."},
-   {"t":"Form-faktor","d":"主板和外尺寸标准：ATX，Micro-ATX （mATX），Mini-ITX. 大盘不能容纳小外."},
-   {"t":"PCIe 代和线","d":"PCI Express versiyasi (3.0, 4.0, 5.0) va liniyalar soni (x4, x16) — videokarta va NVMe SSD tezligining shifti."},
-   {"t":"SPD","d":"在RAM模块的小芯片上写有制造商，容量，频率和时间. CPU-Z的SPD表会读出这些信息."}
+   {"t":"配置","d":"电脑全部部件及其参数的集合。技术档案就是该配置的书面形式。"},
+   {"t":"Socket（处理器插槽）","d":"主板上安装处理器的插槽类型：如AM5或LGA1700。处理器与主板的socket必须一致。"},
+   {"t":"芯片组","d":"主板上的芯片组合：决定支持哪些处理器、有多少USB、SATA和PCIe通道、能否超频。"},
+   {"t":"核心与线程（core / thread）","d":"核心是独立的计算单元。线程是核心可同时执行的指令流（开启SMT/Hyper-Threading时每核2个）。"},
+   {"t":"TDP","d":"热设计功耗：散热系统在持续负载下须排出的热功率（W）。接近实际功耗，但并不完全相等。"},
+   {"t":"双通道模式（dual channel）","d":"两条内存分处不同通道工作，带宽翻倍。单条大容量内存则是单通道模式。"},
+   {"t":"XMP / EXPO","d":"内存条上预置的“高速”配置文件。若不启用，内存通常以较低的标准频率运行。"},
+   {"t":"外形规格","d":"主板与机箱的尺寸标准：ATX、Micro-ATX（mATX）、Mini-ITX。大板装不进小机箱。"},
+   {"t":"PCIe代次与通道","d":"PCI Express版本（3.0、4.0、5.0）和通道数（x4、x16）——决定显卡与NVMe SSD的速度上限。"},
+   {"t":"SPD","d":"内存条上的小芯片，记录厂商、容量、频率和时序。CPU-Z的SPD页读取的正是它。"}
   ]
   </script></div>
 </section>
@@ -720,10 +720,10 @@ code{color:var(--accent)}
     <figcaption>图 10.1 兼容性的四把“锁”：插槽、内存类型、板型和供电。</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"现在我们可以将DDR4模块安装到DDR5内置中，但速度会更慢.","a":false,"e":"DDR4和DDR5模块的切口不同，它们是不相容的."},
-   {"s":"一个16GB模块和两个8GB模块总是以相同的速度运行.","a":false,"e":"Ikki modul ikki kanalli rejimda o‘tkazuvchanlikni ikki barobar oshiradi; bitta modul — bir kanalli."},
-   {"s":"任务管理器的性能 → 内存显示了用不着的单元格数量 （Slots used）.","a":true,"e":"这里有Speed，Slots used，Form factor和Hardware reserved. 它们可以被使用在游戏中."},
-   {"s":"软件可以准确地显示PSU的型号和功率.","a":false,"e":"通常的PSU没有与计算机交换数据的接口. 您需要阅读标签."}]
+  [{"s":"DDR4内存条可以装进DDR5插槽，只是运行得慢一些。","a":false,"e":"DDR4与DDR5内存条的防呆缺口位置不同——物理上不兼容。"},
+   {"s":"一条16 GB内存与两条8 GB内存的速度总是相同。","a":false,"e":"两条内存组成双通道，带宽翻倍；单条则是单通道。"},
+   {"s":"任务管理器的Performance → Memory页面显示已用插槽数（Slots used）。","a":true,"e":"那里还有Speed、Slots used、Form factor和Hardware reserved。"},
+   {"s":"软件可以准确显示电源的型号和功率。","a":false,"e":"普通电源没有与电脑交换数据的接口。需要查看标签。"}]
   </script></div>
 </section>
 
@@ -776,10 +776,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     </div>
   </div>
   <div class="w-quiz" data-title="读懂示例窗口"><script type="application/json">
-  [{"q":"Core Speed = Multiplier × Bus Speed. Namunada bu qanday hisoblanadi?","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"乘数被增加到底部轮胎的频率.随着负载变化，乘数也会改变核心速度."},
-   {"q":"它的内存频率为2400MHz，SPD概况是6000MT/s. 现在它的内存如何工作？","o":["4 800 MT/s 没有启动XMP/EXPO","6 000 MT/s 的全部在位","在2 400 MT/s 故障","在单通道模式下"],"a":0,"e":"DDR: haqiqiy takt × 2 = 4 800 MT/s. Profil 6 000 MT/s, demak u BIOS’da yoqilmagan."},
-   {"q":"对于DDR5来说，道#表示为4x32位，模块是2. 这意味着什么？","o":["Har bir DDR5 modulida ikkita 32 bitli quyi kanal bor: 2 modul × 2 = 4 — bu ikki kanalli rejimning DDR5 dagi ko‘rinishi","四通道服务器模式","Xotira nosoz","只有32位模式可用"],"a":0,"e":"由于DDR5将每个模块分为两个32位子通道，因此CPU-Z表示4×32位在两个模块中."},
-   {"q":"模块#1和3在内置中.为什么这可能是正确的？","o":["在大多数主板上 ，为两个通道的模块设置一个间隔 （A2/B2或1/3）","这个错误应该是  #1 和 #2","存储器号码不重要","#3 uya — zaxira uya"],"a":0,"e":"Qaysi uyalar ishlatilishi anakart qo‘llanmasida ko‘rsatiladi; odatda ikki kanal uchun modullar «bittadan sakrab» o‘rnatiladi."}]
+  [{"q":"Core Speed = Multiplier × Bus Speed。示例中是怎么算的？","o":["46.9 × 100 MHz ≈ 4 690 MHz","6 × 100 = 600 MHz","46.9 × 6 = 281 MHz","4 690 / 12 = 391 MHz"],"a":0,"e":"倍频乘以基准总线频率。倍频随负载变化——Core Speed也随之变化。"},
+   {"q":"Memory页显示DRAM Frequency 2 400 MHz，SPD配置为6 000 MT/s。内存目前如何运行？","o":["以4 800 MT/s运行——未启用XMP/EXPO","以6 000 MT/s运行——一切正常","以2 400 MT/s运行——有故障","以单通道模式运行"],"a":0,"e":"DDR：实际时钟 × 2 = 4 800 MT/s。配置为6 000 MT/s，说明BIOS中未启用。"},
+   {"q":"DDR5的Channel #显示“4 x 32-bit”，内存有两条。这说明什么？","o":["每条DDR5内存有两个32位子通道：2条 × 2 = 4——这是DDR5上双通道的表现","四通道服务器模式","内存故障","只工作在32位模式"],"a":0,"e":"DDR5把每条内存分成两个32位子通道。因此两条内存时CPU-Z显示“4 x 32-bit”。"},
+   {"q":"内存插在#1和#3插槽。为什么这可能是正确的？","o":["很多主板要求双通道内存隔一个插槽安装（A2/B2或1/3）","这是错的——应该插#1和#2","插槽编号无关紧要","3 号槽为备用槽"],"a":0,"e":"应使用哪些插槽以主板手册为准；双通道通常是隔一个插槽安装。"}]
   </script></div>
 
   <h3>实验室 1：规格对比器</h3>
@@ -801,18 +801,18 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     var w=document.getElementById('a10-cmp'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var E=[
-      {n:'笔记本电脑 （阅读）',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
-      {n:'B · noutbuk (ijodkor)',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
-      {n:'C · stol kompyuteri',c:6,t:12,ram:32,ch:2,dt:'这是一个NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'monitor alohida'},
-      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'monitor alohida'}
+      {n:'A · 笔记本（学习用）',c:4,t:8,ram:8,ch:1,dt:'SATA SSD',ds:1,dsz:512,g:'integrallashgan',v:0,scr:'15.6″ 1920×1080'},
+      {n:'B · 笔记本电脑（创作者）',c:8,t:16,ram:16,ch:2,dt:'NVMe SSD',ds:3,dsz:1000,g:'alohida',v:6,scr:'15.6″ 1920×1080'},
+      {n:'C · 台式电脑',c:6,t:12,ram:32,ch:2,dt:'NVMe SSD + HDD',ds:3,dsz:2512,g:'alohida',v:8,scr:'独立显示器'},
+      {n:'D · mini PC',c:6,t:12,ram:16,ch:1,dt:'NVMe SSD',ds:3,dsz:512,g:'integrallashgan',v:0,scr:'独立显示器'}
     ];
-    var R=[['Yadro / oqim',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
-      ['RAM hajmi',function(e){return e.ram+' GB';},function(e){return e.ram;}],
-      ['RAM rejimi',function(e){return e.ch===2?'双通道 （2 个模块）':'单通道 （1模块）';},function(e){return e.ch;}],
-      ['Disk turi',function(e){return e.dt;},function(e){return e.ds;}],
-      ['Disk hajmi',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
-      ['Grafika (VRAM)',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
-      ['Ekran',function(e){return e.scr;},null]];
+    var R=[['核心 / 线程',function(e){return e.c+' / '+e.t;},function(e){return e.c*100+e.t;}],
+      ['内存容量',function(e){return e.ram+' GB';},function(e){return e.ram;}],
+      ['内存模式',function(e){return e.ch===2?'双通道（2条）':'单通道（1条）';},function(e){return e.ch;}],
+      ['磁盘类型',function(e){return e.dt;},function(e){return e.ds;}],
+      ['磁盘容量',function(e){return e.dsz>=1000?(e.dsz/1000).toFixed(e.dsz%1000?1:0)+' TB':e.dsz+' GB';},function(e){return e.dsz;}],
+      ['图形（VRAM）',function(e){return e.g+(e.v?' · '+e.v+' GB':'');},function(e){return e.v;}],
+      ['屏幕',function(e){return e.scr;},null]];
     var a=$('.a10-a'), b=$('.a10-b');
     E.forEach(function(e,i){ a.add(new Option(e.n,i)); b.add(new Option(e.n,i)); }); a.value='0'; b.value='1';
     function draw(){
@@ -826,9 +826,9 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   })();
   </script>
   <div class="w-quiz" data-title="适合任务的商品"><script type="application/json">
-  [{"q":"学生需要一个便携式电脑来制作4K视频和3D图形. 哪个广告适合？","o":["B  8核心，双通道RAM，NVMe，独立的图形","A 便宜且轻量级","D — mini PC","C  最多的RAM"],"a":0,"e":"必须是可移动的C和D可以离开.B在所有重要的组装参数方面都强大."},
-   {"q":"在组装过程中，D （mini PC） 和C （台式电脑） 的RAM数量有什么不同？","o":["D 单通道的内存传输率较低，整合图形也使用内存","没有区别，只是尺寸不同.","D是速度更快的，因为DDR5","C是慢的，因为它有32GB."],"a":0,"e":"集成图形使用的总RAM在单通道模式下尤其显著."},
-   {"q":"我们需要20台电脑来办理文件和在线课程，而且空间有限.","o":["D — kichik, NVMe, yetarli quvvat; RAM’ni ikkinchi modul bilan to‘ldirish mumkin","B — eng kuchli","C  最多的磁盘","A — noutbuk"],"a":0,"e":"不需要强大的图形来完成办公任务. 添加第二个模块，将其转换为双通道模式是一个低成本的改进."}]
+  [{"q":"一名学生做4K视频剪辑和3D图形，需要便携电脑。哪则广告合适？","o":["B——8核、双通道内存、NVMe、独立显卡","A——便宜又轻便","D — mini PC","C——内存最大"],"a":0,"e":"必须便携——C和D排除。B在剪辑所需的各项关键参数上都很强。"},
+   {"q":"D（迷你主机）与C（台式机）在内存一栏的差异，会给剪辑带来什么影响？","o":["D是单通道——内存带宽较低，集成显卡还要占用内存","没有区别，只是容量不同","D更快，因为是DDR5","C更慢，因为是32 GB"],"a":0,"e":"集成显卡共享系统内存——单通道下影响尤其明显。"},
+   {"q":"教研室需要20台用于文档和网课的电脑，空间紧张。最合理的选择是？","o":["D——小巧、NVMe、性能够用；内存可再加一条","B — 性能最强","C——硬盘最多","A — 笔记本电脑"],"a":0,"e":"办公任务不需要强劲显卡。加一条内存组成双通道是低成本的提升。"}]
   </script></div>
 
   <h3>实验室 2：配置器，用兼容部件组装</h3>
@@ -861,76 +861,76 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
     function $(s){ return w.querySelector(s); }
     var D={
       cpu:{t:'处理器',o:[
-        {n:'CPU-1 · AM5 · 6 核心 / 12 功率 · 65 W · 图形',sock:'AM5',c:6,w:65,ig:1},
-        {n:'CPU-2 · AM5 · 8 核心 / 16 功率 · 120 W · 图形',sock:'AM5',c:8,w:120,ig:1},
-        {n:'CPU-3 · LGA1700 · 6 核心 / 12 功率 · 65 W · 图形',sock:'LGA1700',c:6,w:65,ig:1},
-        {n:'CPU-4 · LGA1700 · 14 核心 / 20 功率 · 125 W · 不带图形',sock:'LGA1700',c:14,w:125,ig:0}]},
-      mb:{t:'Anakart',o:[
-        {n:'A620 · AM5 · DDR5 · 微型ATX',sock:'AM5',ram:'DDR5',ff:'mATX'},
-        {n:'B650 · AM5 · DDR5 · ATX 没有',sock:'AM5',ram:'DDR5',ff:'ATX'},
-        {n:'B760 · LGA1700 · DDR4 · 微型ATX',sock:'LGA1700',ram:'DDR4',ff:'mATX'},
-        {n:'Z790 · LGA1700 · DDR5 · ATX 没有',sock:'LGA1700',ram:'DDR5',ff:'ATX'}]},
-      ram:{t:'Operativ xotira',o:[
-        {n:'DDR4 · 2 × 8 GB · 3200 千米/秒',ty:'DDR4',m:2,gb:16},
-        {n:'DDR4 · 2 × 16 GB · 3200 MT/s 的时间',ty:'DDR4',m:2,gb:32},
-        {n:'DDR5 · 1 × 32 GB · 5600 千米/秒',ty:'DDR5',m:1,gb:32},
-        {n:'DDR5 · 2 × 8 GB · 5600 千米/秒',ty:'DDR5',m:2,gb:16},
-        {n:'DDR5 · 2 × 16 GB · 6000 千米/秒',ty:'DDR5',m:2,gb:32}]},
+        {n:'CPU-1 · AM5 · 6核 / 12线程 · 65 W · 带核显',sock:'AM5',c:6,w:65,ig:1},
+        {n:'CPU-2 · AM5 · 8核 / 16线程 · 120 W · 带核显',sock:'AM5',c:8,w:120,ig:1},
+        {n:'CPU-3 · LGA1700 · 6核 / 12线程 · 65 W · 带核显',sock:'LGA1700',c:6,w:65,ig:1},
+        {n:'CPU-4 · LGA1700 · 14核 / 20线程 · 125 W · 无核显',sock:'LGA1700',c:14,w:125,ig:0}]},
+      mb:{t:'主板',o:[
+        {n:'A620 · AM5 · DDR5 · Micro-ATX',sock:'AM5',ram:'DDR5',ff:'mATX'},
+        {n:'B650 · AM5 · DDR5 · ATX',sock:'AM5',ram:'DDR5',ff:'ATX'},
+        {n:'B760 · LGA1700 · DDR4 · Micro-ATX',sock:'LGA1700',ram:'DDR4',ff:'mATX'},
+        {n:'Z790 · LGA1700 · DDR5 · ATX',sock:'LGA1700',ram:'DDR5',ff:'ATX'}]},
+      ram:{t:'内存',o:[
+        {n:'DDR4 · 2 × 8 GB · 3200 MT/s',ty:'DDR4',m:2,gb:16},
+        {n:'DDR4 · 2 × 16 GB · 3200 MT/s',ty:'DDR4',m:2,gb:32},
+        {n:'DDR5 · 1 × 32 GB · 5600 MT/s',ty:'DDR5',m:1,gb:32},
+        {n:'DDR5 · 2 × 8 GB · 5600 MT/s',ty:'DDR5',m:2,gb:16},
+        {n:'DDR5 · 2 × 16 GB · 6000 MT/s',ty:'DDR5',m:2,gb:32}]},
       gpu:{t:'显卡',o:[
-        {n:'没有 （处理器图）',w:0,v:0},
+        {n:'无（使用处理器核显）',w:0,v:0},
         {n:'GPU-8 · 8 GB · 160 W',w:160,v:8},
         {n:'GPU-12 · 12 GB · 220 W',w:220,v:12},
         {n:'GPU-16 · 16 GB · 320 W',w:320,v:16}]},
-      ssd:{t:'Asosiy disk',o:[
-        {n:'硬盘 · 2 TB · 7200rpm',ty:'HDD'},
-        {n:'SATA SSD · 1 TB 的时间',ty:'SATA'},
+      ssd:{t:'主硬盘',o:[
+        {n:'HDD · 2 TB · 7200 rpm',ty:'HDD'},
+        {n:'SATA SSD · 1 TB',ty:'SATA'},
         {n:'NVMe SSD · PCIe 4.0 · 1 TB',ty:'NVMe'}]},
       psu:{t:'电源',o:[{n:'450 W',w:450},{n:'550 W',w:550},{n:'650 W',w:650},{n:'750 W',w:750},{n:'850 W',w:850}]},
       cs:{t:'机箱',o:[
-        {n:'Mini-ITX korpus',ok:['ITX']},
-        {n:'Micro-ATX korpus',ok:['mATX','ITX']},
+        {n:'Mini-ITX 机箱',ok:['ITX']},
+        {n:'Micro-ATX 机箱',ok:['mATX','ITX']},
         {n:'ATX Midi-tower',ok:['ATX','mATX','ITX']}]}
     };
     var K=['cpu','mb','ram','gpu','ssd','psu','cs'];
     var S=[
-      {n:'1. 视频组装站 （4K）',d:'Kamida 8 yadro; kamida 32 GB RAM ikki kanalli rejimda; NVMe disk; videokarta kamida 12 GB; barcha qismlar mos va PSU yetarli.',
-       f:function(c,need){ return [[c.cpu.c>=8,'kamida 8 yadro'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
-      {n:'2. 办公室和学习计算机',d:'Kamida 6 yadro; kamida 16 GB ikki kanalli; SSD (SATA yoki NVMe); alohida videokarta shart emas; PSU yetarli, lekin 550 W dan oshmasin (ortiqcha xarajat).',
-       f:function(c){ return [[c.cpu.c>=6,'kamida 6 yadro'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB, 2 modul'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
-      {n:'3 ， 小体式多媒体',d:'Micro-ATX korpus; kamida 32 GB ikki kanalli; NVMe; videokarta iste’moli 220 W dan oshmasin (kichik korpusda issiqlik).',
-       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX korpus'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB, 2 modul'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
-      {n:'主持人. 流媒体+编辑，最强大',d:'Eng ko‘p yadroli protsessor; 32 GB DDR5 ikki kanalli; 16 GB videokarta; NVMe; ATX korpus; PSU — yetarli bo‘lganlar ichida <b>eng kichigi</b> (ortiqcha zaxirasiz).',
-       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14 yadroli protsessor'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 GB DDR5，2 模块'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX korpus'],[c.psu.w===min,'最小足够的PSU （'+(min||'—')+' W)']]; }}
+      {n:'1. 视频剪辑工作站（4K）',d:'至少8核；至少32 GB双通道内存；NVMe硬盘；显存至少12 GB的显卡；所有部件兼容且电源够用。',
+       f:function(c,need){ return [[c.cpu.c>=8,'至少 8 核'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB，2 条'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.v>=12,'VRAM ≥ 12 GB']]; }},
+      {n:'2. 办公与学习电脑',d:'至少6核；至少16 GB双通道；SSD（SATA或NVMe）；无需独立显卡；电源够用但不超过550 W（避免多花钱）。',
+       f:function(c){ return [[c.cpu.c>=6,'至少 6 核'],[c.ram.gb>=16&&c.ram.m===2,'≥ 16 GB，2 条'],[c.ssd.ty!=='HDD','SSD'],[c.psu.w<=550,'PSU ≤ 550 W']]; }},
+      {n:'3. 小机箱多媒体电脑',d:'Micro-ATX机箱；至少32 GB双通道；NVMe；显卡功耗不超过220 W（小机箱散热所限）。',
+       f:function(c){ return [[c.cs.n.indexOf('Micro-ATX')===0,'Micro-ATX 机箱'],[c.ram.gb>=32&&c.ram.m===2,'≥ 32 GB，2 条'],[c.ssd.ty==='NVMe','NVMe disk'],[c.gpu.w<=220,'GPU ≤ 220 W']]; }},
+      {n:'终极挑战：直播+剪辑，最强配置',d:'核心最多的处理器；32 GB DDR5双通道；16 GB显卡；NVMe；ATX机箱；电源选够用型号中<b>最小的</b>（不留多余余量）。',
+       f:function(c,need){ var min=null; D.psu.o.forEach(function(p){ if(min===null&&p.w>=need) min=p.w; }); return [[c.cpu.c>=14,'14 核处理器'],[c.ram.ty==='DDR5'&&c.ram.gb>=32&&c.ram.m===2,'32 GB DDR5，2条'],[c.gpu.v>=16,'VRAM 16 GB'],[c.ssd.ty==='NVMe','NVMe'],[c.cs.n.indexOf('ATX Midi')===0,'ATX 机箱'],[c.psu.w===min,'够用的最小电源（'+(min||'—')+' W)']]; }}
     ];
     var g=$('.a10-g'), sel={}, solved={}, ss=$('.a10-s');
     S.forEach(function(s,i){ ss.add(new Option(s.n,i)); });
     K.forEach(function(k){ var d=document.createElement('div'); var l=document.createElement('label'); l.textContent=D[k].t; var s=document.createElement('select'); s.setAttribute('aria-label',D[k].t);
-      s.add(new Option('— tanlang —',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
+      s.add(new Option('——请选择——',-1)); D[k].o.forEach(function(o,i){ s.add(new Option(o.n,i)); }); s.addEventListener('change',upd); sel[k]=s; d.appendChild(l); d.appendChild(s); g.appendChild(d); });
     function cur(){ var c={}; for(var i=0;i<K.length;i++){ var v=+sel[K[i]].value; if(v<0) return null; c[K[i]]=D[K[i]].o[v]; } return c; }
     function need(c){ return Math.ceil((c.cpu.w+c.gpu.w+80)*1.3); }
     function compat(c){
-      return [[c.cpu.sock===c.mb.sock,'Socket: protsessor '+c.cpu.sock+', anakart '+c.mb.sock],
-        [c.ram.ty===c.mb.ram,'存储类型：模块 '+c.ram.ty+', anakart '+c.mb.ram],
-        [c.cs.ok.indexOf(c.mb.ff)>=0,'Form-faktor: '+c.mb.ff+' plata → '+c.cs.n],
-        [c.gpu.w>0||c.cpu.ig===1,'Tasvir chiqishi: '+(c.gpu.w>0?'videokarta bor':(c.cpu.ig?'protsessor grafikasi':'没有GPU和显卡，就没有图像了！'))],
-        [c.psu.w>=need(c),'Quvvat: kerak ≥ '+need(c)+' W, tanlangan '+c.psu.w+' W']];
+      return [[c.cpu.sock===c.mb.sock,'插槽：处理器 '+c.cpu.sock+'，主板 '+c.mb.sock],
+        [c.ram.ty===c.mb.ram,'内存类型：内存条 '+c.ram.ty+'，主板 '+c.mb.ram],
+        [c.cs.ok.indexOf(c.mb.ff)>=0,'规格尺寸： '+c.mb.ff+' 主板 → '+c.cs.n],
+        [c.gpu.w>0||c.cpu.ig===1,'画面输出： '+(c.gpu.w>0?'有独立显卡':(c.cpu.ig?'处理器核显':'处理器无核显且无独立显卡——没有画面！'))],
+        [c.psu.w>=need(c),'功率：需要 ≥ '+need(c)+' W，已选 '+c.psu.w+' W']];
     }
     function upd(){
-      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>Talablar:</b> '+sc.d;
+      var c=cur(), sc=S[+ss.value]; $('.a10-sc').innerHTML='<b>要求：</b> '+sc.d;
       var lines=K.map(function(k){ var v=+sel[k].value; return (D[k].t+':                 ').slice(0,18)+(v<0?'—':D[k].o[v].n); });
-      if(c) lines.push('','Hisobiy iste’mol: '+(c.cpu.w+c.gpu.w+80)+' W  →  zaxira bilan '+need(c)+' W');
+      if(c) lines.push('','估算功耗： '+(c.cpu.w+c.gpu.w+80)+' W  →  加余量后 '+need(c)+' W');
       $('.a10-sheet').textContent=lines.join('\n');
-      if(!c){ $('.a10-ck').innerHTML='<div>选择所有7个组件，然后检查是否合适.</div>'; return; }
-      $('.a10-ck').innerHTML='<b>Moslik</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
+      if(!c){ $('.a10-ck').innerHTML='<div>请选齐全部7个部件——之后才检查兼容性。</div>'; return; }
+      $('.a10-ck').innerHTML='<b>兼容性</b>'+compat(c).map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('');
     }
     ss.addEventListener('change',upd);
     $('.a10-go').addEventListener('click',function(){
       var c=cur(), box=$('.a10-ck'); if(!c){ upd(); return; }
       var i=+ss.value, comp=compat(c), req=S[i].f(c,need(c)), all=comp.concat(req).every(function(r){ return r[0]; });
-      box.innerHTML='<b>Moslik</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<b style="display:block;margin-top:6px">Ssenariy talablari</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
-        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: Konfiguratsiya qabul qilindi!':':ik-xato: Hali hammasi bajarilmagan — qizil qatorlarni tuzating.')+'</div>';
-      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='Yechilgan: '+n+' / 4'+(n===4?' ✓':''); }
+      box.innerHTML='<b>兼容性</b>'+comp.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<b style="display:block;margin-top:6px">场景要求</b>'+req.map(function(r){ return '<div class="'+(r[0]?'y':'n')+'">'+(r[0]?'✓ ':'✗ ')+r[1]+'</div>'; }).join('')+
+        '<div style="margin-top:8px;font-weight:700" class="'+(all?'y':'n')+'">'+(all?':ik-kubok: 配置方案已通过！':':ik-xato: 尚未全部达标——请修正红色行。')+'</div>';
+      if(all){ solved[i]=true; var n=Object.keys(solved).length; $('.a10-done').textContent='已解决： '+n+' / 4'+(n===4?' ✓':''); }
     });
     upd();
   })();
@@ -938,10 +938,10 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Grafikasiz protsessor","task":"<p>在配置程序中，选择CPU-4 （图形） 和视频卡：无.</p>","predict":{"q":"如果计算机崩了，会发生什么？","o":["Hammasi ishlaydi","电脑打开，但显示器没有图像","Protsessor kuyadi","没有安装Windows，但有图片"],"a":1},"result":"在相容性块中警告\"没有图片\".","why":"如果处理器没有图形核心，主机的视频输出将无法工作 需要单独的显卡.","more":"Bunday protsessorlar odatda nomidagi maxsus harf bilan belgilanadi; spetsifikatsiyani o‘qing."},
-   {"t":"一个大模块","task":"<p>在安装脚本中，选择DDR5 · 1 × 32 GB作为内存，其他的都正常.</p>","predict":{"q":"这种情况是否会被接受？","o":["是的，32GB足够了","没有  不符合单通道模式","没有  不兼容DDR5","是的，但没有足够的PSU"],"a":1},"result":"≥32GB，红色为2个模块.","why":"容量足够大，但一个模块将传输能力减半.","more":"接下来，我们可以添加第二个类似的模块以实现双通道模式."},
-   {"t":"在任务管理器中使用过","task":"<p>任务管理器 → 内存： Slots used： 1 of 2，容量为 16 GB.</p>","predict":{"q":"Qanday xulosa?","o":["Bitta 16 GB modul, bir kanalli rejim; ikkinchi uya bo‘sh","两个模块，两个通道","Xotira nosoz","不知数个帐"],"a":0},"result":"已安装了一个模块.","why":"充电的数量是模块的数量. 一个模块是一个单通道模式.","more":"升级：添加一个具有相同参数的第二个模块."},
-   {"t":"视频卡在不正确的插槽中","task":"<p>GPU-Z: Bus Interface «PCIe x16 4.0 @ x4 4.0», karta to‘liq yuklamada.</p>","predict":{"q":"Ehtimoliy sabab?","o":["卡片安装在一个低 x4线性槽中","这就是节能，正常.","Drayver eskirgan","PSU kuchsiz"],"a":0},"result":"Karta yuqori x16 slotga ko‘chirilganda «@ x16 4.0» bo‘ldi.","why":"如果线路的数量减少，那就不是节省了电力，而是限制了插槽功能.","more":"Bo‘sh turganda <b>avlod</b> (4.0 → 1.1) pasayishi esa energiya tejash uchun normal."}]
+  [{"t":"无核显处理器","task":"<p>在配置器中选择CPU-4（无核显）和“显卡：无”。</p>","predict":{"q":"按此组装电脑会怎样？","o":["一切正常","电脑能开机，但显示器没有画面","处理器会烧毁","无法安装Windows，但有画面"],"a":1},"result":"兼容性区域出现“没有画面”警告。","why":"处理器没有图形核心时，主板视频接口不起作用——必须配独立显卡。","more":"这类处理器通常在型号中带特殊字母标识；请查阅规格。"},
+   {"t":"单条大容量内存","task":"<p>在剪辑场景中内存选“DDR5 · 1 × 32 GB”，其余保持正确。</p>","predict":{"q":"该场景能通过吗？","o":["能，32 GB够了","不能——单通道不符合要求","不能——DDR5不兼容","能，但电源不够"],"a":1},"result":"“≥ 32 GB，2条”一行显示为红色。","why":"容量足够，但单条内存使带宽减半。","more":"以后可再加一条同款内存，升级为双通道。"},
+   {"t":"任务管理器中的Slots used","task":"<p>任务管理器 → Memory：“Slots used: 1 of 2”，容量16 GB。</p>","predict":{"q":"结论是什么？","o":["一条16 GB内存，单通道；第二个插槽空闲","两条内存，双通道","内存故障","插槽数量未知"],"a":0},"result":"装了一条内存。","why":"已用插槽数即内存条数。一条内存即单通道。","more":"升级方案：加装一条参数相同的内存。"},
+   {"t":"显卡插错插槽","task":"<p>GPU-Z：Bus Interface为“PCIe x16 4.0 @ x4 4.0”，显卡处于满载。</p>","predict":{"q":"可能的原因？","o":["显卡插在下方的x4通道插槽","这是节能，属正常","驱动程序过旧","电源功率不足"],"a":0},"result":"把显卡移到上方x16插槽后变为“@ x16 4.0”。","why":"若负载下通道数减少，那不是节能——而是插槽能力受限。","more":"而空闲时<b>代次</b>下降（4.0 → 1.1）是正常的节能行为。"}]
   </script></div>
 </section>
 
@@ -950,7 +950,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
   <p class="lead-p">7 个任务，由易到难。配置器和对比器会自动判定；计算任务使用“检查”按钮。</p>
 
   <div class="w-match" data-title="1. 参数 ↔ 在哪里查看" data-desc="为每个参数匹配最容易查看它的位置。"><script type="application/json">
-  [["BIOS 模式 （UEFI 或传统）","msinfo32 → 系统摘要"],["存储器模块数 （使用的slots）","Task Manager → Performance → Memory"],["显卡驱动器和DirectX","dxdiag → Display"],["RAM 模块的部分号和 XMP 配置文件","CPU-Z → SPD"],["视频卡插槽模式 （Bus接口）","GPU-Z"],["磁盘接口 （BusType： NVMe/ SATA）","PowerShell: Get-PhysicalDisk"],["PSU quvvati","机身内PSU标签"]]
+  [["BIOS Mode（UEFI或Legacy）","msinfo32 → System Summary"],["内存条数量（Slots used）","Task Manager → Performance → Memory"],["显卡驱动和DirectX","dxdiag → Display"],["内存条的Part Number和XMP配置","CPU-Z → SPD"],["显卡插槽模式（Bus Interface）","GPU-Z"],["硬盘接口（BusType：NVMe/SATA）","PowerShell: Get-PhysicalDisk"],["电源功率","机箱内的电源标签"]]
   </script></div>
 
   <div class="card"><h4 style="margin-top:0">2–4. 配置器场景</h4><p style="margin:0">在配置器中完成场景 1、2、3（每个是独立任务）。把每个方案的规格清单截图附到报告中，并用一句话说明理由：为什么选这款处理器和显卡？</p></div>
@@ -960,7 +960,7 @@ PS&gt; Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersio
 tezlik = int(input())
 kanal = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"bir kanalli"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3200\n2","out":"O‘tkazuvchanlik: 51.2 GB/s"},{"in":"3200\n1","out":"O‘tkazuvchanlik: 25.6 GB/s","nom":"单通道"},{"in":"6000\n2","out":"O‘tkazuvchanlik: 96.0 GB/s"},{"in":"5600\n1","out":"O‘tkazuvchanlik: 44.8 GB/s"},{"in":"2666\n2","out":"O‘tkazuvchanlik: 42.7 GB/s"}]</script>
   <script type="text/plain" class="yechim">
 tezlik = int(input())
 kanal = int(input())
@@ -972,7 +972,7 @@ print(f"O‘tkazuvchanlik: {gbs:.1f} GB/s")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"har xil hajm"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n8589934592 3200\n8589934592 3200","out":"Modullar: 2\nJami: 16 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"1\n17179869184 3200","out":"Modullar: 1\nJami: 16 GB\nRejim: bir kanalli"},{"in":"2\n17179869184 3200\n8589934592 3200","out":"Modullar: 2\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"容量不同"},{"in":"4\n8589934592 3200\n8589934592 3200\n8589934592 3200\n8589934592 3200","out":"Modullar: 4\nJami: 32 GB\nRejim: ikki kanalli (ehtimol)"},{"in":"3\n8589934592 2666\n8589934592 2666\n8589934592 2666","out":"Modullar: 3\nJami: 24 GB\nRejim: aralash — tekshiring","nom":"奇数"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 hajmlar = []
@@ -1023,11 +1023,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"处理器和主板兼容的第一个条件是什么？","o":["保持相同的套接口","保持颜色一致","同一个制造商","保持相同的 TDP"],"a":0,"e":"Socket mos bo‘lmasa protsessor fizik jihatdan o‘rnatilmaydi; keyin chipset va BIOS qo‘llab-quvvatlashi tekshiriladi."},
-   {"q":"在双通道模式下，DR4-3200内存的理论传输容量是多少？","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
-   {"q":"在哪个标准工具上可以查看BIOS模式 （UEFI或Legacy） 和安全启动状态？","o":["msinfo32","dxdiag","Task Manager","Device Manager"],"a":0,"e":"系统摘要部分包含BIOS模式和安全启动状态."},
-   {"q":"微ATX主卡是否可以安装在ATX体内？","o":["大体也可以接收小板","没有，只能使用微ATX","仅使用适配器","仅限Mini-ITX体"],"a":0,"e":"对于mATX和Mini-ITX来说，ATX的体内也有固定孔.否则它就不容纳了."},
-   {"q":"哪个工具是最适合在不需要安装的情况下查看视频卡内存 （VRAM） 和驱动程序版本的？","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag显示了设备名称，内存和驱动器的数据."}]
+  [{"q":"处理器与主板兼容的首要条件是什么？","o":["socket相同","颜色相同","同一厂商","TDP相同"],"a":0,"e":"socket不匹配，处理器在物理上无法安装；之后再核对芯片组和BIOS支持。"},
+   {"q":"DDR4-3200内存在双通道下的理论带宽是多少？","o":["51.2 GB/s","25.6 GB/s","3.2 GB/s","102.4 GB/s"],"a":0,"e":"3200 × 8 × 2 / 1000 = 51.2 GB/s."},
+   {"q":"用哪个系统自带工具可以查看BIOS模式（UEFI或Legacy）和Secure Boot状态？","o":["msinfo32","dxdiag","Task Manager","设备管理器（Device Manager）"],"a":0,"e":"System Summary部分有BIOS Mode和Secure Boot State两行。"},
+   {"q":"Micro-ATX主板能装进ATX机箱吗？","o":["能——大机箱也兼容更小的主板","不能，只能装Micro-ATX机箱","必须用转接件","只能装Mini-ITX机箱"],"a":0,"e":"ATX机箱也有mATX和Mini-ITX的固定孔。反过来则装不下。"},
+   {"q":"不安装任何软件，查看显存（VRAM）和驱动版本用哪个工具方便？","o":["dxdiag → Display","msconfig","Disk Management","services.msc"],"a":0,"e":"dxdiag显示图形设备名称、显存和驱动信息。"}]
   </script></div>
 </section>
 
@@ -1049,18 +1049,18 @@ else:
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“Intel 和 AMD 处理器的主要特性”</b>（6 学时）。针对你编号对应的任务，从两家厂商的现行处理器系列中各选一款合适的型号（依据厂商官方规格页面），列表比较参数，结合匹配的主板（插槽、芯片组、内存类型）写出结论。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["廉价的办公和文档计算机 （需要有图形处理器）.",
-   "4K视频编辑站：多核心和内存传输是重要的.",
-   "游戏电脑：分析单个核心的性能和关键性.",
-   "学生笔记本：节能与集成图形.",
-   "小型服务器 （文件服务器，虚拟机）：核心数量，内存容量和虚拟化.",
-   "这是一个 3D 染农场的节点：多流效率和 TDP.",
-   "流媒体计算机：比较视频编码 （设备编码器） 的功能.",
-   "迷你PC （小型机身）：TDP限制和冷却.",
-   "编程和编译的工作站：内核，缓存和RAM.",
-   "为了处理人工智能，请分析是否有NPU.",
-   "科室计算机类 （20台相同的计算机）：价格/效率和可靠性.",
-   "升级旧计算机：在现有套件中找到最强大的处理器."]
+  ["用于办公和文档处理的廉价电脑（处理器必须带核显）。",
+   "4K视频剪辑工作站：多核心和内存带宽很重要。",
+   "游戏电脑：分析单核性能和缓存的重要性。",
+   "学生笔记本：节能性与集成显卡。",
+   "小型服务器（文件服务器、虚拟机）：核心数、内存容量和虚拟化。",
+   "3D渲染农场节点：多线程性能和TDP。",
+   "直播电脑：比较视频编码能力（硬件编码器）。",
+   "迷你主机（小机箱）：TDP限制与散热。",
+   "编程与编译工作站：核心、缓存和内存。",
+   "用于人工智能的笔记本：分析处理器是否带神经网络单元（NPU）。",
+   "教研室机房（20台相同电脑）：性价比与可靠性。",
+   "旧电脑升级：在现有socket范围内寻找性能最强的处理器。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1257,7 +1257,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1271,7 +1271,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1280,7 +1280,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1403,7 +1403,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

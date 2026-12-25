@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/1_Maruza_darslari/13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/1_Maruza_darslari/13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/1_Maruza_darslari/13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/1_Maruza_darslari/13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "ktx", "title": "数据备份、恢复和存储技术", "lead": "硬盘坏掉从不打招呼：今天还好好的，明天就“咔哒咔哒”响。毕业设计的唯一一份、家里的婚礼录像、商店一整年的账目——没有备份，任何师傅都可能无法找回。本课你将学会在模拟器中规划备份类型（完整、增量、差异）、存储介质、恢复技术和“3-2-1”法则。", "duration": "2 个学时（80 分钟）", "goals": ["说明数据丢失的主要原因和备份的必要性", "按容量和恢复速度比较完全备份、增量备份和差异备份", "区分文件级备份、磁盘映像、同步和RAID", "你知道从备份中恢复文件、系统映像和已删除数据的方法", "计算RPO和RTO指标并论证备份计划", "基于3-2-1规则、加密和离线副本设计安全的备份系统"], "plan": ["数据备份的概念及其必要性", "数据备份方法与存储工具", "从备份副本中恢复数据的技术", "组织安全的数据存储和备份系统"], "file": "13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "ktx", "title": "数据备份、恢复和存储技术", "lead": "硬盘坏掉从不打招呼：今天还好好的，明天就“咔哒咔哒”响。毕业设计的唯一一份、家里的婚礼录像、商店一整年的账目——没有备份，任何师傅都可能无法找回。本课你将学会在模拟器中规划备份类型（完整、增量、差异）、存储介质、恢复技术和“3-2-1”法则。", "duration": "2课时（80分钟）", "goals": ["说明数据丢失的主要原因和备份的必要性", "按容量和恢复速度比较完全备份、增量备份和差异备份", "区分文件级备份、磁盘映像、同步和RAID", "你知道从备份中恢复文件、系统映像和已删除数据的方法", "计算RPO和RTO指标并论证备份计划", "基于3-2-1规则、加密和离线副本设计安全的备份系统"], "plan": ["数据备份的概念及其必要性", "数据备份方法与存储工具", "从备份副本中恢复数据的技术", "组织安全的数据存储和备份系统"], "file": "13_Malumotlarni_zaxiralash_tiklash_va_saqlash_texnologiyalari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -651,14 +651,14 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"备份（backup）","d":"存放在别处的原始数据副本，在原始数据丢失时用于恢复。"},
-   {"t":"Tiklash (restore)","d":"把数据或整个系统从备份中恢复到可工作的状态。"},
+   {"t":"还原（restore）","d":"把数据或整个系统从备份中恢复到可工作的状态。"},
    {"t":"完整备份（full backup）","d":"所选全部数据的完整副本。恢复容易，但需要大量空间和时间。"},
    {"t":"增量备份（incremental）","d":"仅备份自上一次任意备份以来更改的数据。快速且紧凑，但恢复时需要整个备份链。"},
    {"t":"差异备份（differential）","d":"自上一次完全备份以来更改的全部数据。恢复时有完全备份 + 最新的差异备份就够了。"},
    {"t":"磁盘映像（image）","d":"磁盘或分区连同分区、引导程序和操作系统的完整“快照”。用于恢复整个系统。"},
    {"t":"RPO","d":"Recovery Point Objective——我们能接受丢失多长时间的数据。每日备份时 RPO ≈ 24 小时。"},
    {"t":"RTO","d":"Recovery Time Objective——故障发生后系统需要多长时间重新工作。"},
-   {"t":"3-2-1 qoidasi","d":"至少3份副本，保存在2种不同类型的介质上，其中1份存放在异地（offsite）。"},
+   {"t":"3-2-1 原则","d":"至少3份副本，保存在2种不同类型的介质上，其中1份存放在异地（offsite）。"},
    {"t":"Ransomware（勒索病毒）","d":"加密文件并索要赎金才解密的恶意程序。对抗它最可靠的办法是离线备份或不可更改的备份。"}
   ]
   </script></div>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
   <p>对商店收银台来说，RPO可能是1小时，RTO是2小时——昨天的销售数据一旦丢失，税务报表就会出问题。对学生的课程作业来说，每日备份（RPO 24小时）和几小时的恢复就够了。要求越严格，备份系统越贵。</p>
 
   <div class="w-tf" data-title="快速检测：主题 13.1"><script type="application/json">
-  [{"s":"RAID 1阵列完全可以替代备份。","a":false,"e":"RAID faqat disk nosozligidan himoya qiladi; o‘chirilgan yoki shifrlangan fayl ikkala diskda ham yo‘qoladi."},
+  [{"s":"RAID 1阵列完全可以替代备份。","a":false,"e":"RAID只能防硬盘故障；被删除或加密的文件在两块盘上都会丢失。"},
    {"s":"每日备份时，最坏情况下可能丢失一天的数据（RPO ≈ 24小时）。","a":true,"e":"如果故障发生在下一次备份之前，上次备份之后的更改就会丢失。"},
    {"s":"同一磁盘D:分区上的副本在磁盘损坏后依然保留。","a":false,"e":"分区在同一块物理磁盘上——会随磁盘一起丢失。"},
    {"s":"RTO表示系统需要多长时间重新工作。","a":true,"e":"Recovery Time Objective——允许的恢复时间。"}]
@@ -812,7 +812,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-match" data-title="情境——最合适的方法"><script type="application/json">
-  [["笔记本磁盘整体更换，要保留所有程序和设置","磁盘映像（image）"],["找回昨天被删除的一个Word文件","文件历史记录 / 文件级备份"],["每周一次完全备份，每天占用空间最小","To‘liq + inkremental"],["恢复时只用两份副本","To‘liq + differensial"],["即使发生火灾数据也要保留","异地（云或另一栋楼）"]]
+  [["笔记本磁盘整体更换，要保留所有程序和设置","磁盘映像（image）"],["找回昨天被删除的一个Word文件","文件历史记录 / 文件级备份"],["每周一次完全备份，每天占用空间最小","完全 + 增量"],["恢复时只用两份副本","完全 + 差异"],["即使发生火灾数据也要保留","异地（云或另一栋楼）"]]
   </script></div>
 </section>
 
@@ -881,7 +881,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m13-rr'); if(!w) return;
     function q(c){return w.querySelector('.'+c);}
     var SP={usb:120,ssd:400,nas:100};
-    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' soat'+(M?' '+M+' daq':'');}
+    function hm(h){if(h<1)return Math.round(h*60)+' daq';var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}return H+' 小时'+(M?' '+M+' daq':'');}
     function calc(){
       var iv=+q('r-int').value, V=Math.max(0,+q('r-v').value||0), m=q('r-m').value, net=Math.max(1,+q('r-net').value||1), prep=Math.max(0,+q('r-prep').value||0);
       var trpo=+q('r-trpo').value, trto=+q('r-trto').value;
@@ -891,9 +891,9 @@ code{color:var(--accent)}
       var okR=iv<=trpo, okT=rto<=trto;
       q('r-o1').className='o r-o1 '+(okR?'ok':'no'); q('r-o2').className='o r-o2 '+(okT?'ok':'no');
       var t=[];
-      t.push(okR?':ik-ok: RPO maqsadga mos.':':ik-xato: RPO maqsaddan katta — zaxirani tez-tez oling (masalan, inkremental har '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' soatda).');
-      if(okT) t.push(':ik-ok: RTO maqsadga mos.');
-      else t.push(':ik-xato: RTO maqsaddan katta — '+(m==='cloud'?'从云端恢复取决于互联网：请增加本地副本（USB/NAS）——3-2-1规则正是为此而设。':'tezroq vosita (SSD, NAS) yoki oldindan tayyor zaxira kompyuter/disk tasviri kerak; birinchi navbatda eng muhim ma’lumotni tiklang.'));
+      t.push(okR?':ik-ok: RPO 达到目标。':':ik-xato: RPO超过目标——请更频繁地备份（例如，增量备份每 '+(trpo>=1?Math.max(1,Math.floor(trpo)):1)+' 小时）。');
+      if(okT) t.push(':ik-ok: RTO 达到目标。');
+      else t.push(':ik-xato: RTO超过目标—— '+(m==='cloud'?'从云端恢复取决于互联网：请增加本地副本（USB/NAS）——3-2-1规则正是为此而设。':'需要更快的介质（SSD、NAS）或预先备好的备用电脑/磁盘映像；优先恢复最重要的数据。'));
       q('m13-tip').innerHTML=t.join('<br>');
     }
     w.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
@@ -902,9 +902,9 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"增量备份链中有一份副本损坏","task":"<p>周日——完全备份，周一至周五——增量备份。周二的增量文件损坏。故障发生在周五。</p>","predict":{"q":"你能恢复到什么状态？","o":["只能恢复到周一的状态","Juma holatigacha","什么都无法恢复","Faqat seshanbagacha"],"a":0},"result":"Yakshanba + dushanba — butun; seshanba buzilgani uchun undan keyingi inkrementallar ham foydasiz.","why":"增量备份链的每一环都依赖前一环。所以备份软件都有校验（validation）副本的功能，并且会定期更新完全备份。"},
+  [{"t":"增量备份链中有一份副本损坏","task":"<p>周日——完全备份，周一至周五——增量备份。周二的增量文件损坏。故障发生在周五。</p>","predict":{"q":"你能恢复到什么状态？","o":["只能恢复到周一的状态","恢复到周五的状态","什么都无法恢复","只能恢复到周二"],"a":0},"result":"周日+周一完好；由于周二损坏，其后的增量备份也无法使用。","why":"增量备份链的每一环都依赖前一环。所以备份软件都有校验（validation）副本的功能，并且会定期更新完全备份。"},
    {"t":"从SSD上删除的文件","task":"<p>一名学生用Shift+Delete删除了NVMe SSD上的一个文件夹，一天后才运行恢复软件。没有备份。</p>","predict":{"q":"恢复的可能性有多大？","o":["很低——TRIM可能已经清理了这些块","100%——总能恢复","只有有RAID才行","SSD上的文件无法删除"],"a":0},"result":"多数情况下恢复软件找到的只是空（已清零）的块。","why":"由于TRIM，从SSD上删除的数据很快就会被物理清除。唯一可靠的保护是事先做好的备份。"},
-   {"t":"Ransomware和已连接的磁盘","task":"<p>办公室计算机每天备份到一块一直连接着的外置硬盘。Ransomware进入了系统。</p>","predict":{"q":"外置硬盘上的备份可能会怎样？","o":["它也可能被加密","肯定会安然无恙","Avtomatik tozalanadi","病毒只影响C:"],"a":0},"result":"已连接并分配了盘符的磁盘对系统来说就是普通磁盘——病毒也可以加密它。","why":"所以至少要有一份副本是<b>离线</b>（断开连接）的，或者是不可更改（immutable）的。"}]
+   {"t":"Ransomware和已连接的磁盘","task":"<p>办公室计算机每天备份到一块一直连接着的外置硬盘。Ransomware进入了系统。</p>","predict":{"q":"外置硬盘上的备份可能会怎样？","o":["它也可能被加密","肯定会安然无恙","自动清除","病毒只影响C:"],"a":0},"result":"已连接并分配了盘符的磁盘对系统来说就是普通磁盘——病毒也可以加密它。","why":"因此至少要有一份副本是<b>离线的</b>（断开连接）或不可更改的（immutable）。"}]
   </script></div>
 </section>
 
@@ -947,9 +947,9 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m13-pl'); if(!w) return;
-    var MED={hdd:'移动HDD',ssd2:'外置 SSD',usb:'U盘',nas:'NAS',cloud:'Bulut xizmati',tape:'Magnit lenta',same:'同一块SSD上的另一个文件夹'};
-    var LOC={pc:'在这台计算机内部',room:'同一房间/同一栋楼',home:'另一栋楼/另一座城市',cl:'bulut (provayder)'};
-    var CON={on:'doim ulangan',off:'断开保存（离线）',imm:'不可更改（immutable）'};
+    var MED={hdd:'移动HDD',ssd2:'外置 SSD',usb:'U盘',nas:'NAS',cloud:'云服务',tape:'磁带',same:'同一块SSD上的另一个文件夹'};
+    var LOC={pc:'在这台计算机内部',room:'同一房间/同一栋楼',home:'另一栋楼/另一座城市',cl:'云端（服务商）'};
+    var CON={on:'始终连接',off:'断开保存（离线）',imm:'不可更改（immutable）'};
     var L=[{m:'hdd',l:'room',c:'on'}];
     function opt(o,v){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+o[k]+'</option>';}).join('');}
     function draw(){
@@ -968,18 +968,18 @@ code{color:var(--accent)}
       var off=L.some(function(x){return (x.l==='home'||x.l==='cl')&&x.m!=='same';});
       var air=L.some(function(x){return x.c!=='on'&&x.m!=='same';});
       function set(c,ok,txt){var d=w.querySelector('.'+c);d.className=c+' '+(ok?'ok':'no');d.querySelector('b').textContent=txt;}
-      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'yo‘q'); set('c0',air,air?'bor':'yo‘q');
+      set('c3',copies>=3,copies); set('c2',media>=2,media); set('c1',off,off?'bor':'否'); set('c0',air,air?'bor':'否');
       if(!msg) return;
       var t=[];
-      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: «Shu SSD dagi boshqa papka» — disk buzilsa, u ham yo‘qoladi; bu nusxa xavfsizlikni oshirmaydi.');
-      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: Fleshka — ishonchliligi past vosita, uni yagona ofsayt nusxa qilmang.');
-      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: Eslatma: «shu SSD» faqat kompyuter ichida bo‘la oladi.');
-      if(copies<3) t.push(':ik-xato: Nusxalar kam — kamida 2 ta zaxira kerak.');
-      if(media<2) t.push(':ik-xato: Barcha nusxalar bir xil vositada.');
-      if(!off) t.push(':ik-xato: Ofsayt nusxa yo‘q — yong‘in yoki o‘g‘irlikda hammasi birga yo‘qoladi.');
-      if(!air) t.push(':ik-ogoh: Oflayn/immutable nusxa yo‘q — ransomware hamma ulangan nusxalarni shifrlashi mumkin.');
-      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: Ajoyib! Reja 3-2-1-1 talablariga javob beradi. Endi tiklashni muntazam sinashni (…-0) unutmang.');
-      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 3-2-1 bajarildi. Mukammallik uchun bitta oflayn yoki immutable nusxa qo‘shing.');
+      if(L.some(function(x){return x.m==='same';})) t.push(':ik-ogoh: “同一块SSD上的另一个文件夹”——硬盘坏了它也一起丢失；这种副本并不提高安全性。');
+      if(L.some(function(x){return x.m==='usb';})) t.push(':ik-ogoh: U 盘可靠性低，不要把它作为唯一的异地副本。');
+      if(L.some(function(x){return x.m==='same'&&x.l!=='pc';})) t.push(':ik-info: 注意：“同一块SSD”只能位于电脑内部。');
+      if(copies<3) t.push(':ik-xato: 副本太少——至少需要2份备份。');
+      if(media<2) t.push(':ik-xato: 所有副本都在同一种介质上。');
+      if(!off) t.push(':ik-xato: 没有异地副本——发生火灾或盗窃时会全部丢失。');
+      if(!air) t.push(':ik-ogoh: 没有离线/immutable副本——勒索软件可能加密所有已连接的副本。');
+      if(copies>=3&&media>=2&&off&&air) t.push(':ik-kubok: 太棒了！方案符合3-2-1-1要求。别忘了定期测试恢复（…-0）。');
+      else if(copies>=3&&media>=2&&off) t.push(':ik-ok: 已达到3-2-1。要做到完善，再加一份离线或immutable副本。');
       w.querySelector('.m13-msg').innerHTML=t.join('<br>');
     }
     w.querySelector('.m13-add').addEventListener('click',function(){if(L.length>=5)return;L.push({m:'cloud',l:'cl',c:'on'});draw();check(false);});
@@ -1048,14 +1048,14 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="讲座 13 结业测试"><script type="application/json">
   [{"q":"增量备份保存什么？","o":["自上一次任意备份以来更改的数据","每次保存全部数据","只保存自上一次完全备份以来的更改","只保存系统文件"],"a":0,"e":"增量备份——自前一次备份（完全或增量）以来的更改。"},
    {"q":"周日完全备份 + 每天差异备份。周四发生故障。恢复需要什么？","o":["周日完全备份 + 周四差异备份","所有日子的副本","只要周四的副本","周日和周一"],"a":0,"e":"差异备份包含自上一次完全备份以来的所有更改。"},
-   {"q":"RPO表示什么？","o":["允许的数据丢失时段","系统恢复时间","Disk tezligi","Zaxira hajmi"],"a":0,"e":"Recovery Point Objective——我们能恢复到哪个时间点。"},
+   {"q":"RPO表示什么？","o":["允许的数据丢失时段","系统恢复时间","磁盘速度","备份容量"],"a":0,"e":"Recovery Point Objective——我们能恢复到哪个时间点。"},
    {"q":"为什么RAID 1不能代替备份？","o":["被删除或被加密的文件在两块磁盘上同时改变","RAID 1非常慢","RAID 1只存在于服务器中","RAID 1会压缩数据"],"a":0,"e":"RAID只能防磁盘故障。"},
-   {"q":"3-2-1规则中的“1”表示什么？","o":["至少一份副本在别处（异地）","一份完全备份","每天备份一次","Bitta parol"],"a":0,"e":"3份副本，2种介质，1份异地。"},
-   {"q":"哪种副本最能防ransomware？","o":["离线或不可更改的副本","一直连接的外置硬盘","同一磁盘上的D:分区","Sinxronlanadigan papka"],"a":0,"e":"病毒够不到或无法更改的副本。"},
+   {"q":"3-2-1规则中的“1”表示什么？","o":["至少一份副本在别处（异地）","一份完全备份","每天备份一次","一个密码"],"a":0,"e":"3份副本，2种介质，1份异地。"},
+   {"q":"哪种副本最能防ransomware？","o":["离线或不可更改的副本","一直连接的外置硬盘","同一磁盘上的D:分区","同步文件夹"],"a":0,"e":"病毒够不到或无法更改的副本。"},
    {"q":"Windows使用哪种技术对打开的文件进行一致性备份？","o":["Volume Shadow Copy (VSS)","TRIM","S.M.A.R.T.","Secure Boot"],"a":0,"e":"VSS会创建瞬时快照。"},
    {"q":"为什么从SSD恢复已删除的文件往往很难？","o":["由于TRIM，控制器会清理已释放的块","SSD上没有文件系统","SSD是只读的","SSD上无法安装恢复软件"],"a":0,"e":"TRIM会把已删除的块通知给磁盘。"},
-   {"q":"磁盘整块更换后，连同操作系统和程序一起恢复，叫什么？","o":["Bare-metal tiklash","Inkremental tiklash","Sinxronlash","Defragmentatsiya"],"a":0,"e":"从完整映像恢复到空磁盘。"},
-   {"q":"300 GB数据通过100 Mbit/s互联网从云端恢复。大致需要多久？","o":["Taxminan 7 soat","10 daqiqa","1 soat","3 kun"],"a":0,"e":"100 Mbit/s ≈ 12,5 MB/s; 300 × 1024 / 12,5 ≈ 24 600 s ≈ 6,8 soat (+ amaliy yo‘qotishlar)."}]
+   {"q":"磁盘整块更换后，连同操作系统和程序一起恢复，叫什么？","o":["裸机恢复","增量恢复","同步","碎片整理"],"a":0,"e":"从完整映像恢复到空磁盘。"},
+   {"q":"300 GB数据通过100 Mbit/s互联网从云端恢复。大致需要多久？","o":["约 7 小时","10分钟","1 小时","3 天"],"a":0,"e":"100 Mbit/s ≈ 12.5 MB/s；300 × 1024 / 12.5 ≈ 24 600秒 ≈ 6.8小时（另加实际损耗）。"}]
   </script></div>
 </section>
 
@@ -1282,7 +1282,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1296,7 +1296,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

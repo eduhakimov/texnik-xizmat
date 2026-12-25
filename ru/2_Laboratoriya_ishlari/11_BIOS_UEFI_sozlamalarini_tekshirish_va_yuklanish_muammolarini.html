@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"BIOS (базовая система ввода-вывода)","d":"Встроенная прошивка - это программа, которая проверяет устройства и запускает операционную систему при включении компьютера."},
-   {"t":"UEFI","d":"Современные заменители BIOS: графический интерфейс, мышь, GPT-диски объемом более 2 ТБ, Secure Boot, быстрая загрузка."},
-   {"t":"POST (Power-On Self-Test) - проверка самостоятельно","d":"Самопроверка при сбое: процессор, память, видеокарта. в случае ошибки сигнал (beep) кода или отладные фонари на материнской карте."},
-   {"t":"CMOS / NVRAM и CR2032","d":"Память, в которой хранятся настройки. Батарейное устройство CR2032 сохраняет часы и (на некоторых пластинах) их настройки. Дата-время падает каждый раз, когда он садится."},
-   {"t":"Порядок загрузки (Boot order)","d":"Файл может искать загрузчиков на каких устройствах и в каком порядке. меню \" Загрузка \" позволяет выбрать, не меняя порядок загрузки."},
-   {"t":"Модуль поддержки совместимости (CSM)","d":"Режим Legacy в UEFI для устаревшего BIOS. Если он включен, Secure Boot не будет работать."},
-   {"t":"Secure Boot","d":"Защита UEFI, которая запускает только загрузчики с цифровой подписью. Против вредоносных программ на этапе загрузки (bootkits). Одно из требований Windows 11."},
-   {"t":"TPM 2.0 (fTPM / PTT)","d":"Модуль безопасности, хранящий криптографические ключи. В программном виде на современных процессорах: fTPM в AMD, PTT в Intel. Необходим для BitLocker и Windows 11."},
-   {"t":"XMP / EXPO","d":"Скоростные профили оперативной памяти (Intel XMP, AMD EXPO)."},
-   {"t":"Системный раздел (ESP) GPT и EFI","d":"GPT современная таблица разделов для UEFI. ESP подраздел в формате FAT32, который содержит загрузочные файлы (например, Windows Boot Manager)."}
+   {"t":"BIOS (Basic Input/Output System)","d":"Микропрограмма (firmware) на плате: при включении проверяет устройства и запускает загрузчик операционной системы. Старая, 16-битная традиция."},
+   {"t":"UEFI","d":"Современная замена BIOS: графический интерфейс, мышь, диски GPT больше 2 ТБ, Secure Boot, более быстрая загрузка. По привычке её тоже часто называют «BIOS»."},
+   {"t":"POST (Power-On Self-Test)","d":"Самопроверка при включении: процессор, память, видеокарта. При ошибке — звуковой (beep) код или отладочные индикаторы на плате."},
+   {"t":"CMOS / NVRAM и CR2032","d":"Память, где хранятся настройки. Батарейка-«таблетка» CR2032 поддерживает часы и (на некоторых платах) настройки. Если она села, дата и время каждый раз сбиваются."},
+   {"t":"Порядок загрузки (Boot order)","d":"На каких устройствах и в каком порядке firmware ищет загрузчик. Разовое меню загрузки (Boot Menu) позволяет выбрать, не меняя порядок."},
+   {"t":"CSM (Compatibility Support Module)","d":"Режим «совместимости со старым BIOS» внутри UEFI (Legacy). Если включён, Secure Boot не работает."},
+   {"t":"Secure Boot","d":"Защита UEFI, запускающая только загрузчики с цифровой подписью. Против вредоносных программ на этапе загрузки (bootkit). Одно из требований Windows 11."},
+   {"t":"TPM 2.0 (fTPM / PTT)","d":"Модуль безопасности для хранения криптографических ключей. В современных процессорах реализован программно: fTPM у AMD, PTT у Intel. Нужен для BitLocker и Windows 11."},
+   {"t":"XMP / EXPO","d":"Быстрые профили ОЗУ (Intel XMP, AMD EXPO). Если не включить, память работает на стандартной (более низкой) частоте."},
+   {"t":"GPT и системный раздел EFI (ESP)","d":"GPT — современная таблица разделов для UEFI. ESP — небольшой раздел в формате FAT32 с загрузочными файлами (например, Windows Boot Manager)."}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <p><b>Быстрая диагностика загрузки:</b> если на экране не появляется даже логотип производителя платы — проблема до конца POST (питание, процессор, память, видеокарта; смотрите на звуковые коды и debug-индикаторы, их значение — в руководстве к плате). Если логотип есть, а ошибка после него — это этап загрузочного устройства, загрузчика или ОС.</p>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Вы можете включить Secure Boot даже с включенным CSM.","a":false,"e":"Secure Boot faqat sof UEFI rejimida ishlaydi; avval CSM o‘chiriladi."},
-   {"s":"Если каждый раз, когда компьютер включается, дата возвращается назад в 2020 год, вам нужно заменить батарею CMOS.","a":true,"e":"CR2032 не сохраняет настройки часов и (на некоторых пластинах) времени, проведенного с батареей."},
-   {"s":"Меню загрузки (Boot Menu) постоянно меняет порядок загрузки.","a":false,"e":"Boot Menu faqat shu safar uchun tanlaydi; doimiy tartib BIOS/UEFI’dagi Boot bo‘limida."},
-   {"s":"Если XMP/EXPO не включен, оперативная память может работать ниже скорости в паспорте.","a":true,"e":"Standart (JEDEC) rejimda xotira konservativ chastotada ishlaydi; profil yoqilganda e’lon qilingan tezlikka chiqadi."}]
+  [{"s":"Secure Boot можно включить и при включённом CSM.","a":false,"e":"Secure Boot работает только в чистом режиме UEFI; сначала отключают CSM."},
+   {"s":"Если при каждом включении дата возвращается на 2020 год, нужно заменить батарейку CMOS.","a":true,"e":"Батарейка CR2032 села — часы и (на некоторых платах) настройки не сохраняются."},
+   {"s":"Разовое меню загрузки (Boot Menu) меняет порядок загрузки навсегда.","a":false,"e":"Boot Menu выбирает только на этот раз; постоянный порядок — в разделе Boot в BIOS/UEFI."},
+   {"s":"Если XMP/EXPO не включён, ОЗУ может работать ниже паспортной скорости.","a":true,"e":"В стандартном режиме (JEDEC) память работает на консервативной частоте; с профилем выходит на заявленную скорость."}]
   </script></div>
 </section>
 
@@ -806,28 +806,28 @@ TpmPresent TpmReady
     var w=document.getElementById('a11-bios'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var SC=[
-      {dev:['Менеджер загрузки Windows (NVMe SSD)','UEFI: USB флешка (установщик Windows 11)','UEFI: Сеть (PXE IPv4)'],
+      {dev:['Windows Boot Manager (NVMe SSD)','UEFI: USB-флешка (установщик Windows 11)','UEFI: Network (PXE IPv4)'],
        init:{date:'2026-11-28',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Disabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['usb','USB флешка Boot Option #1',function(s){return s.boot[0]===1;}],
-          ['xmp','XMP/EXPO Profile 1 (RAM 6000 Мт / с)',function(s){return s.xmp==='Profile 1';}],
-          ['sb','Secure Boot Enabled (для CSM Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+       t:[['usb','USB-флешка — Boot Option #1',function(s){return s.boot[0]===1;}],
+          ['xmp','XMP/EXPO — Profile 1 (RAM 6000 MT/s)',function(s){return s.xmp==='Profile 1';}],
+          ['sb','Secure Boot — Enabled (для этого CSM — Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
           ['tpm','fTPM/PTT — Enabled (TPM 2.0)',function(s){return s.ftpm==='Enabled';}]]},
-      {dev:['SATA: новый SSD 1 ТБ (пустой)','Менеджер загрузки Windows (NVMe SSD)','UEFI: Сеть (PXE IPv4)'],
+      {dev:['SATA: новый SSD 1 ТБ (пустой)','Windows Boot Manager (NVMe SSD)','UEFI: Network (PXE IPv4)'],
        init:{date:'2020-01-01',boot:[0,1,2],csm:'Enabled',sb:'Disabled',ftpm:'Enabled',xmp:'Disabled',sata:'AHCI',fast:'Enabled',svm:'Enabled'},
-       t:[['wbm','Менеджер загрузки Windows Boot Option #1',function(s){return s.boot[0]===1;}],
+       t:[['wbm','Windows Boot Manager — Boot Option #1',function(s){return s.boot[0]===1;}],
           ['date','Дата исправлена на текущий год (2026)',function(s){return s.date.slice(0,4)==='2026';}],
-          ['sb','Включение Secure Boot (CSM Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
-          ['boot','Загрузка Windows без ошибок (правильный загрузчик и правильное время)',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
+          ['sb','Secure Boot снова включён (CSM — Disabled)',function(s){return s.sb==='Enabled'&&s.csm==='Disabled';}],
+          ['boot','Windows загрузилась без ошибок (верный загрузчик и верное время)',function(s){return s.boot[0]===1&&s.date.slice(0,4)==='2026';}]]}
     ];
-    var HELP={date:'Дата системы. CMOS возвращает заводскую дату каждый раз, когда батарея устарела сертификаты и обновления дают ошибку.',
-      xmp:'Профиль оперативной памяти. Disabled стандартная частота. Profile 1 объявленная скорость записи в модуле.',
-      svm:'Процессорная виртуализация (AMD SVM / Intel VT-x). Необходима для виртуальных машин и WSL2.',
-      ftpm:'Protsessor ichidagi dasturiy TPM 2.0 (AMD fTPM / Intel PTT). Windows 11 va BitLocker uchun.',
-      sata:'Режим SATA-контроллера. AHCI стандарт для обычных компьютеров. В установленной Windows изменение режима может привести к не загрузке.',
-      fast:'Fast Boot сокращает POST. При загрузке кнопка входа в BIOS может не отображаться Войдите из Windows.',
-      csm:'Модуль поддержки совместимости Старый режим BIOS. Secure Boot не будет включен, если он включён. Disabled для современных Windows.',
-      sb:'Загружает только подписанных загрузчиков Требование: CSM Disabled.',
-      b0:'Если вы перемещаете устройство, они меняются.'};
+    var HELP={date:'Системная дата. Если батарейка CMOS села, дата каждый раз возвращается к заводской — возникают ошибки сертификатов и обновлений.',
+      xmp:'Быстрый профиль ОЗУ. Disabled — стандартная частота. Profile 1 — заявленная скорость, записанная в модуле.',
+      svm:'Виртуализация процессора (AMD SVM / Intel VT-x). Нужна для виртуальных машин и WSL2.',
+      ftpm:'Программный TPM 2.0 внутри процессора (AMD fTPM / Intel PTT). Для Windows 11 и BitLocker.',
+      sata:'Режим SATA-контроллера. AHCI — стандарт для обычных компьютеров. Смена режима при установленной Windows может привести к тому, что она не загрузится.',
+      fast:'Fast Boot сокращает POST. При включении клавиша входа в BIOS может не «срабатывать» — входите из Windows.',
+      csm:'Compatibility Support Module — режим старого BIOS. При Enabled Secure Boot не включить. Для современной Windows — Disabled.',
+      sb:'Запускает только подписанные загрузчики. Условие: CSM — Disabled.',
+      b0:'Firmware ищет загрузчик в этом порядке. Если переставить устройство на другую позицию, они меняются местами.'};
     var TABS=['Main','Ai Tweaker','Advanced','Boot','Security','Save & Exit'], tab=0, scn=0, st, saved, done={};
     function clone(o){ return JSON.parse(JSON.stringify(o)); }
     function reset(){ var sc=SC[scn]; st=clone(sc.init); saved=clone(sc.init); done={}; tasks(); $('.a11-msg').className='a11-msg'; $('.a11-out').className='a11-out'; render(); }
@@ -836,15 +836,15 @@ TpmPresent TpmReady
     function row(lbl,val,key){ return '<div class="a11-row'+(key?'':' ro')+'"'+(key?' data-h="'+key+'"':'')+'><span>'+lbl+'</span><span class="v">'+val+'</span></div>'; }
     function render(){
       var tb=''; TABS.forEach(function(t,i){ tb+='<button type="button" data-t="'+i+'" class="'+(i===tab?'cur':'')+'">'+t+'</button>'; }); $('.a11-tabs').innerHTML=tb;
-      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS: namuna';
+      $('.a11-clk').textContent=st.date.split('-').reverse().join('/')+'  ·  BIOS: образец';
       var h='', dev=SC[scn].dev, mem=saved.xmp==='Profile 1'?'6000':'4800';
-      if(tab===0){ h+=row('BIOS Information','o‘quv modeli')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">Sana</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
-      if(tab===1){ h+=row('Целевая частота DRAM',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('Профиль памяти (XMP/EXPO)',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU Core Ratio','Auto')+row('CPU Core Voltage','Auto (tegmang!)'); }
-      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('Режим SVM / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
-      if(tab===3){ h+=row('Fast Boot',sel('fast',['Disabled','Enabled']),'fast')+row('CSM (Legacy)',sel('csm',['Disabled','Enabled']),'csm')+'<div class="a11-sub">Приоритеты опций загрузки</div>';
+      if(tab===0){ h+=row('BIOS Information','учебная модель')+row('Processor','6-Core Processor')+row('Total Memory','32768 MB (DDR5)')+row('Memory Speed',mem+' MT/s')+'<div class="a11-sub">Дата</div>'+row('System Date','<input type="date" data-k="date" value="'+st.date+'" style="background:#0A1A3A;color:#FDE68A;border:1px solid #3B5BA9;font:12.5px var(--f-mono);width:100%">','date'); }
+      if(tab===1){ h+=row('Target DRAM Frequency',(st.xmp==='Profile 1'?'6000':'4800')+' MT/s')+row('Memory Profile (XMP/EXPO)',sel('xmp',['Disabled','Profile 1']),'xmp')+row('CPU Core Ratio','Auto')+row('CPU Core Voltage','Auto (не трогайте!)'); }
+      if(tab===2){ h+='<div class="a11-sub">CPU Configuration</div>'+row('SVM Mode / VT-x',sel('svm',['Disabled','Enabled']),'svm')+'<div class="a11-sub">Trusted Computing</div>'+row('fTPM / PTT',sel('ftpm',['Disabled','Enabled']),'ftpm')+'<div class="a11-sub">Storage</div>'+row('SATA Mode',sel('sata',['AHCI','RAID']),'sata'); }
+      if(tab===3){ h+=row('Fast Boot',sel('fast',['Disabled','Enabled']),'fast')+row('CSM (Legacy)',sel('csm',['Disabled','Enabled']),'csm')+'<div class="a11-sub">Boot Option Priorities</div>';
         for(var i=0;i<3;i++){ h+='<div class="a11-row" data-h="b0"><span>Boot Option #'+(i+1)+'</span><span class="v"><select data-b="'+i+'">'+dev.map(function(d,j){ return '<option value="'+j+'"'+(st.boot[i]===j?' selected':'')+'>'+d+'</option>'; }).join('')+'</select></span></div>'; } }
-      if(tab===4){ h+=row('Secure Boot State',saved.sb==='Enabled'&&saved.csm==='Disabled'?'Active':'Not Active')+row('Secure Boot',sel('sb',['Disabled','Enabled']),'sb')+row('Режим загрузки','Standard')+row('Administrator Password','Not Installed'); }
-      if(tab===5){ h+='<div class="a11-sub">Использовать кнопки внизу</div>'+row('Сохранить изменения и сбросить','F10')+row('Отменить изменения и выйти','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">Перезагрузка (одноразовая)</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
+      if(tab===4){ h+=row('Secure Boot State',saved.sb==='Enabled'&&saved.csm==='Disabled'?'Active':'Not Active')+row('Secure Boot',sel('sb',['Disabled','Enabled']),'sb')+row('Secure Boot Mode','Standard')+row('Administrator Password','Not Installed'); }
+      if(tab===5){ h+='<div class="a11-sub">Пользуйтесь кнопками ниже</div>'+row('Save Changes and Reset','F10')+row('Discard Changes and Exit','Esc')+row('Load Defaults','F9')+'<div class="a11-sub">Boot Override (разовый)</div>'+SC[scn].dev.map(function(d){ return row(d,'—'); }).join(''); }
       $('.a11-list').innerHTML=h;
     }
     function msg(cls,html){ var m=$('.a11-msg'); m.className='a11-msg on'; m.style.border='1px solid var(--'+cls+')'; m.innerHTML=html; }
@@ -854,30 +854,30 @@ TpmPresent TpmReady
     $('.a11-list').addEventListener('change',function(e){
       var t=e.target, k=t.getAttribute('data-k'), b=t.getAttribute('data-b');
       if(k){ var v=t.value;
-        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> Avval Boot bo‘limida CSM ni o‘chiring.'); return; }
-        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','CSM включен Secure Boot автоматически отключен.'); }
+        if(k==='sb'&&v==='Enabled'&&st.csm==='Enabled'){ t.value='Disabled'; msg('warn',':ik-ogoh: <b>Secure Boot can only be enabled when CSM is disabled.</b> Сначала отключите CSM в разделе Boot.'); return; }
+        if(k==='csm'&&v==='Enabled'&&st.sb==='Enabled'){ st.sb='Disabled'; msg('warn','CSM включён — Secure Boot автоматически отключён.'); }
         if(k==='date'&&!v){ return; }
-        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: O‘rnatilgan Windows’da SATA rejimini o‘zgartirish yuklanmaslikka olib kelishi mumkin. Bu topshiriqda kerak emas.');
+        st[k]=v; if(k==='sata') msg('warn',':ik-ogoh: Смена режима SATA при установленной Windows может привести к тому, что она не загрузится. В этом задании это не нужно.');
         render(); return; }
       if(b!==null){ var i=+b, j=+t.value, old=st.boot.indexOf(j); st.boot[old]=st.boot[i]; st.boot[i]=j; render(); }
     });
     $('.a11-ft').addEventListener('click',function(e){ var bt=e.target.closest('button'); if(!bt) return; var a=bt.getAttribute('data-a');
-      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','Load Defaults: сценарий возвращен в исходное состояние (пока не сохранен).'); return; }
-      if(a==='esc'){ st=clone(saved); render(); msg('info','Изменения отменены, сохранение сохранилось.'); return; }
+      if(a==='f9'){ st=clone(SC[scn].init); render(); msg('info','Load Defaults: восстановлено начальное состояние сценария (ещё не сохранено).'); return; }
+      if(a==='esc'){ st=clone(saved); render(); msg('info','Изменения отменены, осталось сохранённое состояние.'); return; }
       saved=clone(st); var dev=SC[scn].dev, first=dev[st.boot[0]], out=[];
       SC[scn].t.forEach(function(t){ if(t[2](saved)) done[t[0]]=true; else delete done[t[0]]; }); tasks();
-      out.push('Сохранено. Перезагружается...','POST: ОК процессора · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' МТ/с OK · VGA OK','Boot Option #1: '+first);
+      out.push('Сохранено. Перезагрузка...','POST: CPU OK · DRAM '+(saved.xmp==='Profile 1'?'6000':'4800')+' MT/s OK · VGA OK','Boot Option #1: '+first);
       if(scn===0){
-        if(st.boot[0]===1) out.push('','Загрузка Windows Setup (из флеш- панели)...'); else if(st.boot[0]===0) out.push('','Загрузка Windows (не запускается установщик флеш- ).'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','Перейти на следующую установку...');
+        if(st.boot[0]===1) out.push('','Загружается Windows Setup (с флешки)…'); else if(st.boot[0]===0) out.push('','Загрузилась Windows (не с флешки — установщик не запустился).'); else out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.','Переход к следующему устройству…');
       } else {
-        if(st.boot[0]===0){ out.push('','Reboot and Select proper Boot device (Перезагрузить и выбрать правильное устройство загрузки)','or Вставить носители загрузки в выбранном устройстве и нажать ключ_'); }
+        if(st.boot[0]===0){ out.push('','Reboot and Select proper Boot device','or Insert Boot Media in selected Boot device and press a key_'); }
         else if(st.boot[0]===2){ out.push('','>>Start PXE over IPv4… PXE-E18: Server response timeout.'); }
-        else { out.push('','Windows yuklandi.'); if(saved.date.slice(0,4)!=='2026') out.push('Предупреждение: неправильное время работы системы ошибка в браузере сертификат, обновления не работают.'); }
+        else { out.push('','Windows загрузилась.'); if(saved.date.slice(0,4)!=='2026') out.push('Предупреждение: системное время неверно — в браузере «ошибка сертификата», обновления не работают.'); }
       }
-      out.push('','msinfo32 → Режим BIOS: UEFI','           Состояние Secure Boot: '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'Не удалось найти совместимый TPM'));
+      out.push('','msinfo32 → BIOS Mode: UEFI','           Secure Boot State: '+(saved.sb==='Enabled'&&saved.csm==='Disabled'?'On':'Off'),'tpm.msc  → '+(saved.ftpm==='Enabled'?'The TPM is ready for use · Specification Version: 2.0':'Compatible TPM cannot be found'));
       var o=$('.a11-out'); o.className='a11-out on'; o.textContent=out.join('\n');
       var n=Object.keys(done).length, all=n===SC[scn].t.length;
-      msg(all?'ok':'warn',all?':ik-kubok: Barcha topshiriqlar bajarildi!':'Сохранено . Задания выполнены: '+n+' / '+SC[scn].t.length+'. Qolganlarini toping.');
+      msg(all?'ok':'warn',all?':ik-kubok: Все задания выполнены!':'Сохранено. Выполнено заданий: '+n+' / '+SC[scn].t.length+'. Найдите остальные.');
       render();
     });
     $('.a11-scn').addEventListener('change',function(){ scn=+this.value; tab=0; reset(); });
@@ -888,10 +888,10 @@ TpmPresent TpmReady
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Безопасная загрузка при отсутствии CSM","task":"<p>В тренажере выберите Security → Secure Boot → Enabled, а CSM - Enabled.</p>","predict":{"q":"Nima bo‘ladi?","o":["Yoqiladi","Отказано: сначала нужно удалить CSM","Компьютер перезагрузится","TPM o‘chadi"],"a":1},"result":"Secure Boot can only be enabled when CSM is disabled. (Безопасная загрузка может быть включена только тогда, когда CSM отключен)","why":"Secure Boot imzolarni tekshirish UEFI mexanizmi; Legacy rejimida bunday tekshiruv yo‘q.","more":"На реальных досках пункт меню может быть серым (неактивным)."},
-   {"t":"Пустой диск первым","task":"<p>Нажмите F10 в сценарии Босса, ничего не меняя.</p>","predict":{"q":"Что появится на экране?","o":["Windows yuklanadi","Reboot и выберите правильное загрузочное устройство...","Secure Boot Violation","BOOTMGR отсутствует"],"a":1},"result":"Не удалось найти загрузчик на пустой SSD.","why":"Первое устройство не имеет ESP и .efi загрузчика, переход на последующее не всегда автоматический.","more":"Решение Запустите сначала Windows Boot Manager."},
-   {"t":"МПК и нестабильность","task":"<p>XMP включен, но Windows время от времени появляется с синим экраном (BSOD).</p>","predict":{"q":"Birinchi qadam?","o":["Удалить XMP и проверить стабильность","Переустановка Windows","Videokartani almashtirish","Отключить Secure Boot"],"a":0},"result":"Удаление профиля устранило ошибки.","why":"Профиль гарантирован производителем модуля, но контроллер памяти процессора или материнская плата не всегда могут поддерживать его стабильно.","more":"Keyin BIOS yangilanishi yoki pastroq profil bilan qayta sinash mumkin; MemTest86 bilan xotirani tekshirish foydali."},
-   {"t":"Legacy Windows и CSM","task":"<p>msinfo32: Режим BIOS <b>Наследие</b>Мастер отключил CSM для Windows 11 и нажал F10.</p>","predict":{"q":"Natija?","o":["Загрузка Windows как обычно","Не удалось загрузить Windows диск без MBR, UEFI-загрузчика","Запуск Secure Boot автоматически","BIOS отключается"],"a":1},"result":"Yuklovchi topilmaydi.","why":"На диске Windows MBR с установленным Legacy, без ESP. Чистый режим UEFI не может загрузить его.","more":"Сначала проверьте , что Windows <code>mbr2gpt</code> в GPT (сделайте резервную копию!), а затем удалите CSM."}]
+  [{"t":"Secure Boot при включённом CSM","task":"<p>В симуляторе выберите Security → Secure Boot → Enabled, а CSM — Enabled.</p>","predict":{"q":"Что произойдёт?","o":["Включится","Будет отклонено: сначала нужно отключить CSM","Компьютер перезагрузится","TPM отключится"],"a":1},"result":"«Secure Boot can only be enabled when CSM is disabled.»","why":"Secure Boot — механизм UEFI для проверки подписей; в режиме Legacy такой проверки нет.","more":"На реальных платах пункт меню может быть и серым (неактивным)."},
+   {"t":"Пустой диск на первом месте","task":"<p>В сценарии босса нажмите F10, ничего не меняя.</p>","predict":{"q":"Что появится на экране?","o":["Windows загружается","Reboot and Select proper Boot device…","Secure Boot Violation","BOOTMGR is missing"],"a":1},"result":"Firmware не нашёл загрузчика на пустом SSD.","why":"На первом устройстве нет ESP и загрузчика .efi, а переход к следующему не всегда происходит автоматически.","more":"Решение — поставить Windows Boot Manager первым."},
+   {"t":"XMP и нестабильность","task":"<p>XMP включили, но Windows время от времени падает с синим экраном (BSOD). Раньше такого не было.</p>","predict":{"q":"Первый шаг?","o":["Отключить XMP и проверить стабильность","Переустановка Windows","Заменить видеокарту","Отключить Secure Boot"],"a":0},"result":"После отключения профиля ошибки исчезли.","why":"Профиль — гарантия производителя модуля, но контроллер памяти процессора или плата не всегда держат его стабильно.","more":"Затем можно обновить BIOS или повторить проверку с более низким профилем; полезно протестировать память программой MemTest86."},
+   {"t":"Legacy-установка Windows и CSM","task":"<p>msinfo32: BIOS Mode — <b>Legacy</b>. Мастер отключил CSM ради Windows 11 и нажал F10.</p>","predict":{"q":"Результат?","o":["Windows загрузится как обычно","Windows не загрузится — диск MBR, UEFI-загрузчика нет","Secure Boot заработает автоматически","BIOS отключится"],"a":1},"result":"Загрузчик не найден.","why":"Windows, установленная в режиме Legacy, находится на MBR-диске без ESP. Чистый режим UEFI не сможет её загрузить.","more":"Сначала преобразуйте диск в GPT средством Windows <code>mbr2gpt</code> (предварительно сделав резервную копию!), а затем отключите CSM."}]
   </script></div>
 </section>
 
@@ -902,25 +902,25 @@ TpmPresent TpmReady
   <div class="card"><h4 style="margin-top:0">1. Симулятор: сценарий 1</h4><p style="margin:0">Выполните в симуляторе BIOS/UEFI 4 задания сценария 1 (счётчик <b>4 / 4 ✓</b>). Добавьте в отчёт появившийся ниже результат «msinfo32 / tpm.msc».</p></div>
 
   <div class="w-match" data-title="2. Сообщение ↔ причина" data-desc="Сопоставьте сообщение или признак при загрузке с наиболее вероятной причиной."><script type="application/json">
-  [["Reboot and Select proper Boot device (Перезагрузить и выбрать правильное устройство загрузки)","Нет загрузчика в порядке загрузки Не видно устройства или диска первым"],["Каждый раз дата возвращается на 1 января 2020 года","Заряженная батарея CMOS (CR2032)"],["Secure Boot Violation","Запуск Secure Boot без подписи"],["Свет отладки DRAM на материнской карте включен","Модуль памяти неправильно установлен или неисправен"],["BOOTMGR отсутствует","В активном разделе в режиме Legacy/MBR нет установщика Windows"],["Логотип не выходит, кулер крутится","Проблема на этапе POST: CPU, RAM, GPU или мощность"]]
+  [["Reboot and Select proper Boot device","Первым в порядке загрузки стоит устройство без загрузчика, или диск не определяется"],["Дата каждый раз сбрасывается на 1 января 2020 года","Села батарейка CMOS (CR2032)"],["Secure Boot Violation","Неподписанный загрузчик запускается при включённом Secure Boot"],["На материнской плате горит отладочный светодиод DRAM","Модуль памяти установлен неправильно или неисправен"],["BOOTMGR is missing","В режиме Legacy/MBR на активном разделе нет загрузчика Windows"],["Не появляется даже логотип, вентиляторы крутятся","Проблема на этапе POST: CPU, RAM, GPU или питание"]]
   </script></div>
 
   <div class="w-order" data-title="3. Разовая загрузка с флешки" data-desc="Расставьте по порядку шаги загрузки с флешки без изменения порядка загрузки."><script type="application/json">
-  ["Подключить флешку к порту USB на заднем панели","Перезагрузка компьютера","Нажатие и удержание кнопки меню загрузки (в зависимости от диска: F8/F11/F12/Esc )","Выберите запись флешки с префиксом UEFI: ... из списка","Проверка загруженности среды установки или восстановления на флешке"]
+  ["Подключить флешку к USB-порту на задней панели","Перезагрузка компьютера","На стартовом экране удерживать клавишу Boot Menu (F8/F11/F12/Esc — зависит от платы)","Выбрать в списке запись флешки с префиксом «UEFI: …»","Убедиться, что загрузился установщик или среда восстановления с флешки"]
   </script></div>
 
   <div class="w-quiz" data-title="4. Вопросы по BIOS/UEFI"><script type="application/json">
-  [{"q":"Какова команда для немедленной перезагрузки настройки UEFI из Windows?","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — keyingi yuklanishda firmware interfeysiga kirish."},
-   {"q":"Какая команда в PowerShell отображает состояние Secure Boot?","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Administrator sifatida bajariladi; True — yoqilgan."},
-   {"q":"В какой файловой системе находится системный раздел EFI (ESP)?","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"UEFI spetsifikatsiyasi FAT asosidagi fayl tizimini talab qiladi; amalda FAT32."},
-   {"q":"Как называется программное обеспечение TPM на платформе AMD?","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"Intel’da — PTT (Platform Trust Technology); SVM — AMD virtualizatsiyasi."}]
+  [{"q":"Какая команда из Windows сразу перезагружает компьютер в настройки UEFI?","o":["shutdown /r /fw /t 0","shutdown /s /t 0","bcdedit /bios","msconfig /uefi"],"a":0,"e":"/fw — при следующей загрузке войти в интерфейс прошивки."},
+   {"q":"Какая команда в PowerShell показывает состояние Secure Boot?","o":["Confirm-SecureBootUEFI","Get-SecureBoot","Test-Uefi","Get-BiosMode"],"a":0,"e":"Выполняется от имени администратора; True — включён."},
+   {"q":"Какую файловую систему имеет системный раздел EFI (ESP)?","o":["FAT32","NTFS","exFAT","ext4"],"a":0,"e":"Спецификация UEFI требует файловую систему на основе FAT; на практике это FAT32."},
+   {"q":"Как называется программный TPM на платформе AMD?","o":["fTPM","PTT","SVM","CSM"],"a":0,"e":"У Intel это PTT (Platform Trust Technology); SVM — виртуализация AMD."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. MBR или GPT?" data-desc="Вводится объём диска в гигабайтах (1 GB = 10⁹ байт, целое число). MBR при секторах 512 байт работает максимум с 2³² × 512 байтами. Вычислите этот предел в GB (разделить на 10⁹, округлить вниз до целого). Если диск не больше него — «MBR: to‘liq ishlatiladi», иначе «MBR: faqat X GB ishlatiladi, Y GB yo‘qoladi». Во второй строке всегда «GPT: to‘liq ishlatiladi»." data-stdin="4000">
   <script type="text/plain" class="kod">
 hajm = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"chegarada"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000","out":"MBR: faqat 2199 GB ishlatiladi, 1801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"1000","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi"},{"in":"2199","out":"MBR: to‘liq ishlatiladi\nGPT: to‘liq ishlatiladi","nom":"на границе"},{"in":"2200","out":"MBR: faqat 2199 GB ishlatiladi, 1 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"},{"in":"8000","out":"MBR: faqat 2199 GB ishlatiladi, 5801 GB yo‘qoladi\nGPT: to‘liq ishlatiladi"}]</script>
   <script type="text/plain" class="yechim">
 hajm = int(input())
 chegara = 2**32 * 512 // 10**9
@@ -992,11 +992,11 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Какие настройки нужно отключить перед включением Secure Boot?","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM — Legacy moslik rejimi; u yoqiq bo‘lsa Secure Boot ishlamaydi."},
-   {"q":"Где находится загрузчик Windows в системе UEFI?","o":["В системном разделе (ESP) EFI как файл . efi","Первый сектор диска","BIOS mikrosxemasida","RAM’da"],"a":0,"e":"Windows Boot Manager — ESP’dagi bootmgfw.efi."},
-   {"q":"Как получить доступ к UEFI, если на компьютере с включенной системой Fast Boot не работает клавиша Del?","o":["Windows → Расширенный запуск → UEFI Firmware Settings","Kompyuterni ochib","Очистить только CMOS","Klaviaturani almashtirib"],"a":0,"e":"Или с командой shutdown /r /fw /t 0."},
-   {"q":"Где вы можете проверить скорость оперативной памяти в Windows после включения XMP/EXPO?","o":["Менеджер задач → Производительность → Память → Скорость","Device Manager","Disk Management","Event Viewer"],"a":0,"e":"Также совместим лист памяти CPU-Z (минусовка × 2)."},
-   {"q":"После добавления нового пустого диска вышел Reboot and Select proper Boot device.","o":["Приоритетное использование менеджера загрузки Windows в UEFI","Переустановка Windows","Форматировать новый диск","CMOS’ni tozalash"],"a":0,"e":"В Windows-режиме просто нарушен порядок загрузки."}]
+  [{"q":"Какую настройку нужно отключить перед включением Secure Boot?","o":["CSM","fTPM","XMP","Fast Boot"],"a":0,"e":"CSM — режим совместимости с Legacy; пока он включён, Secure Boot не работает."},
+   {"q":"Где в системе UEFI находится загрузчик Windows?","o":["В системном разделе EFI (ESP) в виде файла .efi","В первом секторе диска","BIOS mikrosxemasida","В оперативной памяти (RAM)"],"a":0,"e":"Windows Boot Manager — это bootmgfw.efi на разделе ESP."},
+   {"q":"Если на компьютере с включённым Fast Boot не работает клавиша Del, как войти в UEFI?","o":["Windows → Особые варианты загрузки → UEFI Firmware Settings","Вскрыв компьютер","Только сбросив CMOS","Заменив клавиатуру"],"a":0,"e":"Или командой shutdown /r /fw /t 0."},
+   {"q":"Где в Windows проверить скорость RAM после включения XMP/EXPO?","o":["Task Manager → Performance → Memory → Speed","Диспетчер устройств (Device Manager)","Disk Management","Event Viewer"],"a":0,"e":"Подойдёт и вкладка Memory в CPU-Z (частота × 2)."},
+   {"q":"После добавления нового пустого диска появилось «Reboot and Select proper Boot device». Что правильнее всего сделать?","o":["Поставить в UEFI Windows Boot Manager на первое место","Переустановка Windows","Отформатировать новый диск","Сбросить настройки CMOS"],"a":0,"e":"Windows на месте — просто сбился порядок загрузки."}]
   </script></div>
 </section>
 
@@ -1019,17 +1019,17 @@ else:
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Развитие технологий BIOS и UEFI»</b> (2 часа). По теме своего варианта напишите реферат-анализ на 2–3 страницы: какую проблему решает технология, как работает, её практическое значение для сервисного инженера и способ проверки.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Переход от Legacy BIOS к UEFI: причины и основные различия.",
-   "Таблицы разделов MBR и GPT: структура, ограничения, инструмент mbr2gpt.",
-   "Secure Boot: иерархия ключей (PK, KEK, db, dbx) и проверка подписи.",
-   "TPM 2.0: diskret TPM, fTPM va PTT; BitLocker bilan bog‘liqligi.",
-   "Режим CSM: когда нужно и почему его отказывают в современных компьютерах.",
-   "POST, коды сигналов и дебютовые огни материнской карты: диагностическое применение.",
+   "Таблицы разделов MBR и GPT: структура, ограничения, средство mbr2gpt.",
+   "Secure Boot: иерархия ключей (PK, KEK, db, dbx) и проверка подписей.",
+   "TPM 2.0: дискретный TPM, fTPM и PTT; связь с BitLocker.",
+   "Режим CSM: когда он нужен и почему от него отказываются в современных компьютерах.",
+   "POST, звуковые коды и отладочные светодиоды материнской платы: применение при диагностике.",
    "Профили XMP и EXPO: принцип работы, стабильность и тестирование памяти.",
-   "Безопасное обновление BIOS/UEFI: способы (внутреннее обновление UEFI, функции восстановления через USB) и риски.",
-   "Записи загрузки в UEFI Boot Manager и NVRAM: bcdedit и efibootmgr.",
-   "Разница между Fast Boot и Windows Быстрое запуск (Fast Startup).",
-   "Угрозы на уровне прошивки (буткиты, руткиты) и защита от них.",
-   "Свойства UEFI на ноутбуках: пароли, отключение устройств, режимы восстановления."]
+   "Безопасное обновление BIOS/UEFI: способы (встроенная в UEFI утилита обновления, функции восстановления через USB) и риски.",
+   "UEFI Boot Manager и загрузочные записи в NVRAM: на примере bcdedit и efibootmgr.",
+   "Разница между Fast Boot и «Быстрым запуском» Windows (Fast Startup).",
+   "Угрозы уровня прошивки (буткиты, руткиты) и защита от них.",
+   "Особенности UEFI на ноутбуках: пароли, отключение устройств, режимы восстановления."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1249,7 +1249,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1372,7 +1372,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="10 terms"><script type="application/json">
   [
-   {"t":"S.M.A.R.T.","d":"The self-monitoring system inside the disk counts attributes such as errors, uptime, temperature and resource."},
-   {"t":"Atribut ID","d":"Har bir S.M.A.R.T. ko‘rsatkichining raqami (odatda o‘n oltilik): 05 — qayta tayinlangan sektorlar, 09 — ish soatlari, C7 — CRC xatolar va h.k."},
-   {"t":"Current / Worst / Threshold","d":"Normalized values (often below 100 or 200): current, worst and threshold. Current ≤ Threshold attribute dropped."},
-   {"t":"Raw Values","d":"Hisoblagichning xom qiymati (masalan, sektorlar soni yoki soatlar). CrystalDiskInfo ularni odatda HEX da ko‘rsatadi; DEC ga o‘tkazish mumkin."},
-   {"t":"Reallocated Sectors (05)","d":"The number of sectors that have been moved to the backup area because they were damaged. greater than 0 and growing HDD is being corrupted"},
-   {"t":"Current Pending Sectors (C5)","d":"Unread, \"suspicious\" sectors waiting to be reassigned -- one of the most obvious signs of data loss risk."},
-   {"t":"The number of UltraDMA CRC error counts","d":"Error in the transmission between disk and controller. It's usually a problem with the cable, connector or port rather than the disk itself."},
-   {"t":"Percentage Used (NVMe)","d":"The percentage of the SSD's estimated manufacturer resource used, %. CrystalDiskInfo calculates the percent Health as follows: 3% spent → 97%."},
-   {"t":"TBW","d":"Terabytes Written Total write capacity guaranteed by the manufacturer."},
-   {"t":"Health Status","d":"CrystalDiskInfo bahosi: Good (ko‘k), Caution (sariq), Bad (qizil), Unknown (kulrang — S.M.A.R.T. o‘qilmadi)."}
+   {"t":"S.M.A.R.T.","d":"The drive's built-in self-monitoring system: it keeps counts of indicators (attributes) such as errors, running time, temperature and endurance."},
+   {"t":"Attribute ID","d":"The number of each S.M.A.R.T. attribute (usually hexadecimal): 05 — reallocated sectors, 09 — power-on hours, C7 — CRC errors and so on."},
+   {"t":"Current / Worst / Threshold","d":"Normalised values (often falling from 100 or 200 downward): current, worst and threshold. Current ≤ Threshold means the attribute has “failed”."},
+   {"t":"Raw Values","d":"The counter's raw value (for example, a number of sectors or hours). CrystalDiskInfo usually shows them in HEX; they can be switched to DEC."},
+   {"t":"Reallocated Sectors (05)","d":"The number of sectors moved to the spare area because of damage. If above 0 and growing, the HDD is deteriorating."},
+   {"t":"Current Pending Sectors (C5)","d":"“Suspect” sectors that could not be read and await reallocation. One of the clearest signs of a risk of data loss."},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"Transfer errors between the drive and controller. Usually a problem of the cable, connector or port, not of the disk."},
+   {"t":"Percentage Used (NVMe)","d":"The share of the SSD's maker-estimated endurance already used, %. CrystalDiskInfo computes the “Health” percentage from it: 3% used → 97%."},
+   {"t":"TBW","d":"Terabytes Written — the total write volume the maker guarantees. Volume written / TBW is the endurance used."},
+   {"t":"Health Status","d":"CrystalDiskInfo rating: Good (blue), Caution (yellow), Bad (red), Unknown (grey — S.M.A.R.T. could not be read)."}
   ]
   </script></div>
 </section>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">How is the CrystalDiskInfo rating produced?</span><p>Put simply: if an attribute’s normalised value reaches the threshold (Threshold), it is <b>Bad</b>; if reallocated, pending or uncorrectable sectors appear (raw &gt; 0) or little SSD endurance is left, it is <b>Caution</b>. The warning limits can be changed in the program settings. Important: <b>Good</b> does not mean “will work forever”; S.M.A.R.T. cannot foresee every fault (for example, the electronics suddenly burning out).</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If UltraDMA CRC errors are common, the SATA cable and port should be checked first.","a":true,"e":"C7 Transmission errors: the cable, connector or port is often to blame, not the disk drives."},
-   {"s":"Raw value 0000000000A8 is 8 sectors.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
-   {"s":"NVMe’da Percentage Used = 3% bo‘lsa, CrystalDiskInfo «Good (97 %)» ko‘rsatadi.","a":true,"e":"Health foizi = 100 − Percentage Used."},
-   {"s":"A disk in Good condition will never crash.","a":false,"e":"S.M.A.R.T. barcha nosozliklarni oldindan ko‘rmaydi — shuning uchun muntazam zaxira kerak."}]
+  [{"s":"If UltraDMA CRC errors increase, check the SATA cable and port first.","a":true,"e":"C7 is transfer errors: the cable, connector or port is usually at fault, not the platters."},
+   {"s":"A raw value of 0000000000A8 means 8 sectors.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
+   {"s":"On NVMe, with Percentage Used = 3%, CrystalDiskInfo shows “Good (97 %)”.","a":true,"e":"Health percentage = 100 − Percentage Used."},
+   {"s":"A disk in “Good” state never fails suddenly.","a":false,"e":"S.M.A.R.T. does not foresee every fault — so regular backups are needed."}]
   </script></div>
 </section>
 
@@ -783,10 +783,10 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Interpret S.M.A.R.T."><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 va har kuni o‘smoqda. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Birinchi harakat?","o":["Immediately replace disk","Replace the SATA cable and connect to another port","Diskni formatlash","Doing nothing"],"a":1},"result":"Replacing the cable/port","why":"Sektorlar sog‘lom; xatolar uzatish yo‘lida. Rejimning SATA/300 ga tushishi ham ulanish sifati past ekanini ko‘rsatadi.","more":"The C7 counter doesn't go back to zero it should stop growing after the replacement."},
-   {"t":"Kutilayotgan sektorlar","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Ichida buxgalteriya bazasi.</p>","predict":{"q":"To‘g‘ri tartib?","o":["First chkdsk /r, then backup","Backup first (starting with important files), then overwrite","Defragmentatsiya","Put the disc in the freezer"],"a":1},"result":"Backup first","why":"Disk yemirilmoqda; uzoq testlar uni tezroq ishdan chiqarishi mumkin. Avval eng muhim ma’lumot ko‘chiriladi.","more":"Keyin — yangi disk va ma’lumotlarni tiklash; eski disk ishlatilmaydi."},
-   {"t":"NVMe resursi","task":"<p>NVMe: Health Good (97%). Total Host writes: 18 432 GB. TBW from the manufacturer: 600 TB.</p>","predict":{"q":"How much of the TBW resource is spent, approximately?","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18,4 TB; 18,4 / 600 ≈ 0,031 → 3%. Bu Percentage Used bilan mos.","more":"Percentage Used is calculated by the manufacturer's algorithm and roughly corresponds to TBW ratio."},
-   {"t":"Unknown holat","task":"<p>The HDD in the external USB drive case: CrystalDiskInfo is showing Unknown or doesn't see a disk at all.</p>","predict":{"q":"Most likely cause?","o":["The disk must be faulty","USB ko‘prigi S.M.A.R.T. so‘rovlarini o‘tkazmayapti","Windows litsenziyasi","Temperature too low"],"a":1},"result":"Limit of the USB-SATA bridge","why":"Ba’zi USB qutilari S.M.A.R.T. buyruqlarini uzatmaydi.","more":"The disk can be checked by temporarily connecting it to a SATA port."}]
+  [{"t":"CRC errors","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 and growing every day. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"The first action?","o":["Replacing the disk at once","Replacing the SATA cable and using another port","Formatting a disk","Doing nothing"],"a":1},"result":"Replace the cable/port","why":"The sectors are healthy; the errors are in the transfer path. The drop to SATA/300 also shows poor connection quality.","more":"The C7 counter does not return to zero — after replacement it should stop growing."},
+   {"t":"Pending sectors","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. It holds the accounting database.</p>","predict":{"q":"The correct order?","o":["chkdsk /r first, then back up","Back up first (starting with important files), then replace","Defragmentation","Put the disk in a freezer"],"a":1},"result":"Backup first","why":"The disk is deteriorating; long tests can make it fail sooner. The most important data is copied first.","more":"Then a new disk and data restore; the old disk is not used."},
+   {"t":"NVMe endurance","task":"<p>NVMe: Health — Good (97 %). Total Host Writes: 18 432 GB. Maker's TBW: 600 TB.</p>","predict":{"q":"About what part of the TBW endurance has been used?","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18.4 TB; 18.4 / 600 ≈ 0.031 → 3%. This agrees with Percentage Used.","more":"Percentage Used is calculated by the maker's algorithm and roughly matches the TBW ratio."},
+   {"t":"Unknown state","task":"<p>An HDD in an external USB enclosure: CrystalDiskInfo shows “Unknown” or does not see the disk at all.</p>","predict":{"q":"Most likely cause?","o":["The disk is definitely faulty","The USB bridge does not pass S.M.A.R.T. requests","Windows license","The temperature is very low"],"a":1},"result":"A limitation of the USB-SATA bridge","why":"Some USB enclosures do not forward S.M.A.R.T. commands.","more":"You can temporarily connect the disk to a SATA port to check it."}]
   </script></div>
 </section>
 
@@ -809,21 +809,21 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
 
   <h3>Task 4. Attribute and its meaning</h3>
   <div class="w-match" data-title="Match"><script type="application/json">
-  [["05 Reallocated Sectors Count","Sectors transferred to reserve territory"],["C5 Current Pending Sector Count","Unread, waiting sectors"],["C7 UltraDMA CRC Error Count is used","Cable or port transmission errors"],["09 Power-On Hours","Hours of disk use"],["Percentage Used (NVMe)","Percentage of resource used"],["Unsafe Shutdowns (NVMe)","Number of power outages"]]
+  [["05 Reallocated Sectors Count","Sectors moved to the spare area"],["C5 Current Pending Sector Count","Unreadable sectors awaiting action"],["C7 UltraDMA CRC Error Count","Transfer errors in the cable or port"],["09 Power-On Hours","Hours the disk has run"],["Percentage Used (NVMe)","Percentage of endurance used"],["Unsafe Shutdowns (NVMe)","Number of sudden power losses"]]
   </script></div>
 
   <h3>Task 5. Diagnostic algorithm</h3>
   <div class="w-order" data-title="The correct order"><script type="application/json">
-  ["Requesting characteristics from the client (latency, noise, errors) and determining disk list","View the health status and temperature of each disk in CrystalDiskInfo","Pass raw values to the DEC and analyze 05, C5, C6, C7 (or NVMe fields)","Caution/Bad Instantly back up important data","Separate the cable/port problem (C7, Transfer Mode) from the disk problem","Validate the result with PowerShell or a developer utility","Written delivery of the conclusion and action plan to the client"]
+  ["Asking the client about symptoms (slowness, noise, errors) and listing the disks","Viewing each disk's Health Status and temperature in CrystalDiskInfo","Switching raw values to DEC and analysing 05, C5, C6, C7 (or the NVMe fields)","If Caution/Bad, backing up important data at once","Separating a cable/port problem (C7, Transfer Mode) from a disk problem","Confirming the result with PowerShell or the maker's utility","Handing the client a written conclusion and action plan"]
   </script></div>
 
   <h3>Task 6. Situational questions</h3>
   <div class="w-quiz" data-title="5 situations"><script type="application/json">
-  [{"q":"You're hearing the sound of a \"whoops\" from the same distance away, and Windows is freezing.","o":["Shut down the computer and send it to a professional or cautious backup if your data is valuable","Defragmentatsiya","set chkdsk / r to several hours","Diskni silkitish"],"a":0,"e":"Mechanical failure sign every minute of work puts the remaining data at risk."},
-   {"q":"Where to decimalise raw values in CrystalDiskInfo?","o":["Function → Advanced Feature → Raw Values → 10 [DEC] is the number of","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"The standard view is 16 [HEX]."},
-   {"q":"Transfer Mode «SATA/300 | SATA/600». Ma’nosi?","o":["The disk used to support SATA III, but is now connected at SATA II speeds","Disk nosoz","Disk NVMe","Hammasi ideal"],"a":0,"e":"Joriy | maksimal. Kabel, port yoki kontroller rejimini tekshiring."},
-   {"q":"SSD: Health Caution (8%). What do you do?","o":["Back up data and schedule a nearby override","Continue to format and use","Turn off TRIM","Hech narsa"],"a":0,"e":"When the resource is almost exhausted, there's a greater chance of write errors and suddenly read-only mode."},
-   {"q":"Why can't the new HDD have 0 Power On Hours?","o":["Worked during factory tests","Disc used Definitely fraudulent","CrystalDiskInfo xato","Harorat tufayli"],"a":0,"e":"Bir necha soat — normal; yuzlab-minglab soat esa «yangi» emasligini bildiradi."}]
+  [{"q":"An HDD makes a regular “click-click” sound and Windows freezes. The first action?","o":["Switch off the computer and, if the data is valuable, go to a specialist or back up very carefully","Defragmentation","Run chkdsk /r for several hours","Shake the disk"],"a":0,"e":"A sign of mechanical failure — every minute of running puts the remaining data at risk."},
+   {"q":"Where in CrystalDiskInfo do you switch raw values to decimal?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"The default view is 16 [HEX]."},
+   {"q":"Transfer Mode “SATA/300 | SATA/600”. What does it mean?","o":["The disk supports SATA III but is currently connected at SATA II speed","Faulty disk","Disk NVMe","Everything is ideal"],"a":0,"e":"Current | maximum. Check the cable, port or controller mode."},
+   {"q":"SSD: Health — Caution (8 %). What do you do?","o":["Back up the data and plan a replacement soon","Format it and keep using it","Disable TRIM","Nothing"],"a":0,"e":"The endurance is almost used up — the chance of write errors and a sudden “read-only” mode rises."},
+   {"q":"Why might Power On Hours not be 0 even on a new HDD?","o":["It ran during factory testing","The disk has been used — definitely a fraud","CrystalDiskInfo error","Because of temperature"],"a":0,"e":"A few hours is normal; hundreds or thousands of hours mean it is not “new”."}]
   </script></div>
 
   <h3>Task 7. On a real computer</h3>
@@ -901,20 +901,20 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
   var COL={Good:'#2563EB',Caution:'#D97706',Bad:'#DC2626',Unknown:'#6B7280'};
   // [ID, nom, current, worst, threshold, raw(dec), holat]
   var DK=[
-    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1TB (learning model) is also available",fw:"(maket)",sn:"(yashirilgan)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
-     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Threshold",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","Read data units",42003900,"× 512 000 bayt"],["07","Data Units Written",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","The number of error information log entries",0,""]]},
-    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB (reading model)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
+    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1TB (training mock-up)",fw:"(mock-up)",sn:"(hidden)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
+     nv:1,a:[["01","Critical Warning",0,"0 — no warning"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Spare Threshold",10,"%"],["05","Percentage Used",3,"% — endurance used"],["06","Data Units Read",42003900,"× 512,000 bytes"],["07","Data Units Written",36000000,"× 512,000 bytes ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","Number of Error Information Log Entries",0,""]]},
+    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB (training mock-up)",fw:"(mock-up)",sn:"(hidden)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
      a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","Unexpected Power Loss Count",100,100,0,61],["E7","SSD Life Left",8,8,5,8],["F1","Total Host Writes (GB)",100,100,0,181400],["F2","Total Host Reads (GB)",100,100,0,64120]]},
-    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1TB 7200 RPM (reading model)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
+    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1TB 7200 RPM (training mock-up)",fw:"(mock-up)",sn:"(hidden)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
      a:[["01","Read Error Rate",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
-    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2TB 5400 RPM (reading model)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
+    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2TB 5400 RPM (training mock-up)",fw:"(mock-up)",sn:"(hidden)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
      a:[["01","Read Error Rate",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
   ];
   var cdi=document.getElementById('a07-cdi');
   if(cdi){
     var dec=false, cur=0;
-    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo (including the training model)</span><span>— ▢ ✕</span>'));
-    var mn=el('div','a07-menu','<span>The file</span><span>How to edit</span><span>The function</span><span>The theme</span><span>The Disk</span><span>The Help</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
+    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo (training mock-up)</span><span>— ▢ ✕</span>'));
+    var mn=el('div','a07-menu','<span>File</span><span>Edit</span><span>Function</span><span>Theme</span><span>Disk</span><span>Help</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
     var bar=el('div','a07-dbar'); w.appendChild(bar); var body=el('div'); w.appendChild(body); cdi.appendChild(w);
     DK.forEach(function(d,i){ var b=el('button','a07-db','<i style="background:'+COL[d.h]+'"></i>'+d.h+'<br>'+d.t+' °C<br>'+d.l); b.type='button'; b.setAttribute('aria-label',d.b+' '+d.h); b.addEventListener('click',function(){ cur=i; show(); }); bar.appendChild(b); });
     function rv(n){ return dec?String(n):hex(n); }
@@ -927,8 +927,8 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
       var tp=el('div','a07-tp','<small style="display:block;font-size:11px">Temperature</small>'+d.t+' °C'); left.appendChild(tp); hd.appendChild(left);
       var kv=el('div','a07-kv'); [["Model",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["Power On Count",d.pc],["Power On Hours",d.ph],["Total Host Reads",d.hr],["Total Host Writes",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
       var tw=el('div','a07-tw'), tb=el('table','a07-at');
-      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute name</th><th>Raw values are</th><th>Notes (snapshot)</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
-      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute name</th><th>The current</th><th>The Worst</th><th>Threshold</th><th>Raw values are</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
+      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Raw Values</th><th>Note (mock-up)</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
+      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Current</th><th>Worst</th><th>Threshold</th><th>Raw Values</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
       tw.appendChild(tb); body.appendChild(tw);
     }
     rb.addEventListener('click',function(){ dec=!dec; rb.textContent=dec?'Raw: 10 [DEC]':'Raw: 16 [HEX]'; show(); });
@@ -937,54 +937,54 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
   function qset(rootId,boxSel,btnSel,fbSel,Q,id,label,okMsg){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector(boxSel), fb=w.querySelector(fbSel), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a07-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— tanlang —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
+      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— choose —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
       else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     w.querySelector(btnSel).addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var d=x[2], v=x[1].value, ok;
       if(d.o) ok=v!==''&&+v===d.a; else { var nv=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-d.a)<=(d.tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+(d.o?d.o[d.a]:d.a)+(d.e?' ('+d.e+')':'')); });
-      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
+      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: Correct: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
   }
   qset('a07-q','.a07-qs','.a07-chk','.a07-fb',[
-    {q:"C: What's the percent of (NVMe)?",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
-    {q:"C: How many hours did the drive run?",a:3120,tol:0},
-    {q:"E: (HDD 1TB) Reallocated Sectors raw (DEC) how many?",a:168,tol:0,e:"HEX 0000000000A8"},
-    {q:"E: What is the number of sectors (C5) on disk?",a:8,tol:0},
-    {q:"Which disk has connection (cable/port) problems?",o:["F: (HDD 2TB) — C7 = 1543 va SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
-    {q:"D: (SATA SSD) Why Caution?",o:["Hard drive is almost out (SSD Life Left 8%)","Harorat yuqori","CRC xatolari","The disk is not NVMe"],a:0},
-    {q:"D: How much is written on the disk (TB, integer)?",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
-    {q:"What's your most pressing need?",o:["Immediate backup of data on E: disk","F: diskini almashtirish","C: diskini formatlash","D: Defragmenting the disk"],a:0}
-  ],'a07-q','CrystalDiskInfo maketi','Great! You read all four discs correctly.');
+    {q:"Status and percentage of C: (NVMe)?",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
+    {q:"How many hours has disk C: run?",a:3120,tol:0},
+    {q:"E: (HDD 1TB) Reallocated Sectors raw (DEC) — how many?",a:168,tol:0,e:"HEX 0000000000A8"},
+    {q:"Number of pending (C5) sectors on disk E:?",a:8,tol:0},
+    {q:"Which disk has a connection (cable/port) problem?",o:["F: (HDD 2TB) — C7 = 1543 and SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
+    {q:"Why is D: (SATA SSD) in Caution?",o:["Endurance is nearly exhausted (SSD Life Left 8%)","High temperature","CRC errors","The disk is not NVMe"],a:0},
+    {q:"How much has been written to disk D: (TB, whole number)?",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
+    {q:"The most urgent task?",o:["Back up the data on disk E: immediately","Replace disk F:","Formatting the C: drive","Defragment disk D:"],a:0}
+  ],'a07-q','CrystalDiskInfo mock-up','Excellent! You “read” all four disks correctly.');
   qset('a07-hex','.a07-hq','.a07-hchk','.a07-hfb',[
-    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC (this is the number of CRC errors)",a:1544},{q:"000000009537 → DEC (soatlar)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120 hours How many days of continuous work is that? (int)",a:130,tol:0}
-  ],'a07-hex','HEX → DEC','Hammasi to‘g‘ri! Eslatma: har bir HEX xona 16 ning darajasi: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
+    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC (this is the number of CRC errors)",a:1544},{q:"000000009537 → DEC (hours)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120 hours equals how many days of continuous running? (whole number)",a:130,tol:0}
+  ],'a07-hex','HEX → DEC','All correct! Note: each HEX digit is a power of 16: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
   qset('a07-tbw','.a07-tq','.a07-tchk','.a07-tfb',[
-    {q:"NVMe: Data Units Written = 36 000 000. Necha TB yozilgan? (1 birlik = 512 000 bayt; 1 xona)",a:18.4,tol:0.1},
-    {q:"TBW = 600 TB bo‘lsa, resursning necha foizi sarflangan? (1 xona)",a:3.1,tol:0.1},
-    {q:"Disk 3120 soatda shuncha yozgan. O‘rtacha kuniga necha GB yoziladi (24 soat ish deb; butun son)?",a:142,tol:2},
-    {q:"At this rate, how many more years until we get to 600 TBW?",a:11,tol:1},
-    {q:"SATA SSD: 181,400 GB of storage, 200 TBW. What percent was used?",a:91,tol:1}
-  ],'a07-tbw','Calculation of the resource (TBW)','Hammasi to‘g‘ri! NVMe resursi bo‘yicha xotirjamsiz; SATA SSD esa TBW ning ~91% ini sarflagan — SSD Life Left 8% bilan mos.');
+    {q:"NVMe: Data Units Written = 36 000 000. How many TB were written? (1 unit = 512 000 bytes; 1 decimal)",a:18.4,tol:0.1},
+    {q:"With TBW = 600 TB, what percentage of endurance is used? (1 decimal)",a:3.1,tol:0.1},
+    {q:"The disk wrote this much in 3120 hours. How many GB per day on average (assume 24-hour operation; whole number)?",a:142,tol:2},
+    {q:"At this rate, how many more years until TBW (600 TB)? (whole number)",a:11,tol:1},
+    {q:"SATA SSD: 181 400 GB written, TBW 200 TB. What percentage is used? (whole number)",a:91,tol:1}
+  ],'a07-tbw','Endurance (TBW) calculation','All correct! You can be calm about the NVMe endurance; the SATA SSD has used ~91% of its TBW — consistent with SSD Life Left 8%.');
   qset('a07-boss','.a07-bq','.a07-bchk','.a07-bfb',[
-    {q:"C: — NVMe, Good 97 %",o:["Continue watching (with regular backup)","Darhol almashtirish","Kabelni almashtirish","Formatlash"],a:0},
-    {q:"D: SATA SSD, Caution is 8 %",o:["Backup and schedule for near-term replacement","Continue to watch","Kabelni almashtirish","chkdsk /r"],a:0},
-    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["Immediate backup and replacement","Kuzatish","Replace cable only","Defragmentatsiya"],a:0},
-    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["Replace the SATA cable and port, then watch C7 not grow","Diskni almashtirish","Formatlash","Hech narsa"],a:0},
-    {q:"WHAT job would you like to quit?",o:["Copy important data from E: disk to another disk","F: kabelini almashtirish","D: ni almashtirish","chkdsk / r to all disks"],a:0}
-  ],'a07-boss','Boss: decision making','To‘g‘ri reja: eng xavfli disk (E:) — birinchi; F: — arzon yechim (kabel); D: — rejali almashtirish; C: — kuzatish. Byudjet tejaldi, ma’lumotlar saqlandi.');
+    {q:"C: — NVMe, Good 97 %",o:["Keep monitoring (with regular backups)","Replace at once","Replacing the cable","Formatting"],a:0},
+    {q:"D: — SATA SSD, Caution 8 %",o:["Back up and plan a replacement soon","Keep monitoring","Replacing the cable","chkdsk /r"],a:0},
+    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["Back up and replace immediately","Kuzatish","Replace the cable only","Defragmentatsiya"],a:0},
+    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["Replace the SATA cable and port, then check that C7 stops growing","Replacing the drive","Formatting","Nothing"],a:0},
+    {q:"Which task do you START with?",o:["Copy the important data from disk E: to another disk","Replace the F: cable","Replace D:","chkdsk /r on all disks"],a:0}
+  ],'a07-boss','Boss: decision making','The right plan: the most dangerous disk (E:) first; F: — a cheap fix (cable); D: — a planned replacement; C: — monitoring. Money saved and data kept safe.');
   /* ---------- Atribut tahlilchisi ---------- */
   var an=document.getElementById('a07-an');
   if(an){
     var at=an.querySelector('.a07-at'), rvI=an.querySelector('.a07-rv'), out=an.querySelector('.a07-out');
     function parse(s){ s=String(s).trim(); if(/^0x/i.test(s)) return parseInt(s,16); if(/^[0-9A-F]{12}$/i.test(s)||/[A-F]/i.test(s)) return parseInt(s,16); return parseInt(s.replace(/\s/g,''),10); }
-    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Qiymatni o‘qib bo‘lmadi.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
-      if(k==='05') t+= v===0?'good: no sectors moved.':v<10?'A small number of departed sectors monitor, back up, replace as value increases.':'Multi-sector removal disk is being corrupted: backup and replacement.';
-      else if(k==='C5') t+= v===0?'yaxshi.':'There are unread sectors Risk of data loss: DARHOL backup.';
-      else if(k==='C6') t+= v===0?'yaxshi.':'uncorrected sectors backup and replacement.';
-      else if(k==='C7') t+= v===0?'yaxshi.':'uzatish xatolari: SATA kabel/port/ulagichni almashtiring; keyin qiymat o‘smasligini kuzating (hisoblagich nolga qaytmaydi).';
-      else if(k==='09') t+= '≈ '+Math.round(v/24)+' kun yoki ≈ '+(v/8760).toFixed(1)+' The disk failure itself is not a malfunction.';
-      else if(k==='PU') t+= v<50?'resurs yetarli.':v<90?'Planning a replacement that consumes most of the resource.':'A resource that is nearly depleted or excess backup and replacement.';
-      else if(k==='ME') t+= v===0?'yaxshi.':'There are data integrity flaws backup, checking with the developer\'s utility, replacement.';
+    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Could not read the value.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
+      if(k==='05') t+= v===0?'good: no reallocated sectors.':v<10?'a few reallocated sectors — monitor, back up, replace if the value keeps growing.':'many sectors reallocated — the disk is deteriorating: back up and replace.';
+      else if(k==='C5') t+= v===0?'yaxshi.':'there are unreadable sectors — risk of data loss: back up IMMEDIATELY.';
+      else if(k==='C6') t+= v===0?'yaxshi.':'uncorrectable sectors — back up and replace.';
+      else if(k==='C7') t+= v===0?'yaxshi.':'transfer errors: replace the SATA cable/port/connector; then watch that the value stops growing (the counter does not reset).';
+      else if(k==='09') t+= '≈ '+Math.round(v/24)+' days or ≈ '+(v/8760).toFixed(1)+' years of continuous running. A disk\'s “age” is not a fault in itself.';
+      else if(k==='PU') t+= v<50?'there is enough endurance left.':v<90?'much of the endurance is used — plan a replacement.':'endurance is almost used up or exceeded — back up and replace.';
+      else if(k==='ME') t+= v===0?'yaxshi.':'there are data integrity errors — back up, check with the maker\'s utility, replace.';
       out.innerHTML=t; }
     an.querySelector('.a07-go').addEventListener('click',go); go();
   }
@@ -995,11 +995,11 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"S.M.A.R.T. jadvalida xatolarning haqiqiy soni qaysi ustunda?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold is the normalized value."},
-   {"q":"Which attribute indicates a cable problem?","o":["C7 UltraDMA CRC Error Count is used","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Uzatish xatolari."},
-   {"q":"NVMe: Percentage Used = 12%. CrystalDiskInfo Health foizi?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
-   {"q":"First work with a Caution HDD?","o":["Back up important data","chkdsk /r","Defragmentatsiya","Firmware yangilash"],"a":0,"e":"Information is the most valuable thing."},
-   {"q":"Do you want to show raw values in decimal?","o":["Function → Advanced Feature → Raw Values → 10 [DEC] is the number of","Edit → Copy","Theme","Disk"],"a":0,"e":"Standart — HEX."}]
+  [{"q":"Which column of the S.M.A.R.T. table holds the real number of errors?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold are normalised values."},
+   {"q":"Which attribute indicates a cable problem?","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Transfer errors."},
+   {"q":"NVMe: Percentage Used = 12%. What is the CrystalDiskInfo Health percentage?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
+   {"q":"The first step with an HDD in Caution?","o":["Back up important data","chkdsk /r","Defragmentation","Firmware update"],"a":0,"e":"Data is the most valuable thing."},
+   {"q":"The menu for showing raw values in decimal?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Theme","Disk"],"a":0,"e":"The default is HEX."}]
   </script></div>
 </section>
 
@@ -1022,18 +1022,18 @@ PS C:\&gt; chkdsk D: /scan        # online check of the NTFS file system (no cha
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“The CrystalDiskInfo program and diagnosing disk condition”</b> (2 hours). Carry out the study for your variant: CrystalDiskInfo screenshots, an attribute table (DEC), calculations and a conclusion.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A full diagnostic of all the disks on your PC (or laptop): Health, attribute table, summary and backup plan.",
-   "HDD va SSD ning S.M.A.R.T. atributlari to‘plamlarini solishtiring: umumiy va farqli atributlar, ularning ma’nosi.",
-   "NVMe SMART/Health Information Journal: Each field is a table, in the case of your disk.",
-   "SSD resource: Find the manufacturer's TBW for your SSD drive, calculate written volume and remaining lifetime.",
-   "UltraDMA CRC xatolari: sabablari, aniqlash va bartaraf etish; eksperiment g‘oyasi (kabelni almashtirib, qiymatni kuzatish).",
-   "CrystalDiskInfo va PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter) natijalarini solishtiring; farqlarni izohlang.",
-   "Find the official diagnostic utility of the disk manufacturer and compare it with CrystalDiskInfo (features, tests).",
-   "Brief rating and replacement priority plan for the condition of 5 computer disks in the department's computer room.",
-   "CrystalDiskInfo's Alert options: how to set it up and when it is useful.",
-   "Tashqi USB disklar va S.M.A.R.T.: nega ba’zilari «Unknown»; o‘z tashqi diskingiz misolida tekshiruv.",
-   "HDD nosozliklari belgilari (tovushlar, sekinlik, xatolar) va S.M.A.R.T. atributlari o‘rtasidagi bog‘liqlik — jadval.",
-   "Before Disk Death: Analyze which attributes warn the most , based on one of the open disk statistics reports such as Backblaze (credit source)."]
+  ["Full diagnostics of all disks in your computer (or laptop): Health, attribute table, conclusion and backup plan.",
+   "Compare the S.M.A.R.T. attribute sets of HDD and SSD: common and differing attributes and their meanings.",
+   "The NVMe SMART/Health Information log: the meaning of each field, as a table using your own disk.",
+   "SSD endurance: find the maker's TBW for your SSD, calculate the volume written and the time left.",
+   "UltraDMA CRC errors: causes, detection and elimination; an experiment idea (swap the cable and watch the value).",
+   "Compare CrystalDiskInfo and PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter) results; comment on the differences.",
+   "Find the disk maker's official diagnostic utility and compare it with CrystalDiskInfo (features, tests).",
+   "A short rating of the disk condition of 5 computers in the department computer room and a replacement priority plan.",
+   "CrystalDiskInfo alert features: a setup guide and when they are useful.",
+   "External USB disks and S.M.A.R.T.: why some show “Unknown”; check using your own external disk.",
+   "The link between signs of HDD failure (sounds, slowness, errors) and S.M.A.R.T. attributes — a table.",
+   "Before a disk “dies”: using one of the public disk statistics reports, such as Backblaze's, analyse which attributes warn more often (cite the source)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1254,7 +1254,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1266,7 +1266,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1377,7 +1377,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

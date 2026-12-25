@@ -676,15 +676,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Full backup","d":"A full copy of all the selected data. It's enough to recover on its own, but it takes up most space and time."},
-   {"t":"Incremental backup","d":"Only <b>from any last backup</b> Fast and compact, but it requires a full + all subsequent increment chain to recover."},
-   {"t":"Differential backup","d":"Only <b>from the last full backup</b> It's getting bigger every day, but you can only recover a full plus one (last) differential."},
-   {"t":"The image of the disk","d":"A full sector/filesystem-level copy of a disk or partition, including the operating system (OS), applications, settings and files."},
-   {"t":"«3-2-1» qoidasi","d":"At least 3 copies (original + 2 backups), 2 on different carriers, 1 elsewhere (e.g., in the cloud or another building)."},
-   {"t":"RPO","d":"Recovery Point Objective The amount of time we're willing to lose."},
-   {"t":"RTO","d":"Recovery Time Objective how long we have to restart the system. image recovery is much faster than manually saving files."},
-   {"t":"Restore point","d":"A snapshot of the status of Windows system files, registry, drivers and installed applications. No backup of personal files!"},
-   {"t":"Rescue / recovery media","d":"A flash drive or disk that allows you to restore from backup by booting the computer even if it doesn't boot into Windows."}
+   {"t":"Full backup","d":"A complete copy of all selected data. It alone is enough to restore, but takes the most space and time."},
+   {"t":"Incremental backup","d":"Only data changed since <b>the last backup of any kind</b>. Fast and compact, but restoring needs the full backup plus the whole chain of later increments."},
+   {"t":"Differential backup","d":"Only data changed since <b>the last full backup</b>. It grows every day, but restoring needs only the full backup and one (the latest) differential."},
+   {"t":"Disk image","d":"A complete sector- or file-system-level copy of a disk or partition: the OS, programs, settings and files together. It allows the whole system to be restored."},
+   {"t":"The “3-2-1” rule","d":"At least 3 copies (the original + 2 backups), on 2 kinds of media, 1 of them off-site (for example, in the cloud or another building)."},
+   {"t":"RPO","d":"Recovery Point Objective — how much time’s worth of data we are willing to lose. With a daily backup, RPO ≈ 1 day."},
+   {"t":"RTO","d":"Recovery Time Objective — how quickly we must get the system running again. Restoring from an image is much faster than gathering files by hand."},
+   {"t":"Restore point","d":"A snapshot of Windows system files, registry, drivers and installed programs. It does not back up personal files!"},
+   {"t":"Rescue tool (rescue/recovery media)","d":"A flash drive or disc you can boot from and restore from a backup even if the computer does not boot into Windows."}
   ]
   </script></div>
 </section>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
         <g fill="#FACC15" fill-opacity=".35" stroke="#FACC15">
           <rect x="210" y="157" width="16" height="16" rx="3"/><rect x="300" y="157" width="32" height="16" rx="3"/><rect x="390" y="157" width="48" height="16" rx="3"/>
         </g>
-        <g fill="currentColor" opacity=".7" font-size="11"><text x="140" y="70">Mon</text><text x="230" y="70">Tue</text><text x="320" y="70">Wed</text><text x="410" y="70">Pa is</text></g>
+        <g fill="currentColor" opacity=".7" font-size="11"><text x="140" y="70">Mon</text><text x="230" y="70">Tue</text><text x="320" y="70">Wed</text><text x="410" y="70">Thu</text></g>
         <text x="500" y="40" fill="currentColor" font-size="11">restore: 1 file · space: a lot</text>
         <text x="500" y="105" fill="currentColor" font-size="11">restore: F + Se + Ch + Pa · space: little</text>
         <text x="500" y="170" fill="currentColor" font-size="11">restore: F + Pa(diff) · space: medium</text>
@@ -731,11 +731,11 @@ code{color:var(--accent)}
     <div><span class="e">:ik-bulut:</span><b>Cloud</b>OneDrive and Google Drive are handy for the “1 copy elsewhere”, but synchronisation ≠ backup: a deleted or encrypted file gets synced too.</div>
   </div>
   <div class="w-tf" data-title="Warm-up: 5 ideas"><script type="application/json">
-  [{"s":"The System Restore will restore deleted personal documents.","a":false,"e":"A restore point is for system files, directories and applications. For personal files you need File History or other backup."},
-   {"s":"A full backup and a final differential are sufficient to recover from the differential.","a":true,"e":"The differential always keeps track of changes since the last full backup."},
-   {"s":"If one file in an incremental chain is corrupted, all subsequent instances cannot be recovered.","a":true,"e":"Each increment builds on the previous one, and if you break the chain, all of the others are lost."},
-   {"s":"The C: and D: partitions on a disk are 2 different carriers.","a":false,"e":"This is a single physical disk, and if it breaks down, both partitions are lost."},
-   {"s":"The cloud synchronization folder is always clean, even in the event of a hacker attack.","a":false,"e":"Encrypted files are also synchronized, and version history or separate backups can help."}]
+  [{"s":"A restore point (System Restore) brings back deleted personal documents.","a":false,"e":"A restore point covers system files, the registry and programs. Personal files need File History or another backup."},
+   {"s":"To restore from a differential backup, the full backup and the latest differential are enough.","a":true,"e":"A differential always stores what has changed since the last full backup."},
+   {"s":"If one file in an incremental chain is damaged, no state after it can be restored.","a":true,"e":"Each increment depends on the previous one — if the chain breaks, later points are lost. That is why validation matters."},
+   {"s":"The C: and D: partitions of one disk count as “2 kinds of media”.","a":false,"e":"It is a single physical disk. If it fails, both partitions are lost."},
+   {"s":"A cloud sync folder always stays clean even in a ransomware attack.","a":false,"e":"Encrypted files get synced too. Version history or a separate backup helps."}]
   </script></div>
 </section>
 
@@ -800,7 +800,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a17-plan'); if(!w) return;
-    var D=['Du','Se','Ch','Pa','Ju','Sh','Ya'], T=['F','I','D','-'], NM={F:'Full',I:'Inkr',D:'Diff','-':'yo‘q'};
+    var D=['Du','Se','Ch','Pa','Ju','Sh','Ya'], T=['F','I','D','-'], NM={F:'Full',I:'Inkr',D:'Diff','-':'no'};
     var s=['F','I','I','I','I','I','I'], FULL=120, CH=3;
     var box=w.querySelector('.a17-days');
     function calc(){
@@ -822,21 +822,21 @@ code{color:var(--accent)}
     }
     function draw(){
       var r=calc();
-      box.innerHTML=D.map(function(d,i){var t=s[i];return '<div class="a17-d"><b>'+d+'</b><button type="button" data-i="'+i+'" class="'+(t==='-'?'':'t'+t)+'">'+NM[t]+'</button><small>'+(t==='-'?'—':r.sizes[i]+' GB')+'</small><small>'+(r.chain[i]?'tiklash: '+r.chain[i]+' fayl':'tiklash: —')+'</small></div>';}).join('');
+      box.innerHTML=D.map(function(d,i){var t=s[i];return '<div class="a17-d"><b>'+d+'</b><button type="button" data-i="'+i+'" class="'+(t==='-'?'':'t'+t)+'">'+NM[t]+'</button><small>'+(t==='-'?'—':r.sizes[i]+' GB')+'</small><small>'+(r.chain[i]?'tiklash: '+r.chain[i]+' files':'restore: —')+'</small></div>';}).join('');
       [].forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');s[i]=T[(T.indexOf(s[i])+1)%4];draw();});});
       w.querySelector('.a17-meter i').style.width=Math.min(100,r.total/200*100)+'%';
       w.querySelector('.a17-meter i').style.background=r.total>200?'var(--bad)':'var(--accent)';
-      w.querySelector('.a17-sum').textContent='Haftalik hajm: '+r.total+' GB / 200 GB';
+      w.querySelector('.a17-sum').textContent='Weekly size: '+r.total+' GB / 200 GB';
     }
     w.querySelector('.a17-chk').addEventListener('click',function(){
       var r=calc(), e=[];
-      if(s[0]!=='F') e.push('(4) Hafta to‘liq zaxira bilan boshlanmagan: dushanbadagi inkrement/differensial tayanadigan asos yo‘q.');
-      if(s.indexOf('-')>=0) e.push('(1) Zaxirasiz kun bor — o‘sha kuni RPO 1 kundan oshadi.');
-      if(r.total>200) e.push('(2) Haftalik hajm '+r.total+' GB of disk space is not available.');
-      var mx=0; r.chain.forEach(function(c){if(c&&c>mx)mx=c;}); if(mx>3) e.push('(3) Ba’zi kunlar uchun tiklashga '+mx+' the chain is too long (the RTO increases, one corrupt file stops it all).');
+      if(s[0]!=='F') e.push('(4) The week does not start with a full backup: Monday’s increment/differential has nothing to build on.');
+      if(s.indexOf('-')>=0) e.push('(1) There is a day without a backup — on that day RPO exceeds 1 day.');
+      if(r.total>200) e.push('(2) The weekly size of '+r.total+' GB does not fit on the disk.');
+      var mx=0; r.chain.forEach(function(c){if(c&&c>mx)mx=c;}); if(mx>3) e.push('(3) For some days a restore needs '+mx+' files — the chain is too long (RTO grows, and one damaged file stops everything).');
       var o=w.querySelector('.a17-res');
       if(e.length){o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: '+e.join('<br>');}
-      else {o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Barcha talablar bajarildi! Hajm '+r.total+' GB, the longest recovery chain '+mx+' fayl. '+(s.slice(1).every(function(x){return x==='D';})?'This is the classic total + daily differential scheme.':'Interesting solution Explain in the report why you chose this particular way.');}
+      else {o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: All requirements are met! Size '+r.total+' GB, longest restore chain '+mx+' files. '+(s.slice(1).every(function(x){return x==='D';})?'This is the classic “full + daily differential” scheme.':'An interesting solution — explain in your report why you chose exactly this.');}
     });
     draw();
   })();
@@ -865,21 +865,21 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a17-drill'); if(!w) return;
     var H=[
-      {n:'Disk buzildi',t:'On Friday morning, the laptop\'s SSD failed. A new SSD was installed. We need to restore on Thursday night.',f:['Du_FULL.tibx','Se_INC.tibx','Ch_INC.tibx','Pa_INC.tibx'],ok:[0,1,2,3],e:'Incremental chain: full + next <b>all of them</b> If one goes down, the others don\'t get up.'},
-      {n:'Xato o‘chirish',t:'I need the Reports folder on Wednesday night. Backups: Full on Sunday, then differential every day.',f:['Ya_FULL','Du_DIFF','Se_DIFF','Ch_DIFF','Pa_DIFF'],ok:[0,3],e:'The differential is everything that has changed since the full backup, so the full plus one day\'s differential should be enough.'},
-      {n:'Shifrlovchi',t:'Encryption <b>Wednesday morning</b> Reserves: full on Monday, then incremental every night.',f:['Du_FULL','Se_INC (Tuesday afternoon)','Ch_INC (Wednesday afternoon)','Pa_INC (Thursday afternoon)'],ok:[0,1],e:'Wednesday\'s and Thursday\'s copies already contain encrypted files. <b>clean</b> Point Tuesday night. Wednesday\'s day-to-day work is gone RPO in action.'}
+      {n:'The disk broke',t:'On Friday morning the laptop SSD failed. A new SSD was fitted. The Thursday evening state must be restored.',f:['Du_FULL.tibx','Se_INC.tibx','Ch_INC.tibx','Pa_INC.tibx'],ok:[0,1,2,3],e:'Incremental chain: the full backup plus <b>all</b> following increments in order. If one is missing, the later ones cannot be restored.'},
+      {n:'Accidental deletion',t:'The “Reports” folder is needed as it was on Wednesday evening. Backups: full on Sunday, then a differential every day.',f:['Ya_FULL','Du_DIFF','Se_DIFF','Ch_DIFF','Pa_DIFF'],ok:[0,3],e:'A differential is everything changed since the full backup. So the full backup plus the one differential of the required day is enough.'},
+      {n:'Ransomware',t:'The ransomware started on <b>Wednesday morning</b> but was only noticed on Friday. Backups: full on Monday, then incremental every evening. A clean state must be restored.',f:['Du_FULL','Se_INC (Tuesday evening)','Ch_INC (Wednesday evening)','Pa_INC (Thursday evening)'],ok:[0,1],e:'The Wednesday and Thursday copies already contain encrypted files. The last <b>clean</b> point is Tuesday evening. Wednesday’s daily work is lost — that is RPO in practice.'}
     ];
     var cur=0, done={}, tabs=w.querySelector('.a17-tabs'), ul=w.querySelector('.a17-list'), o=w.querySelector('.a17-o');
     H.forEach(function(h,k){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=(k+1)+'. '+h.n;b.addEventListener('click',function(){pick(k);});tabs.appendChild(b);});
     function pick(k){cur=k;[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('ok',!!done[j]);});
-      w.querySelector('.a17-inc').innerHTML='<b>Hodisa '+(k+1)+':</b> '+H[k].t;
+      w.querySelector('.a17-inc').innerHTML='<b>Incident '+(k+1)+':</b> '+H[k].t;
       ul.innerHTML=H[k].f.map(function(f,i){return '<li><label><input type="checkbox" value="'+i+'"> <code>'+f+'</code></label></li>';}).join('');
       o.style.border='';o.textContent='Select the files needed.';}
     w.querySelector('.a17-rc').addEventListener('click',function(){var h=H[cur], sel=[].map.call(ul.querySelectorAll('input:checked'),function(i){return +i.value;});
       var good=sel.length===h.ok.length&&h.ok.every(function(x){return sel.indexOf(x)>=0;});
-      if(good){done[cur]=true;tabs.children[cur].classList.add('ok');o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Tiklash muvaffaqiyatli! '+h.e+' ('+Object.keys(done).length+' / 3)';}
+      if(good){done[cur]=true;tabs.children[cur].classList.add('ok');o.style.border='1px solid var(--ok)';o.innerHTML=':ik-ok: Recovery succeeded! '+h.e+' ('+Object.keys(done).length+' / 3)';}
       else{var miss=h.ok.filter(function(x){return sel.indexOf(x)<0;}).length, extra=sel.filter(function(x){return h.ok.indexOf(x)<0;}).length;
-        o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: Tiklash muvaffaqiyatsiz: '+(miss?miss+' The file is missing. ':'')+(extra?extra+' Each redundant or corrupted file is selected. ':'')+'Re-read the type of backup and time of occurrence.';}
+        o.style.border='1px solid var(--bad)';o.innerHTML=':ik-xato: Restore failed: '+(miss?miss+' required file(s) missing. ':'')+(extra?extra+' extra or damaged file(s) selected. ':'')+'Re-read the backup type and the time of the incident.';}
     });
     pick(0);
   })();
@@ -912,12 +912,12 @@ code{color:var(--accent)}
       var real=sel.filter(function(i){return i.getAttribute('data-m')!=='ssd';});
       var media={ssd:1}; real.forEach(function(i){media[i.getAttribute('data-m')]=1;});
       var copies=1+real.length, nm=Object.keys(media).length, off=real.filter(function(i){return i.getAttribute('data-l')!=='home';}).length, err=[];
-      if(copies<3) err.push('Number of independent copies '+copies+' You need at least 3 copies.');
-      if(nm<2) err.push('There\'s only one type of carrier.');
-      if(off<1) err.push('There is no copy stored elsewhere Fire, theft or flood will destroy it all.');
-      var note=hasD?' The D: partition is on the same disk as the original: if the SSD crashes or the laptop gets stolen, it\'s gone too we didn\'t consider it a copy.':'';
+      if(copies<3) err.push('The number of independent copies is '+copies+' (including the original) — at least 3 are needed.');
+      if(nm<2) err.push('Only one type of media.');
+      if(off<1) err.push('There is no off-site copy — a fire, theft or flood would destroy everything.');
+      var note=hasD?' Partition D: is on the same disk as the original: if the SSD fails or the laptop is stolen, it is lost too — we did not count it as a copy.':'';
       var q=w.querySelector('.a17-q');
-      if(!err.length){q.style.border='1px solid var(--ok)';q.innerHTML=':ik-ok: 3-2-1 bajarildi: '+copies+' ta nusxa, '+nm+' xil tashuvchi, '+off+' And I\'m not going to do that.'+note;}
+      if(!err.length){q.style.border='1px solid var(--ok)';q.innerHTML=':ik-ok: 3-2-1 is met: '+copies+' copies, '+nm+' kinds of media, '+off+' of them off-site.'+note;}
       else {q.style.border='1px solid var(--bad)';q.innerHTML=':ik-xato: '+err.join('<br>')+note;}
     });
   })();
@@ -925,9 +925,9 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predict the result of the restore"><script type="application/json">
-  [{"t":"Recovery point and document","task":"<p>Talaba kecha soat 15:00 da tiklash nuqtasi yaratdi. 16:00 da «Diplom.docx» ni o‘chirib, savatni ham tozaladi. Keyin System Restore bilan 15:00 nuqtasiga qaytdi.</p>","predict":{"q":"Diplom.docx qaytadimi?","o":["Ha","Yo‘q","Returns name only","Return to Recycle Bin only"],"a":1},"result":"Yo‘q","why":"System Restore does not touch personal files only restores system files, registry, drivers and applications.","more":"For personal files, you need File History, versions of OneDrive or other backups."},
-   {"t":"Chain corrupted file","task":"<p>Schema: Du full, Se...Ju incremental. Wednesday's increment is broken (not checked).</p>","predict":{"q":"Is it possible to restore the state of zero?","o":["Yes, the jumma file is sufficient","Yo‘q — zanjir chorshanbada uzilgan; eng yaxshisi seshanba holati","Yes, Monday itself.","Wednesday status only"],"a":1},"result":"Only up to Tuesday","why":"Each increment builds on the one before it, and without Wednesday you don't have Thursday or Friday.","more":"Acronis validation and periodic new full backups make the chain short and reliable."},
-   {"t":"Image to the sub-disk","task":"<p>You want to restore a system image from a 500 GB HDD (less than 180 GB) to a 256 GB SSD with Windows System Image Recovery.</p>","predict":{"q":"Ehtimoliy natija?","o":["Always without problems","Potential error This Windows utility typically requires a target disk of at least the original size","Auto- enlarge the SSD","Only files will be restored"],"a":1},"result":"Frequently disk too small error","why":"The Windows Image Recovery tool is limited in its ability to shrink partitions. programs such as Acronis can usually recover partitions by adjusting them to the new disk size (if space permits).","more":"Choose clone or adaptive recovery when switching to HDD → smaller SSD."}]
+  [{"t":"Restore point and a document","task":"<p>Yesterday at 15:00 a student created a restore point. At 16:00 they deleted “Diplom.docx” and emptied the Recycle Bin too. Then they rolled back to the 15:00 point with System Restore.</p>","predict":{"q":"Will Diplom.docx come back?","o":["Ha","No","Only the name comes back","It only returns to the Recycle Bin"],"a":1},"result":"No","why":"System Restore does not touch personal files — it only restores system files, the registry, drivers and programs.","more":"Personal files need File History, OneDrive versions or another backup."},
+   {"t":"A damaged file in the chain","task":"<p>Scheme: Mon — full, Tue…Fri — incremental. Wednesday’s increment is damaged (no validation was run).</p>","predict":{"q":"Can Friday’s state be restored?","o":["Yes, Friday’s file is enough","No — the chain breaks on Wednesday; the best available is Tuesday’s state","Yes, with Monday’s alone","Only Wednesday’s state"],"a":1},"result":"Only up to Tuesday’s state","why":"Each increment depends on the previous one. Without Wednesday, Thursday and Friday cannot be restored either.","more":"Validation in Acronis and periodic new full backups keep the chain short and reliable."},
+   {"t":"An image onto a smaller disk","task":"<p>You want to restore a system image from a 500 GB HDD (180 GB used) to a 256 GB SSD with Windows System Image Recovery.</p>","predict":{"q":"Likely result?","o":["It always works without problems","It may fail — this Windows tool usually requires a target disk at least as large as the original","The SSD grows automatically","Only files are restored"],"a":1},"result":"Often a “disk is too small” error","why":"The built-in Windows image recovery tool is limited in shrinking partitions. Programs like Acronis can usually fit partitions to the new disk size during restore (if the used space fits).","more":"When moving from an HDD to a smaller SSD, choose cloning or a flexible restore tool."}]
   </script></div>
 </section>
 
@@ -937,18 +937,18 @@ code{color:var(--accent)}
   <div class="callout note"><b>Task 1.</b> In the planner, build a scheme that meets all 4 requirements. <b>Task 2.</b> Solve all three incidents in the restore drill (3 / 3). <b>Task 3.</b> In the 3-2-1 checker, satisfy the rule with as few copies as possible and explain why the D: partition does not count.</div>
 
   <div class="w-match" data-title="4. Tool → what it restores"><script type="application/json">
-  [["File History","Previous versions of user files"],["System Restore (point of restore)","status of system files, registry and drivers"],["Creating a system image","image of the entire system disk"],["Recovery Drive","Recovery environment if Windows does not start"],["Windows Backup from OneDrive","list of folders, applications and settings Through your Microsoft account"],["Acronis rescue media","Restore disk image from the boot floppy"]]
+  [["File History","previous versions of user files"],["System Restore (restore point)","state of system files, registry and drivers"],["Create a system image","image of the entire system disk"],["Recovery Drive","recovery environment if Windows does not boot"],["Windows Backup (OneDrive)","folders, list of apps and settings — via a Microsoft account"],["Acronis Rescue Media","restoring a disk image from a bootable flash drive"]]
   </script></div>
 
   <div class="w-order" data-title="5. Restoring from a system image (to a new disk)"><script type="application/json">
-  ["Install a new disk and connect an external drive with the image","Load from recovery folder or Windows installation folder","Go to Troubleshoot → Advanced options","Select the system image recovery","Select the date/version image you want","Format disk and confirm partition recreation","Reload and check files/applications after recovery"]
+  ["Install the new disk and connect the external disk holding the image","Boot from the recovery flash drive or a Windows installation flash drive","Go to Troubleshoot → Advanced options","Choose System Image Recovery","Select the image of the required date/version","Confirm formatting the disk and recreating the partitions","When the restore finishes, restart and check the files/programs"]
   </script></div>
 
   <div class="w-quiz" data-title="6. RPO, RTO and schemes"><script type="application/json">
-  [{"q":"Zaxira har kuni 18:00 da olinadi. Disk ertasi kuni 17:00 da buzildi. Qancha ish yo‘qoladi?","o":["Taxminan 23 soatlik","1 soatlik","Hech narsa","Bir haftalik"],"a":0,"e":"Oxirgi zaxira — kecha 18:00. RPO kunlik zaxirada ~1 kun."},
-   {"q":"Buxgalteriya kompyuteri 2 soat ichida ishlashi shart (RTO = 2 soat). Qaysi zaxira eng mos?","o":["System disk image + ready-made recovery cartridge","Documents in OneDrive only","Restore point only","Documents printed on paper"],"a":0,"e":"Image recovery restores both the OT and applications at once much faster than reinstalling."},
-   {"q":"Which schema is the easiest to restore (least number of files)?","o":["Full every day","Full + daily incremental","Full + daily differential","Full monthly only"],"a":0,"e":"Each full backup is sufficient but takes up the most space."},
-   {"q":"Why should you enable validation in Acronis?","o":["To preview whether the backup file is corrupt and can be recovered","To reduce the size of a backup","To remove viruses","To speed up your Internet"],"a":0,"e":"It's important to determine the date when a corrupted backup was created, not the date it needs to be restored."}]
+  [{"q":"A backup is taken every day at 18:00. The disk failed the next day at 17:00. How much work is lost?","o":["About 23 hours’ worth","1 hour’s worth","Nothing","A week’s worth"],"a":0,"e":"The last backup is yesterday at 18:00. With daily backups RPO is ~1 day."},
+   {"q":"The accounting computer must be working within 2 hours (RTO = 2 hours). Which backup suits best?","o":["A system disk image + a prepared rescue flash drive","Only documents in OneDrive","Only a restore point","Documents printed on paper"],"a":0,"e":"Restoring from an image brings back the OS and programs at once — much faster than reinstalling."},
+   {"q":"In which scheme is restoring simplest (fewest files)?","o":["Full every day","Full + daily incremental","Full + daily differential","Only a monthly full"],"a":0,"e":"Each full backup is enough on its own — but takes the most space."},
+   {"q":"Why should validation be enabled in Acronis?","o":["To know in advance that the backup file is intact and can be restored","To reduce the backup size","To remove viruses","To speed up the Internet"],"a":0,"e":"It is important to find a damaged backup the day it is created, not the day you need to restore it."}]
   </script></div>
 
   <h3>7. Restore drill on a real computer</h3>
@@ -987,7 +987,7 @@ code{color:var(--accent)}
     </ol>
     <p>The ordering task below tests what you would do on the day the workstation disk fails:</p>
     <div class="w-order" data-title="Restoring the workstation with Acronis"><script type="application/json">
-    ["Replace the faulty disk and check that the new disk is in BIOS/UEFI view","Loading from Acronis rescue cache","Connect an external disk or network folder that contains the backup","Recover → Select the disk image with the date/version","Select a new disk as the destination and validate partitions","Launch recovery and wait for it to complete","Reload and check OT, applications and recent experience files","Add data from the last backup (RPO interval) and write a report"]
+    ["Replace the faulty disk and check that BIOS/UEFI sees the new one","Boot from the Acronis rescue flash drive","Connect the external disk or network folder holding the backup","Recover → choose the disk image of the required date/version","Select the new disk as the target and confirm the partitions","Start the restore and wait for it to finish","Restart and check the OS, programs and the latest experiment files","Add the data created after the last backup (within the RPO window) from the file backup and write a report"]
     </script></div>
   </div>
 </section>
@@ -995,11 +995,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What does the differential reserve store?","o":["Changes made after the last full backup","Changes after any last backup","System files only","Do everything every time"],"a":0,"e":"The incremental is the last of any reserve, and the differential is the final full."},
-   {"q":"What does 1 in 3-2-1 mean?","o":["At least one copy is stored in another location","One full backup","Once a day","Bitta parol"],"a":0,"e":"Off-site backup protects against location-specific threats such as fire, theft."},
-   {"q":"Where can I create a system image in Windows?","o":["Control Panel → Backup and Restore (Windows 7) → Create a system image","Task Manager → Starting","Device Manager","Disk Cleanup"],"a":0,"e":"Also, with the wbadmin command."},
-   {"q":"What data does File History store?","o":["Versions of files in user folders","The entire system disk","Faqat reestrni","BIOS sozlamalarini"],"a":0,"e":"Not the system, but versions of individual files."},
-   {"q":"What's the most important but most overlooked part of a backup policy?","o":["Regularly try recovery","Give a nice name to the backup file","Use cloud only","Delete the backup every hour"],"a":0,"e":"Recovery is an untested reserve just hope."}]
+  [{"q":"What does a differential backup store?","o":["What changed since the last full backup","What changed since the last backup of any kind","Only system files","Everything, every time"],"a":0,"e":"Incremental — since the last backup of any kind; differential — since the last full one."},
+   {"q":"What does the “1” in “3-2-1” mean?","o":["At least one copy is stored in another location","One full backup","Once a day","One password"],"a":0,"e":"An off-site copy protects against location-related risks such as fire or theft."},
+   {"q":"Where can you create a system image in Windows?","o":["Control Panel → Backup and Restore (Windows 7) → Create a system image","Task Manager → Startup","Device Manager","Disk Cleanup"],"a":0,"e":"Also with the wbadmin command."},
+   {"q":"What data does File History back up?","o":["Versions of files in user folders","The whole system disk","Only the registry","The BIOS settings"],"a":0,"e":"Not the system but personal files, with their versions."},
+   {"q":"What is the most important but most often forgotten part of a backup policy?","o":["Testing restores regularly","Giving the backup file a nice name","Using only the cloud","Deleting the backup every hour"],"a":0,"e":"A backup whose restore has not been tested is only a hope."}]
   </script></div>
 </section>
 
@@ -1021,18 +1021,18 @@ code{color:var(--accent)}
   <h2>Independent work</h2>
   <p>Independent study topic from the course syllabus: <b>“Data storage devices: a comparative analysis of HDD, SATA SSD, M.2 and NVMe SSD technologies”</b> (4 hours). Linking it to this lab, do the analysis from the point of view of <b>choosing backup media</b>: reliability, capacity, speed, price and storage conditions.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Select a backup carrier for your student laptop: compare the external HDD and external SSD in terms of reliability, speed, and size.",
-   "Storing system images for a department computer class (20 PCs): compare NAS (hard disk drive) and the cloud.",
-   "Learn about the long-term storage properties of HDD and SSD without electricity: Which is better for arxiv?",
-   "Migrating the system to an NVMe SSD: Compare cloning and image recovery.",
-   "Zaxira tezligini hisoblang: 200 GB ma’lumot USB 2.0, USB 3.x va tarmoq orqali taxminan qancha vaqtda nusxalanadi (nazariy tezliklar asosida).",
-   "SMR and CMR write-technology HDDs: Difference and recommendation for selection as a backup disk.",
-   "SSD resource (TBW) and backup scheme: how does full backup affect the SSD resource each day?",
-   "A 3-2-1 policy for the Dean's office: carriers, locations, schedule and volume chart.",
-   "How to safely store external drives: temperature, humidity, shock and encryption (BitLocker To Go)",
-   "Compare Windows File History and Acronis file backup by feature.",
-   "M.2 SATA va M.2 NVMe SSD farqi: ulagich kaliti, interfeys, tezlik; zaxira tashuvchi korpuslari (USB adapterlar).",
-   "Backup strategy for a photo studio (large video files): increase in size, carriers, incremental schema and recovery time."]
+  ["Choose backup media for a student laptop: compare an external HDD and an external SSD on reliability, speed and capacity.",
+   "Storing system images for a department computer lab (20 PCs): compare a NAS (HDD array) with the cloud.",
+   "Study how HDDs and SSDs behave in long unpowered storage: which is better for an “archive”?",
+   "Moving the system to an NVMe SSD: compare cloning with restoring from an image.",
+   "Calculate backup speed: roughly how long it takes to copy 200 GB over USB 2.0, USB 3.x and the network (based on theoretical speeds).",
+   "HDDs with SMR and CMR recording: the difference as backup drives and advice on choosing.",
+   "SSD endurance (TBW) and the backup scheme: how does a daily full backup affect SSD life?",
+   "A 3-2-1 policy for the dean’s office: a table of media, locations, schedule and sizes.",
+   "Storing external disks safely: a guide on temperature, humidity, shock and encryption (BitLocker To Go).",
+   "Compare Windows File History and Acronis file backup by features.",
+   "M.2 SATA versus M.2 NVMe SSD: connector key, interface, speed; backup drive enclosures (USB adapters).",
+   "A backup strategy for a photo studio (large video files): data growth, media, an incremental scheme and restore time."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1252,7 +1252,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1264,7 +1264,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1375,7 +1375,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

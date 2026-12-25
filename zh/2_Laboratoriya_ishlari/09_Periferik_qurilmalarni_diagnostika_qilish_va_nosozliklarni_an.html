@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "laboratoriya", "num": 9, "prog": "ktx", "title": "诊断外围设备并识别故障", "lead": "送到服务部门的问题中，很大一部分是“键盘打不出字”“显示器提示无信号”“打印机卡住了”。其中多数无需更换新零件，只要<b>按正确顺序做3～4项检查</b>就能解决。今天你将使用键鼠测试器、处理服务工单，并学习“分而治之”的方法。", "duration": "2 个学时（80 分钟）", "goals": ["按“设备 → 线缆 → 端口 → 驱动 → 操作系统 → 应用软件”链路缩小外设故障范围", "用测试软件检查键盘和鼠标，找出失灵按键、鬼键以及按键无冲（rollover）限制", "诊断显示器“No signal”、USB 设备无法识别、打印队列卡住等典型故障", "重启 Print Spooler 服务并清空打印队列", "计算 USB 端口的供电上限并评估是否满足设备需要", "按规程对外设进行预防性维护（清洁、检查）并撰写报告"], "plan": ["诊断外围设备并识别故障"], "file": "09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "laboratoriya", "num": 9, "prog": "ktx", "title": "诊断外围设备并识别故障", "lead": "送到服务部门的问题中，很大一部分是“键盘打不出字”“显示器提示无信号”“打印机卡住了”。其中多数无需更换新零件，只要<b>按正确顺序做3～4项检查</b>就能解决。今天你将使用键鼠测试器、处理服务工单，并学习“分而治之”的方法。", "duration": "2课时（80分钟）", "goals": ["按“设备 → 线缆 → 端口 → 驱动 → 操作系统 → 应用软件”链路缩小外设故障范围", "用测试软件检查键盘和鼠标，找出失灵按键、鬼键以及按键无冲（rollover）限制", "诊断显示器“No signal”、USB 设备无法识别、打印队列卡住等典型故障", "重启 Print Spooler 服务并清空打印队列", "计算 USB 端口的供电上限并评估是否满足设备需要", "按规程对外设进行预防性维护（清洁、检查）并撰写报告"], "plan": ["诊断外围设备并识别故障"], "file": "09_Periferik_qurilmalarni_diagnostika_qilish_va_nosozliklarni_an.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="9 个术语"><script type="application/json">
   [
-   {"t":"Periferik qurilma","d":"系统外的输出设备：键盘，鼠标，显示器，打印机，扫描仪，扬声器，网络摄像头，外部磁盘."},
-   {"t":"人口接口设备 （HID）","d":"这是一个类型的 USB 交互设备. 键盘和鼠标只需要 Windows 的标准驱动程序就足够了. 不需要专门的驱动程序."},
-   {"t":"幽灵化和翻转","d":"幽灵化 当多个按同时被点击时，未被点击的按会成为一个\"文件\"，或者已经被点击了就消失. 转换 正确记录的按数量 （NKRO 无限制）."},
-   {"t":"投票率和DPI","d":"投票率 （Polling rate） 是指鼠标每秒向计算机发送数次状态的频率 （Hz）. DPI （简称CPI） 是指鼠标移动1英寸时的点数."},
-   {"t":"过按键 （过键）","d":"专用Windows功能：忽略短键或重复按. 如果右键Shift被压住8秒，则可以启动它."},
-   {"t":"EDID","d":"监视器将向计算机发送有关其信息：名称，支持的权限和频率. 如果受损的电缆或适配器破坏了EDID，则选择权限是错误的."},
-   {"t":"Print Spooler","d":"一个 Windows 列印队管理服务. 如果它被打开，所有文件都将在排队中除."},
-   {"t":"Device Descriptor","d":"连接 USB 设备时，它会向计算机发送的第一个识别数据. 如果无法读取该信息，那么将是： Unknown USB Device （Device Descriptor Request Failed）"},
-   {"t":"已知好字结构 （known good）","d":"用可疑的部件替换，从而更快地找到罪祸首."}
+   {"t":"外围设备","d":"主机之外的输入输出设备：键盘、鼠标、显示器、打印机、扫描仪、音箱、摄像头、移动硬盘。"},
+   {"t":"HID（Human Interface Device）","d":"USB中的“人机交互”设备类别。键盘和鼠标用Windows标准驱动即可——无需专用驱动。"},
+   {"t":"Ghosting与rollover","d":"Ghosting——同时按多个键时，出现未按的键或丢失已按的键。Rollover——能同时正确识别的按键数（NKRO为无限制）。"},
+   {"t":"Polling rate与DPI","d":"Polling rate——鼠标每秒向电脑报告状态的次数（Hz）。DPI（更准确说是CPI）——鼠标移动1英寸时计数的点数。"},
+   {"t":"筛选键（Filter Keys）","d":"Windows辅助功能：忽略短暂或重复的按键。按住右Shift键8秒可能启用它——让人以为“键盘坏了”。"},
+   {"t":"EDID","d":"显示器向电脑发送的自身信息：名称、支持的分辨率和刷新率。若线缆或转接器损坏导致EDID异常，就会选错分辨率。"},
+   {"t":"Print Spooler","d":"管理打印队列的Windows服务。它一旦卡死，所有文档都会“挂”在队列里。"},
+   {"t":"设备描述符（Device Descriptor）","d":"USB设备接入时向电脑发送的第一份“自我介绍”数据。读取失败时显示“Unknown USB Device (Device Descriptor Request Failed)”。"},
+   {"t":"已知完好设备（known good）","d":"确定能正常工作的备用设备或线缆。用它替换可疑部件，可快速找出问题所在。"}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
     <tr><td>Wi-Fi / Ethernet</td><td>网络打印机</td><td>打印机 IP 地址可能变化；需处于同一网络</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"一个普通的USB键盘需要制造商提供的驱动器才能正常工作.","a":false,"e":"键盘属于HID类，仅需要Windows的标准驱动程序.专用软件只适用于额外功能 （宏，照明）."},
-   {"s":"如果显示器说\"没有信号\"，那么它肯定是故障.","a":false,"e":"通常情况下，电缆连接到另一个输出端，输入源被错误选择或计算机根本没有启动."},
-   {"s":"如果一个USB端口和软硬盘有问题，你应该先尝试另一个.","a":true,"e":"这是最便宜的分离方法：把端口或设备分开来."},
-   {"s":"重新启动Print Spooler将会删除该打印机驱动程序.","a":false,"e":"Xizmatni qayta ishga tushirish faqat navbatni qayta yuklaydi; drayverlar o‘z joyida qoladi."}]
+  [{"s":"普通USB键盘必须安装厂商专用驱动才能工作。","a":false,"e":"键盘属于HID类——Windows标准驱动就够了。专用软件只用于附加功能（宏、灯效）。"},
+   {"s":"显示器提示“No signal”，就一定是显示器坏了。","a":false,"e":"多半是线插到了别的输出口、输入源选错，或电脑根本没启动。"},
+   {"s":"某个USB口配某个U盘出问题时，首先应换一个接口试试。","a":true,"e":"这是“分而治之”法中成本最低的一步：区分是接口还是设备的问题。"},
+   {"s":"重启Print Spooler服务会删除打印机驱动。","a":false,"e":"重启服务只是重新加载队列；驱动仍原样保留。"}]
   </script></div>
 </section>
 
@@ -818,10 +818,10 @@ code{color:var(--accent)}
     kb.addEventListener('click',function(){ kb.focus(); });
     var area=$('.a09-ms'), mz=$('.a09-mz');
     function mOn(k,txt){ ms[k]=true; var s=w.querySelector('.a09-chk span[data-m="'+k+'"]'); if(s) s.className='on'; mz.textContent=txt; check(); }
-    area.addEventListener('mousedown',function(e){ if(e.button===1) e.preventDefault(); var n={0:'Chap tugma',1:'O‘rta tugma',2:'O‘ng tugma'}[e.button]; if(n) mOn(String(e.button),n+' bosildi (button = '+e.button+')'); });
+    area.addEventListener('mousedown',function(e){ if(e.button===1) e.preventDefault(); var n={0:'左键',1:'中键',2:'右键'}[e.button]; if(n) mOn(String(e.button),n+' bosildi (button = '+e.button+')'); });
     area.addEventListener('contextmenu',function(e){ e.preventDefault(); });
-    area.addEventListener('dblclick',function(){ mOn('dbl','记录了双击'); });
-    area.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0) mOn('up','G‘ildirak yuqoriga (deltaY = '+Math.round(e.deltaY)+')'); else if(e.deltaY>0) mOn('dn','G‘ildirak pastga (deltaY = '+Math.round(e.deltaY)+')'); },{passive:false});
+    area.addEventListener('dblclick',function(){ mOn('dbl','检测到双击'); });
+    area.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0) mOn('up','滚轮向上（deltaY = '+Math.round(e.deltaY)+')'); else if(e.deltaY>0) mOn('dn','滚轮向下（deltaY = '+Math.round(e.deltaY)+')'); },{passive:false});
     $('.a09-rst').addEventListener('click',function(){ seen={}; down={}; mx=0; Object.keys(EL).forEach(function(c){ EL[c].className='a09-k'; }); $('.a09-last').textContent='—'; upd(); kb.focus(); });
   })();
   </script>
@@ -903,51 +903,51 @@ The Print Spooler service was started successfully.</pre></div>
     var w=document.getElementById('a09-tk'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var C=[
-      {n:'#101',s:'键盘：右边的数字块不打号码，而是指针移动.其他按可以使用.',
-       k:[['连接到另一个USB端口','没有变化，数字仍会移动鼠标.'],['设备管理器 → 键盘','没有错误标志的 HID Keyboard Device'],['数字锁指标','Indikator o‘chiq.'],['Klaviatura testeri','数字块按会给出一个代码，比如End，ArrowDown和PageDown.']],
-       d:['Num Lock 打开需要启动','键盘驱动器故障','数字块发生机械损坏','错误的键盘语言'],a:0,
-       e:'打开NumLock时，数字块可以作为导航按. 在测试器中的End/ArrowDown代码证明了这一点. 只需单击一个键就可以完成.'},
-      {n:'#102',s:'键盘：如果快点打，字母会掉落;如果不按得很长时间，就不会出来.昨天晚上这一切都在原地.',
-       k:[['连接到另一个计算机','这里的键盘很好.'],['将特定字键盘连接到此计算机','对于一个新的键盘来说，也是如此.'],['Device Manager','没有错误标记.'],['设置 → 特殊功能 → 键盘','过键：已删除']],
-       d:['必须关闭选按','键盘线已经断开','USB 端口发生故障','需要重新安装Windows'],a:0,
-       e:'Ikkala klaviatura ham shu kompyuterda bir xil xato berdi — muammo kompyuter tomonida. Filter Keys qisqa bosishlarni e’tiborsiz qoldiradi; o‘ng Shift uzoq bosib turilsa tasodifan yoqilishi mumkin.'},
-      {n:'#103',s:'监视器：没有信号.电脑在运行，光灯正在转动，磁盘灯在点亮.昨晚安装了显卡.',
-       k:[['显示器菜单 → Input','选择了 HDMI，有线在 HDMI 输入中.'],['将电缆连接到另一个显示器','第二个显示器也没有信号.'],['系统块的后面','Kabel anakartdagi HDMI chiqishiga ulangan; pastroqda videokartaning chiqishlari bo‘sh.'],['将电缆连接到笔记本','电缆和显示器可以连接到笔记本电脑.']],
-       d:['需要将电缆连接到视频卡的输出端','Monitor nosoz','HDMI 电缆发生故障','需要安装显卡驱动程序'],a:0,
-       e:'当单独安装视频卡时，图像通常会通过该卡输出，主机卡的输出将不活跃. 电缆和显示器是错误的 （与笔记本电脑一起工作）.'},
-      {n:'#104',s:'打印机：没有打印，排队等待的14个文件，第一个是"错误"，正在打印.',
-       k:[['Printer displeyi','只有纸张和彩色墨水.'],['打印机菜单中的测试页','这张纸是干净的.'],['删除该文件','文件被在"删除... "的状态.'],['services.msc → Print Spooler','服务是Running，但并没有更新队列.']],
-       d:['暂停打印间接，清除队列并重新启动','打印机卡片空','换一个新的打印机','USB 电缆发生故障'],a:0,
-       e:'Printer mustaqil sinov sahifasini chiqardi — qurilma soz. Qotgan hujjat butun navbatni to‘sib qo‘ygan; spooler’ni qayta ishga tushirish va PRINTERS papkasini tozalash yordam beradi.'},
-      {n:'#105',s:'USB：  USB device not recognized 如果您在前面板连接到闪存端口. 在设备管理器中未知 USB 设备 （设备描述请求失败）.',
-       k:[['将闪存连接到后面板端口','闪存文件立即被识别并打开.'],['连接另一个端口到前端','这也是同一个错误.'],['在另一个计算机上测试Flash drive','Muammosiz ishlaydi.'],['打开机身并查看前面板电缆','USB 的存储器被插入到主机上的接口中.']],
-       d:['前面板USB线路与主机卡连接不好 重新连接','Fleshka nosoz','重新安装 USB 驱动器','需要格式化Flash drive'],a:0,
-       e:'两种不同的插件不仅在前端工作，而且在后面也能运行.问题在于前面板.如果内接不能完全实现，那么设备就无法自我识别.'},
-      {n:'#106',s:'无线鼠标：指针跳动，每隔一秒钟就会退缩.',
-       k:[['Batareya kuchlanishi','1.5 V — yangi, me’yorda.'],['在另一面 （） 测试','O‘zgarmadi.'],['接收器在哪里？','Tizim blokining orqasida, ishlayotgan tashqi USB 3.0 disk yonida; blok stol ostida.'],['将接收器带上延长器移到桌面','问题完全消失了.']],
-       d:['Radio xalaqit va masofa — qabul qilgichni yaqinroqqa, USB 3.0 qurilmadan uzoqroqqa','鼠标传感器故障','Batareya yaroqsiz','鼠标驱动程序已经过时'],a:0,
-       e:'2.4 GHz qabul qilgichga metall korpus, masofa va ishlayotgan USB 3.x qurilmalar xalaqit beradi. Qabul qilgich yaqinlashtirilganda muammo yo‘qoldi — bu eng kuchli dalil.'}
+      {n:'#101',s:'键盘：右侧数字小键盘打不出数字，反而移动光标。其他按键正常。',
+       k:[['换一个USB接口','没有变化——小键盘仍在移动光标。'],['Device Manager → Keyboards','HID Keyboard Device，无错误标记。'],['Num Lock指示灯','指示灯不亮。'],['键盘测试工具','小键盘按键发出End、ArrowDown、PageDown等代码。']],
+       d:['Num Lock未开启——需要打开','键盘驱动损坏','小键盘机械损坏','键盘语言错误'],a:0,
+       e:'Num Lock关闭时小键盘用作导航键——测试器中的End/ArrowDown代码证明了这一点。按一下即可解决。'},
+      {n:'#102',s:'键盘：快速打字时漏字，必须长按按键才出字。昨天还一切正常。',
+       k:[['接到另一台电脑上','在那台电脑上键盘工作完好。'],['在本机接一个已知完好的键盘','同样的问题——换新键盘也一样。'],['Device Manager','无错误标记。'],['设置 → 辅助功能 → 键盘','Filter keys：已开启。']],
+       d:['筛选键（Filter Keys）已开启——需要关闭','键盘线断了','USB接口损坏','需要重装Windows'],a:0,
+       e:'两个键盘在本机出现同样错误——问题在电脑端。筛选键会忽略短按；长按右Shift可能误将其开启。'},
+      {n:'#103',s:'显示器提示“No signal”。电脑在运行——风扇转、硬盘灯闪。昨天刚装了显卡。',
+       k:[['显示器菜单 → Input','已选HDMI，线缆插在HDMI输入口。'],['把线缆接到另一台显示器','第二台显示器也显示“No signal”。'],['主机背面','线缆插在主板的HDMI输出口；下方显卡的输出口空着。'],['把线缆接到笔记本上','线缆和显示器接笔记本工作正常。']],
+       d:['应把线缆接到显卡输出口','显示器故障','HDMI线损坏','需要安装显卡驱动'],a:0,
+       e:'装了独立显卡后，画面通常经显卡输出，主板输出口不工作。线缆和显示器完好（接笔记本正常）。'},
+      {n:'#104',s:'打印机：什么都打不出来，队列里有14个文档，第一个显示“错误——正在打印”。',
+       k:[['打印机显示屏','“就绪”，纸张和墨粉充足。'],['从打印机菜单打印测试页','测试页打印清晰。'],['从队列中取消文档','文档卡在“正在删除…”状态。'],['services.msc → Print Spooler','服务显示“Running”，但队列不更新。']],
+       d:['停止Print Spooler、清空队列后重新启动','打印机墨盒已空','换一台新打印机','USB线损坏'],a:0,
+       e:'打印机能独立打印测试页——设备完好。卡住的文档堵住了整个队列；重启spooler并清空PRINTERS文件夹即可。'},
+      {n:'#105',s:'USB：U盘插到前面板接口时提示“USB device not recognized”。设备管理器显示Unknown USB Device (Device Descriptor Request Failed)。',
+       k:[['把U盘插到后面板接口','U盘立即被识别并打开。'],['在前面板接口插另一个（完好的）U盘','它也无法识别——同样的错误。'],['在另一台电脑上测试U盘','工作完全正常。'],['打开机箱检查前面板连接线','USB插头只插进主板针脚一半。']],
+       d:['前面板USB线与主板接触不良——重新插接','U 盘故障','重装USB驱动','需要格式化U盘'],a:0,
+       e:'两个不同的U盘只在前置口失败、后置口正常——问题在前面板。内部插头未插到底时，设备无法完成自我识别。'},
+      {n:'#106',s:'无线鼠标：光标乱跳，不时卡顿一秒。电池一周前刚换过。',
+       k:[['电池电压','1.5 V——新电池，正常。'],['换一个表面（鼠标垫）试试','没有变化。'],['接收器在哪里？','在主机背面，紧挨着正在工作的USB 3.0移动硬盘；主机在桌子下面。'],['用延长线把接收器引到桌面上','问题完全消失了。']],
+       d:['无线干扰和距离问题——让接收器更近并远离USB 3.0设备','鼠标传感器损坏','电池不合格','鼠标驱动过旧'],a:0,
+       e:'金属机箱、距离和工作中的USB 3.x设备都会干扰2.4 GHz接收器。把接收器移近后问题消失——这是最有力的证据。'}
     ];
     var cur=0, op=C.map(function(){ return {}; }), ok={}, used=0;
     function shuffle(a,s){ for(var i=a.length-1;i>0;i--){ var j=(i*7+3+s*5)%(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     var ORD=C.map(function(c,ci){ return shuffle(c.d.map(function(_,i){ return i; }),ci); });
     function tabs(){ var h=''; C.forEach(function(c,i){ h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'cur ':'')+(ok[i]?'ok':'')+'">'+c.n+(ok[i]?' ✓':'')+'</button>'; }); $('.a09-tabs').innerHTML=h; }
     function show(){
-      var c=C[cur]; tabs(); $('.a09-sym').innerHTML='<b>Murojaat '+c.n+':</b> '+c.s;
+      var c=C[cur]; tabs(); $('.a09-sym').innerHTML='<b>工单 '+c.n+':</b> '+c.s;
       var h=''; c.k.forEach(function(k,j){ var o=op[cur][j]; h+='<button type="button" class="a09-ck'+(o?' op':'')+'" data-j="'+j+'"><b>'+(o?'✓ ':'▸ ')+k[0]+'</b>'+(o?'<small>'+k[1]+'</small>':'')+'</button>'; });
       $('.a09-cks').innerHTML=h;
       var d=''; ORD[cur].forEach(function(i){ d+='<label><input type="radio" name="a09-dx" value="'+i+'"> <span>'+c.d[i]+'</span></label>'; });
       $('.a09-dx').innerHTML=d; $('.a09-res').className='a09-res';
     }
-    function stat(){ var n=Object.keys(ok).length; $('.a09-ok').textContent=n; $('.a09-used').textContent=used; $('.a09-ef').textContent=n?(used/n).toFixed(1)+' tekshiruv / chipta':'—'; }
+    function stat(){ var n=Object.keys(ok).length; $('.a09-ok').textContent=n; $('.a09-used').textContent=used; $('.a09-ef').textContent=n?(used/n).toFixed(1)+' 次检查 / 工单':'—'; }
     $('.a09-tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cur=+b.getAttribute('data-i'); show(); });
     $('.a09-cks').addEventListener('click',function(e){ var b=e.target.closest('.a09-ck'); if(!b) return; var j=+b.getAttribute('data-j'); if(!op[cur][j]){ op[cur][j]=true; used++; stat(); var sel=w.querySelector('input[name=a09-dx]:checked'); var v=sel?sel.value:null; show(); if(v!==null){ var r=w.querySelector('input[name=a09-dx][value="'+v+'"]'); if(r) r.checked=true; } } });
     $('.a09-go').addEventListener('click',function(){
       var sel=w.querySelector('input[name=a09-dx]:checked'), r=$('.a09-res'), c=C[cur];
-      if(!Object.keys(op[cur]).length){ r.className='a09-res on bad'; r.innerHTML=':ik-ogoh: Kamida bitta tekshiruv o‘tkazing — tashxis dalilsiz qo‘yilmaydi.'; return; }
-      if(!sel){ r.className='a09-res on bad'; r.innerHTML='Tashxis tanlanmagan.'; return; }
-      if(+sel.value===c.a){ ok[cur]=true; r.className='a09-res on ok'; r.innerHTML=':ik-ok: To‘g‘ri! '+c.e; tabs(); }
-      else { r.className='a09-res on bad'; r.innerHTML=':ik-xato: Dalillar bunga mos emas. Yana bir tekshiruv oching yoki ochilganlarini qayta o‘qing.'; }
+      if(!Object.keys(op[cur]).length){ r.className='a09-res on bad'; r.innerHTML=':ik-ogoh: 请至少做一项检查——没有证据不能下诊断。'; return; }
+      if(!sel){ r.className='a09-res on bad'; r.innerHTML='未选择诊断结果。'; return; }
+      if(+sel.value===c.a){ ok[cur]=true; r.className='a09-res on ok'; r.innerHTML=':ik-ok: 正确！ '+c.e; tabs(); }
+      else { r.className='a09-res on bad'; r.innerHTML=':ik-xato: 证据不支持该结论。请再展开一项检查，或重读已展开的内容。'; }
       stat();
     });
     show(); stat();
@@ -956,10 +956,10 @@ The Print Spooler service was started successfully.</pre></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"长时间点击","task":"<p>在 Windows 11 中 ，按住右键Shift 8 秒钟 （如果设置中已启用快捷方式）.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","建议启用过按","可以更换键盘语言","Kompyuter qulflanadi"],"a":1},"result":"过键的窗口会出现，按下\"好\"就能启动.","why":"这是一个\"特殊事件快捷键\".如果故意启动，它会让你觉得你的键盘被破坏了.","more":"您可以在\"特殊功能 → 键盘\"中删除快捷方式."},
-   {"t":"Passiv xab","task":"<p>Bitta USB 2.0 portga passiv xab orqali tashqi HDD (500 mA), veb-kamera (250 mA) va sichqoncha (100 mA) ulangan.</p>","predict":{"q":"Ehtimoliy natija?","o":["所有都稳定运行","设备断开连接，磁盘可能无法识别","只有鼠标不能使用","Port kuyadi"],"a":1},"result":"Jami 850 mA — USB 2.0 portning 500 mA chegarasidan ko‘p.","why":"被动集线器将端口的功率分配，而不是增加. 端口保护或电压下降会使设备停用.","more":"解决方案：将主动的 （自适配器） 中枢或磁盘连接到一个单独的端口."},
-   {"t":"通过适配器监视","task":"<p>显示器通过一个便宜的DisplayPort → HDMI适配器连接，图像只有1024×768分辨率.</p>","predict":{"q":"最可能的原因是？","o":["Monitor nosoz","适配器无法传输显示器EDID，Windows选择了安全权限","Videokarta kuchsiz","没有 Windows 许可证"],"a":1},"result":"这个字可以直接通过电缆进行正确的访问.","why":"没有EDID，计算机无法识别显示器的功能并提供最安全的模式.","more":"在这种情况下，您可能需要更换适配器或直接使用电缆."},
-   {"t":"Spooler’ni to‘xtatish","task":"<p>在管理员命令行中 <code>net stop spooler</code> 打印机已经完成，并试图开启排队.</p>","predict":{"q":"Nima ko‘rinadi?","o":["正常打开队列","打印机清单空或服务不起作用的消息","打印机将关闭","删除所有驱动程序"],"a":1},"result":"无法使用的打印底层系统.","why":"排队和打印机的列表都是通过这个服务运行的.","more":"清洗后的情况 <code>net start spooler</code> 记住，你必须做好准备"}]
+  [{"t":"长按Shift","task":"<p>在Windows 11中按住右Shift键8秒（若设置中允许该快捷方式）。</p>","predict":{"q":"会发生什么？","o":["什么都没有","系统提示启用筛选键","键盘语言切换","电脑锁屏"],"a":1},"result":"弹出Filter Keys对话框，点击“是”即启用。","why":"这是辅助功能的快捷方式。一旦误开，键盘看起来就像“坏了”。","more":"可在“辅助功能 → 键盘”中关闭该快捷方式。"},
+   {"t":"无源集线器","task":"<p>通过无源集线器在一个USB 2.0口上接了移动硬盘（500 mA）、摄像头（250 mA）和鼠标（100 mA）。</p>","predict":{"q":"可能的结果是？","o":["全部稳定工作","设备频繁掉线，硬盘可能无法识别","只有鼠标不工作","接口会烧毁"],"a":1},"result":"合计850 mA——超过USB 2.0接口500 mA的上限。","why":"无源集线器只分配接口功率，不会增加功率。接口保护或电压下降会使设备断开。","more":"解决办法：使用有源（自带适配器）集线器，或把硬盘单独接一个口。"},
+   {"t":"经转接器连接的显示器","task":"<p>显示器通过廉价的DisplayPort → HDMI转接器连接，画面只能以1024×768显示。</p>","predict":{"q":"最可能的原因是什么？","o":["显示器故障","转接器未传递显示器EDID，Windows选了安全分辨率","显卡性能太弱","没有 Windows 许可证"],"a":1},"result":"换用已知完好的直连线后能得到正确分辨率。","why":"没有EDID，电脑不知道显示器的能力，只能给出最保守的模式。","more":"这种情况应换用优质转接器或改用直连线。"},
+   {"t":"停止Spooler","task":"<p>在管理员命令提示符中执行了<code>net stop spooler</code>，然后尝试打开打印队列。</p>","predict":{"q":"能看到什么？","o":["队列照常打开","打印机列表为空，或提示服务未运行","打印机关机","所有驱动被删除"],"a":1},"result":"提示打印子系统不可用。","why":"队列和打印机列表正是通过该服务运行的。","more":"清理完后别忘了<code>net start spooler</code>。"}]
   </script></div>
 </section>
 
@@ -972,18 +972,18 @@ The Print Spooler service was started successfully.</pre></div>
   <div class="card"><h4 style="margin-top:0">2. 维修工单 6 / 6</h4><p style="margin:0">解决全部 6 个报修。目标是平均每个工单少于 <b>2.5 次检查</b>。在报告中说明哪个工单用的检查最多以及原因。</p></div>
 
   <div class="w-match" data-title="3. 现象 ↔ 最可能的原因" data-desc="为每个现象匹配应首先检查的原因。"><script type="application/json">
-  [["移动数字块的指针","打开 Num Lock"],["字母变成了西里尔文字","已更换的字体 / 键盘模式"],["在玻璃桌上不能使用光学鼠标","表面与传感器不匹配"],["显示器将显示 1024×768 的图像","适配器或电缆无法传输EDID"],["不仅在前端口识别Flash","前面板电缆或端口有问题"],["打印机会发出测试页面，而不是从计算机打印出来","排队 / 打印间隙问题"]]
+  [["小键盘移动光标","Num Lock未开启"],["打出的是西里尔字母而非预期字母","输入语言/键盘布局被切换"],["光电鼠标在玻璃桌面上失灵","该表面不适合传感器"],["显示器以1024×768显示画面","转接器或线缆未传递EDID"],["U盘只在前置口无法识别","前面板线缆或接口故障"],["打印机能打测试页，但电脑无法打印","队列 / Print Spooler问题"]]
   </script></div>
 
   <div class="w-order" data-title="4. 清空打印队列" data-desc="把清理卡住队列的步骤按正确顺序排列。"><script type="application/json">
-  ["通过打印机显示和测试页来检查设备的配置","作为管理员打开命令行","使用 net stop spooler 命令停止服务","spool\\PRINTERS papkasidagi fayllarni o‘chirish","使用 net start spooler 命令启动服务","在计算机上打印和查看测试文档"]
+  ["通过打印机显示屏和测试页确认设备完好","以管理员身份打开命令提示符","用net stop spooler命令停止服务","删除spool\\PRINTERS文件夹中的文件","用net start spooler命令启动服务","从电脑打印一份测试文档"]
   </script></div>
 
   <div class="w-quiz" data-title="5. 接口与诊断"><script type="application/json">
-  [{"q":"USB 2.0 port standart bo‘yicha qurilmaga qancha tok bera oladi?","o":["500 mA","100 mA","900 mA","3 A"],"a":0,"e":"USB 2.0 — 500 mA, USB 3.x — 900 mA. Ko‘proq kerak bo‘lsa — alohida ta’minot yoki USB-C quvvat rejimlari."},
-   {"q":"在一个带有显卡的计算机上，显示器电缆应该在哪里？","o":["Videokarta chiqishiga","Anakart chiqishiga","没有任何差异","USB portga"],"a":0,"e":"通常情况下，当你安装一个单独的卡时，图像会通过该卡传输出来."},
-   {"q":"什么是\"设备描述器请求失败\"？","o":["设备无法与计算机进行自我介绍","Drayver eskirgan","闪存卡已经满了","Qurilma virusli"],"a":0,"e":"设备的第一个数据交换失败了，可能是电缆，端口，电源或设备本身."},
-   {"q":"如果键盘不起作用，最便宜的第一步是什么？","o":["尝试连接到其他计算机或端口","重新安装 Windows","BIOS’ni yangilash","Klaviaturani ochish"],"a":0,"e":"通过一个简单的操作，我们可以确定是设备还是计算机."}]
+  [{"q":"按标准，USB 2.0接口能给设备提供多大电流？","o":["500 mA","100 mA","900 mA","3 A"],"a":0,"e":"USB 2.0——500 mA，USB 3.x——900 mA。需要更多时——独立供电或USB-C供电模式。"},
+   {"q":"配独立显卡的电脑，显示器线应接哪里？","o":["接到显卡输出口","接到主板的输出接口","接哪个都行，没区别","USB 端口"],"a":0,"e":"通常装了独立显卡后画面经显卡输出。"},
+   {"q":"“Device Descriptor Request Failed”提示是什么意思？","o":["设备无法向电脑表明身份","驱动程序过旧","U盘已满","设备中毒"],"a":0,"e":"设备首次数据交换失败——线缆、接口、供电或设备本身。"},
+   {"q":"键盘不工作时，最先且最省事的“分段排查”步骤是哪个？","o":["换一台电脑或换一个接口试试","重新安装 Windows","更新BIOS","拆开键盘"],"a":0,"e":"一个动作就能判定是设备还是电脑的问题。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="6. USB 供电预算" data-desc="第一行是端口类型：“2.0”（500 mA）或“3.0”（900 mA）。第二行是通过无源集线器接到该端口的各设备电流（mA），用空格分隔。第一行输出“Jami: X mA / Y mA”，第二行输出“Yetadi”或“Yetmaydi: Z mA ortiqcha”。" data-stdin="2.0\n100 250 500">
@@ -991,7 +991,7 @@ The Print Spooler service was started successfully.</pre></div>
 port = input().strip()
 toklar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2.0\n100 250 500","out":"Jami: 850 mA / 500 mA\nYetmaydi: 350 mA ortiqcha"},{"in":"3.0\n100 250 500","out":"Jami: 850 mA / 900 mA\nYetadi"},{"in":"2.0\n100 100","out":"Jami: 200 mA / 500 mA\nYetadi"},{"in":"2.0\n500","out":"Jami: 500 mA / 500 mA\nYetadi","nom":"aynan chegara"},{"in":"3.0\n500 450","out":"Jami: 950 mA / 900 mA\nYetmaydi: 50 mA ortiqcha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2.0\n100 250 500","out":"Jami: 850 mA / 500 mA\nYetmaydi: 350 mA ortiqcha"},{"in":"3.0\n100 250 500","out":"Jami: 850 mA / 900 mA\nYetadi"},{"in":"2.0\n100 100","out":"Jami: 200 mA / 500 mA\nYetadi"},{"in":"2.0\n500","out":"Jami: 500 mA / 500 mA\nYetadi","nom":"恰好等于边界值"},{"in":"3.0\n500 450","out":"Jami: 950 mA / 900 mA\nYetmaydi: 50 mA ortiqcha"}]</script>
   <script type="text/plain" class="yechim">
 port = input().strip()
 toklar = list(map(int, input().split()))
@@ -1036,7 +1036,7 @@ else:
 n = int(input())
 # yozuvlarni o‘qing va hisobot tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz","out":"klaviatura: nosoz 1 / jami 2\nmonitor: nosoz 1 / jami 2\nsichqoncha: nosoz 1 / jami 2\n\nTa’mir navbati: PC-02, PC-03, PC-04"},{"in":"3\nPC-10 printer soz\nPC-11 printer soz\nPC-10 skaner soz","out":"printer: nosoz 0 / jami 2\nskaner: nosoz 0 / jami 1\n\nTa’mir navbati: yo‘q"},{"in":"4\nB monitor nosoz\nA monitor nosoz\nB klaviatura nosoz\nC monitor soz","out":"klaviatura: nosoz 1 / jami 1\nmonitor: nosoz 2 / jami 3\n\nTa’mir navbati: A, B","nom":"bir kompyuter ikki marta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz","out":"klaviatura: nosoz 1 / jami 2\nmonitor: nosoz 1 / jami 2\nsichqoncha: nosoz 1 / jami 2\n\nTa’mir navbati: PC-02, PC-03, PC-04"},{"in":"3\nPC-10 printer soz\nPC-11 printer soz\nPC-10 skaner soz","out":"printer: nosoz 0 / jami 2\nskaner: nosoz 0 / jami 1\n\nTa’mir navbati: yo‘q"},{"in":"4\nB monitor nosoz\nA monitor nosoz\nB klaviatura nosoz\nC monitor soz","out":"klaviatura: nosoz 1 / jami 1\nmonitor: nosoz 2 / jami 3\n\nTa’mir navbati: A, B","nom":"同一台计算机两次"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 jami = {}
@@ -1063,11 +1063,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是分裂和吞的本质？","o":["在诊断链中切割，确定错误的一半","将设备拆分为部分","一次更换所有组件","仅进行软件检查"],"a":0,"e":"每一次检查都会使得可疑范围缩小一倍， 诊断速度提高."},
-   {"q":"如果两个不同的键盘在同一台电脑上有相同的错误，那问题在哪里呢？","o":["在PC端 （端口，设置，驱动程序）","Ikkala klaviaturada","Monitorda","Kabelda"],"a":0,"e":"一般因素是计算机，比如过键或编程语言."},
-   {"q":"打印机从菜单中取出一个试纸，但它不会在计算机上打印出来.这意味着什么？","o":["打印机机械故障，排队问题，驱动程序或连接","Printer nosoz","Toner tugagan","Qog‘oz tiqilgan"],"a":0,"e":"独立的测试页可以将打印机从链中分离出来."},
-   {"q":"接收无线鼠标的用户最担心的是什么？","o":["Masofa, metall korpus va yaqindagi USB 3.x qurilmalar","Monitor yorqinligi","Klaviatura tili","Ekran ruxsati"],"a":0,"e":"2.4 GHz signali to‘siq va shovqinga sezgir; qabul qilgichni yaqinroqqa olib chiqish ko‘p muammoni hal qiladi."},
-   {"q":"如何清除显示屏？","o":["用干燥或稍微湿的微纤维","直接喷酒精","用纸巾进行强烈的扎","在工作中使用湿"],"a":0,"e":"它的外层很脆弱，因为化学物质和粗的布料会损坏它."}]
+  [{"q":"“分而治之”法的实质是什么？","o":["把诊断链从中间分开，找出有故障的一半","把设备拆成零件","一次性更换所有部件","只做软件检查"],"a":0,"e":"每次检查都把可疑范围缩小一半——诊断更快。"},
+   {"q":"两个不同键盘在同一台电脑上出现同样错误，问题在哪里？","o":["在电脑端（接口、设置、驱动）","在两个键盘上","在显示器上","线缆上"],"a":0,"e":"共同因素是电脑。例如筛选键或输入语言。"},
+   {"q":"打印机能从自身菜单打测试页，但电脑打不了。这说明什么？","o":["打印机本体完好，问题在队列、驱动或连接","打印机故障","碳粉用尽","卡纸"],"a":0,"e":"独立测试页把打印机从链路中分离出来单独检验。"},
+   {"q":"什么最常干扰无线鼠标接收器？","o":["距离、金属机箱和附近的USB 3.x设备","显示器亮度","键盘语言","屏幕分辨率"],"a":0,"e":"2.4 GHz信号对遮挡和噪声敏感；把接收器移近能解决很多问题。"},
+   {"q":"如何正确清洁显示器屏幕？","o":["关机后用干的或微湿的超细纤维布","直接往屏幕上喷酒精","用纸巾用力擦","开机状态下用湿抹布擦"],"a":0,"e":"面板涂层娇贵：化学品和粗糙布料会损伤它。"}]
   </script></div>
 </section>
 
@@ -1089,18 +1089,18 @@ else:
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“键盘、鼠标及其他外设的维护”</b>（2 学时）。针对你编号对应的设备，编制典型故障表（现象 → 原因 → 检查 → 排除）、诊断树示意图和预防性维护指南。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["有线膜键盘：典型的故障，清洁过程，流动.",
-   "机械键盘：按盖，单击两个字母的\"chatter\"，清理和更换.",
-   "Simsiz klaviatura va sichqoncha (2.4 GHz qabul qilgich): ulanish uzilishlari tashxisi.",
-   "蓝牙鼠标和耳机：对接问题与解决方案.",
-   "光学和激光鼠标：传感器，表面，DPI 和投票率的设置.",
-   "监视器：没有信号，错误的通道和死亡像素.",
-   "激光打印机：纸张，白色线条，暗印刷 - - 原因和服务.",
-   "印花打印机：陶干燥，清洁周期，校准.",
-   "平板电脑扫描仪：不识别，有线图像，清除窗口",
-   "网络摄像头和麦克风：Windows隐私权限，驱动程序，USB电源",
-   "扬声器和耳机：隔音，选择标准设备，连接.",
-   "投影机 （观众厅）：连接，许可证，灯或光源的状态和过器清洁."]
+  ["有线薄膜键盘：常见故障、清洁步骤、进液后的处理。",
+   "机械键盘：键帽、“连击”chatter（按一次出两个字母）、清洁与更换。",
+   "无线键鼠（2.4 GHz接收器）：连接中断的诊断。",
+   "蓝牙鼠标和耳机：配对问题及解决方法。",
+   "光学与激光鼠标：传感器、表面、DPI和回报率（polling rate）设置。",
+   "显示器：“No signal”、分辨率错误、闪烁和坏点的诊断。",
+   "激光打印机：卡纸、白条、打印偏淡——原因与维护。",
+   "喷墨打印机：喷头堵塞干结、清洗程序、校准。",
+   "平板扫描仪：无法识别、图像出现条纹、清洁玻璃。",
+   "摄像头和麦克风：Windows隐私权限、驱动、USB供电。",
+   "音箱和耳机：无声、选择默认设备、插孔连接。",
+   "投影仪（教室）：连接、分辨率、灯泡或光源状态及滤网清洁。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1297,7 +1297,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1311,7 +1311,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1320,7 +1320,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1443,7 +1443,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

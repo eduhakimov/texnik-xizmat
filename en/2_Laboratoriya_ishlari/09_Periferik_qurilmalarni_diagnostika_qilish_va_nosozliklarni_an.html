@@ -649,15 +649,15 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="9 terms"><script type="application/json">
   [
-   {"t":"Periferik qurilma","d":"The input and output devices outside the system block: keyboard, mouse, monitor, printer, scanner, speaker, webcam, external drive."},
-   {"t":"HID (human interface device)","d":"A class of USB-based interface devices. A standard Windows driver is sufficient for keyboard and mouse no special driver required."},
-   {"t":"Ghosting and rollover","d":"Ghosting When multiple buttons are pressed simultaneously, the unpressed button becomes a file or disappears if it is clicked. Rollover Number of keys that can be correctly recorded at once (NKRO no limit)."},
-   {"t":"Polling rate and DPI","d":"Polling rate is the number of times per second (Hz) that a mouse sends its state to the computer. DPI (or more accurately CPI) is how many dots are there when the mouse moves 1 inch."},
-   {"t":"Filter Keys (including the filter keys)","d":"Windows special feature: ignores short or repeated clicks. Shift right may be enabled if held down for 8 seconds is assumed to have broken the keyboard"},
-   {"t":"EDID","d":"The information that the monitor sends to the computer about itself: name, supported permissions and frequencies. If a damaged cable or adapter violates an EDID, permission is selected incorrectly."},
-   {"t":"Print Spooler","d":"A Windows printer queue management service. If it is completed, all documents will be printed in the queue."},
-   {"t":"Device Descriptor","d":"This is the first identification information that a USB device sends to your computer when it's connected. If it can't be read, then Unknown USB Device (Device Descriptor Request Failed)."},
-   {"t":"Known good","d":"Replacing a suspicious part with one that is obviously not working is the quickest way to find the culprit."}
+   {"t":"Peripheral device","d":"An input or output device outside the system unit: keyboard, mouse, monitor, printer, scanner, speaker, webcam, external disk."},
+   {"t":"HID (Human Interface Device)","d":"The USB class of “human interaction” devices. Windows' standard driver is enough for a keyboard and mouse — no special driver is required."},
+   {"t":"Ghosting and rollover","d":"Ghosting — when several keys are pressed together, an unpressed key “appears” or a pressed one is lost. Rollover — the number of keys registered correctly at once (NKRO — unlimited)."},
+   {"t":"Polling rate and DPI","d":"Polling rate — how many times per second the mouse reports its state to the computer (Hz). DPI (more precisely CPI) — how many points are counted when the mouse moves 1 inch."},
+   {"t":"Filter Keys","d":"A Windows accessibility feature: it ignores brief or repeated key presses. Holding the right Shift for 8 seconds can turn it on — people think “the keyboard broke”."},
+   {"t":"EDID","d":"The data a monitor sends the computer about itself: name, supported resolutions and refresh rates. If a damaged cable or adapter corrupts the EDID, the wrong resolution is chosen."},
+   {"t":"Print Spooler","d":"The Windows service that manages the print queue. If it hangs, all documents stay “stuck” in the queue."},
+   {"t":"Device Descriptor","d":"The first “introduction” data a USB device sends the computer when connected. If it cannot be read, you get “Unknown USB Device (Device Descriptor Request Failed)”."},
+   {"t":"Known good device","d":"A spare device or cable that is definitely working. Swapping it in for the suspect part is a way to find the culprit quickly."}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
     <tr><td>Wi-Fi / Ethernet</td><td>network printers</td><td>the printer's IP address may change; it must be on the same network</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A manufacturer-specific driver is required for a standard USB keyboard to work.","a":false,"e":"The keyboard is a HID class A standard Windows driver is sufficient. Special software only for additional functions (macros, lighting)."},
-   {"s":"If the monitor says \"No signal\", it's obviously broken.","a":false,"e":"Often the cable is connected to a different output, the input source is incorrectly selected, or the computer does not start at all."},
-   {"s":"If you have a problem with one USB port and a weak flash drive, try the other port first.","a":true,"e":"It's the cheapest part of the \"throw away\" method: it isolates which port or device is at fault."},
-   {"s":"Restarting the Print Spooler service will delete the printer driver.","a":false,"e":"Xizmatni qayta ishga tushirish faqat navbatni qayta yuklaydi; drayverlar o‘z joyida qoladi."}]
+  [{"s":"An ordinary USB keyboard absolutely needs the maker's special driver to work.","a":false,"e":"A keyboard belongs to the HID class — Windows' standard driver is enough. Special software is only for extras (macros, lighting)."},
+   {"s":"If a monitor says “No signal”, the monitor is definitely faulty.","a":false,"e":"Often the cable is in another output, the wrong input source is selected, or the computer did not start at all."},
+   {"s":"If there is a problem with one USB port and a flaky flash drive, the first thing is to try another port.","a":true,"e":"It is the cheapest step of “divide and conquer”: it separates whether the port or the device is to blame."},
+   {"s":"Restarting the Print Spooler service deletes the printer driver.","a":false,"e":"Restarting the service only reloads the queue; drivers stay in place."}]
   </script></div>
 </section>
 
@@ -818,10 +818,10 @@ code{color:var(--accent)}
     kb.addEventListener('click',function(){ kb.focus(); });
     var area=$('.a09-ms'), mz=$('.a09-mz');
     function mOn(k,txt){ ms[k]=true; var s=w.querySelector('.a09-chk span[data-m="'+k+'"]'); if(s) s.className='on'; mz.textContent=txt; check(); }
-    area.addEventListener('mousedown',function(e){ if(e.button===1) e.preventDefault(); var n={0:'Chap tugma',1:'O‘rta tugma',2:'O‘ng tugma'}[e.button]; if(n) mOn(String(e.button),n+' bosildi (button = '+e.button+')'); });
+    area.addEventListener('mousedown',function(e){ if(e.button===1) e.preventDefault(); var n={0:'Left button',1:'Middle button',2:'Right button'}[e.button]; if(n) mOn(String(e.button),n+' bosildi (button = '+e.button+')'); });
     area.addEventListener('contextmenu',function(e){ e.preventDefault(); });
-    area.addEventListener('dblclick',function(){ mOn('dbl','Recorded double click'); });
-    area.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0) mOn('up','G‘ildirak yuqoriga (deltaY = '+Math.round(e.deltaY)+')'); else if(e.deltaY>0) mOn('dn','G‘ildirak pastga (deltaY = '+Math.round(e.deltaY)+')'); },{passive:false});
+    area.addEventListener('dblclick',function(){ mOn('dbl','Double click registered'); });
+    area.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0) mOn('up','Wheel up (deltaY = '+Math.round(e.deltaY)+')'); else if(e.deltaY>0) mOn('dn','Wheel down (deltaY = '+Math.round(e.deltaY)+')'); },{passive:false});
     $('.a09-rst').addEventListener('click',function(){ seen={}; down={}; mx=0; Object.keys(EL).forEach(function(c){ EL[c].className='a09-k'; }); $('.a09-last').textContent='—'; upd(); kb.focus(); });
   })();
   </script>
@@ -903,51 +903,51 @@ The Print Spooler service was started successfully.</pre></div>
     var w=document.getElementById('a09-tk'); if(!w) return;
     function $(s){ return w.querySelector(s); }
     var C=[
-      {n:'#101',s:'Keyboard: The numeric block on the right doesn\'t write numbers, but instead moves the cursor.',
-       k:[['Connect to a different USB port','Unchanged digit block still moves the cursor.'],['Device Manager → Keyboards','HID Keyboard Device, there is no sign of error.'],['The Num Lock Indicator','Indikator o‘chiq.'],['Klaviatura testeri','The digital block buttons give you codes such as End, ArrowDown, PageDown.']],
-       d:['Num Lock Open It needs to be enabled','The keyboard driver is corrupt','Digital block is mechanically damaged','Invalid keyboard language'],a:0,
-       e:'Num Lock acts as the numeric block navigation keys when it is open The End/ArrowDown codes in the tester prove this.'},
-      {n:'#102',s:'Keyboard: if you type too fast, the letters fall out; if you don\'t press them for long enough, they don\'t come out.',
-       k:[['Connect to another computer','It\'s a great keyboard.'],['Connect a specific keyword keyboard to this computer','It\'s the same problem with this new keyboard.'],['Device Manager','There are no error marks.'],['Settings → Custom settings → Keyboard','Filter key: It is missing.']],
-       d:['Filter Keys are enabled Must be disabled','The keyboard cable is broken','USB port is not working','You need to reinstall Windows'],a:0,
-       e:'Ikkala klaviatura ham shu kompyuterda bir xil xato berdi — muammo kompyuter tomonida. Filter Keys qisqa bosishlarni e’tiborsiz qoldiradi; o‘ng Shift uzoq bosib turilsa tasodifan yoqilishi mumkin.'},
-      {n:'#103',s:'Monitor: No signal. The computer is running the flashing lights are turning, the disk light is dimming. Last night a video card was installed.',
-       k:[['The monitor menu is the input','HDMI is selected, the cable is on an HDMI input.'],['Connect the cable to another monitor','On the second monitor, there\'s no signal.'],['Back of the system block','Kabel anakartdagi HDMI chiqishiga ulangan; pastroqda videokartaning chiqishlari bo‘sh.'],['Connect the Cable to a Laptop','The cable and monitor work with the laptop.']],
-       d:['You need to connect the cable to the video card output','Monitor nosoz','HDMI cable not working','Video card driver needs to be installed'],a:0,
-       e:'When a separate video card is installed, the image usually comes out through this card, motherboard output will not be active.'},
-      {n:'#104',s:'Printer: Nothing is printed, 14 documents are in the queue, first one Error Printing.',
-       k:[['Printer displeyi','"Taylor, paper and toner are enough.'],['Test page from the printer menu','The page came up clean.'],['Cancel the queue document','The document is frozen in Delete....'],['services.msc → Print Spooler','The service is Running, but the queue isn\'t being updated.']],
-       d:['Pause the Print Spooler, clear the queue and restart','Printer cartridge is empty','Replace the printer','USB cable not working'],a:0,
-       e:'Printer mustaqil sinov sahifasini chiqardi — qurilma soz. Qotgan hujjat butun navbatni to‘sib qo‘ygan; spooler’ni qayta ishga tushirish va PRINTERS papkasini tozalash yordam beradi.'},
-      {n:'#105',s:'USB: If flash drive is connected to a front panel port USB device not recognized. Unknown USB Device in Device Manager (Device Descriptor Request Failed).',
-       k:[['Connect the flash drive to a back panel port','The flash drive was instantly recognized and opened.'],['Connect another (sound) flash drive to the front port','It\'s also unrecognized same error.'],['Test the flash drive on another computer','Muammosiz ishlaydi.'],['Open the case and view the front panel cable','The USB flash drive is half-enclosed in the motherboard\'s contacts.']],
-       d:['Front panel USB cable not properly connected to the motherboard reconnect','Fleshka nosoz','Reinstalling the USB drive','Need to format the flash drive'],a:0,
-       e:'The two different ports didn\'t just work on the front port, they worked on the back problem is in the front panel. unless my internal permission was fully accessed, the device wouldn\'t be able to identify itself.'},
-      {n:'#106',s:'A wireless mouse: the cursor jumps, delaying for a second every now and then.',
-       k:[['Batareya kuchlanishi','1.5 V — yangi, me’yorda.'],['Testing on Other Surface (Glass)','O‘zgarmadi.'],['Where\'s the receiver?','Tizim blokining orqasida, ishlayotgan tashqi USB 3.0 disk yonida; blok stol ostida.'],['Move the receiver to a table with an extender','The problem was completely gone.']],
-       d:['Radio xalaqit va masofa — qabul qilgichni yaqinroqqa, USB 3.0 qurilmadan uzoqroqqa','Mouse sensor not working','Batareya yaroqsiz','The mouse driver is outdated'],a:0,
-       e:'2.4 GHz qabul qilgichga metall korpus, masofa va ishlayotgan USB 3.x qurilmalar xalaqit beradi. Qabul qilgich yaqinlashtirilganda muammo yo‘qoldi — bu eng kuchli dalil.'}
+      {n:'#101',s:'Keyboard: digits are not typed on the numeric pad on the right; the cursor moves instead. The other keys work.',
+       k:[['Plugging into another USB port','No change — the numeric pad still moves the cursor.'],['Device Manager → Keyboards','HID Keyboard Device, no error mark.'],['Num Lock indicator','The indicator is off.'],['Keyboard tester','The numeric pad keys give codes like End, ArrowDown, PageDown.']],
+       d:['Num Lock is off — it needs to be turned on','The keyboard driver is corrupted','The numeric pad is mechanically damaged','The keyboard language is wrong'],a:0,
+       e:'With Num Lock off the numeric pad acts as navigation keys — the End/ArrowDown codes in the tester prove it. One key press fixes it.'},
+      {n:'#102',s:'Keyboard: letters drop out when typing fast; a letter appears only if the key is held long. Yesterday all was fine.',
+       k:[['Connecting to another computer','There the keyboard works perfectly.'],['Connecting a known good keyboard to this computer','The same problem — with the new keyboard too.'],['Device Manager','No error mark.'],['Settings → Accessibility → Keyboard','Filter keys: On.']],
+       d:['Filter Keys is on — it needs to be turned off','The keyboard cable is broken','The USB port is faulty','Windows needs reinstalling'],a:0,
+       e:'Both keyboards showed the same error on this computer — the problem is on the computer side. Filter Keys ignores short presses; it can be turned on by accident by holding the right Shift.'},
+      {n:'#103',s:'Monitor: “No signal”. The computer is running — fans spin, the disk light blinks. A graphics card was installed yesterday.',
+       k:[['Monitor menu → Input','HDMI is selected, the cable is in the HDMI input.'],['Connecting the cable to another monitor','The second monitor also shows “No signal”.'],['Back of the system unit','The cable is in the motherboard\'s HDMI output; the graphics card outputs lower down are empty.'],['Connecting the cable to a laptop','The cable and monitor work with the laptop.']],
+       d:['The cable should be moved to the graphics card output','Faulty monitor','The HDMI cable is faulty','The graphics card driver needs installing'],a:0,
+       e:'When a discrete graphics card is installed, the picture usually comes out through it and the motherboard output is inactive. The cable and monitor are fine (they worked with the laptop).'},
+      {n:'#104',s:'Printer: nothing prints, 14 documents are in the queue, the first marked “Error — printing”.',
+       k:[['Printer display','“Ready”, paper and toner are sufficient.'],['A test page from the printer menu','The page came out clean.'],['Cancelling a document from the queue','The document got stuck in “Deleting…”.'],['services.msc → Print Spooler','The service is “Running”, but the queue is not updating.']],
+       d:['Stopping the Print Spooler, clearing the queue and restarting','The printer cartridge is empty','Replacing the printer with a new one','The USB cable is faulty'],a:0,
+       e:'The printer printed its own test page — the device is healthy. The stuck document blocks the whole queue; restarting the spooler and clearing the PRINTERS folder helps.'},
+      {n:'#105',s:'USB: plugging a flash drive into a front panel port gives “USB device not recognized”. Device Manager shows Unknown USB Device (Device Descriptor Request Failed).',
+       k:[['Plugging the flash drive into a rear panel port','The drive was recognised at once and opened.'],['Plugging another (good) flash drive into the front port','It was not recognised either — the same error.'],['Testing the drive on another computer','It works without problems.'],['Opening the case and checking the front panel cable','The USB connector is only half seated on the motherboard pins.']],
+       d:['The front panel USB cable is poorly connected to the motherboard — reconnect it','The flash drive is faulty','Reinstalling the USB driver','The flash drive needs formatting'],a:0,
+       e:'Two different flash drives failed only in the front port and worked at the back — the problem is the front panel. If the internal connector is not fully seated, a device cannot introduce itself.'},
+      {n:'#106',s:'Wireless mouse: the cursor jumps and now and then freezes for a second. The battery was replaced a week ago.',
+       k:[['Battery voltage','1.5 V — new, normal.'],['Trying another surface (a mouse pad)','No change.'],['Where is the receiver?','At the back of the system unit, next to a working external USB 3.0 disk; the unit is under the desk.'],['Bringing the receiver up onto the desk with an extension cable','The problem disappeared completely.']],
+       d:['Radio interference and distance — move the receiver closer and away from the USB 3.0 device','The mouse sensor is faulty','The battery is no good','The mouse driver is outdated'],a:0,
+       e:'A metal case, distance and active USB 3.x devices interfere with a 2.4 GHz receiver. The problem vanished when the receiver was moved closer — the strongest evidence.'}
     ];
     var cur=0, op=C.map(function(){ return {}; }), ok={}, used=0;
     function shuffle(a,s){ for(var i=a.length-1;i>0;i--){ var j=(i*7+3+s*5)%(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     var ORD=C.map(function(c,ci){ return shuffle(c.d.map(function(_,i){ return i; }),ci); });
     function tabs(){ var h=''; C.forEach(function(c,i){ h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'cur ':'')+(ok[i]?'ok':'')+'">'+c.n+(ok[i]?' ✓':'')+'</button>'; }); $('.a09-tabs').innerHTML=h; }
     function show(){
-      var c=C[cur]; tabs(); $('.a09-sym').innerHTML='<b>Murojaat '+c.n+':</b> '+c.s;
+      var c=C[cur]; tabs(); $('.a09-sym').innerHTML='<b>Ticket '+c.n+':</b> '+c.s;
       var h=''; c.k.forEach(function(k,j){ var o=op[cur][j]; h+='<button type="button" class="a09-ck'+(o?' op':'')+'" data-j="'+j+'"><b>'+(o?'✓ ':'▸ ')+k[0]+'</b>'+(o?'<small>'+k[1]+'</small>':'')+'</button>'; });
       $('.a09-cks').innerHTML=h;
       var d=''; ORD[cur].forEach(function(i){ d+='<label><input type="radio" name="a09-dx" value="'+i+'"> <span>'+c.d[i]+'</span></label>'; });
       $('.a09-dx').innerHTML=d; $('.a09-res').className='a09-res';
     }
-    function stat(){ var n=Object.keys(ok).length; $('.a09-ok').textContent=n; $('.a09-used').textContent=used; $('.a09-ef').textContent=n?(used/n).toFixed(1)+' tekshiruv / chipta':'—'; }
+    function stat(){ var n=Object.keys(ok).length; $('.a09-ok').textContent=n; $('.a09-used').textContent=used; $('.a09-ef').textContent=n?(used/n).toFixed(1)+' checks / ticket':'—'; }
     $('.a09-tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cur=+b.getAttribute('data-i'); show(); });
     $('.a09-cks').addEventListener('click',function(e){ var b=e.target.closest('.a09-ck'); if(!b) return; var j=+b.getAttribute('data-j'); if(!op[cur][j]){ op[cur][j]=true; used++; stat(); var sel=w.querySelector('input[name=a09-dx]:checked'); var v=sel?sel.value:null; show(); if(v!==null){ var r=w.querySelector('input[name=a09-dx][value="'+v+'"]'); if(r) r.checked=true; } } });
     $('.a09-go').addEventListener('click',function(){
       var sel=w.querySelector('input[name=a09-dx]:checked'), r=$('.a09-res'), c=C[cur];
-      if(!Object.keys(op[cur]).length){ r.className='a09-res on bad'; r.innerHTML=':ik-ogoh: Kamida bitta tekshiruv o‘tkazing — tashxis dalilsiz qo‘yilmaydi.'; return; }
-      if(!sel){ r.className='a09-res on bad'; r.innerHTML='Tashxis tanlanmagan.'; return; }
-      if(+sel.value===c.a){ ok[cur]=true; r.className='a09-res on ok'; r.innerHTML=':ik-ok: To‘g‘ri! '+c.e; tabs(); }
-      else { r.className='a09-res on bad'; r.innerHTML=':ik-xato: Dalillar bunga mos emas. Yana bir tekshiruv oching yoki ochilganlarini qayta o‘qing.'; }
+      if(!Object.keys(op[cur]).length){ r.className='a09-res on bad'; r.innerHTML=':ik-ogoh: Run at least one check — a diagnosis is not made without evidence.'; return; }
+      if(!sel){ r.className='a09-res on bad'; r.innerHTML='No diagnosis selected.'; return; }
+      if(+sel.value===c.a){ ok[cur]=true; r.className='a09-res on ok'; r.innerHTML=':ik-ok: Correct! '+c.e; tabs(); }
+      else { r.className='a09-res on bad'; r.innerHTML=':ik-xato: The evidence does not support this. Open another check or reread the opened ones.'; }
       stat();
     });
     show(); stat();
@@ -956,10 +956,10 @@ The Print Spooler service was started successfully.</pre></div>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Long press on the shift","task":"<p>On Windows 11 , press and hold the right Shift key for 8 seconds (if shortcut is enabled in settings).</p>","predict":{"q":"Nima bo‘ladi?","o":["Hech narsa","Suggest enabling filter buttons","Change the keyboard language","Kompyuter qulflanadi"],"a":1},"result":"The Filter Keys window appears, and is enabled by pressing Ha.","why":"This is a special occasion shortcut. If you accidentally turn it on, the keyboard will appear to be broken.","more":"You can delete the shortcut in Preferences → Keyboard."},
-   {"t":"Passiv xab","task":"<p>Bitta USB 2.0 portga passiv xab orqali tashqi HDD (500 mA), veb-kamera (250 mA) va sichqoncha (100 mA) ulangan.</p>","predict":{"q":"Ehtimoliy natija?","o":["All stable running","Devices are disconnected, disk may not be recognized","Mouse only not working","Port kuyadi"],"a":1},"result":"Jami 850 mA — USB 2.0 portning 500 mA chegarasidan ko‘p.","why":"A passive hub distributes the power to a port, not adds it.","more":"Solution: Connect the active (self-adapting) hub or disk to a separate port."},
-   {"t":"Monitor through Adapter","task":"<p>The monitor is connected via a low-cost DisplayPort → HDMI adapter, and the image resolution is only 1024×768.</p>","predict":{"q":"The most likely cause?","o":["Monitor nosoz","The adapter is not transmitting the monitor EDID, Windows has selected secure access","Videokarta kuchsiz","No Windows license"],"a":1},"result":"The given word is directly authorized by the cable.","why":"Without an EDID, the computer doesn't know what the monitor is capable of and gives you the most secure mode.","more":"In this case, it is necessary to replace the adapter with a quality one or use direct cable."},
-   {"t":"Spooler’ni to‘xtatish","task":"<p>On the Administrator command line <code>net stop spooler</code> It was done, and it tried to open the printer queue.</p>","predict":{"q":"Nima ko‘rinadi?","o":["Open the queue as usual","Message that the printer list is empty or service isn ' t working","Printer will turn off","Delete all drivers"],"a":1},"result":"A message that the printing subsystem is unavailable.","why":"This is where the queue and printer lists come in.","more":"After Cleaning <code>net start spooler</code> I'm not going to do that."}]
+  [{"t":"Holding Shift down","task":"<p>In Windows 11 hold the right Shift key for 8 seconds (if the shortcut is allowed in settings).</p>","predict":{"q":"What happens?","o":["Nothing","You are offered to turn on Filter Keys","The keyboard language switches","The computer locks"],"a":1},"result":"The Filter Keys dialog appears, and pressing “Yes” turns it on.","why":"This is an accessibility shortcut. If turned on by accident, the keyboard seems “broken”.","more":"The shortcut can be disabled under Accessibility → Keyboard."},
+   {"t":"Passive hub","task":"<p>An external HDD (500 mA), webcam (250 mA) and mouse (100 mA) are connected to one USB 2.0 port through a passive hub.</p>","predict":{"q":"Likely result?","o":["Everything works stably","Devices keep disconnecting and the disk may not be recognised","Only the mouse does not work","The port burns out"],"a":1},"result":"850 mA in total — more than the 500 mA limit of a USB 2.0 port.","why":"A passive hub shares the port's power, it does not add any. Port protection or voltage drop disconnects the devices.","more":"Solution: an active hub (with its own adapter) or the disk on a separate port."},
+   {"t":"Monitor through an adapter","task":"<p>The monitor is connected through a cheap DisplayPort → HDMI adapter and the picture comes out only at 1024×768.</p>","predict":{"q":"The most likely cause?","o":["Faulty monitor","The adapter does not pass the monitor's EDID, so Windows chose a safe resolution","The graphics card is weak","No Windows license"],"a":1},"result":"With a known good direct cable the correct resolution appears.","why":"Without EDID the computer does not know the monitor's capabilities and gives the safest mode.","more":"In that case replace the adapter with a better one or use a direct cable."},
+   {"t":"Stop the Spooler","task":"<p><code>net stop spooler</code> was run in an administrator command prompt and an attempt was made to open the printer queue.</p>","predict":{"q":"What is visible?","o":["The queue opens as usual","The printer list is empty or a message says the service is not running","The printer switches off","All drivers are deleted"],"a":1},"result":"A message that the printing subsystem is unavailable.","why":"The queue and the printer list work precisely through this service.","more":"After cleaning up, do not forget <code>net start spooler</code>."}]
   </script></div>
 </section>
 
@@ -972,18 +972,18 @@ The Print Spooler service was started successfully.</pre></div>
   <div class="card"><h4 style="margin-top:0">2. Service tickets 6 / 6</h4><p style="margin:0">Solve all 6 requests. Aim for an efficiency of fewer than <b>2.5 checks</b> per ticket. Explain in the report which ticket took the most checks and why.</p></div>
 
   <div class="w-match" data-title="3. Symptom ↔ most likely cause" data-desc="Match each symptom with the cause to check first."><script type="application/json">
-  [["Moves the numeric block cursor","Num Lock is open"],["Letters replaced with Cyrillic letters","Changed writing language / keyboard layout"],["Optical mouse not working on glass table","Surface is not compatible with sensor"],["The monitor displays the image at 1024×768","Adapter or cable is not transmitting EDID"],["Flash drive not recognized on front port only","Faulty front panel cable or port"],["Printer produces test sheet, not prints from PC","Queue / Print Spooler issue"]]
+  [["The numeric pad moves the cursor","Num Lock is off"],["Cyrillic letters appear instead of the expected letters","The input language / keyboard layout has switched"],["An optical mouse does not work on a glass desk","The surface does not suit the sensor"],["The monitor shows the picture at 1024×768","The adapter or cable is not passing EDID"],["A flash drive is not recognised only in the front port","The front panel cable or port is faulty"],["The printer prints its test page but not from the computer","A queue / Print Spooler problem"]]
   </script></div>
 
   <div class="w-order" data-title="4. Clearing the print queue" data-desc="Put the steps for clearing a stuck queue in the correct order."><script type="application/json">
-  ["Checking device configuration with printer display and test sheet","Open command line as administrator","Stop service with net stop spooler","spool\\PRINTERS papkasidagi fayllarni o‘chirish","Launch the service with net start spooler","Print and preview test document from the computer"]
+  ["Checking the device is healthy by the printer display and a test page","Opening the command prompt as administrator","Stopping the service with net stop spooler","Deleting the files in the spool\\PRINTERS folder","Starting the service with net start spooler","Printing a test document from the computer"]
   </script></div>
 
   <div class="w-quiz" data-title="5. Interfaces and diagnostics"><script type="application/json">
-  [{"q":"USB 2.0 port standart bo‘yicha qurilmaga qancha tok bera oladi?","o":["500 mA","100 mA","900 mA","3 A"],"a":0,"e":"USB 2.0 — 500 mA, USB 3.x — 900 mA. Ko‘proq kerak bo‘lsa — alohida ta’minot yoki USB-C quvvat rejimlari."},
-   {"q":"Where should the monitor cable go on a PC with a video card?","o":["Videokarta chiqishiga","Anakart chiqishiga","No difference to the desired","USB portga"],"a":0,"e":"Usually when a separate card is installed, the image comes out through that card."},
-   {"q":"What does the message Device Descriptor Request Failed mean?","o":["The device could not identify itself to the computer","Drayver eskirgan","Full flash drive","Qurilma virusli"],"a":0,"e":"The device's first communication failed Cable, port, power or the device itself."},
-   {"q":"If the keyboard doesn't work, what is the first and cheapest step to uninstall it?","o":["Try connecting to another computer or port","Reinstalling Windows","BIOS’ni yangilash","Klaviaturani ochish"],"a":0,"e":"With a single click, we can determine whether the device or computer is to blame."}]
+  [{"q":"How much current can a USB 2.0 port supply to a device under the standard?","o":["500 mA","100 mA","900 mA","3 A"],"a":0,"e":"USB 2.0 — 500 mA, USB 3.x — 900 mA. If more is needed — separate power or USB-C power modes."},
+   {"q":"In a computer with a discrete graphics card, where should the monitor cable go?","o":["To the graphics card output","To the motherboard output","To any one — it makes no difference","To the USB port"],"a":0,"e":"Usually when a discrete card is installed the picture comes out through it."},
+   {"q":"What does the message “Device Descriptor Request Failed” mean?","o":["The device could not introduce itself to the computer","The driver is outdated","The flash drive is full","The device has a virus"],"a":0,"e":"The device's first data exchange failed — cable, port, power or the device itself."},
+   {"q":"If a keyboard does not work, which is the first and cheapest “divide and conquer” step?","o":["Trying it on another computer or another port","Reinstalling Windows","Update the BIOS","Taking the keyboard apart"],"a":0,"e":"One action shows whether the device or the computer is to blame."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="6. USB power budget" data-desc="The first line is the port type: “2.0” (500 mA) or “3.0” (900 mA). The second line is the current (mA) of the devices connected to that port through a passive hub, separated by spaces. On the first line print “Jami: X mA / Y mA”, on the second “Yetadi” or “Yetmaydi: Z mA ortiqcha”." data-stdin="2.0\n100 250 500">
@@ -991,7 +991,7 @@ The Print Spooler service was started successfully.</pre></div>
 port = input().strip()
 toklar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2.0\n100 250 500","out":"Jami: 850 mA / 500 mA\nYetmaydi: 350 mA ortiqcha"},{"in":"3.0\n100 250 500","out":"Jami: 850 mA / 900 mA\nYetadi"},{"in":"2.0\n100 100","out":"Jami: 200 mA / 500 mA\nYetadi"},{"in":"2.0\n500","out":"Jami: 500 mA / 500 mA\nYetadi","nom":"aynan chegara"},{"in":"3.0\n500 450","out":"Jami: 950 mA / 900 mA\nYetmaydi: 50 mA ortiqcha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2.0\n100 250 500","out":"Jami: 850 mA / 500 mA\nYetmaydi: 350 mA ortiqcha"},{"in":"3.0\n100 250 500","out":"Jami: 850 mA / 900 mA\nYetadi"},{"in":"2.0\n100 100","out":"Jami: 200 mA / 500 mA\nYetadi"},{"in":"2.0\n500","out":"Jami: 500 mA / 500 mA\nYetadi","nom":"exactly the boundary"},{"in":"3.0\n500 450","out":"Jami: 950 mA / 900 mA\nYetmaydi: 50 mA ortiqcha"}]</script>
   <script type="text/plain" class="yechim">
 port = input().strip()
 toklar = list(map(int, input().split()))
@@ -1036,7 +1036,7 @@ else:
 n = int(input())
 # yozuvlarni o‘qing va hisobot tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz","out":"klaviatura: nosoz 1 / jami 2\nmonitor: nosoz 1 / jami 2\nsichqoncha: nosoz 1 / jami 2\n\nTa’mir navbati: PC-02, PC-03, PC-04"},{"in":"3\nPC-10 printer soz\nPC-11 printer soz\nPC-10 skaner soz","out":"printer: nosoz 0 / jami 2\nskaner: nosoz 0 / jami 1\n\nTa’mir navbati: yo‘q"},{"in":"4\nB monitor nosoz\nA monitor nosoz\nB klaviatura nosoz\nC monitor soz","out":"klaviatura: nosoz 1 / jami 1\nmonitor: nosoz 2 / jami 3\n\nTa’mir navbati: A, B","nom":"bir kompyuter ikki marta"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\nPC-03 klaviatura nosoz\nPC-01 sichqoncha soz\nPC-03 monitor soz\nPC-02 sichqoncha nosoz\nPC-01 klaviatura soz\nPC-04 monitor nosoz","out":"klaviatura: nosoz 1 / jami 2\nmonitor: nosoz 1 / jami 2\nsichqoncha: nosoz 1 / jami 2\n\nTa’mir navbati: PC-02, PC-03, PC-04"},{"in":"3\nPC-10 printer soz\nPC-11 printer soz\nPC-10 skaner soz","out":"printer: nosoz 0 / jami 2\nskaner: nosoz 0 / jami 1\n\nTa’mir navbati: yo‘q"},{"in":"4\nB monitor nosoz\nA monitor nosoz\nB klaviatura nosoz\nC monitor soz","out":"klaviatura: nosoz 1 / jami 1\nmonitor: nosoz 2 / jami 3\n\nTa’mir navbati: A, B","nom":"one computer twice"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 jami = {}
@@ -1063,11 +1063,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the essence of divide and conquer?","o":["Identify the faulty half by cutting through the diagnostic chain","Decomposing the unit","Replace all parts at once","Software-only testing"],"a":0,"e":"Each test reduces the suspect area by half speeds up diagnosis."},
-   {"q":"If two different keyboards have the same error on one computer, what's the problem?","o":["On the computer side (port, settings, driver)","Ikkala klaviaturada","Monitorda","Kabelda"],"a":0,"e":"The common factor is the computer, such as a Filter Key or scripting language."},
-   {"q":"The printer pulls a test page from its menu, but the computer won't print it.","o":["Printer mechanism is faulty, problem with queue, driver or connection","Printer nosoz","Toner tugagan","Qog‘oz tiqilgan"],"a":0,"e":"The independent test page checks the printer itself off-chain."},
-   {"q":"What's the biggest obstacle for a wireless mouse receiver?","o":["Masofa, metall korpus va yaqindagi USB 3.x qurilmalar","Monitor yorqinligi","Klaviatura tili","Ekran ruxsati"],"a":0,"e":"2.4 GHz signali to‘siq va shovqinga sezgir; qabul qilgichni yaqinroqqa olib chiqish ko‘p muammoni hal qiladi."},
-   {"q":"How to clean the monitor screen?","o":["With dry or slightly moistened microfiber","Direct spraying of alcohol","Hard scrubbing with a paper towel","With wet tin during operation"],"a":0,"e":"The coating of the matrix is fragile: chemicals and rough fabric can damage it."}]
+  [{"q":"What is the essence of the “divide and conquer” method?","o":["Splitting the diagnostic chain in the middle and finding the faulty half","Taking the device apart","Replacing all parts at once","Software checks only"],"a":0,"e":"Each check halves the suspect area — diagnosis gets faster."},
+   {"q":"If two different keyboards show the same error on one computer, where is the problem?","o":["On the computer side (port, setting, driver)","On both keyboards","On the monitor","In the cable"],"a":0,"e":"The common factor is the computer. For example, Filter Keys or the input language."},
+   {"q":"A printer printed a test page from its own menu but does not print from the computer. What does that mean?","o":["The printer mechanism is healthy; the problem is the queue, driver or connection","Faulty printer","Out of toner","Paper is jammed"],"a":0,"e":"A standalone test page checks the printer by itself, cut off from the chain."},
+   {"q":"What most often interferes with a wireless mouse receiver?","o":["Distance, a metal case and nearby USB 3.x devices","Monitor brightness","Keyboard language","Screen resolution"],"a":0,"e":"The 2.4 GHz signal is sensitive to obstacles and noise; bringing the receiver closer solves many problems."},
+   {"q":"How should a monitor screen be cleaned properly?","o":["Switched off, with a dry or slightly damp microfibre cloth","By spraying alcohol directly on it","By rubbing hard with a paper towel","With a wet rag while it is running"],"a":0,"e":"The panel coating is delicate: chemicals and rough fabric damage it."}]
   </script></div>
 </section>
 
@@ -1089,18 +1089,18 @@ else:
   <h2>Independent work</h2>
   <p>Independent work topic from the course syllabus: <b>“Servicing keyboards, mice and other peripheral devices”</b> (2 hours). For the device in your variant, prepare a table of typical faults (symptom → cause → check → fix), a diagnostic tree diagram and a preventive maintenance guide.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A wire-membrane keyboard: typical malfunctions, cleaning routines, fluid leakage.",
-   "Mechanical keyboard: button covers, chatter (two letters in one press), cleaning and replacing.",
-   "Simsiz klaviatura va sichqoncha (2.4 GHz qabul qilgich): ulanish uzilishlari tashxisi.",
-   "Bluetooth mouse and earpiece: pairing problems and solutions.",
-   "Optical mouse and laser mouse: sensor, surface, DPI and polling rate settings.",
-   "Monitor: No signal, incorrectly allowed, milting and diagnosed with dead pixels.",
-   "Laser printer: paper clipping, white lines, blur printing Causes and service.",
-   "Inkjet printer: the potting, cleaning cycle and calibration.",
-   "A tablet scanner: anonymity, a linear image, and wiping the window.",
-   "Web camera and microphone: Windows privacy permissions, driver, USB power supply.  feature in my life.",
-   "The speaker and the headphones: silencing, selecting a standard device, connector cells.",
-   "Projector (auditorium): connection, clearance, lamp or light source status and filter cleanup."]
+  ["Wired membrane keyboard: typical faults, cleaning procedure, what to do after a liquid spill.",
+   "Mechanical keyboard: keycaps, “chatter” (two letters per press), cleaning and replacement.",
+   "Wireless keyboard and mouse (2.4 GHz receiver): diagnosing connection drops.",
+   "Bluetooth mouse and headset: pairing problems and how to solve them.",
+   "Optical and laser mouse: sensor, surface, DPI and polling rate settings.",
+   "Monitor: diagnosing “No signal”, wrong resolution, flicker and dead pixels.",
+   "Laser printer: paper jams, white streaks, faint printing — causes and servicing.",
+   "Inkjet printer: nozzle drying, cleaning cycle, calibration.",
+   "Flatbed scanner: not recognised, streaked image, cleaning the glass.",
+   "Webcam and microphone: Windows privacy permissions, driver, USB power.",
+   "Speakers and headphones: no sound, choosing the default device, jacks.",
+   "Projector (lecture hall): connection, resolution, lamp or light source condition and filter cleaning."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1320,7 +1320,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1443,7 +1443,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

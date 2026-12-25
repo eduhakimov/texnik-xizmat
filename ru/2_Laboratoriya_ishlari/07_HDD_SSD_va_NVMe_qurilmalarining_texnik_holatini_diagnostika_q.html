@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="10 терминов"><script type="application/json">
   [
-   {"t":"S.M.A.R.T.","d":"Система самонаблюдения внутри диска отсчитывает такие показатели (атрибуты), как ошибки, время работы, температура, ресурсы."},
-   {"t":"Atribut ID","d":"Har bir S.M.A.R.T. ko‘rsatkichining raqami (odatda o‘n oltilik): 05 — qayta tayinlangan sektorlar, 09 — ish soatlari, C7 — CRC xatolar va h.k."},
-   {"t":"Текущий / Худший / Порог","d":"Нормированные значения (чаще всего ниже 100 или 200): текущий, наихудший и предельный."},
-   {"t":"Raw Values","d":"Hisoblagichning xom qiymati (masalan, sektorlar soni yoki soatlar). CrystalDiskInfo ularni odatda HEX da ko‘rsatadi; DEC ga o‘tkazish mumkin."},
-   {"t":"Reallocated Sectors (05)","d":"Количество секторов, перемещенных в резервную зону из-за повреждения. больше 0 и увеличивается HDD разрушается."},
-   {"t":"Текущие ожидающие секторы (C5)","d":"Не прочитанные, \"подозрительные\" секторы в ожидании переназначения - один из наиболее очевидных признаков риска потери данных."},
-   {"t":"Число ошибок UltraDMA CRC (C7)","d":"Ошибки в передаче данных между диском и контроллером. Обычно проблема не с диском, а с кабелем, разъемом или портом."},
-   {"t":"Процент использования (NVMe)","d":"Употребление ресурсов SSD, %. CrystalDiskInfo рассчитывает Health в процентах следующим образом: 3% потрачено → 97%."},
-   {"t":"TBW","d":"Terabytes Written Общий объем записи, гарантированный производителем."},
-   {"t":"Health Status","d":"CrystalDiskInfo bahosi: Good (ko‘k), Caution (sariq), Bad (qizil), Unknown (kulrang — S.M.A.R.T. o‘qilmadi)."}
+   {"t":"S.M.A.R.T.","d":"Встроенная в диск система самоконтроля: ведёт учёт показателей (атрибутов) — ошибок, времени работы, температуры, ресурса."},
+   {"t":"ID атрибута","d":"Номер каждого показателя S.M.A.R.T. (обычно шестнадцатеричный): 05 — переназначенные секторы, 09 — часы работы, C7 — ошибки CRC и т. п."},
+   {"t":"Current / Worst / Threshold","d":"Нормализованные значения (часто убывают от 100 или 200): текущее, худшее и пороговое. Current ≤ Threshold — атрибут «провален»."},
+   {"t":"Сырые значения (Raw Values)","d":"Сырое значение счётчика (например, число секторов или часов). CrystalDiskInfo обычно показывает их в HEX; можно перевести в DEC."},
+   {"t":"Переназначенные секторы (Reallocated Sectors, 05)","d":"Число секторов, перенесённых из-за повреждения в резервную область. Если больше 0 и растёт — HDD разрушается."},
+   {"t":"Current Pending Sectors (C5)","d":"«Подозрительные» секторы, которые не удалось прочитать и которые ждут переназначения. Один из самых явных признаков риска потери данных."},
+   {"t":"UltraDMA CRC Error Count (C7)","d":"Ошибки передачи между диском и контроллером. Обычно проблема не диска, а кабеля, разъёма или порта."},
+   {"t":"Percentage Used (NVMe)","d":"Израсходованная часть ресурса SSD по оценке производителя, %. Из неё CrystalDiskInfo считает процент «Health»: израсходовано 3% → 97%."},
+   {"t":"TBW","d":"Terabytes Written — гарантированный производителем общий объём записи. Записанный объём / TBW — расход ресурса."},
+   {"t":"Состояние здоровья (Health Status)","d":"Оценка CrystalDiskInfo: Good (синий), Caution (жёлтый), Bad (красный), Unknown (серый — S.M.A.R.T. не прочитан)."}
   ]
   </script></div>
 </section>
@@ -719,10 +719,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Как выставляется оценка CrystalDiskInfo?</span><p>Упрощённо: если нормализованное значение какого-либо атрибута достигло порога (Threshold) — <b>Bad</b>; если появились переназначенные, ожидающие или неисправимые сектора (raw &gt; 0) или у SSD осталось мало ресурса — <b>Caution</b>. Пороги предупреждений можно изменить в настройках программы. Важно: <b>Good</b> не значит «будет работать вечно»; S.M.A.R.T. не может предвидеть все неисправности (например, внезапное выгорание электроники).</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Если часто встречаются ошибки UltraDMA CRC, в первую очередь нужно проверить кабель и порт SATA.","a":true,"e":"C7 Ошибки передачи: чаще всего виноваты кабель, разъем или порт, а не дисковые пластинки."},
-   {"s":"Чистое значение 0000000000A8 это 8 секторов.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
-   {"s":"NVMe’da Percentage Used = 3% bo‘lsa, CrystalDiskInfo «Good (97 %)» ko‘rsatadi.","a":true,"e":"Health foizi = 100 − Percentage Used."},
-   {"s":"Диск в Good состоянии никогда не выйдет из строя.","a":false,"e":"S.M.A.R.T. barcha nosozliklarni oldindan ko‘rmaydi — shuning uchun muntazam zaxira kerak."}]
+  [{"s":"Если растут ошибки UltraDMA CRC, в первую очередь проверьте SATA-кабель и порт.","a":true,"e":"C7 — ошибки передачи: обычно виноваты кабель, разъём или порт, а не пластины диска."},
+   {"s":"Raw-значение 0000000000A8 — это 8 секторов.","a":false,"e":"Bu HEX: A8₁₆ = 168₁₀."},
+   {"s":"У NVMe при Percentage Used = 3% CrystalDiskInfo показывает «Good (97 %)».","a":true,"e":"Процент Health = 100 − Percentage Used."},
+   {"s":"Диск в состоянии «Good» никогда не выходит из строя внезапно.","a":false,"e":"S.M.A.R.T. предвидит не все поломки — поэтому нужны регулярные резервные копии."}]
   </script></div>
 </section>
 
@@ -783,10 +783,10 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Истолкуйте S.M.A.R.T."><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 va har kuni o‘smoqda. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Birinchi harakat?","o":["Немедленное замена диска","Замена кабеля SATA и подключение к другому порту","Diskni formatlash","Ничего не делать"],"a":1},"result":"Замена кабеля / порта","why":"Sektorlar sog‘lom; xatolar uzatish yo‘lida. Rejimning SATA/300 ga tushishi ham ulanish sifati past ekanini ko‘rsatadi.","more":"Счетчик C7 не возвращается к нулю после замены он должен прекратить расти."},
-   {"t":"Kutilayotgan sektorlar","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Ichida buxgalteriya bazasi.</p>","predict":{"q":"To‘g‘ri tartib?","o":["Сначала chkdsk /r, затем резервная копия","Сначала создать резервную копию (начиная с важных файлов), а затем заменить","Defragmentatsiya","Вставить диск в холодильник"],"a":1},"result":"Сначала резервная копия","why":"Disk yemirilmoqda; uzoq testlar uni tezroq ishdan chiqarishi mumkin. Avval eng muhim ma’lumot ko‘chiriladi.","more":"Keyin — yangi disk va ma’lumotlarni tiklash; eski disk ishlatilmaydi."},
-   {"t":"NVMe resursi","task":"<p>NVMe: Health Good (97%). Total Host Writes: 18 432 ГБ. TBW производителя: 600 ТБ.</p>","predict":{"q":"Сколько ресурсов TBW было потрачено примерно?","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 GB ≈ 18,4 TB; 18,4 / 600 ≈ 0,031 → 3%. Bu Percentage Used bilan mos.","more":"Percentage Used рассчитывается по алгоритму производителя и приблизительно соответствует соотношению TBW."},
-   {"t":"Unknown holat","task":"<p>Жесткий диск на внешнем USB-накопителе: CrystalDiskInfo показывает Unknown или не видит диска вообще.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Диск неисправен","USB ko‘prigi S.M.A.R.T. so‘rovlarini o‘tkazmayapti","Windows litsenziyasi","Очень низкая температура"],"a":1},"result":"Ограничение моста USB-SATA","why":"Ba’zi USB qutilari S.M.A.R.T. buyruqlarini uzatmaydi.","more":"Можно временно подключить диск к порту SATA."}]
+  [{"t":"Ошибки CRC","task":"<p>HDD: Health — Good. C7 (UltraDMA CRC) raw: 1 543 и растёт каждый день. 05, C5, C6 — 0. Transfer Mode: SATA/300 | SATA/600.</p>","predict":{"q":"Первое действие?","o":["Немедленно заменить диск","Заменить SATA-кабель и подключить к другому порту","Форматирование диска","Ничего не делать"],"a":1},"result":"Заменить кабель/порт","why":"Секторы здоровы; ошибки на пути передачи. Падение режима до SATA/300 тоже говорит о плохом соединении.","more":"Счётчик C7 не обнуляется — после замены он должен перестать расти."},
+   {"t":"Нестабильные секторы","task":"<p>HDD: Caution. 05 = 168, C5 = 8, C6 = 0. Внутри бухгалтерская база.</p>","predict":{"q":"Правильный порядок?","o":["Сначала chkdsk /r, потом копия","Сначала копия (начиная с важных файлов), затем замена","Дефрагментация","Положить диск в морозильник"],"a":1},"result":"Сначала резервная копия","why":"Диск разрушается; долгие тесты могут ускорить отказ. Сначала переносят самые важные данные.","more":"Затем новый диск и восстановление данных; старый диск не используют."},
+   {"t":"Ресурс NVMe","task":"<p>NVMe: Health — Good (97 %). Total Host Writes: 18 432 GB. TBW производителя: 600 TB.</p>","predict":{"q":"Какая примерно часть ресурса TBW израсходована?","o":["≈ 3%","≈ 30%","≈ 18%","≈ 97%"],"a":0},"result":"≈ 3%","why":"18 432 ГБ ≈ 18,4 ТБ; 18,4 / 600 ≈ 0,031 → 3%. Это совпадает с Percentage Used.","more":"Percentage Used считается по алгоритму производителя и примерно соответствует отношению к TBW."},
+   {"t":"Состояние Unknown","task":"<p>HDD во внешнем USB-боксе: CrystalDiskInfo показывает «Unknown» или вовсе не видит диск.</p>","predict":{"q":"Наиболее вероятная причина?","o":["Диск точно неисправен","USB-мост не пропускает запросы S.M.A.R.T.","Лицензия Windows","Слишком низкая температура"],"a":1},"result":"Ограничение моста USB-SATA","why":"Некоторые USB-боксы не передают команды S.M.A.R.T.","more":"Диск можно временно подключить к порту SATA и проверить."}]
   </script></div>
 </section>
 
@@ -809,21 +809,21 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
 
   <h3>Задание 4. Атрибут и его значение</h3>
   <div class="w-match" data-title="Сопоставьте"><script type="application/json">
-  [["05 Reallocated Sectors Count (Счет реальной секции)","Секторы , переведенные в резервную зону"],["Счет текущих ожидаемых секторов","Не прочитанные, ожидающие сектора"],["Счет ошибок CRC UltraDMA C7","Ошибка передачи по кабелю или порту"],["09 Power-On Hours","Часы работы диска"],["Процент использования (NVMe)","Процент затраченного ресурса"],["Небезопасные отключения (NVMe)","Количество внезапных отключений"]]
+  [["05 Reallocated Sectors Count","Секторы, перенесённые в резервную область"],["C5 Current Pending Sector Count","Непрочитанные секторы в ожидании"],["C7 UltraDMA CRC Error Count","Ошибки передачи в кабеле или порту"],["09 Power-On Hours","Часы работы диска"],["Percentage Used (NVMe)","Израсходованный процент ресурса"],["Unsafe Shutdowns (NVMe)","Число внезапных отключений питания"]]
   </script></div>
 
   <h3>Задание 5. Алгоритм диагностики</h3>
   <div class="w-order" data-title="Правильный порядок"><script type="application/json">
-  ["Запрашивать сигналы от клиента (медленность, шум, ошибки) и определять список дисков","Просмотр состояния и температуры каждого диска в CrystalDiskInfo","Передача чистых значений в DEC и анализ 05, C5, C6, C7 (или NVMe поля)","Caution/Bad Немедленное резервное копирование важных данных","Отделить проблему кабеля/порта (C7, Transfer Mode) от проблемы диска","Проверка результата с помощью PowerShell или утилиты разработчика","Передача заключения и плана действий клиенту в письменном виде"]
+  ["Расспросить клиента о признаках (медлительность, шум, ошибки) и составить список дисков","Посмотреть Health Status и температуру каждого диска в CrystalDiskInfo","Перевести raw-значения в DEC и проанализировать 05, C5, C6, C7 (или поля NVMe)","При Caution/Bad — сразу сделать копию важных данных","Отделить проблему кабеля/порта (C7, Transfer Mode) от проблемы диска","Подтвердить результат через PowerShell или утилиту производителя","Передать клиенту письменный вывод и план действий"]
   </script></div>
 
   <h3>Задание 6. Ситуационные вопросы</h3>
   <div class="w-quiz" data-title="5 ситуаций"><script type="application/json">
-  [{"q":"На жестком диске звучит к-тк в одном и том же месте, Windows застывает.","o":["Выключить компьютер и передать специалисту или тщательному резервированию ценных данных","Defragmentatsiya","Настроить chkdsk / r на несколько часов","Diskni silkitish"],"a":0,"e":"Знак механической неисправности Каждая минута работы ставит под угрозу оставшиеся данные."},
-   {"q":"Где в CrystalDiskInfo перевести необработанные значения на десятичные?","o":["Function → Advanced Feature → Raw Values → 10 [DEC] (полное описание)","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"Стандартный вид 16 [HEX]."},
-   {"q":"Transfer Mode «SATA/300 | SATA/600». Ma’nosi?","o":["Диск поддерживает SATA III, но теперь подключен на скорости SATA II","Disk nosoz","Disk NVMe","Hammasi ideal"],"a":0,"e":"Joriy | maksimal. Kabel, port yoki kontroller rejimini tekshiring."},
-   {"q":"SSD: Health Caution (8%). Что вы делаете?","o":["Резервное копирование данных и планирование их скорейшего замены","Продолжить использование форматирования","Отключить TRIM","Hech narsa"],"a":0,"e":"Когда ресурс почти исчерпан, вероятность ошибок в записи и внезапного перехода на режим \"только чтение\" возрастает."},
-   {"q":"Почему на новом жестком диске не может быть 0 часов включения?","o":["Работал во время заводских испытаний","Использованный диск обязательно обман","CrystalDiskInfo xato","Harorat tufayli"],"a":0,"e":"Bir necha soat — normal; yuzlab-minglab soat esa «yangi» emasligini bildiradi."}]
+  [{"q":"Из HDD слышен ритмичный «тик-тик», Windows зависает. Первое действие?","o":["Выключить компьютер и, если данные ценны, обратиться к специалисту или осторожно сделать копию","Дефрагментация","Запустить chkdsk /r на несколько часов","Потрясти диск"],"a":0,"e":"Признак механической неисправности — каждая минута работы ставит под угрозу оставшиеся данные."},
+   {"q":"Где в CrystalDiskInfo перевести raw-значения в десятичные?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Disk → Refresh","Help → About"],"a":0,"e":"Стандартный вид — 16 [HEX]."},
+   {"q":"Transfer Mode «SATA/300 | SATA/600». Что это значит?","o":["Диск поддерживает SATA III, но сейчас подключён на скорости SATA II","Неисправный диск","Disk NVMe","Всё идеально"],"a":0,"e":"Текущий | максимальный. Проверьте кабель, порт или режим контроллера."},
+   {"q":"SSD: Health — Caution (8 %). Что делать?","o":["Сделать копию данных и запланировать скорую замену","Отформатировать и пользоваться дальше","Отключить TRIM","Ничего"],"a":0,"e":"Ресурс почти исчерпан — растёт вероятность ошибок записи и внезапного перехода в режим «только чтение»."},
+   {"q":"Почему даже у нового HDD Power On Hours может быть не 0?","o":["Работал во время заводских испытаний","Диск был в употреблении — это точно обман","Ошибка CrystalDiskInfo","Из-за температуры"],"a":0,"e":"Несколько часов — норма; сотни и тысячи часов говорят, что диск не «новый»."}]
   </script></div>
 
   <h3>Задание 7. На настоящем компьютере</h3>
@@ -901,20 +901,20 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
   var COL={Good:'#2563EB',Caution:'#D97706',Bad:'#DC2626',Unknown:'#6B7280'};
   // [ID, nom, current, worst, threshold, raw(dec), holat]
   var DK=[
-    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1 TB (мокет для чтения)",fw:"(maket)",sn:"(yashirilgan)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
-     nv:1,a:[["01","Critical Warning",0,"0 — ogohlantirish yo‘q"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Spare Threshold (доступный запасной порог)",10,"%"],["05","Percentage Used",3,"% — resurs sarfi"],["06","Читать единицы данных",42003900,"× 512 000 bayt"],["07","Data Units Written",36000000,"× 512 000 bayt ≈ 18 TB"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","Количество записей журнала ошибок",0,""]]},
-    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB (мокет для чтения)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
-     a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","Неожиданная потеря мощности",100,100,0,61],["E7","SSD Life Left",8,8,5,8],["F1","Общее количество писем хоста (GB)",100,100,0,181400],["F2","Читаемость хоста (GB)",100,100,0,64120]]},
-    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1 TB 7200 RPM (макет для чтения)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
-     a:[["01","Уровень ошибки чтения",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
-    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2 TB 5400 RPM (макет для чтения)",fw:"(maket)",sn:"(yashirilgan)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
-     a:[["01","Уровень ошибки чтения",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
+    {b:"NVMe 1000.2 GB",l:"C:",h:"Good",p:"97 %",t:41,m:"NVMe SSD 1TB (учебный макет)",fw:"(макет)",sn:"(скрыто)",itf:"NVM Express",tm:"PCIe 4.0 x4 | PCIe 4.0 x4",std:"NVM Express 1.4",ft:"S.M.A.R.T., TRIM, VolatileWriteCache",rr:"---- (SSD)",pc:"812 count",ph:"3120 hours",hr:"21 506 GB",hw:"18 432 GB",
+     nv:1,a:[["01","Critical Warning",0,"0 — предупреждений нет"],["02","Composite Temperature",314,"Kelvin: 314 K ≈ 41 °C"],["03","Available Spare",100,"%"],["04","Available Spare Threshold",10,"%"],["05","Percentage Used",3,"% — израсходованный ресурс"],["06","Data Units Read",42003900,"× 512 000 байт"],["07","Data Units Written",36000000,"× 512 000 байт ≈ 18 ТБ"],["0C","Power Cycles",812,""],["0D","Power On Hours",3120,"soat"],["0E","Unsafe Shutdowns",37,""],["0F","Media and Data Integrity Errors",0,""],["10","Number of Error Information Log Entries",0,""]]},
+    {b:"SATA SSD 480.1 GB",l:"D:",h:"Caution",p:"8 %",t:36,m:"SATA SSD 480GB (учебный макет)",fw:"(макет)",sn:"(скрыто)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ, TRIM",rr:"---- (SSD)",pc:"2 914 count",ph:"21 870 hours",hr:"64 120 GB",hw:"181 400 GB",
+     a:[["05","Reallocated Sectors Count",100,100,10,0],["09","Power-On Hours",100,100,0,21870],["0C","Power Cycle Count",100,100,0,2914],["AE","Unexpected Power Loss Count",100,100,0,61],["E7","SSD Life Left",8,8,5,8],["F1","Total Host Writes (GB)",100,100,0,181400],["F2","Total Host Reads (GB)",100,100,0,64120]]},
+    {b:"HDD 1000.2 GB",l:"E:",h:"Caution",p:"",t:44,m:"HDD 1TB 7200 RPM (учебный макет)",fw:"(макет)",sn:"(скрыто)",itf:"Serial ATA",tm:"SATA/600 | SATA/600",std:"ATA8-ACS",ft:"S.M.A.R.T., APM, NCQ",rr:"7200 RPM",pc:"5 402 count",ph:"38 115 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",112,99,6,48120334],["03","Spin-Up Time",97,97,0,0],["05","Reallocated Sectors Count",96,96,36,168],["09","Power-On Hours",57,57,0,38115],["0C","Power Cycle Count",95,95,20,5402],["C2","Temperature",44,52,0,44],["C5","Current Pending Sector Count",100,100,0,8],["C6","Uncorrectable Sector Count",100,100,0,0],["C7","UltraDMA CRC Error Count",200,200,0,0]]},
+    {b:"HDD 2000.3 GB",l:"F:",h:"Good",p:"",t:38,m:"HDD 2TB 5400 RPM (учебный макет)",fw:"(макет)",sn:"(скрыто)",itf:"Serial ATA",tm:"SATA/300 | SATA/600",std:"ACS-3",ft:"S.M.A.R.T., NCQ",rr:"5400 RPM",pc:"1 210 count",ph:"9 870 hours",hr:"—",hw:"—",
+     a:[["01","Read Error Rate",200,200,51,0],["05","Reallocated Sectors Count",200,200,140,0],["09","Power-On Hours",87,87,0,9870],["0C","Power Cycle Count",99,99,0,1210],["C2","Temperature",112,104,0,38],["C5","Current Pending Sector Count",200,200,0,0],["C6","Uncorrectable Sector Count",100,253,0,0],["C7","UltraDMA CRC Error Count",200,200,0,1543]]}
   ];
   var cdi=document.getElementById('a07-cdi');
   if(cdi){
     var dec=false, cur=0;
-    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo (мокет для чтения)</span><span>— ▢ ✕</span>'));
-    var mn=el('div','a07-menu','<span>Файл</span><span>Редактировать</span><span>Функция</span><span>Тема:</span><span>Диск:</span><span>Помощь ...</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
+    var w=el('div','a07-win'); w.appendChild(el('div','a07-tb','<span>CrystalDiskInfo (учебный макет)</span><span>— ▢ ✕</span>'));
+    var mn=el('div','a07-menu','<span>File</span><span>Edit</span><span>Function</span><span>Theme</span><span>Disk</span><span>Help</span>'); var rb=el('button','','Raw: 16 [HEX]'); rb.type='button'; mn.appendChild(rb); w.appendChild(mn);
     var bar=el('div','a07-dbar'); w.appendChild(bar); var body=el('div'); w.appendChild(body); cdi.appendChild(w);
     DK.forEach(function(d,i){ var b=el('button','a07-db','<i style="background:'+COL[d.h]+'"></i>'+d.h+'<br>'+d.t+' °C<br>'+d.l); b.type='button'; b.setAttribute('aria-label',d.b+' '+d.h); b.addEventListener('click',function(){ cur=i; show(); }); bar.appendChild(b); });
     function rv(n){ return dec?String(n):hex(n); }
@@ -925,10 +925,10 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
       var hd=el('div','a07-hd');
       var left=el('div',''); left.appendChild(el('div','a07-hs','<small>Health Status</small><b>'+d.h+'</b>'+(d.p?'<small>'+d.p+'</small>':'')).cloneNode(true)); left.firstChild.style.background=COL[d.h];
       var tp=el('div','a07-tp','<small style="display:block;font-size:11px">Temperature</small>'+d.t+' °C'); left.appendChild(tp); hd.appendChild(left);
-      var kv=el('div','a07-kv'); [["Model",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["Счет Power On",d.pc],["Power On Hours",d.ph],["Читает хост в целом",d.hr],["Total Host Writes (общий хост)",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
+      var kv=el('div','a07-kv'); [["Модель",d.m],["Firmware",d.fw],["Serial Number",d.sn],["Interface",d.itf],["Transfer Mode",d.tm],["Drive Letter",d.l],["Standard",d.std],["Features",d.ft],["Rotation Rate",d.rr],["Power On Count",d.pc],["Power On Hours",d.ph],["Total Host Reads",d.hr],["Total Host Writes",d.hw]].forEach(function(r){ var x=el('div'); x.appendChild(el('span','',r[0])); var v=el('i'); v.textContent=r[1]; x.appendChild(v); kv.appendChild(x); }); hd.appendChild(kv); body.appendChild(hd);
       var tw=el('div','a07-tw'), tb=el('table','a07-at');
-      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>АтрибутName</th><th>Чистые значения</th><th>Примечание (макет)</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
-      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>АтрибутName</th><th>Текущий</th><th>Худший</th><th>Порог</th><th>Чистые значения</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
+      if(d.nv){ tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Raw Values</th><th>Пояснение (макет)</th></tr></thead>'; var bd=el('tbody'); d.a.forEach(function(a){ var bad=(a[0]==='01'||a[0]==='0F')&&a[2]>0; bd.appendChild(el('tr','','<td><i style="background:'+(bad?'#DC2626':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+rv(a[2])+'</td><td>'+a[3]+'</td>')); }); tb.appendChild(bd); }
+      else { tb.innerHTML='<thead><tr><th></th><th>ID</th><th>Attribute Name</th><th>Current</th><th>Worst</th><th>Threshold</th><th>Raw Values</th></tr></thead>'; var bd2=el('tbody'); d.a.forEach(function(a){ var warn=(['05','C5','C6'].indexOf(a[0])>=0&&a[5]>0)||(a[0]==='E7'&&a[2]<=10); var fail=a[4]>0&&a[2]<=a[4]; bd2.appendChild(el('tr','','<td><i style="background:'+(fail?'#DC2626':warn?'#D97706':'#2563EB')+'"></i></td><td>'+a[0]+'</td><td>'+a[1]+'</td><td class="r">'+a[2]+'</td><td class="r">'+a[3]+'</td><td class="r">'+a[4]+'</td><td class="r">'+rv(a[5])+'</td>')); }); tb.appendChild(bd2); }
       tw.appendChild(tb); body.appendChild(tw);
     }
     rb.addEventListener('click',function(){ dec=!dec; rb.textContent=dec?'Raw: 10 [DEC]':'Raw: 16 [HEX]'; show(); });
@@ -937,54 +937,54 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
   function qset(rootId,boxSel,btnSel,fbSel,Q,id,label,okMsg){
     var w=document.getElementById(rootId); if(!w) return; var box=w.querySelector(boxSel), fb=w.querySelector(fbSel), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a07-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp;
-      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— tanlang —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
+      if(d.o){ inp=el('select'); var o0=el('option'); o0.textContent='— выберите —'; o0.value=''; inp.appendChild(o0); d.o.map(function(o,k){return [o,k];}).sort(function(){return Math.random()-.5;}).forEach(function(o){ var op=el('option'); op.textContent=o[0]; op.value=o[1]; inp.appendChild(op); }); }
       else { inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='javob'; }
       inp.setAttribute('aria-label',d.q); r.appendChild(inp); box.appendChild(r); rows.push([r,inp,d]); });
     w.querySelector(btnSel).addEventListener('click',function(){ var g=0, wr=[]; rows.forEach(function(x,i){ var d=x[2], v=x[1].value, ok;
       if(d.o) ok=v!==''&&+v===d.a; else { var nv=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); ok=!isNaN(nv)&&Math.abs(nv-d.a)<=(d.tol||0); }
       x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; else wr.push((i+1)+': '+(d.o?d.o[d.a]:d.a)+(d.e?' ('+d.e+')':'')); });
-      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
+      fb.className=fb.className.replace(/ show| ok| no/g,'')+' show '+(g===Q.length?'ok':'no'); fb.innerHTML=g===Q.length?':ik-ok: '+okMsg:':ik-xato: Правильно: '+g+' / '+Q.length+'.<br>'+wr.join('<br>'); score(id,g,Q.length,label); });
   }
   qset('a07-q','.a07-qs','.a07-chk','.a07-fb',[
-    {q:"C: состояние и процент (NVMe)?",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
-    {q:"В: сколько часов работал диск?",a:3120,tol:0},
-    {q:"E: (HDD 1TB) Reallocated Sectors raw (DEC) Сколько?",a:168,tol:0,e:"HEX 0000000000A8"},
-    {q:"E: количество ожидаемых секторов на диске (C5)?",a:8,tol:0},
-    {q:"Какой диск имеет проблемы с подключением (кабель/порт)?",o:["F: (HDD 2TB) — C7 = 1543 va SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
-    {q:"Д: (SATA SSD) Почему Caution?",o:["Ресурс почти исчерпан (SSD Life Left 8%)","Harorat yuqori","CRC xatolari","Диск не является NVMe"],a:0},
-    {q:"D: сколько записей на диске (TB, целое число)?",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
-    {q:"Самое срочное задание?",o:["Немедленное резервное копирование данных на диске","F: diskini almashtirish","C: diskini formatlash","D: Дефрагментировать диск"],a:0}
-  ],'a07-q','CrystalDiskInfo maketi','Вы правильно прочитали все четыре диска.');
+    {q:"Состояние и процент диска C: (NVMe)?",o:["Good, 97 %","Caution, 8 %","Good, 3 %","Bad"],a:0},
+    {q:"Сколько часов проработал диск C:?",a:3120,tol:0},
+    {q:"E: (HDD 1TB) Reallocated Sectors raw (DEC) — сколько?",a:168,tol:0,e:"HEX 0000000000A8"},
+    {q:"Число «нестабильных» (C5) секторов на диске E:?",a:8,tol:0},
+    {q:"На каком диске проблема подключения (кабель/порт)?",o:["F: (HDD 2TB) — C7 = 1543 и SATA/300","E: (HDD 1TB)","C: (NVMe)","D: (SATA SSD)"],a:0},
+    {q:"Почему D: (SATA SSD) в состоянии Caution?",o:["Ресурс почти исчерпан (SSD Life Left 8%)","Высокая температура","Ошибки CRC","Диск не NVMe"],a:0},
+    {q:"Сколько записано на диск D: (ТБ, целое число)?",a:181,tol:1,e:"181 400 GB ≈ 181 TB"},
+    {q:"Самая срочная задача?",o:["Немедленно скопировать данные с диска E:","Заменить диск F:","Форматирование диска C:","Дефрагментировать диск D:"],a:0}
+  ],'a07-q','Макет CrystalDiskInfo','Отлично! Вы правильно «прочитали» все четыре диска.');
   qset('a07-hex','.a07-hq','.a07-hchk','.a07-hfb',[
-    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC (это количество ошибок CRC)",a:1544},{q:"000000009537 → DEC (soatlar)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120 часов сколько дней непрерывной работы? (целое число)",a:130,tol:0}
-  ],'a07-hex','HEX → DEC','Hammasi to‘g‘ri! Eslatma: har bir HEX xona 16 ning darajasi: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
+    {q:"0000000000A8 → DEC",a:168},{q:"000000000608 → DEC (это число ошибок CRC)",a:1544},{q:"000000009537 → DEC (часы)",a:38199},{q:"00000000001F → DEC",a:31},{q:"3120 часов — это сколько суток непрерывной работы? (целое число)",a:130,tol:0}
+  ],'a07-hex','HEX → DEC','Всё верно! Напоминание: каждый разряд HEX — степень числа 16: 9537₁₆ = 9·4096 + 5·256 + 3·16 + 7.');
   qset('a07-tbw','.a07-tq','.a07-tchk','.a07-tfb',[
-    {q:"NVMe: Data Units Written = 36 000 000. Necha TB yozilgan? (1 birlik = 512 000 bayt; 1 xona)",a:18.4,tol:0.1},
-    {q:"TBW = 600 TB bo‘lsa, resursning necha foizi sarflangan? (1 xona)",a:3.1,tol:0.1},
-    {q:"Disk 3120 soatda shuncha yozgan. O‘rtacha kuniga necha GB yoziladi (24 soat ish deb; butun son)?",a:142,tol:2},
-    {q:"Сколько времени нужно, чтобы достичь TBW (600 ТБ)? (полное число)",a:11,tol:1},
-    {q:"SATA SSD: 181 400 GB записей, TBW 200 ТБ. Какой процент использования? (полное число)",a:91,tol:1}
-  ],'a07-tbw','Расчет ресурса (TBW)','Hammasi to‘g‘ri! NVMe resursi bo‘yicha xotirjamsiz; SATA SSD esa TBW ning ~91% ini sarflagan — SSD Life Left 8% bilan mos.');
+    {q:"NVMe: Data Units Written = 36 000 000. Сколько ТБ записано? (1 ед. = 512 000 байт; 1 знак)",a:18.4,tol:0.1},
+    {q:"Если TBW = 600 ТБ, сколько процентов ресурса израсходовано? (1 знак)",a:3.1,tol:0.1},
+    {q:"Диск записал столько за 3120 часов. Сколько ГБ в сутки в среднем (считая круглосуточную работу; целое число)?",a:142,tol:2},
+    {q:"При таком темпе сколько ещё лет до TBW (600 ТБ)? (целое число)",a:11,tol:1},
+    {q:"SATA SSD: записано 181 400 ГБ, TBW 200 ТБ. Сколько процентов израсходовано? (целое число)",a:91,tol:1}
+  ],'a07-tbw','Расчёт ресурса (TBW)','Всё верно! За ресурс NVMe можно не волноваться; а SATA SSD израсходовал ~91% TBW — это согласуется с SSD Life Left 8%.');
   qset('a07-boss','.a07-bq','.a07-bchk','.a07-bfb',[
-    {q:"C: — NVMe, Good 97 %",o:["Продолжить наблюдение (с регулярным резервированием)","Darhol almashtirish","Kabelni almashtirish","Formatlash"],a:0},
-    {q:"D: SATA SSD, Caution 8 %",o:["Резервное копирование и планирование скорейшего замены","Продолжить просмотр","Kabelni almashtirish","chkdsk /r"],a:0},
-    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["Немедленное резервное копирование и замена","Kuzatish","Заменить только кабель","Defragmentatsiya"],a:0},
-    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["Замена кабеля и порта SATA, затем наблюдение за тем, что C7 не растет","Diskni almashtirish","Formatlash","Hech narsa"],a:0},
-    {q:"КАКУЮ работу вы бы предпочли бросить?",o:["Копировать важные данные с диска на другой диск","F: kabelini almashtirish","D: ni almashtirish","На всех дисках chkdsk / r"],a:0}
-  ],'a07-boss','Босс: принятие решений','To‘g‘ri reja: eng xavfli disk (E:) — birinchi; F: — arzon yechim (kabel); D: — rejali almashtirish; C: — kuzatish. Byudjet tejaldi, ma’lumotlar saqlandi.');
+    {q:"C: — NVMe, Good 97 %",o:["Продолжать наблюдение (с регулярными копиями)","Немедленно заменить","Заменить кабель","Форматирование"],a:0},
+    {q:"D: — SATA SSD, Caution 8 %",o:["Сделать копию и запланировать скорую замену","Продолжать наблюдение","Заменить кабель","chkdsk /r"],a:0},
+    {q:"E: — HDD 1TB, Caution (05 = 168, C5 = 8)",o:["Немедленно скопировать и заменить","Kuzatish","Заменить только кабель","Defragmentatsiya"],a:0},
+    {q:"F: — HDD 2TB, Good, C7 = 1543, SATA/300",o:["Заменить SATA-кабель и порт, затем следить, что C7 не растёт","Заменить диск","Форматирование","Ничего"],a:0},
+    {q:"С какой задачи вы НАЧНЁТЕ?",o:["Скопировать важные данные с диска E: на другой диск","Заменить кабель F:","Заменить D:","chkdsk /r на всех дисках"],a:0}
+  ],'a07-boss','Босс: принятие решений','Правильный план: самый опасный диск (E:) — первым; F: — дешёвое решение (кабель); D: — плановая замена; C: — наблюдение. Бюджет сэкономлен, данные сохранены.');
   /* ---------- Atribut tahlilchisi ---------- */
   var an=document.getElementById('a07-an');
   if(an){
     var at=an.querySelector('.a07-at'), rvI=an.querySelector('.a07-rv'), out=an.querySelector('.a07-out');
     function parse(s){ s=String(s).trim(); if(/^0x/i.test(s)) return parseInt(s,16); if(/^[0-9A-F]{12}$/i.test(s)||/[A-F]/i.test(s)) return parseInt(s,16); return parseInt(s.replace(/\s/g,''),10); }
-    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Qiymatni o‘qib bo‘lmadi.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
-      if(k==='05') t+= v===0?'хорошо: нет перенесенных секторов.':v<10?'Малочисленный перемещенный сектор наблюдение, резервные копии, замена по мере роста стоимости.':'разрушается диск с многочисленными секторами: резервная копия и замена.';
-      else if(k==='C5') t+= v===0?'yaxshi.':'Есть непрочитанные секторы риск потери данных: РАЗДЕЛЬНЫЙ резерв.';
-      else if(k==='C6') t+= v===0?'yaxshi.':'неисправленные секторы резерв и замена.';
-      else if(k==='C7') t+= v===0?'yaxshi.':'uzatish xatolari: SATA kabel/port/ulagichni almashtiring; keyin qiymat o‘smasligini kuzating (hisoblagich nolga qaytmaydi).';
-      else if(k==='09') t+= '≈ '+Math.round(v/24)+' kun yoki ≈ '+(v/8760).toFixed(1)+' Дисковый срыв - это не поломка.';
-      else if(k==='PU') t+= v<50?'resurs yetarli.':v<90?'планирование замены , затрачивающей большую часть ресурса.':'резервные копии и замены, когда ресурс исчерпан или почти исчерпан.';
-      else if(k==='ME') t+= v===0?'yaxshi.':'резервное копирование, проверка с помощью утилиты разработчика, замена.';
+    function go(){ var v=parse(rvI.value); if(isNaN(v)){ out.innerHTML=':ik-xato: Не удалось прочитать значение.'; return; } var k=at.value, t='<b>DEC: '+v.toLocaleString('ru-RU')+'</b> — ';
+      if(k==='05') t+= v===0?'хорошо: переназначенных секторов нет.':v<10?'мало переназначенных секторов — наблюдать, копировать, заменить, если значение растёт.':'много переназначенных секторов — диск разрушается: копия и замена.';
+      else if(k==='C5') t+= v===0?'yaxshi.':'есть непрочитанные секторы — риск потери данных: копия НЕМЕДЛЕННО.';
+      else if(k==='C6') t+= v===0?'yaxshi.':'неисправимые секторы — копия и замена.';
+      else if(k==='C7') t+= v===0?'yaxshi.':'ошибки передачи: замените SATA-кабель/порт/разъём; затем следите, чтобы значение не росло (счётчик не обнуляется).';
+      else if(k==='09') t+= '≈ '+Math.round(v/24)+' сут. или ≈ '+(v/8760).toFixed(1)+' г. непрерывной работы. «Возраст» диска сам по себе не неисправность.';
+      else if(k==='PU') t+= v<50?'ресурса достаточно.':v<90?'большая часть ресурса израсходована — планируйте замену.':'ресурс почти исчерпан или превышен — копия и замена.';
+      else if(k==='ME') t+= v===0?'yaxshi.':'есть ошибки целостности данных — копия, проверка утилитой производителя, замена.';
       out.innerHTML=t; }
     an.querySelector('.a07-go').addEventListener('click',go); go();
   }
@@ -995,11 +995,11 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"S.M.A.R.T. jadvalida xatolarning haqiqiy soni qaysi ustunda?","o":["Raw Values","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold нормализованные значения."},
-   {"q":"Какой атрибут указывает на проблему с кабелем?","o":["Счет ошибок CRC UltraDMA C7","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Uzatish xatolari."},
-   {"q":"NVMe: Percentage Used = 12%. CrystalDiskInfo Health foizi?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
-   {"q":"Первая работа с жестким диском в режиме Caution?","o":["Резервное копирование важных данных","chkdsk /r","Defragmentatsiya","Firmware yangilash"],"a":0,"e":"Информация - самая ценная вещь."},
-   {"q":"Меню для показа десятичных значений Raw?","o":["Function → Advanced Feature → Raw Values → 10 [DEC] (полное описание)","Edit → Copy","Theme","Disk"],"a":0,"e":"Standart — HEX."}]
+  [{"q":"В каком столбце таблицы S.M.A.R.T. настоящее число ошибок?","o":["Сырые значения (Raw Values)","Current","Worst","Threshold"],"a":0,"e":"Current/Worst/Threshold — нормализованные значения."},
+   {"q":"Какой атрибут указывает на проблему кабеля?","o":["C7 UltraDMA CRC Error Count","05 Reallocated Sectors","09 Power-On Hours","C5 Pending Sectors"],"a":0,"e":"Ошибки передачи."},
+   {"q":"NVMe: Percentage Used = 12%. Каков процент Health в CrystalDiskInfo?","o":["88 %","12 %","100 %","112 %"],"a":0,"e":"100 − 12 = 88."},
+   {"q":"Первое действие с HDD в состоянии Caution?","o":["Скопировать важные данные","chkdsk /r","Дефрагментация","Обновление firmware"],"a":0,"e":"Данные — самое ценное."},
+   {"q":"Меню для показа raw-значений в десятичном виде?","o":["Function → Advanced Feature → Raw Values → 10 [DEC]","Edit → Copy","Theme","Диск"],"a":0,"e":"По умолчанию — HEX."}]
   </script></div>
 </section>
 
@@ -1022,18 +1022,18 @@ PS C:\&gt; chkdsk D: /scan        # онлайн-проверка файлово
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы из программы дисциплины: <b>«Программа CrystalDiskInfo и диагностика состояния диска»</b> (2 часа). Проведите исследование по своему варианту: снимки CrystalDiskInfo, таблица атрибутов (DEC), расчёты и вывод.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Полная диагностика всех дисков на вашем компьютере (или ноутбуке): здоровье, таблица атрибутов, обзор и план резервного копирования.",
-   "HDD va SSD ning S.M.A.R.T. atributlari to‘plamlarini solishtiring: umumiy va farqli atributlar, ularning ma’nosi.",
-   "Журнал NVMe SMART/Health Information: каждое поле означает таблицу, в примере вашего собственного диска.",
-   "Ресурс SSD: найдите производитель TBW для вашего SSD-накопителя, вычислите объем записи и оставшийся срок службы.",
-   "UltraDMA CRC xatolari: sabablari, aniqlash va bartaraf etish; eksperiment g‘oyasi (kabelni almashtirib, qiymatni kuzatish).",
-   "CrystalDiskInfo va PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter) natijalarini solishtiring; farqlarni izohlang.",
-   "Найдите официальную диагностическую утилиту производителя диска и сравните ее с CrystalDiskInfo (возможности, тесты).",
-   "Краткий рейтинг и план приоритетности замены состояния 5 компьютерных дисков в компьютерном кабинете кафедры.",
-   "Настройки CrystalDiskInfo для оповещения: инструкция по настройке и в каких случаях она полезна",
-   "Tashqi USB disklar va S.M.A.R.T.: nega ba’zilari «Unknown»; o‘z tashqi diskingiz misolida tekshiruv.",
-   "HDD nosozliklari belgilari (tovushlar, sekinlik, xatolar) va S.M.A.R.T. atributlari o‘rtasidagi bog‘liqlik — jadval.",
-   "Прежде чем диск умрет: Проанализируйте , какие атрибуты больше всего предупреждают на основе одного из отчетов открытой статистики диска , таких как Backblaze (укажите источник)."]
+  ["Полная диагностика всех дисков вашего компьютера (или ноутбука): Health, таблица атрибутов, вывод и план копирования.",
+   "Сравните наборы атрибутов S.M.A.R.T. у HDD и SSD: общие и различные атрибуты и их смысл.",
+   "Журнал NVMe SMART/Health Information: смысл каждого поля, таблица на примере вашего диска.",
+   "Ресурс SSD: найдите TBW производителя для своего SSD, рассчитайте записанный объём и оставшийся срок.",
+   "Ошибки UltraDMA CRC: причины, выявление и устранение; идея эксперимента (заменить кабель и наблюдать значение).",
+   "Сравните результаты CrystalDiskInfo и PowerShell (Get-PhysicalDisk, Get-StorageReliabilityCounter); объясните различия.",
+   "Найдите официальную диагностическую утилиту производителя диска и сравните с CrystalDiskInfo (возможности, тесты).",
+   "Краткий рейтинг состояния дисков 5 компьютеров кабинета кафедры и план приоритетов замены.",
+   "Возможности оповещения (Alert) в CrystalDiskInfo: инструкция по настройке и когда полезно.",
+   "Внешние USB-диски и S.M.A.R.T.: почему у некоторых «Unknown»; проверка на своём внешнем диске.",
+   "Связь признаков неисправности HDD (звуки, медлительность, ошибки) с атрибутами S.M.A.R.T. — таблица.",
+   "Перед «смертью» диска: по одному из открытых статистических отчётов вроде Backblaze проанализируйте, какие атрибуты чаще предупреждают (укажите источник)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1254,7 +1254,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1266,7 +1266,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1377,7 +1377,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

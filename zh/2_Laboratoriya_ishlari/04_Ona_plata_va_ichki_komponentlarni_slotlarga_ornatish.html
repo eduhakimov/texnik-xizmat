@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html">
 </head>
 <body data-prog="ktx">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ktx", "title": "安装主板并将内部部件插入插槽", "lead": "上一个实验中我们认识了主板上的接口。现在要把它们<b>装满</b>：把主板装进机箱，将处理器、散热器、内存、M.2 SSD和扩展卡装入<b>正确的插槽</b>。在这里“插得进去”不等于“装对了”：x16外形的插槽可能只有x4，M.2插槽可能会禁用SATA端口。", "duration": "2 个学时（80 分钟）", "goals": ["借助铜柱和 I/O 挡板把主板正确装入机箱", "依据防呆标记安全安装 Intel LGA 和 AMD AM4/AM5 处理器", "正确涂抹硅脂、安装散热器，并把风扇接到 CPU_FAN", "把内存、M.2 SSD、显卡和PCIe x1扩展卡装入最合适的插槽", "根据 PCIe 代次和通道数计算带宽", "读懂主板说明书中的插槽与通道分配（lane sharing）表，并制定配置方案"], "plan": ["安装主板并将内部部件插入插槽"], "file": "04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "laboratoriya", "num": 4, "prog": "ktx", "title": "安装主板并将内部部件插入插槽", "lead": "上一个实验中我们认识了主板上的接口。现在要把它们<b>装满</b>：把主板装进机箱，将处理器、散热器、内存、M.2 SSD和扩展卡装入<b>正确的插槽</b>。在这里“插得进去”不等于“装对了”：x16外形的插槽可能只有x4，M.2插槽可能会禁用SATA端口。", "duration": "2课时（80分钟）", "goals": ["借助铜柱和 I/O 挡板把主板正确装入机箱", "依据防呆标记安全安装 Intel LGA 和 AMD AM4/AM5 处理器", "正确涂抹硅脂、安装散热器，并把风扇接到 CPU_FAN", "把内存、M.2 SSD、显卡和PCIe x1扩展卡装入最合适的插槽", "根据 PCIe 代次和通道数计算带宽", "读懂主板说明书中的插槽与通道分配（lane sharing）表，并制定配置方案"], "plan": ["安装主板并将内部部件插入插槽"], "file": "04_Ona_plata_va_ichki_komponentlarni_slotlarga_ornatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">⌁</span><span>计算机技术维护</span></a>
@@ -649,16 +649,16 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="10 个术语"><script type="application/json">
   [
-   {"t":"关键 （密钥，分槽）","d":"Ulagichdagi kesik yoki bo‘rtiq: komponentni faqat bitta to‘g‘ri holatda o‘rnatishga imkon beradi (RAM kesigi, M.2 kaliti, protsessor uchburchagi)."},
-   {"t":"在LGA和PGA","d":"在主板插座 （Intel LGA1700/LGA1851，AMD AM5） 中，LGA引脚.在处理器 （AMD AM4） 中，PGA引脚.这两种都禁止触摸引脚."},
-   {"t":"子和打印框","d":"在LGA插座上 ，有一个金属框架 （负载板） 固定处理器和一个杆."},
-   {"t":"PCIe线路 （通道）","d":"Ikki juft simdan iborat ketma-ket kanal. x1, x4, x8, x16 — liniyalar soni; ko‘p liniya — yuqori o‘tkazuvchanlik."},
-   {"t":"PCIe 代 （基因）","d":"每一代将线路的速度大约增加两倍：Gen3 ≈ 1 GB/s，Gen4 ≈ 2 GB/s，Gen5 ≈ 4 GB/s （在一条线上，一个方向）."},
-   {"t":"电力和机械宽度","d":"虽然插槽的形状是x16，但它可能只有4条线路在电上连接.板字：PCIEX16_2 （x4模式） ."},
-   {"t":"M.2 (M key, 2280)","d":"Kichik kengaytirish ulagichi. M kaliti — NVMe (PCIe x4) SSD lar; 2280 — 22 mm eni va 80 mm uzunligi."},
-   {"t":"分享车道","d":"多个插槽或端口使用芯片组的通道：当一个忙的时候，另一个会关闭或者减速."},
-   {"t":"Tirgak (standoff)","d":"这是一个螺旋，可以将母板从机身上抬起.但它应该在板上的孔后面."},
-   {"t":"I/O plastina","d":"后面板端口是有孔的金属盖子.它在母板之前从内部安装到外 （如果没有预先安装在板上）."}
+   {"t":"防呆键（key、notch）","d":"接口上的缺口或凸起：使部件只能以唯一正确的方向安装（内存缺口、M.2键位、处理器三角标记）。"},
+   {"t":"LGA与PGA","d":"LGA——针脚在主板插座上（Intel LGA1700/LGA1851、AMD AM5）。PGA——针脚在处理器上（AMD AM4）。两种都严禁触碰针脚。"},
+   {"t":"压杆与压框","d":"LGA插座中固定处理器的金属压框（load plate）及压紧它的压杆（lever）。"},
+   {"t":"PCIe通道（lane）","d":"由两对导线组成的串行通道。x1、x4、x8、x16表示通道数；通道越多，带宽越高。"},
+   {"t":"PCIe代次（Gen）","d":"每一代通道速度约翻倍：Gen3 ≈ 1 GB/s，Gen4 ≈ 2 GB/s，Gen5 ≈ 4 GB/s（单通道单向）。"},
+   {"t":"电气带宽与物理长度","d":"即使插槽外形是x16，电气上可能只接了4条通道。主板标注：“PCIEX16_2 (x4 mode)”。"},
+   {"t":"M.2 (M key, 2280)","d":"小型扩展接口。M键——NVMe（PCIe x4）固态硬盘；2280表示宽22 mm、长80 mm。"},
+   {"t":"通道共享（lane sharing）","d":"多个插槽或接口共用芯片组通道：占用一个时，另一个会关闭或降速。"},
+   {"t":"铜柱（standoff）","d":"将主板垫离机箱的螺柱。只能装在与主板孔位对应处。"},
+   {"t":"I/O 挡板","d":"后置接口的开孔金属挡板。在装主板前从机箱内侧装好（除非主板上已预装）。"}
   ]
   </script></div>
 </section>
@@ -718,10 +718,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">兼容规则</span><p>PCIe 设备各代向下兼容：Gen4 SSD 可以在 Gen3 插槽中工作——但<b>只能达到 Gen3 的速度</b>。链路速度总是由“较慢的一方”决定：代次如此，通道数也如此。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"您也可以将x1 Wi-Fi卡安装到x16形的插槽中.","a":true,"e":"小卡可以容纳在更大的槽里 ，并且可以工作 （卡只使用1条线）."},
-   {"s":"下面的x16槽总是以相同的速度运行.","a":false,"e":"在大多数板上 ，底部插槽连接到芯片组中 ，电力为x4 （或更小）."},
-   {"s":"需要点击一下才能将处理器安装在插座上.","a":false,"e":"Protsessor o‘z og‘irligi bilan tushadi; mahkamlashni richag va ramka bajaradi."},
-   {"s":"PCIe 4.0 SSD ni PCIe 3.0 M.2 slotiga qo‘ysa, u ishlaydi.","a":true,"e":"背向相容性是可以的，但是速度受限于3基因."}]
+  [{"s":"x1的Wi-Fi卡也可以插在x16外形的插槽上。","a":true,"e":"小卡可以插进大插槽并正常工作（只用1条通道）。"},
+   {"s":"下方x16外形插槽的速度总与上方插槽相同。","a":false,"e":"很多主板的下方插槽接芯片组，电气上为x4（或更低）。"},
+   {"s":"把处理器放进插座时需要稍微按压。","a":false,"e":"处理器靠自重落位；固定由压杆和压框完成。"},
+   {"s":"PCIe 4.0 SSD插到PCIe 3.0 M.2插槽上仍能工作。","a":true,"e":"向下兼容，只是速度限制在Gen3。"}]
   </script></div>
 </section>
 
@@ -800,10 +800,10 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="说出插槽选择带来的后果"><script type="application/json">
-  [{"t":"视频卡在底部插槽中","task":"<p>Talaba PCIe 4.0 x16 videokartani korpusda «qulayroq» bo‘lgani uchun pastki PCIEX16_2 ga qo‘ydi. Qo‘llanma: PCIEX16_2 — chipset, PCIe 3.0 x4.</p>","predict":{"q":"这张地图是如何工作的？","o":["PCIe 4.0 x16","PCIe 3.0 x4","Umuman ishlamaydi","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"Ulanish ikkala tomonning eng kichik imkoniyati bilan belgilanadi: avlod 3.0 (slot), liniyalar 4 (slot).","more":"CPU-Z → 主板 → 图形接口：当前链接宽度x4. 将卡移到更高的插槽."},
-   {"t":"SATA M.2 va «faqat NVMe» slot","task":"<p>Mijoz M.2 SATA SSD (B+M kalitli) sotib olgan. Plata qo‘llanmasida: «M.2_1 supports PCIe 4.0 x4 mode only».</p>","predict":{"q":"Nima bo‘ladi?","o":["运行在NVMe的速度","有物理容量，但磁盘未被识别","Plata kuyadi","在 SATA 速度下运行"],"a":1},"result":"Disk tanilmaydi","why":"带有 B+M 键的 SATA SSD 可以容纳 M 钥匙连接器，但这个插槽没有连接到 SATA 控制器.","more":"SATA M.2 uchun qo‘llanmada «SATA mode» ko‘rsatilgan slotni tanlang."},
-   {"t":"Ikkinchi M.2 va SATA portlar","task":"<p>Qo‘llanma: «M.2_2 SATA rejimida ishlatilganda SATA6G_2 o‘chadi». M.2_2 ga SATA M.2 SSD o‘rnatildi, SATA6G_2 da esa HDD bor edi.</p>","predict":{"q":"硬盘是什么情况？","o":["继续运行","在 BIOS 和 Windows 中消失","Tezlashadi","切换到只读模式"],"a":1},"result":"HDD «yo‘qoladi»","why":"端口和插槽共享一个SATA通道，只能同时使用其中一个.","more":"解决方案：将硬盘移动到另一个SATA端口，或将SSD作为NVMe安装在另一个插槽中."},
-   {"t":"一个RAM模块","task":"<p>这是一块16GB的磁盘.说明： 1 DIMM： A2.</p>","predict":{"q":"如果把模块放到A1上，会发生什么？","o":["永远不会运行","Ko‘pincha ishlaydi, lekin ishlab chiqaruvchi tavsiyasiga zid; ba’zi platalarda POST o‘tmasligi mumkin","存储量增加一倍","启动双模式"],"a":1},"result":"不推的插槽","why":"Signal yo‘llari (trassalari) eng uzoq slot (A2) uchun optimallashtirilgan; boshqa slot ishlashi kafolatlanmaydi.","more":"手册表始终是第一个来源."}]
+  [{"t":"显卡插在下方插槽","task":"<p>一名学生因为机箱里“更顺手”，把PCIe 4.0 x16显卡插到了下方的PCIEX16_2。手册：PCIEX16_2——芯片组，PCIe 3.0 x4。</p>","predict":{"q":"显卡工作在什么模式？","o":["PCIe 4.0 x16","PCIe 3.0 x4","完全无法工作","PCIe 4.0 x4"],"a":1},"result":"PCIe 3.0 x4 (≈ 3,9 GB/s)","why":"链路由两端中较弱的能力决定：代次3.0（插槽）、4条通道（插槽）。","more":"CPU-Z → Mainboard → Graphic Interface：Current Link Width x4。应把显卡移到上方插槽。"},
+   {"t":"SATA M.2与“仅NVMe”插槽","task":"<p>客户买了一块M.2 SATA固态硬盘（B+M键）。主板手册写着：“M.2_1 supports PCIe 4.0 x4 mode only”。</p>","predict":{"q":"会发生什么？","o":["能用，按NVMe速度运行","物理上能插，但识别不到硬盘","主板会烧毁","按SATA速度运行"],"a":1},"result":"无法识别磁盘","why":"B+M键的SATA SSD能插进M键插槽，但该插槽没有接SATA控制器。","more":"SATA M.2硬盘请选手册中标明“SATA mode”的插槽。"},
+   {"t":"第二块M.2与SATA接口","task":"<p>手册：“M.2_2以SATA模式使用时，SATA6G_2将关闭”。M.2_2装上了SATA M.2固态硬盘，而SATA6G_2上接着机械硬盘。</p>","predict":{"q":"机械硬盘会怎样？","o":["继续正常工作","在BIOS和Windows中消失","速度变快","变为只读模式"],"a":1},"result":"机械硬盘“消失”","why":"该接口与插槽共用一个SATA通道——同一时间只能用一个。","more":"解决办法：把机械硬盘换到其他SATA口，或改用NVMe SSD装在别的插槽。"},
+   {"t":"一条内存","task":"<p>4插槽主板上有一条16 GB内存。手册：“1 DIMM: A2”。</p>","predict":{"q":"把内存插到A1可能会怎样？","o":["永远无法工作","多数能用，但违背厂商建议；部分主板可能无法通过POST","内存容量翻倍","启用双通道模式"],"a":1},"result":"非推荐插槽","why":"信号走线针对最远的插槽（A2）优化；其他插槽不保证稳定。","more":"手册中的表格始终是首要依据。"}]
   </script></div>
 </section>
 
@@ -812,26 +812,26 @@ code{color:var(--accent)}
   <p class="lead-p">共 7 项任务：上面的模拟器和计算器也计分。</p>
   <h3>任务 1：Intel 处理器安装顺序</h3>
   <div class="w-order" data-title="安装到 LGA1700"><script type="application/json">
-  ["脱离网络，连接带","取出杆，打开框","将处理器垂直向下，通过对应三角形和切片","放下框架，然后将前部插入螺丝头","放下子并将其放在吊带上 （外出塑料盖）","放置热和对角固定","将库勒电缆连接到CPU_FAN"]
+  ["拔掉电源，戴上防静电手环","松开并抬起压杆，打开压框","对齐三角标记和缺口，将处理器垂直放下","放下压框，使前端卡到螺丝头下","压下压杆扣入挂钩（塑料保护盖弹出）","涂导热硅脂，按对角线顺序固定散热器","将散热器线缆接到CPU_FAN"]
   </script></div>
 
   <h3>任务 2：M.2 SSD 安装顺序</h3>
   <div class="w-order" data-title="M.2 NVMe SSD"><script type="application/json">
-  ["Qo‘llanmadan mos M.2 slotni (protsessorga ulangan, NVMe) aniqlash","取出槽式散热器并移除热塑片","将SSD插入连接器在~30°的角度","按下SSD并用螺栓或锁固定","重置散热器","在 BIOS 中检查新的磁盘视图"]
+  ["按手册确定合适的M.2插槽（直连处理器，NVMe）","取下插槽散热片，撕掉导热垫上的保护膜","将SSD以约30°角插入接口","压下SSD，用螺丝或卡扣固定","装回散热片","检查BIOS中是否识别到新硬盘"]
   </script></div>
 
   <h3>任务 3：部件 → 最合适的插槽</h3>
   <div class="w-match" data-title="请匹配"><script type="application/json">
-  [["Videokarta (PCIe 4.0 x16)","连接到一个PCIEX16_1 处理器"],["Tizim NVMe SSD (PCIe 4.0)","M.2_1 — protsessorga ulangan"],["Wi-Fi kartasi (x1)","PCIEX1"],["10 Gbit/s 网络卡 （x4）","PCIEX16_2 (x4 rejim)"],["2个RAM模块","A2 va B2"],["3,5″ HDD","SATA porti"]]
+  [["显卡（PCIe 4.0 x16）","PCIEX16_1——直连处理器"],["系统 NVMe SSD（PCIe 4.0）","M.2_1——连接到 CPU"],["Wi-Fi 网卡（x1）","PCIEX1"],["10 Gbit/s网卡（x4）","PCIEX16_2 (x4 rejim)"],["2条内存","A2 和 B2"],["3.5″ HDD","SATA 接口"]]
   </script></div>
 
   <h3>任务 4：情境题</h3>
   <div class="w-quiz" data-title="5 个情境"><script type="application/json">
-  [{"q":"在LGA插座中发现了一个曲的引脚. 合适的动作？","o":["Platani tok berib sinamaslik; lupa ostida, qo‘llanma va tajribali usta bilan ehtiyotkorlik bilan to‘g‘rilash yoki servisga berish","按下处理器并将回位","用热贴填充","E’tibor bermaslik"],"a":0,"e":"一个曲的引脚会导致短线或记忆通道失效. 施加武力只会使情况变得更糟."},
-   {"q":"库勒基膜已经被淘汰了.","o":["处理器很快就会被加热，而且还能保护","Kompyuter tezlashadi","什么都不会改变","Ventilyator ishlamaydi"],"a":0,"e":"板极大地降低了导热的性能."},
-   {"q":"没有RAM模块可以进入插槽.你首先检查的是什么？","o":["模块切割插槽的适应性和内存类型 （DDR4 / DDR5）","用更强的压力","Slotni kengaytirish","调整模块的位置"],"a":0,"e":"DDR4和DDR5的切片是不同的，它们不能进入对方的槽."},
-   {"q":"卡片被插入了槽，但是板没有转动.安全吗？","o":["卡片的重量使得插槽和卡片连接器曲，触摸断裂","没有任何风险","Karta tezlashadi","Monitor o‘chadi"],"a":0,"e":"子将卡片固定在机身上，从而减轻插槽的负载."},
-   {"q":"M.2 SSD tizim diski bo‘lsin. Qaysi slot afzal?","o":["Protsessorga ulangan M.2_1","Chipsetga ulangan pastki M.2","任何一个 SATA 端口","PCIe x1"],"a":0,"e":"处理器线路最小延迟和最大速度."}]
+  [{"q":"发现LGA插座中有一根针脚弯曲。正确做法是？","o":["不要通电测试主板；在放大镜下参照手册、由有经验的师傅小心校正，或送修","用力压处理器，把针脚“顶”回原位","用导热硅脂填满","置之不理"],"a":0,"e":"弯曲针脚会导致短路或内存通道失效。用力只会让情况更糟。"},
+   {"q":"散热器底座的保护膜没撕掉。结果会怎样？","o":["处理器迅速升温，触发过热保护","电脑变快","什么都不会改变","风扇不转"],"a":0,"e":"保护膜会严重阻碍导热。"},
+   {"q":"内存条插不进插槽。首先检查什么？","o":["内存缺口是否对准插槽凸起，以及内存类型（DDR4/DDR5）","用更大力气按压","把插槽扩宽","把内存条反着插"],"a":0,"e":"DDR4和DDR5缺口位置不同——无法插进对方的插槽。"},
+   {"q":"显卡插入插槽后没有拧紧挡板螺丝。有什么风险？","o":["显卡自重可能使插槽和金手指变形，导致接触不良","没有任何风险","显卡会变快","显示器关闭"],"a":0,"e":"螺丝把显卡固定在机箱上，减轻插槽负担。"},
+   {"q":"M.2 SSD要做系统盘。哪个插槽更好？","o":["直连处理器的 M.2_1","连接芯片组的下方 M.2","任意SATA接口","PCIe x1"],"a":0,"e":"处理器直连通道延迟最低、速度最满。"}]
   </script></div>
 
   <h3>任务 5：实物实验台安装</h3>
@@ -908,7 +908,7 @@ code{color:var(--accent)}
   function score(id,g,t,l){ try{ if(window.KG&&KG.setScore) KG.setScore(id,g,t,l); }catch(e){} }
   /* ---------- Slotlarga o‘rnatish simulyatori ---------- */
   var Z=[ // x,y,w,h — % (viewBox 400×420)
-    {k:'sock',n:'CPU soketi',t:'cpu',x:20,y:9,w:24,h:23},
+    {k:'sock',n:'CPU 插槽',t:'cpu',x:20,y:9,w:24,h:23},
     {k:'A1',n:'A1',t:'ram',x:52,y:7,w:4,h:36,v:1},{k:'A2',n:'A2',t:'ram',x:57.5,y:7,w:4,h:36,v:1},{k:'B1',n:'B1',t:'ram',x:63,y:7,w:4,h:36,v:1},{k:'B2',n:'B2',t:'ram',x:68.5,y:7,w:4,h:36,v:1},
     {k:'m21',n:'M.2_1 (CPU, 4.0 x4)',t:'m2',x:18,y:36,w:44,h:5},
     {k:'x161',n:'PCIEX16_1 (CPU, 4.0 x16)',t:'pcie',x:12,y:45,w:62,h:5.5},
@@ -918,40 +918,40 @@ code{color:var(--accent)}
     {k:'sata',n:'SATA 1–4',t:'sata',x:78,y:62,w:17,h:16}
   ];
   var IT=[
-    {k:'cpu',n:'Protsessor (LGA1700)',c:'#9CA3AF',t:'cpu'},
-    {k:'paste',n:'Termopasta',c:'#E5E7EB',t:'paste'},
-    {k:'cool',n:'Kuler',c:'#64748B',t:'cool'},
+    {k:'cpu',n:'处理器（LGA1700）',c:'#9CA3AF',t:'cpu'},
+    {k:'paste',n:'导热硅脂',c:'#E5E7EB',t:'paste'},
+    {k:'cool',n:'散热器',c:'#64748B',t:'cool'},
     {k:'r1',n:'RAM 16 GB (1)',c:'#60A5FA',t:'ram'},
     {k:'r2',n:'RAM 16 GB (2)',c:'#60A5FA',t:'ram'},
-    {k:'nvme',n:'NVMe SSD Gen4 （系统） 没有',c:'#A78BFA',t:'m2'},
-    {k:'gpu',n:'Videokarta (4.0 x16)',c:'#7C3AED',t:'pcie'},
-    {k:'wifi',n:'Wi-Fi kartasi (x1)',c:'#22C55E',t:'pcie1'},
-    {k:'sata',n:'简单的硬盘 （HDD）',c:'#FACC15',t:'sata'}
+    {k:'nvme',n:'NVMe SSD Gen4（系统盘）',c:'#A78BFA',t:'m2'},
+    {k:'gpu',n:'显卡（4.0 x16）',c:'#7C3AED',t:'pcie'},
+    {k:'wifi',n:'Wi-Fi 网卡（x1）',c:'#22C55E',t:'pcie1'},
+    {k:'sata',n:'SATA数据线（机械硬盘）',c:'#FACC15',t:'sata'}
   ];
   var dd=document.getElementById('a04-dd');
   if(dd){
     var tray=dd.querySelector('.a04-tray'), zw=dd.querySelector('.a04-zones'), log=dd.querySelector('.a04-log'), fb=dd.querySelector('.a04-fb'), sel=null, pos={}, zEl={}, iEl={}, ord={}, cnt=0;
-    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' 然后把它从插槽里拿出来，放回盒子.'); } }); });
+    Z.forEach(function(z){ var d=el('div','a04-z'+(z.v?' v':''),z.n); d.style.left=z.x+'%'; d.style.top=z.y+'%'; d.style.width=z.w+'%'; d.style.height=z.h+'%'; d.dataset.k=z.k; zw.appendChild(d); zEl[z.k]=d; d.addEventListener('click',function(){ if(sel){ place(sel,z.k); return; } var o=occupied(z.k); if(o.length){ o.sort(function(a,b){return ord[b]-ord[a];}); var ik=o[0]; delete pos[ik]; iEl[ik].style.display=''; refresh(); fb.className='fb a04-fb'; say(':ik-takror: '+IT.filter(function(x){return x.k===ik;})[0].n+' 已从插槽取下并放回盒中。'); } }); });
     function say(h,c){ log.innerHTML=h; }
     function zoneOf(k){ return Z.filter(function(z){return z.k===k;})[0]; }
     function occupied(zk){ return Object.keys(pos).filter(function(i){return pos[i]===zk;}); }
     function place(ik,zk){
       var it=IT.filter(function(x){return x.k===ik;})[0], z=zoneOf(zk);
       if(it.t==='paste'||it.t==='cool'){
-        if(zk!=='sock'){ say(':ik-xato: '+it.n+' 它们只能放在处理器上.'); return; }
-        if(pos.cpu!=='sock'){ say(':ik-xato: Avval protsessorni soketga o‘rnating.'); return; }
-        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: Kulerdan oldin termopasta kerak (yoki kuler asosida oldindan surtilgan pasta bo‘lsa — u ham «pasta» qadami hisoblanadi).'); return; }
-        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: Kuler allaqachon o‘rnatilgan.'); return; }
+        if(zk!=='sock'){ say(':ik-xato: '+it.n+' 只能放在处理器上方（插座处）。'); return; }
+        if(pos.cpu!=='sock'){ say(':ik-xato: 请先把处理器装入插座。'); return; }
+        if(it.t==='cool'&&pos.paste!=='sock'){ say(':ik-xato: 装散热器前需要导热硅脂（如果散热器底座已预涂硅脂，也算完成“硅脂”步骤）。'); return; }
+        if(it.t==='paste'&&pos.cool==='sock'){ say(':ik-xato: 散热器已经安装好了。'); return; }
       } else {
-        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'只有 DIMM 插槽可以使用 RAM （截面和长度不同）.',m2:'M.2 SSD faqat M.2 ulagichiga o‘rnatiladi.',pcie:'显卡只能容纳PCIe x16格式的插槽.',pcie1:'现在将Wi-Fi卡插入PCIe槽.',cpu:'处理器只在插座上.',sata:'一个SATA电缆只能连接到一个SATA端口.'}; say(':ik-xato: Mos emas. '+why[it.t]); return; }
-        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' band.'); return; }
-        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1 videokarta ostida qoldi — avval kartani olib (PCIEX16_1 ni bosing — karta qutiga qaytadi), keyin SSD ni o‘rnating. (Real hayotda ham shunday: M.2 ni kartadan oldin o‘rnatish qulay.)'); return; }
-        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: Soket kuler bilan yopilgan.'); return; }
+        if(it.t!==z.t&&!(it.t==='pcie1'&&z.t==='pcie')){ var why={ram:'内存只能插DIMM插槽（缺口和长度都不同）。',m2:'M.2固态硬盘只能装在M.2接口上。',pcie:'显卡只能插在PCIe x16外形的插槽上。',pcie1:'Wi-Fi卡安装在PCIe插槽上。',cpu:'处理器只能装在插座上。',sata:'SATA线只能接SATA接口。'}; say(':ik-xato: 不匹配。 '+why[it.t]); return; }
+        if(occupied(zk).length&&zk!=='sata'){ say(':ik-xato: '+z.n+' 已占用。'); return; }
+        if(zk==='m21'&&pos.gpu==='x161'){ say(':ik-xato: M.2_1被显卡挡住了——先取下显卡（点击PCIEX16_1，显卡回到盒中），再装SSD。（实际装机也一样：先装M.2再装显卡更方便。）'); return; }
+        if(zk==='sock'&&pos.cool==='sock'){ say(':ik-xato: 插座已被散热器盖住。'); return; }
       }
       pos[ik]=zk; ord[ik]=++cnt; var b=iEl[ik]; b.style.display='none'; if(sel===ik){ sel=null; }
       refresh(); say(':ik-ok: '+it.n+' → '+z.n);
     }
-    function refresh(){ Z.forEach(function(z){ var o=occupied(z.k); zEl[z.k].classList.toggle('full',o.length>0); zEl[z.k].classList.remove('ide','mid','bad'); zEl[z.k].textContent=o.length?o.map(function(i){return IT.filter(function(x){return x.k===i;})[0].n.split(' (')[0];}).join(' + '):z.n; }); }
+    function refresh(){ Z.forEach(function(z){ var o=occupied(z.k); zEl[z.k].classList.toggle('full',o.length>0); zEl[z.k].classList.remove('ide','mid','bad'); zEl[z.k].textContent=o.length?o.map(function(i){return IT.filter(function(x){return x.k===i;})[0].n.split(/ \(|（/)[0];}).join(' + '):z.n; }); }
     function unsel(){ [].forEach.call(tray.children,function(x){x.classList.remove('sel');}); }
     IT.forEach(function(it){
       var b=el('div','a04-it','<i style="background:'+it.c+'"></i>'+it.n); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); iEl[it.k]=b; tray.appendChild(b);
@@ -960,27 +960,27 @@ code{color:var(--accent)}
         if(drag){ e.preventDefault(); ghost.style.left=(e.clientX+8)+'px'; ghost.style.top=(e.clientY+8)+'px'; var t=document.elementFromPoint(e.clientX,e.clientY); var z=t&&t.closest?t.closest('.a04-z'):null; if(hov&&hov!==z) hov.classList.remove('hov'); if(z) z.classList.add('hov'); hov=z; } }
       function up(e){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn);
         if(drag){ if(ghost) ghost.remove(); ghost=null; if(hov){ hov.classList.remove('hov'); place(it.k,hov.dataset.k); } hov=null; drag=false; }
-        else { unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } }
+        else { unsel(); sel=it.k; b.classList.add('sel'); say('已选择：<b>'+it.n+'</b>。现在请点击插槽。'); } }
       function cn(){ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); document.removeEventListener('pointercancel',cn); if(ghost) ghost.remove(); ghost=null; drag=false; if(hov) hov.classList.remove('hov'); hov=null; }
       b.addEventListener('pointerdown',function(e){ if(e.button>0) return; sx=e.clientX; sy=e.clientY; drag=false; document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',cn); });
-      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('Tanlandi: <b>'+it.n+'</b>. Endi slotni bosing.'); } });
+      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); unsel(); sel=it.k; b.classList.add('sel'); say('已选择：<b>'+it.n+'</b>。现在请点击插槽。'); } });
     });
     dd.querySelector('.a04-rst').addEventListener('click',function(){ pos={}; sel=null; IT.forEach(function(it){ iEl[it.k].style.display=''; }); unsel(); refresh(); fb.className='fb a04-fb'; say('选择或拖动部件。'); });
     dd.querySelector('.a04-chk').addEventListener('click',function(){
-      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb 显示号'; fb.innerHTML='Avval barcha '+IT.length+' 配置每个组件 （剩下的： '+(IT.length-Object.keys(pos).length)+').'; return; }
+      if(Object.keys(pos).length<IT.length){ fb.className='fb a04-fb show no'; fb.innerHTML='请先把所有 '+IT.length+' 个部件待安装（剩余： '+(IT.length-Object.keys(pos).length)+').'; return; }
       var g=0, m=[];
       function mark(zk,c){ zEl[zk].classList.add(c); }
       // RAM
       var rs=[pos.r1,pos.r2].sort().join(',');
-      if(rs==='A2,B2'){ g+=2; m.push('✓ RAM：A2 + B2 手册推，双模式.'); mark('A2','ide'); mark('B2','ide'); }
-      else if(rs==='A1,B1'){ g+=1; m.push('~ RAM: A1 + B1 — Dual rejim bo‘ladi, lekin qo‘llanma ikki modul uchun A2/B2 ni tavsiya qiladi.'); mark('A1','mid'); mark('B1','mid'); }
-      else { m.push('✗ RAM: '+rs+' 两个模块在一个频道上 （A1+A2或B1+B2）：单模式. 正确的是 A2 + B2.'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
-      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe: M.2_1 — protsessorga ulangan, PCIe 4.0 x4.'); mark('m21','ide'); } else { m.push('~ NVMe: M.2_2 — ishlaydi, lekin chipset orqali va PCIe 3.0 x4: Gen4 SSD tezligining yarmi. Tizim diski uchun M.2_1.'); mark('m22','mid'); }
-      if(pos.gpu==='x161'){ g++; m.push('✓ Videokarta: PCIEX16_1 — to‘liq x16, PCIe 4.0.'); mark('x161','ide'); } else { m.push('✗ Videokarta: PCIEX16_2 — faqat 3.0 x4 rejim, unumdorlik sezilarli pasayadi.'); mark('x162','bad'); }
-      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi：PCIEX1_1 适用于x1卡，而x4的插槽是空的.'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi: PCIEX16_2 — ishlaydi, lekin x4 slotni band qiladi; PCIEX1_1 bo‘sh turibdi.'); mark('x162','mid'); } else { m.push('Wi-Fi： PCIEX16_1  在电子卡插槽中.'); mark('x161','bad'); }
-      g+=3; m.push('✓ Protsessor, termopasta va kuler to‘g‘ri tartibda o‘rnatildi; SATA kabel SATA portda.'); mark('sock','ide'); mark('sata','ide');
+      if(rs==='A2,B2'){ g+=2; m.push('✓ 内存：A2 + B2——符合手册推荐，双通道。'); mark('A2','ide'); mark('B2','ide'); }
+      else if(rs==='A1,B1'){ g+=1; m.push('~ 内存：A1 + B1——能组双通道，但手册建议两条内存插A2/B2。'); mark('A1','mid'); mark('B1','mid'); }
+      else { m.push('✗ 内存： '+rs+' ——两条内存在同一通道（A1+A2或B1+B2）：单通道。正确做法是A2 + B2。'); [pos.r1,pos.r2].forEach(function(z){mark(z,'bad');}); }
+      if(pos.nvme==='m21'){ g++; m.push('✓ NVMe：M.2_1——连接到 CPU，PCIe 4.0 x4。'); mark('m21','ide'); } else { m.push('~ NVMe：M.2_2——能用，但经芯片组、PCIe 3.0 x4：只有Gen4 SSD速度的一半。系统盘应装在M.2_1。'); mark('m22','mid'); }
+      if(pos.gpu==='x161'){ g++; m.push('✓ 显卡：PCIEX16_1——完整x16，PCIe 4.0。'); mark('x161','ide'); } else { m.push('✗ 显卡：PCIEX16_2——仅3.0 x4模式，性能明显下降。'); mark('x162','bad'); }
+      if(pos.wifi==='x11'){ g++; m.push('✓ Wi-Fi：PCIEX1_1——最适合x1卡，x4插槽保持空闲。'); mark('x11','ide'); } else if(pos.wifi==='x162'){ m.push('~ Wi-Fi：PCIEX16_2——能用，但占掉了x4插槽，而PCIEX1_1空着。'); mark('x162','mid'); } else { m.push('✗ Wi-Fi：PCIEX16_1——占用了显卡插槽。'); mark('x161','bad'); }
+      g+=3; m.push('✓ 处理器、硅脂和散热器安装顺序正确；SATA线接在SATA口。'); mark('sock','ide'); mark('sata','ide');
       var T=8; fb.className='fb a04-fb show '+(g===T?'ok':'no');
-      fb.innerHTML=(g===T?':ik-kubok: Ideal konfiguratsiya! ':'<b>Natija: '+g+' / '+T+'</b><br>')+m.join('<br>');
+      fb.innerHTML=(g===T?':ik-kubok: 理想配置！ ':'<b>结果： '+g+' / '+T+'</b><br>')+m.join('<br>');
       score('a04-dd',g,T,'插槽安装模拟器');
     });
     refresh();
@@ -990,24 +990,24 @@ code{color:var(--accent)}
   var pc=document.getElementById('a04-pc');
   if(pc){
     var gs=pc.querySelector('.a04-g'), ls=pc.querySelector('.a04-l'), out=pc.querySelector('.a04-out');
-    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' 千兆英里/秒 （单向）'; }
+    function calc(){ var v=RATE[gs.value]*parseInt(ls.value,10); out.textContent='≈ '+(v<10?v.toFixed(2):v.toFixed(1))+' GB/s（单向）'; }
     gs.addEventListener('change',calc); ls.addEventListener('change',calc); calc();
     var Q=[
-      {q:"PCIe 4.0 x4 NVMe SSD — nazariy maksimum (GB/s, 1 xona aniqlikda)?",a:7.9,tol:0.25},
+      {q:"PCIe 4.0 x4 NVMe SSD——理论最大值是多少（GB/s，保留 1 位小数）？",a:7.9,tol:0.25},
       {q:"Shu SSD PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 4.0 x16 videokarta PCIe 3.0 x4 slotda. Maksimum (GB/s)?",a:3.9,tol:0.2},
-      {q:"PCIe 5.0 x16 slot — maksimum (GB/s, butun son)?",a:63,tol:1.5},
+      {q:"PCIe 4.0 x16 显卡插在 PCIe 3.0 x4 插槽上。最大值（GB/s）？",a:3.9,tol:0.2},
+      {q:"PCIe 5.0 x16 插槽——最大值（GB/s，整数）？",a:63,tol:1.5},
       {q:"PCIe 4.0 x8 da ishlovchi karta 4.0 x16 slotda. Maksimum (GB/s)?",a:15.8,tol:0.4}
     ];
     var qb=pc.querySelector('.a04-qs'), pfb=pc.querySelector('.a04-pfb'), rows=[];
     Q.forEach(function(d,i){ var r=el('div','a04-q'); r.appendChild(el('div','','<b>'+(i+1)+'.</b> '+d.q)); var inp=el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='GB/s'; inp.setAttribute('aria-label',d.q); r.appendChild(inp); qb.appendChild(r); rows.push([r,inp,d]); });
     pc.querySelector('.a04-pchk').addEventListener('click',function(){ var g=0; rows.forEach(function(x){ var v=parseFloat(String(x[1].value).replace(',','.')); var ok=!isNaN(v)&&Math.abs(v-x[2].a)<=x[2].tol; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: Barchasi to‘g‘ri! Qoida: ulanish = min(avlodlar) × min(liniyalar).':':ik-xato: To‘g‘ri: '+g+' / '+Q.length+'. Eslatma: ikki tomonning kichik avlodi va kichik liniyalar soni olinadi; Gen3 ≈ 0,985, Gen4 ≈ 1,97, Gen5 ≈ 3,94 GB/s bir liniyaga.';
-      score('a04-pc',g,Q.length,'PCIe o‘tkazuvchanligi'); });
+      pfb.className='fb a04-pfb show '+(g===Q.length?'ok':'no'); pfb.innerHTML=g===Q.length?':ik-ok: 全部正确！规则：链路 = min(代次) × min(通道数)。':':ik-xato: 正确答案： '+g+' / '+Q.length+'。提示：取两端较低的代次和较少的通道数；单通道Gen3 ≈ 0.985、Gen4 ≈ 1.97、Gen5 ≈ 3.94 GB/s。';
+      score('a04-pc',g,Q.length,'PCIe带宽'); });
   }
   /* ---------- Boss ---------- */
-  var OPT=["— slot —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
-  var DV=[["Videokarta (PCIe 4.0 x16)",["PCIEX16_1"]],["视频录制卡 （PCIe x4）",["PCIEX16_2"]],["Wi-Fi kartasi (x1)",["PCIEX1_1"]],["Tizim NVMe SSD (PCIe 4.0)",["M.2_1"]],["Loyihalar uchun ikkinchi NVMe SSD (PCIe 3.0)",["M.2_2"]],["档案硬盘1 （SATA）",["SATA6G_1","SATA6G_3"]],["档案硬盘二号 （SATA）",["SATA6G_1","SATA6G_3"]]];
+  var OPT=["— 插槽 —","M.2_1","M.2_2","M.2_3","PCIEX16_1","PCIEX16_2","PCIEX1_1","SATA6G_1","SATA6G_3"];
+  var DV=[["显卡（PCIe 4.0 x16）",["PCIEX16_1"]],["视频采集卡（PCIe x4）",["PCIEX16_2"]],["Wi-Fi 网卡（x1）",["PCIEX1_1"]],["系统 NVMe SSD（PCIe 4.0）",["M.2_1"]],["项目用第二块NVMe SSD（PCIe 3.0）",["M.2_2"]],["归档机械硬盘1号（SATA）",["SATA6G_1","SATA6G_3"]],["归档机械硬盘2号（SATA）",["SATA6G_1","SATA6G_3"]]];
   var bw=document.getElementById('a04-boss');
   if(bw){
     var bl=bw.querySelector('.a04-bl'), bfb=bw.querySelector('.a04-bfb'), R=[];
@@ -1016,13 +1016,13 @@ code{color:var(--accent)}
       var v=R.map(function(x){return x[1].value;}), g=0, msg=[], cnt={};
       v.forEach(function(s){ if(s!==OPT[0]) cnt[s]=(cnt[s]||0)+1; });
       R.forEach(function(x,i){ var s=v[i], ok=x[2][1].indexOf(s)>=0&&cnt[s]===1; x[0].classList.toggle('ok',ok); x[0].classList.toggle('no',!ok); if(ok) g++; });
-      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ M.2_3 band bo‘lsa PCIEX16_2 o‘chadi — video yozish kartasi ishlamaydi. Ikkinchi SSD — M.2_2 (NVMe rejimida SATA portlarga ta’sir qilmaydi).');
-      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' 已经选择了多个设备.'); });
-      if(v[0]!=='PCIEX16_1') msg.push('视频卡只在PCIEX16_1上运行完全x16.');
-      if(v[3]!=='M.2_1') msg.push('✗ Tizim diski (Gen4) — protsessorga ulangan M.2_1 da.');
+      if(v.indexOf('M.2_3')>=0&&v.indexOf('PCIEX16_2')>=0) msg.push('✗ M.2_3被占用时PCIEX16_2会关闭——采集卡将无法工作。第二块SSD应装M.2_2（NVMe模式下不影响SATA口）。');
+      Object.keys(cnt).forEach(function(s){ if(cnt[s]>1) msg.push('✗ '+s+' 上选了多个设备。'); });
+      if(v[0]!=='PCIEX16_1') msg.push('✗ 显卡只有在PCIEX16_1上才能以完整x16运行。');
+      if(v[3]!=='M.2_1') msg.push('✗ 系统盘（Gen4）应装在连接 CPU 的 M.2_1 上。');
       bfb.className='fb a04-bfb show '+(g===DV.length?'ok':'no');
-      bfb.innerHTML=(g===DV.length?':ik-kubok: Reja mukammal: barcha qurilmalar bir vaqtda, eng yuqori tezlikda ishlaydi. HDD lar SATA6G_1 va 3 da — SATA6G_2 M.2_2 bilan umumiy, uni ehtiyot uchun bo‘sh qoldirdingiz.':':ik-xato: To‘g‘ri: '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'重新阅读线路共享的注释.'));
-      score('a04-boss',g,DV.length,'主人： 配置计划');
+      bfb.innerHTML=(g===DV.length?':ik-kubok: 方案完美：所有设备可同时以最高速度运行。机械硬盘接在SATA6G_1和3——SATA6G_2与M.2_2共享，你稳妥地让它空着。':':ik-xato: 正确答案： '+g+' / '+DV.length+'.<br>'+(msg.join('<br>')||'请重新阅读通道共享说明。'));
+      score('a04-boss',g,DV.length,'终极挑战：配置规划');
     });
   }
 })();
@@ -1032,11 +1032,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如何将处理器直接导入插座？","o":["角三角形和切线","读取处理器的记录","Rangiga","Og‘irligiga"],"a":0,"e":"三角形和切口是机械钥匙."},
-   {"q":"什么是最好的电子卡插槽？","o":["连接到处理器的 PCIEX16_1","连接到芯片组的 PCIEX16_2","PCIEX1","M.2_2"],"a":0,"e":"这是一个完整的x16系和最高代."},
-   {"q":"PCIe 4.0 SSD PCIe 3.0 slotda qanday ishlaydi?","o":["PCIe 3.0 tezligida","Ishlamaydi","PCIe 4.0 tezligida","PCIe 5.0 tezligida"],"a":0,"e":"逆向适应性：一个较慢的方向速度."},
-   {"q":"M.2 radiatoridagi termoprokladka bilan nima qilinadi?","o":["删除保护膜","永久删除","在上面涂上热带","Hech narsa"],"a":0,"e":"如果有板， SSD 的热量就不会流向散热器."},
-   {"q":"Qo‘llanmada «M.2_2 SATA rejimida SATA6G_2 o‘chadi» deyilgan. Bu qanday hodisa?","o":["分享车道","Nosozlik","Overklok","Dual Channel"],"a":0,"e":"芯片组的资源将被分配到各个插槽之间."}]
+  [{"q":"把处理器放进插座时靠什么确定方向？","o":["角上的三角标记和缺口","处理器上的文字是否正向","颜色","看重量"],"a":0,"e":"三角标记和缺口是机械防呆设计。"},
+   {"q":"显卡最合适的插槽是？","o":["直连处理器的PCIEX16_1","接芯片组的PCIEX16_2","PCIEX1","M.2_2"],"a":0,"e":"完整的x16通道和最高代次。"},
+   {"q":"PCIe 4.0 SSD 插在 PCIe 3.0 插槽上会怎样工作？","o":["以 PCIe 3.0 速度","无法运行","以 PCIe 4.0 速度","以 PCIe 5.0 速度"],"a":0,"e":"向下兼容：以较慢一方的速度运行。"},
+   {"q":"M.2散热片上的导热垫要怎么处理？","o":["撕掉保护膜","整块取掉","在上面涂导热硅脂","什么都没有"],"a":0,"e":"保护膜不撕，热量就无法从SSD传到散热片。"},
+   {"q":"手册写着“M.2_2为SATA模式时SATA6G_2关闭”。这是什么现象？","o":["通道共享（lane sharing）","故障","超频","Dual Channel"],"a":0,"e":"芯片组资源在各插槽间共享。"}]
   </script></div>
 </section>
 
@@ -1059,18 +1059,18 @@ code{color:var(--accent)}
   <h2>自主学习</h2>
   <p>课程大纲中的自主学习题目：<b>“PCI Express 接口及其各代版本”</b>（4 学时）。按照你的题号准备 3–4 页分析报告、计算过程，以及基于自己（或所选）主板说明书的实践部分。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["PCIe 1.0 dan 5.0 gacha (va keyingi avlodlar): liniya tezligi, kodlash usuli, o‘tkazuvchanlik jadvali va xulosa.",
-   "如何在处理器和芯片组之间分配PCIe线条：以一个现代Intel和一个AMD平台为例的图形.",
-   "Mexanik va elektr kenglik: x1, x4, x8, x16 slotlar; ochiq uchli (open-ended) slotlar va riser kabellar.",
-   "PCIe 代码和线路数量对显卡性能的影响：基于源的分析 （请提供确切数字与来源）.",
-   "NVMe SSD va PCIe: M.2, U.2 va PCIe kartali SSD lar; tanlash mezonlari.",
-   "路线共享：您选择的主机应用程序的所有限制表和最有效的配置建议.",
-   "PCIe分叉：将一个x16插槽分割为x4/x4/x4/x4，支持和BIOS设置.",
-   "通过PCIe接入的外部设备： Thunderbolt和USB4上的PCIe道，外置显卡盒.",
-   "服务器主板上的PCIe：多处理器系统，多线路，它们的维护特点.",
-   "安装和更换PCIe卡的安全性：ESD，电源线 （6/8引脚，12VHPWR），硬盘卡支.",
-   "在BIOS/UEFI中的PCIe设置：手动选择插槽代，ASPM，Above 4G解码和Resizable BAR （按以及需要时）.",
-   "PCIe nosozliklari diagnostikasi: karta tanilmaydi, link width past, beqaror ishlash; tekshirish algoritmi va vositalar (CPU-Z, Device Manager, GPU-Z)."]
+  ["从PCIe 1.0到5.0（及后续代次）：单通道速率、编码方式、带宽表和结论。",
+   "PCIe通道如何在处理器与芯片组之间分配：以一个现代Intel和一个AMD平台为例画图。",
+   "物理长度与电气带宽：x1、x4、x8、x16插槽；开口式（open-ended）插槽和延长线。",
+   "PCIe代次和通道数对显卡性能的影响：基于资料的分析（引用具体数字并注明来源）。",
+   "NVMe SSD与PCIe：M.2、U.2和PCIe插卡式固态硬盘；选型标准。",
+   "通道共享：列出所选主板手册中的全部限制，并提出最高效的配置方案。",
+   "PCIe拆分：把一个x16插槽分为x4/x4/x4/x4、应用场景及BIOS设置。",
+   "通过PCIe连接外部设备：Thunderbolt和USB4中的PCIe隧道、外置显卡坞。",
+   "服务器主板上的PCIe：多处理器系统、大量通道及其维护特点。",
+   "安装和更换PCIe卡的安全事项：ESD、供电线（6/8针、12VHPWR）、重型显卡支撑。",
+   "BIOS/UEFI中的PCIe设置：手动选择插槽代次、ASPM、Above 4G Decoding和Resizable BAR（概念及适用场景）。",
+   "PCIe故障诊断：识别不到扩展卡、link width偏低、运行不稳定；检查流程和工具（CPU-Z、设备管理器、GPU-Z）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1268,7 +1268,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1282,7 +1282,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1291,7 +1291,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1303,7 +1303,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

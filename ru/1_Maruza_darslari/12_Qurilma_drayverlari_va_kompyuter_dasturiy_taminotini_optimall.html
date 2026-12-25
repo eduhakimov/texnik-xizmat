@@ -652,12 +652,12 @@ code{color:var(--accent)}
   [
    {"t":"Драйвер устройства (device driver)","d":"Программный модуль, «переводящий» команды между ОС и конкретным устройством."},
    {"t":"Plug and Play (PnP)","d":"Механизм, при котором ОС при подключении устройства автоматически обнаруживает его, находит и устанавливает подходящий драйвер."},
-   {"t":"Hardware ID","d":"Qurilmaning identifikatori, masalan <code>PCI\\VEN_8086&amp;DEV_…</code>: VEN — ishlab chiqaruvchi, DEV — qurilma kodi. Drayver aynan shu bo‘yicha tanlanadi."},
-   {"t":"INF fayl","d":"«Инструкция» драйверного пакета: указывает, для каких устройств он предназначен и какие файлы куда копируются."},
+   {"t":"ИД оборудования (Hardware ID)","d":"Идентификатор устройства, например <code>PCI\\VEN_8086&amp;DEV_…</code>: VEN — производитель, DEV — код устройства. Именно по нему подбирают драйвер."},
+   {"t":"Файл INF","d":"«Инструкция» драйверного пакета: указывает, для каких устройств он предназначен и какие файлы куда копируются."},
    {"t":"Цифровая подпись (digital signature)","d":"Подпись, подтверждающая, от кого пришёл драйвер и что он не изменён. 64-битная Windows, как правило, не загружает неподписанные драйверы ядра."},
-   {"t":"Device Manager","d":"Qurilmalar dispetcheri (devmgmt.msc): qurilmalar ro‘yxati, holati, xato kodlari va drayver amallari."},
-   {"t":"Avtoyuklanish (startup)","d":"Список программ, которые автоматически запускаются при загрузке системы или входе пользователя."},
-   {"t":"Xizmat (service)","d":"Программа, работающая в фоне без пользовательского окна: обновления, очередь печати, сеть."},
+   {"t":"Диспетчер устройств (Device Manager)","d":"Диспетчер устройств (devmgmt.msc): список устройств, их состояние, коды ошибок и действия с драйверами."},
+   {"t":"Автозагрузка (startup)","d":"Список программ, которые автоматически запускаются при загрузке системы или входе пользователя."},
+   {"t":"Служба (service)","d":"Программа, работающая в фоне без пользовательского окна: обновления, очередь печати, сеть."},
    {"t":"Узкое место (bottleneck)","d":"Самый медленный ресурс, ограничивающий скорость всей системы: загруженный процессор, переполненная RAM или диск, занятый на 100%."},
    {"t":"Чистая загрузка (clean boot)","d":"Запуск Windows только со службами Microsoft и минимальной автозагрузкой — чтобы найти программу, вызвавшую проблему."}
   ]
@@ -713,7 +713,7 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Быстрая проверка: тема 12.1"><script type="application/json">
   [{"s":"Большинство аппаратных драйверов работают в режиме ядра, поэтому неисправный драйвер может привести к синему экрану.","a":true,"e":"Код в режиме ядра может обращаться к памяти всей системы — ошибка в нём останавливает всю ОС."},
    {"s":"Для USB-флешки всегда нужно скачивать драйвер с сайта производителя.","a":false,"e":"В Windows есть универсальный (классовый) драйвер для устройств хранения."},
-   {"s":"Часть VEN/VID в Hardware ID указывает на производителя.","a":true,"e":"VEN (PCI) yoki VID (USB) — vendor kodi; DEV/PID — qurilma kodi."},
+   {"s":"Часть VEN/VID в Hardware ID указывает на производителя.","a":true,"e":"VEN (PCI) или VID (USB) — код производителя; DEV/PID — код устройства."},
    {"s":"INF-файл — установочная инструкция драйвера.","a":true,"e":"В нём указано, какие устройства поддерживаются и какие файлы куда записываются."}]
   </script></div>
 </section>
@@ -773,29 +773,29 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
     var w=document.getElementById('m12-dec'); if(!w) return;
     var D={
       1:['This device is not configured correctly.','Устройство настроено неправильно — обычно нет подходящего драйвера или он неверный.','Update driver → установите драйвер производителя.'],
-      3:['The driver for this device might be corrupted, or your system may be running low on memory or other resources.','Драйвер повреждён или в системе не хватает ресурса (памяти).','Ochiq dasturlarni yoping, qurilmani o‘chirib (Uninstall) qayta o‘rnating; kerak bo‘lsa RAM ni tekshiring.'],
-      10:['This device cannot start.','Устройство не смогло запуститься: драйвер не подходит, устарел или неисправно само устройство.','Drayverni yangilang yoki orqaga qaytaring; boshqa portga ulang; qurilmani boshqa kompyuterda sinang.'],
-      12:['This device cannot find enough free resources that it can use.','Два устройства претендуют на один ресурс, либо BIOS не выделил ресурс.','BIOS/UEFI ni yangilang yoki standart sozlamalarga qaytaring; qo‘shimcha kartalarni boshqa slotga o‘tkazing.'],
+      3:['The driver for this device might be corrupted, or your system may be running low on memory or other resources.','Драйвер повреждён или в системе не хватает ресурса (памяти).','Закройте открытые программы, удалите устройство (Uninstall) и установите заново; при необходимости проверьте ОЗУ.'],
+      10:['This device cannot start.','Устройство не смогло запуститься: драйвер не подходит, устарел или неисправно само устройство.','Обновите или откатите драйвер; подключите к другому порту; проверьте устройство на другом компьютере.'],
+      12:['This device cannot find enough free resources that it can use.','Два устройства претендуют на один ресурс, либо BIOS не выделил ресурс.','Обновите BIOS/UEFI или верните настройки по умолчанию; переставьте дополнительные карты в другой слот.'],
       14:['This device cannot work properly until you restart your computer.','Для вступления изменений в силу нужна перезагрузка.','Перезагрузите компьютер.'],
       18:['Reinstall the drivers for this device.','Драйвер нужно переустановить.','Uninstall device → Scan for hardware changes или переустановите драйвер.'],
-      19:['Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.','Запись устройства в реестре повреждена (часто CD/DVD, USB-фильтр-драйверы).','Qurilmani o‘chirib qayta aniqlating; muammoli dasturni olib tashlang; tiklash nuqtasidan foydalaning.'],
-      21:['Windows is removing this device.','Qurilma o‘chirilmoqda.','Bir necha soniya kuting, F5 bilan yangilang; saqlanib qolsa — qayta yuklang.'],
+      19:['Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.','Запись устройства в реестре повреждена (часто CD/DVD, USB-фильтр-драйверы).','Удалите устройство и дайте системе определить заново; удалите проблемную программу; используйте точку восстановления.'],
+      21:['Windows is removing this device.','Устройство удаляется.','Подождите несколько секунд и обновите клавишей F5; если не исчезнет — перезагрузите.'],
       22:['This device is disabled.','Устройство отключено вручную (Disable).','Нажмите «Enable device» на устройстве.'],
-      24:['This device is not present, is not working properly, or does not have all its drivers installed.','Устройство не подключено или находится в процессе подготовки; драйверы неполные.','Ulanishni tekshiring, drayverni yangilang; qurilma uzilgan bo‘lsa — ro‘yxatdan o‘chiring.'],
+      24:['This device is not present, is not working properly, or does not have all its drivers installed.','Устройство не подключено или находится в процессе подготовки; драйверы неполные.','Проверьте подключение, обновите драйвер; если устройство отключено — удалите его из списка.'],
       28:['The drivers for this device are not installed.','Драйвер вообще не установлен (часто после чистой установки).','Определите производителя по Hardware ID и установите официальный драйвер.'],
       29:['This device is disabled because the firmware of the device did not give it the required resources.','Устройство отключено на уровне BIOS/UEFI (например, встроенный звук или сеть).','Включите устройство в настройках UEFI (Onboard Audio/LAN → Enabled).'],
-      31:['This device is not working properly because Windows cannot load the drivers required for this device.','Windows не смогла загрузить нужный драйвер.','Drayverni o‘chirib, qayta o‘rnating; boshqa versiyani sinang.'],
-      39:['Windows cannot load the device driver for this hardware. The driver may be corrupted or missing.','Файл драйвера повреждён или отсутствует.','Drayverni qayta o‘rnating; sfc /scannow bilan tizim fayllarini tekshiring.'],
-      43:['Windows has stopped this device because it has reported problems.','Устройство (или его драйвер) сообщило об ошибке. Часто бывает с USB и видеокартами — причиной может быть и неисправность аппаратуры.','Drayverni qayta o‘rnating/orqaga qaytaring; boshqa port va kabelni sinang; videokartada quvvat ulanishi va haroratni tekshiring.'],
-      45:['Currently, this hardware device is not connected to the computer.','Устройство подключалось раньше, сейчас не подключено (в списке скрытых устройств).','Qurilmani ulang; kerak bo‘lmasa — ro‘yxatdan o‘chiring.'],
+      31:['This device is not working properly because Windows cannot load the drivers required for this device.','Windows не смогла загрузить нужный драйвер.','Удалите и установите драйвер заново; попробуйте другую версию.'],
+      39:['Windows cannot load the device driver for this hardware. The driver may be corrupted or missing.','Файл драйвера повреждён или отсутствует.','Переустановите драйвер; проверьте системные файлы командой sfc /scannow.'],
+      43:['Windows has stopped this device because it has reported problems.','Устройство (или его драйвер) сообщило об ошибке. Часто бывает с USB и видеокартами — причиной может быть и неисправность аппаратуры.','Переустановите или откатите драйвер; попробуйте другой порт и кабель; у видеокарты проверьте питание и температуру.'],
+      45:['Currently, this hardware device is not connected to the computer.','Устройство подключалось раньше, сейчас не подключено (в списке скрытых устройств).','Подключите устройство; если не нужно — удалите из списка.'],
       48:['The software for this device has been blocked from starting because it is known to have problems with Windows.','Драйвер заблокирован, так как известно, что он несовместим.','Установите новую совместимую версию от производителя.'],
-      52:['Windows cannot verify the digital signature for the drivers required for this device.','Цифровую подпись драйвера не удалось подтвердить (нет подписи или драйвер изменён).','Rasmiy imzolangan drayver o‘rnating; noma’lum manbalardan olingan drayverdan voz keching.']
+      52:['Windows cannot verify the digital signature for the drivers required for this device.','Цифровую подпись драйвера не удалось подтвердить (нет подписи или драйвер изменён).','Установите официальный подписанный драйвер; откажитесь от драйверов из неизвестных источников.']
     };
     var out=w.querySelector('.m12-out'), inp=w.querySelector('#m12-code');
     function show(c){
       c=parseInt(c,10); var d=D[c];
-      if(!d){out.innerHTML='<h5>Code '+(isNaN(c)?'?':c)+'</h5>Этого кода нет в списке декодера. Самые частые: '+Object.keys(D).join(', ')+'. Microsoft hujjatlarida barcha kodlar ro‘yxati bor.';return;}
-      out.innerHTML='<h5>Code '+c+'</h5><div class="msg">«'+d[0]+'»</div><p style="margin:4px 0"><b>Ma’nosi:</b> '+d[1]+'</p><p style="margin:4px 0"><b>Что делает мастер:</b> '+d[2]+'</p>';
+      if(!d){out.innerHTML='<h5>Code '+(isNaN(c)?'?':c)+'</h5>Этого кода нет в списке декодера. Самые частые: '+Object.keys(D).join(', ')+'. Полный список кодов есть в документации Microsoft.';return;}
+      out.innerHTML='<h5>Code '+c+'</h5><div class="msg">«'+d[0]+'»</div><p style="margin:4px 0"><b>Значение:</b> '+d[1]+'</p><p style="margin:4px 0"><b>Что делает мастер:</b> '+d[2]+'</p>';
     }
     w.querySelector('.m12-chips').innerHTML=Object.keys(D).map(function(k){return '<button type="button" data-c="'+k+'">Code '+k+'</button>';}).join('');
     w.querySelectorAll('.m12-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-c');show(inp.value);});});
@@ -803,12 +803,12 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')show(inp.value);});
     show(43);
     var Q=[
-      ['Windows переустановили. Wi-Fi-адаптер отображается как «Network Controller», состояние: Code 28.',['Установить драйвер Wi-Fi с сайта производителя (по Hardware ID)','Перезагрузка компьютера','Adapterni almashtirish'],0],
-      ['Встроенная звуковая карта есть в списке, состояние: Code 22. Звука нет.',['Включить устройство (Enable)','BIOS’ni yangilash','Drayverni o‘chirish'],0],
+      ['Windows переустановили. Wi-Fi-адаптер отображается как «Network Controller», состояние: Code 28.',['Установить драйвер Wi-Fi с сайта производителя (по Hardware ID)','Перезагрузка компьютера','Заменить адаптер'],0],
+      ['Встроенная звуковая карта есть в списке, состояние: Code 22. Звука нет.',['Включить устройство (Enable)','Обновить BIOS','Удалить драйвер'],0],
       ['После нового видеодрайвера GPU: Code 43, экран с низким разрешением. Вчера всё работало.',['Roll Back Driver — вернуться к предыдущей версии','С Code 43 ничего сделать нельзя','Заменить кабель монитора'],0],
       ['Встроенная сетевая карта: Code 29.',['Включить Onboard LAN в настройках UEFI','Переустановка Windows','Откатить драйвер'],0],
       ['Сканер после «универсального» драйвера из Интернета: Code 52.',['Установить официально подписанный драйвер','Полностью отключить проверку подписи','Отключить устройство (Disable)'],0],
-      ['Драйвер обновлён, состояние: Code 14.',['Перезагрузка компьютера','Drayverni o‘chirish','Переставить устройство в другой слот'],0]
+      ['Драйвер обновлён, состояние: Code 14.',['Перезагрузка компьютера','Удалить драйвер','Переставить устройство в другой слот'],0]
     ];
     var qi=-1, sc=0, tot=0, done=false;
     function nextQ(){
@@ -819,7 +819,7 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
       idx.forEach(function(i){var b=document.createElement('button');b.type='button';b.textContent=q[1][i];b.addEventListener('click',function(){
         if(done) return; done=true; tot++;
         if(i===q[2]){sc++;b.className='ok';b.textContent='✓ '+b.textContent;} else {b.className='no';b.textContent='✕ '+b.textContent;box.querySelectorAll('button')[idx.indexOf(q[2])].className='ok';}
-        w.querySelector('.m12-sc').textContent='Natija: '+sc+' / '+tot;
+        w.querySelector('.m12-sc').textContent='Результат: '+sc+' / '+tot;
       });box.appendChild(b);});
     }
     w.querySelector('.m12-next').addEventListener('click',nextQ);
@@ -898,19 +898,19 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
       ['Утилита тачпада / клавиатуры','Производитель ноутбука','l',0.5,20,2],
       ['OneDrive','Microsoft — облачная резервная копия','m',1.5,120,1],
       ['Telegram Desktop','Messenjer','l',0.8,150,1],
-      ['Steam','O‘yin platformasi','h',3.0,250,0],
-      ['Discord','Ovozli chat','h',3.2,300,0],
-      ['Spotify','Musiqa','m',1.8,180,0],
-      ['Torrent-klient','Fayl almashish','m',1.6,90,0],
-      ['Adobe / программа обновления офиса','Yangilanish tekshiruvchi','m',1.2,60,0],
-      ['Zoom','Video konferensiya','m',1.4,130,0],
-      ['Printer «yordamchisi»','Производитель принтера','l',0.9,70,0]
+      ['Steam','Игровая платформа','h',3.0,250,0],
+      ['Discord','Голосовой чат','h',3.2,300,0],
+      ['Spotify','Музыка','m',1.8,180,0],
+      ['Torrent-klient','Обмен файлами','m',1.6,90,0],
+      ['Adobe / программа обновления офиса','Проверка обновлений','m',1.2,60,0],
+      ['Zoom','Видеоконференции','m',1.4,130,0],
+      ['«Помощник» принтера','Производитель принтера','l',0.9,70,0]
     ];
     var on=A.map(function(){return true;});
     var body=w.querySelector('.m12-body');
-    var IMP={h:'Yuqori',m:'O‘rta',l:'Past'};
+    var IMP={h:'Высокий',m:'Средний',l:'Низкий'};
     function draw(){
-      body.innerHTML=A.map(function(a,i){return '<tr><td><b>'+a[0]+'</b></td><td style="color:var(--text-2)">'+a[1]+'</td><td><span class="imp '+a[2]+'">'+IMP[a[2]]+'</span></td><td><button type="button" class="sw'+(on[i]?' on':'')+'" data-i="'+i+'" aria-label="'+a[0]+' avtoyuklanishini almashtirish" aria-pressed="'+on[i]+'"></button></td></tr>';}).join('');
+      body.innerHTML=A.map(function(a,i){return '<tr><td><b>'+a[0]+'</b></td><td style="color:var(--text-2)">'+a[1]+'</td><td><span class="imp '+a[2]+'">'+IMP[a[2]]+'</span></td><td><button type="button" class="sw'+(on[i]?' on':'')+'" data-i="'+i+'" aria-label="'+a[0]+' — переключить автозагрузку" aria-pressed="'+on[i]+'"></button></td></tr>';}).join('');
       body.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');on[i]=!on[i];draw();});});
       calc();
     }
@@ -936,9 +936,9 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
         if((a[5]===2&&on[i])||(a[5]===0&&!on[i])||a[5]===1) s++;
       });
       var r=':ik-kubok: Ball: '+s+' / '+A.length+'\n';
-      if(bad.length) r+=':ik-xato: Muhim dasturni o‘chirdingiz: '+bad.join(', ')+'. Himoya belgisi va drayver panellari tizim ishlashi uchun kerak.\n';
-      if(left.length) r+=':ik-ogoh: Hali yoqilgan keraksizlar: '+left.join(', ')+'. Ular kerak bo‘lganda qo‘lda ochiladi.\n';
-      if(!bad.length&&!left.length) r+=':ik-ok: A’lo! Muhimlari qoldi, keraksizlari o‘chdi. OneDrive va Telegram — foydalanuvchi xohishiga ko‘ra (ixtiyoriy).\n';
+      if(bad.length) r+=':ik-xato: Вы отключили важную программу: '+bad.join(', ')+'. Himoya belgisi va drayver panellari tizim ishlashi uchun kerak.\n';
+      if(left.length) r+=':ik-ogoh: Ещё включены ненужные: '+left.join(', ')+'. Ular kerak bo‘lganda qo‘lda ochiladi.\n';
+      if(!bad.length&&!left.length) r+=':ik-ok: Отлично! Важные остались, ненужные отключены. OneDrive и Telegram — по желанию пользователя (необязательно).\n';
       r+='Примечание: удаление из автозагрузки не удаляет программу — она открывается из меню «Пуск» как обычно.';
       w.querySelector('.m12-res').textContent=r;
     });
@@ -988,9 +988,9 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
   </figure>
 
   <div class="w-trials" data-title="Предскажите: где узкое место?"><script type="application/json">
-  [{"t":"100% disk","task":"<p>На ноутбуке с HDD в течение 10 минут после включения Task Manager показывает Disk 100%, CPU 15%, Memory 55%.</p>","predict":{"q":"Что является узким местом?","o":["Disk","CPU","RAM","Tarmoq"],"a":0},"result":"Диск — HDD не справляется с множеством операций чтения-записи при загрузке.","why":"Eng samarali modernizatsiya — SSD ga o‘tish (15-ma’ruza); vaqtincha — avtoyuklanishni kamaytirish va S.M.A.R.T. holatini tekshirish."},
-   {"t":"Brauzer «yeydi»","task":"<p>На компьютере с 8 ГБ RAM в браузере открыто 35 вкладок. Memory 94%, диск тоже часто активен.</p>","predict":{"q":"Почему диск тоже активен?","o":["Потому что RAM заполнена, система пишет в файл подкачки (на диск)","Disk nosoz","Brauzer virus","Monitor sozlanmagan"],"a":0},"result":"Когда RAM не хватает, ОС выгружает редко используемые данные в файл подкачки — активность диска растёт, и всё замедляется.","why":"Решение: сократить вкладки, очистить автозагрузку или увеличить объём RAM."},
-   {"t":"Исчезает при чистой загрузке","task":"<p>Компьютер зависает каждые 20 минут. При чистой загрузке (все сторонние службы отключены) проблемы нет.</p>","predict":{"q":"Что это означает?","o":["Причина в стороннем приложении или службе","Sabab protsessorda","Sabab monitorda","Windows нужно немедленно переустановить"],"a":0},"result":"Аппаратура и ядро Windows «оправданы»: виновата одна из отключённых программ.","why":"Теперь включаем службы методом деления пополам, находим конкретную программу и обновляем или удаляем её."}]
+  [{"t":"100% disk","task":"<p>На ноутбуке с HDD в течение 10 минут после включения Task Manager показывает Disk 100%, CPU 15%, Memory 55%.</p>","predict":{"q":"Что является узким местом?","o":["Диск","CPU","RAM","Сеть"],"a":0},"result":"Диск — HDD не справляется с множеством операций чтения-записи при загрузке.","why":"Самая эффективная модернизация — переход на SSD (лекция 15); пока — сократите автозагрузку и проверьте состояние S.M.A.R.T."},
+   {"t":"Браузер «съедает»","task":"<p>На компьютере с 8 ГБ RAM в браузере открыто 35 вкладок. Memory 94%, диск тоже часто активен.</p>","predict":{"q":"Почему диск тоже активен?","o":["Потому что RAM заполнена, система пишет в файл подкачки (на диск)","Неисправный диск","Браузерный вирус","Монитор не настроен"],"a":0},"result":"Когда RAM не хватает, ОС выгружает редко используемые данные в файл подкачки — активность диска растёт, и всё замедляется.","why":"Решение: сократить вкладки, очистить автозагрузку или увеличить объём RAM."},
+   {"t":"Исчезает при чистой загрузке","task":"<p>Компьютер зависает каждые 20 минут. При чистой загрузке (все сторонние службы отключены) проблемы нет.</p>","predict":{"q":"Что это означает?","o":["Причина в стороннем приложении или службе","Причина в процессоре","Причина в мониторе","Windows нужно немедленно переустановить"],"a":0},"result":"Аппаратура и ядро Windows «оправданы»: виновата одна из отключённых программ.","why":"Теперь включаем службы методом деления пополам, находим конкретную программу и обновляем или удаляем её."}]
   </script></div>
 
   <h3>Алгоритм устранения программных неисправностей</h3>
@@ -1039,26 +1039,26 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Code 22 означает, что устройство отключено вручную.","a":true,"e":"Решение — Enable device."},
-   {"s":"Программа, убранная из автозагрузки, полностью удаляется с компьютера.","a":false,"e":"U faqat avtomatik ishga tushmaydi; Start menyusidan odatdagidek ochiladi."},
+   {"s":"Программа, убранная из автозагрузки, полностью удаляется с компьютера.","a":false,"e":"Она просто не запускается сама; открывается из меню «Пуск» как обычно."},
    {"s":"Когда RAM заполнена, активность диска может расти.","a":true,"e":"ОС выгружает данные в файл подкачки."},
    {"s":"Если в безопасном режиме проблема исчезает, причина часто в драйвере или стороннем приложении.","a":true,"e":"Безопасный режим работает с минимальным набором драйверов и служб."},
-   {"s":"Windows выполняет классическую дефрагментацию и для SSD, и это повышает скорость.","a":false,"e":"SSD uchun Windows asosan TRIM yuboradi; klassik defragmentatsiya SSD ga foyda bermaydi."}]
+   {"s":"Windows выполняет классическую дефрагментацию и для SSD, и это повышает скорость.","a":false,"e":"Для SSD Windows в основном отправляет TRIM; классическая дефрагментация SSD пользы не даёт."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 12"><script type="application/json">
-  [{"q":"Что такое драйвер устройства?","o":["Программный модуль, превращающий запросы ОС в команды устройства","Qurilmaning kabeli","BIOS sozlamasi","Antivirus turi"],"a":0,"e":"Драйвер — переводчик между ОС и устройством."},
-   {"q":"После чистой установки Wi-Fi-адаптер показывает Code 28. Что это означает?","o":["Drayver o‘rnatilmagan","Qurilma o‘chirilgan","Нужна перезагрузка","Imzo tasdiqlanmagan"],"a":0,"e":"Code 28 — The drivers for this device are not installed."},
-   {"q":"Что означает часть VEN_10EC в Hardware ID?","o":["Код производителя (vendor)","Drayver versiyasini","Port raqamini","Windows nashrini"],"a":0,"e":"VEN — vendor; masalan, 10EC Realtek’ga tegishli kod."},
-   {"q":"Проблема началась после нового драйвера. Какое действие в Device Manager подходит?","o":["Roll Back Driver","Disable device","Scan for hardware changes","Properties → Events"],"a":0,"e":"Roll Back возвращает к ранее сохранённому драйверу."},
-   {"q":"Какое утверждение о Code 43 верно?","o":["Qurilma xato haqida xabar bergani uchun to‘xtatilgan; drayver yoki apparat sabab bo‘lishi mumkin","Нужна только перезагрузка","Устройство отключено вручную","Imzo xatosi"],"a":0,"e":"Code 43 — Windows has stopped this device because it has reported problems."},
-   {"q":"Что делает Windows «Optimize Drives» для SSD?","o":["Отправляет команду TRIM","Выполняет классическую дефрагментацию","Diskni formatlaydi","Hech narsa"],"a":0,"e":"Windows определяет тип диска и для SSD выполняет TRIM."},
-   {"q":"В Task Manager Disk 100%, CPU и RAM низкие. Узкое место?","o":["Disk","Protsessor","Tarmoq","Videokarta"],"a":0,"e":"Самый загруженный ресурс — диск."},
+  [{"q":"Что такое драйвер устройства?","o":["Программный модуль, превращающий запросы ОС в команды устройства","Кабель устройства","Настройка BIOS","Тип антивируса"],"a":0,"e":"Драйвер — переводчик между ОС и устройством."},
+   {"q":"После чистой установки Wi-Fi-адаптер показывает Code 28. Что это означает?","o":["Не установлен драйвер","Устройство выключено","Нужна перезагрузка","Подпись не подтверждена"],"a":0,"e":"Code 28 — The drivers for this device are not installed."},
+   {"q":"Что означает часть VEN_10EC в Hardware ID?","o":["Код производителя (vendor)","Версию драйвера","Номер порта","Windows nashrini"],"a":0,"e":"VEN — производитель; например, 10EC — код компании Realtek."},
+   {"q":"Проблема началась после нового драйвера. Какое действие в Device Manager подходит?","o":["Откатить драйвер (Roll Back Driver)","Disable device","Scan for hardware changes","Properties → Events"],"a":0,"e":"Roll Back возвращает к ранее сохранённому драйверу."},
+   {"q":"Какое утверждение о Code 43 верно?","o":["Устройство остановлено, так как сообщило об ошибке; причиной может быть драйвер или аппаратура","Нужна только перезагрузка","Устройство отключено вручную","Ошибка подписи"],"a":0,"e":"Code 43 — Windows has stopped this device because it has reported problems."},
+   {"q":"Что делает Windows «Optimize Drives» для SSD?","o":["Отправляет команду TRIM","Выполняет классическую дефрагментацию","Форматирует диск","Ничего"],"a":0,"e":"Windows определяет тип диска и для SSD выполняет TRIM."},
+   {"q":"В Task Manager Disk 100%, CPU и RAM низкие. Узкое место?","o":["Диск","Процессор","Сеть","Видеокарта"],"a":0,"e":"Самый загруженный ресурс — диск."},
    {"q":"Для чего нужна чистая загрузка (clean boot)?","o":["Чтобы найти стороннюю программу/службу, вызвавшую проблему","Чтобы переустановить Windows","Чтобы очистить диск","Чтобы обновить BIOS"],"a":0,"e":"Отключается всё, кроме служб Microsoft, и виновник находится по группам."},
-   {"q":"Какие источники драйверов самые надёжные?","o":["Windows Update и официальный сайт производителя","Архив с неизвестного форума","Рекламируемый «driver updater»","Ixtiyoriy torrent"],"a":0,"e":"Официальные источники дают подписанные и подходящие драйверы."},
-   {"q":"Примерно сколько проверок нужно, чтобы найти виновника среди 16 подозреваемых служб методом деления пополам?","o":["4–5 ta","16 ta","1 ta","32 ta"],"a":0,"e":"16 → 8 → 4 → 2 → 1: log₂16 = 4 qadam (+ tasdiqlash)."}]
+   {"q":"Какие источники драйверов самые надёжные?","o":["Windows Update и официальный сайт производителя","Архив с неизвестного форума","Рекламируемый «driver updater»","Любой торрент"],"a":0,"e":"Официальные источники дают подписанные и подходящие драйверы."},
+   {"q":"Примерно сколько проверок нужно, чтобы найти виновника среди 16 подозреваемых служб методом деления пополам?","o":["4–5 ta","16 ta","1 ta","32 ta"],"a":0,"e":"16 → 8 → 4 → 2 → 1: log₂16 = 4 шага (+ подтверждение)."}]
   </script></div>
 </section>
 
@@ -1087,7 +1087,7 @@ PS C:\&gt; pnputil /enum-devices /problem      # проблемные устро
     <li>Подготовьте отчёт по варианту: проблема, результаты измерений (HWiNFO, Task Manager), выполненные действия, сравнение «до/после».</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Измерьте время загрузки (секундомером), очистите автозагрузку и измерьте снова — таблица «до/после».","Понаблюдайте за температурой CPU в HWiNFO в простое и при 10-минутной нагрузке, постройте график.","Возьмите 5 из Hardware ID устройств в Device Manager и определите производителей по VEN/DEV.","Откройте в браузере 5, 15 и 30 вкладок и измерьте использование RAM с помощью HWiNFO/Task Manager.","Определите версию видеодрайвера, сравните её с самой новой версией на сайте производителя и обоснуйте, нужно ли обновление.","В Resource Monitor определите и проанализируйте 5 процессов, которые больше всего читают с диска/пишут на диск.","Настройте режим чистой загрузки, сравните поведение системы с обычным режимом, затем верните настройки.","Переключая режимы электропитания (экономия, сбалансированный, высокая производительность), наблюдайте частоту CPU в HWiNFO.","Определите, сколько места можно освободить с помощью Storage Sense/Disk Cleanup (проанализируйте список перед очисткой).","По результату pnputil /enum-drivers составьте список сторонних драйверов и выясните назначение каждого.","Проанализируйте ошибки за последние 30 дней в мониторе стабильности и определите программу, которая сбоит чаще всего.","HWiNFO’da disk (S.M.A.R.T.) va RAM ko‘rsatkichlarini o‘qib, kompyuter holati bo‘yicha qisqa xulosa yozing."]
+  ["Измерьте время загрузки (секундомером), очистите автозагрузку и измерьте снова — таблица «до/после».","Понаблюдайте за температурой CPU в HWiNFO в простое и при 10-минутной нагрузке, постройте график.","Возьмите 5 из Hardware ID устройств в Device Manager и определите производителей по VEN/DEV.","Откройте в браузере 5, 15 и 30 вкладок и измерьте использование RAM с помощью HWiNFO/Task Manager.","Определите версию видеодрайвера, сравните её с самой новой версией на сайте производителя и обоснуйте, нужно ли обновление.","В Resource Monitor определите и проанализируйте 5 процессов, которые больше всего читают с диска/пишут на диск.","Настройте режим чистой загрузки, сравните поведение системы с обычным режимом, затем верните настройки.","Переключая режимы электропитания (экономия, сбалансированный, высокая производительность), наблюдайте частоту CPU в HWiNFO.","Определите, сколько места можно освободить с помощью Storage Sense/Disk Cleanup (проанализируйте список перед очисткой).","По результату pnputil /enum-drivers составьте список сторонних драйверов и выясните назначение каждого.","Проанализируйте ошибки за последние 30 дней в мониторе стабильности и определите программу, которая сбоит чаще всего.","Считайте в HWiNFO показатели диска (S.M.A.R.T.) и ОЗУ и напишите краткий вывод о состоянии компьютера."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1309,7 +1309,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,15 +650,15 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте вспомнить термин сами, затем нажмите на карточку и проверьте.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"HDD (Hard Disk Drive)","d":"Жёсткий магнитный диск: данные записываются на вращающиеся магнитные пластины с помощью головки. Большой объём и низкая цена, но механический и медленный."},
-   {"t":"SSD (Solid State Drive)","d":"Твердотельный накопитель: данные хранятся в микросхемах флеш-памяти NAND, движущихся частей нет."},
+   {"t":"Жёсткий диск (HDD, Hard Disk Drive)","d":"Жёсткий магнитный диск: данные записываются на вращающиеся магнитные пластины с помощью головки. Большой объём и низкая цена, но механический и медленный."},
+   {"t":"Твердотельный накопитель (SSD, Solid State Drive)","d":"Твердотельный накопитель: данные хранятся в микросхемах флеш-памяти NAND, движущихся частей нет."},
    {"t":"NVMe (Non-Volatile Memory Express)","d":"Быстрый протокол для SSD, работающий поверх шины PCI Express. Во много раз быстрее старого SATA/AHCI и с меньшими задержками."},
-   {"t":"M.2","d":"Kichik plata ko‘rinishidagi to‘plovchilar uchun ulagich (form-faktor). M.2 disk SATA ham, NVMe ham bo‘lishi mumkin — bu muhim!"},
-   {"t":"RPM (revolutions per minute)","d":"Число оборотов пластины HDD в минуту: 5400, 7200, в серверах 10 000–15 000."},
+   {"t":"M.2","d":"Разъём (форм-фактор) для накопителей в виде небольшой платы. M.2-диск может быть как SATA, так и NVMe — это важно!"},
+   {"t":"Обороты в минуту (RPM, revolutions per minute)","d":"Число оборотов пластины HDD в минуту: 5400, 7200, в серверах 10 000–15 000."},
    {"t":"IOPS","d":"Input/Output Operations Per Second — число операций чтения/записи, которые диск выполняет за секунду. Главный показатель при работе с мелкими файлами."},
    {"t":"S.M.A.R.T.","d":"Self-Monitoring, Analysis and Reporting Technology — система самонаблюдения диска: ошибки, температура, часы работы и счётчики износа."},
    {"t":"TRIM","d":"Команда операционной системы, которая сообщает SSD: «эти блоки теперь свободны». Помогает сохранить скорость и срок службы SSD."},
-   {"t":"TBW (Terabytes Written)","d":"Гарантированный производителем объём записи: сколько терабайт SSD рассчитан записать за весь срок службы."},
+   {"t":"Суммарный объём записи (TBW, Terabytes Written)","d":"Гарантированный производителем объём записи: сколько терабайт SSD рассчитан записать за весь срок службы."},
    {"t":"Сектор и LBA","d":"Наименьшая адресуемая часть диска (512 байт или 4 КБ). LBA (Logical Block Address) — адресация по порядковому номеру сектора."}
   ]
   </script></div>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
       var b=v*Math.pow(10,p), gib=b/Math.pow(2,30), tib=b/Math.pow(2,40);
       var big=gib>=1024, shown=big?(tib.toFixed(2)+' «ТБ» (на самом деле ТиБ)'):(gib.toFixed(1)+' «ГБ» (на самом деле ГиБ)');
       var r=b>0?(big?tib/(b/1e12):gib/(b/1e9)):1;
-      out.innerHTML='Baytlarda: <b>'+b.toLocaleString('ru-RU')+'</b> байт<br>Windows показывает: <b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>«Пропавшая» доля в цифре: <b>'+((1-r)*100).toFixed(1)+'%</b> — disk to‘liq, faqat o‘lchov birligi boshqa.<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">Eslatma: formatlangandan keyin fayl tizimi va tiklash bo‘limi (Recovery) ham bir oz joy egallaydi.</small>';
+      out.innerHTML='В байтах: <b>'+b.toLocaleString('ru-RU')+'</b> байт<br>Windows показывает: <b>'+shown+'</b>'+(big?' yoki '+gib.toFixed(0)+' «GB»':'')+'<br>«Пропавшая» доля в цифре: <b>'+((1-r)*100).toFixed(1)+'%</b> — диск полноценный, просто единица измерения другая.<div class="m06-bar"><i style="width:'+(r*100).toFixed(1)+'%"></i></div><small style="color:var(--muted)">Примечание: после форматирования файловая система и раздел восстановления (Recovery) тоже занимают немного места.</small>';
     }
     w.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',f);x.addEventListener('change',f);});
     f();
@@ -774,9 +774,9 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Таблица 6.2. Типы ячеек NAND</div>
   <table><thead><tr><th>Тип</th><th>Бит в ячейке</th><th>Износостойкость</th><th>Цена / объём</th><th>Где</th></tr></thead><tbody>
     <tr><td>SLC</td><td>1</td><td>наивысшая</td><td>самые дорогие</td><td>промышленность, слой кэша</td></tr>
-    <tr><td>MLC</td><td>2</td><td>высокий</td><td>qimmat</td><td>старые SSD высокого класса</td></tr>
+    <tr><td>MLC</td><td>2</td><td>высокий</td><td>дорого</td><td>старые SSD высокого класса</td></tr>
     <tr><td>TLC</td><td>3</td><td>средний</td><td>средний</td><td>большинство современных массовых SSD</td></tr>
-    <tr><td>QLC</td><td>4</td><td>pastroq</td><td>дешёвые, большой объём</td><td>дешёвые SSD большого объёма</td></tr>
+    <tr><td>QLC</td><td>4</td><td>ниже</td><td>дешёвые, большой объём</td><td>дешёвые SSD большого объёма</td></tr>
   </tbody></table></div>
   <p>Чем больше бит в ячейке, тем плотнее уровни заряда: диск дешевеет, но пишет медленнее и выдерживает меньше перезаписей. Поэтому на коробке SSD указывают <b>TBW</b> (например, «600 TBW») или <b>DWPD</b> (сколько раз в сутки можно полностью перезаписать диск).</p>
 
@@ -828,13 +828,13 @@ code{color:var(--accent)}
     function tm(d,t){return t.f*d.lat/1000 + t.mb/d.seq;}
     function fmt(s){return s>=60?(Math.floor(s/60)+' daq '+Math.round(s%60)+' s'):(s>=10?s.toFixed(0)+' s':s.toFixed(1)+' s');}
     var raf=null;
-    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='Tayyor: «'+T[cur].n+'». Нажмите Start.';}
+    function reset(){if(raf)clearTimeout(raf);ln.querySelectorAll('i').forEach(function(i){i.style.width='0';});ln.querySelectorAll('.m06-t').forEach(function(s){s.textContent='—';});note.textContent='Готово: «'+T[cur].n+'». Нажмите Start.';}
     w.querySelector('.m06-go').addEventListener('click',function(){
       reset(); var t=T[cur], ts=D.map(function(d){return tm(d,t);}), mx=Math.max.apply(null,ts), dur=6000, st=null;
       var bars=ln.querySelectorAll('i'), lab=ln.querySelectorAll('.m06-t');
       function step(){ var now=Date.now(); if(!st) st=now; var e=(now-st)/dur*mx;
         ts.forEach(function(x,i){var p=Math.min(1,e/x);bars[i].style.width=(p*100)+'%'; if(p>=1&&lab[i].textContent==='—') lab[i].textContent=fmt(x);});
-        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: Natija: HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — taxminan <b>'+(r>=10?Math.round(r):r.toFixed(1))+' marta</b> farq.<br>'+t.why; }
+        if(e<mx) raf=setTimeout(step,30); else { var r=ts[0]/ts[3]; note.innerHTML=':ik-bayroq: Результат: HDD '+fmt(ts[0])+', NVMe Gen4 '+fmt(ts[3])+' — примерно <b>'+(r>=10?Math.round(r):r.toFixed(1))+' -кратная</b> разница.<br>'+t.why; }
       }
       raf=setTimeout(step,30);
     });
@@ -964,31 +964,31 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
       var t=q('m06-type').value, a=n('m06-a05'), p=n('m06-c5'), u=n('m06-c6'), crc=n('m06-c7'), h=n('m06-poh'), tm=n('m06-tmp'), pu=n('m06-pu'), sp=q('m06-sp').value===''?100:n('m06-sp');
       var lvl=0, L=[], act=[];
       function up(x){if(x>lvl)lvl=x;}
-      if(a===0) L.push(':ik-ok: 05 = 0 — ko‘chirilgan sektorlar yo‘q.');
+      if(a===0) L.push(':ik-ok: 05 = 0 — переназначенных секторов нет.');
       else if(a<10){up(1);L.push(':ik-ogoh: 05 = '+a+' — несколько секторов заменено. Наблюдайте: если не растёт, диск может прослужить ещё долго.');}
-      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' — заметный износ поверхности/памяти.');act.push('har hafta qayta tekshiring; o‘sishda davom etsa — almashtiring');}
+      else if(a<100){up(1);L.push(':ik-ogoh: 05 = '+a+' — заметный износ поверхности/памяти.');act.push('проверяйте каждую неделю; если рост продолжается — замените');}
       else {up(2);L.push(':ik-xato: 05 = '+a+' — перенесено очень много секторов, резервная область заканчивается.');}
       if(p>0){up(p>=10?2:1);L.push((p>=10?':ik-xato: ':':ik-ogoh: ')+'C5 = '+p+' — есть «подозрительные» сектора, которые не читаются. Файлы в этих секторах могут быть повреждены.');act.push('<b>немедленно</b> скопируйте важные файлы на другой диск');}
       if(u>0){up(u>=10?2:1);L.push(':ik-xato: C6 = '+u+' — неисправимые ошибки.');}
-      if(crc>0){L.push(':ik-info: C7 = '+crc+' — ошибки передачи (интерфейса). Обычно это проблема <b>кабеля SATA, порта или разъёма</b>, а не пластины. Счётчик сам не обнуляется — после замены кабеля следите, чтобы он <b>перестал расти</b>.');act.push('SATA kabelni yangisiga, boshqa portga almashtiring; quvvat ulagichini tekshiring');}
+      if(crc>0){L.push(':ik-info: C7 = '+crc+' — ошибки передачи (интерфейса). Обычно это проблема <b>кабеля SATA, порта или разъёма</b>, а не пластины. Счётчик сам не обнуляется — после замены кабеля следите, чтобы он <b>перестал расти</b>.');act.push('Замените кабель SATA и порт; проверьте разъём питания');}
       if(t==='hdd'){
-        if(h>35000){L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' лет непрерывной работы. HDD «пожилой»: механические части изношены, планируйте замену, даже если ошибок нет.');act.push('запланируйте покупку нового диска и перенос данных');if(lvl<1)up(1);}
-        else L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' лет — показатель возраста.');
+        if(h>35000){L.push(':ik-soat: '+h+' ч ≈ '+(h/8760).toFixed(1)+' лет непрерывной работы. HDD «пожилой»: механические части изношены, планируйте замену, даже если ошибок нет.');act.push('запланируйте покупку нового диска и перенос данных');if(lvl<1)up(1);}
+        else L.push(':ik-soat: '+h+' ч ≈ '+(h/8760).toFixed(1)+' лет — показатель возраста.');
         if(tm>=55){up(1);L.push(':ik-olov: '+tm+' °C — жарко для HDD. Обычно комфортными считаются 25–45 °C.');act.push('проверьте охлаждение корпуса и вентилятор перед диском');}
       } else {
-        L.push(':ik-soat: '+h+' soat ≈ '+(h/8760).toFixed(1)+' yil.');
+        L.push(':ik-soat: '+h+' ч ≈ '+(h/8760).toFixed(1)+' yil.');
         if(pu>=100){up(2);L.push(':ik-xato: Percentage Used = '+pu+'% — ресурс, оценённый производителем, исчерпан.');}
         else if(pu>=80){up(1);L.push(':ik-ogoh: Percentage Used = '+pu+'% — значительная часть ресурса израсходована.');act.push('запланируйте замену, обновите резервную копию');}
-        else L.push(':ik-ok: Percentage Used = '+pu+'% — eskirish normada.');
+        else L.push(':ik-ok: Percentage Used = '+pu+'% — износ в норме.');
         if(sp<=10){up(2);L.push(':ik-xato: Available Spare = '+sp+'% — резервные блоки почти закончились.');}
         else if(sp<50){up(1);L.push(':ik-ogoh: Available Spare = '+sp+'% — резервные блоки убывают.');}
-        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C — NVMe uchun yuqori; disk tezligini pasaytirishi (throttling) mumkin.');act.push('установите радиатор (heatsink), улучшите воздушный поток в корпусе');}
+        if(tm>=70){up(1);L.push(':ik-olov: '+tm+' °C — для NVMe высоковато; скорость диска может снижаться (троттлинг).');act.push('установите радиатор (heatsink), улучшите воздушный поток в корпусе');}
       }
-      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05 va C5 birga o‘smoqda — klassik «o‘layotgan disk» manzarasi.');}
+      if(a>0&&p>0) {up(2);L.push(':ik-bosh-suyak: 05 и C5 растут вместе — классическая картина «умирающего диска».');}
       if(lvl===2) act.unshift('<b>больше не используйте</b> диск: сначала резервная копия (при необходимости клонирование специальным средством копирования), затем замена');
       if(lvl===0&&!act.length) act.push('ничего не требуется — обычная профилактика и регулярные резервные копии');
-      var cls=['g','c','b'][lvl], nm=['YAXSHI','EHTIYOT','YOMON'][lvl];
-      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo показывает похожим цветом: синий/зелёный — Good, жёлтый — Caution, красный — Bad.</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: Usta tavsiyasi:</b> '+act.join('; ')+'.</div>';
+      var cls=['g','c','b'][lvl], nm=['ХОРОШО','ОСТОРОЖНО','ПЛОХО'][lvl];
+      q('m06-res').innerHTML='<div class="m06-v"><div class="m06-badge '+cls+'">'+nm+'</div><div style="flex:1;min-width:200px;color:var(--text-2)">CrystalDiskInfo показывает похожим цветом: синий/зелёный — Good, жёлтый — Caution, красный — Bad.</div></div><ul class="m06-l"><li>'+L.join('</li><li>')+'</li></ul><div class="m06-act"><b>:ik-asbob: Совет мастера:</b> '+act.join('; ')+'.</div>';
     }
     w.querySelector('.m06-go').addEventListener('click',go);
     sync(); go();
@@ -999,10 +999,10 @@ PS&gt; Get-PhysicalDisk | Get-StorageReliabilityCounter | Select Temperature, We
   <p>CrystalDiskMark проводит четыре вида тестов. <b>SEQ1M Q8T1</b> — крупные блоки, глубокая очередь: рекордная скорость «с коробки». <b>RND4K Q1T1</b> — мелкие блоки по 4 КБ, глубина очереди 1: ближе всего к повседневной работе обычного пользователя. Если новый диск NVMe показывает в SEQ уровень SATA (~500 МБ/с), причина часто не в диске: он установлен в <b>медленный слот M.2, подключённый через чипсет</b>, или в слот с малым числом линий PCIe, либо перегрелся.</p>
 
   <div class="w-trials" data-title="Предскажите: что скажет мастер?"><script type="application/json">
-  [{"t":"CRC xatolari","task":"<p>CrystalDiskInfo: 05 = 0, C5 = 0, C7 = 2 400. Disk vaqti-vaqti bilan «yo‘qolib» qoladi.</p>","predict":{"q":"Что вы замените в первую очередь?","o":["Diskni","Кабель и порт SATA","Ona platani","Operatsion tizimni"],"a":1},"result":"Кабель заменили, C7 перестал расти, диск работает стабильно.","why":"C7 — ошибки передачи между диском и контроллером. Поверхность чистая (05 и C5 равны нулю), значит, виноват канал связи."},
-   {"t":"Pending sektorlar","task":"<p>HDD: 05 = 0, C5 = 8. Foydalanuvchi bitta papka ochilmayotganidan shikoyat qilyapti.</p>","predict":{"q":"Birinchi qadam?","o":["Сразу запустить chkdsk /r","Скопировать важные данные на другой диск","Defragmentatsiya qilish","Diskni formatlash"],"a":1},"result":"После резервного копирования диск проверили и приняли решение о замене.","why":"C5 — сектора, которые не читаются. Любая тяжёлая операция (дефрагментация, долгий chkdsk /r) создаёт дополнительную нагрузку на неисправный диск. Данные прежде всего!"},
-   {"t":"Sekin NVMe","task":"<p>Yangi PCIe 4.0 NVMe disk CrystalDiskMark’da SEQ o‘qish ≈ 1 600 MB/s ko‘rsatdi (qutida ~7 000 MB/s).</p>","predict":{"q":"Наиболее вероятная причина?","o":["Disk soxta","Disk PCIe 3.0 ×2 yoki chipset orqali ulangan sekin uyada turibdi","Windows eskirgan","Диск заполнен"],"a":1},"result":"Disk protsessorga ulangan asosiy M.2_1 uyasiga ko‘chirildi — SEQ ≈ 6 800 MB/s.","why":"Ona platadagi M.2 uyalari bir xil emas: ba’zilari kamroq PCIe liniyasiga yoki eski avlodga ega. Ona plata qo‘llanmasidagi «M.2 slot specifications» jadvaliga qarang."},
-   {"t":"Issiq SSD","task":"<p>Во время экспорта видео скорость NVMe сначала высокая, через 30 секунд падает в несколько раз. Температура 81 °C.</p>","predict":{"q":"Nima bo‘lyapti?","o":["Disk buzilmoqda","Thermal throttling — контроллер снижает скорость из-за перегрева","Internet sekin","RAM yetmaydi"],"a":1},"result":"Установили радиатор — температура ~60 °C, скорость стабильна.","why":"Контроллеры NVMe при превышении определённой температуры снижают скорость, чтобы защитить себя. Решение — радиатор и воздушный поток. (Заполнение SLC-кэша при долгой записи тоже снижает скорость — это другое, нормальное явление.)"}]
+  [{"t":"Ошибки CRC","task":"<p>CrystalDiskInfo: 05 = 0, C5 = 0, C7 = 2 400. Диск время от времени «пропадает».</p>","predict":{"q":"Что вы замените в первую очередь?","o":["Диск","Кабель и порт SATA","Материнскую плату","Операционную систему"],"a":1},"result":"Кабель заменили, C7 перестал расти, диск работает стабильно.","why":"C7 — ошибки передачи между диском и контроллером. Поверхность чистая (05 и C5 равны нулю), значит, виноват канал связи."},
+   {"t":"Нестабильные секторы (pending)","task":"<p>HDD: 05 = 0, C5 = 8. Пользователь жалуется, что не открывается одна папка.</p>","predict":{"q":"Первый шаг?","o":["Сразу запустить chkdsk /r","Скопировать важные данные на другой диск","Выполнить дефрагментацию","Форматирование диска"],"a":1},"result":"После резервного копирования диск проверили и приняли решение о замене.","why":"C5 — сектора, которые не читаются. Любая тяжёлая операция (дефрагментация, долгий chkdsk /r) создаёт дополнительную нагрузку на неисправный диск. Данные прежде всего!"},
+   {"t":"Медленный NVMe","task":"<p>Новый PCIe 4.0 NVMe диск показал в CrystalDiskMark SEQ-чтение ≈ 1 600 МБ/с (на коробке ~7 000 МБ/с).</p>","predict":{"q":"Наиболее вероятная причина?","o":["Диск поддельный","Диск стоит в медленном слоте, подключённом по PCIe 3.0 ×2 или через чипсет","Windows устарела","Диск заполнен"],"a":1},"result":"Диск перенесли в основной слот M.2_1, подключённый к процессору, — SEQ ≈ 6 800 МБ/с.","why":"Слоты M.2 на плате неодинаковы: у некоторых меньше линий PCIe или более старое поколение. Смотрите таблицу «M.2 slot specifications» в руководстве платы."},
+   {"t":"Горячий SSD","task":"<p>Во время экспорта видео скорость NVMe сначала высокая, через 30 секунд падает в несколько раз. Температура 81 °C.</p>","predict":{"q":"Что происходит?","o":["Диск выходит из строя","Thermal throttling — контроллер снижает скорость из-за перегрева","Медленный интернет","Не хватает ОЗУ"],"a":1},"result":"Установили радиатор — температура ~60 °C, скорость стабильна.","why":"Контроллеры NVMe при превышении определённой температуры снижают скорость, чтобы защитить себя. Решение — радиатор и воздушный поток. (Заполнение SLC-кэша при долгой записи тоже снижает скорость — это другое, нормальное явление.)"}]
   </script></div>
 </section>
 
@@ -1057,7 +1057,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
       var tb=parseFloat(t.value)||0, gb=parseFloat(g.value)||0;
       if(gb<=0){o.textContent='Введите объём записи в день.';return;}
       var days=tb*1000/gb, y=days/365;
-      o.innerHTML='Resurs taxminan <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' лет</b> .<br>'+(y>10?':ik-ok: Amalda disk yozish resursi tugashidan ancha oldin ma’naviy eskiradi.':(y>4?':ik-info: Yaxshi zaxira bor, lekin Percentage Used ni yiliga kuzatib boring.':':ik-ogoh: Og‘ir yuk: yuqori TBW li (yoki MLC/TLC, katta hajmli) disk tanlash va ish fayllarini alohida diskka chiqarish ma’qul.'))+'<br><small style="color:var(--muted)">TBW — kafolat chegarasi; ko‘p disklar undan ko‘proq ishlaydi, lekin kafolat shu hajm yoki muddat (qaysi biri oldin kelsa) bilan tugaydi.</small>';
+      o.innerHTML='Ресурс примерно <b>'+Math.round(days).toLocaleString('ru-RU')+' kun ≈ '+y.toFixed(1)+' лет</b> .<br>'+(y>10?':ik-ok: На практике диск морально устареет задолго до исчерпания ресурса записи.':(y>4?':ik-info: Запас хороший, но раз в год отслеживайте Percentage Used.':':ik-ogoh: Высокая нагрузка: лучше выбрать диск с большим TBW (или MLC/TLC, большого объёма) и вынести рабочие файлы на отдельный диск.'))+'<br><small style="color:var(--muted)">TBW — это гарантийный предел; многие диски работают дольше, но гарантия заканчивается по этому объёму или сроку (что наступит раньше).</small>';
     }
     u.addEventListener('change',function(){if(u.value!=='0') g.value=u.value; f();});
     [t,g].forEach(function(x){x.addEventListener('input',function(){if(x===g)u.value='0';f();});});
@@ -1071,7 +1071,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 
   <h3>Порядок действий, когда найден «жёлтый» диск</h3>
   <div class="w-order" data-title="Восстановите правильный порядок" data-desc="CrystalDiskInfo показал на кафедральном компьютере «Caution» (C5 &gt; 0). Расставьте действия мастера в правильном порядке."><script type="application/json">
-  ["Предупредить пользователя и прекратить запись новых данных на диск","Скопировать самые важные файлы на другой диск или в облако","При необходимости клонировать весь диск на новый","Установить новый диск и проверить загрузку системы","Проверить старый диск утилитой производителя и решить вопрос о гарантии или утилизации","Xizmat jurnaliga S.M.A.R.T. qiymatlari va bajarilgan ishlarni yozish"]
+  ["Предупредить пользователя и прекратить запись новых данных на диск","Скопировать самые важные файлы на другой диск или в облако","При необходимости клонировать весь диск на новый","Установить новый диск и проверить загрузку системы","Проверить старый диск утилитой производителя и решить вопрос о гарантии или утилизации","Записать в журнал обслуживания значения S.M.A.R.T. и выполненные работы"]
   </script></div>
 
   <h3>Безопасное стирание и утилизация</h3>
@@ -1111,10 +1111,10 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <div><span class="e">:ik-bino:</span><b>Кафедральный компьютерный класс</b>В начале каждого семестра — «осмотр» с помощью CrystalDiskInfo: жёлтые диски записываются в журнал и заменяются.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"Рост C7 (UDMA CRC Error) чаще всего указывает на проблему кабеля или порта.","a":true,"e":"Bu uzatish xatolari hisoblagichi; disk sirtiga bevosita aloqasi yo‘q."},
+  [{"s":"Рост C7 (UDMA CRC Error) чаще всего указывает на проблему кабеля или порта.","a":true,"e":"Это счётчик ошибок передачи; с поверхностью диска он напрямую не связан."},
    {"s":"Регулярная дефрагментация SSD заметно увеличивает его скорость.","a":false,"e":"У SSD случайный доступ быстрый — фрагментация почти не влияет, а лишняя запись расходует ресурс."},
    {"s":"Средняя задержка вращения HDD на 7200 об/мин ≈ 4,17 мс.","a":true,"e":"Один оборот 60/7200 ≈ 8,33 мс, среднее ожидание — половина."},
-   {"s":"Har qanday M.2 uyasiga har qanday M.2 SSD mos keladi.","a":false,"e":"Должны совпадать ключ (M, B+M), интерфейс (SATA/PCIe) и длина (2242/2280)."},
+   {"s":"В любой слот M.2 подходит любой M.2 SSD.","a":false,"e":"Должны совпадать ключ (M, B+M), интерфейс (SATA/PCIe) и длина (2242/2280)."},
    {"s":"Память QLC дешевле TLC, но обычно выдерживает меньше перезаписей.","a":true,"e":"4 бита в ячейке — плотнее, дешевле, но износостойкость ниже."}]
   </script></div>
 </section>
@@ -1122,16 +1122,16 @@ NTFS DisableDeleteNotify = 0  (Disabled)
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 6"><script type="application/json">
-  [{"q":"Какая из перечисленных памятей <b>энергозависимая</b> (volatile)?","o":["Оперативная память DDR5","NVMe SSD","HDD","microSD karta"],"a":0,"e":"RAM tok o‘chishi bilan tozalanadi; qolganlari ma’lumotni saqlab qoladi."},
+  [{"q":"Какая из перечисленных памятей <b>энергозависимая</b> (volatile)?","o":["Оперативная память DDR5","NVMe SSD","HDD","Карта microSD"],"a":0,"e":"ОЗУ очищается при отключении питания; остальные сохраняют данные."},
    {"q":"Какова главная причина медленного случайного чтения на HDD?","o":["Перемещение головки и ожидание поворота пластины (механическая задержка)","Низкая скорость кабеля SATA","Файловая система NTFS","Отсутствие кэш-памяти"],"a":0,"e":"Seek time + задержка вращения составляют миллисекунды."},
-   {"q":"«M.2 2280» yozuvi nimani bildiradi?","o":["Ширина 22 мм, длина 80 мм","PCIe 2.0, 280 MB/s","22 микросхемы NAND, 80 ГБ","2280 TBW"],"a":0,"e":"M.2 dagi raqam — o‘lcham (mm)."},
+   {"q":"Что означает надпись «M.2 2280»?","o":["Ширина 22 мм, длина 80 мм","PCIe 2.0, 280 MB/s","22 микросхемы NAND, 80 ГБ","2280 TBW"],"a":0,"e":"Число в M.2 — это размер (мм)."},
    {"q":"Одно из главных преимуществ NVMe по сравнению с AHCI?","o":["Множество параллельных очередей команд и малая задержка","Кабель может быть длиннее","Работает только с HDD","Не требует дефрагментации, а AHCI требует"],"a":0,"e":"NVMe спроектирован для флеш-памяти: до 65 535 очередей."},
-   {"q":"S.M.A.R.T. da C5 (Current Pending Sector) xom qiymati 15. Birinchi harakat?","o":["Срочно скопировать важные данные в другое место","Дефрагментация диска","Обновить BIOS","Ничего — это нормально"],"a":0,"e":"Подозрительные сектора — риск потери данных."},
-   {"q":"C7 UDMA CRC Error Count быстро растёт, 05 и C5 равны нулю. Вероятный виновник?","o":["Кабель или порт SATA","Magnit plastina","NAND xotira","Operatsion tizim"],"a":0,"e":"Это ошибки передачи через интерфейс."},
+   {"q":"В S.M.A.R.T. «сырое» значение C5 (Current Pending Sector) равно 15. Первое действие?","o":["Срочно скопировать важные данные в другое место","Дефрагментация диска","Обновить BIOS","Ничего — это нормально"],"a":0,"e":"Подозрительные сектора — риск потери данных."},
+   {"q":"C7 UDMA CRC Error Count быстро растёт, 05 и C5 равны нулю. Вероятный виновник?","o":["Кабель или порт SATA","Магнитная пластина","NAND-память","Операционная система"],"a":0,"e":"Это ошибки передачи через интерфейс."},
    {"q":"Сколько примерно будет показывать Windows для диска 500 ГБ (по данным производителя)?","o":["≈ 465 GB","≈ 500 GB","≈ 512 GB","≈ 476 GB"],"a":0,"e":"500·10⁹ / 2³⁰ ≈ 465,7."},
-   {"q":"Зачем SSD нужен TRIM?","o":["Чтобы сообщить контроллеру, какие блоки освободились, и сохранить скорость и ресурс","Чтобы диск вращался быстрее","Чтобы шифровать файлы","S.M.A.R.T. ni nolga qaytarish uchun"],"a":0,"e":"TRIM — уведомление ОС об удалённых данных."},
+   {"q":"Зачем SSD нужен TRIM?","o":["Чтобы сообщить контроллеру, какие блоки освободились, и сохранить скорость и ресурс","Чтобы диск вращался быстрее","Чтобы шифровать файлы","Чтобы обнулить S.M.A.R.T."],"a":0,"e":"TRIM — уведомление ОС об удалённых данных."},
    {"q":"Какой тест в CrystalDiskMark ближе всего к обычной повседневной работе (ОС, программы)?","o":["RND4K Q1T1","SEQ1M Q8T1","SEQ128K Q32T1","Все одинаковы"],"a":0,"e":"Мелкие блоки, глубина очереди 1 — типичная нагрузка пользователя."},
-   {"q":"Как правильно надёжно уничтожить данные перед передачей SSD другому человеку?","o":["Secure Erase / Sanitize в утилите производителя","Tezkor formatlash","Перенос файлов в корзину","Дефрагментация диска"],"a":0,"e":"Wear leveling tufayli oddiy ustidan yozish hamma hujayraga yetmasligi mumkin; Secure Erase kontroller darajasida tozalaydi."}]
+   {"q":"Как правильно надёжно уничтожить данные перед передачей SSD другому человеку?","o":["Secure Erase / Sanitize в утилите производителя","Быстрое форматирование","Перенос файлов в корзину","Дефрагментация диска"],"a":0,"e":"Из-за выравнивания износа простая перезапись может не затронуть все ячейки; Secure Erase стирает на уровне контроллера."}]
   </script></div>
 </section>
 
@@ -1160,7 +1160,7 @@ NTFS DisableDeleteNotify = 0  (Disabled)
     <li>Для ситуации вашего варианта составьте сравнительную таблицу HDD, SATA SSD и NVMe SSD минимум по 6 критериям (скорость, IOPS, объём, цена за 1 ГБ, износостойкость, совместимость интерфейса) и дайте обоснованную рекомендацию.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Talaba noutbuki (2,5″ HDD, bitta M.2 uyasi bor): qanday yangilash eng foydali?","Станция видеомонтажа: проекты 4K, запись ~200 ГБ в день.","Кафедральный компьютерный класс: 20 старых офисных компьютеров, ограниченный бюджет.","Домашний медиаархив: 6 ТБ семейных фото и видео, меняется редко.","Игровой компьютер: 15 больших игр, важна быстрая загрузка.","Файловый сервер малого офиса (NAS): 5 сотрудников, ежедневные документы.","Видеорегистратор видеонаблюдения: 8 камер, непрерывная запись 24/7.","Ноутбук разработчика: контейнеры, компиляция, много мелких файлов.","Компьютер дизайнера: большие файлы PSD/AI, набор шрифтов и плагинов.","Бухгалтерский компьютер: база 1С, надёжность прежде всего.","Ixcham mini-PC (faqat M.2 2242 uyasi): ofis ishi uchun.","Университетский сервер: виртуальные машины и база данных."]
+  ["Ноутбук студента (HDD 2,5″, есть один слот M.2): какой апгрейд самый полезный?","Станция видеомонтажа: проекты 4K, запись ~200 ГБ в день.","Кафедральный компьютерный класс: 20 старых офисных компьютеров, ограниченный бюджет.","Домашний медиаархив: 6 ТБ семейных фото и видео, меняется редко.","Игровой компьютер: 15 больших игр, важна быстрая загрузка.","Файловый сервер малого офиса (NAS): 5 сотрудников, ежедневные документы.","Видеорегистратор видеонаблюдения: 8 камер, непрерывная запись 24/7.","Ноутбук разработчика: контейнеры, компиляция, много мелких файлов.","Компьютер дизайнера: большие файлы PSD/AI, набор шрифтов и плагинов.","Бухгалтерский компьютер: база 1С, надёжность прежде всего.","Компактный мини-ПК (только слот M.2 2242): для офисной работы.","Университетский сервер: виртуальные машины и база данных."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1381,7 +1381,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1504,7 +1504,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
