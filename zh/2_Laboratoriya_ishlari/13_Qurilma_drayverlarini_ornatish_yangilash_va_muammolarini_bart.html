@@ -743,10 +743,10 @@ C:\&gt; powershell -command "Get-PnpDevice -PresentOnly | Where-Object Status -n
     <div class="tab" data-label="1. Windows Update">
       <p>设置 → Windows 更新 → 高级选项 → <b>可选更新</b> → 驱动程序更新。这是经微软测试的安全来源。对新上市的设备，这里未必是最新版本。</p>
     </div>
-    <div class="tab" data-label="2. Ishlab chiqaruvchi paketi">
+    <div class="tab" data-label="2. 厂商驱动包">
       <p>按笔记本或主板型号，在厂商的“Support / Drivers”页面下载适合你系统版本的安装包（setup.exe）。顺序：先装<b>chipset</b>（芯片组），再装显卡、网卡、声卡及其他。显卡驱动从芯片厂商网站下载。</p>
     </div>
-    <div class="tab" data-label="3. INF papkadan">
+    <div class="tab" data-label="3. 从 INF 文件夹">
       <p>Device Manager → 设备 → Update driver → <b>Browse my computer for drivers</b> → 选 INF 文件所在文件夹并勾选“Include subfolders”。Windows 会自动找到与 Hardware ID 匹配的 INF。没有匹配的 INF 时提示“Windows could not find drivers for your device”。</p>
     </div>
     <div class="tab" data-label="4. pnputil">
@@ -762,7 +762,7 @@ C:\&gt; pnputil /add-driver D:\DriversBackup\*.inf /subdirs /install
 rem Keraksiz drayverni ombordan o‘chirish (nomini /enum-drivers dan oling)
 C:\&gt; pnputil /delete-driver oem12.inf /uninstall</pre></div>
     </div>
-    <div class="tab" data-label="5. Universal paket">
+    <div class="tab" data-label="5. 通用驱动包">
       <p><b>Snappy Driver Installer Origin</b> 是开源软件，使用离线驱动包（对不能上网的电脑很方便）。规则：从官网下载；启动后勾选创建<b>还原点</b>；只选“not installed”或“newer available”的设备；安装后在 Device Manager 中检查。另一些万能驱动包会在安装时推荐附加（广告）软件，要看清每个复选框，取消不需要的。</p>
     </div>
   </div>
