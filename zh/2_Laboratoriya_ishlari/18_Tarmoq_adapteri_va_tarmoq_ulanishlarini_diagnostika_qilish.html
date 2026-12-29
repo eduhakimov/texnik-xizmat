@@ -6,7 +6,7 @@
 <title>实验课 18. 诊断网络适配器和网络连接（以ipconfig、ping程序为例） — 计算机技术维护</title>
 <meta name="description" content="“没有网了！”——这是服务人员听得最多的一句话。但到底缺的是什么：网线、IP地址、网关，还是仅仅DNS？今天你将用两个简单而强大的命令——ipconfig和ping——逐级检查网络适配器和连接。在终端练习器中，你还要为六台“病症”各异的电脑作诊断。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
 <meta name="theme-color" content="#07140E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-xizmat/en/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-xizmat/ru/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html">
 </head>
 <body data-prog="ktx">
 <script type="application/json" id="lesson-meta">{"id": "A18", "kind": "laboratoriya", "num": 18, "prog": "ktx", "title": "诊断网络适配器和网络连接（以ipconfig、ping程序为例）", "lead": "“没有网了！”——这是服务人员听得最多的一句话。但到底缺的是什么：网线、IP地址、网关，还是仅仅DNS？今天你将用两个简单而强大的命令——<b>ipconfig</b>和<b>ping</b>——逐级检查网络适配器和连接。在终端练习器中，你还要为六台“病症”各异的电脑作诊断。", "duration": "2课时（80分钟）", "goals": ["通过 Device Manager、Network Connections 和 PowerShell（Get-NetAdapter）检查网络适配器状态", "读懂 ipconfig 和 ipconfig /all 输出中的每个字段（IPv4、掩码、网关、DHCP、DNS、MAC）", "识别APIPA（169.254.x.x）、“Media disconnected”和“(Duplicate)”这些标志", "区分 ping 的各种结果（Reply、Request timed out、Destination host unreachable、General failure、could not find host）", "用“自下而上”诊断算法判断故障出在哪一级", "用 ipconfig /release、/renew、/flushdns 命令排除简单故障"], "plan": ["诊断网络适配器和网络连接（以ipconfig、ping程序为例）"], "file": "18_Tarmoq_adapteri_va_tarmoq_ulanishlarini_diagnostika_qilish.html"}</script>
@@ -1112,7 +1112,7 @@ Kommutatorda faqat «Power» chirog‘i yonadi, uplink portining chirog‘i o‘
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="17_Malumotlarni_zaxiralash_va_tizimni_tiklash_vositalaridan_foyd.html"><small>← 上一课</small><b>实验课 17. 使用数据备份和系统恢复工具（以Windows Backup、Acronis Disk Image程序为例）</b></a><a class="next" href="19_Internet_va_lokal_tarmoqdagi_asosiy_nosozliklarni_aniqlash.html"><small>下一课 →</small><b>实验课 19. 识别互联网和局域网中的主要故障（以ping、tracert程序为例）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -6,7 +6,7 @@
 <title>实验课 7. 诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例） — 计算机技术维护</title>
 <meta name="description" content="硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的S.M.A.R.T.系统一直在统计错误、工作时数和剩余寿命。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
 <meta name="theme-color" content="#07140E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-xizmat/en/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-xizmat/ru/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html">
 </head>
 <body data-prog="ktx">
 <script type="application/json" id="lesson-meta">{"id": "A07", "kind": "laboratoriya", "num": 7, "prog": "ktx", "title": "诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）", "lead": "硬盘是电脑唯一的“记忆”，而它的损坏往往突如其来。不过硬盘会提前“预警”：内部的<b>S.M.A.R.T.</b>系统一直在统计错误、工作时数和剩余寿命。今天我们用<b>CrystalDiskInfo</b>读取HDD、SATA SSD和NVMe硬盘的健康状况，换算原始（raw）值，并为每块硬盘做出正确决定：继续观察、更换线缆，还是<b>立即备份</b>。", "duration": "2课时（80分钟）", "goals": ["从官方网站安装 CrystalDiskInfo，读取硬盘列表、健康状态（Health Status）和主要字段", "说明S.M.A.R.T.属性中Current、Worst、Threshold和Raw Values各列的含义", "分析 HDD 的重要属性（05、C5、C6、C7、09）和 NVMe 指标（Percentage Used、Available Spare、Media Errors）", "把十六进制（HEX）raw 值换算为十进制（DEC），并计算寿命（TBW）使用百分比", "区分硬盘问题与线缆/连接问题（CRC 错误、Transfer Mode）", "根据诊断结果制定安全的行动方案（备份、更换、观察）"], "plan": ["诊断HDD、SSD和NVMe设备的技术状态（以CrystalDiskInfo程序为例）"], "file": "07_HDD_SSD_va_NVMe_qurilmalarining_texnik_holatini_diagnostika_q.html"}</script>
@@ -1067,7 +1067,7 @@ PS C:\&gt; chkdsk D: /scan        # 联机检查 NTFS 文件系统（不做任�
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Operativ_xotira_va_saqlash_qurilmalarini_ornatish.html"><small>← 上一课</small><b>实验课 6. 安装内存和存储设备</b></a><a class="next" href="08_Quvvat_manbai_va_elektr_taminoti_bilan_bogliq_muammolarni_ani.html"><small>下一课 →</small><b>实验课 8. 识别与电源和供电相关的问题（以OCCT程序为例）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -6,7 +6,7 @@
 <title>实验课 13. 安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例） — 计算机技术维护</title>
 <meta name="description" content="Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据Hardware ID（VEN/DEV）识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用pnputil备份驱动，以及安全地使用通…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
+<link rel="canonical" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
 <meta name="theme-color" content="#07140E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tx26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/texnik-xizmat/en/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/texnik-xizmat/ru/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/texnik-xizmat/en/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/texnik-xizmat/ru/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/texnik-xizmat/zh/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/texnik-xizmat/2_Laboratoriya_ishlari/13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html">
 </head>
 <body data-prog="ktx">
 <script type="application/json" id="lesson-meta">{"id": "A13", "kind": "laboratoriya", "num": 13, "prog": "ktx", "title": "安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）", "lead": "Windows装好了，却没有网络、没有声音、画面“模糊”，Device Manager里还有黄色三角。今天你将学习什么是驱动程序，如何根据<b>Hardware ID（VEN/DEV）</b>识别设备，读懂错误代码（10、22、28、43……），安装、更新和回退驱动程序，用<b>pnputil</b>备份驱动，以及安全地使用通用驱动包。", "duration": "2课时（80分钟）", "goals": ["在 Device Manager 中找出问题设备，并根据错误代码判断原因", "通过 Hardware ID（VEN/DEV）识别设备并选对驱动", "用多种方式安装、更新、回退和卸载驱动", "用 pnputil 和 DISM 导出驱动，并在重装后恢复", "运用安全使用万能驱动包的规则", "在 Device Manager 模拟器中用正确方法排除 6 种不同故障"], "plan": ["安装、更新设备驱动程序并排除其问题（以Device Manager和通用软件包为例）"], "file": "13_Qurilma_drayverlarini_ornatish_yangilash_va_muammolarini_bart.html"}</script>
@@ -1113,7 +1113,7 @@ print(f"Muammoli: {soni} ta")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="12_Operatsion_tizimni_ornatish_va_dastlabki_sozlash.html"><small>← 上一课</small><b>实验课 12. 安装操作系统并进行初始配置（以Windows 11操作系统为例）</b></a><a class="next" href="14_Qoshimcha_dasturiy_taminotlarni_ornatish_va_sozlash.html"><small>下一课 →</small><b>实验课 14. 安装并配置附加软件</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《计算机技术维护》课程大纲（KTXK2606） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

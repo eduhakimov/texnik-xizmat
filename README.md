@@ -2,7 +2,7 @@
 
 Kompyuterlarga texnik xizmat ko‘rsatish – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/texnik-xizmat/
+**Ochish:** https://eduhakimov.uz/texnik-xizmat/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 
